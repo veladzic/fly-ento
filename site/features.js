@@ -87,11 +87,14 @@ const setSeg = (id, v) => { const inp = document.getElementById(id); inp.value =
 (function finder() {
   const f = {m: $("#fMonth"), h: $("#fHemi"), r: $("#fRegion"), w: $("#fWater"), t: $("#fTime"), wx: $("#fWeather"), temp: $("#fTemp"), tv: $("#fTempV")};
   monthOpts(f.m);
-  f.r.innerHTML = `<option value="">egal / Mitteleuropa</option>` + REGIONS.map(r => `<option value="${r.k}">${esc(r.short)}</option>`).join("");
+  f.r.innerHTML = `<option value="">Europa (Standard)</option>` + REGIONS.map(r => `<option value="${r.k}">${esc(r.short)}</option>`).join("");
   const TIME_RX = {morgen: /morgen|ganzt|tag(?!es)|vormittag/, mittag: /mittag|ganzt|tag(?!es)/, nachmittag: /nachmittag|mittag|ganzt|tag(?!es)/, abend: /abend|dämmerung|ganzt/, nacht: /nacht|dämmerung/};
   const dayHit = (g, t) => TIME_RX[t].test(g.day.toLowerCase());
   const COLD = new Set(["capniidae", "nemouridae", "taeniopterygidae", "leuctridae"]);
   const WARM_LAND = new Set(["caelifera", "cicadidae", "tettigonia", "gryllus", "isoptera"]);
+  /* Bedeutung für den Fliegenfischer: Kerngruppen bevorzugen, selten befischte Gruppen dämpfen */
+  const CORE = new Set(["baetidae", "ephemerellidae", "heptageniidae", "ephemeridae", "leptophlebiidae", "limnephilidae", "hydropsychidae", "brachycentridae", "perlidae", "perlodidae", "midge_larva", "midge_pupa", "midge_adult", "gammarus", "lasius", "caelifera"]);
+  const REL = {gryllus: .5, isoptera: .5, cicadidae: .6, pentatomidae: .6, araneae: .6, geometridae: .7, operophtera: .8, moth: .8, chrysomelidae: .7, cantharidae: .7, muscidae: .7, cercopidae: .8, cicadellidae: .7, dytiscidae: .8, notonectidae: .8, corixidae: .8, snail: .7, aphididae: .8, vespula: .7, apis: .8, syrphidae: .8, chaoboridae: .8, asellus: .8};
   function score(g) {
     const sIdx = (+f.m.value + (f.h.value === "S" ? 6 : 0)) % 12, season = g.season[sIdx];
     if (!season) return null;
@@ -105,7 +108,9 @@ const setSeg = (id, v) => { const inp = document.getElementById(id); inp.value =
     if (o === "caddis" && t < 7) s -= 2;
     if (o === "caddis" && t >= 10) s += 1;
     if (g.id === "ephemeridae" && t < 9) s -= 2;
-    if (["caenidae", "leptohyphidae", "hydroptilidae"].includes(g.id)) { if (t >= 14) s += 2; else if (t < 9) s -= 2; }
+    if (["caenidae", "leptohyphidae"].includes(g.id)) { if (t >= 14) s += 2; else if (t < 9) s -= 2; }
+    if (g.id === "hydroptilidae" && t < 9) s -= 2;
+    if (CORE.has(g.id) && season >= 2) s += 2;
     if (br === "land") { if (t < 8) s -= 5; else if (t < 12) s -= 2; else if (t >= 15) { s += 2; why.push(["Temperatur", "warm genug"]); } }
     if (WARM_LAND.has(g.id)) { if (t >= 16) s += 2; else if (t < 12) s -= 3; }
     if (o === "stone" && g.id !== "capniidae" && t > 16) s -= 2;
@@ -116,7 +121,9 @@ const setSeg = (id, v) => { const inp = document.getElementById(id); inp.value =
     if (wx === "regen" && (g.id === "baetidae" || g.id === "midge_pupa")) { s += 3; why.push(["Wetter", "mag nasses Wetter"]); }
     if (wx === "regen" && br === "land" && g.id !== "midge_larva") s -= 1;
     if (wx === "bewoelkt" && o === "mayfly") { s += 2; why.push(["Wetter", "bedeckt = guter Schlupf"]); }
-    if (f.r.value) { const geo = g.geo[f.r.value]; if (!geo) return null; s *= geo / 3; if (geo === 3) why.push(["Region", "Schwerpunkt"]); }
+    const reg = f.r.value || "EU", geo = g.geo[reg];    /* ohne Auswahl gilt Europa */
+    if (!geo) return null; s *= geo / 3; if (f.r.value && geo === 3) why.push(["Region", "Schwerpunkt"]);
+    s *= REL[g.id] || 1;
     return s > 0 ? {g, s, why} : null;
   }
   const boxChip = g => { const has = window._boxHas ? g.flies.filter(n => _boxHas(n)) : []; return has.length ? `<span class="chip ok">in deiner Box: ${has.map(esc).join(", ")}</span>` : `<span class="chip warn">nicht in deiner Box</span>`; };

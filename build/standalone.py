@@ -9,7 +9,7 @@ img={f:'data:image/jpeg;base64,'+base64.b64encode(open(S+'fotos/'+f,'rb').read()
 app=app.replace('const photo = f => "fotos/" + f;','const photo = f => __IMG[f];')
 pre='const __IMG='+json.dumps(img,separators=(',',':'))+';\n'
 html=html.replace('<link rel="stylesheet" href="style.css?v=8">','<style>\n'+css+'\n</style>')
-html=re.sub(r'<script src="data\.js\?v=10"></script>\s*<script src="data_extra\.js\?v=10"></script>\s*<script src="subphotos\.js\?v=10"></script>\s*<script src="mapdata\.js\?v=10"></script>\s*<script src="app\.js\?v=10"></script>\s*<script src="features\.js\?v=10"></script>\s*<script src="deep\.js\?v=10"></script>\s*<script src="wissen\.js\?v=10"></script>\s*<script src="neu\.js\?v=10"></script>',lambda m:'<script>\n'+pre+js+app+'\n</script>',html)
+html=re.sub(r'<script src="data\.js\?v=11"></script>\s*<script src="data_extra\.js\?v=11"></script>\s*<script src="subphotos\.js\?v=11"></script>\s*<script src="mapdata\.js\?v=11"></script>\s*<script src="app\.js\?v=11"></script>\s*<script src="features\.js\?v=11"></script>\s*<script src="deep\.js\?v=11"></script>\s*<script src="wissen\.js\?v=11"></script>\s*<script src="neu\.js\?v=11"></script>',lambda m:'<script>\n'+pre+js+app+'\n</script>',html)
 out='../Entomologie_Fliegenfischer.html'
 open(out,'w',encoding='utf8').write(html)
 print(len(img),'imgs',os.path.getsize(out)//1024,'KB')

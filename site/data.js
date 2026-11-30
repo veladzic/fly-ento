@@ -377,7 +377,7 @@ const DATA = [
       info:"Dunkler, kompakter Körper; vor allem in Wiesenbächen. In Nordamerika verwandte Gryllus-Arten.",
       tip:"Schwarze Foam-Cricket-Muster an trockenen, sonnigen Hängen.",
       flies:["Cricket","Black Hopper"], img:"ins_gryllus.jpg", fly:"fly_feldgrille.jpg", flyName:"Big Secret Hopper & Cricket",
-      season:S("5:1,6-8:3,9:2"), day:"Tag", water:"Fließgewässer",
+      season:S("4:1,5-6:3,7:2"), day:"Tag", water:"Fließgewässer",
       geo:R("NA2 EU3 NAS1 ME1"), geoNote:"Europa (Gryllus campestris); Nordamerika durch andere Gryllus-Arten." },
     { id:"tettigonia", de:"Grünes Heupferd", en:"Great Green Bush-cricket", lat:"Tettigonia viridissima", hook:[4,8],
       info:"Sehr groß, im Spätsommer – ein Leckerbissen für kapitale Fische. Ruft in den Abendstunden aus Büschen und Hecken.",
