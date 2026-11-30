@@ -3,7 +3,7 @@ S='../site/'
 html=open(S+'index.html',encoding='utf8').read()
 css=open(S+'style.css',encoding='utf8').read()
 js=''.join(open(S+f,encoding='utf8').read()+'\n' for f in ['data.js','data_extra.js','subphotos.js','mapdata.js'])
-app=open(S+'app.js',encoding='utf8').read()+chr(10)+open(S+'features.js',encoding='utf8').read()+chr(10)+open(S+'deep.js',encoding='utf8').read()+chr(10)+open(S+'wissen.js',encoding='utf8').read()+chr(10)+open(S+'profile.js',encoding='utf8').read()
+app=open(S+'app.js',encoding='utf8').read()+chr(10)+open(S+'features.js',encoding='utf8').read()+chr(10)+open(S+'deep.js',encoding='utf8').read()+chr(10)+open(S+'wissen.js',encoding='utf8').read()
 used=set(re.findall(r'"((?:ins|fly|sub)_[a-z0-9\-_]+\.jpg)"',js+open(S+'deep.js',encoding='utf8').read()))
 img={f:'data:image/jpeg;base64,'+base64.b64encode(open(S+'fotos/'+f,'rb').read()).decode() for f in sorted(used)}
 app=app.replace('const photo = f => "fotos/" + f;','const photo = f => __IMG[f];')
