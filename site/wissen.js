@@ -38,9 +38,9 @@ const TECH = [
   {k: "spinner", t: "Spinnerfall (Spent)", sub: "Erschöpfte Spinner im Film",
    when: "Abends und morgens nach Eiablage der Eintagsfliegen. Oft zeigen sich nach dem Schlupf viele ruhige Ringe, die Fische ignorieren Duns.",
    idea: "Nach der Eiablage fallen die Weibchen erschöpft aufs Wasser, die Flügel liegen flach im Film. Die Fische fressen sie gezielt und genau. Die Spinner sammeln sich in Strömungsrinnen, Kehrwassern und am Poolende (Tailout).",
-   gear: "Spent-Spinner mit flach liegenden Flügeln (CDC, Poly-Wing), nicht gefettet an Körper. Tippet 6X–7X. Bei Dämmerung hilft ein sichtbarer Post oder Indikator-Abschnitt.",
+   gear: "Spent-Spinner mit flach liegenden Flügeln (CDC, Poly-Wing), Körper nicht fetten, die Flügel liegen flach. Tippet 6X–7X. Bei Dämmerung hilft ein sichtbarer Post oder Indikator-Abschnitt.",
    bite: "Leise, schlürfende Ringe. In der Dämmerung musst du auf den Ring statt auf die Fliege achten: Wirf oberhalb und schlage an, wenn der Ring an der erwarteten Stelle erscheint.",
-   err: ["Aufrechte Dun-Imitation statt flach liegender Spinner.", "Zu schwere Annäherung: Im Tailout sind die Fische besonders vorsichtig.", "Zu früh aufgeben: Das Zeitfenster ist kurz, 20–60 Minuten, und oft spät."],
+   err: ["Aufrechte Dun-Imitation statt flach liegender Spinner.", "Zu schwere Annäherung: Im Tailout sind die Fische besonders vorsichtig.", "Zu früh aufgeben: Das Zeitfenster ist oft kurz, häufig nur Minuten bis etwa eine Stunde, und spät am Abend."],
    flow: {riffle: "Selten relevant, Spinner sammeln sich in ruhigeren Zonen.",
           run: "Strömungsrinnen und Kanten absuchen, Fische stehen dort in der Futterspur.",
           pool: "Hauptort: Tailout und Kehrwasser. Sehr fein, präzise, unauffällig, in der Dämmerung."},
@@ -50,7 +50,7 @@ const TECH = [
    idea: "Anders als Eintagsfliegen treiben diese Insekten nicht hilflos. Köcherfliegen schlüpfen schnell, flattern und laufen über die Oberfläche (Skitter). Biete die Fliege deshalb auch mit Bewegung an: kleine Zupfer, Anlauf, Swing am Ende der Drift.",
    gear: "Elk Hair Caddis, Stimulator (große Steinfliegen). Tippet 4X–5X, weil die Bisse hart sein können. Dropper mit Puppe/Soft Hackle ist stark.",
    bite: "Oft spritzig und kräftig, auch am Ende des Swings (Fisch folgt der Fliege). Bei Puppen: plötzlicher Zug im Swing.",
-   err: ["Nur tote Drift, wenn Fische aktive Insekten jagen.", "Zu fein gefischt: Die Bisse sind hart.", "Falsche Tageszeit: Viele Köcherfliegen fliegen abends und nachts."],
+   err: ["Nur tote Drift, wenn Fische aktive Insekten jagen.", "Zu feines Tippet: Die Bisse können hart sein.", "Falsche Tageszeit: Viele Köcherfliegen fliegen abends und nachts."],
    flow: {riffle: "Skitter und Swing in Wellen und über Kanten. Sehr dankbare Methode.",
           run: "Zupfen oder Drift mit Anlauf am Ende. Auch Dropper (Puppe) unter der Trockenfliege.",
           pool: "Am Ende des Pools Dämmerung nutzen, Spent-Fliegen oder Elk Hair, still schwimmend."},
@@ -60,7 +60,7 @@ const TECH = [
    idea: "Land-Insekten fallen zufällig ins Wasser, besonders bei Wind. Fische erwarten sie unter Büschen, Gras und Bäumen. Eine Fliege mit hörbarem Aufprall (Plop) kann hier ein Vorteil sein, weil sie die Fische aufmerksam macht.",
    gear: "Foam-Ant, Käfer, Hopper. Gerne als Dry-Dropper mit Nymphe darunter. Tippet 3X–5X, kurze Vorfächer sind okay.",
    bite: "Oft plötzlich und kräftig, aus dem Schatten des Ufers. Anschlag sofort, Fisch verschwindet sonst schnell in der Deckung.",
-   err: ["Zu weit vom Ufer entfernt. Die meisten Insekten fallen innerhalb 30–60 cm vom Ufer ins Wasser.", "Zu perfekte Drift: Land-Insekten zappeln oder treiben unregelmäßig.", "Falsche Jahreszeit: Im Frühjahr ist das Angebot gering."],
+   err: ["Zu weit vom Ufer entfernt: Landinsekten fallen vor allem entlang bewachsener Ufer ins Wasser, dort stehen die Fische.", "Zu perfekte Drift: Land-Insekten zappeln oder treiben unregelmäßig.", "Falsche Jahreszeit: Im Frühjahr ist das Angebot gering."],
    flow: {riffle: "Hopper und Ameise in die Kanten und hinter Steine.",
           run: "Dicht entlang der bewachsenen Uferseite.",
           pool: "Unter überhängenden Ästen und an der Außenkurve, mit Anschleichen und kurzer Distanz."},
@@ -69,9 +69,9 @@ const TECH = [
 
 const TLAB = {nymph: "Nymphe", emerger: "Emerger", dry: "Trockenfliege", spinner: "Spinnerfall", caddis: "Köcher & Stein (adult)", terr: "Landinsekten"};
 const RISES = [
-  ["Sanfter Ring ohne Blasen, Kopf und Rücken erscheinen kurz", "Insekten an der Oberfläche: Duns oder Spinner", "Trockenfliege in passender Größe, dragfrei"],
-  ["Wölbung der Oberfläche, keine Schnauze sichtbar (Bulging)", "Emerger oder Nymphen kurz unter dem Film", "Emerger, Soft Hackle oder leicht beschwerte Nymphe im Film"],
-  ["Platscher oder Spritzer, Fisch jagt", "Aktive Insekten: Köcherfliegen, Landinsekten, große Schlupfwelle", "Elk Hair Caddis oder Hopper, mit Bewegung angeboten"],
+  ["Sanfter Ring, Kopf, Rücken und Schwanz erscheinen nacheinander (Head and Tail)", "Meist Insekten an der Oberfläche: Duns oder Spinner, seltener Emerger", "Trockenfliege in passender Größe, dragfrei"],
+  ["Wölbung der Oberfläche, meist nur der Rücken, keine Blasen (Bulging)", "Emerger oder Nymphen kurz unter dem Film", "Emerger oder Soft Hackle tief im Film; Dun-Imitationen werden dabei oft ignoriert"],
+  ["Platscher oder Spritzer, Fisch jagt", "Aktive Insekten (Köcherfliegen, Landinsekten) oder Verfolgung beim Spinnerfall", "Elk Hair Caddis oder Hopper, mit Bewegung angeboten"],
   ["Rückenflosse oder Schwanz ragt in flachem Wasser aus dem Wasser (Tailing)", "Nymphen und Krebse vom Grund", "Kleine Nymphe oder Scud nah am Grund, vorsichtig anschleichen"],
   ["Ring mit leisem, schlürfendem Geräusch in Strömungsrinne oder Kehrwasser, abends", "Spinnerfall oder Mücken im Film", "Spent-Spinner oder Griffith’s Gnat im Film"],
   ["Fisch springt ganz aus dem Wasser", "Oft aufsteigende Köcherfliegenpuppen, kann aber auch ohne Futter geschehen", "Puppen-Muster im Aufstieg oder Swing, nicht lange auf Springer warten"]
@@ -80,7 +80,7 @@ const RISES = [
 /* ============ 2) GEWÄSSER LESEN ============ */
 const HABS = [
   {k: "riffle", t: "Riffle (Stromschnelle)", look: "Flaches, schnelles Wasser über Kies und Steinen, Oberfläche gekräuselt.",
-   role: "Hier entsteht das meiste Futter: Strömungsliebende Larven sitzen auf und unter den Steinen, von hier driften sie flussabwärts. Zugleich sind die Fische weniger scheu, weil die unruhige Oberfläche den Angler tarnt.",
+   role: "Hier lebt besonders viel Futter: Strömungsliebende Larven sitzen auf und unter den Steinen, von hier driften sie flussabwärts. Zugleich sind die Fische weniger scheu, weil die unruhige Oberfläche den Angler tarnt.",
    groups: ["baetidae", "heptageniidae", "ephemerellidae", "hydropsychidae", "rhyacophilidae", "glossosomatidae", "simuliidae", "perlidae"],
    fish: "Eher kleinere bis mittlere Fische in Taschen und an Kanten; große Fische halten sich in tiefen Rinnen oder am Auslauf des Riffles.",
    how: "Kurze Distanz, beschwerte Nymphen oder Dry-Dropper, Fliege in jede Tasche. Mit hohen Würfen und kurzer Drift abfischen."},
@@ -113,7 +113,7 @@ const HABS = [
    role: "Landinsekten fallen hier ins Wasser, Steinfliegennymphen leben im Uferbereich, Wurzeln und Höhlen bieten Deckung.",
    groups: ["lasius", "melolontha", "phyllopertha", "tettigonia", "caelifera", "perlidae"],
    fish: "Große Forellen stehen oft direkt am Ufer unter Überhang, tagsüber kaum sichtbar.",
-   how: "Fliege 15–40 cm vom Ufer. Präzise, mit wenig Platz zum Werfen. Dry-Dropper oder Streamer."},
+   how: "Fliege dicht ans Ufer legen, präzise und mit wenig Platz zum Werfen. Dry-Dropper oder Streamer."},
   {k: "weed", t: "Wasserpflanzen & Krautbänke", look: "Wasserhahnenfuß und andere Pflanzen, häufig in ruhigen, kalkreichen Bächen und Quellflüssen.",
    role: "Extrem insektenreich: Flohkrebse, Wasserasseln, Schnecken, Kleine Weiße (Caenis) und Zuckmückenlarven leben im Kraut.",
    groups: ["gammarus", "asellus", "snail", "caenidae", "midge_larva", "zygoptera", "leptoceridae"],
@@ -123,7 +123,7 @@ const HABS = [
    role: "Strömungsliebende Larven leben an den Steinen. In jeder Tasche sammelt sich Drift, jede Tasche kann einen Fisch halten.",
    groups: ["heptageniidae", "rhyacophilidae", "hydropsychidae", "perlidae"],
    fish: "Meist ein Fisch pro Tasche, nahe Strömungsschutz hinter dem Stein. Typisch für Gebirgsflüsse wie die Soča.",
-   how: "Kurze Würfe, kurzes Vorfach, Fliege 10–30 Sekunden in jeder Tasche. Von unten annähern, nicht stören."}
+   how: "Kurze Würfe, kurzes Vorfach, Fliege in jeder Tasche nur eine kurze Drift lang, dann die nächste. Von unten annähern, nicht stören."}
 ];
 
 /* ============ 3) GLOSSAR ============ */
@@ -131,7 +131,7 @@ const WORDS = [
   ["Adult / Imago", "Insekt", "Das fertig entwickelte, geschlechtsreife Insekt mit voll entwickelten Flügeln. Bei Eintagsfliegen heißt dieses Stadium Spinner."],
   ["Aufsteigende Nymphe", "Insekt", "Nymphe oder Puppe auf dem Weg vom Grund zur Oberfläche, kurz vor dem Schlupf. Fische jagen sie gezielt."],
   ["Cerci (Schwanzfäden)", "Insekt", "Fadenförmige Anhänge am Hinterleib. Eintagsfliegen haben 2–3, Steinfliegen 2. Wichtiges Bestimmungsmerkmal."],
-  ["Dun / Subimago", "Insekt", "Das erste geflügelte Stadium der Eintagsfliege. Matte Farbe, aufrechte Flügel. Es häutet sich nach einigen Stunden zum Spinner."],
+  ["Dun / Subimago", "Insekt", "Das erste geflügelte Stadium der Eintagsfliege. Matte Farbe, aufrechte Flügel. Es häutet sich nach Stunden bis etwa einem Tag zum Spinner."],
   ["Drift", "Insekt", "Das Mitreißen von Insekten in der Strömung. Larven lösen sich vom Grund, besonders in der Dämmerung. Fische stehen so, dass sie die Drift fressen."],
   ["Eintagsfliegen", "Insekt", "Ordnung Ephemeroptera. Zwei geflügelte Stadien (Dun, Spinner), 2–3 Schwanzfäden, aufrechte Flügel."],
   ["Emergenz / Schlupf (Hatch)", "Insekt", "Das Schlüpfen der flugfähigen Insekten aus dem Wasser. Löst oft das Steigen der Fische aus."],
@@ -172,7 +172,7 @@ const WORDS = [
   ["Drag", "Technik", "Zug auf die Fliege durch die Fliegenschnur, der die Drift unnatürlich macht. Häufigster Fehler beim Trockenfliegenfischen."],
   ["Dry-Dropper", "Technik", "Trockenfliege mit Nymphe darunter als Dropper. Sie dient zugleich als Indikator."],
   ["Euronymphing / Contact Nymphing", "Technik", "Nymphen mit straffer Schnur und langem Vorfach, ohne Fliegenschnur im Wasser. Gibt direkten Kontakt zur Fliege."],
-  ["Fischfenster", "Technik", "Der Kreis an der Wasseroberfläche, durch den der Fisch nach oben sehen kann. Er hat etwa 97° Öffnungswinkel; außerhalb sieht der Fisch nur Spiegelungen."],
+  ["Fischfenster", "Technik", "Der Kreis an der Wasseroberfläche, durch den der Fisch nach oben sehen kann. Er hat etwa 96–97° Öffnungswinkel; außerhalb sieht der Fisch nur Spiegelungen."],
   ["Indikator", "Technik", "Schwimmer oder auffälliger Vorfachteil, der den Biss einer Nymphe anzeigt."],
   ["Leisenring Lift", "Technik", "Die Nymphe sinkt und wird am Ende der Drift langsam angehoben. Imitiert aufsteigende Insekten."],
   ["Mending", "Technik", "Korrigieren der Schnur auf dem Wasser, um Drag zu verhindern."],
@@ -227,7 +227,7 @@ const WORDS = [
     <h3 class="sub">Stadium</h3><div class="stagebar" id="techStage" role="tablist"></div>
     <h3 class="sub">Strömung</h3><div class="stagebar" id="techFlow" role="tablist"></div>
     <div id="techCard"></div>
-    <h3 class="sub">Steigende Fische lesen</h3><p class="hint">Die Form des Rings verrät, was der Fisch frisst.</p>
+    <h3 class="sub">Steigende Fische lesen</h3><p class="hint">Die Ringform ist ein Hinweis, kein Beweis: Ein sanftes Schlürfen kann Dun, Spinner, Emerger, Zuckmücke oder Ameise sein. Schau, was tatsächlich treibt.</p>
     <div class="cal-wrap"><table class="cmp"><thead><tr><th>Das siehst du</th><th>Das frisst der Fisch</th><th>Das bietest du an</th></tr></thead><tbody>${RISES.map(r => `<tr>${r.map(c => `<td>${E(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   $("#tab-tech").addEventListener("click", e => {
     const a = e.target.closest("[data-ts]"); if (a) { tStage = a.dataset.ts; drawTech(); return; }

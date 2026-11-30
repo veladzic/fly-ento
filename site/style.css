@@ -485,7 +485,6 @@ button,.btn,.pill,.chip-btn,.seg button,.opt,.qk,.sf{touch-action:manipulation;-
 .subnav{scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 .subnav::-webkit-scrollbar{display:none}
 .subnav button{scroll-snap-align:center}
-table.stack td::before{content:attr(data-label)}
 
 @media (max-width:700px){
   /* Eingabefelder: 16 px verhindert das automatische Zoomen auf dem iPhone */
@@ -524,7 +523,7 @@ table.stack td::before{content:attr(data-label)}
   table.stack{border:0}
   table.stack tr{background:#fff;border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin:0 0 8px}
   table.stack td{border:0;padding:3px 0;display:flex;justify-content:space-between;gap:12px;text-align:right}
-  table.stack td::before{color:var(--muted);font-size:12.5px;text-align:left;flex:none}
+  table.stack td::before{content:attr(data-label);color:var(--muted);font-size:12.5px;text-align:left;flex:none}
   .cal-wrap:has(table.stack){border:0;background:transparent;overflow:visible}
   table.cmp{min-width:0}
   #cmpTable{min-width:560px}
@@ -635,3 +634,9 @@ svg.river .hz.on rect:first-child,svg.river .hz.on ellipse{stroke:#C2410C;stroke
 .gl dd{margin:4px 0 0;font-size:14.5px;color:var(--soft)}
 @media(min-width:900px){.glossary{grid-template-columns:1fr 1fr}}
 #techCard h4,#habCard h4{margin:12px 0 6px;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+
+/* ---------- Atlas, Probe, Beute, Offline ---------- */
+.steps{margin:0 0 12px;padding-left:22px;display:grid;gap:8px;font-size:14.5px}
+.offline{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
+#tab-atlas td .pillrow{margin-top:6px}
+#tab-atlas td .pill{font-size:12px;min-height:28px;padding:0 10px}

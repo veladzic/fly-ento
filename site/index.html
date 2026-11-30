@@ -7,7 +7,10 @@
 <meta name="description" content="Interaktive Entomologie für Fliegenfischer: Organigramm der Insekten, Weltkarte der Verbreitung, Schlupfkalender, Lebenszyklen, Bestimmungshilfe, Hakengrößen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1E5F74">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt</a>
@@ -54,6 +57,9 @@
 
 <section class="panel-sec hidden" id="tab-tech" role="tabpanel"></section>
 <section class="panel-sec hidden" id="tab-read" role="tabpanel"></section>
+<section class="panel-sec hidden" id="tab-probe" role="tabpanel"></section>
+<section class="panel-sec hidden" id="tab-prey" role="tabpanel"></section>
+<section class="panel-sec hidden" id="tab-atlas" role="tabpanel"></section>
 <section class="panel-sec hidden" id="tab-gloss" role="tabpanel"></section>
 <section class="panel-sec hidden" id="tab-mayfly" role="tabpanel"></section>
 <section class="panel-sec hidden" id="tab-caddis" role="tabpanel"></section>
@@ -280,7 +286,7 @@
 </main>
 
 <footer class="site-foot"><details><summary>Quellen &amp; Hinweise</summary><p class="foot">Hakengrößen sind Richtwerte und variieren je nach Gewässer, Art und Saison. Saisonangaben beziehen sich auf gemäßigte Breiten Mitteleuropas und können regional um mehrere Wochen abweichen. Deutsche Gruppennamen sind teils gebräuchliche Angler-Bezeichnungen und keine amtlichen Trivialnamen; maßgeblich sind die wissenschaftlichen Namen. Die Weltkarte zeigt grobe Verbreitung und Fliegenfischer-Relevanz je Region, keine Artverbreitung.<br>
-  Insektenfotos: Wikipedia / Wikimedia Commons (diverse Urheber, Lizenzen siehe Commons) · Musterfotos: Umpqua Feather Merchants · Kartengeometrie: Natural Earth (gemeinfrei) · nur für privaten Gebrauch.</p></details><p>Fly Ento – Entomologie für Fliegenfischer. Petri Heil!</p></footer>
+  Insektenfotos: Wikipedia / Wikimedia Commons (diverse Urheber, Lizenzen siehe Commons) · Untergruppen-Fotos teils von GBIF / iNaturalist (CC0, CC BY, Urheber im vergrößerten Foto genannt) · Musterfotos: Umpqua Feather Merchants · Kartengeometrie: Natural Earth (gemeinfrei) · nur für privaten Gebrauch.</p></details><p>Fly Ento – Entomologie für Fliegenfischer. Petri Heil!</p></footer>
 
 <!-- Detail-Dialog -->
 <div class="dlg hidden" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
@@ -292,13 +298,14 @@
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Bildansicht"><img alt=""><p></p></div>
 
-<script src="data.js?v=8"></script>
-<script src="data_extra.js?v=8"></script>
-<script src="subphotos.js?v=8"></script>
-<script src="mapdata.js?v=8"></script>
-<script src="app.js?v=8"></script>
-<script src="features.js?v=8"></script>
-<script src="deep.js?v=8"></script>
-<script src="wissen.js?v=8"></script>
+<script src="data.js?v=10"></script>
+<script src="data_extra.js?v=10"></script>
+<script src="subphotos.js?v=10"></script>
+<script src="mapdata.js?v=10"></script>
+<script src="app.js?v=10"></script>
+<script src="features.js?v=10"></script>
+<script src="deep.js?v=10"></script>
+<script src="wissen.js?v=10"></script>
+<script src="neu.js?v=10"></script>
 </body>
 </html>
