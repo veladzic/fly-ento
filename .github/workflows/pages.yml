@@ -32,6 +32,10 @@ jobs:
           node --check site/deep.js
           node --check site/wissen.js
           node --check site/neu.js
+          node --check site/builder-data.js
+          node --check site/builder2d.js
+          node --check site/builder.js
+          node --check site/builder3d.js
           node --check site/sw.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

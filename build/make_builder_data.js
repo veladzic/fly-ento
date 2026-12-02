@@ -1,0 +1,23 @@
+/* build/builder-data.json (aus extract_builder_data.js) -> site/builder-data.js, nur Deutsch, kompakt */
+const fs = require("fs");
+const path = require("path");
+const root = path.join(__dirname, "..");
+const d = JSON.parse(fs.readFileSync(path.join(root, "build/builder-data.json"), "utf8"));
+const de = o => (o && typeof o === "object" && "de" in o ? o.de : o);
+const out = {
+  SIZES: d.SIZES,
+  COLORS: d.COLORS.map(c => ({ id: c.id, n: c.de, hex: c.hex, metal: !!c.metal, barred: !!c.barred })),
+  MATERIALS: Object.fromEntries(Object.entries(d.MATERIALS).map(([k, v]) => [k, v.map(m => ({ id: m.id, n: m.de }))])),
+  SLOT_DEFS: Object.fromEntries(Object.entries(d.SLOT_DEFS).map(([k, v]) => [k, { n: v.de, optional: !!v.optional, color: !!v.hasColor, size: !!v.hasSize, weight: !!v.hasWeight, style: !!v.hasStyle, len: !!v.hasLength, sweep: !!v.hasSweep }])),
+  SLOT_ORDER: d.SLOT_ORDER,
+  TYPES: { dry: "Trockenfliege", nymph: "Nymphe", streamer: "Streamer" },
+  DIFF: { 1: "Einfach", 2: "Mittel", 3: "Fortgeschritten" },
+  FLIES: d.FLIES.map(f => ({
+    id: f.id, type: f.type, diff: f.diff, name: f.name, tag: de(f.tagline),
+    slots: f.slots.map(s => { const o = { ...s }; if (o.enabled === true) delete o.enabled; return o; }),
+    stepParts: f.stepParts, steps: f.steps.map(de),
+  })),
+};
+const js = '"use strict";\n/* Erzeugt von build/make_builder_data.js — Muster, Materialien und Farben des Fliegen-Baukastens */\nconst FB = ' + JSON.stringify(out) + ";\n";
+fs.writeFileSync(path.join(root, "site/builder-data.js"), js);
+console.log("site/builder-data.js", (js.length / 1024).toFixed(0) + " KB");

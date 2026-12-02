@@ -132,27 +132,6 @@ const PREY = [
   openDelegate($("#tab-atlas")); drawAtlas();
   $("#tab-atlas").addEventListener("click", e => { const b = e.target.closest("[data-bfly]"); if (b) openBuilder(b.dataset.bfly); });
 
-  /* ---------- Fliegen-Baukasten (eingebettet) ---------- */
-  let bframe = null;
-  function loadBuilder(fly) {
-    const host = $("#tab-builder");
-    if (!host.dataset.ready) {
-      host.dataset.ready = "1";
-      if (location.protocol === "file:") {
-        host.innerHTML = `<div class="page-head"><h2>Fliegen bauen</h2><p>Der Baukasten braucht die Web-Version der Seite und läuft nicht aus der Einzeldatei. Öffne die Seite im Browser über ihre Internetadresse.</p></div>`;
-        return;
-      }
-      host.innerHTML = `<div class="page-head"><h2>Fliegen bauen</h2><p>Setze eine Fliege Komponente für Komponente zusammen: Material, Farbe, Größe, Beschwerung, mit 2D- und 3D-Vorschau, Bindeanleitung und Einkaufsliste. Über 100 Muster zum Anpassen. Der Baukasten läuft auch offline, sobald du die Seite gespeichert hast.</p></div>
-        <div class="bframe-wrap"><iframe id="bframe" class="bframe" title="Fliegen-Baukasten" src="builder/index.html?embed=1${fly ? "&fly=" + encodeURIComponent(fly) : ""}"></iframe></div>`;
-      bframe = $("#bframe"); return;
-    }
-    if (fly && bframe) bframe.contentWindow.postMessage({type: "flyento:open", q: fly}, location.origin);
-  }
-  function openBuilder(fly) { const first = !$("#tab-builder").dataset.ready; showTab("builder"); if (!first) loadBuilder(fly); else if (fly) { $("#bframe") && $("#bframe").remove(); $("#tab-builder").dataset.ready = ""; loadBuilder(fly); } }
-  const prevOnTab = window.onTab;
-  window.onTab = id => { if (prevOnTab) prevOnTab(id); if (id === "builder") loadBuilder(); };
-  if (location.hash === "#builder") loadBuilder();   /* direkter Aufruf über die Adresse */
-
   /* ---------- Probe & Wasserqualität ---------- */
   const tb = (cols, rows) => `<div class="cal-wrap"><table class="cmp"><thead><tr>${cols.map(c => `<th>${E(c)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${E(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   $("#tab-probe").innerHTML = `<div class="page-head"><h2>Probe &amp; Wasserqualität</h2><p>Mit einem Netz in wenigen Minuten sehen, was im Wasser lebt, und daraus Fliege und Gewässerzustand ableiten.</p></div>
