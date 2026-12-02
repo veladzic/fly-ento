@@ -108,23 +108,19 @@ const FBDraw = (function () {
     // Fusseln am Rand (außerhalb der Silhouette)
     const fz = m === "chenille" ? [2.0, 6.5, 8] : m === "dubbing_nat" ? [2.3, 4.5, 7] : m === "dubbing_syn" ? [3.0, 3.2, 5] : m === "peacock" ? [2.6, 3.4, 5.5] : m === "pheasant" ? [3.4, 2.6, 3.4] : null;
     if (fz) {
-      const step = Math.max(1, Math.round(fz[0] * (q < 0.6 ? 1.8 : 1) / 1.6 * 0.8));
       for (let j = 1; j < N; j += 1) {
         if (q < 0.6 && j % 2) continue;
         const reps = m === "chenille" ? 3 : m === "dubbing_nat" ? 2 : 1;
         [top, bot].forEach((edge, side) => {
           for (let rpt = 0; rpt < reps; rpt++) {
-            const e = edge[j], p = e[2], r0 = Math.hypot(e[0] - p.x, e[1] - p.y), sg = side ? 1 : -1;
+            const e = edge[j], p = e[2], sg = side ? 1 : -1;
             const len = fz[1] * (0.5 + R() * 0.9), back = (0.4 + R() * 0.8) * (m === "chenille" ? 0.5 : 1.0);
-            const ox = e[0] - p.nx * sg * -1 * 0, ex = e[0] + (Math.cos(p.a) * back * len) - p.nx * sg * -len * 0.0;
-            const sx = e[0] + p.nx * sg * -1.5 * 0 + (-p.nx * sg) * -1.6 * 0;
             const ey = e[1] + p.ny * sg * len * 0.9 + Math.sin(p.a) * back * len, ex2 = e[0] + p.nx * sg * len * 0.9 + Math.cos(p.a) * back * len;
             const sx2 = e[0] - p.nx * sg * 2.2, sy2 = e[1] - p.ny * sg * 2.2;
             const c = shade(base, (R() - 0.5) * (m === "dubbing_nat" ? 0.5 : 0.28));
             out.push(`<path d="M${f1(sx2)},${f1(sy2)} L${f1(ex2)},${f1(ey)}" stroke="${c}" stroke-width="${m === "chenille" ? 1.6 : 1.1}" stroke-linecap="round" opacity="${f1(0.7 + R() * 0.3)}" fill="none"/>`);
           }
         });
-        void step;
       }
     }
     out.push(`<path d="${path}" fill="url(#${gid})"/>`);
