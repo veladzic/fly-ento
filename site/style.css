@@ -640,3 +640,8 @@ svg.river .hz.on rect:first-child,svg.river .hz.on ellipse{stroke:#C2410C;stroke
 .offline{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 14px}
 #tab-atlas td .pillrow{margin-top:6px}
 #tab-atlas td .pill{font-size:12px;min-height:28px;padding:0 10px}
+
+/* ---------- Fliegen-Baukasten (eingebettet) ---------- */
+.bframe-wrap{border:1px solid var(--border);border-radius:16px;overflow:hidden;background:#0b0d0f}
+.bframe{display:block;width:100%;height:max(620px,calc(100vh - var(--hh,64px) - 190px));border:0;background:#0b0d0f}
+@media(max-width:700px){.bframe{height:max(560px,calc(100vh - var(--hh,64px) - 220px))}}

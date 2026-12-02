@@ -22,8 +22,8 @@ const GROUPS = [
    tabs: [["now", "Jetzt am Wasser"], ["cond", "Bedingungen & Tipps"], ["tip", "Haken & Vorfach"], ["tech", "Technik"], ["read", "Gewässer lesen"], ["probe", "Probe & Wasserqualität"], ["prey", "Beute der Fische"], ["key", "Bestimmung"]]},
   {k: "ins", t: "Insekten nachschlagen", short: "Insekten", d: "Eintags-, Köcher- und Steinfliegen im Detail, alle Gruppen, Saison und Verbreitung.",
    tabs: [["tree", "Organigramm"], ["mayfly", "Eintagsfliegen"], ["caddis", "Köcherfliegen"], ["stone", "Steinfliegen"], ["cal", "Schlupfkalender"], ["map", "Weltkarte"], ["life", "Lebenszyklen"], ["gloss", "Glossar"]]},
-  {k: "tie", t: "Binden & Box", short: "Binden & Box", d: "Binderezepte, deine Fliegenbox, das Fangbuch und die Starter-Box.",
-   tabs: [["rec", "Binderezepte"], ["atlas", "Muster-Atlas"], ["box", "Meine Box & Fangbuch"], ["starter", "Starter-Box"]]}
+  {k: "tie", t: "Binden & Box", short: "Binden & Box", d: "Binderezepte, Muster-Atlas, Fliegen-Baukasten mit 2D/3D-Vorschau, deine Box und das Fangbuch.",
+   tabs: [["rec", "Binderezepte"], ["atlas", "Muster-Atlas"], ["builder", "Fliegen bauen"], ["box", "Meine Box & Fangbuch"], ["starter", "Starter-Box"]]}
 ];
 const TAB_GROUP = {}; GROUPS.forEach(g => g.tabs.forEach(([id]) => TAB_GROUP[id] = g));
 const lastTab = {};

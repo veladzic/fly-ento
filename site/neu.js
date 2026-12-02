@@ -3,41 +3,41 @@
 
 /* ============ MUSTER-ATLAS ============ */
 const PATTERNS = [
-  ["Pheasant Tail", "Nymphe", "Schlanke Eintagsfliegen-Nymphen (Baetis, Sumpfeintagsfliegen)", "#12–18", "ganzjährig, Standardnymphe", ["baetidae", "leptophlebiidae"], "pheasant-tail"],
+  ["Pheasant Tail", "Nymphe", "Schlanke Eintagsfliegen-Nymphen (Baetis, Sumpfeintagsfliegen)", "#12–18", "ganzjährig, Standardnymphe", ["baetidae", "leptophlebiidae"], "pheasant-tail", "ptn"],
   ["Gold Ribbed Hare’s Ear", "Nymphe", "Kriecher, Klammerer und Köcherfliegenlarven: ein Allrounder", "#10–16", "ganzjährig", ["ephemerellidae", "heptageniidae", "limnephilidae"], "hares-ear"],
-  ["Prince Nymph", "Nymphe", "Steinfliegennymphen und Köcherfliegenlarven, auch als Attraktor", "#10–14", "Frühjahr, leicht getrübtes Wasser", ["perlodidae", "limnephilidae"], ""],
-  ["Copper John", "Nymphe", "Eintagsfliegen-Nymphen; Kupferdraht und Kugelkopf, sinkt schnell", "#12–18", "tiefe Pools, schnelle Strömung, Hochwasser", ["baetidae", "heptageniidae"], ""],
-  ["Zebra Midge", "Nymphe", "Zuckmückenlarve und -puppe", "#16–22", "ganzjährig, im Winter besonders wichtig", ["midge_larva", "midge_pupa"], "zebra-midge"],
-  ["Perdigon", "Nymphe", "Schlanke Nymphen, Zuckmückenlarven; sehr schlank und schwer, sinkt schnell", "#12–18", "Euronymphing, Strömung", ["baetidae", "midge_larva"], ""],
-  ["Frenchie", "Nymphe", "Eintagsfliegen-Nymphen, Pheasant-Tail-Variante mit auffälligem Punkt", "#14–18", "Euronymphing, klares Wasser", ["baetidae"], ""],
-  ["Czech Nymph", "Nymphe", "Freilebende Köcherfliegenlarven und Flohkrebse; schwer, gerippt", "#8–14", "schnelles Wasser, Tightline", ["rhyacophilidae", "limnephilidae", "gammarus"], ""],
-  ["Flohkrebs (Scud)", "Nymphe", "Gammarus: halbmondförmig, grau-oliv bis orange", "#12–16", "kalkreiche Bäche, Krautbänke, ganzjährig", ["gammarus"], ""],
+  ["Prince Nymph", "Nymphe", "Steinfliegennymphen und Köcherfliegenlarven, auch als Attraktor", "#10–14", "Frühjahr, leicht getrübtes Wasser", ["perlodidae", "limnephilidae"], "", "prince"],
+  ["Copper John", "Nymphe", "Eintagsfliegen-Nymphen; Kupferdraht und Kugelkopf, sinkt schnell", "#12–18", "tiefe Pools, schnelle Strömung, Hochwasser", ["baetidae", "heptageniidae"], "", "copperjohn"],
+  ["Zebra Midge", "Nymphe", "Zuckmückenlarve und -puppe", "#16–22", "ganzjährig, im Winter besonders wichtig", ["midge_larva", "midge_pupa"], "zebra-midge", "zebra"],
+  ["Perdigon", "Nymphe", "Schlanke Nymphen, Zuckmückenlarven; sehr schlank und schwer, sinkt schnell", "#12–18", "Euronymphing, Strömung", ["baetidae", "midge_larva"], "", "perdigon"],
+  ["Frenchie", "Nymphe", "Eintagsfliegen-Nymphen, Pheasant-Tail-Variante mit auffälligem Punkt", "#14–18", "Euronymphing, klares Wasser", ["baetidae"], "", "frenchie"],
+  ["Czech Nymph", "Nymphe", "Freilebende Köcherfliegenlarven und Flohkrebse; schwer, gerippt", "#8–14", "schnelles Wasser, Tightline", ["rhyacophilidae", "limnephilidae", "gammarus"], "", "czech"],
+  ["Flohkrebs (Scud)", "Nymphe", "Gammarus: halbmondförmig, grau-oliv bis orange", "#12–16", "kalkreiche Bäche, Krautbänke, ganzjährig", ["gammarus"], "", "scud"],
   ["Kauffmann’s Stonefly", "Nymphe", "Große Steinfliegen-Nymphe, flach und dunkel", "#6–10", "vor und während des Steinfliegenschlupfs", ["perlidae", "pteronarcyidae"], ""],
-  ["Damselfly Nymph", "Nymphe", "Kleinlibellenlarve, schlank mit Schwanzblättchen", "#10–12", "Sommer, Krautbänke, Seen", ["zygoptera"], ""],
-  ["San Juan Worm", "Nymphe", "Würmer; wirkt besonders nach Regen und bei trübem Wasser", "#10–14", "nach Regen, Hochwasser", ["leech"], "san-juan-worm"],
-  ["Partridge & Orange", "Nassfliege", "Emerger und aufsteigende Nymphe (Soft Hackle)", "#12–16", "Schlupf, Swing am Ende der Drift", ["baetidae", "ephemerellidae"], "partridge-orange"],
-  ["Klinkhamer", "Emerger", "Emerger, Zuckmücke und Köcherfliege im Oberflächenfilm", "#10–18", "Schlupf, ruhige Strecken", ["baetidae", "midge_pupa", "limnephilidae"], "klinkhamer"],
+  ["Damselfly Nymph", "Nymphe", "Kleinlibellenlarve, schlank mit Schwanzblättchen", "#10–12", "Sommer, Krautbänke, Seen", ["zygoptera"], "", "damsel"],
+  ["San Juan Worm", "Nymphe", "Würmer; wirkt besonders nach Regen und bei trübem Wasser", "#10–14", "nach Regen, Hochwasser", ["leech"], "san-juan-worm", "sanjuan"],
+  ["Partridge & Orange", "Nassfliege", "Emerger und aufsteigende Nymphe (Soft Hackle)", "#12–16", "Schlupf, Swing am Ende der Drift", ["baetidae", "ephemerellidae"], "partridge-orange", "partridgeorange"],
+  ["Klinkhamer", "Emerger", "Emerger, Zuckmücke und Köcherfliege im Oberflächenfilm", "#10–18", "Schlupf, ruhige Strecken", ["baetidae", "midge_pupa", "limnephilidae"], "klinkhamer", "klinkhammer"],
   ["Barr’s Emerger", "Emerger", "Baetis/BWO-Emerger", "#16–20", "kühle, bedeckte Tage, Herbst und Frühjahr", ["baetidae"], ""],
-  ["RS2", "Emerger", "Winzige Baetis- und Zuckmücken-Emerger", "#20–24", "selektive Fische, klares Wasser", ["baetidae", "midge_pupa"], ""],
+  ["RS2", "Emerger", "Winzige Baetis- und Zuckmücken-Emerger", "#20–24", "selektive Fische, klares Wasser", ["baetidae", "midge_pupa"], "", "rs2"],
   ["Sparkle Pupa", "Puppe", "Aufsteigende Köcherfliegenpuppe mit Luftblase", "#12–16", "Köcherfliegenschlupf, Swing", ["limnephilidae", "hydropsychidae"], "sparkle-pupa"],
   ["Griffith’s Gnat", "Trockenfliege", "Zuckmücken im Cluster; sichtbar und dennoch klein", "#18–22", "ruhige Pools, kalte Tage", ["midge_adult"], "griffiths-gnat"],
-  ["Adams", "Trockenfliege", "Allgemeine graue Eintagsfliege", "#12–18", "ganzjährig, wenn nichts Genaueres bekannt", ["baetidae", "ephemerellidae"], "adams"],
-  ["Parachute Adams", "Trockenfliege", "Wie Adams, liegt tiefer im Film, gut sichtbar", "#12–20", "ruhige bis mittlere Strömung", ["baetidae", "ephemerellidae"], ""],
-  ["BWO Comparadun", "Trockenfliege", "Baetis-Dun, ohne Hackle, im Film", "#16–20", "Herbst und Frühjahr, kühle Tage", ["baetidae"], ""],
+  ["Adams", "Trockenfliege", "Allgemeine graue Eintagsfliege", "#12–18", "ganzjährig, wenn nichts Genaueres bekannt", ["baetidae", "ephemerellidae"], "adams", "adams_std"],
+  ["Parachute Adams", "Trockenfliege", "Wie Adams, liegt tiefer im Film, gut sichtbar", "#12–20", "ruhige bis mittlere Strömung", ["baetidae", "ephemerellidae"], "", "adams"],
+  ["BWO Comparadun", "Trockenfliege", "Baetis-Dun, ohne Hackle, im Film", "#16–20", "Herbst und Frühjahr, kühle Tage", ["baetidae"], "", "comparadun"],
   ["CDC Spent Spinner", "Spinner", "Spinner mit flachen Flügeln im Film", "#12–18", "Abend, Spinnerfall", ["baetidae", "ephemerellidae", "heptageniidae"], "cdc-spinner"],
-  ["Rusty Spinner", "Spinner", "Rostfarbener Spinner vieler Eintagsfliegen", "#14–18", "Abend, Spinnerfall", ["baetidae", "heptageniidae"], ""],
-  ["Light Cahill", "Trockenfliege", "Helle, cremefarbene Eintagsfliegen im Sommer", "#12–16", "Sommerabende", ["heptageniidae"], ""],
-  ["Elk Hair Caddis", "Trockenfliege", "Adulte Köcherfliege; schwimmt auch in rauem Wasser", "#12–18", "Sommer, Abend, mit Skitter", ["limnephilidae", "brachycentridae", "hydropsychidae"], "elk-hair-caddis"],
-  ["Goddard Caddis", "Trockenfliege", "Adulte Köcherfliege, Hirschhaar-Körper, sehr schwimmfähig", "#10–14", "Köcherfliegenschlupf, schnelles Wasser", ["limnephilidae"], ""],
-  ["Stimulator", "Trockenfliege", "Große Steinfliegen und Köcherfliegen, auch Attraktor und Indikator", "#6–12", "Sommer, Dry-Dropper", ["perlidae", "limnephilidae"], "stimulator"],
-  ["Royal Wulff", "Attraktor", "Kein genaues Insekt; sichtbar, schwimmt gut in rauer Strömung", "#8–16", "Gebirgsbäche, Taschenwasser", [], ""],
-  ["Humpy", "Attraktor", "Pocketwater-Fliege, hoch schwimmend, gut sichtbar", "#10–16", "Taschenwasser und Riffles", [], ""],
+  ["Rusty Spinner", "Spinner", "Rostfarbener Spinner vieler Eintagsfliegen", "#14–18", "Abend, Spinnerfall", ["baetidae", "heptageniidae"], "", "rustyspinner"],
+  ["Light Cahill", "Trockenfliege", "Helle, cremefarbene Eintagsfliegen im Sommer", "#12–16", "Sommerabende", ["heptageniidae"], "", "cahill"],
+  ["Elk Hair Caddis", "Trockenfliege", "Adulte Köcherfliege; schwimmt auch in rauem Wasser", "#12–18", "Sommer, Abend, mit Skitter", ["limnephilidae", "brachycentridae", "hydropsychidae"], "elk-hair-caddis", "caddis"],
+  ["Goddard Caddis", "Trockenfliege", "Adulte Köcherfliege, Hirschhaar-Körper, sehr schwimmfähig", "#10–14", "Köcherfliegenschlupf, schnelles Wasser", ["limnephilidae"], "", "goddard"],
+  ["Stimulator", "Trockenfliege", "Große Steinfliegen und Köcherfliegen, auch Attraktor und Indikator", "#6–12", "Sommer, Dry-Dropper", ["perlidae", "limnephilidae"], "stimulator", "stimulator"],
+  ["Royal Wulff", "Attraktor", "Kein genaues Insekt; sichtbar, schwimmt gut in rauer Strömung", "#8–16", "Gebirgsbäche, Taschenwasser", [], "", "wulff"],
+  ["Humpy", "Attraktor", "Pocketwater-Fliege, hoch schwimmend, gut sichtbar", "#10–16", "Taschenwasser und Riffles", [], "", "humpy"],
   ["Foam Ant", "Terrestrial", "Ameise", "#14–18", "Sommer und Spätsommer, Ufer", ["lasius", "alate"], "foam-ant"],
-  ["Foam Beetle", "Terrestrial", "Käfer", "#12–16", "Sommer, bewachsene Ufer", ["coccinellidae", "phyllopertha"], ""],
+  ["Foam Beetle", "Terrestrial", "Käfer", "#12–16", "Sommer, bewachsene Ufer", ["coccinellidae", "phyllopertha"], "", "beetle"],
   ["Dave’s Hopper", "Terrestrial", "Heuschrecke", "#8–12", "Sommer, windige Tage, Wiesenufer", ["caelifera", "tettigonia"], ""],
   ["Hawthorn Fly", "Terrestrial", "Märzfliege (Bibio): schwarz, lange Beine", "#12–14", "Frühjahr (April, Mai), windige Tage", ["bibio"], ""],
-  ["Woolly Bugger", "Streamer", "Fischbrut, Egel, Libellenlarven", "#4–10", "Hochwasser, große Fische, kaltes Wasser", ["leech", "anisoptera"], "woolly-bugger"],
-  ["Muddler Minnow", "Streamer", "Koppe (Groppe) und große Heuschrecke", "#4–10", "Dämmerung, trübes Wasser", ["anisoptera"], ""]
+  ["Woolly Bugger", "Streamer", "Fischbrut, Egel, Libellenlarven", "#4–10", "Hochwasser, große Fische, kaltes Wasser", ["leech", "anisoptera"], "woolly-bugger", "woolly"],
+  ["Muddler Minnow", "Streamer", "Koppe (Groppe) und große Heuschrecke", "#4–10", "Dämmerung, trübes Wasser", ["anisoptera"], "", "muddler"]
 ];
 
 /* ============ PROBE & WASSERQUALITÄT ============ */
@@ -120,7 +120,7 @@ const PREY = [
     const q = fold(aq.trim());
     const list = PATTERNS.filter(p => (at === "Alle" || p[1] === at) && (!q || fold(p.slice(0, 5).join(" ")).includes(q)));
     $("#atCount").textContent = list.length + " Muster";
-    $("#atBody").innerHTML = list.map(p => `<tr><td data-label="Muster"><b>${E(p[0])}</b>${p[6] ? ` <button type="button" class="pill" data-rec="${p[6]}">Rezept</button>` : ""}</td><td data-label="Typ">${E(p[1])}</td><td data-label="Imitiert">${E(p[2])}${p[5].length ? `<div class="pillrow">${p[5].map(pill).join("")}</div>` : ""}</td><td data-label="Haken">${E(p[3])}</td><td data-label="Einsatz">${E(p[4])}</td></tr>`).join("") || `<tr><td colspan="5">Kein Muster gefunden.</td></tr>`;
+    $("#atBody").innerHTML = list.map(p => `<tr><td data-label="Muster"><b>${E(p[0])}</b>${p[6] ? ` <button type="button" class="pill" data-rec="${p[6]}">Rezept</button>` : ""}${p[7] ? ` <button type="button" class="pill" data-bfly="${p[7]}">Im Baukasten</button>` : ""}</td><td data-label="Typ">${E(p[1])}</td><td data-label="Imitiert">${E(p[2])}${p[5].length ? `<div class="pillrow">${p[5].map(pill).join("")}</div>` : ""}</td><td data-label="Haken">${E(p[3])}</td><td data-label="Einsatz">${E(p[4])}</td></tr>`).join("") || `<tr><td colspan="5">Kein Muster gefunden.</td></tr>`;
   }
   $("#tab-atlas").innerHTML = `<div class="page-head"><h2>Fliegenmuster-Atlas</h2><p>Bewährte Muster mit Typ, Imitation, Hakengröße und Einsatzzeit. Zu den markierten Mustern gibt es ein Binderezept.</p></div>
     <div class="filterbar"><div class="fb-row"><label class="sr" for="atQ">Muster suchen</label><input type="search" id="atQ" placeholder="Muster, Insekt oder Einsatz suchen …"></div><div class="fb-row pillrow" id="atTypes"></div></div>
@@ -130,6 +130,28 @@ const PREY = [
   $("#atQ").addEventListener("input", e => { aq = e.target.value; drawAtlas(); });
   $("#atTypes").addEventListener("click", e => { const b = e.target.closest("[data-at]"); if (b) { at = b.dataset.at; drawAtlas(); } });
   openDelegate($("#tab-atlas")); drawAtlas();
+  $("#tab-atlas").addEventListener("click", e => { const b = e.target.closest("[data-bfly]"); if (b) openBuilder(b.dataset.bfly); });
+
+  /* ---------- Fliegen-Baukasten (eingebettet) ---------- */
+  let bframe = null;
+  function loadBuilder(fly) {
+    const host = $("#tab-builder");
+    if (!host.dataset.ready) {
+      host.dataset.ready = "1";
+      if (location.protocol === "file:") {
+        host.innerHTML = `<div class="page-head"><h2>Fliegen bauen</h2><p>Der Baukasten braucht die Web-Version der Seite und läuft nicht aus der Einzeldatei. Öffne die Seite im Browser über ihre Internetadresse.</p></div>`;
+        return;
+      }
+      host.innerHTML = `<div class="page-head"><h2>Fliegen bauen</h2><p>Setze eine Fliege Komponente für Komponente zusammen: Material, Farbe, Größe, Beschwerung, mit 2D- und 3D-Vorschau, Bindeanleitung und Einkaufsliste. Über 100 Muster zum Anpassen. Der Baukasten läuft auch offline, sobald du die Seite gespeichert hast.</p></div>
+        <div class="bframe-wrap"><iframe id="bframe" class="bframe" title="Fliegen-Baukasten" src="builder/index.html?embed=1${fly ? "&fly=" + encodeURIComponent(fly) : ""}"></iframe></div>`;
+      bframe = $("#bframe"); return;
+    }
+    if (fly && bframe) bframe.contentWindow.postMessage({type: "flyento:open", q: fly}, location.origin);
+  }
+  function openBuilder(fly) { const first = !$("#tab-builder").dataset.ready; showTab("builder"); if (!first) loadBuilder(fly); else if (fly) { $("#bframe") && $("#bframe").remove(); $("#tab-builder").dataset.ready = ""; loadBuilder(fly); } }
+  const prevOnTab = window.onTab;
+  window.onTab = id => { if (prevOnTab) prevOnTab(id); if (id === "builder") loadBuilder(); };
+  if (location.hash === "#builder") loadBuilder();   /* direkter Aufruf über die Adresse */
 
   /* ---------- Probe & Wasserqualität ---------- */
   const tb = (cols, rows) => `<div class="cal-wrap"><table class="cmp"><thead><tr>${cols.map(c => `<th>${E(c)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${E(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
