@@ -1,0 +1,2655 @@
+[
+ {
+  "id": "insekten",
+  "label": {
+   "de": "Insektenkunde",
+   "en": "Entomology"
+  },
+  "nodes": [
+   {
+    "id": "insekten/mayfly",
+    "num": "01",
+    "label": {
+     "de": "Eintagsfliegen",
+     "en": "Mayflies"
+    },
+    "svgId": "mayfly",
+    "sections": [
+     {
+      "heading": {
+       "de": "Erkennungsmerkmale",
+       "en": "Recognition"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Flügelhaltung",
+         "en": "Wing posture"
+        },
+        "text": {
+         "de": "In Ruhe steil aufrecht wie ein Segel — können nicht flach gelegt werden. Vorderflügel viel größer als Hinterflügel.",
+         "en": "At rest held upright like a sail — cannot be folded flat. Forewings much larger than hindwings."
+        }
+       },
+       {
+        "term": {
+         "de": "Schwanzfäden",
+         "en": "Tails (cerci)"
+        },
+        "text": {
+         "de": "2–3 extrem lange, feine Fäden (Cerci) am Körperende. Hinterleib schlank, oft nach oben gebogen.",
+         "en": "2–3 extremely long, slender filaments (cerci) at the abdomen tip. Abdomen slender, often upward-curved."
+        }
+       },
+       {
+        "term": {
+         "de": "Flügelvenation",
+         "en": "Wing venation"
+        },
+        "text": {
+         "de": "Dreieckiges Vorderflügel-Geäder, klar sichtbar. Körperfarbe: Oliv, Gelb, Braun, Grau je nach Art.",
+         "en": "Triangular forewing venation, clearly visible. Body colour: olive, yellow, brown, grey depending on species."
+        }
+       }
+      ]
+     },
+     {
+      "heading": {
+       "de": "Lebenszyklus",
+       "en": "Life cycle"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Stadien",
+         "en": "Stages"
+        },
+        "text": {
+         "de": "Ei → Nymphe (1–3 Jahre!) → Dun (Subimago) → Spinner (Imago). Einziges Insekt mit zwei Flügelstadien.",
+         "en": "Egg → Nymph (1–3 years!) → Dun (subimago) → Spinner (imago). Only insect with two winged stages."
+        }
+       },
+       {
+        "term": {
+         "de": "Schlupf",
+         "en": "Hatch"
+        },
+        "text": {
+         "de": "Nymphe steigt auf, die Dun bricht aus der Hülle und verweilt kurz flugunfähig im Oberflächenfilm — idealer Moment für Fische.",
+         "en": "Nymph ascends, dun emerges from shuck and drifts briefly unable to fly in surface film — ideal moment for fish."
+        }
+       },
+       {
+        "term": {
+         "de": "Spinner-Fall",
+         "en": "Spinner fall"
+        },
+        "text": {
+         "de": "Nach dem Paarungsflug fallen die Spinner (Imagines) tot mit ausgebreiteten Flügeln auf die Oberfläche (Spent Spinner).",
+         "en": "After mating flight, spinners (imagines) fall dead with wings spread on the surface (spent spinner)."
+        }
+       }
+      ]
+     },
+     {
+      "heading": {
+       "de": "Wichtige Arten & Muster",
+       "en": "Key species & patterns"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Baetis (BWO, Olive)",
+         "en": "Baetis (BWO)"
+        },
+        "text": {
+         "de": "#16–22, blaugrau-oliv. Ganzjährig, besonders Herbst/Winter. Pheasant Tail Nymphe, CDC BWO, Sparkle Dun.",
+         "en": "#16–22, blue-grey-olive. Year-round, especially autumn/winter. Pheasant Tail Nymph, CDC BWO, Sparkle Dun."
+        }
+       },
+       {
+        "term": {
+         "de": "Ephemera danica (Maifliege)",
+         "en": "Ephemera danica (Mayfly)"
+        },
+        "text": {
+         "de": "#8–10, creme-braun. Großer Schlupf Mai–Jun. Green Drake Nymphe, Comparadun, Extended Body Mayfly.",
+         "en": "#8–10, cream-brown. Major hatch May–Jun. Green Drake Nymph, Comparadun, Extended Body Mayfly."
+        }
+       },
+       {
+        "term": {
+         "de": "Rhithrogena (March Brown)",
+         "en": "Rhithrogena (March Brown)"
+        },
+        "text": {
+         "de": "#12–14, braun-rotbraun. Frühjahr in Gebirgsbächen. March Brown Nymphe, Wet Fly, Flymph.",
+         "en": "#12–14, brown-reddish. Spring in hill streams. March Brown Nymph, Wet Fly, Flymph."
+        }
+       },
+       {
+        "term": {
+         "de": "Top-Muster",
+         "en": "Top patterns"
+        },
+        "text": {
+         "de": "Nymphen: Pheasant Tail, Hare's Ear. Trocken: Adams, BWO, CDC Dun, Spinner.",
+         "en": "Nymphs: Pheasant Tail, Hare's Ear. Dry: Adams, BWO, CDC Dun, Spinner."
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "insekten/caddis",
+    "num": "02",
+    "label": {
+     "de": "Köcherfliegen",
+     "en": "Caddis"
+    },
+    "svgId": "caddis",
+    "sections": [
+     {
+      "heading": {
+       "de": "Erkennungsmerkmale",
+       "en": "Recognition"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Flügelhaltung",
+         "en": "Wing posture"
+        },
+        "text": {
+         "de": "In Ruhe dach- bzw. zeltförmig über dem Hinterleib gefaltet (kein flacher Tisch wie Eintagsfliegen).",
+         "en": "At rest folded tent-like or roof-like over the abdomen (not flat like mayflies)."
+        }
+       },
+       {
+        "term": {
+         "de": "Fühler & Flügel",
+         "en": "Antennae & wings"
+        },
+        "text": {
+         "de": "KEINE Schwanzfäden. Sehr lange, nach vorn gestreckte Fühler. Behaarte Flügel (kein Geäder-Muster).",
+         "en": "NO tails (cerci). Very long, forward-pointing antennae. Hairy wings (no clear venation pattern)."
+        }
+       },
+       {
+        "term": {
+         "de": "Körper",
+         "en": "Body"
+        },
+        "text": {
+         "de": "Schlanker, zylindrischer Körper. Behaarte Augen. Gesamtgröße #8–#22.",
+         "en": "Slender, cylindrical body. Hairy eyes. Overall size #8–#22."
+        }
+       }
+      ]
+     },
+     {
+      "heading": {
+       "de": "Lebenszyklus & Verhalten",
+       "en": "Life cycle & behaviour"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Larve & Köcher",
+         "en": "Larva & case"
+        },
+        "text": {
+         "de": "Larven bauen Köcher (Gehäuse) aus Sand, Steinchen, Pflanzenmaterial. Hydropsychidae bauen Netze statt Köcher.",
+         "en": "Larvae build portable cases from sand, pebbles, plant material. Hydropsychidae spin nets instead."
+        }
+       },
+       {
+        "term": {
+         "de": "Puppe",
+         "en": "Pupa"
+        },
+        "text": {
+         "de": "Puppe schneidet Köcher auf, schwimmt zur Oberfläche. Oft in der Puppenphase gefressen — Sparkle Pupa imitiert das.",
+         "en": "Pupa cuts open case, swims to surface. Often taken in pupal stage — Sparkle Pupa imitates this."
+        }
+       },
+       {
+        "term": {
+         "de": "Adulte",
+         "en": "Adults"
+        },
+        "text": {
+         "de": "Adulte skattern aktiv über Wasser und legen Eier ab. Aggressive Bisse auf skatternde Trockenfliegen.",
+         "en": "Adults skitter actively over water and lay eggs. Aggressive takes on skating dry flies."
+        }
+       }
+      ]
+     },
+     {
+      "heading": {
+       "de": "Muster",
+       "en": "Patterns"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Larven/Puppen",
+         "en": "Larvae/Pupae"
+        },
+        "text": {
+         "de": "Peeping Caddis, Hydropsyche, LaFontaine Sparkle Pupa, Deep Sparkle Pupa, Green Rock Worm.",
+         "en": "Peeping Caddis, Hydropsyche, LaFontaine Sparkle Pupa, Deep Sparkle Pupa, Green Rock Worm."
+        }
+       },
+       {
+        "term": {
+         "de": "Trocken",
+         "en": "Dry"
+        },
+        "text": {
+         "de": "Elk Hair Caddis, Goddard Caddis, Deer Hair Sedge, Parachute Caddis, X-Caddis.",
+         "en": "Elk Hair Caddis, Goddard Caddis, Deer Hair Sedge, Parachute Caddis, X-Caddis."
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "insekten/stonefly",
+    "num": "03",
+    "label": {
+     "de": "Steinfliegen",
+     "en": "Stoneflies"
+    },
+    "svgId": "stonefly",
+    "sections": [
+     {
+      "heading": {
+       "de": "Erkennungsmerkmale",
+       "en": "Recognition"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Flügelhaltung",
+         "en": "Wing posture"
+        },
+        "text": {
+         "de": "Im Ruhezustand völlig flach und parallel auf dem Rücken — wie ein Hubschrauber-Rotor über dem Körper.",
+         "en": "At rest completely flat, parallel on the back — like helicopter blades over the body."
+        }
+       },
+       {
+        "term": {
+         "de": "Körper & Cerci",
+         "en": "Body & cerci"
+        },
+        "text": {
+         "de": "Breit, flach, robust gepanzert. Genau 2 kurze, dicke Cerci. Kräftige Fühler (V-Form).",
+         "en": "Broad, flat, robustly armoured. Exactly 2 short, thick cerci. Stout antennae (V-shape)."
+        }
+       },
+       {
+        "term": {
+         "de": "Wasserqualität",
+         "en": "Water quality"
+        },
+        "text": {
+         "de": "Indikator für eiskaltes, sauerstoffreiches Wasser. Fehlen = Wasserverschmutzung.",
+         "en": "Indicator of cold, oxygen-rich water. Absence = water pollution."
+        }
+       }
+      ]
+     },
+     {
+      "heading": {
+       "de": "Lebenszyklus",
+       "en": "Life cycle"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Kein Puppenstadium",
+         "en": "No pupal stage"
+        },
+        "text": {
+         "de": "Hemimetabole Entwicklung — kein freies Puppenstadium. Nymphen krabbeln zum Ufer und schlüpfen auf Steinen (Exuvien!)",
+         "en": "Hemimetabolous development — no free pupal stage. Nymphs crawl to shore and emerge on rocks (exuviae!)."
+        }
+       },
+       {
+        "term": {
+         "de": "Entwicklungszeit",
+         "en": "Development time"
+        },
+        "text": {
+         "de": "1–3 Jahre als Nymphe, je nach Art. Erwachsene leben nur wenige Wochen.",
+         "en": "1–3 years as nymph, depending on species. Adults live only a few weeks."
+        }
+       }
+      ]
+     },
+     {
+      "heading": {
+       "de": "Muster",
+       "en": "Patterns"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Schwere Nymphen",
+         "en": "Heavy nymphs"
+        },
+        "text": {
+         "de": "Pat's Rubber Legs, Kaufman's Stone, Prince Nymph, Girdle Bug — mit schwerem Tungsten-Bead.",
+         "en": "Pat's Rubber Legs, Kaufman's Stone, Prince Nymph, Girdle Bug — with heavy tungsten bead."
+        }
+       },
+       {
+        "term": {
+         "de": "Trocken",
+         "en": "Dry"
+        },
+        "text": {
+         "de": "Stimulator (gelb/orange), Golden Stone Adult, Sofa Pillow.",
+         "en": "Stimulator (yellow/orange), Golden Stone Adult, Sofa Pillow."
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "insekten/midge",
+    "num": "04",
+    "label": {
+     "de": "Mücken / Midges",
+     "en": "Midges"
+    },
+    "svgId": "midge",
+    "sections": [
+     {
+      "heading": {
+       "de": "Erkennungsmerkmale",
+       "en": "Recognition"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Flügelzahl",
+         "en": "Wing count"
+        },
+        "text": {
+         "de": "NUR 2 Flügel — Hinterflügel zu Halteren (Schwingkölbchen) verkümmert. Einzigartiges Diptera-Merkmal.",
+         "en": "ONLY 2 wings — hindwings reduced to halteres (balance organs). Unique Diptera trait."
+        }
+       },
+       {
+        "term": {
+         "de": "Größe & Form",
+         "en": "Size & shape"
+        },
+        "text": {
+         "de": "Meist winzig (#18–26). Keine Schwanzfäden. Männchen mit buschigen, gefiederten Fühlern. Bucklig wirkender Thorax.",
+         "en": "Usually tiny (#18–26). No tails. Males with bushy, feathered antennae. Humped-looking thorax."
+        }
+       }
+      ]
+     },
+     {
+      "heading": {
+       "de": "Verhalten",
+       "en": "Behaviour"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Schlupf",
+         "en": "Hatch"
+        },
+        "text": {
+         "de": "Massenphänomen — schlüpfen selbst im Winter bei 2°C. Puppe hängt oft stundenlang regungslos im Oberflächenfilm.",
+         "en": "Mass phenomenon — hatch even in winter at 2°C. Pupa hangs motionless in surface film for hours."
+        }
+       },
+       {
+        "term": {
+         "de": "Bedeutung",
+         "en": "Importance"
+        },
+        "text": {
+         "de": "Bei Stillwasser und Tailwaters oft die wichtigste Nahrungsquelle. Besonders in klaren Seen.",
+         "en": "In stillwater and tailwaters often the most important food source. Especially in clear lakes."
+        }
+       }
+      ]
+     },
+     {
+      "heading": {
+       "de": "Muster",
+       "en": "Patterns"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Larven/Puppen",
+         "en": "Larvae/Pupae"
+        },
+        "text": {
+         "de": "Zebra Midge, Bloodworm, Brassie, WD-40, Disco Midge.",
+         "en": "Zebra Midge, Bloodworm, Brassie, WD-40, Disco Midge."
+        }
+       },
+       {
+        "term": {
+         "de": "Trocken",
+         "en": "Dry"
+        },
+        "text": {
+         "de": "Griffith's Gnat, Shipman's Buzzer, Black Gnat, Renegade.",
+         "en": "Griffith's Gnat, Shipman's Buzzer, Black Gnat, Renegade."
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "insekten/emerger",
+    "num": "15",
+    "label": {
+     "de": "Emerger",
+     "en": "Emergers"
+    },
+    "svgId": "",
+    "sections": [
+     {
+      "heading": {
+       "de": "Was ist ein Emerger?",
+       "en": "What is an Emerger?"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Definition",
+         "en": "Definition"
+        },
+        "text": {
+         "de": "Ein Emerger ist ein Insekt im Schlupfmoment — halb im Wasser, halb in der Luft. Der alte Schuck klebt noch am Hinterleib.",
+         "en": "An emerger is an insect in the act of hatching — half in water, half in air. The old shuck still clings to the abdomen."
+        }
+       },
+       {
+        "term": {
+         "de": "Warum so wichtig?",
+         "en": "Why so important?"
+        },
+        "text": {
+         "de": "Fische fressen selektiv Emerger — das Insekt ist verwundbar, langsam und im Oberflächenfilm gefangen.",
+         "en": "Fish feed selectively on emergers — the insect is vulnerable, slow and trapped in the surface film."
+        }
+       },
+       {
+        "term": {
+         "de": "Schlupffilm",
+         "en": "Surface film"
+        },
+        "text": {
+         "de": "Der Oberflächenfilm ist eine physikalische Barriere. Insekten brauchen Sekunden zum Durchbrechen — diese Zeit nutzen Fische.",
+         "en": "The surface film is a physical barrier. Insects need seconds to break through — fish exploit this critical time."
+        }
+       }
+      ]
+     },
+     {
+      "heading": {
+       "de": "Klassische Emerger-Muster",
+       "en": "Classic emerger patterns"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Klinkhammer",
+         "en": "Klinkhammer"
+        },
+        "text": {
+         "de": "Parachute-Post als Schwimmanker; Körper und Thorax hängen tief im Film. Einer der effektivsten Emerger weltweit.",
+         "en": "Parachute post as float anchor; body and thorax hang deep in the surface film. One of the most effective emergers worldwide."
+        }
+       },
+       {
+        "term": {
+         "de": "CDC Emerger",
+         "en": "CDC Emerger"
+        },
+        "text": {
+         "de": "CDC-Faser als Flügel- und Schuck-Imitat. Schwimmt tief und kaum verdreht — täuscht selektive Fische.",
+         "en": "CDC fibre as wing and shuck imitation. Floats low, barely distorted — deceives selective fish."
+        }
+       },
+       {
+        "term": {
+         "de": "Sparkle Dun",
+         "en": "Sparkle Dun"
+        },
+        "text": {
+         "de": "Antron-Yarn imitiert den alten Schuck. Kein Flügel nötig — das Glitzern des Antron reicht für selektive Forellen.",
+         "en": "Antron-Yarn imitates the old shuck. No wing needed — the sparkle of the Antron suffices for selective trout."
+        }
+       },
+       {
+        "term": {
+         "de": "RS2",
+         "en": "RS2"
+        },
+        "text": {
+         "de": "Dünner Quill-Körper mit kurzen CDC-Flügeln. Extrem effektiv für Midges und BWO in Hakengröße 18–24.",
+         "en": "Slim quill body with short CDC wings. Extremely effective for midges and BWO on hook sizes 18–24."
+        }
+       }
+      ]
+     },
+     {
+      "heading": {
+       "de": "Schuck-Materialien",
+       "en": "Shuck materials"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Materialien",
+         "en": "Materials"
+        },
+        "text": {
+         "de": "Antron, Z-Lon, Sparkle Yarn, Zelon — transparent, glitzernd, bleibt im Oberflächenfilm haften.",
+         "en": "Antron, Z-Lon, Sparkle Yarn, Zelon — transparent, sparkly, adheres in the surface film."
+        }
+       },
+       {
+        "term": {
+         "de": "Farbe",
+         "en": "Colour"
+        },
+        "text": {
+         "de": "Schuck meist etwas dunkler als der fertige Körper. Braun, Oliv, Bernstein — am Bogenpunkt anbinden.",
+         "en": "Shuck usually slightly darker than the finished body. Brown, olive, amber — tie in at the bend."
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "anatomie",
+  "label": {
+   "de": "Anatomie",
+   "en": "Anatomy"
+  },
+  "nodes": [
+   {
+    "id": "anatomie/parts",
+    "num": "05",
+    "label": {
+     "de": "Bauteile",
+     "en": "Components"
+    },
+    "svgId": "fly_anatomy",
+    "sections": [
+     {
+      "heading": {
+       "de": "Bauteile von hinten nach vorne",
+       "en": "Components back to front"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Tag / Butt",
+         "en": "Tag / butt"
+        },
+        "text": {
+         "de": "Schmaler Glanzring am Bogen (oft Tinsel) als Startpunkt; Butt = abgesetzter, oft andersfarbiger Körperanfang.",
+         "en": "Small bright ring at the bend (often tinsel) as starting point; butt = separate, often different-coloured body start."
+        }
+       },
+       {
+        "term": {
+         "de": "Schwanz (tail)",
+         "en": "Tail"
+        },
+        "text": {
+         "de": "Stabilisiert die Silhouette; Länge & Steifheit imitieren Cerci. Länge ≈ Schenkellänge bei Trocken, kürzer bei Nymphe.",
+         "en": "Stabilises the silhouette; length & stiffness imitate cerci. Length ≈ shank length for dry, shorter for nymph."
+        }
+       },
+       {
+        "term": {
+         "de": "Körper & Rippung",
+         "en": "Body & rib"
+        },
+        "text": {
+         "de": "Abdomen = Hauptmasse über dem Schenkel (Dubbing, Floss, Quill, Herl). Rippung spiralig, meist gegenläufig (counter-wrap).",
+         "en": "Abdomen = main bulk over shank (dubbing, floss, quill, herl). Rib spiralled, usually counter-direction (counter-wrap)."
+        }
+       },
+       {
+        "term": {
+         "de": "Thorax & Wing Case",
+         "en": "Thorax & wing case"
+        },
+        "text": {
+         "de": "Verdickter vorderer Körper, trägt Beine/Flügel. Wing Case = Rückendecke über dem Thorax (nur Nymphe).",
+         "en": "Enlarged front body, carries legs/wings. Wing case = dorsal cover over thorax (nymphs only)."
+        }
+       },
+       {
+        "term": {
+         "de": "Hechel & Kopf",
+         "en": "Hackle & head"
+        },
+        "text": {
+         "de": "Hechel = Beine & Auftrieb (radial/soft/palmered). Kopf = sauberer Fadenabschluss mit Whip Finish & Lack.",
+         "en": "Hackle = legs & flotation (radial/soft/palmered). Head = clean thread finish with whip finish & varnish."
+        }
+       }
+      ]
+     },
+     {
+      "heading": {
+       "de": "Baureihenfolge: hinten nach vorne",
+       "en": "Tying order: back to front"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Reihenfolge",
+         "en": "Sequence"
+        },
+        "text": {
+         "de": "Faden aufspulen → (Perle) → Schwanz → Rippung anbinden → Körper → Rippung wickeln → Thorax → Flügel → Hechel → Kopf.",
+         "en": "Thread on → (bead) → tail → tie in rib → body → wrap rib → thorax → wings → hackle → head."
+        }
+       },
+       {
+        "term": {
+         "de": "Warum hinten beginnen",
+         "en": "Why start at back"
+        },
+        "text": {
+         "de": "Jeder Schritt deckt die Bindestelle des vorigen ab → schlanker, sauberer Aufbau ohne sichtbare Übergänge.",
+         "en": "Each step covers the tie-in point of the previous → slim, clean build with no visible transitions."
+        }
+       },
+       {
+        "term": {
+         "de": "Kopf-Reserve",
+         "en": "Head space"
+        },
+        "text": {
+         "de": "Letzte 10–15 % des Schenkels frei lassen — nie bis ans Öhr binden. Kopf-Lack bringt Durability.",
+         "en": "Keep last 10–15 % of shank free — never tie to the eye. Head varnish adds durability."
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "anatomie/proportions",
+    "num": "06",
+    "label": {
+     "de": "Proportionen",
+     "en": "Proportions"
+    },
+    "svgId": "proportions",
+    "sections": [
+     {
+      "heading": {
+       "de": "Proportions-Faustregeln",
+       "en": "Proportion rules of thumb"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Hakenspalt = Einheit",
+         "en": "Hook gap = unit"
+        },
+        "text": {
+         "de": "Viele Maße richten sich nach dem Spalt (gap): Schwanz- & Hechellänge ≈ 1–2× Spalt.",
+         "en": "Many measurements relate to the gap: tail & hackle length ≈ 1–2× gap."
+        }
+       },
+       {
+        "term": {
+         "de": "Schwanz",
+         "en": "Tail"
+        },
+        "text": {
+         "de": "Trockenfliege ≈ Schenkellänge; Nymphe kürzer (½–1× Körperlänge); Streamer 1–1,5× Hakenlänge.",
+         "en": "Dry fly ≈ shank length; nymph shorter (½–1× body length); streamer 1–1.5× hook length."
+        }
+       },
+       {
+        "term": {
+         "de": "Hechel",
+         "en": "Hackle"
+        },
+        "text": {
+         "de": "Dry-Hackle-Faser ≈ 1,5–2× Hakenspalt; mit Hackle-Gauge prüfen. Nass/Soft Hackle etwas länger.",
+         "en": "Dry hackle fibre ≈ 1.5–2× hook gap; check with hackle gauge. Wet/soft hackle slightly longer."
+        }
+       },
+       {
+        "term": {
+         "de": "Körper",
+         "en": "Body"
+        },
+        "text": {
+         "de": "Körper vom Bogen bis ~¾ des Schenkels. Letzte 10–15 % für den Kopf frei lassen.",
+         "en": "Body from bend to ~¾ of shank. Last 10–15 % kept clear for head."
+        }
+       },
+       {
+        "term": {
+         "de": "Flügel",
+         "en": "Wings"
+        },
+        "text": {
+         "de": "Trockenfliege: Flügel ≈ Schenkellänge; Nymphe: Wing Case = Thoraxbreite.",
+         "en": "Dry fly: wings ≈ shank length; nymph: wing case = thorax width."
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "anatomie/types",
+    "num": "07",
+    "label": {
+     "de": "Anatomie nach Typ",
+     "en": "Anatomy by type"
+    },
+    "svgId": "fly_types",
+    "sections": [
+     {
+      "heading": {
+       "de": "Trocken-, Nass-, Nymphen- und Streamer-Aufbau",
+       "en": "Dry, wet, nymph and streamer construction"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Trockenfliege",
+         "en": "Dry fly"
+        },
+        "text": {
+         "de": "Schwanz + schlanker Körper + aufrechter Flügel + steife Hechel → sitzt hoch auf der Oberfläche. Wenig Gewicht.",
+         "en": "Tail + slim body + upright wing + stiff hackle → sits high on surface. Minimal weight."
+        }
+       },
+       {
+        "term": {
+         "de": "Nymphe",
+         "en": "Nymph"
+        },
+        "text": {
+         "de": "Schwanz + Körper + Rippung + Thorax + Wing Case + Beine; oft Bead Head für schnelles Sinken.",
+         "en": "Tail + body + rib + thorax + wing case + legs; often bead head for fast sink."
+        }
+       },
+       {
+        "term": {
+         "de": "Nassfliege / Soft Hackle",
+         "en": "Wet fly / soft hackle"
+        },
+        "text": {
+         "de": "Schlanker Körper + weiche, zurückgestrichene Hechel → sinkt gleichmäßig & pulsiert im Strom.",
+         "en": "Slim body + soft swept-back hackle → sinks evenly & pulses in the current."
+        }
+       },
+       {
+        "term": {
+         "de": "Streamer",
+         "en": "Streamer"
+        },
+        "text": {
+         "de": "Langer Marabou-/Bucktail-Schwanz + Körper + palmered Hechel + Cone/Dumbbell Kopf → imitiert Kleinfische.",
+         "en": "Long marabou/bucktail tail + body + palmered hackle + cone/dumbbell head → imitates small fish."
+        }
+       },
+       {
+        "term": {
+         "de": "Emerger",
+         "en": "Emerger"
+        },
+        "text": {
+         "de": "Halb im Film hängend: Schuck + teilweise Körper + Parachute oder CDC-Flügel. Kritischste Phase.",
+         "en": "Half-submerged in film: shuck + partial body + parachute or CDC wing. Most critical stage."
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "haken",
+  "label": {
+   "de": "Haken",
+   "en": "Hooks"
+  },
+  "nodes": [
+   {
+    "id": "haken/anatomy",
+    "num": "08",
+    "label": {
+     "de": "Haken-Anatomie",
+     "en": "Hook anatomy"
+    },
+    "svgId": "hook_anatomy",
+    "sections": [
+     {
+      "heading": {
+       "de": "Bauteile des Hakens",
+       "en": "Hook components"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Öhr (eye)",
+         "en": "Eye"
+        },
+        "text": {
+         "de": "Up-Eye (schafft Abstand zur Fliege), Down-Eye (klassisch), Straight-Eye (Streamer, Tube), Looped-Eye (nass).",
+         "en": "Up-eye (lifts fly off tippet), down-eye (classic), straight-eye (streamer, tube), looped-eye (wet)."
+        }
+       },
+       {
+        "term": {
+         "de": "Schenkel (shank)",
+         "en": "Shank"
+        },
+        "text": {
+         "de": "Baufläche der Fliege. Länge in X long/short angegeben (2XL = 2 Größen länger). Gerade oder gebogen.",
+         "en": "Tying area of the fly. Length given in X long/short (2XL = 2 sizes longer). Straight or curved."
+        }
+       },
+       {
+        "term": {
+         "de": "Bogen (bend)",
+         "en": "Bend"
+        },
+        "text": {
+         "de": "Sproat, Limerick, Sneck, Model Perfect, Round — jede Form hat eigene Hakel-Charakteristik.",
+         "en": "Sproat, Limerick, Sneck, Model Perfect, Round — each shape has different hooking characteristics."
+        }
+       },
+       {
+        "term": {
+         "de": "Spitze & Widerhaken",
+         "en": "Point & barb"
+        },
+        "text": {
+         "de": "Gerade / Beak / Spear-Spitze. Barbless oder Mikro-Widerhaken = schonendes Lösen ohne Zangenspuren.",
+         "en": "Straight / beak / spear point. Barbless or micro-barb = gentle unhooking without plier marks."
+        }
+       },
+       {
+        "term": {
+         "de": "Spalt (gap)",
+         "en": "Gap"
+        },
+        "text": {
+         "de": "Abstand Schenkel–Spitze. Bestimmt die nominelle Hakengröße.",
+         "en": "Distance shank–point. Determines the nominal hook size."
+        }
+       }
+      ]
+     },
+     {
+      "heading": {
+       "de": "Drahtstärke & Sonderformen",
+       "en": "Wire gauge & special shapes"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Drahtstärke",
+         "en": "Wire gauge"
+        },
+        "text": {
+         "de": "\"X fine/heavy\" — fein für Trocken (Auftrieb), schwer für Nass/Streamer (Sinkrate & Festigkeit).",
+         "en": "\"X fine/heavy\" — fine for dry (flotation), heavy for wet/streamer (sink rate & strength)."
+        }
+       },
+       {
+        "term": {
+         "de": "Curved / Klinkhammer",
+         "en": "Curved / Klinkhammer"
+        },
+        "text": {
+         "de": "Gebogener Schenkel für Nymphen/Emerger; Klinkhammer-Haken: Bogen nach oben, Öhr nach oben.",
+         "en": "Curved shank for nymphs/emergers; Klinkhammer hook: bend up, eye up."
+        }
+       },
+       {
+        "term": {
+         "de": "Jig-Haken",
+         "en": "Jig hook"
+        },
+        "text": {
+         "de": "90°-gebogenes Öhr + slotted bead = kopflastig, Spitze oben → hakt selten den Grund.",
+         "en": "90°-bent eye + slotted bead = head-heavy, point up → rarely snags the bottom."
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "haken/sizes",
+    "num": "09",
+    "label": {
+     "de": "Größensystem",
+     "en": "Hook sizes"
+    },
+    "svgId": "hook_sizes",
+    "sections": [
+     {
+      "heading": {
+       "de": "Das Hakengrößen-System",
+       "en": "The hook sizing system"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Grundregel",
+         "en": "Basic rule"
+        },
+        "text": {
+         "de": "Je größer die Zahl, desto kleiner der Haken. #2 ist groß, #28 ist winzig. Meist gerade Zahlen.",
+         "en": "The larger the number, the smaller the hook. #2 is large, #28 is tiny. Usually even numbers."
+        }
+       },
+       {
+        "term": {
+         "de": "Aught-System (/0)",
+         "en": "Aught system (/0)"
+        },
+        "text": {
+         "de": "Über #1 hinaus wachsend: 1/0, 2/0, 3/0 ... — für Streamer, Hecht & Salzwasser.",
+         "en": "Grows beyond #1: 1/0, 2/0, 3/0 ... — for streamers, pike & saltwater."
+        }
+       },
+       {
+        "term": {
+         "de": "X-Long/Short",
+         "en": "X-long/short"
+        },
+        "text": {
+         "de": "Ändert die Schenkellänge bei gleichem Spalt. 2XL = 2 Größen länger. Für Streamer-Körper.",
+         "en": "Changes shank length with same gap. 2XL = 2 sizes longer. For streamer bodies."
+        }
+       },
+       {
+        "term": {
+         "de": "Marken-Unterschiede",
+         "en": "Brand differences"
+        },
+        "text": {
+         "de": "Größen variieren je Marke (TMC/Daiichi/Hanák/Mustad). Immer im Laden testen oder Muster vergleichen.",
+         "en": "Sizes vary by brand (TMC/Daiichi/Hanák/Mustad). Always test in-store or compare to reference flies."
+        }
+       }
+      ]
+     },
+     {
+      "heading": {
+       "de": "Modelle nach Fliegentyp",
+       "en": "Models by fly type"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Trocken",
+         "en": "Dry"
+        },
+        "text": {
+         "de": "Standard bis 1X-fine, gerade, Down-Eye. TMC 100, Daiichi 1170, Hanák 130.",
+         "en": "Standard to 1X-fine, straight, down-eye. TMC 100, Daiichi 1170, Hanák 130."
+        }
+       },
+       {
+        "term": {
+         "de": "Nymphe",
+         "en": "Nymph"
+        },
+        "text": {
+         "de": "Curved oder 1–2XH (heavy); oft Jig + Slotted Bead. TMC 2457, Hanák 230 BL, Daiichi 1120.",
+         "en": "Curved or 1–2XH (heavy); often jig + slotted bead. TMC 2457, Hanák 230 BL, Daiichi 1120."
+        }
+       },
+       {
+        "term": {
+         "de": "Streamer",
+         "en": "Streamer"
+        },
+        "text": {
+         "de": "3XL–6XL Langschenkel oder Tubes/Shanks + Stinger-Haken. TMC 5263, Daiichi 2220.",
+         "en": "3XL–6XL long shank or tubes/shanks + stinger hook. TMC 5263, Daiichi 2220."
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "material",
+  "label": {
+   "de": "Materialien",
+   "en": "Materials"
+  },
+  "nodes": [
+   {
+    "id": "material/thread",
+    "num": "10",
+    "label": {
+     "de": "Bindefaden",
+     "en": "Thread"
+    },
+    "svgId": "",
+    "sections": [
+     {
+      "heading": {
+       "de": "Denier vs. Aught",
+       "en": "Denier vs Aught"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Messung",
+         "en": "Measurement"
+        },
+        "text": {
+         "de": "Aught (8/0, 6/0...) ist herstellerabhängig; Denier (g/9000 m) ist die einzige vergleichbare Größe weltweit.",
+         "en": "Aught (8/0, 6/0...) is brand-dependent; denier (g/9000 m) is the only universally comparable measure."
+        }
+       },
+       {
+        "term": {
+         "de": "GSP / Dyneema",
+         "en": "GSP / Dyneema"
+        },
+        "text": {
+         "de": "Max. Reißkraft pro Durchmesser, kaum Dehnung — schneidet Material, Knoten rutschen leichter. Für Saltwater-Muster.",
+         "en": "Max breaking strength per diameter, minimal stretch — cuts material, knots slip more easily. For saltwater patterns."
+        }
+       },
+       {
+        "term": {
+         "de": "Drall",
+         "en": "Twist"
+        },
+        "text": {
+         "de": "Bobbin gegen UZS → Faden flacht ab (breitere Wraps); im UZS → rund (mehr Schnittkraft). Wichtig für Schleifen.",
+         "en": "Bobbin counter-clockwise → thread flattens (wider wraps); clockwise → round (more cutting force). Important for loops."
+        }
+       },
+       {
+        "term": {
+         "de": "Technik",
+         "en": "Technique"
+        },
+        "text": {
+         "de": "An der Reißgrenze binden → kleinste Köpfe. Spule tief halten = mehr Hebel & Kontrolle.",
+         "en": "Tie at breaking point → smallest heads. Hold bobbin low = more leverage & control."
+        }
+       }
+      ]
+     },
+     {
+      "isTable": true,
+      "heading": {
+       "de": "Aught ↔ Denier Umrechnung",
+       "en": "Aught ↔ Denier conversion"
+      },
+      "cols": [
+       {
+        "de": "Aught",
+        "en": "Aught"
+       },
+       {
+        "de": "Denier",
+        "en": "Denier"
+       },
+       {
+        "de": "Hakengröße",
+        "en": "Hook size"
+       },
+       {
+        "de": "Einsatz",
+        "en": "Use"
+       }
+      ],
+      "rows": [
+       [
+        "3/0",
+        "~280",
+        "#1/0–4",
+        {
+         "de": "Streamer, Hecht",
+         "en": "Streamer, pike"
+        }
+       ],
+       [
+        "6/0",
+        "~140",
+        "#6–12",
+        {
+         "de": "Nymphen, Nass, Streamer",
+         "en": "Nymphs, wet, streamer"
+        }
+       ],
+       [
+        "8/0",
+        "~70",
+        "#12–18",
+        {
+         "de": "Universal: Trocken & Nymphe",
+         "en": "Universal: dry & nymph"
+        }
+       ],
+       [
+        "10/0",
+        "~50",
+        "#16–20",
+        {
+         "de": "Kleine Trockenfliegen",
+         "en": "Small dry flies"
+        }
+       ],
+       [
+        "14/0",
+        "~30",
+        "#18–24",
+        {
+         "de": "Midges, Tricos, Mikro",
+         "en": "Midges, Tricos, micro"
+        }
+       ],
+       [
+        "16/0",
+        "~18",
+        "#22–28",
+        {
+         "de": "Kleinste Muster",
+         "en": "Smallest patterns"
+        }
+       ]
+      ]
+     }
+    ]
+   },
+   {
+    "id": "material/hackle",
+    "num": "11",
+    "label": {
+     "de": "Federn & Hecheln",
+     "en": "Feathers & Hackle"
+    },
+    "svgId": "hackle_anatomy",
+    "sections": [
+     {
+      "heading": {
+       "de": "Cape vs. Saddle",
+       "en": "Cape vs Saddle"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Cape (Hahnenkragen)",
+         "en": "Cape (cockerel neck)"
+        },
+        "text": {
+         "de": "Großes Größenspektrum inkl. #20–28, 1 Feder/Fliege. Für Trockenfliegen mit exakten Proportionen.",
+         "en": "Wide size range incl. #20–28, 1 feather/fly. For dry flies with precise proportions."
+        }
+       },
+       {
+        "term": {
+         "de": "Saddle (Hahnenrücken)",
+         "en": "Saddle (cockerel back)"
+        },
+        "text": {
+         "de": "Sehr lange Federn, mehrere Fliegen/Feder. Schmälere Barben. Ideal für Palmering.",
+         "en": "Very long feathers, several flies/feather. Narrower barbs. Ideal for palmering."
+        }
+       },
+       {
+        "term": {
+         "de": "Trockenhechel",
+         "en": "Dry hackle"
+        },
+        "text": {
+         "de": "Glänzend, steif, hohe Barb-Dichte. Trägt die Fliege auf der Oberfläche.",
+         "en": "Glossy, stiff, high barb density. Supports the fly on the surface."
+        }
+       },
+       {
+        "term": {
+         "de": "Henne/CDC (nass)",
+         "en": "Hen/CDC (wet)"
+        },
+        "text": {
+         "de": "Weich/webbig → Soft Hackle, Beine, Auftrieb durch CDC-Öl. Pulsiert im Strom.",
+         "en": "Soft/webby → soft hackle, legs, flotation via CDC oil. Pulses in current."
+        }
+       }
+      ]
+     },
+     {
+      "heading": {
+       "de": "Spezialfedern",
+       "en": "Special feathers"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Coq de Leon",
+         "en": "Coq de Leon"
+        },
+        "text": {
+         "de": "Extrem steife, gesprenkelte Fasern für Tails. Imitiert die Cerci der Eintagsfliege perfekt.",
+         "en": "Extremely stiff, speckled fibres for tails. Perfectly imitates mayfly cerci."
+        }
+       },
+       {
+        "term": {
+         "de": "Rebhuhn (Partridge)",
+         "en": "Partridge"
+        },
+        "text": {
+         "de": "Weiche, braun-gefleckte Soft-Hackle-Beine. Klassisch für Spider-Nass-Muster.",
+         "en": "Soft, brown-spotted soft hackle legs. Classic for spider wet patterns."
+        }
+       },
+       {
+        "term": {
+         "de": "Peacock Herl",
+         "en": "Peacock herl"
+        },
+        "text": {
+         "de": "Irisierender Quill-Body. Zerbrechlich — mit Gegendraht oder Faden sichern.",
+         "en": "Iridescent quill body. Fragile — secure with counter-wire or thread."
+        }
+       },
+       {
+        "term": {
+         "de": "Biots",
+         "en": "Biots"
+        },
+        "text": {
+         "de": "Gefieder-Randhaare für segmentierte Körper (Biot Nymphe, Biots Tails).",
+         "en": "Primary feather edge fibres for segmented bodies (biot nymph, biot tails)."
+        }
+       },
+       {
+        "term": {
+         "de": "Grizzly & Dun",
+         "en": "Grizzly & Dun"
+        },
+        "text": {
+         "de": "Grizzly (schwarz-weiß gestreift, Adams) & Dun (graublau) sind die zwei wichtigsten Töne.",
+         "en": "Grizzly (black-white barred, Adams) & dun (grey-blue) are the two most important shades."
+        }
+       }
+      ]
+     },
+     {
+      "heading": {
+       "de": "Hechel-Stile",
+       "en": "Hackle styles"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Collar (Catskill)",
+         "en": "Collar (Catskill)"
+        },
+        "text": {
+         "de": "Mehrere Wraps am Hals → Fasern stehen radial ab, tragen die Trockenfliege auf Spitzen.",
+         "en": "Several wraps at head → fibres radiate outward, supporting dry fly on tips."
+        }
+       },
+       {
+        "term": {
+         "de": "Parachute",
+         "en": "Parachute"
+        },
+        "text": {
+         "de": "Horizontal um den Post gewickelt → liegt flach auf der Oberfläche, top Präsentation im Oberflächenfilm.",
+         "en": "Wound horizontally around post → lies flat on surface, excellent presentation in film."
+        }
+       },
+       {
+        "term": {
+         "de": "Palmering",
+         "en": "Palmering"
+        },
+        "text": {
+         "de": "Hechel spiralig über den Body gewickelt, mit Gegendraht/Rippe gesichert. Woolly Bugger, Stimulator.",
+         "en": "Hackle spiralled over body, secured with counter-rib. Woolly Bugger, Stimulator."
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "material/dubbing",
+    "num": "12",
+    "label": {
+     "de": "Dubbing & Körper",
+     "en": "Dubbing & Body"
+    },
+    "svgId": "dubbing",
+    "sections": [
+     {
+      "heading": {
+       "de": "Dubbing-Typen",
+       "en": "Dubbing types"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Granne vs. Unterwolle",
+         "en": "Guard hairs vs underfur"
+        },
+        "text": {
+         "de": "Spitze Grannen = buggy, raue Nymphen (Hare's Ear). Feine Unterwolle = dichte, glatte Trockenkörper.",
+         "en": "Guard hairs = buggy, rough nymphs (Hare's Ear). Fine underfur = dense, smooth dry fly bodies."
+        }
+       },
+       {
+        "term": {
+         "de": "Synthetik",
+         "en": "Synthetic"
+        },
+        "text": {
+         "de": "10–20 % UV/Antron für Reiz beimischen; SLF, Ice Dub für Flash-Effekt. Gleichmäßige Körper.",
+         "en": "Add 10–20 % UV/Antron for trigger; SLF, Ice Dub for flash effect. Even bodies."
+        }
+       },
+       {
+        "term": {
+         "de": "Auftrag-Techniken",
+         "en": "Application techniques"
+        },
+        "text": {
+         "de": "Touch/Direct (schlanke Bodies), Split-Thread/Dubbing Split (wenig Bulk, Perdigon-Stil), Dubbing-Loop (spikig, maximale Bewegung).",
+         "en": "Touch/direct (slim bodies), split-thread/dubbing split (low bulk, Perdigon-style), dubbing loop (spiky, maximum movement)."
+        }
+       }
+      ]
+     },
+     {
+      "heading": {
+       "de": "Weitere Körpermaterialien",
+       "en": "Other body materials"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Quill-Body",
+         "en": "Quill body"
+        },
+        "text": {
+         "de": "Gestrippte Pfauenquill oder Biot — sehr dünner, segmentierter Körper. Unbedingt mit UV-Harz versiegeln.",
+         "en": "Stripped peacock quill or biot — very slim, segmented body. Always seal with UV resin."
+        }
+       },
+       {
+        "term": {
+         "de": "Chenille",
+         "en": "Chenille"
+        },
+        "text": {
+         "de": "Von Micro bis Estaz. Schnell, robust, aber voluminös. Für Woolly Bugger, Streamer.",
+         "en": "From micro to Estaz. Fast, durable, but bulky. For Woolly Bugger, streamers."
+        }
+       },
+       {
+        "term": {
+         "de": "Floss & Tinsel",
+         "en": "Floss & tinsel"
+        },
+        "text": {
+         "de": "Floss = seidig-glatte Abdomen (classic wet). Tinsel (Flat/Oval) = Reflexion für Streamer-Körper.",
+         "en": "Floss = silky-smooth abdomen (classic wet). Tinsel (flat/oval) = reflection for streamer bodies."
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "material/hair",
+    "num": "13",
+    "label": {
+     "de": "Haare & Flügel",
+     "en": "Hair & Wings"
+    },
+    "svgId": "wing_styles",
+    "sections": [
+     {
+      "heading": {
+       "de": "Hohlhaar (schwimmt)",
+       "en": "Hollow hair (floats)"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Reh-Körperhaar (Deer Body)",
+         "en": "Deer body hair"
+        },
+        "text": {
+         "de": "Hohl, flärt 360° beim Binden und lässt sich spinnen (Muddler-Köpfe, Deer Hair Bugs). Sehr schwimmfähig.",
+         "en": "Hollow, flares 360° when tied and can be spun (Muddler heads, Deer Hair Bugs). Highly buoyant."
+        }
+       },
+       {
+        "term": {
+         "de": "Elk (Elch)",
+         "en": "Elk"
+        },
+        "text": {
+         "de": "Steifer als Reh, flärt weniger. Ideal für Caddis-Flügel (Elk Hair Caddis), Caddis-Körper.",
+         "en": "Stiffer than deer, less flare. Ideal for caddis wings (Elk Hair Caddis), caddis bodies."
+        }
+       },
+       {
+        "term": {
+         "de": "Coastal Deer",
+         "en": "Coastal deer"
+        },
+        "text": {
+         "de": "Feine, gerade Spitzen — sauberster Fächer-/Comparadun-Flügel. Weniger Fläre.",
+         "en": "Fine, straight tips — cleanest fan/Comparadun wing. Less flare."
+        }
+       }
+      ]
+     },
+     {
+      "heading": {
+       "de": "Gerade Haare (sinken)",
+       "en": "Straight hair (sinks)"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Bucktail",
+         "en": "Bucktail"
+        },
+        "text": {
+         "de": "Streamerflügel, sinkt. Wellen-/Pulsbewegung im Wasser. In allen Farben erhältlich.",
+         "en": "Streamer wing, sinks. Wave/pulse movement in water. Available in all colours."
+        }
+       },
+       {
+        "term": {
+         "de": "Calf Tail (Kalbsschwanz)",
+         "en": "Calf tail"
+        },
+        "text": {
+         "de": "Kraus/gewellt, sehr sichtbar — Wulff-Flügel, Trude. Schlecht für exakte Teilung.",
+         "en": "Crinkly/wavy, very visible — Wulff wings, Trude. Poor for precise division."
+        }
+       },
+       {
+        "term": {
+         "de": "Calf Body",
+         "en": "Calf body"
+        },
+        "text": {
+         "de": "Fein, gerade, wenig Bulk — saubere Comparadun-Posts, Spinner-Flügel.",
+         "en": "Fine, straight, low bulk — clean Comparadun posts, spinner wings."
+        }
+       }
+      ]
+     },
+     {
+      "heading": {
+       "de": "Flügelstellungen & Synthetik",
+       "en": "Wing positions & synthetic"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Positionen",
+         "en": "Positions"
+        },
+        "text": {
+         "de": "Upright/divided (Trocken), Spent (Spinner liegend), Down-wing (Caddis-Dach), Parachute-Post, Streamer.",
+         "en": "Upright/divided (dry), spent (spinner flat), down-wing (caddis roof), parachute post, streamer."
+        }
+       },
+       {
+        "term": {
+         "de": "Synthetik & Foam",
+         "en": "Synthetic & foam"
+        },
+        "text": {
+         "de": "Poly-Yarn/Antron/EP für Posts & Shuck; Foam (1–6 mm) für unsinkbare Terrestrials.",
+         "en": "Poly-Yarn/Antron/EP for posts & shuck; foam (1–6 mm) for unsinkable terrestrials."
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "material/flash",
+    "num": "14",
+    "label": {
+     "de": "Flash & Gewicht",
+     "en": "Flash & Weight"
+    },
+    "svgId": "",
+    "sections": [
+     {
+      "heading": {
+       "de": "Flash-Typen",
+       "en": "Flash types"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Flashabou",
+         "en": "Flashabou"
+        },
+        "text": {
+         "de": "Glatt, viel Reflexion, wenig Torsion. Schöne lange Fasern für Streamer-Schwänze.",
+         "en": "Smooth, high reflection, minimal twist. Beautiful long fibres for streamer tails."
+        }
+       },
+       {
+        "term": {
+         "de": "Krystal Flash",
+         "en": "Krystal Flash"
+        },
+        "text": {
+         "de": "Bricht Licht durch Torsion — funkelt anders als Flashabou. Sparsam dosieren: 2–4 Fasern reichen.",
+         "en": "Breaks light through twist — sparkles differently to Flashabou. Use sparingly: 2–4 fibres suffice."
+        }
+       },
+       {
+        "term": {
+         "de": "Mirage/Mylar",
+         "en": "Mirage/Mylar"
+        },
+        "text": {
+         "de": "Prismatisch, Regenbogeneffekt. Für Saltwater-Muster und Streamer-Rib.",
+         "en": "Prismatic, rainbow effect. For saltwater patterns and streamer ribs."
+        }
+       },
+       {
+        "term": {
+         "de": "Counter-Wrap",
+         "en": "Counter-wrap"
+        },
+        "text": {
+         "de": "Rippung gegenläufig zur palmered Hechel → fixiert sie bruchsicher. Bei Quill/Herl praktisch zwingend.",
+         "en": "Rib counter-direction to palmered hackle → locks it securely. Practically mandatory with quill/herl."
+        }
+       }
+      ]
+     },
+     {
+      "heading": {
+       "de": "Beschwerung",
+       "en": "Weight"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Tungsten",
+         "en": "Tungsten"
+        },
+        "text": {
+         "de": "~2× dichter als Messing → schnellster Sink. Schwarz/Gold/Kupfer/Silber. Slotted für Jig-Haken.",
+         "en": "~2× denser than brass → fastest sink. Black/gold/copper/silver. Slotted for jig hooks."
+        }
+       },
+       {
+        "term": {
+         "de": "Blei-Unterbau",
+         "en": "Lead underbody"
+        },
+        "text": {
+         "de": "Bleidraht spiralförmig als Körper-Unterbau. Bleifrei wo gesetzlich vorgeschrieben.",
+         "en": "Lead wire spiralled as body underbody. Lead-free where legally required."
+        }
+       },
+       {
+        "term": {
+         "de": "UV-Harz",
+         "en": "UV resin"
+        },
+        "text": {
+         "de": "Forellen sehen UV → bei Tiefe/Trübung einsetzen. In klarem flachen Wasser sparsam.",
+         "en": "Trout see UV → use in depth/turbidity. Use sparingly in clear shallow water."
+        }
+       }
+      ]
+     },
+     {
+      "isTable": true,
+      "heading": {
+       "de": "Bead-Sizing: Perle ↔ Haken",
+       "en": "Bead sizing: bead ↔ hook"
+      },
+      "cols": [
+       {
+        "de": "Hakengröße",
+        "en": "Hook size"
+       },
+       {
+        "de": "Perle Ø",
+        "en": "Bead Ø"
+       },
+       {
+        "de": "Einsatz",
+        "en": "Use"
+       }
+      ],
+      "rows": [
+       [
+        "#20–18",
+        "1,5–2,0 mm",
+        {
+         "de": "Midges, Micro-Nymphen",
+         "en": "Midges, micro nymphs"
+        }
+       ],
+       [
+        "#16",
+        "2,0–2,3 mm",
+        {
+         "de": "Kleine Nymphen",
+         "en": "Small nymphs"
+        }
+       ],
+       [
+        "#14",
+        "2,8 mm",
+        {
+         "de": "Standard-Nymphe",
+         "en": "Standard nymph"
+        }
+       ],
+       [
+        "#12",
+        "3,3 mm",
+        {
+         "de": "Mittlere Nymphe",
+         "en": "Medium nymph"
+        }
+       ],
+       [
+        "#10",
+        "3,8 mm",
+        {
+         "de": "Große Nymphe",
+         "en": "Large nymph"
+        }
+       ],
+       [
+        "#8–6",
+        "4,0–4,6 mm",
+        {
+         "de": "Streamer, Stonefly",
+         "en": "Streamer, stonefly"
+        }
+       ]
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "technik",
+  "label": {
+   "de": "Bindtechniken",
+   "en": "Tying Techniques"
+  },
+  "nodes": [
+   {
+    "id": "technik/thread",
+    "num": "16",
+    "label": {
+     "de": "Faden-Grundlagen",
+     "en": "Thread Fundamentals"
+    },
+    "svgId": "",
+    "sections": [
+     {
+      "heading": {
+       "de": "Fadenführung und Spannung",
+       "en": "Thread control and tension"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Bobbin-Haltung",
+         "en": "Bobbin hold"
+        },
+        "text": {
+         "de": "Bobbin tief halten für mehr Hebelkraft. Faden stets gespannt — lockere Wraps rotieren und bauen unerwünschten Bulk auf.",
+         "en": "Hold bobbin low for more leverage. Thread always under tension — loose wraps rotate and build unwanted bulk."
+        }
+       },
+       {
+        "term": {
+         "de": "Drallrichtung",
+         "en": "Twist direction"
+        },
+        "text": {
+         "de": "Bobbin gegen den Uhrzeigersinn: Faden flacht ab für breite Lagen. Im Uhrzeigersinn: Faden wird rund und schneidet besser.",
+         "en": "Rotate bobbin counter-clockwise: thread flattens for wide layers. Clockwise: thread rounds and cuts better."
+        }
+       },
+       {
+        "term": {
+         "de": "An der Reissgrenze",
+         "en": "At breaking point"
+        },
+        "text": {
+         "de": "An der Reissgrenze binden erzeugt die kleinsten Köpfe und sichersten Bindungen. Weniger Faden = mehr Kontrolle.",
+         "en": "Tying at breaking point creates the smallest heads and most secure bindings. Less thread = more control."
+        }
+       }
+      ]
+     },
+     {
+      "heading": {
+       "de": "Half-Hitch und Whip Finish",
+       "en": "Half-hitch and whip finish"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Half-Hitch",
+         "en": "Half-hitch"
+        },
+        "text": {
+         "de": "Temporärer Sicherungsknoten zwischen Bindeschritten. Mit Finger oder Whip-Finish-Tool. 2–3 Schlingen reichen.",
+         "en": "Temporary securing knot between tying steps. With finger or whip-finish tool. 2–3 loops suffice."
+        }
+       },
+       {
+        "term": {
+         "de": "Whip Finish (Finger)",
+         "en": "Whip finish (finger)"
+        },
+        "text": {
+         "de": "4–6 spiralförmige Schlingen über das Fadenende legen, dann durchziehen. Sicherster Kopfabschluss überhaupt.",
+         "en": "Place 4–6 spiral loops over the thread end, then pull through. The most secure head finish of all."
+        }
+       },
+       {
+        "term": {
+         "de": "Whip-Finish-Tool",
+         "en": "Whip-finish tool"
+        },
+        "text": {
+         "de": "Matarelli- oder Thompson-Tool erlaubt den Whip Finish auch an engen Stellen direkt am Hakenöhr.",
+         "en": "Matarelli or Thompson tool allows whip finish even in tight spots directly at the hook eye."
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "technik/dubbing",
+    "num": "17",
+    "label": {
+     "de": "Dubbing-Techniken",
+     "en": "Dubbing Techniques"
+    },
+    "svgId": "",
+    "sections": [
+     {
+      "heading": {
+       "de": "Direkt-Dubbing",
+       "en": "Direct dubbing"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Technik",
+         "en": "Technique"
+        },
+        "text": {
+         "de": "Dubbing dünn auf den Faden auftragen und fest andrehen. Ergibt schlanke, texturierte Körper.",
+         "en": "Apply dubbing thinly to the thread and twist firmly. Creates slim, textured bodies."
+        }
+       },
+       {
+        "term": {
+         "de": "Häufiger Fehler",
+         "en": "Common mistake"
+        },
+        "text": {
+         "de": "Zu viel Dubbing auf einmal erzeugt dicke, klumpige Körper. Immer weniger ist mehr.",
+         "en": "Too much dubbing at once creates thick, lumpy bodies. Always less is more."
+        }
+       }
+      ]
+     },
+     {
+      "heading": {
+       "de": "Dubbing-Loop",
+       "en": "Dubbing loop"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Technik",
+         "en": "Technique"
+        },
+        "text": {
+         "de": "Fadenloop öffnen, Dubbing einlegen, mit Dubbing-Twister verdrehen. Ergibt volle, spikige Körper mit maximaler Bewegung.",
+         "en": "Open thread loop, lay in dubbing, twist with dubbing twister. Creates full, spiky bodies with maximum movement."
+        }
+       },
+       {
+        "term": {
+         "de": "Einsatz",
+         "en": "Use"
+        },
+        "text": {
+         "de": "Für raue Nymphen-Thoraxe, Streamer-Köpfe und Muster mit maximaler Wasserbewegung.",
+         "en": "For rough nymph thoraxes, streamer heads and patterns requiring maximum water movement."
+        }
+       },
+       {
+        "term": {
+         "de": "Split-Thread",
+         "en": "Split thread"
+        },
+        "text": {
+         "de": "Faden aufdrehen bis er sich öffnet, Dubbing einstopfen, wieder verdrehen — kein Loop-Tool erforderlich.",
+         "en": "Untwist thread until it opens, stuff in dubbing, re-twist — no loop tool required."
+        }
+       }
+      ]
+     },
+     {
+      "heading": {
+       "de": "Tipps",
+       "en": "Tips"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Feucht arbeiten",
+         "en": "Work damp"
+        },
+        "text": {
+         "de": "Leicht befeuchtete Fingerkuppen verhindern das Wegfliegen feiner Fasern. Nicht zu nass.",
+         "en": "Lightly moistened fingertips prevent fine fibres from flying away. Not too wet."
+        }
+       },
+       {
+        "term": {
+         "de": "Mischen",
+         "en": "Blending"
+        },
+        "text": {
+         "de": "Naturdubbing mit 10–20 % UV-Dubbing mischen für Glanz ohne Synthetics-Look.",
+         "en": "Mix natural dubbing with 10–20 % UV dubbing for sheen without a synthetic look."
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "technik/finishing",
+    "num": "18",
+    "label": {
+     "de": "Oberflächen und Finish",
+     "en": "Finishing Coatings"
+    },
+    "svgId": "",
+    "sections": [
+     {
+      "heading": {
+       "de": "UV-Harz",
+       "en": "UV resin"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Vorteile",
+         "en": "Advantages"
+        },
+        "text": {
+         "de": "Sekundenschnell aushärtend mit UV-Lampe. Ideal für Nymphen-Thoraxe, Köpfe und Ribbing-Versiegelung.",
+         "en": "Cures in seconds with UV lamp. Ideal for nymph thoraxes, heads and rib sealing."
+        }
+       },
+       {
+        "term": {
+         "de": "Typen",
+         "en": "Types"
+        },
+        "text": {
+         "de": "Thin (dünnflüssig): selbstverlaufend für Quill-Körper. Thick/Gel: formbar für Köpfe und 3D-Körper (Perdigon).",
+         "en": "Thin: self-levelling for quill bodies. Thick/Gel: mouldable for heads and 3D bodies (Perdigon)."
+        }
+       },
+       {
+        "term": {
+         "de": "Auftrag-Tipp",
+         "en": "Application tip"
+        },
+        "text": {
+         "de": "Immer in dünnen Schichten auftragen und zwischen den Lagen ausshärten. Dicker Auftrag bleibt klebrig.",
+         "en": "Always apply in thin layers and cure between coats. Thick applications remain tacky."
+        }
+       }
+      ]
+     },
+     {
+      "heading": {
+       "de": "Kopflack und Zement",
+       "en": "Head cement"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Cellire und Alternativen",
+         "en": "Cellire and alternatives"
+        },
+        "text": {
+         "de": "Klassischer Lösungsmittel-Kopflack. Dünne Schicht auf den Whip-Finish-Kopf — härtet glashart.",
+         "en": "Classic solvent-based head cement. Thin coat on whip-finish head — dries glass-hard."
+        }
+       },
+       {
+        "term": {
+         "de": "Sekundenkleber (CA)",
+         "en": "Superglue (CA)"
+        },
+        "text": {
+         "de": "Dünnflüssiger Sekundenkleber auf den Fadenkopf sichert den Whip Finish absolut zuverlässig.",
+         "en": "Thin superglue on thread head secures the whip finish absolutely reliably."
+        }
+       },
+       {
+        "term": {
+         "de": "Nagellack",
+         "en": "Nail varnish"
+        },
+        "text": {
+         "de": "Günstige Alternative zu Cellire. Schwarz oder klar — deckt gut und trocknet schnell.",
+         "en": "Budget alternative to Cellire. Black or clear — good coverage and fast drying."
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "technik/hair",
+    "num": "19",
+    "label": {
+     "de": "Haararbeiten",
+     "en": "Hair Techniques"
+    },
+    "svgId": "",
+    "sections": [
+     {
+      "heading": {
+       "de": "Hair Stacker",
+       "en": "Hair stacker"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Zweck",
+         "en": "Purpose"
+        },
+        "text": {
+         "de": "Richtet Haarspitzen durch Klopfen aus. Unerlässlich für Caddis-Flügel, Wulff-Flügel und Comparadun.",
+         "en": "Aligns hair tips through tapping. Essential for caddis wings, Wulff wings and Comparadun."
+        }
+       },
+       {
+        "term": {
+         "de": "Technik",
+         "en": "Technique"
+        },
+        "text": {
+         "de": "Haare mit Spitzen nach unten einfüllen, 5–8 Mal klopfen, vorsichtig entnehmen ohne Ausrichtung zu stören.",
+         "en": "Fill with tips down, tap 5–8 times, carefully remove without disturbing the alignment."
+        }
+       },
+       {
+        "term": {
+         "de": "Tipp",
+         "en": "Tip"
+        },
+        "text": {
+         "de": "Weniger Haare stapeln besser. Zu voll — keine Ausrichtung. Fettige Haare zuerst entfetten.",
+         "en": "Fewer hairs stack better. Too full — no alignment. Degrease oily hair first."
+        }
+       }
+      ]
+     },
+     {
+      "heading": {
+       "de": "Deer Hair spinnen",
+       "en": "Spinning deer hair"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Prinzip",
+         "en": "Principle"
+        },
+        "text": {
+         "de": "Hohlhaar flärt beim Festziehen des Fadens 360° auf. Mehrere Bündel dicht packen, dann mit Rasiermesser formen.",
+         "en": "Hollow hair flares 360° as thread is tightened. Pack several bundles tight, then shape with razor blade."
+        }
+       },
+       {
+        "term": {
+         "de": "Einsatz",
+         "en": "Use"
+        },
+        "text": {
+         "de": "Muddler-Köpfe, Dahlberg Diver, Bass Popper. Ergibt sehr schwimmfähige und leichte Fliegenköpfe.",
+         "en": "Muddler heads, Dahlberg Diver, Bass Popper. Creates highly buoyant and lightweight fly heads."
+        }
+       },
+       {
+        "term": {
+         "de": "Häufiger Fehler",
+         "en": "Common mistake"
+        },
+        "text": {
+         "de": "Bündel zu groß — Faden schneidet nicht durch alle Haare. Maximal 15–20 Haare pro Bündel.",
+         "en": "Bundle too large — thread fails to cut through all hairs. Maximum 15–20 hairs per bundle."
+        }
+       }
+      ]
+     },
+     {
+      "heading": {
+       "de": "Bucktail und Streamer-Flügel",
+       "en": "Bucktail and streamer wings"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Länge messen",
+         "en": "Measuring length"
+        },
+        "text": {
+         "de": "Flügelhaare gegen den Schenkeln halten und bei gewünschter Länge abschneiden. Niemals nach dem Anbinden kürzen.",
+         "en": "Hold wing hair against the shank and cut at desired length. Never trim to length after tying in."
+        }
+       },
+       {
+        "term": {
+         "de": "Pinch-Loop",
+         "en": "Pinch loop"
+        },
+        "text": {
+         "de": "Erst 2 lockere Schlingen, dann unter Zug festziehen. Verhindert das Rotieren des Flügels um den Schenkeln.",
+         "en": "First 2 loose loops, then tighten under tension. Prevents wing from rolling around the shank."
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "fischen",
+  "label": {
+   "de": "Fischen",
+   "en": "Fishing"
+  },
+  "nodes": [
+   {
+    "id": "fischen/gewaesser",
+    "num": "20",
+    "label": {
+     "de": "Gewässer lesen",
+     "en": "Reading Water"
+    },
+    "sections": [
+     {
+      "heading": {
+       "de": "Pool-Anatomie",
+       "en": "Pool anatomy"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Head (Kopf)",
+         "en": "Head"
+        },
+        "text": {
+         "de": "Turbulentes Einströmgebiet des Pools — Nymphen treiben hier ein. Gut für aufsteigende Insekten und futtersuchende Forellen.",
+         "en": "Turbulent inlet zone of the pool — nymphs drift in here. Good for ascending insects and feeding trout."
+        }
+       },
+       {
+        "term": {
+         "de": "Body (Rumpf)",
+         "en": "Body"
+        },
+        "text": {
+         "de": "Tiefste, ruhigste Zone — große Fische stehen hier mit minimalem Energieaufwand. Schwer zugänglich, aber lohnend.",
+         "en": "Deepest, calmest zone — large fish hold here with minimal energy expenditure. Hard to access but rewarding."
+        }
+       },
+       {
+        "term": {
+         "de": "Tail (Schwanz)",
+         "en": "Tail"
+        },
+        "text": {
+         "de": "Flaches Ausströmgebiet — Fische stehen hier beim Schlupf und warten auf abtriftende Nymphen. Beste Zone für Trockenfliegen.",
+         "en": "Shallow outflow zone — fish hold here during hatches waiting for drifting nymphs. Best zone for dry flies."
+        }
+       }
+      ]
+     },
+     {
+      "heading": {
+       "de": "Strömungsstrukturen",
+       "en": "Current structures"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Seam (Naht)",
+         "en": "Seam"
+        },
+        "text": {
+         "de": "Grenzlinie zwischen schnellem und langsamen Wasser. Fische stehen auf der ruhigen Seite und picken Nahrung aus dem Schnellwasser ab — produktivste Position.",
+         "en": "Boundary line between fast and slow water. Fish hold on the calm side and intercept food from the fast lane — most productive position."
+        }
+       },
+       {
+        "term": {
+         "de": "Riffle",
+         "en": "Riffle"
+        },
+        "text": {
+         "de": "Seicht, schnell, kiesig — hoher Sauerstoffgehalt, viele Insekten, aufsteigende Nymphen. Übergang Riffle-Pool ist eine Top-Fischposition.",
+         "en": "Shallow, fast, gravelly — high oxygen, many insects, ascending nymphs. Riffle-pool transition is a top fish position."
+        }
+       },
+       {
+        "term": {
+         "de": "Run",
+         "en": "Run"
+        },
+        "text": {
+         "de": "Mitteltief, gleichmäßige Strömung zwischen Riffle und Pool. Gut für Nymphen und Trockenliegen, Fische gleichmäßig verteilt.",
+         "en": "Medium depth, even current between riffle and pool. Good for nymphs and dry flies, fish spread evenly."
+        }
+       },
+       {
+        "term": {
+         "de": "Eddy / Schaumline",
+         "en": "Eddy / Foam line"
+        },
+        "text": {
+         "de": "Rückströmung hinter Hindernissen — sammelt Nahrung wie ein Netz. Schaumlinien zeigen den Futterkanal, Fische stehen knapp dahinter.",
+         "en": "Back-current behind obstacles — collects food like a net. Foam lines show the food lane, fish hold just behind them."
+        }
+       }
+      ]
+     },
+     {
+      "heading": {
+       "de": "Fischpositionen",
+       "en": "Fish positions"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Feeding Lane",
+         "en": "Feeding lane"
+        },
+        "text": {
+         "de": "Strömungsfaden der Nahrung transportiert. Fische positionieren sich mit minimalem Aufwand darunter und schnappen im richtigen Moment zu.",
+         "en": "Current thread transporting food. Fish position themselves below it with minimal effort and take at the right moment."
+        }
+       },
+       {
+        "term": {
+         "de": "Cut Bank",
+         "en": "Cut bank"
+        },
+        "text": {
+         "de": "Unterspültes Ufer mit Unterstand. Große Fische im Schatten, Schutz vor Räubern, Nahrung schwimmt vorbei. Schleichende Annäherung nötig.",
+         "en": "Undercut bank with overhang. Large fish in shade, shelter from predators, food drifts by. Stealthy approach needed."
+        }
+       },
+       {
+        "term": {
+         "de": "Spring Creek",
+         "en": "Spring creek"
+        },
+        "text": {
+         "de": "Quellengespeist: konstante Temperatur 7–12°C, klares Wasser, selektive Fische. Erfordert feinste Tippets und naturalistische Muster.",
+         "en": "Spring-fed: constant temperature 7–12°C, crystal clear water, selective fish. Requires finest tippets and naturalistic patterns."
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "fischen/vorfach",
+    "num": "21",
+    "label": {
+     "de": "Vorfach & Tippet",
+     "en": "Leader & Tippet"
+    },
+    "sections": [
+     {
+      "heading": {
+       "de": "Das X-System",
+       "en": "The X system"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Grundprinzip",
+         "en": "Principle"
+        },
+        "text": {
+         "de": "Je höher die X-Zahl, desto dünner. Faustformel: Hakengröße ÷ 4 = X-Zahl. #16 → 4X, #20 → 5X, #24 → 6X.",
+         "en": "Higher X number = thinner tippet. Rule of thumb: hook size ÷ 4 = X. #16 → 4X, #20 → 5X, #24 → 6X."
+        }
+       },
+       {
+        "term": {
+         "de": "0X–3X",
+         "en": "0X–3X"
+        },
+        "text": {
+         "de": "Grob (0,28–0,20 mm, 15–8 lb). Für große Streamer, Lachs, Pike. Widerstandsfähig, aber sichtbar.",
+         "en": "Coarse (0.28–0.20 mm, 15–8 lb). For large streamers, salmon, pike. Robust but visible."
+        }
+       },
+       {
+        "term": {
+         "de": "4X–5X",
+         "en": "4X–5X"
+        },
+        "text": {
+         "de": "Universal (0,17–0,15 mm, 6–4,5 lb). Standard für Nymphen und Trockenfliegen in mittleren Größen #12–18.",
+         "en": "Universal (0.17–0.15 mm, 6–4.5 lb). Standard for nymphs and dry flies in mid-sizes #12–18."
+        }
+       },
+       {
+        "term": {
+         "de": "6X–7X",
+         "en": "6X–7X"
+        },
+        "text": {
+         "de": "Fein (0,13–0,10 mm, 3–1,1 lb). Für Midges, Trico, selektive Fische in klarem Wasser. Vorsicht bei Drill!",
+         "en": "Fine (0.13–0.10 mm, 3–1.1 lb). For midges, Trico, selective fish in clear water. Careful in the fight!"
+        }
+       }
+      ]
+     },
+     {
+      "heading": {
+       "de": "Fluorocarbon vs. Nylon",
+       "en": "Fluorocarbon vs. nylon"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Fluorocarbon",
+         "en": "Fluorocarbon"
+        },
+        "text": {
+         "de": "Höhere Dichte (sinkt), niedrigerer Brechungsindex (weniger sichtbar im Wasser), abriebfest. Ideal für Nymphen und Streamer.",
+         "en": "Higher density (sinks), lower refractive index (less visible underwater), abrasion resistant. Ideal for nymphs and streamers."
+        }
+       },
+       {
+        "term": {
+         "de": "Nylon (Monofilament)",
+         "en": "Nylon (monofilament)"
+        },
+        "text": {
+         "de": "Geringere Dichte (schwimmt), weicher, elastischer. Besser für Trockenfliegenfischen — bleibt im Oberflächenfilm.",
+         "en": "Lower density (floats), softer, more elastic. Better for dry fly fishing — stays in the surface film."
+        }
+       },
+       {
+        "term": {
+         "de": "Wann was?",
+         "en": "When to use which?"
+        },
+        "text": {
+         "de": "Nymphen/Streamer → Fluoro. Trockenliegen → Nylon. Parachute-Post sichtbar → Fluoro egal. Budget knapp → Nylon überall akzeptabel.",
+         "en": "Nymphs/streamers → fluoro. Dry flies → nylon. Parachute post visible → fluoro irrelevant. Tight budget → nylon acceptable everywhere."
+        }
+       }
+      ]
+     },
+     {
+      "heading": {
+       "de": "Vorfachaufbau",
+       "en": "Leader construction"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "60-20-20-Regel",
+         "en": "60-20-20 rule"
+        },
+        "text": {
+         "de": "60% dickes Butt-Stück (Energie-Transfer), 20% Übergangssektionen (graduell dünner), 20% Tippet. Ergibt sauberen Turnover.",
+         "en": "60% thick butt section (energy transfer), 20% transition sections (gradually thinner), 20% tippet. Creates clean turnover."
+        }
+       },
+       {
+        "term": {
+         "de": "Tippet Ring",
+         "en": "Tippet ring"
+        },
+        "text": {
+         "de": "Kleiner Metallring am Vorfachende. Jedes neue Tippet-Stück daran knüpfen — Vorfach bleibt auf voller Länge. Sehr empfehlenswert.",
+         "en": "Small metal ring at leader tip. Tie each new tippet piece to it — leader stays full length. Highly recommended."
+        }
+       },
+       {
+        "term": {
+         "de": "Tippet-Länge",
+         "en": "Tippet length"
+        },
+        "text": {
+         "de": "Trockenfliegen: 45–75 cm. Nymphen: 30–50 cm. Euro Nymphing: Kein klassisches Vorfach — sehr langes Vorfach-System.",
+         "en": "Dry flies: 45–75 cm. Nymphs: 30–50 cm. Euro nymphing: no classic leader — very long leader system."
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "fischen/praesentation",
+    "num": "22",
+    "label": {
+     "de": "Präsentation",
+     "en": "Presentation"
+    },
+    "sections": [
+     {
+      "heading": {
+       "de": "Grundtechniken",
+       "en": "Core techniques"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Dead Drift",
+         "en": "Dead drift"
+        },
+        "text": {
+         "de": "Fliege driftet mit exakt der Strömungsgeschwindigkeit — keine künstliche Bewegung. Standard für Nymphen und Trockenliegen. Drag vermeiden.",
+         "en": "Fly drifts at exactly the current speed — no artificial movement. Standard for nymphs and dry flies. Avoid drag."
+        }
+       },
+       {
+        "term": {
+         "de": "Drag & Drag-Kontrolle",
+         "en": "Drag & drag control"
+        },
+        "text": {
+         "de": "Drag: Schnur zieht Fliege schneller als Wasser darunter — sofortige Verweigerung selektiver Fische. Upstream-Mend, Reach Cast, Slack Line dagegen.",
+         "en": "Drag: line pulls fly faster than water beneath — immediate refusal by selective fish. Upstream mend, reach cast, slack line are the remedies."
+        }
+       },
+       {
+        "term": {
+         "de": "Mending",
+         "en": "Mending"
+        },
+        "text": {
+         "de": "Nach dem Einwerfen Schnur stromaufwärts (Upstream-Mend) oder abwärts schwingen um Drift zu verlängern oder zu beschleunigen.",
+         "en": "After casting, flip line upstream (upstream mend) or downstream to extend or speed the drift."
+        }
+       }
+      ]
+     },
+     {
+      "heading": {
+       "de": "Würfe für Drag-Kontrolle",
+       "en": "Casts for drag control"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Reach Cast",
+         "en": "Reach cast"
+        },
+        "text": {
+         "de": "Arm kurz vor dem Auftreffen seitlich strecken — Schnur landet im Bogen stromaufwärts. Gibt sofortige extra Drift ohne Menden.",
+         "en": "Extend arm sideways just before the fly lands — line lands arcing upstream. Gives immediate extra drift without mending."
+        }
+       },
+       {
+        "term": {
+         "de": "Tuck Cast",
+         "en": "Tuck cast"
+        },
+        "text": {
+         "de": "Rute am Ende des Vorwärtswurfs abrupt stoppen — Nymphe taucht mit Schwung steil unter die Oberfläche. Schnell auf Tiefe ohne Gewicht.",
+         "en": "Stop the rod abruptly at the end of the forward cast — nymph plunges steeply under the surface. Quick depth without weight."
+        }
+       },
+       {
+        "term": {
+         "de": "Lazy-S / Slack Line",
+         "en": "Lazy-S / slack line"
+        },
+        "text": {
+         "de": "Schlaufen in die Schnur einbauen um mehrere Strömungsbänder zu überqueren. Jede Schlaufe gibt eine Sekunde Extra-Drift.",
+         "en": "Build loops into the line to cross multiple current lanes. Each loop gives one second of extra drift."
+        }
+       }
+      ]
+     },
+     {
+      "heading": {
+       "de": "Matching the Hatch",
+       "en": "Matching the hatch"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Prinzip",
+         "en": "Principle"
+        },
+        "text": {
+         "de": "Muster wählen das Größe, Form, Farbe und Silhouette des aktuell schlüpfenden Insekts imitiert. Entomologie-Kenntnisse sind entscheidend.",
+         "en": "Choose a pattern matching the size, shape, colour and silhouette of the currently hatching insect. Entomology knowledge is key."
+        }
+       },
+       {
+        "term": {
+         "de": "Selektive Fische",
+         "en": "Selective fish"
+        },
+        "text": {
+         "de": "Steigende Fische auf Schlupfinsekten konzentrieren sich auf ein Stadium (Nymphe, Emerger, Dun, Spinner). Beobachten bevor werfen!",
+         "en": "Rising fish focused on hatching insects concentrate on one stage (nymph, emerger, dun, spinner). Observe before casting!"
+        }
+       },
+       {
+        "term": {
+         "de": "Attractor vs. Imitation",
+         "en": "Attractor vs. imitation"
+        },
+        "text": {
+         "de": "Attractor: provozierende Muster ohne spezifische Imitation (Stimulator, Adams, Royal Wulff). Imitation: spezifische Nachbildung (CDC BWO, Sparkle Dun).",
+         "en": "Attractor: provocative patterns without specific imitation (Stimulator, Adams, Royal Wulff). Imitation: specific copy (CDC BWO, Sparkle Dun)."
+        }
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "fischen/euro",
+    "num": "23",
+    "label": {
+     "de": "Euro Nymphing",
+     "en": "Euro Nymphing"
+    },
+    "sections": [
+     {
+      "heading": {
+       "de": "Grundprinzip",
+       "en": "Core principle"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Kontakt-Nymphing",
+         "en": "Contact nymphing"
+        },
+        "text": {
+         "de": "Kein Schnurdurchhang auf dem Wasser — Schnur straff von Rutenspitze zur Nymphe. Jede kleinste Bewegung der Nymphe ist sofort spürbar.",
+         "en": "No line sag on the water — line taut from rod tip to nymph. Every tiniest nymph movement is immediately detectable."
+        }
+       },
+       {
+        "term": {
+         "de": "Sighter",
+         "en": "Sighter"
+        },
+        "text": {
+         "de": "40–60 cm leuchtend orange/gelb/zweifarbiges Monofilament im Vorfach. Jedes Zucken, Stoppen oder Vorwärtsschiessen = Biss.",
+         "en": "40–60 cm brightly orange/yellow/bi-colour monofilament in the leader. Any twitch, stop or surge forward = take."
+        }
+       },
+       {
+        "term": {
+         "de": "Vorfach-System",
+         "en": "Leader system"
+        },
+        "text": {
+         "de": "Typisch: dünne Fliegenschnur oder Level Line + 5–7 m Mono-Vorfach + Sighter + Tippet. Keine Schnur auf dem Wasser.",
+         "en": "Typical: thin fly line or level line + 5–7 m mono leader + sighter + tippet. No fly line on the water."
+        }
+       }
+      ]
+     },
+     {
+      "heading": {
+       "de": "Euro Nymphing Fliegen",
+       "en": "Euro nymphing flies"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Jig-Nymphe",
+         "en": "Jig nymph"
+        },
+        "text": {
+         "de": "60°-Jig-Haken: Hakenpunkt zeigt nach oben — bis 80% weniger Grundhänger. Standard im modernen Euro Nymphing.",
+         "en": "60° jig hook: hook point rides up — up to 80% fewer snags. Standard in modern Euro nymphing."
+        }
+       },
+       {
+        "term": {
+         "de": "Perdigon",
+         "en": "Perdigon"
+        },
+        "text": {
+         "de": "UV-Lackkörper, ultraschlank, tungsten bead — sinkt extrem schnell. Für reißende, tiefe Gewässer. Spanische Entwicklung.",
+         "en": "UV lacquer body, ultra-slim, tungsten bead — sinks extremely fast. For fast, deep water. Spanish development."
+        }
+       },
+       {
+        "term": {
+         "de": "Tungsten Bead",
+         "en": "Tungsten bead"
+        },
+        "text": {
+         "de": "Dichte 19,3 g/cm³ (Gold: 19,3). Sinkt 3× schneller als Messing. Standard für tiefes, schnelles Wasser.",
+         "en": "Density 19.3 g/cm³ (same as gold). Sinks 3× faster than brass. Standard for deep, fast water."
+        }
+       }
+      ]
+     },
+     {
+      "heading": {
+       "de": "Stile und Techniken",
+       "en": "Styles and techniques"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Czech Nymphing",
+         "en": "Czech nymphing"
+        },
+        "text": {
+         "de": "Kurze Würfe, 2–3 schwere Nymphen, direktes Durchleiten durch tiefe Furchen. Entwickelt von tschechischen Weltmeistern in den 1980ern.",
+         "en": "Short casts, 2–3 heavy nymphs, direct leading through deep channels. Developed by Czech world champions in the 1980s."
+        }
+       },
+       {
+        "term": {
+         "de": "French Nymphing",
+         "en": "French nymphing"
+        },
+        "text": {
+         "de": "Lange dünne Vorfächer (7–10 m), leichte Fliegen, für mittlere Tiefen und Distanz. Entwickelt von französischen Wettkampf-Anglern.",
+         "en": "Long fine leaders (7–10 m), lighter flies, for medium depths and distance. Developed by French competition anglers."
+        }
+       },
+       {
+        "term": {
+         "de": "Lift & Drop",
+         "en": "Lift & drop"
+        },
+        "text": {
+         "de": "Nymphe durch Heben der Rute am Ende des Drifts nach oben ziehen — imitiert aufsteigende Nymphe. Biss oft genau beim Absenken.",
+         "en": "Pull nymph upward at drift's end by raising the rod — imitates ascending nymph. Take often comes right on the drop."
+        }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
+]

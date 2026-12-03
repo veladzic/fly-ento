@@ -1,0 +1,30 @@
+/* Zusätzliche Muster für den Baukasten (nur Deutsch), werden von make_builder_data.js an die Rohdaten gehängt. */
+const F = (id, type, diff, name, de, slots, stepParts, steps) => ({ id, type, diff, name, tagline: { de }, slots, stepParts, steps: steps.map(s => ({ de: s })) });
+const EXTRA = [
+  F("foamant", "dry", 1, "Foam Ant", "Schwarze Schaumstoff-Ameise für heiße Tage am Ufer.",
+    [{ type: "hook", material: "dry", size: 14 }, { type: "thread", material: "8/0", color: "black" }, { type: "body", material: "foam", color: "black", style: "ant" },
+     { type: "hackle", material: "rooster", color: "black", style: "bugs", hackLen: "short", hackSweep: 18 }, { type: "head", material: "thread", color: "black" }],
+    [["hook", "thread"], ["body"], ["hackle", "head"]],
+    ["Faden anlegen, bis zur Hakenmitte wickeln.", "Zwei Schaumstoff-Kugeln als Hinterleib und Brust aufbinden, dazwischen eine schmale Taille lassen.", "Hechel als Beine einbinden und kurz halten, Kopf abbinden."]),
+  F("hawthorn", "dry", 2, "Hawthorn Fly", "Schwarze Weißdornfliege mit hängenden roten Beinen, im Frühjahr am Bach.",
+    [{ type: "hook", material: "dry", size: 12 }, { type: "thread", material: "8/0", color: "black" }, { type: "body", material: "dubbing_syn", color: "black" },
+     { type: "hackle", material: "synthetic", color: "red", style: "legs", hackLen: "long", hackSweep: 18 }, { type: "wing", material: "cdc", color: "gray", style: "tent" }, { type: "head", material: "thread", color: "black" }],
+    [["hook", "thread"], ["body"], ["hackle", "wing"], ["head"]],
+    ["Faden anlegen, bis zum Hakenbogen wickeln.", "Schlanken schwarzen Körper dubben.", "Lange Beine einbinden und den CDC-Flügel flach über den Rücken legen.", "Kopf abbinden."]),
+  F("barrsemerger", "nymph", 2, "Barr's Emerger", "Schlüpfender Olive: dunkle Nymphenhülle mit hochstehendem Flügelansatz.",
+    [{ type: "hook", material: "dry", size: 18 }, { type: "thread", material: "8/0", color: "olive" }, { type: "tail", material: "hacklefib", color: "brown" }, { type: "body", material: "dubbing_syn", color: "olive" },
+     { type: "thorax", material: "dubbing_syn", color: "gray" }, { type: "wing", material: "cdc", color: "gray", style: "upright" }, { type: "head", material: "thread", color: "olive" }],
+    [["hook", "thread"], ["tail"], ["body"], ["wing"], ["thorax", "head"]],
+    ["Haken einspannen, Faden anlegen.", "Schwanzfasern einbinden.", "Schlanken Körper in Olive dubben.", "Kleines Büschel CDC als Flügel aufrecht einbinden.", "Brustkorb in Grau dubben, Kopf abbinden."]),
+  F("cdcspent", "dry", 2, "CDC Spent Spinner", "Flach liegender Spinner mit CDC-Flügeln, für abendliche Spinnerfälle.",
+    [{ type: "hook", material: "dry", size: 16 }, { type: "thread", material: "8/0", color: "brown" }, { type: "tail", material: "hacklefib", color: "gray" }, { type: "body", material: "dubbing_syn", color: "brown" },
+     { type: "wing", material: "cdc", color: "white", style: "spent" }, { type: "head", material: "thread", color: "brown" }],
+    [["hook", "thread"], ["tail"], ["body"], ["wing", "head"]],
+    ["Haken einspannen, Faden anlegen.", "Lange Schwanzfasern, weit gespreizt, einbinden.", "Körper dubben.", "CDC-Federn quer als flach liegende Flügel einbinden, Kopf abbinden."]),
+  F("stimiduo", "dry", 3, "Foam Hopper", "Schwimmfähiger Grashüpfer mit Schaumstoffrücken.",
+    [{ type: "hook", material: "dry", size: 10 }, { type: "thread", material: "6/0", color: "tan" }, { type: "body", material: "foam", color: "tan", style: "foam", shell: "olive" },
+     { type: "hackle", material: "synthetic", color: "tan", style: "knot", hackLen: "long", hackSweep: 18 }, { type: "wing", material: "elk", color: "tan", style: "tent" }, { type: "head", material: "thread", color: "tan" }],
+    [["hook", "thread"], ["body"], ["hackle", "wing"], ["head"]],
+    ["Faden anlegen, Schaumstoff am Bogen einbinden.", "Körper wickeln, Schaumstoff über den Rücken legen und befestigen.", "Beine mit Knoten und Elchhaar als Flügel einbinden.", "Schaumstoff als Kopf abbinden."]),
+];
+module.exports = { EXTRA };

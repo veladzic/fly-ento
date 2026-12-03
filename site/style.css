@@ -700,3 +700,22 @@ button.bcard:hover{border-color:var(--water);box-shadow:var(--shadow)}
 .bshop{background:#fff;border:1px solid var(--border);border-radius:14px;padding:10px 12px}.bshop h4{margin:0}.bshop pre{white-space:pre-wrap;font-family:inherit;font-size:13.5px;line-height:1.5;margin:6px 0 10px}
 @media(max-width:900px){.bgridmain{grid-template-columns:1fr}.bleft{position:static}}
 @media(max-width:560px){.bgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.bcard{padding:8px}.bname{font-size:14px}.bsub{display:none}.bnameinp{min-width:0;width:100%}.bstage{aspect-ratio:560/320}}
+
+/* ===== Wiki und Muster-Umschalter ===== */
+.segbar{margin:0 0 14px}
+.chip-btn.sub{min-height:36px;font-size:13px}
+.wk-art{background:#fff;border:1px solid var(--border);border-radius:16px;padding:18px 18px 20px}
+.wk-art h3{margin:0 0 6px;font-size:24px;letter-spacing:-.01em}
+.wk-art section{margin-top:16px}
+.wk-art h4{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--water)}
+.wk-cat{margin:0 0 2px;font-size:12px;color:var(--soft);font-weight:600}
+.wk-dl{margin:0;display:grid;gap:0}
+.wk-dl>div{display:grid;grid-template-columns:minmax(110px,170px) 1fr;gap:4px 16px;padding:9px 0;border-top:1px solid var(--border)}
+.wk-dl>div:first-child{border-top:0}
+.wk-dl dt{font-weight:700}
+.wk-dl dd{margin:0;line-height:1.5}
+.wk-go{margin-top:18px;padding-top:14px;border-top:1px solid var(--border)}
+.wk-hit{display:block;width:100%;text-align:left;background:#fff;border:1px solid var(--border);border-radius:12px;padding:10px 14px;margin:0 0 8px;font:inherit;cursor:pointer;line-height:1.45}
+.wk-hit:hover{background:#F5F7F4}
+.wk-hit .wk-cat{display:block}
+@media (max-width:560px){.wk-dl>div{grid-template-columns:1fr}.wk-art{padding:14px}}

@@ -22,10 +22,23 @@ const GROUPS = [
    tabs: [["now", "Jetzt am Wasser"], ["cond", "Bedingungen & Tipps"], ["tip", "Haken & Vorfach"], ["tech", "Technik"], ["read", "Gewässer lesen"], ["probe", "Probe & Wasserqualität"], ["prey", "Beute der Fische"], ["key", "Bestimmung"]]},
   {k: "ins", t: "Insekten nachschlagen", short: "Insekten", d: "Eintags-, Köcher- und Steinfliegen im Detail, alle Gruppen, Saison und Verbreitung.",
    tabs: [["tree", "Organigramm"], ["mayfly", "Eintagsfliegen"], ["caddis", "Köcherfliegen"], ["stone", "Steinfliegen"], ["cal", "Schlupfkalender"], ["map", "Weltkarte"], ["life", "Lebenszyklen"], ["gloss", "Glossar"]]},
-  {k: "tie", t: "Binden & Box", short: "Binden & Box", d: "Binderezepte, Muster-Atlas, Fliegen-Baukasten mit 2D/3D-Vorschau, deine Box und das Fangbuch.",
-   tabs: [["rec", "Binderezepte"], ["atlas", "Muster-Atlas"], ["builder", "Fliegen bauen"], ["box", "Meine Box & Fangbuch"], ["starter", "Starter-Box"]]}
+  {k: "tie", t: "Wiki", short: "Wiki", d: "Nachschlagen und Binden: Wiki-Artikel, Muster mit Rezepten und Starter-Box, Fliegen-Baukasten mit 2D/3D-Vorschau, deine Box und das Fangbuch.",
+   tabs: [["wiki", "Wiki"], ["atlas", "Muster & Rezepte"], ["builder", "Fliegen bauen"], ["box", "Meine Box & Fangbuch"]],
+   more: [["rec", "Binderezepte"], ["starter", "Starter-Box"]]}
 ];
-const TAB_GROUP = {}; GROUPS.forEach(g => g.tabs.forEach(([id]) => TAB_GROUP[id] = g));
+const TAB_GROUP = {}; GROUPS.forEach(g => g.tabs.concat(g.more || []).forEach(([id]) => TAB_GROUP[id] = g));
+/* Unterreiter, die in einem anderen Reiter stecken: Binderezepte und Starter-Box gehören zu "Muster & Rezepte" */
+const TAB_ALIAS = {rec: "atlas", starter: "atlas"};
+const MUSTER_SEG = [["atlas", "Muster-Atlas"], ["rec", "Binderezepte"], ["starter", "Starter-Box"]];
+function musterSeg(id) {
+  if (!TAB_ALIAS[id] && id !== "atlas") return;
+  MUSTER_SEG.forEach(([i]) => {
+    const p = document.getElementById("tab-" + i); if (!p) return;
+    let bar = p.querySelector(":scope > .segbar");
+    if (!bar) { bar = document.createElement("div"); bar.className = "segbar"; p.insertBefore(bar, p.firstChild); }
+    bar.innerHTML = `<div class="seg">${MUSTER_SEG.map(([k, t]) => `<button type="button" data-go="${k}" class="${k === id ? "on" : ""}">${esc(t)}</button>`).join("")}</div>`;
+  });
+}
 const lastTab = {};
 $("#tabs").innerHTML = `<button role="tab" data-group="home" class="mob-only" aria-selected="false">Start</button>` + GROUPS.map(g => `<button role="tab" data-group="${g.k}" aria-selected="false">${esc(g.short || g.t)}</button>`).join("");
 function showTab(id) {
@@ -33,7 +46,9 @@ function showTab(id) {
   const g = TAB_GROUP[id];
   $$("#tabs button").forEach(b => b.setAttribute("aria-selected", g ? b.dataset.group === g.k : b.dataset.group === "home"));
   const sn = $("#subnav"); sn.classList.toggle("hidden", !g);
-  if (g) { lastTab[g.k] = id; sn.innerHTML = g.tabs.map(([i, t]) => `<button role="tab" data-tab="${i}" aria-selected="${i === id}">${esc(t)}</button>`).join(""); }
+  const sel = TAB_ALIAS[id] || id;
+  if (g) { lastTab[g.k] = id; sn.innerHTML = g.tabs.map(([i, t]) => `<button role="tab" data-tab="${i}" aria-selected="${i === sel}">${esc(t)}</button>`).join(""); }
+  musterSeg(id);
   $$(".panel-sec").forEach(s => s.classList.toggle("hidden", s.id !== "tab-" + id));
   const act = sn.querySelector("[aria-selected=true]"); if (act) act.scrollIntoView({inline: "center", block: "nearest"});
   if (id === "map") renderMap();

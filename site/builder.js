@@ -75,7 +75,7 @@
     if (ft === "streamer" && thread && thread.material === "8/0") w.push("8/0-Faden reißt bei Rehhaar und Streamern leicht. 6/0 oder 140 Denier ist stabiler.");
     return w;
   }
-  const atlasFor = id => (typeof PATTERNS !== "undefined") ? PATTERNS.find(p => p[7] === id) : null;
+  const atlasFor = id => window.atlasRowFor ? atlasRowFor(id) : null;
 
   /* ---------- Katalog ---------- */
   function catalogHtml() {
@@ -145,7 +145,7 @@
   function atlasBlock() {
     const f = st.flyId && FLY(st.flyId), p = f && atlasFor(f.id); if (!p) return "";
     const pills = (p[5] || []).map(id => GROUP_BY_ID[id] ? `<button type="button" class="pill" data-open-grp="${id}">${E(GROUP_BY_ID[id].de)}</button>` : "").join("");
-    return `<div class="bat"><h4>Was dieses Muster imitiert</h4><p>${E(p[2])}</p><p class="hint">Haken ${E(p[3])} · ${E(p[4])}</p><div class="pillrow">${pills}${p[6] ? `<button type="button" class="pill" data-rec="${p[6]}">Binderezept</button>` : ""}</div></div>`;
+    return `<div class="bat"><h4>Was dieses Muster imitiert</h4><p>${E(p[2])}</p><p class="hint">Haken ${E(p[3])} · ${E(p[4])}</p><div class="pillrow">${pills}${p[6] ? `<button type="button" class="pill" data-rec="${p[6]}">Binderezept</button>` : ""}<button type="button" class="pill" data-atfind="${E(p[0])}">Im Muster-Atlas</button></div></div>`;
   }
 
   function buildHtml() {
@@ -310,3 +310,6 @@
   document.addEventListener("visibilitychange", () => { if (document.hidden && window.FB3D && FB3D.active()) FB3D.pause && FB3D.pause(true); else if (window.FB3D && FB3D.active()) FB3D.pause && FB3D.pause(false); });
   if (location.hash === "#builder") { host.dataset.ready = "1"; draw(); }
 })();
+
+document.addEventListener("click", e => { const a = e.target.closest("[data-atfind]"); if (a && window.atlasFind) atlasFind(a.dataset.atfind); });
+if (window.atlasRefresh) atlasRefresh();
