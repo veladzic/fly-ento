@@ -12,9 +12,9 @@ const FBDraw = (function () {
   const colorOf = id => FB.COLORS.find(c => c.id === id) || { hex: "#888888" };
 
   const HOOKS = {
-    dry:      { flat: 0.86, L: 170, R: 48, w: 2.5, eyeR: 9,  down: 1, bow: 0, alpha: 0,    W: 560, Hh: 300, oy: 0.56, cw: 400 },
-    nymph:    { flat: 0.84, L: 200, R: 46, w: 3.4, eyeR: 10, down: 1, bow: 9, alpha: 0,    W: 560, Hh: 300, oy: 0.44, cw: 370 },
-    streamer: { flat: 0.86, L: 300, R: 54, w: 4.4, eyeR: 12, down: 0, bow: 0, alpha: 0,    W: 780, Hh: 340, oy: 0.42, cw: 560 },
+    dry:      { flat: 0.76, L: 170, R: 48, w: 2.5, eyeR: 9,  down: 1, bow: 0, alpha: 0,    W: 560, Hh: 300, oy: 0.56, cw: 400 },
+    nymph:    { flat: 0.74, L: 200, R: 46, w: 3.4, eyeR: 10, down: 1, bow: 9, alpha: 0,    W: 560, Hh: 300, oy: 0.44, cw: 370 },
+    streamer: { flat: 0.78, L: 300, R: 54, w: 4.4, eyeR: 12, down: 0, bow: 0, alpha: 0,    W: 780, Hh: 340, oy: 0.42, cw: 560 },
     jig:      { flat: 0.62, L: 128, R: 60, w: 3.4, eyeR: 9,  down: 0, bow: 0, alpha: 0,    eyeAng: 45, eyeOff: 1.7, tipLen: 0.3, bR: 44, bendPts: [[22, 3], [46, 18], [62, 48], [58, 82], [36, 104], [4, 110], [-26, 102], [-46, 86], [-56, 68]], W: 560, Hh: 300, oy: 0.46, cw: 290 },
     scud:     { L: 185, R: 42, w: 3.4, eyeR: 10, down: 1, bow: 0, alpha: 0.95, W: 560, Hh: 300, oy: 0.30, cw: 330 },
   };

@@ -130,8 +130,8 @@ const FB3D = (function () {
     /* Schwanz */
     if (L.tail) { const hex = hexOf(L.tail.color), tm = L.tail.material, B = frame(L.uR), ta = new Acc(), dry = L.type === "dry", d0 = (off, sz) => B.t.clone().multiplyScalar(Math.cos(off)).add(B.up.clone().multiplyScalar(-Math.sin(off))).add(V(0, 0, sz)).normalize();
       if (tm === "hacklefib") { const n = dry ? 6 : 5, len = (dry ? 0.98 : L.type === "streamer" ? 0.38 : 0.5) * H.L; for (let i = 0; i < n; i++) { const sp = i / (n - 1) - 0.5, cc = C(shd(hex, (rnd() - 0.5) * 0.25)); ta.strand(fibPts(B.o.clone().add(V(0, sp * 2, sp)), d0((dry ? -0.06 : 0.1) + sp * 0.22, sp * 0.5), len * (0.92 + rnd() * 0.16), V(0, -0.05, 0), 5), 1.5, 0.3, cc, C(shd(hex, 0.15)), rnd); } add(ta.mesh()); }
-      else if (tm === "marabou") { const len = (L.type === "streamer" ? 0.62 : 0.5) * H.L; for (let i = 0; i < 90; i++) { const sp = rnd() * 2 - 1, cc = C(shd(hex, (rnd() - 0.5) * 0.4)), l = len * (0.55 + rnd() * 0.5), d = d0(0.1 + sp * 0.15, (rnd() - 0.5) * 0.6), bd = V(0, (rnd() - 0.5) * 0.7, (rnd() - 0.5) * 0.7);
-          ta.strand(fibPts(B.o.clone().add(V(0, sp * 3, (rnd() - 0.5) * 3)), d, l, bd, 6), 1.2 + rnd() * 1.6, 0.4, cc, cc, rnd); } add(ta.mesh({ rough: 1, op: 0.92 })); }
+      else if (tm === "marabou") { const len = (L.type === "streamer" ? 0.62 : 0.5) * H.L; for (let i = 0; i < 170; i++) { const sp = rnd() * 2 - 1, cc = C(shd(hex, (rnd() - 0.5) * 0.4)), l = len * (0.55 + rnd() * 0.5), d = d0(0.1 + sp * 0.15, (rnd() - 0.5) * 0.6), bd = V(0, (rnd() - 0.5) * 0.7, (rnd() - 0.5) * 0.7);
+          ta.strand(fibPts(B.o.clone().add(V(0, sp * 3, (rnd() - 0.5) * 3)), d, l, bd, 6), 2 + rnd() * 2.4, 0.5, cc, cc, rnd); } add(ta.mesh({ rough: 1, op: 0.95 })); }
       else if (tm === "pheasant") { const len = (L.type === "streamer" ? 0.34 : 0.42) * H.L; for (let i = 0; i < 8; i++) { const sp = i / 7 - 0.5; ta.strand(fibPts(B.o.clone().add(V(0, sp * 2, sp)), d0(0.14 + sp * 0.34, sp * 0.5), len * (0.85 + rnd() * 0.3), V(0, -0.09, 0), 5), 1.7, 0.4, C("#c58a55"), C("#3a2314"), rnd); } add(ta.mesh()); }
       else if (tm === "krystal") { const len = (L.type === "streamer" ? 0.75 : 0.6) * H.L; for (let i = 0; i < 8; i++) { const sp = i / 7 - 0.5; ta.strand(fibPts(B.o.clone(), d0(0.05 + sp * 0.5, sp * 0.9), len * (0.8 + rnd() * 0.35), V(0, -0.12, 0), 5), 1.1, 0.5, C(hex), C("#ffffff"), rnd); } add(ta.mesh({ rough: 0.15, metal: 0.7 })); } }
 
@@ -153,7 +153,7 @@ const FB3D = (function () {
 
     /* Flügel */
     if (L.wing) { const w = L.wing, wst = L.wst, wm = w.material, wHex = hexOf(w.color), WH = (L.type === "dry" ? 0.82 : 0.7) * H.L, uw = L.uWing != null ? L.uWing : 0.1, fw = frame(uw), tp = P(uw, Math.max(L.bodyR(uw), 2), 0), wa = new Acc();
-      const feather = (base, dir, side, len, wd, curl, hex) => { const N = 14, pos = [], uv = [], idx = []; for (let i = 0; i <= N; i++) { const s = i / N, c = base.clone().add(dir.clone().multiplyScalar(len * s)).add(curl.clone().multiplyScalar(len * s * s)), hw = wd / 2 * Math.pow(Math.max(0.02, Math.sin(PI * (0.1 + 0.82 * s))), 0.75); pos.push(c.x - side.x * hw, c.y - side.y * hw, c.z - side.z * hw, c.x + side.x * hw, c.y + side.y * hw, c.z + side.z * hw); uv.push(0, s, 1, s); }
+      const feather = (base, dir, side, len, wd, curl, hex) => { const N = 14, pos = [], uv = [], idx = []; for (let i = 0; i <= N; i++) { const s = i / N, c = base.clone().add(dir.clone().multiplyScalar(len * s)).add(curl.clone().multiplyScalar(s * s)), hw = wd / 2 * Math.pow(Math.max(0.02, Math.sin(PI * (0.1 + 0.82 * s))), 0.75); pos.push(c.x - side.x * hw, c.y - side.y * hw, c.z - side.z * hw, c.x + side.x * hw, c.y + side.y * hw, c.z + side.z * hw); uv.push(0, s, 1, s); }
         for (let i = 0; i < N; i++) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } const g = new T.BufferGeometry(); g.setAttribute("position", new T.Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new T.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeVertexNormals();
         add(new T.Mesh(g, new T.MeshStandardMaterial({ map: featherTex(hex || wHex), alphaTest: 0.3, transparent: true, side: T.DoubleSide, roughness: 0.8 }))); };
       const strands = (n, fn, wd, op) => { for (let i = 0; i < n; i++) { const s = fn(i), cc = C(shd(wHex, (rnd() - 0.5) * 0.28)); wa.strand(s.pts, wd, 0.3, cc, s.tip ? C(shd(wHex, s.tip)) : cc, rnd); } add(wa.mesh({ rough: 0.8, op })); };
@@ -168,9 +168,11 @@ const FB3D = (function () {
         [-1, 1].forEach(sd => { const dir = fold ? fw.t.clone().multiplyScalar(0.96).add(fw.z.clone().multiplyScalar(sd * 0.22)).add(V(0, 0.05, 0)).normalize() : fw.t.clone().multiplyScalar(0.4).add(fw.z.clone().multiplyScalar(sd * 0.92)).add(V(0, 0.04, 0)).normalize(); feather(tp.clone().add(V(0, 1, 0)), dir, V(0, 1, 0), len, wd, V(0, 0, 0), wHex); }); }
       else if (wst === "tent") { const xEnd = at(1).x + H.L * 0.28, tie = tp; strands(70, () => { const s = rnd() * 2 - 1, zs = s * (Math.max(L.bodyR(0.5), 3) + 3), hg = (H.R * 0.19 + 3) * (1 - 0.55 * Math.abs(s)), xm = (tie.x + xEnd) / 2, yb = tie.y, l = 0.75 + rnd() * 0.3;
           return { pts: [tie.clone().add(V(0, 0, s * 2)), V(tie.x + (xm - tie.x) * 0.5, yb + hg * 1.1, zs * 0.7), V(xm, yb + hg * 1.2, zs), V(tie.x + (xEnd - tie.x) * l, yb + hg * 0.5 - 3 * Math.abs(s), zs * 1.25)], tip: -0.45 * rnd() }; }, 2.2); }
-      else if (wst === "streamer") { const xe = at(1).x + H.L * 0.45, big = wm === "hackletip", n = wm === "krystal" ? 16 : big ? 5 : 48, sx = tp.x + 4, sy = tp.y;
-        if (big) { for (let i = 0; i < n; i++) { const f = i / (n - 1) - 0.5, dir = V(1, -0.12 - f * 0.1, f * 0.7).normalize(); feather(V(sx, sy, 0), dir, V(0, 1, 0), xe - sx, 20, V(0, -10, 0), wHex); } }
-        else strands(n, () => { const f = rnd(), s = rnd() * 2 - 1; return { pts: [V(sx, sy + 3, s * 2), V(sx + (xe - sx) * 0.35, sy + 4 - f * 2, s * 5), V(sx + (xe - sx) * 0.7, sy - 4 - f * 9, s * 9), V(xe + (rnd() - 0.5) * 22 + (wm === "krystal" ? 25 : 0), sy - 8 - f * 15, s * 11)], tip: wm === "krystal" ? 0.6 : -0.1 * f }; }, wm === "krystal" ? 1.2 : 2); }
+      else if (wst === "streamer") { const xe = at(1).x + H.L * 0.45, big = wm === "hackletip", n = wm === "krystal" ? 16 : big ? 7 : 48, sx = tp.x + 4, sy = tp.y;
+        if (big) { for (let i = 0; i < n; i++) { const f = i / (n - 1) - 0.5, dir = V(1, -0.12 - f * 0.1, f * 0.7).normalize(); feather(V(sx, sy, 0), dir, V(0, 1, 0), xe - sx, 30, V(0, -8, 0), wHex); } }
+        else { const kr = wm === "krystal", NN = kr ? 36 : 150, vr = H.R * (kr ? 0.5 : 0.36), len = xe - sx;
+          strands(NN, () => { const a = rnd() * PI * 2, rr = Math.sqrt(rnd()), y = Math.sin(a) * vr * rr * 0.8 + vr * 0.25, z = Math.cos(a) * vr * rr, l = len * (0.82 + rnd() * 0.22), dr = -(2 + rnd() * 8);
+            return { pts: [V(sx, sy + y * 0.15, z * 0.15), V(sx + l * 0.3, sy + y * 0.75 + 2, z * 0.7), V(sx + l * 0.65, sy + y + dr * 0.4, z), V(sx + l, sy + y * 0.9 + dr + (kr ? 10 : 0), z * 1.1)], tip: kr ? 0.6 : -0.25 * rnd() }; }, kr ? 1.6 : 3.6); } }
       else if (wst === "wound") { const f = frame(uw), ha2 = new Acc(), len = H.R * 0.8; for (let i = 0; i < 40; i++) { const ph = i / 40 * PI * 2, out = f.up.clone().multiplyScalar(Math.cos(ph)).add(f.z.clone().multiplyScalar(Math.sin(ph))), cc = C(shd(wHex, (rnd() - 0.5) * 0.25)); ha2.strand(fibPts(f.o.clone().add(out.clone().multiplyScalar(4)), out.clone().add(f.t.clone().multiplyScalar(0.3)).normalize(), len * (0.85 + rnd() * 0.3), f.t.clone().multiplyScalar(0.1), 3), 1.25, 0.3, cc, cc, rnd); } add(ha2.mesh()); } }
 
     /* Hantelaugen */
@@ -203,7 +205,7 @@ const FB3D = (function () {
     destroy();
     const w = host.clientWidth || 360, h = host.clientHeight || 260;
     const scene = new T.Scene(), camera = new T.PerspectiveCamera(30, w / h, 0.5, 5000);
-    const renderer = new T.WebGLRenderer({ antialias: true, alpha: true });
+    const renderer = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: !!(opts && opts.still) });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); renderer.setSize(w, h); host.appendChild(renderer.domElement);
     try { scene.environment = envMap(renderer); } catch (e) { /* ohne Umgebungsreflexe weiter */ }
     const controls = new T.OrbitControls(camera, renderer.domElement);
