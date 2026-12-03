@@ -7,7 +7,7 @@ const de = o => (o && typeof o === "object" && "de" in o ? o.de : o);
 const { O } = require("./fly_overrides.js");
 d.MATERIALS.body.push({ id: "foam", de: "Schaumstoff", en: "Foam" }, { id: "rubber", de: "Gummi / Silikon", en: "Rubber" });
 d.MATERIALS.head.push({ id: "deerhair", de: "Rehhaar (gesponnen)", en: "Spun deer hair" });
-d.MATERIALS.hook.push({ id: "jig", de: "Jig-Haken (90° Öhr)", en: "Jig hook (90° eye)" });
+d.MATERIALS.hook.push({ id: "jig", de: "Jig-Haken kurz (45°-Öhr, Krallenspitze, ohne Widerhaken)", en: "Jig hook (90° eye)" });
 d.SLOT_DEFS.body.hasStyle = true;
 d.SLOT_DEFS.hook.hasStyle = true;
 d.FLIES.forEach(f => { if (O[f.id]) O[f.id](f); });

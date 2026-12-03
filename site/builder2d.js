@@ -12,10 +12,10 @@ const FBDraw = (function () {
   const colorOf = id => FB.COLORS.find(c => c.id === id) || { hex: "#888888" };
 
   const HOOKS = {
-    dry:      { L: 170, R: 48, w: 2.5, eyeR: 9,  down: 1, bow: 0, alpha: 0,    W: 560, Hh: 300, oy: 0.56, cw: 400 },
-    nymph:    { L: 200, R: 46, w: 3.4, eyeR: 10, down: 1, bow: 9, alpha: 0,    W: 560, Hh: 300, oy: 0.44, cw: 370 },
-    streamer: { L: 300, R: 54, w: 4.4, eyeR: 12, down: 0, bow: 0, alpha: 0,    W: 780, Hh: 340, oy: 0.42, cw: 560 },
-    jig:      { L: 165, R: 47, w: 3.4, eyeR: 9,  down: 0, bow: 0, alpha: 0,    eyeAng: 90, W: 560, Hh: 300, oy: 0.50, cw: 340 },
+    dry:      { flat: 0.86, L: 170, R: 48, w: 2.5, eyeR: 9,  down: 1, bow: 0, alpha: 0,    W: 560, Hh: 300, oy: 0.56, cw: 400 },
+    nymph:    { flat: 0.84, L: 200, R: 46, w: 3.4, eyeR: 10, down: 1, bow: 9, alpha: 0,    W: 560, Hh: 300, oy: 0.44, cw: 370 },
+    streamer: { flat: 0.86, L: 300, R: 54, w: 4.4, eyeR: 12, down: 0, bow: 0, alpha: 0,    W: 780, Hh: 340, oy: 0.42, cw: 560 },
+    jig:      { flat: 0.62, L: 128, R: 60, w: 3.4, eyeR: 9,  down: 0, bow: 0, alpha: 0,    eyeAng: 45, eyeOff: 1.7, tipLen: 0.3, bR: 44, bendPts: [[22, 3], [46, 18], [62, 48], [58, 82], [36, 104], [4, 110], [-26, 102], [-46, 86], [-56, 68]], W: 560, Hh: 300, oy: 0.46, cw: 290 },
     scud:     { L: 185, R: 42, w: 3.4, eyeR: 10, down: 1, bow: 0, alpha: 0.95, W: 560, Hh: 300, oy: 0.30, cw: 330 },
   };
 
@@ -48,40 +48,56 @@ const FBDraw = (function () {
     nickel: { g: ["#d6dade", "#9aa1a8", "#6b7279"], glint: "#fbfcfd", gOp: 0.85, tip: "#b7bcc1", barb: "#a9afb5" },
   };
   const finishOf = id => FINISH[id] || FINISH.blacknickel;
-  function hookSvg(hk, uid, fin) {
-    fin = fin || FINISH.blacknickel;
-    const { H, at } = hk, w = H.w, o = [];
-    const E = at(1), C = { x: E.x + H.R * E.nx, y: E.y + H.R * E.ny }, th0 = E.a - PI / 2;
+  /* Hakengeometrie (Pixel, y nach unten): Schenkel + Bogen als Linienzug, Spitze, Öhr. Gemeinsam für 2D und 3D. */
+  function hookGeom(hk) {
+    const { H, at } = hk, w = H.w;
+    const E = at(1), kf = H.flat || 1, C = { x: E.x + kf * H.R * E.nx, y: E.y + kf * H.R * E.ny }, th0 = E.a - PI / 2;
+    const Tx = Math.cos(E.a), Ty = Math.sin(E.a);
+    const bendPt = (psi, rr) => { rr = rr || H.R; return [C.x + rr * Math.cos(psi) * Tx + kf * rr * Math.sin(psi) * E.nx, C.y + rr * Math.cos(psi) * Ty + kf * rr * Math.sin(psi) * E.ny]; };
     const wire = [];
     for (let i = 0; i <= 24; i++) { const p = at(i / 24); wire.push([p.x, p.y]); }
-    let th = th0;
-    for (let d = 5; d <= 235; d += 5) { th = th0 + d * PI / 180; wire.push([C.x + H.R * Math.cos(th), C.y + H.R * Math.sin(th)]); }
-    const last = wire[wire.length - 1], td = { x: -Math.sin(th), y: Math.cos(th) };
-    const tip = { x: last[0] + td.x * 0.55 * H.R, y: last[1] + td.y * 0.55 * H.R };
+    let psi = -PI / 2, last, td;
+    if (H.bendPts) { // Jig-Haken: Bogen aus Stützpunkten (relativ zum Schenkelende), Catmull-Rom
+      const P = [[0, 0]].concat(H.bendPts), G = i => P[Math.max(0, Math.min(P.length - 1, i))];
+      for (let i = 0; i < P.length - 1; i++) for (let k = 1; k <= 10; k++) { const t = k / 10, t2 = t * t, t3 = t2 * t, p0 = G(i - 1), p1 = G(i), p2 = G(i + 1), p3 = G(i + 2);
+        const cr = j => 0.5 * ((2 * p1[j]) + (-p0[j] + p2[j]) * t + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t2 + (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * t3);
+        const lx = cr(0), ly = cr(1); wire.push([E.x + lx * Tx + ly * E.nx, E.y + lx * Ty + ly * E.ny]); }
+      last = wire[wire.length - 1]; const pv = wire[wire.length - 3], tl = Math.hypot(last[0] - pv[0], last[1] - pv[1]) || 1; td = { x: (last[0] - pv[0]) / tl, y: (last[1] - pv[1]) / tl };
+    } else {
+    for (let d = 5; d <= (H.bendDeg || 226); d += 5) { psi = -PI / 2 + d * PI / 180; wire.push(bendPt(psi)); }
+    last = wire[wire.length - 1]; const tx0 = -Math.sin(psi) * Tx + kf * Math.cos(psi) * E.nx, ty0 = -Math.sin(psi) * Ty + kf * Math.cos(psi) * E.ny, tl0 = Math.hypot(tx0, ty0); td = { x: tx0 / tl0, y: ty0 / tl0 }; }
+    const tip = { x: last[0] + td.x * (H.tipLen || 0.42) * H.R, y: last[1] + td.y * (H.tipLen || 0.42) * H.R };
     const tb = { x: tip.x - td.x * 0.26 * H.R, y: tip.y - td.y * 0.26 * H.R };
     wire.push([tb.x, tb.y]);
     const d = "M" + wire.map(p => f1(p[0]) + "," + f1(p[1])).join(" L");
     // Auge
     const er = H.eyeR, ang = (H.eyeAng != null ? H.eyeAng : (H.down ? -40 : -18)) * PI / 180, st = at(0);
-    const ec = H.eyeAng === 90 ? { x: st.x, y: st.y - er } : { x: st.x - er * Math.cos(ang), y: st.y - er * Math.sin(ang) };
+    const eo = H.eyeOff || 1, ec = { x: st.x - er * eo * Math.cos(ang), y: st.y - er * eo * Math.sin(ang) };
+    return { wire, tip, tb, td, ec, er, ang, eo, st, E, bendPt, w };
+  }
+
+  function hookSvg(hk, uid, fin) {
+    fin = fin || FINISH.blacknickel;
+    const { H, at } = hk, w = H.w, o = [];
+    const G = hookGeom(hk), { wire, tip, tb, td, ec, er, ang, eo, st, E, bendPt } = G;
+    const d = "M" + wire.map(p => f1(p[0]) + "," + f1(p[1])).join(" L");
     // Schatten, Metall, Glanz
     o.push(`<g fill="none" stroke-linecap="round" stroke-linejoin="round">`);
     o.push(`<path d="${d}" stroke="#2b2f33" stroke-width="${f1(w + 1.6)}" opacity=".28" transform="translate(.8,1.8)"/>`);
     o.push(`<circle cx="${f1(ec.x)}" cy="${f1(ec.y)}" r="${f1(er)}" stroke="#2b2f33" stroke-width="${f1(w * 0.95)}" opacity=".28" transform="translate(.8,1.8)"/>`);
     o.push(`<path d="${d}" stroke="url(#hk${uid})" stroke-width="${f1(w)}"/>`);
     o.push(`<circle cx="${f1(ec.x)}" cy="${f1(ec.y)}" r="${f1(er)}" stroke="url(#hk${uid})" stroke-width="${f1(w * 0.95)}"/>`);
+    if (eo > 1) o.push(`<path d="M${f1(st.x)},${f1(st.y)} L${f1(ec.x + er * Math.cos(ang))},${f1(ec.y + er * Math.sin(ang))}" stroke="url(#hk${uid})" stroke-width="${f1(w * 0.95)}" stroke-linecap="round"/>`);
     // Glanzlinie oben am Schenkel und außen am Bogen
     let hl = ""; for (let i = 0; i <= 24; i++) { const p = at(i / 24); hl += (i ? " L" : "M") + f1(p.x - p.nx * w * 0.24) + "," + f1(p.y - p.ny * w * 0.24); }
     o.push(`<path d="${hl}" stroke="${fin.glint}" stroke-width="${f1(w * 0.26)}" opacity="${fin.gOp}"/>`);
-    let hb = ""; for (let a = 20; a <= 170; a += 6) { const t2 = th0 + a * PI / 180; hb += (a > 20 ? " L" : "M") + f1(C.x + (H.R + w * 0.2) * Math.cos(t2)) + "," + f1(C.y + (H.R + w * 0.2) * Math.sin(t2)); }
+    let hb = ""; if (H.bendPts) { for (let i = 25; i < wire.length - 2; i++) hb += (i > 25 ? " L" : "M") + f1(wire[i][0] - w * 0.2) + "," + f1(wire[i][1] - w * 0.22); }
+    else for (let a = 20; a <= 170; a += 6) { const q2 = bendPt(-PI / 2 + a * PI / 180, H.R + w * 0.2); hb += (a > 20 ? " L" : "M") + f1(q2[0]) + "," + f1(q2[1]); }
     o.push(`<path d="${hb}" stroke="${fin.glint}" stroke-width="${f1(w * 0.22)}" opacity="${f1(fin.gOp * 0.7)}"/>`);
     o.push(`</g>`);
     // Spitze (zugespitzt) und Widerhaken
     const nx = -td.y, ny = td.x;
     o.push(`<path d="M${f1(tb.x + nx * w * 0.5)},${f1(tb.y + ny * w * 0.5)} L${f1(tip.x)},${f1(tip.y)} L${f1(tb.x - nx * w * 0.5)},${f1(tb.y - ny * w * 0.5)} Z" fill="${fin.tip}"/>`);
-    const mid = at(0.5); let inn = { x: nx, y: ny }; if ((mid.x - tip.x) * nx + (mid.y - tip.y) * ny < 0) inn = { x: -nx, y: -ny };
-    const b0 = { x: tip.x - td.x * 0.19 * H.R, y: tip.y - td.y * 0.19 * H.R };
-    o.push(`<path d="M${f1(b0.x)},${f1(b0.y)} L${f1(b0.x - td.x * 0.17 * H.R + inn.x * 0.1 * H.R)},${f1(b0.y - td.y * 0.17 * H.R + inn.y * 0.1 * H.R)} L${f1(b0.x - td.x * 0.2 * H.R)},${f1(b0.y - td.y * 0.2 * H.R)} Z" fill="${fin.barb}"/>`);
     return o.join("");
   }
 
@@ -178,12 +194,11 @@ const FBDraw = (function () {
     return s;
   }
 
-  function render(build, opts) {
-    opts = opts || {};
-    const uid = opts.uid || "x", q = opts.q == null ? 1 : opts.q, only = opts.only || null;
+  /* Lage und Profil aller Bauteile (Pixel, wie im 2D-Bild). Wird auch von der 3D-Ansicht genutzt. */
+  function layout(build) {
     const get = t => build.slots.find(s => s.type === t);
-    const on = s => s && s.enabled !== false && (!only || only.has(s.type));
-    const sl = t => { const s = get(t); return on(s) ? s : null; };
+    const sl = t => { const s = get(t); return s && s.enabled !== false ? s : null; };
+    const only = null, opts = {};
     const hookS = get("hook") || { material: "nymph", size: 14 };
     const hk = makeHook(hookS.material, hookS.size || 14), { H, k, at } = hk;
     const R = rng("fly" + (opts.seed || ""));
@@ -195,7 +210,7 @@ const FBDraw = (function () {
     const type = hookS.material === "dry" ? "dry" : hookS.material === "streamer" ? "streamer" : "nymph";
 
     // ---- Lage der Bauteile entlang des Schenkels (u: 0 = Öhr, 1 = Bogen) ----
-    const beadR = bead ? Math.max(8, H.R * (0.34 + (14 - (hookS.size || 14)) * -0.008)) * (hookS.material === "streamer" ? 0.95 : 1) : 0;
+    const beadR = bead ? Math.max(8, (H.bR || H.R) * (0.34 + (14 - (hookS.size || 14)) * -0.008)) * (hookS.material === "streamer" ? 0.95 : 1) : 0;
     const headDeer = !!(head && head.material === "deerhair");
     let front = bead ? Math.min(0.2, (beadR * 2.0) / hk.total + 0.01) : 0.075;
     if (headDeer) front = Math.max(front, bead ? 0.2 : 0.21);
@@ -218,7 +233,64 @@ const FBDraw = (function () {
     // ---- Körperprofil ----
     const bm = bodyS ? bodyS.material : "dubbing_syn", BD = BODY[bm] || BODY.dubbing_syn;
     const wAdd = weight && weight.material !== "dumbbell" ? (WIND[weight.weight] || 2) : 0;
-    const RB = BD.r * H.R + wAdd * 0.8;
+    const RB = BD.r * (H.bR || H.R) + wAdd * 0.8;
+    const cap = t => Math.max(0.3, Math.min(Math.sqrt(Math.max(0, 1 - Math.pow(1 - Math.min(1, t / 0.07), 2))), Math.sqrt(Math.max(0, 1 - Math.pow(1 - Math.min(1, (1 - t) / 0.05), 2)))));
+    const ell = (t, a, b, p) => (t <= a || t >= b) ? 0 : Math.pow(Math.max(0, 1 - Math.pow((t - (a + b) / 2) / ((b - a) / 2), 2)), p == null ? 0.5 : p);
+    const bodyRt = shp === "ant" ? (t => Math.max(H.R * 0.1, H.R * 0.33 * ell(t, 0, 0.54), H.R * 0.25 * ell(t, 0.57, 1)))
+      : shp === "beetle" ? (t => Math.max(0.6, H.R * 0.47 * ell(t, 0, 1, 0.4)))
+      : shp === "foam" ? (t => H.R * 0.36 * Math.pow(Math.max(0, 1 - Math.pow(Math.abs(2 * t - 1), 7)), 0.5) + 0.6)
+      : shp === "ball" ? (t => Math.max(0.6, H.R * 0.56 * ell(t, 0, 1, 0.5)))
+      : shp === "isopod" ? (t => Math.max(0.6, H.R * 0.38 * ell(t, 0, 1, 0.46)))
+      : shp === "worm" ? (() => H.R * 0.1)
+      : (t => RB * (BD.taper + (1 - BD.taper) * Math.pow(t, 0.9)) * cap(t));
+    const thRad = H.R * (type === "dry" ? 0.2 : 0.24) + wAdd * 0.5;
+    const bodyR = u => (bodyOn && u >= uF && u <= uR) ? bodyRt((uR - u) / (uR - uF)) : 0;
+    const topAt = u => { const p = at(u); return { x: p.x, y: p.y - p.ny * Math.max(bodyR(u), uTh && u >= uTh[0] && u <= uTh[1] ? thRad * 0.8 : 0) }; };
+
+    return { hookS, hk, H, k, at, type, bead, beadR, thread, weight, tail, bodyS, rib, thorax, hackle, wing, head, headDeer, front, uF, uR, uHackle, uWing, uTh, wst, hst, legStyle, shp, bm, bodyRt, bodyR, thRad, wAdd, thHex, bodyOn };
+  }
+
+  function render(build, opts) {
+    opts = opts || {};
+    const uid = opts.uid || "x", q = opts.q == null ? 1 : opts.q, only = opts.only || null;
+    const get = t => build.slots.find(s => s.type === t);
+    const on = s => s && s.enabled !== false && (!only || only.has(s.type));
+    const sl = t => { const s = get(t); return on(s) ? s : null; };
+    const hookS = get("hook") || { material: "nymph", size: 14 };
+    const hk = makeHook(hookS.material, hookS.size || 14), { H, k, at } = hk;
+    const R = rng("fly" + (opts.seed || ""));
+    const o = [];
+
+    const bead = sl("bead"), thread = get("thread") || { color: "black" }, weight = sl("weight"), tail = sl("tail"), bodyS = get("body"), rib = sl("rib"), thorax = sl("thorax"), hackle = sl("hackle"), wing = sl("wing"), head = sl("head");
+    const bodyOn = !only || only.has("body");
+    const thHex = colorOf(thread.color).hex;
+    const type = hookS.material === "dry" ? "dry" : hookS.material === "streamer" ? "streamer" : "nymph";
+
+    // ---- Lage der Bauteile entlang des Schenkels (u: 0 = Öhr, 1 = Bogen) ----
+    const beadR = bead ? Math.max(8, (H.bR || H.R) * (0.34 + (14 - (hookS.size || 14)) * -0.008)) * (hookS.material === "streamer" ? 0.95 : 1) : 0;
+    const headDeer = !!(head && head.material === "deerhair");
+    let front = bead ? Math.min(0.2, (beadR * 2.0) / hk.total + 0.01) : 0.075;
+    if (headDeer) front = Math.max(front, bead ? 0.2 : 0.21);
+    let cur = front, uHackle = null, uWing = null, uTh = null;
+    const wst = wing ? wing.style || "tent" : null;
+    const hst = hackle ? hackle.style || "collar" : null;
+    const legStyle = !!(hackle && (hst === "legs" || hst === "bugs" || hst === "knot"));
+    const shp = (bodyS && bodyS.style) || "normal";
+    if (hackle && hst !== "palmered" && wst !== "parachute" && !legStyle) { uHackle = cur + 0.04; cur = uHackle + 0.03; }
+    if (wing && (wst === "upright" || wst === "post" || wst === "spent")) { uWing = cur + 0.045; cur = uWing + 0.035; }
+    else if (wing && wst === "parachute") { uWing = cur + 0.07; uHackle = uWing; cur = uWing + 0.045; }
+    else if (wing) { uWing = front + 0.03; }
+    if (thorax) { const len = type === "dry" ? 0.13 : 0.19; uTh = [cur - 0.01, cur - 0.01 + len]; cur = uTh[1] - 0.025; }
+    let uR = 0.985, uF = Math.max(cur, front + 0.02);
+    if (shp === "beetle") { uR = 0.96; uF = Math.max(uF, uR - 0.52); }
+    else if (shp === "ball") { const c = Math.max(uF + 0.15, 0.4); uF = c - 0.15; uR = c + 0.15; }
+    else if (shp === "isopod") { uR = 0.95; uF = Math.max(uF, uR - 0.5); }
+    else if (shp === "ant") { uR = 0.97; }
+
+    // ---- Körperprofil ----
+    const bm = bodyS ? bodyS.material : "dubbing_syn", BD = BODY[bm] || BODY.dubbing_syn;
+    const wAdd = weight && weight.material !== "dumbbell" ? (WIND[weight.weight] || 2) : 0;
+    const RB = BD.r * (H.bR || H.R) + wAdd * 0.8;
     const cap = t => Math.max(0.3, Math.min(Math.sqrt(Math.max(0, 1 - Math.pow(1 - Math.min(1, t / 0.07), 2))), Math.sqrt(Math.max(0, 1 - Math.pow(1 - Math.min(1, (1 - t) / 0.05), 2)))));
     const ell = (t, a, b, p) => (t <= a || t >= b) ? 0 : Math.pow(Math.max(0, 1 - Math.pow((t - (a + b) / 2) / ((b - a) / 2), 2)), p == null ? 0.5 : p);
     const bodyRt = shp === "ant" ? (t => Math.max(H.R * 0.1, H.R * 0.33 * ell(t, 0, 0.54), H.R * 0.25 * ell(t, 0.57, 1)))
@@ -482,5 +554,5 @@ const FBDraw = (function () {
     return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${H.W} ${H.Hh}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Fliege in Seitenansicht"><g transform="translate(${f1(ox)},${f1(oy)}) scale(${f1(k * 100) / 100})">${o.join("")}</g></svg>`;
   }
 
-  return { render, makeHook, colorOf, shade };
+  return { render, makeHook, colorOf, shade, hookGeom, layout, finishOf };
 })();
