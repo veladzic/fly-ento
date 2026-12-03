@@ -11,9 +11,12 @@
   const BV = "15";
   const WEIGHTS = { light: "Leicht", med: "Mittel", heavy: "Schwer" };
   const STYLES = {
-    hackle: { collar: "Kragen (Catskill)", palmered: "Gepalmert (über den Körper)" },
+    hackle: { collar: "Kragen (Catskill)", palmered: "Gepalmert (über den Körper)", legs: "Gummibeine (abstehend)", bugs: "Käfer-/Ameisenbeine (gegliedert)", knot: "Heuschreckenbeine (geknotet)" },
+    body: { normal: "Normal (verjüngt)", ant: "Ameise (zwei Segmente)", beetle: "Käfer (Rückenschild)", hump: "Buckel (Rehhaar, Humpy)", foam: "Schaumstoff-Körper (Chernobyl)", ball: "Kugel (Glo Bug)", worm: "Wurm (lang, ragt über den Bogen)", scud: "Flohkrebs (Rückenschild)", isopod: "Bachassel (oval, Rückenschild)" },
+    hook: { blacknickel: "Black Nickel (dunkel, wie Fulling Mill)", bronze: "Bronze", nickel: "Vernickelt (hell)" },
     wing: { upright: "Aufrecht", tent: "Dachförmig (Köcherfliege)", spent: "Ausgebreitet (Spinner)", post: "Pfosten", parachute: "Parachute", streamer: "Streamer-Flügel", wound: "Kragen aus Flügelmaterial" },
   };
+  const SHELLED = new Set(["beetle", "hump", "foam", "scud", "isopod"]);
   const LENS = { short: "Kurz", med: "Mittel", long: "Lang", xlong: "Sehr lang" };
   const TYPE_COL = { dry: ["#FBF0D9", "#7A4E12"], nymph: ["#E4EEF1", "#1E5F74"], streamer: ["#EDE9F6", "#4F3D86"] };
   const colorSet = type => type === "bead" ? ["gold", "silver", "copper", "black", "orange", "red"]
@@ -54,7 +57,8 @@
     if (m) a.push(m.n); if (def.color && c) a.push(c.n);
     if (def.size && s.size) a.push("#" + s.size);
     if (def.weight && s.weight) a.push(WEIGHTS[s.weight] || s.weight);
-    if (s.style) a.push((STYLES[s.type] || {})[s.style] || s.style);
+    if (s.style && !(s.type === "body" && s.style === "normal") && !(s.type === "hook" && s.style === "blacknickel")) a.push((STYLES[s.type] || {})[s.style] || s.style);
+    if (s.type === "body" && s.shell && SHELLED.has(s.style)) { const sc = COLOR(s.shell); if (sc) a.push("Rücken: " + sc.n); }
     return a.join(" · ");
   };
   function warnings() {
@@ -108,6 +112,7 @@
       if (def.size) body += `<label class="fld"><span>Hakengröße</span><select data-f="size" data-t="${t}">${FB.SIZES.map(z => `<option value="${z}" ${z === s.size ? "selected" : ""}>#${z}</option>`).join("")}</select></label>`;
       if (def.weight && s.material !== "dumbbell") body += `<label class="fld"><span>Menge</span><select data-f="weight" data-t="${t}">${Object.entries(WEIGHTS).map(([k, n]) => `<option value="${k}" ${k === s.weight ? "selected" : ""}>${n}</option>`).join("")}</select></label>`;
       if (def.style) body += `<label class="fld"><span>Stil</span><select data-f="style" data-t="${t}">${Object.entries(STYLES[t]).map(([k, n]) => `<option value="${k}" ${k === s.style ? "selected" : ""}>${n}</option>`).join("")}</select></label>`;
+      if (t === "body" && SHELLED.has(s.style)) body += `<div class="fld"><span>Rückenfarbe</span><div class="bsws">${colorSet("body").map(id => { const cc = COLOR(id); return `<button type="button" class="bsq ${s.shell === id ? "on" : ""}" data-shell="${id}" title="${E(cc.n)}" aria-label="${E(cc.n)}" style="background:${cc.hex}"></button>`; }).join("")}</div></div>`;
       if (def.len) body += `<label class="fld"><span>Faserlänge</span><select data-f="hackLen" data-t="${t}">${Object.entries(LENS).map(([k, n]) => `<option value="${k}" ${k === (s.hackLen || "med") ? "selected" : ""}>${n}</option>`).join("")}</select></label>`;
       if (def.sweep) body += `<label class="fld"><span>Neigung nach hinten: <b data-sw>${s.hackSweep != null ? s.hackSweep : 18}°</b></span><input type="range" min="0" max="60" step="3" value="${s.hackSweep != null ? s.hackSweep : 18}" data-f="hackSweep" data-t="${t}"></label>`;
     } else body = `<p class="hint">Dieses Bauteil ist ausgeschaltet.</p>`;
@@ -259,6 +264,7 @@
     if ((b = t.closest("[data-oset]"))) { const s = saved.find(x => x.sid === b.dataset.oset); if (!s) return; st.flyId = s.flyId && FLY(s.flyId) ? s.flyId : null; st.build = { id: s.flyId || "scratch", custom: !!s.custom, slots: s.slots.map(x => ({ ...x })) }; st.name = s.name; st.step = 0; st.shop = false; st.view = "build"; draw(); return; }
     if ((b = t.closest("[data-del]"))) { saved = saved.filter(x => x.sid !== b.dataset.del); persistSaved(); draw(); return; }
     if ((b = t.closest("[data-mode]"))) { st.mode = b.dataset.mode; host.querySelectorAll("[data-mode]").forEach(x => x.classList.toggle("on", x === b)); paintPreview(); return; }
+    if ((b = t.closest("[data-shell]"))) { const s = slotOf(st.build, "body"); if (!s) return; s.shell = b.dataset.shell; persistScratch(); rerenderSlot("body"); refresh(); return; }
     if ((b = t.closest("[data-color]"))) { const s = slotOf(st.build, b.dataset.t); if (!s) return; s.color = b.dataset.color; persistScratch(); rerenderSlot(b.dataset.t); refresh(); return; }
     if ((b = t.closest("[data-add]"))) { const ty = b.dataset.add; const s = defaultSlot(ty, flyType()); s.enabled = true; st.build.slots.push(s); st.build.slots.sort((x, y) => FB.SLOT_ORDER.indexOf(x.type) - FB.SLOT_ORDER.indexOf(y.type)); st.open.add(ty); persistScratch(); rerenderSlot(ty); refresh(); return; }
     if ((b = t.closest("[data-step]"))) { st.step = Math.max(0, st.step + parseInt(b.dataset.step, 10)); paintSide(); return; }
