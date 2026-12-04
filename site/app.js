@@ -18,17 +18,14 @@ function toast(t) {
 
 /* ========== Navigation ========== */
 const GROUPS = [
-  {k: "water", t: "Am Wasser", short: "Am Wasser", d: "Was fressen die Fische gerade? Bedingungen, Haken, Vorfach und Bestimmung.",
-   tabs: [["now", "Jetzt", [["now", "Jetzt am Wasser"], ["cond", "Bedingungen & Tipps"]]],
-          ["tip", "Fischen", [["tip", "Haken & Vorfach"], ["tech", "Technik"], ["read", "Gewässer lesen"]]],
-          ["prey", "Beute & Probe", [["prey", "Beute der Fische"], ["probe", "Probe & Wasserqualität"]]],
-          ["key", "Bestimmung"]]},
-  {k: "ins", t: "Insekten nachschlagen", short: "Insekten", d: "Eintags-, Köcher- und Steinfliegen im Detail, alle Gruppen, Saison und Verbreitung.",
-   tabs: [["tree", "Übersicht", [["tree", "Organigramm"], ["life", "Lebenszyklen"], ["gloss", "Glossar"]]],
-          ["mayfly", "Gruppen", [["mayfly", "Eintagsfliegen"], ["caddis", "Köcherfliegen"], ["stone", "Steinfliegen"]]],
-          ["cal", "Saison & Karte", [["cal", "Schlupfkalender"], ["map", "Weltkarte"]]]]},
-  {k: "tie", t: "Wiki", short: "Wiki", d: "Nachschlagen und Binden: Wiki-Artikel, Muster mit Rezepten und Starter-Box, Fliegen-Baukasten mit 2D/3D-Vorschau, deine Box und das Fangbuch.",
+  {k: "water", t: "Am Wasser", short: "Am Wasser", d: "Schnelle Antworten am Wasser: was gerade fliegt, wohin du wirfst und welches Vorfach zum Haken passt.",
+   tabs: [["now", "Jetzt"], ["spot", "Wasserart"], ["tip", "Haken & Vorfach"], ["cond", "Bedingungen"]]},
+  {k: "tie", t: "Wiki", short: "Wiki", d: "Alles zum Nachschlagen und Binden: Insekten, Bestimmung, Beute & Probe, Technik, Gewässer lesen, Saison, Muster mit Rezepten, Fliegen-Baukasten, deine Box und das Fangbuch.",
    tabs: [["wiki", "Wiki"],
+          ["tree", "Insekten", [["tree", "Organigramm"], ["mayfly", "Eintagsfliegen"], ["caddis", "Köcherfliegen"], ["stone", "Steinfliegen"], ["life", "Lebenszyklen"], ["gloss", "Glossar"]]],
+          ["key", "Bestimmung", [["key", "Bestimmung"], ["prey", "Beute der Fische"], ["probe", "Probe & Wasserqualität"]]],
+          ["tech", "Fischen", [["tech", "Technik"], ["read", "Gewässer lesen"]]],
+          ["cal", "Saison & Karte", [["cal", "Schlupfkalender"], ["map", "Weltkarte"]]],
           ["atlas", "Muster", [["atlas", "Muster-Atlas"], ["rec", "Binderezepte"], ["starter", "Starter-Box"]]],
           ["builder", "Fliegen bauen"],
           ["box", "Box & Fangbuch"]]}

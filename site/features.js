@@ -271,8 +271,15 @@ const setSeg = (id, v) => { const inp = document.getElementById(id); inp.value =
 (function hooktool() {
   // [X, Durchmesser mm, Tragkraft kg (Nylon-Mittel), Tragkraft-Spanne, typische Hakengrößen]
   const X = [[0, .28, 7.0, "6–7", "#2–4 (bis 1/0)"], [1, .25, 6.0, "5–6", "#2–6"], [2, .23, 5.0, "4–5", "#4–8"], [3, .20, 3.9, "3,5–4", "#6–12"], [4, .18, 2.7, "2,5–3", "#12–18"], [5, .15, 2.2, "2–2,5", "#14–18"], [6, .13, 1.6, "1,5–1,8", "#16–22"], [7, .10, 1.1, "1–1,2", "#18–24"], [8, .075, 0.8, "0,7–0,9", "#22–28"]];
-  $("#xTable").innerHTML = `<thead><tr><th>Stärke</th><th>Durchmesser</th><th>Tragkraft Nylon (ca.)</th><th>Typische Hakengrößen</th></tr></thead><tbody>${X.map(([x, d, kg, rng, hk]) => `<tr><td>${x}X</td><td>${String(d.toFixed(d < .1 ? 3 : 2)).replace(".", ",")} mm</td><td>${rng} kg</td><td>${hk}</td></tr>`).join("")}</tbody><tfoot><tr><td colspan="4" class="hint">Der Durchmesser ist genormt (0X = 0,011 Zoll, je X 0,001 Zoll dünner). Die Tragkraft hängt stark vom Hersteller ab (Nylon, Fluorocarbon, Alter) und schwankt um etwa ±25 %.</td></tr></tfoot>`;
   const nf = (n, d = 1) => n.toFixed(d).replace(".", ",");
+  /* X-Zahl aus dem Durchmesser: 0X = 0,011 Zoll, je X 0,001 Zoll dünner; dicker als 0X heißt 01X, 02X … */
+  const xOf = mm => { const x = Math.round(11 - mm / .0254); return x >= 0 ? x + "X" : "0" + -x + "X"; };
+  /* Tragkraft Nylon ca. in kg: Tabellenwert, sonst aus dem Durchmesser geschätzt */
+  const kgOf = mm => { const r = X.find(([, d]) => Math.abs(d - mm) < .006); return r ? r[2] : mm <= .28 ? 97.8 * mm * mm : 7 * Math.pow(mm / .28, 1.6); };
+  const lbOf = mm => { const lb = kgOf(mm) * 2.2046; return lb < 10 ? nf(lb, 1) : String(Math.round(lb)); };
+  const dTxt = mm => `${nf(mm, mm < .1 ? 3 : 2)} mm`, xlb = mm => `${xOf(mm)} · ${lbOf(mm)} lb`;
+  const XT = [[.356, "Vorfach-Basis, Streamer"], [.330, "Vorfach-Basis, große Streamer"], [.305, "Streamer, Hecht-Vorfach-Mitte"]].map(([d, hk]) => [xOf(d), d, hk]).concat(X.map(([x, d, , , hk]) => [x + "X", d, hk]));
+  $("#xTable").innerHTML = `<thead><tr><th>Stärke</th><th>Durchmesser</th><th>Tragkraft Nylon (ca.)</th><th>Typische Hakengrößen</th></tr></thead><tbody>${XT.map(([x, d, hk]) => `<tr><td>${x}</td><td>${dTxt(d)}</td><td>${lbOf(d)} lb · ${nf(kgOf(d), 1)} kg</td><td>${hk}</td></tr>`).join("")}</tbody><tfoot><tr><td colspan="4" class="hint">Der Durchmesser ist genormt (0X = 0,011 Zoll, je X 0,001 Zoll dünner; dicker als 0X heißt 01X, 02X, 03X). Die Tragkraft hängt stark vom Hersteller ab (Nylon, Fluorocarbon, Alter) und schwankt um etwa ±25 %.</td></tr></tfoot>`;
   const cm = m => Math.round(m * 100);
   const COL = {base: "var(--ink)", mid: "var(--water)", tip: "#B8791B", ind: "#D9542B", sight: "#C9A227"};
 
@@ -327,13 +334,31 @@ const setSeg = (id, v) => { const inp = document.getElementById(id); inp.value =
       }
       const w = Math.max(p.len, .25) / total * W, y = 64;
       h += `<line x1="${x}" y1="${y}" x2="${x + w}" y2="${y}" stroke="${COL[p.c]}" stroke-width="${Math.max(2, p.d * 12)}" stroke-linecap="round"/>`;
-      h += `<text x="${x + w / 2}" y="40" text-anchor="middle" class="lt">${esc(p.n.length > 16 ? p.n.split(" ")[0] : p.n)}</text><text x="${x + w / 2}" y="26" text-anchor="middle" class="lt2">${p.len >= 1 ? nf(p.len, 1) + " m" : cm(p.len) + " cm"}</text><text x="${x + w / 2}" y="100" text-anchor="middle" class="lt2">${nf(p.d, 2)} mm</text>`;
+      h += `<text x="${x + w / 2}" y="40" text-anchor="middle" class="lt">${esc(p.n.length > 16 ? p.n.split(" ")[0] : p.n)}</text><text x="${x + w / 2}" y="26" text-anchor="middle" class="lt2">${p.len >= 1 ? nf(p.len, 1) + " m" : cm(p.len) + " cm"}</text><text x="${x + w / 2}" y="100" text-anchor="middle" class="lt2">${dTxt(p.d)}</text><text x="${x + w / 2}" y="114" text-anchor="middle" class="lt3">${xlb(p.d)}</text>`;
       if (p.fly === "drop") { const dx = x + w - 4; h += `<path d="M${dx} 64v28" stroke="${COL.tip}" stroke-width="2" fill="none"/><path d="M${dx - 4} 92v8c0 6 8 6 8 0" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/>`; }
       if (p.drops && p.drops > 1) { const dx = x + w * .5; h += `<path d="M${dx} 64v28" stroke="${COL.tip}" stroke-width="2" fill="none"/><path d="M${dx - 4} 92v8c0 6 8 6 8 0" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/>`; }
       x += w;
     });
-    h += `<path d="M${x + 4} 54v26c0 9 6 12 11 12 6 0 9-4 9-10v-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><text x="${x + 14}" y="116" text-anchor="middle" class="lt2">Fliege</text></svg>`;
+    h += `<path d="M${x + 4} 54v26c0 9 6 12 11 12 6 0 9-4 9-10v-4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><text x="${x + 14}" y="132" text-anchor="middle" class="lt2">Fliege</text></svg>`;
     return h;
+  }
+
+  /* Hochkant fürs Handy: Schnur oben, Fliege unten, Beschriftung groß daneben. */
+  function svgV(sp) {
+    const L = 30, T = 4, drawn = sp.parts.filter(p => p.len > 0), total = drawn.reduce((s, p) => s + p.len, 0);
+    const hook = (x, y) => `<path d="M${x} ${y}l-14 10" stroke="${COL.tip}" stroke-width="2" fill="none"/><path d="M${x - 14} ${y + 10}v8c0 7-9 7-9 0" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
+    let y = 30, h = `<text x="${L + 22}" y="${T + 14}" class="lv2">↑ Fliegenschnur</text><line x1="${L}" y1="${T}" x2="${L}" y2="${y}" stroke="#C9CFC6" stroke-width="5" stroke-linecap="round"/>`;
+    sp.parts.forEach(p => {
+      if (!p.len) { h += `<circle cx="${L}" cy="${y + 12}" r="10" fill="${COL.ind}" stroke="#fff" stroke-width="2"/><text x="${L + 22}" y="${y + 17}" class="lv">Indikator</text>`; y += 30; return; }
+      const sh = Math.max(60 + (p.drops || 0) * 30, p.len / total * 170), m = y + sh / 2;
+      h += `<line x1="${L}" y1="${y}" x2="${L}" y2="${y + sh}" stroke="${COL[p.c]}" stroke-width="${Math.max(2.5, p.d * 14)}" stroke-linecap="round"/>`;
+      h += `<text x="${L + 22}" y="${m - 10}" class="lv">${esc(p.n)}</text><text x="${L + 22}" y="${m + 8}" class="lv2">${p.len >= 1 ? nf(p.len, 1) + " m" : cm(p.len) + " cm"} · ${dTxt(p.d)}</text><text x="${L + 22}" y="${m + 26}" class="lv3">${xlb(p.d)}</text>`;
+      if (p.drops && p.drops > 1) h += hook(L, y + sh * .3);
+      if (p.fly === "drop") h += hook(L, y + sh - 12);
+      y += sh;
+    });
+    h += `<path d="M${L} ${y}v18c0 11 7 15 13 15 8 0 11-6 11-12v-5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><text x="${L + 34}" y="${y + 26}" class="lv">Fliege</text>`;
+    return `<svg viewBox="0 0 320 ${y + 42}" role="img" aria-label="Vorfachaufbau ${esc(sp.title)}" class="leader v">${h}</svg>`;
   }
 
   function calc() {
@@ -346,16 +371,17 @@ const setSeg = (id, v) => { const inp = document.getElementById(id); inp.value =
     const sp = spec(type, {row, len, depth, flies: nflies, mat});
     const mm = (HOOKS[h] || HOOKS[h + 1] || [0])[0];
     const third = type === "dry" ? ["~" + nf(mm) + " mm", "Körperlänge ≈"] : type === "ind" ? [nf(sp.ind, 2) + " m", "Indikator–Fliege"] : ["60–90 cm", "Sighter"];
-    $("#tcTiles").innerHTML = `<div><b>${nf(sp.total, 1)} m</b><span>Gesamtlänge Vorfach</span></div><div><b>${x}X · ${nf(row[1], 2)} mm</b><span>Tippet-Stärke</span></div><div><b>${esc(third[0])}</b><span>${esc(third[1])}</span></div><div><b>${sp.flies}</b><span>${sp.flies === 1 ? "Fliege" : "Fliegen"}</span></div>`;
-    $("#leaderSvg").innerHTML = svg(sp);
+    $("#tcTiles").innerHTML = `<div><b>${nf(sp.total, 1)} m</b><span>Gesamtlänge Vorfach</span></div><div><b>${x}X · ${nf(row[1], 2)} mm</b><span>Tippet-Stärke · ca. ${lbOf(row[1])} lb</span></div><div><b>${esc(third[0])}</b><span>${esc(third[1])}</span></div><div><b>${sp.flies}</b><span>${sp.flies === 1 ? "Fliege" : "Fliegen"}</span></div>`;
+    $("#leaderSvg").innerHTML = innerWidth < 700 ? svgV(sp) : svg(sp);
     const matches = ALL.filter(g => h >= Math.min(...g.hook) && h <= Math.max(...g.hook));
-    $("#tcOut").innerHTML = `<h4>Teile und Material</h4><div class="cal-wrap"><table class="cmp"><thead><tr><th>Teil</th><th>Länge</th><th>Durchmesser</th><th>Material</th></tr></thead><tbody>${sp.parts.filter(p => p.len > 0).map(p => `<tr><td>${esc(p.n)}</td><td>${p.len >= 1 ? nf(p.len, 2) + " m" : cm(p.len) + " cm"}</td><td>${nf(p.d, 2)} mm</td><td>${esc(p.mat)}</td></tr>`).join("")}</tbody></table></div>
+    $("#tcOut").innerHTML = `<h4>Teile und Material</h4><div class="cal-wrap"><table class="cmp"><thead><tr><th>Teil</th><th>Länge</th><th>Durchmesser · X · lb</th><th>Material</th></tr></thead><tbody>${sp.parts.filter(p => p.len > 0).map(p => `<tr><td>${esc(p.n)}</td><td>${p.len >= 1 ? nf(p.len, 2) + " m" : cm(p.len) + " cm"}</td><td>${dTxt(p.d)}<br><small class="xlb">${xlb(p.d)}</small></td><td>${esc(p.mat)}</td></tr>`).join("")}</tbody></table></div>
       <h4>Hinweise zu ${esc(sp.title)}</h4><ul class="mistakes">${sp.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul>
       <p class="hint">Richtwerte, die je nach Rute, Gewässer und Hersteller abweichen. ${mat === "fc" ? "Fluorocarbon sinkt und ist fast unsichtbar: ideal für Nymphen." : "Nylon schwimmt: gut für Trockenfliegen."} Faustregel: Hakengröße ÷ 3 = X-Stärke.</p>
       <h4>Passt zu ${matches.length} Gruppen in #${h}</h4><div class="pillrow">${matches.slice(0, 14).map(g => `<button type="button" class="pill" data-open="${g.id}">${esc(g.de)}</button>`).join("")}${matches.length > 14 ? `<span class="hint">+ ${matches.length - 14} weitere</span>` : ""}</div>`;
     $("#hookVis").innerHTML = Object.keys(HOOKS).map(Number).sort((a, b) => b - a).map(s => `<span class="hk${s === h ? " cur" : ""}" data-h="${s}"><svg width="${Math.max(12, 70 / (s * .45 + 1))}" viewBox="0 0 40 60" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M10 6v34c0 11 6 16 14 16 9 0 12-7 12-14v-6"/></svg>${s}</span>`).join("");
   }
   $("#tipCalc").addEventListener("input", calc);
+  let wasNarrow = innerWidth < 700; addEventListener("resize", () => { const n = innerWidth < 700; if (n !== wasNarrow) { wasNarrow = n; calc(); } });
   $("#tab-tip").addEventListener("click", e => { const b = e.target.closest("[data-open]"); if (b) openGroup(b.dataset.open); const k = e.target.closest(".hk"); if (k) { $("#tcHook").value = k.dataset.h; calc(); } });
   calc();
 })();

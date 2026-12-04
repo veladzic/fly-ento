@@ -271,6 +271,32 @@ const WORDS = [
   });
   openDelegate($("#tab-read")); drawHab();
 
+  /* ---------- Am Wasser: Wasserart antippen, Tipp bekommen ---------- */
+  const HAB_COL = {riffle: "#9CC7D6", run: "#A9CFDC", pool: "#5E9DB5", tail: "#C3DDE6", eddy: "#7FB1C4", seam: "linear-gradient(90deg,#5E9DB5 50%,#C3DDE6 50%)", cut: "#8B6B3E", weed: "#3E7D3A", pocket: "#9CC7D6"};
+  let spot = null;
+  function drawSpot() {
+    $("#spotList").innerHTML = HABS.map(h => {
+      const [name, sub] = h.t.replace(")", "").split(" ("), on = h.k === spot;
+      return `<li class="spot ${on ? "on" : ""}"><button type="button" class="spot-b" data-spot="${h.k}" aria-expanded="${on}">
+        <i class="spot-sw" style="background:${HAB_COL[h.k]}"></i><span><b>${E(name)}</b>${sub ? `<em>${E(sub)}</em>` : ""}<small>${E(h.look)}</small></span><svg class="spot-ch" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        ${on ? `<div class="spot-tip"><p class="spot-how"><b>So fischst du es:</b> ${E(h.how)}</p><p><b>Wo der Fisch steht:</b> ${E(h.fish)}</p>
+          ${h.groups.length ? `<div class="pillrow">${h.groups.map(pill).join("")}</div>` : ""}
+          <button type="button" class="linkbtn" data-spotwiki="${h.k}">Warum hier Futter ist, mit Schema im Wiki →</button></div>` : ""}</li>`;
+    }).join("");
+    $$("#spotSvg .hz").forEach(g => g.classList.toggle("on", g.dataset.hab === spot));
+  }
+  $("#tab-spot").innerHTML = `<div class="page-head"><h2>Welche Wasserart hast du vor dir?</h2><p>Such sie im Schema oder in der Liste und tippe drauf: Du bekommst sofort den Tipp.</p></div>
+    <div class="riverbox" id="spotSvg">${diagram()}</div><p class="hint">Schema eines Flussabschnitts, nicht maßstäblich.<span class="mob-only"> Seitlich wischen für den ganzen Abschnitt.</span></p>
+    <ul class="spotlist" id="spotList"></ul>`;
+  $("#tab-spot").addEventListener("click", e => {
+    const w = e.target.closest("[data-spotwiki]"); if (w) { hab = w.dataset.spotwiki; drawHab(); showTab("read"); return; }
+    const z = e.target.closest("#spotSvg [data-hab]"); if (z) { spot = z.dataset.hab; drawSpot(); $(`#spotList [data-spot="${spot}"]`).closest(".spot").scrollIntoView({block: "start", behavior: "smooth"}); return; }
+    const b = e.target.closest("[data-spot]"); if (!b) return;
+    spot = spot === b.dataset.spot ? null : b.dataset.spot; drawSpot();
+    if (spot) $(`#spotList [data-spot="${spot}"]`).closest(".spot").scrollIntoView({block: "start", behavior: "smooth"});
+  });
+  openDelegate($("#tab-spot")); drawSpot();
+
   /* ---------- Glossar ---------- */
   let gc = "Alle", gq = "";
   const cats = ["Alle", ...Array.from(new Set(WORDS.map(x => x[1])))];
