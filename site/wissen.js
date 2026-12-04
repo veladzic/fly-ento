@@ -280,11 +280,11 @@ const WORDS = [
     const q = fold(gq.trim());
     const list = WORDS.filter(x => (gc === "Alle" || x[1] === gc) && (!q || fold(x[0] + " " + x[2]).includes(q))).sort((a, b) => a[0].localeCompare(b[0], "de"));
     $("#glCount").textContent = list.length + " Begriffe";
-    $("#glList").innerHTML = list.map(x => `<div class="gl"><dt>${E(x[0])}<span class="chip">${E(x[1])}</span></dt><dd>${E(x[2])}</dd></div>`).join("") || `<p class="empty">Kein Begriff gefunden.</p>`;
+    $("#glList").innerHTML = list.map(x => `<details class="gl"${q && list.length <= 8 ? " open" : ""}><summary>${E(x[0])}<span class="chip">${E(x[1])}</span></summary><p>${E(x[2])}</p></details>`).join("") || `<p class="empty">Kein Begriff gefunden.</p>`;
   }
   $("#tab-gloss").innerHTML = `<div class="page-head"><h2>Glossar</h2><p>Die wichtigsten Begriffe aus Entomologie, Fliegenbinden, Technik und Gewässerkunde, durchsuchbar.</p></div>
     <div class="filterbar"><div class="fb-row"><label class="sr" for="glQ">Begriff suchen</label><input type="search" id="glQ" placeholder="Begriff suchen …"></div><div class="fb-row pillrow" id="glCats"></div></div>
-    <p class="hint" id="glCount"></p><dl class="glossary" id="glList"></dl>`;
+    <p class="hint" id="glCount"></p><div class="glossary" id="glList"></div>`;
   $("#glQ").addEventListener("input", e => { gq = e.target.value; drawGloss(); });
   $("#glCats").addEventListener("click", e => { const b = e.target.closest("[data-gc]"); if (b) { gc = b.dataset.gc; drawGloss(); } });
   drawGloss();

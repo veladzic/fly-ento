@@ -115,7 +115,7 @@ const PREY = [
   /* ---------- Atlas ---------- */
   /* Verknüpfung Atlas <-> Baukasten: fehlende Zuordnungen ergänzen, alle weiteren Baukasten-Muster als eigene Zeilen anhängen */
   const BFLY = {"Gold Ribbed Hare’s Ear": "hares", "Kauffmann’s Stonefly": "kaufmannstone", "Barr’s Emerger": "barrsemerger", "Sparkle Pupa": "caddispupa", "Griffith’s Gnat": "griffith", "CDC Spent Spinner": "cdcspent", "Foam Ant": "foamant", "Dave’s Hopper": "daveshopper", "Hawthorn Fly": "hawthorn"};
-  let at = "Alle", aq = "", EXTRA = [];
+  let at = "Alle", aq = "", EXTRA = [], atLim = 24;
   const baseRows = () => PATTERNS.map(p => { const q = p.slice(); q[7] = p[7] || BFLY[p[0]] || ""; return q; });
   const allRows = () => baseRows().concat(EXTRA);
   function buildExtras() {
@@ -130,18 +130,22 @@ const PREY = [
     const q = fold(aq.trim());
     const list = allRows().filter(p => (at === "Alle" || p[1] === at) && (!q || fold(p.slice(0, 5).join(" ")).includes(q)));
     $("#atCount").textContent = list.length + " Muster · " + list.filter(p => p[7]).length + " davon im Baukasten";
-    $("#atBody").innerHTML = list.map(p => `<tr><td data-label="Muster"><b>${E(p[0])}</b>${p[6] ? ` <button type="button" class="pill" data-rec="${p[6]}">Rezept</button>` : ""}${p[7] ? ` <button type="button" class="pill" data-bfly="${p[7]}">Im Baukasten</button>` : ""}</td><td data-label="Typ">${E(p[1])}</td><td data-label="Imitiert">${E(p[2])}${p[5].length ? `<div class="pillrow">${p[5].map(pill).join("")}</div>` : ""}</td><td data-label="Haken">${E(p[3])}</td><td data-label="Einsatz">${E(p[4])}</td></tr>`).join("") || `<tr><td colspan="5">Kein Muster gefunden.</td></tr>`;
+    const shown = list.slice(0, atLim);
+    $("#atBody").innerHTML = shown.map(p => `<tr><td data-label="Muster"><b>${E(p[0])}</b>${p[6] ? ` <button type="button" class="pill" data-rec="${p[6]}">Rezept</button>` : ""}${p[7] ? ` <button type="button" class="pill" data-bfly="${p[7]}">Im Baukasten</button>` : ""}</td><td data-label="Typ">${E(p[1])}</td><td data-label="Imitiert">${E(p[2])}${p[5].length ? `<div class="pillrow">${p[5].map(pill).join("")}</div>` : ""}</td><td data-label="Haken">${E(p[3])}</td><td data-label="Einsatz">${E(p[4])}</td></tr>`).join("") || `<tr><td colspan="5">Kein Muster gefunden.</td></tr>`;
+    const more = $("#atMore"); more.classList.toggle("hidden", list.length <= atLim); more.textContent = "Weitere " + Math.min(24, list.length - atLim) + " Muster anzeigen (" + (list.length - atLim) + " übrig)";
   }
   window.atlasRefresh = drawAtlas;
   window.atlasRowFor = id => baseRows().find(p => p[7] === id) || null;
-  window.atlasFind = name => { aq = name || ""; at = "Alle"; const i = $("#atQ"); if (i) i.value = aq; drawAtlas(); showTab("atlas"); };
+  window.atlasFind = name => { aq = name || ""; at = "Alle"; atLim = 24; const i = $("#atQ"); if (i) i.value = aq; drawAtlas(); showTab("atlas"); };
   $("#tab-atlas").innerHTML = `<div class="page-head"><h2>Muster &amp; Rezepte</h2><p>Bewährte Muster mit Typ, Imitation, Hakengröße und Einsatzzeit. Jedes Muster lässt sich im Baukasten nachbauen, bei vielen gibt es ein Binderezept.</p></div>
     <div class="filterbar"><div class="fb-row"><label class="sr" for="atQ">Muster suchen</label><input type="search" id="atQ" placeholder="Muster, Insekt oder Einsatz suchen …"></div><div class="fb-row pillrow" id="atTypes"></div></div>
     <p class="hint" id="atCount"></p>
     <div class="cal-wrap"><table class="cmp stack"><thead><tr><th>Muster</th><th>Typ</th><th>Imitiert</th><th>Haken</th><th>Einsatz</th></tr></thead><tbody id="atBody"></tbody></table></div>
+    <button type="button" class="btn more-btn hidden" id="atMore"></button>
     <p class="hint">Hakengrößen sind Richtwerte. Als Orientierung: Größe und Silhouette zuerst, Farbe danach.</p>`;
-  $("#atQ").addEventListener("input", e => { aq = e.target.value; drawAtlas(); });
-  $("#atTypes").addEventListener("click", e => { const b = e.target.closest("[data-at]"); if (b) { at = b.dataset.at; drawAtlas(); } });
+  $("#atQ").addEventListener("input", e => { aq = e.target.value; atLim = 24; drawAtlas(); });
+  $("#atTypes").addEventListener("click", e => { const b = e.target.closest("[data-at]"); if (b) { at = b.dataset.at; atLim = 24; drawAtlas(); } });
+  $("#atMore").addEventListener("click", () => { atLim += 24; drawAtlas(); });
   openDelegate($("#tab-atlas")); drawAtlas();
   $("#tab-atlas").addEventListener("click", e => { const b = e.target.closest("[data-bfly]"); if (b) openBuilder(b.dataset.bfly); });
 

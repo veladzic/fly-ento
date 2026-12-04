@@ -19,28 +19,41 @@ function toast(t) {
 /* ========== Navigation ========== */
 const GROUPS = [
   {k: "water", t: "Am Wasser", short: "Am Wasser", d: "Was fressen die Fische gerade? Bedingungen, Haken, Vorfach und Bestimmung.",
-   tabs: [["now", "Jetzt am Wasser"], ["cond", "Bedingungen & Tipps"], ["tip", "Haken & Vorfach"], ["tech", "Technik"], ["read", "Gewässer lesen"], ["probe", "Probe & Wasserqualität"], ["prey", "Beute der Fische"], ["key", "Bestimmung"]]},
+   tabs: [["now", "Jetzt", [["now", "Jetzt am Wasser"], ["cond", "Bedingungen & Tipps"]]],
+          ["tip", "Fischen", [["tip", "Haken & Vorfach"], ["tech", "Technik"], ["read", "Gewässer lesen"]]],
+          ["prey", "Beute & Probe", [["prey", "Beute der Fische"], ["probe", "Probe & Wasserqualität"]]],
+          ["key", "Bestimmung"]]},
   {k: "ins", t: "Insekten nachschlagen", short: "Insekten", d: "Eintags-, Köcher- und Steinfliegen im Detail, alle Gruppen, Saison und Verbreitung.",
-   tabs: [["tree", "Organigramm"], ["mayfly", "Eintagsfliegen"], ["caddis", "Köcherfliegen"], ["stone", "Steinfliegen"], ["cal", "Schlupfkalender"], ["map", "Weltkarte"], ["life", "Lebenszyklen"], ["gloss", "Glossar"]]},
+   tabs: [["tree", "Übersicht", [["tree", "Organigramm"], ["life", "Lebenszyklen"], ["gloss", "Glossar"]]],
+          ["mayfly", "Gruppen", [["mayfly", "Eintagsfliegen"], ["caddis", "Köcherfliegen"], ["stone", "Steinfliegen"]]],
+          ["cal", "Saison & Karte", [["cal", "Schlupfkalender"], ["map", "Weltkarte"]]]]},
   {k: "tie", t: "Wiki", short: "Wiki", d: "Nachschlagen und Binden: Wiki-Artikel, Muster mit Rezepten und Starter-Box, Fliegen-Baukasten mit 2D/3D-Vorschau, deine Box und das Fangbuch.",
-   tabs: [["wiki", "Wiki"], ["atlas", "Muster & Rezepte"], ["builder", "Fliegen bauen"], ["box", "Meine Box & Fangbuch"]],
-   more: [["rec", "Binderezepte"], ["starter", "Starter-Box"]]}
+   tabs: [["wiki", "Wiki"],
+          ["atlas", "Muster", [["atlas", "Muster-Atlas"], ["rec", "Binderezepte"], ["starter", "Starter-Box"]]],
+          ["builder", "Fliegen bauen"],
+          ["box", "Box & Fangbuch"]]}
 ];
-const TAB_GROUP = {}; GROUPS.forEach(g => g.tabs.concat(g.more || []).forEach(([id]) => TAB_GROUP[id] = g));
-/* Unterreiter, die in einem anderen Reiter stecken: Binderezepte und Starter-Box gehören zu "Muster & Rezepte" */
-const TAB_ALIAS = {rec: "atlas", starter: "atlas"};
-const MUSTER_SEG = [["atlas", "Muster-Atlas"], ["rec", "Binderezepte"], ["starter", "Starter-Box"]];
-function musterSeg(id) {
-  if (!TAB_ALIAS[id] && id !== "atlas") return;
-  MUSTER_SEG.forEach(([i]) => {
+/* Ein Reiter kann mehrere Seiten bündeln (Eintrag mit Liste); innen wählt eine Umschaltleiste die Seite. */
+const TAB_GROUP = {}, TAB_ALIAS = {}, CLUSTER = {};
+GROUPS.forEach(g => g.tabs.forEach(t => (t[2] || [[t[0]]]).forEach(([id]) => { TAB_GROUP[id] = g; TAB_ALIAS[id] = t[0]; if (t[2]) CLUSTER[id] = t[2]; })));
+function clusterSeg(id) {
+  const c = CLUSTER[id]; if (!c) return;
+  c.forEach(([i]) => {
     const p = document.getElementById("tab-" + i); if (!p) return;
     let bar = p.querySelector(":scope > .segbar");
     if (!bar) { bar = document.createElement("div"); bar.className = "segbar"; p.insertBefore(bar, p.firstChild); }
-    bar.innerHTML = `<div class="seg">${MUSTER_SEG.map(([k, t]) => `<button type="button" data-go="${k}" class="${k === id ? "on" : ""}">${esc(t)}</button>`).join("")}</div>`;
+    bar.innerHTML = `<div class="seg">${c.map(([k, t]) => `<button type="button" data-go="${k}" class="${k === id ? "on" : ""}">${esc(t)}</button>`).join("")}</div>`;
   });
 }
 const lastTab = {};
-$("#tabs").innerHTML = `<button role="tab" data-group="home" class="mob-only" aria-selected="false">Start</button>` + GROUPS.map(g => `<button role="tab" data-group="${g.k}" aria-selected="false">${esc(g.short || g.t)}</button>`).join("");
+const ICON = {
+  home: '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+  water: '<path d="M2 9c3 0 3-2 5-2s3 2 5 2 3-2 5-2 3 2 5 2M2 15c3 0 3-2 5-2s3 2 5 2 3-2 5-2 3 2 5 2"/>',
+  ins: '<ellipse cx="12" cy="14" rx="4" ry="6"/><path d="M12 8V4M9 5l3 3 3-3M8 12H3M8 16l-4 3M16 12h5M16 16l4 3"/>',
+  tie: '<path d="M4 4h10a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4zM4 16a4 4 0 0 1 4-4h10"/>'
+};
+const tabIco = k => `<svg class="ti" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
+$("#tabs").innerHTML = `<button role="tab" data-group="home" class="mob-only" aria-selected="false">${tabIco("home")}<span>Start</span></button>` + GROUPS.map(g => `<button role="tab" data-group="${g.k}" aria-selected="false">${tabIco(g.k)}<span>${esc(g.short || g.t)}</span></button>`).join("");
 function showTab(id) {
   if (!document.getElementById("tab-" + id)) id = "home";
   const g = TAB_GROUP[id];
@@ -48,7 +61,7 @@ function showTab(id) {
   const sn = $("#subnav"); sn.classList.toggle("hidden", !g);
   const sel = TAB_ALIAS[id] || id;
   if (g) { lastTab[g.k] = id; sn.innerHTML = g.tabs.map(([i, t]) => `<button role="tab" data-tab="${i}" aria-selected="${i === sel}">${esc(t)}</button>`).join(""); }
-  musterSeg(id);
+  clusterSeg(id);
   $$(".panel-sec").forEach(s => s.classList.toggle("hidden", s.id !== "tab-" + id));
   const act = sn.querySelector("[aria-selected=true]"); if (act) act.scrollIntoView({inline: "center", block: "nearest"});
   if (id === "map") renderMap();
@@ -64,7 +77,7 @@ $(".brand").addEventListener("click", e => { e.preventDefault(); showTab("home")
 
 /* ========== Startseite ========== */
 $("#homeCards").innerHTML = GROUPS.map(g => `<article class="hcard ${g.k}"><h2>${esc(g.t)}</h2><p>${esc(g.d)}</p>
-  <div class="pillrow">${g.tabs.map(([id, t]) => `<button type="button" class="pill" data-go="${id}">${esc(t)}</button>`).join("")}</div></article>`).join("");
+  <div class="pillrow">${g.tabs.flatMap(t => t[2] || [[t[0], t[1]]]).map(([id, t]) => `<button type="button" class="pill" data-go="${id}">${esc(t)}</button>`).join("")}</div></article>`).join("");
 $("#homeMonth").textContent = MONTHS_LONG[NOW];
 (function homeActive() {
   const gs = ALL.filter(g => g.season[NOW] >= 2).sort((a, b) => b.season[NOW] - a.season[NOW] || a.de.localeCompare(b.de, "de")).slice(0, 14);
@@ -115,7 +128,7 @@ function groupCard(g) {
   <button type="button" class="more" data-open="${g.id}">Details &amp; Verbreitung →</button></div></article>`;
 }
 function orderBlock(o, b) {
-  const open = o.id === "mayfly";
+  const open = o.id === "mayfly" && innerWidth > 700;
   return `<div class="row" data-order="${o.id}"><div class="tick"></div><div class="order${open ? " open" : ""}">
   <button class="ohead" type="button" aria-expanded="${open}" aria-controls="p-${o.id}">
    <div class="thumb"><img src="${photo(o.photo)}" alt="${esc(o.de)}"></div>
@@ -223,18 +236,35 @@ function openGroup(id) {
    <h4>Hakengrößen-Bereich</h4>${hookBar(g)}</div>
   <div><p>${esc(g.info)}</p>
    <h4>Fischen mit …</h4><p>${esc(g.tip)}</p>
-   <h4>Muster</h4><p>${g.flies.map(esc).join(" · ")}</p>
-   ${g.sub.length ? `<h4>Untergruppen &amp; wichtige Arten</h4><ul class="subs">${g.sub.map(subLi).join("")}</ul>` : ""}
+   <h4>Muster</h4><div class="pillrow">${g.flies.map(f => `<button type="button" class="pill" data-atfind="${esc(f)}">${esc(f)}</button>`).join("")}</div>
+   ${g.sub.length ? `<h4>Untergruppen &amp; wichtige Arten</h4><ul class="subs">${g.sub.map(subLi).join("")}</ul>${["mayfly", "caddis", "stone"].includes(g.order || g.orderId) ? `<div class="pillrow"><button type="button" class="pill" data-go="${g.order || g.orderId}">${esc(g.orderDe)} im Detail: Lebenszyklus, Arten, Muster →</button></div>` : ""}` : ""}
    <h4>Saison (Mitteleuropa)</h4>${seasonBar(g)}<p class="hint">Hochsaison: ${esc(peakM.slice(0, 4).join(", "))}${peakM.length > 4 ? " …" : ""}</p>
    <h4>Verbreitung</h4><div class="regbars">${regs}</div><p class="hint">${esc(g.geoNote)}</p>
    <div class="actions"><button class="btn" type="button" data-map="${g.id}">Auf Weltkarte zeigen</button><button class="btn" type="button" data-cal="${g.id}">Im Kalender</button></div></div></div></div>`;
-  $("#dlg").classList.remove("hidden"); document.body.style.overflow = "hidden";
-  $("#dlgX").focus();
+  $("#dlg").classList.remove("hidden"); lockBody();
+  $("#dlg").scrollTop = 0;
+  $("#dlgX").focus({ preventScroll: true });
 }
-const closeDlg = () => { $("#dlg").classList.add("hidden"); document.body.style.overflow = ""; };
+/* Body-Sperre: auf iOS reicht overflow:hidden nicht, die Seite dahinter scrollt mit -> body fixieren */
+let lockY = 0, locked = false;
+function lockBody() {
+  if (locked) return;
+  locked = true; lockY = window.scrollY;
+  const b = document.body.style;
+  b.overflow = "hidden"; b.position = "fixed"; b.top = -lockY + "px"; b.left = "0"; b.right = "0";
+}
+function unlockBody() {
+  if (!locked) return;
+  locked = false;
+  const b = document.body.style;
+  b.overflow = b.position = b.top = b.left = b.right = "";
+  window.scrollTo({ top: lockY, left: 0, behavior: "instant" });
+}
+const closeDlg = () => { $("#dlg").classList.add("hidden"); unlockBody(); };
 $("#dlgX").onclick = closeDlg;
 $("#dlg").addEventListener("click", e => {
   if (e.target === $("#dlg")) return closeDlg();
+  const gt = e.target.closest("[data-go],[data-atfind]"); if (gt) { closeDlg(); return; }
   const m = e.target.closest("[data-map]"); if (m) { closeDlg(); $("#mapSel").value = "g:" + m.dataset.map; showTab("map"); return; }
   const c = e.target.closest("[data-cal]"); if (c) { closeDlg(); showTab("cal"); $("#calQ").value = ALL.find(x => x.id === c.dataset.cal).de; renderCal(); return; }
   const f = e.target.closest("figure"); if (f) lightbox(f);

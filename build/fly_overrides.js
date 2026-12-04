@@ -25,6 +25,8 @@ const O = {
   sculpin: f => { set(f, "head", { material: "deerhair", color: "brown" }); },
   sexdungeon: f => { set(f, "head", { material: "deerhair", color: "olive" }); },
   minidungeon: f => { set(f, "head", { material: "deerhair", color: "olive" }); },
+  adams: f => { set(f, "hackle", { material: "rooster", color: "brown", style: "collar", hackLen: "med", hackSweep: 18 }); set(f, "wing", { material: "calftail", color: "white", style: "parachute" }); },
+  klinkhammer: f => { set(f, "hackle", { material: "rooster", color: "grizzly", style: "collar", hackLen: "med", hackSweep: 18 }); set(f, "wing", { material: "calftail", color: "white", style: "parachute" }); },
   rustyspinner: f => { set(f, "wing", { style: "spent" }); },
   trico: f => { set(f, "wing", { style: "spent" }); },
 };

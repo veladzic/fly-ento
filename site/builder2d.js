@@ -221,7 +221,7 @@ const FBDraw = (function () {
     const shp = (bodyS && bodyS.style) || "normal";
     if (hackle && hst !== "palmered" && wst !== "parachute" && !legStyle) { uHackle = cur + 0.04; cur = uHackle + 0.03; }
     if (wing && (wst === "upright" || wst === "post" || wst === "spent")) { uWing = cur + 0.045; cur = uWing + 0.035; }
-    else if (wing && wst === "parachute") { uWing = cur + 0.07; uHackle = uWing; cur = uWing + 0.045; }
+    else if (wing && wst === "parachute") { const prx = H.R * 0.3 * (hackle ? ({ short: 0.7, med: 1, long: 1.5, xlong: 2 })[hackle.hackLen || "med"] : 1); uWing = Math.max(cur + 0.07, (prx + H.eyeR + 4) / hk.total); uHackle = uWing; cur = uWing - 0.03; }
     else if (wing) { uWing = front + 0.03; }
     if (thorax) { const len = type === "dry" ? 0.13 : 0.19; uTh = [cur - 0.01, cur - 0.01 + len]; cur = uTh[1] - 0.025; }
     let uR = 0.985, uF = Math.max(cur, front + 0.02);
@@ -278,7 +278,7 @@ const FBDraw = (function () {
     const shp = (bodyS && bodyS.style) || "normal";
     if (hackle && hst !== "palmered" && wst !== "parachute" && !legStyle) { uHackle = cur + 0.04; cur = uHackle + 0.03; }
     if (wing && (wst === "upright" || wst === "post" || wst === "spent")) { uWing = cur + 0.045; cur = uWing + 0.035; }
-    else if (wing && wst === "parachute") { uWing = cur + 0.07; uHackle = uWing; cur = uWing + 0.045; }
+    else if (wing && wst === "parachute") { const prx = H.R * 0.3 * (hackle ? ({ short: 0.7, med: 1, long: 1.5, xlong: 2 })[hackle.hackLen || "med"] : 1); uWing = Math.max(cur + 0.07, (prx + H.eyeR + 4) / hk.total); uHackle = uWing; cur = uWing - 0.03; }
     else if (wing) { uWing = front + 0.03; }
     if (thorax) { const len = type === "dry" ? 0.13 : 0.19; uTh = [cur - 0.01, cur - 0.01 + len]; cur = uTh[1] - 0.025; }
     let uR = 0.985, uF = Math.max(cur, front + 0.02);
@@ -455,7 +455,7 @@ const FBDraw = (function () {
       const tx = tp.x, ty = tp.y - 1;
       if (wst === "upright" || wst === "post" || wst === "parachute") {
         if (wMat === "hackletip") {
-          [-1, 1].forEach(sd => { const lean = sd * 0.16 + 0.05, tipx = tx + Math.sin(lean) * WH * 1.0 + sd * 8, tipy = ty - Math.cos(lean) * WH * 0.96, wd = 17;
+          [-1, 1].forEach(sd => { const back = type === "nymph", lean = back ? 1.0 + sd * 0.1 : sd * 0.16 + 0.05, tipx = tx + Math.sin(lean) * WH * (back ? 0.72 : 1.0) + (back ? 0 : sd * 8), tipy = ty - Math.cos(lean) * WH * (back ? 0.72 : 0.96) + (back ? sd * 4 : 0), wd = back ? 13 : 17;
             const grad = `<defs><linearGradient id="wg${uid}${sd}" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="${shade(wHex, -0.25)}"/><stop offset=".6" stop-color="${wHex}"/><stop offset="1" stop-color="${shade(wHex, 0.25)}"/></linearGradient></defs>`;
             o.push(grad + `<path d="M${f1(tx)},${f1(ty)} C${f1(tx - wd)},${f1(ty - WH * 0.3)} ${f1(tipx - wd * 0.85)},${f1(tipy + WH * 0.3)} ${f1(tipx)},${f1(tipy)} C${f1(tipx + wd * 0.85)},${f1(tipy + WH * 0.3)} ${f1(tx + wd)},${f1(ty - WH * 0.3)} ${f1(tx)},${f1(ty)} Z" fill="url(#wg${uid}${sd})" stroke="${shade(wHex, -0.45)}" stroke-width=".9" opacity=".9"/>`);
             let ba = ""; for (let i = 1; i < 11 * Math.max(0.5, q); i++) { const t = i / (11 * Math.max(0.5, q)), yy = ty + (tipy - ty) * t, xx = tx + (tipx - tx) * t, hw = Math.sin(PI * (0.08 + 0.84 * t)) * wd * 0.85; ba += `M${f1(xx)},${f1(yy)} L${f1(xx - hw)},${f1(yy + 7)} M${f1(xx)},${f1(yy)} L${f1(xx + hw)},${f1(yy + 7)} `; }
@@ -466,16 +466,23 @@ const FBDraw = (function () {
             o.push(fibre(tx + sp * 3, ty, tx + Math.cos(a) * l, ty + Math.sin(a) * l, (R() - 0.5) * 0.3, shade(wHex, (R() - 0.5) * 0.3), 0.8 + R() * 0.5, 0.5 + R() * 0.3, false)); }
           o.push(`<path d="M${f1(tx - 3)},${f1(ty)} L${f1(tx - 2)},${f1(ty - WH * 0.26)} L${f1(tx + 3)},${f1(ty - WH * 0.26)} L${f1(tx + 3)},${f1(ty)} Z" fill="${wHex}" opacity=".7"/>`);
         } else {
-          const comp = wMat === "elk" && wst === "upright", n = Math.round((comp ? 40 : 28) * Math.max(0.6, q)), divided = wMat === "calftail" && wst === "upright";
+          const comp = wMat === "elk" && wst === "upright", n = Math.round((comp ? 40 : wst === "parachute" ? 0 : 28) * Math.max(0.6, q)), divided = wMat === "calftail" && wst === "upright";
           const postW = wst === "post" || wst === "parachute";
-          for (let i = 0; i < n; i++) { const sp = (R() - 0.5) * 2, grp = divided ? (i % 2 ? 1 : -1) : 0, spread = comp ? sp * 1.0 : postW ? sp * 0.22 : divided ? grp * 0.17 + sp * 0.12 : sp * 0.3, a = -PI / 2 + spread + 0.1, l = (comp ? 0.55 : postW ? 0.55 : 0.95) * WH * (0.82 + R() * 0.3);
+          for (let i = 0; i < n; i++) { const sp = (R() - 0.5) * 2, grp = divided ? (i % 2 ? 1 : -1) : 0, spread = comp ? sp * 1.0 : postW ? sp * (wst === "parachute" ? 0.16 : 0.22) : divided ? grp * 0.17 + sp * 0.12 : sp * 0.3, a = -PI / 2 + spread + 0.1, l = (comp ? 0.55 : postW ? (wst === 'parachute' ? 0.66 : 0.55) : 0.95) * WH * (0.82 + R() * 0.3);
             const col = shade(wHex, (R() - 0.5) * 0.26);
-            o.push(fibre(tx + sp * 2.5, ty, tx + Math.cos(a) * l, ty + Math.sin(a) * l, 0.03 * (R() - 0.5), col, postW ? 1.7 : 1.4, 0.92, wBar)); if (R() < 0.35) o.push(fibre(tx + Math.cos(a) * l * 0.8, ty + Math.sin(a) * l * 0.8, tx + Math.cos(a) * l, ty + Math.sin(a) * l, 0, shade(wHex, -0.45), 1.5, 0.8, false)); }
-          if (postW) o.push(`<path d="M${f1(tx)},${f1(ty)} L${f1(tx)},${f1(ty - WH * 0.3)}" stroke="${wHex}" stroke-width="6" stroke-linecap="round" opacity=".95"/>`);
+            o.push(fibre(tx + sp * 2.5, ty, tx + Math.cos(a) * l, ty + Math.sin(a) * l, 0.03 * (R() - 0.5), col, postW ? (wst === "parachute" ? 2.3 : 1.7) : 1.4, 0.95, wst === "parachute" ? false : wBar)); if (R() < 0.35) o.push(fibre(tx + Math.cos(a) * l * 0.8, ty + Math.sin(a) * l * 0.8, tx + Math.cos(a) * l, ty + Math.sin(a) * l, 0, shade(wHex, -0.45), 1.5, 0.8, false)); }
+          if (postW && wst !== "parachute") o.push(`<path d="M${f1(tx)},${f1(ty)} L${f1(tx)},${f1(ty - WH * 0.3)}" stroke="${wHex}" stroke-width="6" stroke-linecap="round" opacity=".95"/>`);
         }
-        if (wst === "parachute") { const hx = hackle ? colorOf(hackle.color).hex : wHex, rx = H.R * 0.62 * lenMul, ry = rx * 0.2, n = Math.round(40 * q), cx = tx, cy = ty + 1.5;
-          for (let i = 0; i < n; i++) { const a = i / n * PI * 2 + R() * 0.12, j = 0.75 + R() * 0.3; o.push(fibre(cx + Math.cos(a) * 3, cy + Math.sin(a) * 1.2, cx + Math.cos(a) * rx * j, cy + Math.sin(a) * ry * j + (Math.sin(a) > 0 ? 1.5 : 0), 0, shade(hx, (R() - 0.5) * 0.22), 1.1, 0.8, hackle && barH)); }
-          o.push(`<ellipse cx="${f1(cx)}" cy="${f1(cy)}" rx="${f1(rx * 0.35)}" ry="${f1(ry * 0.55)}" fill="${shade(hx, -0.25)}" opacity=".5"/>`); }
+        if (wst === "parachute") { const hx = hackle ? colorOf(hackle.color).hex : wHex, rx = H.R * 1.3 * lenMul, ry = rx * 0.16, WR = 4, n = Math.round(60 * q), cx = tx, cy0 = ty - 1, hl = shade(hx, 0.4);
+          /* Pfosten: lockeres, weißes Faserbüschel, oben breit aufgefächert (Poly-Garn) */
+          o.push(`<path d="M${f1(cx - 4)},${f1(cy0 + 3)} L${f1(cx - 3)},${f1(cy0 - WH * 0.22)} L${f1(cx + 3)},${f1(cy0 - WH * 0.22)} L${f1(cx + 4)},${f1(cy0 + 3)} Z" fill="${wHex}" opacity=".95"/>`);
+          for (let i = 0, m = Math.round(46 * Math.max(0.6, q)); i < m; i++) { const sp = R() * 2 - 1, a = -PI / 2 + sp * 0.62, l = WH * (0.62 + R() * 0.3) * (1 - Math.abs(sp) * 0.15);
+            o.push(fibre(cx + sp * 3, cy0 + 1, cx + Math.cos(a) * l, cy0 + Math.sin(a) * l, sp * 0.16 + (R() - 0.5) * 0.45, shade(wHex, (R() - 0.5) * 0.14), 1.5, 0.92, false)); }
+          /* Hechel: 4 dicht anliegende Windungen um den Pfosten, Fasern steigen nach außen leicht an und fallen an den Spitzen ab (flache Schale) */
+          for (let k = 0; k < WR; k++) { const cy = cy0 + k * 2.4, rk = rx * (1 - k * 0.04);
+            o.push(`<ellipse cx="${f1(cx)}" cy="${f1(cy + 1)}" rx="${f1(rk * 0.7)}" ry="${f1(ry * 0.8)}" fill="${shade(hx, -0.5)}" opacity=".22"/>`);
+            for (let i = 0; i < n; i++) { const a = i / n * PI * 2 + R() * 0.12 + k * 0.7, j = 0.7 + R() * 0.32, ca = Math.cos(a), sa = Math.sin(a), sg = ca < 0 ? 1 : -1;
+              o.push(fibre(cx + ca * 2.5, cy + sa * 1, cx + ca * rk * j, cy + sa * ry * j - Math.abs(ca) * rk * j * 0.06, sg * 0.2 * Math.abs(ca), (i + k) % 4 === 0 ? hl : shade(hx, (R() - 0.5) * 0.3), 1.5, 0.95, hackle && barH)); } } }
       } else if (wst === "spent") {
         const fold = shp === "ant", len = (fold ? 0.5 : 0.36) * H.L, wd = fold ? 9 : 11, tpx = tx + 2, tpy = ty - 1, hasVein = wMat !== "cdc";
         [-1, 1].forEach(sd => { const a = (fold ? 16 + sd * 8 : 66 + sd * 8) * PI / 180 * (sd), dirx = fold ? Math.cos(-a * 0.5) : Math.sin(a) * 0.35 + 0.35, ex = tpx + (fold ? len : Math.abs(Math.sin(a)) * 0 + len * 0.55), ey = tpy + (fold ? -2 + sd * 4 : sd * len * 0.8);

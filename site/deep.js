@@ -157,6 +157,18 @@ const COMPARE = {cols: ["Merkmal", "Eintagsfliegen", "Köcherfliegen", "Steinfli
     $("#species-" + key).innerHTML = html || `<p class="empty">Keine Art gefunden.</p>`;
   }
   ["mayfly", "caddis", "stone"].forEach(render);
+  /* Abschnitte (h3.sub) als Ziehharmonika: erster offen, Rest zu */
+  function foldSections(key) {
+    const root = document.getElementById("tab-" + key).querySelector(".deep"); if (!root) return;
+    Array.from(root.querySelectorAll("h3.sub")).forEach((h, i) => {
+      const d = document.createElement("details"); d.className = "dsec"; if (i < 1) d.open = true;
+      const sm = document.createElement("summary"); sm.textContent = h.textContent;
+      const nodes = []; let n = h.nextSibling;
+      while (n && !(n.nodeType === 1 && n.matches("h3.sub"))) { nodes.push(n); n = n.nextSibling; }
+      h.replaceWith(d); d.append(sm); nodes.forEach(x => d.append(x));
+    });
+  }
+  ["mayfly", "caddis", "stone"].forEach(foldSections);
   document.addEventListener("click", e => {
     const b = e.target.closest("[data-stage]"); if (!b) return;
     const bar = b.closest(".stagebar"), key = bar.dataset.key;

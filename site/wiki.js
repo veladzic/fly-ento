@@ -19,12 +19,12 @@
   };
   const nodes = [];
   WIKI.forEach(c => c.nodes.forEach(n => nodes.push({ ...n, cat: c.id, catT: c.t })));
-  let cat = WIKI[0].id, cur = WIKI[0].nodes[0].id, q = "";
+  let subsOpen = true, cat = WIKI[0].id, cur = WIKI[0].nodes[0].id, q = "";
 
   const host = $("#tab-wiki");
   host.innerHTML = `<div class="page-head"><h2>Wiki</h2><p>Nachschlagewerk zum Fliegenbinden und Fischen: Insektenkunde, Anatomie der Fliege, Haken, Material, Techniken und Fischen.</p></div>
     <div class="filterbar"><div class="fb-row"><label class="sr" for="wkQ">Wiki durchsuchen</label><input type="search" id="wkQ" placeholder="Wiki durchsuchen, zum Beispiel Dubbing, Gape oder Emerger …"></div>
-    <div class="fb-row pillrow" id="wkCats"></div><div class="fb-row pillrow" id="wkNodes"></div></div>
+    <div class="wk-tabs" id="wkCats" role="tablist"></div><div class="wk-subs" id="wkNodes"></div></div>
     <div id="wkBody" class="wk"></div>`;
 
   const table = s => `<div class="cal-wrap"><table class="cmp"><thead><tr>${s.c.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${s.r.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
@@ -32,9 +32,12 @@
   const goBtns = list => list && list.length ? `<div class="pillrow wk-go">${list.map(([id, t]) => `<button type="button" class="pill" data-go="${id}">${esc(t)} →</button>`).join("")}</div>` : "";
 
   function chips() {
-    $("#wkCats").innerHTML = WIKI.map(c => `<button type="button" class="chip-btn ${!q && c.id === cat ? "on" : ""}" data-wc="${c.id}">${esc(c.t)}</button>`).join("");
+    $("#wkCats").innerHTML = WIKI.map(c => `<button type="button" class="wk-tab ${!q && c.id === cat ? "on" : ""}" data-wc="${c.id}">${esc(c.t)}</button>`).join("");
     const c = WIKI.find(x => x.id === cat);
-    $("#wkNodes").innerHTML = q ? "" : c.nodes.map(n => `<button type="button" class="chip-btn sub ${n.id === cur ? "on" : ""}" data-wn="${n.id}">${esc(n.t)}</button>`).join("");
+    const curN = c.nodes.find(n => n.id === cur);
+    $("#wkNodes").innerHTML = q ? "" : `<button type="button" class="wk-lbl" data-wtoggle aria-expanded="${subsOpen}"><span>Themen in ${esc(c.t)} <small>(${c.nodes.length})</small></span><b>${subsOpen ? "" : esc(curN ? curN.t : "")}</b><i aria-hidden="true">${subsOpen ? "▴" : "▾"}</i></button>` + (subsOpen ? `<div class="wk-list">${c.nodes.map(n => `<button type="button" class="wk-sub ${n.id === cur ? "on" : ""}" data-wn="${n.id}">${esc(n.t)}</button>`).join("")}</div>` : "");
+    $("#wkNodes").classList.toggle("hidden", !!q);
+    const on = $("#wkCats .on"); if (on) on.scrollIntoView({inline: "center", block: "nearest"});
   }
   function article() {
     const n = nodes.find(x => x.id === cur);
@@ -49,8 +52,9 @@
   }
   function draw() { chips(); $("#wkBody").innerHTML = q.trim() ? search() : article(); }
   host.addEventListener("click", e => {
-    const c = e.target.closest("[data-wc]"); if (c) { cat = c.dataset.wc; cur = WIKI.find(x => x.id === cat).nodes[0].id; q = ""; $("#wkQ").value = ""; draw(); return; }
-    const n = e.target.closest("[data-wn]"); if (n) { cur = n.dataset.wn; cat = nodes.find(x => x.id === cur).cat; q = ""; $("#wkQ").value = ""; draw(); window.scrollTo({ top: 0 }); }
+    const c = e.target.closest("[data-wc]"); if (c) { subsOpen = true; cat = c.dataset.wc; cur = WIKI.find(x => x.id === cat).nodes[0].id; q = ""; $("#wkQ").value = ""; draw(); return; }
+    if (e.target.closest("[data-wtoggle]")) { subsOpen = !subsOpen; draw(); return; }
+    const n = e.target.closest("[data-wn]"); if (n) { subsOpen = false; cur = n.dataset.wn; cat = nodes.find(x => x.id === cur).cat; q = ""; $("#wkQ").value = ""; draw(); window.scrollTo({ top: 0 }); }
   });
   $("#wkQ").addEventListener("input", e => { q = e.target.value; draw(); });
   window.openWiki = function (id) { const n = nodes.find(x => x.id === id); if (n) { cur = n.id; cat = n.cat; q = ""; $("#wkQ").value = ""; draw(); } showTab("wiki"); };

@@ -8,7 +8,7 @@
   const COLOR = id => FB.COLORS.find(c => c.id === id);
   const MAT = (type, id) => (FB.MATERIALS[type] || []).find(m => m.id === id);
   const clone = b => ({ id: b.id, custom: !!b.custom, slots: b.slots.map(s => ({ ...s })) });
-  const BV = "15";
+  const BV = ((document.currentScript && /[?&]v=([^&]+)/.exec(document.currentScript.src)) || [0, "0"])[1];
   const WEIGHTS = { light: "Leicht", med: "Mittel", heavy: "Schwer" };
   const STYLES = {
     hackle: { collar: "Kragen (Catskill)", palmered: "Gepalmert (über den Körper)", legs: "Gummibeine (abstehend)", bugs: "Käfer-/Ameisenbeine (gegliedert)", knot: "Heuschreckenbeine (geknotet)" },
@@ -26,7 +26,7 @@
     : ["black", "olive", "brown", "tan", "cream", "white", "gray", "peacock", "red", "orange", "chartreuse", "yellow", "pink", "gold", "silver", "copper"];
 
   /* ---------- Zustand ---------- */
-  let st = { view: "catalog", filter: "all", q: "", flyId: null, build: null, name: "", mode: "2d", step: 0, open: new Set(["body"]), shop: false, toast: "" };
+  let st = { view: "catalog", filter: "all", q: "", lim: 24, flyId: null, build: null, name: "", mode: "2d", step: 0, open: new Set(["body"]), shop: false, toast: "" };
   let saved = store.get("flyento.builds", []);
   const persistSaved = () => store.set("flyento.builds", saved.slice(0, 40));
   const persistScratch = () => { if (st.build && st.build.custom) store.set("flyento.scratch", { build: st.build, name: st.name }); };
@@ -82,10 +82,10 @@
     const q = st.q.trim().toLowerCase();
     const list = FB.FLIES.filter(f => (st.filter === "all" || f.type === st.filter) && (!q || (f.name + " " + f.tag).toLowerCase().includes(q)));
     const chips = [["all", "Alle"], ["dry", "Trockenfliegen"], ["nymph", "Nymphen"], ["streamer", "Streamer"]].map(([k, n]) => `<button type="button" class="chip-btn ${st.filter === k ? "on" : ""}" data-bf="${k}">${n}</button>`).join("");
-    const cards = list.map(f => { const c = TYPE_COL[f.type]; return `<button type="button" class="bcard" data-fly="${f.id}"><span class="bthumb" data-thumb="${f.id}"></span><span class="bname">${E(f.name)}</span><span class="bmeta"><span class="btag" style="background:${c[0]};color:${c[1]}">${FB.TYPES[f.type]}</span><span class="bdiff">${FB.DIFF[f.diff]}</span></span><span class="bsub">${E(f.tag)}</span></button>`; }).join("");
+    const cards = list.slice(0, st.lim).map(f => { const c = TYPE_COL[f.type]; return `<button type="button" class="bcard" data-fly="${f.id}"><span class="bthumb" data-thumb="${f.id}"></span><span class="bname">${E(f.name)}</span><span class="bmeta"><span class="btag" style="background:${c[0]};color:${c[1]}">${FB.TYPES[f.type]}</span><span class="bdiff">${FB.DIFF[f.diff]}</span></span><span class="bsub">${E(f.tag)}</span></button>`; }).join("");
     return `<div class="filterbar"><div class="fb-row"><label class="sr" for="bQ">Muster suchen</label><input type="search" id="bQ" placeholder="Muster suchen, zum Beispiel Adams oder Bugger …" value="${E(st.q)}"></div><div class="fb-row pillrow">${chips}</div></div>
       <p class="hint">${list.length} Muster. Tippe eins an, um es anzupassen, oder starte mit einer leeren Fliege.</p>
-      <div class="bgrid"><button type="button" class="bcard bnew" data-new="1"><span class="bplus">+</span><span class="bname">Eigene Fliege bauen</span><span class="bsub">Starte bei null und setze Haken, Körper, Hechel und Flügel selbst zusammen.</span></button>${cards}</div>`;
+      <div class="bgrid"><button type="button" class="bcard bnew" data-new="1"><span class="bplus">+</span><span class="bname">Eigene Fliege bauen</span><span class="bsub">Starte bei null und setze Haken, Körper, Hechel und Flügel selbst zusammen.</span></button>${cards}</div>${list.length > st.lim ? `<button type="button" class="btn more-btn" data-bmore="1">Weitere ${Math.min(24, list.length - st.lim)} Muster anzeigen (${list.length - st.lim} übrig)</button>` : ""}`;
   }
   let thumbObs = null;
   function paintThumbs() {
@@ -258,7 +258,8 @@
     const t = e.target;
     let b;
     if ((b = t.closest("[data-view]"))) { st.view = b.dataset.view; draw(); host.scrollIntoView({ block: "start" }); return; }
-    if ((b = t.closest("[data-bf]"))) { st.filter = b.dataset.bf; draw(); return; }
+    if (t.closest("[data-bmore]")) { st.lim += 24; draw(); return; }
+    if ((b = t.closest("[data-bf]"))) { st.filter = b.dataset.bf; st.lim = 24; draw(); return; }
     if ((b = t.closest("[data-fly]"))) { openFly(b.dataset.fly); host.scrollIntoView({ block: "start" }); return; }
     if (t.closest("[data-new]")) { openScratch(); host.scrollIntoView({ block: "start" }); return; }
     if ((b = t.closest("[data-oset]"))) { const s = saved.find(x => x.sid === b.dataset.oset); if (!s) return; st.flyId = s.flyId && FLY(s.flyId) ? s.flyId : null; st.build = { id: s.flyId || "scratch", custom: !!s.custom, slots: s.slots.map(x => ({ ...x })) }; st.name = s.name; st.step = 0; st.shop = false; st.view = "build"; draw(); return; }
@@ -282,7 +283,7 @@
   });
   host.addEventListener("input", e => {
     const t = e.target;
-    if (t.id === "bQ") { st.q = t.value; const pos = t.selectionStart; draw(); const q = $("#bQ"); if (q) { q.focus(); q.setSelectionRange(pos, pos); } return; }
+    if (t.id === "bQ") { st.q = t.value; st.lim = 24; const pos = t.selectionStart; draw(); const q = $("#bQ"); if (q) { q.focus(); q.setSelectionRange(pos, pos); } return; }
     if (t.id === "bName") { st.name = t.value; persistScratch(); return; }
     if (t.matches('input[type="range"][data-f]')) { setField(t.dataset.t, t.dataset.f, t.value); const sw = t.closest(".fld").querySelector("[data-sw]"); if (sw) sw.textContent = t.value + "°"; refresh(); }
   });
