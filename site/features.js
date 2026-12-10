@@ -1,5 +1,5 @@
 "use strict";
-/* Zusatzfunktionen: Jetzt am Wasser · Binderezepte · Meine Box & Fangbuch · Tippet-Rechner · Bedingungen */
+/* Zusatzfunktionen: Jetzt am Wasser · Binderezepte · Tippet-Rechner · Bedingungen */
 
 /* ---------- gemeinsame Helfer ---------- */
 const store = {
@@ -126,7 +126,6 @@ const setSeg = (id, v) => { const inp = document.getElementById(id); inp.value =
     s *= REL[g.id] || 1;
     return s > 0 ? {g, s, why} : null;
   }
-  const boxChip = g => { const has = window._boxHas ? g.flies.filter(n => _boxHas(n)) : []; return has.length ? `<span class="chip ok">in deiner Box: ${has.map(esc).join(", ")}</span>` : `<span class="chip warn">nicht in deiner Box</span>`; };
   const evenHook = g => { const m = hookMid(g); return m % 2 ? m + 1 : m; };
   const tipLine = g => `<p class="tp">${esc(g.tip)}</p>`;
   const buttons = g => `<div class="btnrow"><button class="btn" type="button" data-open="${g.id}">Details &amp; Untergruppen</button><button class="btn" type="button" data-tipcalc="${evenHook(g)}">Tippet berechnen</button>${(RECIPE_BY_GROUP[g.id] || []).slice(0, 2).map(r => `<button class="btn" type="button" data-rec="${r.id}">Rezept: ${esc(r.name)}</button>`).join("")}</div>`;
@@ -139,11 +138,11 @@ const setSeg = (id, v) => { const inp = document.getElementById(id); inp.value =
     sum.innerHTML = `<article class="reco"><div class="reco-k">Beste Wahl</div>
       <h3>${esc(top.de)} <span class="mono">${esc(top.lat)}</span></h3>
       <div class="tiles"><div><b>${esc(hookTxt(top))}</b><span>Hakengröße</span></div><div><b>${xFor(mid)}X</b><span>Tippet</span></div><div><b>${esc(top.flies[0])}</b><span>Muster</span></div><div><b>${esc(top.day)}</b><span>Beste Zeit</span></div></div>
-      <div class="chiprow">${res[0].why.map(w => `<span class="chip">${esc(w[0])}: ${esc(w[1])}</span>`).join("")}${boxChip(top)}</div>
+      <div class="chiprow">${res[0].why.map(w => `<span class="chip">${esc(w[0])}: ${esc(w[1])}</span>`).join("")}</div>
       ${tipLine(top)}${buttons(top)}</article>`;
     grid.innerHTML = `<h3 class="sub">Weitere Kandidaten</h3>` + res.slice(1).map((r, i) => { const g = r.g;
       return `<details class="rowc"><summary><span class="rk">${i + 2}</span><span class="rn"><b>${esc(g.de)}</b><i class="mono">${esc(g.lat)}</i></span><span class="rb"><i style="width:${Math.max(8, r.s / max * 100)}%"></i></span><span class="rh mono">${esc(hookTxt(g))}</span></summary>
-      <div class="rowc-in"><div class="chiprow">${r.why.map(w => `<span class="chip">${esc(w[0])}: ${esc(w[1])}</span>`).join("")}${boxChip(g)}</div>
+      <div class="rowc-in"><div class="chiprow">${r.why.map(w => `<span class="chip">${esc(w[0])}: ${esc(w[1])}</span>`).join("")}</div>
       <p>Tippet ~${xFor(hookMid(g))}X · Muster: ${g.flies.map(esc).join(", ")}</p>${tipLine(g)}${buttons(g)}</div></details>`; }).join("");
   }
   $("#finder").addEventListener("input", render);
@@ -186,155 +185,161 @@ const setSeg = (id, v) => { const inp = document.getElementById(id); inp.value =
   });
 })();
 
-/* ---------- Meine Box & Fangbuch ---------- */
-(function box() {
-  const patterns = new Map();
-  ALL.forEach(g => g.flies.forEach(n => { if (!patterns.has(n)) patterns.set(n, []); patterns.get(n).push(g.id); }));
-  $("#flyList").innerHTML = [...patterns.keys()].sort().map(n => `<option value="${esc(n)}">`).join("");
-  let inBox = new Set(store.get("flyento.box", [])), log = store.get("flyento.log", []);
-  const saveBox = () => store.set("flyento.box", [...inBox]);
-  const saveLog = () => store.set("flyento.log", log);
-  monthOpts($("#boxMonth"));
-  $("#lDate").value = new Date().toISOString().slice(0, 10);
-  const countTxt = () => `${[...inBox].filter(n => patterns.has(n)).length} von ${patterns.size} Mustern`;
-
-  function drawBox() {
-    const q = $("#boxQ").value.trim().toLowerCase();
-    let h = "";
-    DATA.forEach(b => b.orders.forEach(o => {
-      const all = [...new Set(o.groups.flatMap(g => g.flies))], names = all.filter(n => !q || n.toLowerCase().includes(q));
-      if (!names.length) return;
-      const have = all.filter(n => inBox.has(n)).length;
-      h += `<details class="boxo"${q ? " open" : ""}><summary><b>${esc(o.de)}</b><span class="count mono">${have}/${all.length}</span></summary><div class="boxo-in">${names.map(n => `<label class="ck"><input type="checkbox" data-p="${esc(n)}"${inBox.has(n) ? " checked" : ""}> ${esc(n)}</label>`).join("")}</div></details>`;
-    }));
-    $("#boxList").innerHTML = h || `<p class="empty">Kein Muster gefunden.</p>`;
-    $("#boxCount").textContent = countTxt();
-    drawMissing();
-  }
-  function drawMissing() {
-    const m = +$("#boxMonth").value;
-    const gs = ALL.filter(g => g.season[m] >= 2).sort((a, b) => b.season[m] - a.season[m]).slice(0, 14);
-    $("#boxMissing").innerHTML = gs.map(g => {
-      const have = g.flies.filter(n => inBox.has(n)), miss = g.flies.filter(n => !inBox.has(n));
-      return `<div class="miss ${have.length ? "ok" : "no"}"><div class="miss-h"><b>${esc(g.de)}</b><span class="mono">${esc(hookTxt(g))}</span>${have.length ? `<span class="chip ok">vorhanden</span>` : `<span class="chip warn">fehlt</span>`}</div>
-      ${miss.length ? `<div class="pillrow">${miss.map(n => `<button class="pill" type="button" data-add="${esc(n)}" title="In die Box legen">+ ${esc(n)}</button>`).join("")}</div>` : ""}</div>`; }).join("") || `<p class="empty">Keine Hauptgruppen in diesem Monat.</p>`;
-  }
-  $("#boxList").addEventListener("change", e => { const c = e.target.closest("input[data-p]"); if (!c) return; c.checked ? inBox.add(c.dataset.p) : inBox.delete(c.dataset.p); saveBox(); $("#boxCount").textContent = countTxt(); const sm = c.closest("details").querySelector(".count"); const names = [...c.closest(".boxo-in").querySelectorAll("input")]; sm.textContent = `${names.filter(x => x.checked).length}/${names.length}`; drawMissing(); });
-  $("#boxMissing").addEventListener("click", e => { const b = e.target.closest("[data-add]"); if (b) { inBox.add(b.dataset.add); saveBox(); drawBox(); toast(b.dataset.add + " in die Box gelegt"); } });
-  $("#boxQ").addEventListener("input", drawBox);
-  $("#boxMonth").addEventListener("change", drawMissing);
-  $("#boxView").addEventListener("input", () => { const v = $("#boxView").value; $$(".bx").forEach(p => p.classList.toggle("hidden", p.id !== "bx-" + v)); });
-
-  const msg = t => { $("#logMsg").textContent = t; toast(t); };
-  function drawLog() {
-    const rows = [...log].sort((a, b) => b.date.localeCompare(a.date));
-    $("#logTable").classList.add("stack"); $("#logTable").innerHTML = rows.length ? `<thead><tr><th>Datum</th><th>Gewässer</th><th>Fisch</th><th>cm</th><th>Muster</th><th>Haken</th><th>°C</th><th>Notiz</th><th></th></tr></thead><tbody>${rows.map(r => `<tr><td data-label="Datum">${esc(r.date)}</td><td data-label="Gewässer">${esc(r.water)}</td><td data-label="Fisch">${esc(r.fish)}</td><td data-label="Länge">${esc(r.len ? r.len + " cm" : "–")}</td><td data-label="Muster">${esc(r.fly)}</td><td data-label="Haken">${esc(r.hook || "–")}</td><td data-label="Wasser °C">${esc(r.temp || "–")}</td><td data-label="Notiz">${esc(r.note || "–")}</td><td data-label=""><button class="btn sm" type="button" data-del="${r.id}" aria-label="Eintrag löschen">×</button></td></tr>`).join("")}</tbody>` : `<tbody><tr><td class="hint">Noch keine Einträge. Trage deinen ersten Fang links ein.</td></tr></tbody>`;
-    const cnt = a => { const m = {}; a.forEach(x => { if (x) m[x] = (m[x] || 0) + 1; }); return Object.entries(m).sort((a, b) => b[1] - a[1])[0]; };
-    if (!log.length) { $("#logStats").innerHTML = ""; return; }
-    const big = log.filter(r => r.len).sort((a, b) => b.len - a.len)[0], tp = cnt(log.map(r => r.fly)), tw = cnt(log.map(r => r.water)), tm = cnt(log.map(r => MONTHS_LONG[+r.date.slice(5, 7) - 1]));
-    $("#logStats").innerHTML = [[log.length, "Fänge"], [big ? big.len + " cm" : "–", "größter Fisch"], [tp ? tp[0] : "–", "Top-Muster" + (tp ? ` (${tp[1]}×)` : "")], [tw ? tw[0] : "–", "Top-Gewässer"], [tm ? tm[0] : "–", "bester Monat"]].map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("");
-  }
-  $("#logForm").addEventListener("submit", e => {
-    e.preventDefault();
-    const r = {id: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), date: $("#lDate").value, water: $("#lWater").value.trim(), fish: $("#lFish").value, len: $("#lLen").value, fly: $("#lFly").value.trim(), hook: $("#lHook").value, temp: $("#lTemp").value, note: $("#lNote").value.trim()};
-    if (!r.date || !r.water || !r.fly) return;
-    log.push(r); const ok = saveLog(); drawLog(); msg(ok ? "Fang eingetragen." : "Nur für diese Sitzung gespeichert: der Browser blockiert den Speicher.");
-    if (patterns.has(r.fly) && !inBox.has(r.fly)) { inBox.add(r.fly); saveBox(); drawBox(); }
-    ["lLen", "lFly", "lHook", "lNote"].forEach(id => $("#" + id).value = "");
-  });
-  let delArm = null;
-  $("#logTable").addEventListener("click", e => {
-    const b = e.target.closest("[data-del]"); if (!b) return;
-    if (delArm === b.dataset.del) { log = log.filter(r => r.id !== delArm); saveLog(); delArm = null; drawLog(); msg("Eintrag gelöscht."); }
-    else { delArm = b.dataset.del; b.textContent = "Sicher?"; msg("Zum Löschen noch einmal klicken."); setTimeout(() => { if (delArm === b.dataset.del) { delArm = null; drawLog(); } }, 3000); }
-  });
-  const download = (name, text, type) => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], {type})); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 1000); };
-  const csvCell = v => { const s = String(v ?? ""); return /[",;\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
-  $("#logCsv").onclick = () => { if (!log.length) return msg("Das Fangbuch ist noch leer."); const head = ["Datum", "Gewässer", "Fisch", "Länge cm", "Muster", "Haken", "Wasser °C", "Notiz"];
-    download("fangbuch.csv", "﻿" + [head, ...log.map(r => [r.date, r.water, r.fish, r.len, r.fly, r.hook, r.temp, r.note])].map(r => r.map(csvCell).join(";")).join("\n"), "text/csv"); };
-  $("#logJson").onclick = () => download("fly-ento-sicherung.json", JSON.stringify({version: 1, box: [...inBox], log}, null, 1), "application/json");
-  $("#logLoad").addEventListener("change", async e => {
-    const f = e.target.files[0]; if (!f) return;
-    try { const d = JSON.parse(await f.text()); if (!Array.isArray(d.log) || !Array.isArray(d.box)) throw 0;
-      log = d.log.filter(r => r && r.date && r.water && r.fly).map(r => ({id: String(r.id || Math.random()), date: String(r.date).slice(0, 10), water: String(r.water), fish: String(r.fish || ""), len: String(r.len || ""), fly: String(r.fly), hook: String(r.hook || ""), temp: String(r.temp || ""), note: String(r.note || "")}));
-      inBox = new Set(d.box.map(String)); saveLog(); saveBox(); drawBox(); drawLog(); msg("Sicherung geladen."); }
-    catch (err) { msg("Die Datei ist keine gültige Sicherung."); }
-    e.target.value = "";
-  });
-  let clrArm = false;
-  $("#logClear").onclick = () => { if (!clrArm) { clrArm = true; $("#logClear").textContent = "Wirklich leeren?"; setTimeout(() => { clrArm = false; $("#logClear").textContent = "Fangbuch leeren"; }, 3000); return; } clrArm = false; $("#logClear").textContent = "Fangbuch leeren"; log = []; saveLog(); drawLog(); msg("Fangbuch geleert."); };
-  window._boxHas = n => inBox.has(n);
-  window._drawBox = () => { drawBox(); drawLog(); }; drawBox(); drawLog();
-})();
-
 /* ---------- Haken & Vorfach: Rechner für Trockenfliege, Indikator-Nymphe und Euronymphe ---------- */
 (function hooktool() {
-  // [X, Durchmesser mm, Tragkraft kg (Nylon-Mittel), Tragkraft-Spanne, typische Hakengrößen]
-  const X = [[0, .28, 7.0, "6–7", "#2–4 (bis 1/0)"], [1, .25, 6.0, "5–6", "#2–6"], [2, .23, 5.0, "4–5", "#4–8"], [3, .20, 3.9, "3,5–4", "#6–12"], [4, .18, 2.7, "2,5–3", "#12–18"], [5, .15, 2.2, "2–2,5", "#14–18"], [6, .13, 1.6, "1,5–1,8", "#16–22"], [7, .10, 1.1, "1–1,2", "#18–24"], [8, .075, 0.8, "0,7–0,9", "#22–28"]];
+  // [X, Durchmesser mm, Tragkraft lb (Orvis SuperStrong Nylon), passende Fliegengrößen (Orvis-Tippet-Tabelle)]
+  const X = [[0, .279, 15.5, "#1/0–4"], [1, .254, 13.5, "#2–6"], [2, .229, 11.5, "#4–8"], [3, .203, 8.5, "#6–10"], [4, .178, 6, "#12–16"], [5, .152, 4.75, "#14–18"], [6, .127, 3.5, "#16–22"], [7, .102, 2.5, "#18–24"], [8, .076, 1.75, "#22–28"]];
+  /* dicker als 0X: Orvis nennt nur den Durchmesser in Zoll */
+  const THICK = [[.381, 25, "#5/0–2/0"], [.330, 20, "#5/0–2/0"], [.305, 18.5, "#5/0–2/0"]];
   const nf = (n, d = 1) => n.toFixed(d).replace(".", ",");
-  /* X-Zahl aus dem Durchmesser: 0X = 0,011 Zoll, je X 0,001 Zoll dünner; dicker als 0X heißt 01X, 02X … */
+  const num = n => String(n).replace(".", ",");
+  /* X-Zahl aus dem Durchmesser: 0X = 0,011 Zoll, je X 0,001 Zoll dünner; dicker als 0X heißt 01X, 02X … (wie bei Cortland) */
   const xOf = mm => { const x = Math.round(11 - mm / .0254); return x >= 0 ? x + "X" : "0" + -x + "X"; };
-  /* Tragkraft Nylon ca. in kg: Tabellenwert, sonst aus dem Durchmesser geschätzt */
-  const kgOf = mm => { const r = X.find(([, d]) => Math.abs(d - mm) < .006); return r ? r[2] : mm <= .28 ? 97.8 * mm * mm : 7 * Math.pow(mm / .28, 1.6); };
-  const lbOf = mm => { const lb = kgOf(mm) * 2.2046; return lb < 10 ? nf(lb, 1) : String(Math.round(lb)); };
-  const dTxt = mm => `${nf(mm, mm < .1 ? 3 : 2)} mm`, xlb = mm => `${xOf(mm)} · ${lbOf(mm)} lb`;
-  const XT = [[.356, "Vorfach-Basis, Streamer"], [.330, "Vorfach-Basis, große Streamer"], [.305, "Streamer, Hecht-Vorfach-Mitte"]].map(([d, hk]) => [xOf(d), d, hk]).concat(X.map(([x, d, , , hk]) => [x + "X", d, hk]));
-  $("#xTable").innerHTML = `<thead><tr><th>Stärke</th><th>Durchmesser</th><th>Tragkraft Nylon (ca.)</th><th>Typische Hakengrößen</th></tr></thead><tbody>${XT.map(([x, d, hk]) => `<tr><td>${x}</td><td>${dTxt(d)}</td><td>${lbOf(d)} lb · ${nf(kgOf(d), 1)} kg</td><td>${hk}</td></tr>`).join("")}</tbody><tfoot><tr><td colspan="4" class="hint">Der Durchmesser ist genormt (0X = 0,011 Zoll, je X 0,001 Zoll dünner; dicker als 0X heißt 01X, 02X, 03X). Die Tragkraft hängt stark vom Hersteller ab (Nylon, Fluorocarbon, Alter) und schwankt um etwa ±25 %.</td></tr></tfoot>`;
+  const inch = mm => "0," + String(Math.round(mm / .0254)).padStart(3, "0") + "″";
+  /* Tragkraft in lb: Orvis-Tabellenwert, sonst grob aus dem Durchmesser geschätzt (mit „ca.“) */
+  const rowOf = mm => X.concat(THICK.map(([d, lb, hk]) => [null, d, lb, hk])).find(r => Math.abs(r[1] - mm) < .006);
+  const lbOf = mm => { const r = rowOf(mm); if (r) return num(r[2]); const lb = 2.2046 * (mm <= .28 ? 97.8 * mm * mm : 7 * Math.pow(mm / .28, 1.6)); return "ca. " + (lb < 10 ? nf(lb, 1) : Math.round(lb)); };
+  const dTxt = mm => `${nf(mm, mm < .1 ? 3 : 2)} mm`;
+  const xlbP = p => `${xOf(p.d)} · ${p.lb || lbOf(p.d)} lb`;
+  const XT = THICK.map(([d, lb, hk]) => [xOf(d), d, lb, hk]).concat(X.map(([x, d, lb, hk]) => [x + "X", d, lb, hk]));
+  $("#xTable").innerHTML = `<thead><tr><th>Stärke</th><th>Durchmesser</th><th>Tragkraft Nylon</th><th>Fliegengrößen</th></tr></thead><tbody>${XT.map(([x, d, lb, hk]) => `<tr><td>${x}</td><td>${dTxt(d)}<br><small class="xlb">${inch(d)}</small></td><td>${num(lb)} lb<br><small class="xlb">${nf(lb / 2.2046, 1)} kg</small></td><td>${hk}</td></tr>`).join("")}</tbody><tfoot><tr><td colspan="4" class="hint">Durchmesser genormt: 0X = 0,011″, je X 0,001″ dünner. Tragkraft und Fliegengrößen aus der <a href="https://howtoflyfish.orvis.com/how-to-articles/tippet-chart/" target="_blank" rel="noopener">Orvis-Tippet-Tabelle</a> (SuperStrong-Nylon); andere Hersteller weichen ab, z. B. RIO Powerflex 4X 2,9 kg. Dicker als 0X nennt Orvis nur den Durchmesser; Cortland schreibt 01X = 0,012″, 02X = 0,013″, andere zählen anders.</td></tr></tfoot>`;
   const cm = m => Math.round(m * 100);
-  const COL = {base: "var(--ink)", mid: "var(--water)", tip: "#B8791B", ind: "#D9542B", sight: "#C9A227"};
+  const COL = {base: "var(--ink)", mid: "var(--water)", tip: "#B8791B", ind: "#D9542B", sight: "#C9A227", hv: "#5FA82B"};
+
+  const SRC = {
+    egan25: ["Lance Egan, Fly Fish Food Skill Builder #19 (Januar 2025)", "https://www.youtube.com/watch?v=qD2J3RXQ_9k"],
+    egan24: ["Lance Egan, Umpqua Euro Leader Setup (Januar 2024)", "https://www.youtube.com/watch?v=Lv43oa5xv5k"],
+    reds: ["Red's Fly Shop, Egan's Euro Leaders (Januar 2026)", "https://www.youtube.com/watch?v=W6kHSi1BAi4"],
+    olsen: ["Devin Olsen bei Tim Cammisa (Juni 2025)", "https://www.youtube.com/watch?v=R5q7AQVf5bg"],
+    umpqua: ["Umpqua Hi-Viz Euro Butt, Datenblatt", "https://www.tridentflyfishing.com/products/umpqua-hi-viz-euro-butt-material"],
+    harvey: ["Troutbitten: The George Harvey Leader Design (2019)", "https://troutbitten.com/2019/07/21/dry-fly-fishing-the-george-harvey-leader-design/"],
+    orvisTip: ["Orvis: Tippet Chart", "https://howtoflyfish.orvis.com/how-to-articles/tippet-chart/"],
+    orvisLen: ["Orvis: Vorfachlänge wählen", "https://howtoflyfish.orvis.com/choosing-equipment/equipment-articles/473-how-to-choose-the-right-leader-length"],
+    orvisBlood: ["Orvis: Blutknoten", "https://howtoflyfish.orvis.com/fly-fishing-knots/blood-knot-animation"],
+    kesel: ["G. Kesel, Fly Fisherman (2016)", "https://www.flyfisherman.com/editorial/modify-your-fly-leader/151707"],
+    tbInd: ["Troutbitten: Three Parts of an Ideal Indicator Leader (2018)", "https://troutbitten.com/2018/04/25/three-parts-of-an-ideal-indicator-leader/"],
+    tbShot: ["Troutbitten: Split Shot vs Weighted Flies (2017)", "https://troutbitten.com/2017/01/26/split-shot-vs-weighted-flies/"],
+    tbTwo: ["Troutbitten: Fish Two Flies (2018)", "https://troutbitten.com/2018/02/25/fifty-fly-fishing-tips-31-fish-two-flies/"],
+    tbTags: ["Troutbitten: Tags and Trailers (2016)", "https://troutbitten.com/2016/03/18/tags-and-trailers/"],
+    tbIndy: ["Troutbitten: Your Indicator Is Too Big (2022)", "https://troutbitten.com/2022/11/11/your-indicator-is-too-big-2/"],
+    rosen: ["Tom Rosenbauer bei MidCurrent (2017)", "https://midcurrent.com/?p=28279"],
+    orvisDepth: ["Orvis: Indikator auf die richtige Tiefe", "https://howtoflyfish.orvis.com/video-lessons/advanced-intermediate-fly-fishing-lessons/4-indicators-and-dry-droppers/1401-10-how-to-set-your-indicator-to-the-correct-depth"],
+    orvisStrike: ["Orvis: Bisse erkennen", "https://howtoflyfish.orvis.com/video-lessons/the-basics-of-fly-fishing/325-detecting-strikes"]
+  };
 
   /* Aufbau je Vorfach-Typ: Teile mit Länge in m, Durchmesser in mm */
   function spec(type, o) {
     const mmTip = o.row[1], parts = [], notes = [];
+    /* Maxima Chameleon: Durchmesser laut Händler-Tabellen (Zoll → mm), Hersteller nennt keine Tabelle */
+    const MAX = {20: .432, 15: .381, 12: .330, 10: .305, 8: .254, 6: .229};
+    const maxi = (lb, n, len, c) => ({n, len, d: MAX[lb], lb, c, mat: `Maxima Chameleon ${lb} lb (${inch(MAX[lb])}, ca. ${nf(MAX[lb], 2)} mm)`});
+    const ring = {n: "Tippetring", kind: "ring", len: 0, d: 0, sz: "2 mm", mat: "Tippetring 2 mm"};
+    const tipFly = (n, len, d, mat, last = .5) => n === 1 ? [{n: "Tippet", len, d, c: "tip", mat, fly: true}]
+      : [{n: n === 2 ? "Tippet bis Seitenarm" : "Tippet mit 2 Seitenarmen", len: Math.max(.4, len - last), d, c: "tip", mat, fly: "drop", drops: n - 1}, {n: "Bis zur Endfliege", short: "Endfliege", len: last, d, c: "tip", mat, fly: true}];
+    const IN = .0254, tMat = x => o.mat === "fc" ? `${x}X Fluorocarbon` : `${x}X weiches Nylon`;
     if (type === "dry") {
-      const L = o.len;
-      parts.push({n: "Basis (steif)", len: L * .6, d: .45, c: "base", mat: "Nylon"});
-      parts.push({n: "Mittelstück", len: L * .2, d: .30, c: "mid", mat: "Nylon"});
-      parts.push({n: "Tippet", len: L * .2, d: mmTip, c: "tip", mat: o.mat === "fc" ? "Fluorocarbon" : "Nylon", fly: true});
-      notes.push("Klassisches konisches Vorfach nach der 60/20/20-Regel: der steife, dicke Teil überträgt die Kraft, das dünne Tippet lässt die Fliege dragfrei treiben.");
-      notes.push("Bei scheuen Fischen auf 3,5–4,5 m verlängern; Tippet nach jedem Fliegenwechsel kürzen und unter ca. 30 cm ersetzen. Faustregel für die Spitze: Hakengröße ÷ 3 = X-Stärke (z. B. #16 → 5X, mit 6X oder 4X als Alternative).");
-      notes.push("Teile mit Blutknoten verbinden. Nylon schwimmt und dehnt sich, daher für Trockenfliegen bevorzugt.");
-      return {parts, flies: 1, total: L, ind: null, notes, title: "Trockenfliege"};
+      /* Trockenfliege: veröffentlichte, geknotete Formeln (George Harvey, Troutbitten) */
+      const soft = (x, lenIn, c, extra = "") => ({n: `${x}X`, len: lenIn * IN, d: X[x][1], c, mat: `${x}X weiches Nylon${extra}`});
+      const xRule = o.x;
+      let tl, dT, src;
+      if (o.dry === "tb") {
+        dT = X[Math.min(6, Math.max(4, xRule))][1]; tl = Math.min(1.22, Math.max(.51, o.len));
+        parts.push(maxi(15, "Basis 15 lb", 20 * IN, "base"), maxi(12, "12 lb", 20 * IN, "base"), maxi(10, "10 lb", 10 * IN, "mid"), maxi(8, "8 lb", 10 * IN, "mid"));
+        parts.push(soft(2, 12, "mid", " (oder Gold Stren 8 lb)"), soft(3, 12, "mid"), soft(4, 14, "mid"));
+        parts.push({n: "Tippet", len: tl, d: dT, c: "tip", mat: tMat(xOf(dT).replace("X", "")), fly: true});
+        notes.push("Domenick Swentoskys Lieblingsvariante des Harvey-Vorfachs (Troutbitten, 2019): Maxima Chameleon 15 lb und 12 lb je 51 cm (20″), 10 lb und 8 lb je 25 cm (10″), dann weiches Nylon: 2X 30 cm (oder Gold Stren 8 lb), 3X 30 cm, 4X 36 cm (14″) und 51–122 cm (20–48″) Tippet in 4X, 5X oder 6X, passend zu Fliege und Bedingungen.");
+        notes.push("Eine 20-lb-Basis aus seiner früheren Formel hat Dom weggelassen: Mit 15 lb als Basis landen mehr S-Kurven auf dem Wasser.");
+        if (xRule < 4 || xRule > 6) notes.push(`Für #${o.hook} ergibt die Orvis-Regel ${xRule}X; die Formel geht nur von 4X bis 6X, deshalb hier ${xOf(dT)}.`);
+        if (Math.abs(tl - o.len) > .01) notes.push(`Die Formel sieht 51–122 cm Tippet vor, deshalb ${cm(tl)} cm.`);
+        src = [SRC.harvey];
+      } else {
+        dT = X[5][1]; tl = Math.min(.76, Math.max(.56, o.len));
+        parts.push({n: "Basis 0,015″", len: 20 * IN, d: .015 * 25.4, lb: 15, c: "base", mat: "0,015″ hartes Nylon, z. B. Maxima Chameleon 15 lb"});
+        parts.push({n: "0,013″", len: 20 * IN, d: .013 * 25.4, lb: 12, c: "base", mat: "0,013″, z. B. Maxima Chameleon 12 lb"});
+        parts.push({n: "0,011″", len: 20 * IN, d: .011 * 25.4, lb: 10, c: "mid", mat: "0,011″; Maxima Chameleon 10 lb kommt dem am nächsten"});
+        parts.push({n: "0,009″", len: 12 * IN, d: .009 * 25.4, lb: 6, c: "mid", mat: "0,009″, z. B. Maxima Chameleon 6 lb"});
+        parts.push(soft(3, 12, "mid"), soft(4, 18, "mid"));
+        parts.push({n: "Tippet 5X", len: tl, d: dT, c: "tip", mat: tMat(5), fly: true});
+        notes.push("George Harveys Original-Vorfach für die Trockenfliege, aus seinem Buch „Techniques for Fly Fishing and Fly Tying“, aufgelistet bei Troutbitten (2019): je 51 cm (20″) 0,015″, 0,013″ und 0,011″, 30 cm (12″) 0,009″ hartes Nylon, dann weiches Nylon: 30 cm 3X, 46 cm (18″) 4X und 56–76 cm (22–30″) 5X.");
+        notes.push("Für sein späteres „neues“ Vorfach nahm Harvey das weichste Material, das er kaufen konnte (Fly Fisherman, 2000).");
+        if (xRule !== 5) notes.push(`Harvey gibt die Formel nur mit 5X an. Für #${o.hook} ergibt die Orvis-Regel ${xRule}X; für 4X oder 6X nimm die Troutbitten-Variante.`);
+        if (Math.abs(tl - o.len) > .01) notes.push(`Harvey sieht 56–76 cm Tippet vor, deshalb ${cm(tl)} cm.`);
+        src = [SRC.harvey];
+      }
+      notes.push("Das Vorfach soll in S-Kurven landen, damit die Fliege dragfrei treibt. Dafür den Vorwärtswurf hart stoppen und die Rutenspitze danach Richtung Wasser sinken lassen (Troutbitten).");
+      notes.push(`Tippet nach der Orvis-Regel: Hakengröße ÷ 3 = X (#${o.hook} → ${xRule}X). Eine Stufe dicker bei voluminösen Schaumstoff-Fliegen, damit sich das Vorfach nicht verdreht; feiner bei sehr klarem oder langsamem Wasser (Orvis).`);
+      notes.push("Die 60/20/20-Regel (Charles Ritz zugeschrieben) gibt nur Anteile vor: 60 % Basis, 20 % Verjüngung, 20 % Tippet. Die Verjüngung braucht mehrere Stufen; beim Blutknoten sollen zwei Stücke nicht mehr als 0,002″ (0,05 mm) auseinanderliegen (Orvis).");
+      notes.push("Bei scheuen Fischen in flachem, sehr klarem Wasser länger fischen: Orvis nennt 3,7 m (12 ft), für extrem scheue Forellen 4,6 m (15 ft).");
+      notes.push("Ein Fliegenwechsel kostet etwa 10 cm Tippet; nach 5–6 Wechseln neues Tippet anknoten (Fly Fisherman, 2016).");
+      if (o.mat === "fc") notes.push("Beide Formeln nehmen für die dünnen Teile weiches Nylon. Fluorocarbon ist dichter und sinkt schneller.");
+      return {parts, flies: 1, total: parts.reduce((s, p) => s + p.len, 0), tip: dT, tipLen: tl, notes, title: o.dry === "tb" ? "Trockenfliege · Troutbitten" : "Trockenfliege · Harvey Original", src: src.concat([SRC.orvisTip, SRC.orvisBlood, SRC.orvisLen, SRC.kesel])};
     }
     if (type === "ind") {
-      const D = Math.max(.6, o.depth * 1.5), n = o.flies;
-      parts.push({n: "Konisches Vorfach", len: 2.7, d: .28, c: "base", mat: "Nylon, 2,7 m / 9 ft (0,45 → 0,28 mm)"});
-      parts.push({n: "Indikator", len: 0, d: 0, c: "ind", mat: "Strike-Indicator auf dem Vorfach-Ende", ind: true});
-      if (n === 1) { parts.push({n: "Tippet bis zur Fliege", len: D, d: mmTip, c: "tip", mat: "Fluorocarbon", fly: true}); }
-      else { parts.push({n: "Tippet bis Fliege 1", len: D - .5 < .4 ? .4 : D - .5, d: mmTip, c: "tip", mat: "Fluorocarbon", fly: "drop"});
-             parts.push({n: "Abstand zur Fliege 2", len: .5, d: Math.max(0.08, mmTip - .02), c: "tip", mat: "Fluorocarbon", fly: true}); }
-      notes.push(`Abstand Indikator – Fliege = ${nf(o.depth * 1.5, 2)} m: Faustregel 1,5 × Wassertiefe (in langsamem Wasser etwa 1,25 ×, in schneller Strömung 2 × und mehr). Die Länge des Vorfachs sollte nicht unter etwa 9 ft (2,7 m) fallen.`);
-      notes.push("Ohne beschwerte Fliege: Schrot mindestens 25–30 cm (10–12 Zoll) über der unteren Fliege. Mehrere kleine Schrote verteilen statt ein großes zu bündeln, sonst klappt das Vorfach beim Wurf.");
-      notes.push("Der Abstand wird je nach Quelle bis zur Fliege oder bis zum Schrot gemessen: im Zweifel zur untersten Fliege und anschließend anpassen.");
-      notes.push("Drift: Indikator dragfrei mit der Strömung treiben lassen; Stocken, Eintauchen oder seitliches Abweichen ist der Biss.");
-      return {parts, flies: n, total: parts.reduce((s, p) => s + p.len, 0), ind: D, notes, title: "Indikator-Nymphe"};
+      /* Indikator-Vorfach von Domenick Swentosky (Troutbitten, 2018), Durchmesser laut Formel in Zoll */
+      const D = o.depth * 1.5, n = o.flies, dT = Math.min(.178, Math.max(.152, mmTip));
+      const tl = Math.min(1.22, Math.max(.61, D - .3)), pos = Math.min(.61, Math.max(0, D - tl));
+      parts.push(maxi(20, "Basis 0,017″", .91, "base"), maxi(15, "0,015″", .46, "mid"), maxi(12, "0,013″", .46, "mid"));
+      parts.push({n: "Sighter Gold Stren", len: .30, d: .30, lb: 10, c: "sight", mat: "Gold Stren 10 lb (ca. 0,30 mm), gut sichtbar"});
+      parts.push(ring, {n: "Indikator-Stück 3X", len: .61, d: X[3][1], c: "tip", indOn: true, mat: "Fluorocarbon 3X, 61 cm (24″): hier sitzt der Indikator, verschiebbar"});
+      parts.push(...tipFly(n, tl, dT, `Fluorocarbon ${xOf(dT)}`));
+      notes.push("Indikator-Vorfach von Domenick Swentosky (Troutbitten, 2018): 61–122 cm (24–48″) 0,017″ Maxima Chameleon, hier 91 cm; je 46 cm (18″) 0,015″ und 0,013″; 30 cm (12″) Gold Stren 10 lb als Sighter; Tippetring 2 mm; 61 cm (24″) Fluorocarbon 3X für den Indikator; dann 61–122 cm Fluorocarbon 4X oder 5X zu den Nymphen.");
+      notes.push("Die Basis ans Gewässer anpassen: Dom kürzt sie oft auf unter 60 cm und verlängert sie an anderen Tagen auf 120 cm.");
+      notes.push("Der Indikator sitzt auf dem 3X-Stück unter dem Ring, nicht auf dem konischen Teil, und wird dort für die Tiefe verschoben. Doms Gründe: Unter Wasser soll möglichst nur ein Durchmesser liegen, und Fluorocarbon nimmt durch den verschobenen Indikator weniger Schaden. Das Indikator-Stück nie dünner als 4X. Reißt eine Fliege am Hänger ab, bleibt der Indikator dran.");
+      notes.push(`Abstand Indikator – untere Fliege: Startwert 1,5 × Wassertiefe (Tom Rosenbauer, Orvis), hier ${nf(D, 2)} m. In schneller Strömung mehr (Orvis: bis 2 ×), in sehr langsamem Wasser weniger (etwa 1 × bis 1,25 ×). Solche Regeln sind nur ein Startpunkt (Troutbitten).`);
+      notes.push(D > tl + .61 + .01
+        ? `Für diese Tiefe reicht die Formel nicht ganz: Auch mit dem Indikator ganz oben auf dem 3X-Stück sind es nur ${nf(tl + .61, 2)} m. Das ${xOf(dT)}-Stück entsprechend verlängern.`
+        : D < tl - .01 ? `Kürzer als ${cm(tl)} cm geht es mit dieser Formel nicht: Indikator ganz unten auf das 3X-Stück, direkt über den Knoten 3X–${xOf(dT)}.`
+        : pos < .03 ? `Dafür den Indikator ganz unten auf das 3X-Stück schieben, direkt über den Knoten 3X–${xOf(dT)}.`
+        : `Dafür den Indikator ${cm(pos)} cm über den Knoten 3X–${xOf(dT)} schieben.`);
+      notes.push("Blei, wenn die Fliegen nicht schwer genug sind: Dom setzt ein einzelnes kleines Schrot etwa 10–13 cm (4–5″) über die Endfliege und will das Gewicht an einer Stelle. Orvis verteilt dagegen zwei Bleie, Rosenbauer nennt etwa 20 cm (8″) über der ersten Fliege.");
+      notes.push(n === 2 ? "Zwei Fliegen: Seitenarm (Tag) aus 10–15 cm (4–6″) Tippet mit doppeltem Chirurgenknoten; Abstand zur Endfliege etwa 50 cm (Troutbitten: meist 45–60 cm)." : "Dom fischt meist zwei Fliegen: Seitenarm aus 10–15 cm Tippet, etwa 50 cm über der Endfliege.");
+      notes.push("Biss: Der Indikator soll so schnell treiben wie Schaum und Blasen. Stockt er, taucht er ab oder zieht er seitlich weg, anschlagen; es kann auch der Grund sein (Orvis).");
+      notes.push("Indikator so klein wie möglich wählen: gerade groß genug, dass er Fliegen und Blei trägt (Troutbitten).");
+      return {parts, flies: n, total: parts.reduce((s, p) => s + p.len, 0), ind: Math.max(D, tl), tip: dT, tipLen: tl, notes, title: "Indikator-Nymphe · Troutbitten", line: "Fliegenschnur", src: [SRC.tbInd, SRC.rosen, SRC.orvisDepth, SRC.tbShot, SRC.tbTwo, SRC.tbTags, SRC.orvisStrike, SRC.tbIndy]};
     }
-    // Euronymphe
-    const tipLen = Math.max(.8, Math.min(2.0, o.depth * 1.2)), n = o.flies;
-    const dTip = Math.min(mmTip, .18);
-    parts.push({n: "Basis (Mono)", len: 3.0, d: .35, c: "base", mat: "Monofil 0,30–0,40 mm"});
-    parts.push({n: "Übergang (Mono)", len: 1.5, d: .25, c: "mid", mat: "Monofil 0,22–0,25 mm"});
-    parts.push({n: "Sighter (zweifarbig)", len: .75, d: .20, c: "sight", mat: "Bunter Sighter-Mono 0,18–0,20 mm, 60–90 cm", ind: true});
-    parts.push({n: "Tippet", len: tipLen, d: dTip, c: "tip", mat: "Fluorocarbon 4X–6X", fly: n === 1 ? true : "drop", drops: n - 1});
-    notes.push("Euronymphe (Tightline): Nur das dünne Vorfach liegt im Wasser, die Fliegenschnur bleibt in der Luft. Übliche Ruten sind 10–11 ft in den Klassen #2–#4; die Rute führt die Fliegen und hält den Kontakt.");
-    notes.push("Typische Gesamtlänge etwa 6–7 m (≈ 20 ft): Vorfach 3–4,5 m, Sighter 60–90 cm, Tippet rund 90 cm. Ein Tippet-Ring (2–2,5 mm) zwischen Sighter und Tippet erleichtert das Wechseln.");
-    notes.push(`Tippet hier ≈ ${nf(tipLen, 1)} m (Faustregel 1,2 × Wassertiefe, mindestens 0,8 m). Fliegen mit etwa 40–60 cm Abstand; Seitenarme (Dropper) 10–15 cm.`);
-    notes.push("Der bunte Sighter zeigt den Kontakt an. Die schwerste Fliege (Jig oder Beadhead) kommt an das Ende, leichtere an einen Seitenarm.");
-    notes.push("Die Durchmesser sind Beispiele, die je nach Wassertiefe und Beschwerung variieren. Anzahl erlaubter Fliegen und Beschwerung vorher in der Gewässerordnung prüfen.");
-    return {parts, flies: n, total: parts.reduce((s, p) => s + p.len, 0), ind: .4, notes, title: "Euronymphe"};
+    /* Euronymphe, Stand 2024–2026: Gesamtstrecke ab Euro-Line bis Endfliege ≈ 2 × Rutenlänge, das Tippet füllt auf */
+    const n = o.flies, rod = o.rod, goal = 2 * rod, lineTxt = "Euro-Line 0,56 mm (0,022″)";
+    const rodTxt = o.rodTxt;
+    if (o.euro === "sighter") {
+      /* Mikro-Vorfach nach Devin Olsen (Tim Cammisa, 18.06.2025): 15 ft Sighter-Material am Stück → Ring → Tippet */
+      const dT = Math.min(.13, Math.max(.10, mmTip)), LEAD = 4.57, tipLen = Math.max(goal - LEAD, o.depth + .45);
+      parts.push({n: "Sighter 4X, ein Stück", len: LEAD, d: .178, c: "sight", mat: "Sighter-Material 4X oder dünner (0,18 mm), 4,6 m (15 ft) am Stück, ohne Knoten"});
+      parts.push({...ring, sz: "", mat: "Tippetring oder Achterknoten (Größe nennt Olsen nicht)"});
+      parts.push(...tipFly(n, tipLen, dT, `Fluorocarbon ${xOf(dT)}`, .5));
+      notes.push("Olsens Vorfach (Video 2:01–2:35): 15 ft (4,6 m) Sighter-Material, egal welches, solange es 4X oder dünner ist. Alles mit einem Teil von 4X oder dünner nennt er Mikro-Vorfach. Dann Tippetring oder Achterknoten, dann so viel Tippet, dass es zusammen 2 × Rutenlänge ergibt.");
+      notes.push(`Rute ${rodTxt}: gesamt ${nf(goal, 1)} m, davon Tippet ${nf(tipLen, 1)} m. Im Wettkampf ist 2 × Rute die Höchstlänge (Video 5:14).${tipLen > goal - LEAD + .01 ? " Für diese Wassertiefe ist das Tippet länger als die Regel." : ""}`);
+      notes.push("Keine Knoten im Mikro-Vorfach (Video 21:39–23:48): Olsen hat sein früheres Vorfach aus dem Buch (Chameleon-Teil plus Sighter am Ende) aufgegeben, weil genau dieser Übergang im Wettkampf mehrmals gerissen ist. Ein Stück dehnt sich gleichmäßig und fängt Schläge besser ab.");
+      notes.push("Tippet 1–2 Stärken dünner als der Sighter (Video 8:44–9:08), sonst reißt der Sighter vor dem Tippet. Meist 6X oder 7X Fluorocarbon, 5X nur bei 4X-Sighter für Jig-Streamer oder große Fische (Video 15:53–16:09).");
+      notes.push("Zwei Fliegen hängen 50 cm (20″) auseinander, das ist die Wettkampfregel (Video 2:42–3:03). Zweiter Marker: Sakura-Stift auf dem Tippet bei 1,5–2 × Wassertiefe, mit Handdesinfektion abwischbar und verschiebbar (Video 3:34–4:34).");
+      notes.push("Schwimmen lassen kannst du diesen Sighter nicht: dafür braucht es 0,011–0,012″ (0,28–0,30 mm), sagt Olsen (Video 14:26–14:50).");
+      notes.push("Anzahl erlaubter Fliegen und Beschwerung vorher in der Gewässerordnung prüfen.");
+      return {parts, flies: n, total: parts.reduce((s, p) => s + p.len, 0), tip: dT, tipLen, notes, title: "Euronymphe Mikro · Olsen (nur Sighter)", line: lineTxt, src: [SRC.olsen]};
+    }
+    /* Mikro 4X nach Lance Egan: Euro-Line → Hi-Viz 4X → Sighter → Ring → Tippet (fertig als Umpqua Egan's Euro Leader Micro, 14 ft) */
+    const dT = Math.min(.15, Math.max(.10, mmTip)), LEAD = 4.27, SIG = .30, tipLen = Math.max(goal - LEAD, o.depth + .45);
+    parts.push({n: "Hi-Viz 4X, gleich dick", len: LEAD - SIG, d: .178, lb: 6, c: "hv", mat: "Umpqua Hi-Viz Euro Butt 4X (0,18 mm / 0,007″, 6 lb), leuchtgrün, ohne Verjüngung"});
+    parts.push({n: "Sighter 4X", len: SIG, d: .178, c: "sight", mat: "Zweifarbiger Sighter 4X, Blutknoten, Enden als Marker lang lassen"});
+    parts.push({...ring, mat: "Mikro-Tippetring, ca. 2 mm"});
+    parts.push(...tipFly(n, tipLen, dT, `Fluorocarbon ${xOf(dT)}`, .6));
+    notes.push("Egans Mikro-Vorfach: 4X, also 0,007″ (0,18 mm), gleich dick ohne Verjüngung, mit eingebautem Sighter und Tippetring. „4X ist für mich der beste Mittelweg“ (Video Jan. 2024, 2:35 und 3:46). Fertig heißt es Umpqua Egan's Euro Leader Micro, 14 ft (4,3 m), Basis leuchtgrün; die Enden am Sighter-Blutknoten bleiben als Marker lang (4:24–4:46).");
+    notes.push(`Länge: Euro-Line bis Endfliege etwa 2 × Rutenlänge, bei ihm 18–24 ft (5,5–7,3 m). Er passt nur die Tippet-Länge an, das Vorfach bleibt gleich (Video Jan. 2025, 18:21–19:10). Rute ${rodTxt}: gesamt ${nf(goal, 1)} m, davon Tippet ${nf(tipLen, 1)} m.`);
+    notes.push("Tippet: Fluorocarbon, meist 5X oder 6X, Spanne 3X–7X (Video Jan. 2025, 17:55–18:12). Vom Ring 1,2–1,8 m (4–6 ft) Tippet, dreifacher Chirurgenknoten, Ende als Seitenarm stehen lassen, dann gut 60 cm (2 ft) bis zur Endfliege (18:46–19:01).");
+    notes.push("Euro-Line und Vorfach ohne Schlaufe verbinden, weil eine Schlaufe schlecht durch die Ringe läuft: Mikro-Schlaufe in der Schnur, Nagel- oder Nadel-Nagelknoten oder mit Sekundenkleber gespleißt (Video Jan. 2024, 3:55–4:24).");
+    notes.push("Formeln aus Büchern von vor 15 Jahren hält Egan für überholt (Video Jan. 2025, 11:48). Zum Umsteigen rät er zu dickerem, gleich dickem Material und dann schrittweise dünner: 12 lb, dann 8 lb (0,010″, etwa 1X), dann 6 lb, dann 4X (13:55–14:43). Dasselbe Vorfach gibt es dicker als Medium (pink) und Heavy (orange).");
+    notes.push("Nicht sicher belegt: die Sighter-Länge von ca. 30 cm stammt aus einer Händler-Vorführung, der Ring mit 2 mm aus der Ausrüstungsliste von Fly Fish Food. Umpqua nennt beides nicht.");
+    notes.push("Anzahl erlaubter Fliegen und Beschwerung vorher in der Gewässerordnung prüfen.");
+    return {parts, flies: n, total: parts.reduce((s, p) => s + p.len, 0), tip: dT, tipLen, notes, title: "Euronymphe Mikro 4X", line: lineTxt, src: [SRC.egan25, SRC.egan24, SRC.reds, SRC.umpqua]};
   }
 
   function svg(sp) {
     const W = 600, pad = 14, drawn = sp.parts.filter(p => p.len > 0), total = drawn.reduce((s, p) => s + Math.max(p.len, .25), 0);
     let x = pad, h = `<svg viewBox="0 0 ${W + 2 * pad} 140" role="img" aria-label="Vorfachaufbau ${esc(sp.title)}" class="leader">`;
     sp.parts.forEach(p => {
-      if (!p.len) { // Indikator
-        h += `<circle cx="${x}" cy="64" r="9" fill="${COL.ind}" stroke="#fff" stroke-width="2"/><text x="${x}" y="40" text-anchor="middle" class="lt">Indikator</text>`;
-        return;
-      }
+      if (p.kind === "ring") { h += `<circle cx="${x}" cy="64" r="5" fill="#fff" stroke="#6B7570" stroke-width="2.5"/><text x="${x}" y="84" text-anchor="middle" class="lt2">Ring</text>`; return; }
       const w = Math.max(p.len, .25) / total * W, y = 64;
       h += `<line x1="${x}" y1="${y}" x2="${x + w}" y2="${y}" stroke="${COL[p.c]}" stroke-width="${Math.max(2, p.d * 12)}" stroke-linecap="round"/>`;
-      h += `<text x="${x + w / 2}" y="40" text-anchor="middle" class="lt">${esc(p.n.length > 16 ? p.n.split(" ")[0] : p.n)}</text><text x="${x + w / 2}" y="26" text-anchor="middle" class="lt2">${p.len >= 1 ? nf(p.len, 1) + " m" : cm(p.len) + " cm"}</text><text x="${x + w / 2}" y="100" text-anchor="middle" class="lt2">${dTxt(p.d)}</text><text x="${x + w / 2}" y="114" text-anchor="middle" class="lt3">${xlb(p.d)}</text>`;
+      h += `<text x="${x + w / 2}" y="40" text-anchor="middle" class="lt">${esc(p.short || (p.n.length > 16 ? p.n.split(/[ ,]/)[0] : p.n))}</text><text x="${x + w / 2}" y="26" text-anchor="middle" class="lt2">${p.len >= 1 ? nf(p.len, 1) + " m" : cm(p.len) + " cm"}</text><text x="${x + w / 2}" y="100" text-anchor="middle" class="lt2">${dTxt(p.d)}</text><text x="${x + w / 2}" y="114" text-anchor="middle" class="lt3">${xlbP(p)}</text>`;
+      if (p.indOn) h += `<circle cx="${x + w * .4}" cy="64" r="9" fill="${COL.ind}" stroke="#fff" stroke-width="2"/><text x="${x + w * .4}" y="12" text-anchor="middle" class="lt" style="fill:${COL.ind}">Indikator</text>`;
       if (p.fly === "drop") { const dx = x + w - 4; h += `<path d="M${dx} 64v28" stroke="${COL.tip}" stroke-width="2" fill="none"/><path d="M${dx - 4} 92v8c0 6 8 6 8 0" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/>`; }
       if (p.drops && p.drops > 1) { const dx = x + w * .5; h += `<path d="M${dx} 64v28" stroke="${COL.tip}" stroke-width="2" fill="none"/><path d="M${dx - 4} 92v8c0 6 8 6 8 0" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/>`; }
       x += w;
@@ -347,12 +352,13 @@ const setSeg = (id, v) => { const inp = document.getElementById(id); inp.value =
   function svgV(sp) {
     const L = 30, T = 4, drawn = sp.parts.filter(p => p.len > 0), total = drawn.reduce((s, p) => s + p.len, 0);
     const hook = (x, y) => `<path d="M${x} ${y}l-14 10" stroke="${COL.tip}" stroke-width="2" fill="none"/><path d="M${x - 14} ${y + 10}v8c0 7-9 7-9 0" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/>`;
-    let y = 30, h = `<text x="${L + 22}" y="${T + 14}" class="lv2">↑ Fliegenschnur</text><line x1="${L}" y1="${T}" x2="${L}" y2="${y}" stroke="#C9CFC6" stroke-width="5" stroke-linecap="round"/>`;
+    let y = 30, h = `<text x="${L + 22}" y="${T + 14}" class="lv2">↑ ${esc(sp.line || "Fliegenschnur")}</text><line x1="${L}" y1="${T}" x2="${L}" y2="${y}" stroke="#C9CFC6" stroke-width="5" stroke-linecap="round"/>`;
     sp.parts.forEach(p => {
-      if (!p.len) { h += `<circle cx="${L}" cy="${y + 12}" r="10" fill="${COL.ind}" stroke="#fff" stroke-width="2"/><text x="${L + 22}" y="${y + 17}" class="lv">Indikator</text>`; y += 30; return; }
-      const sh = Math.max(60 + (p.drops || 0) * 30, p.len / total * 170), m = y + sh / 2;
+      if (p.kind === "ring") { h += `<circle cx="${L}" cy="${y + 10}" r="6" fill="#fff" stroke="#6B7570" stroke-width="2.5"/><text x="${L + 22}" y="${y + 15}" class="lv2">Tippetring${p.sz ? " " + p.sz : ""}</text>`; y += 22; return; }
+      const sh = Math.max((p.indOn ? 84 : 60) + (p.drops || 0) * 30, p.len / total * 170), m = y + sh / 2;
       h += `<line x1="${L}" y1="${y}" x2="${L}" y2="${y + sh}" stroke="${COL[p.c]}" stroke-width="${Math.max(2.5, p.d * 14)}" stroke-linecap="round"/>`;
-      h += `<text x="${L + 22}" y="${m - 10}" class="lv">${esc(p.n)}</text><text x="${L + 22}" y="${m + 8}" class="lv2">${p.len >= 1 ? nf(p.len, 1) + " m" : cm(p.len) + " cm"} · ${dTxt(p.d)}</text><text x="${L + 22}" y="${m + 26}" class="lv3">${xlb(p.d)}</text>`;
+      h += `<text x="${L + 22}" y="${m - 10}" class="lv">${esc(p.n)}</text><text x="${L + 22}" y="${m + 8}" class="lv2">${p.len >= 1 ? nf(p.len, 1) + " m" : cm(p.len) + " cm"} · ${dTxt(p.d)}</text><text x="${L + 22}" y="${m + 26}" class="lv3">${xlbP(p)}</text>`;
+      if (p.indOn) h += `<circle cx="${L}" cy="${y + 16}" r="10" fill="${COL.ind}" stroke="#fff" stroke-width="2"/><text x="${L + 22}" y="${y + 14}" class="lv" style="fill:${COL.ind}">● Indikator, verschiebbar</text>`;
       if (p.drops && p.drops > 1) h += hook(L, y + sh * .3);
       if (p.fly === "drop") h += hook(L, y + sh - 12);
       y += sh;
@@ -363,19 +369,20 @@ const setSeg = (id, v) => { const inp = document.getElementById(id); inp.value =
 
   function calc() {
     const h = +$("#tcHook").value, mat = $("#tcMat").value, type = $("#leaderType").value, x = xFor(h), row = X[x];
-    const depth = +$("#tcDepth").value, len = +$("#tcLen").value, flies = +$("#tcFlies").value || 1;
-    $("#hookVal").textContent = "#" + h; $("#tcLenV").textContent = nf(len) + " m"; $("#tcDepthV").textContent = nf(depth) + " m";
-    $("#fldLen").classList.toggle("hidden", type !== "dry"); $("#fldDepth").classList.toggle("hidden", type === "dry"); $("#fldFlies").classList.toggle("hidden", type === "dry");
+    const depth = +$("#tcDepth").value, len = +$("#tcLen").value, flies = +$("#tcFlies").value || 1, euro = $("#euroKind").value, dry = $("#dryKind").value;
+    const rodFt = +$("#rodLen").value, rod = rodFt * .3048, rodTxt = `${String(rodFt).replace(".5", "′6″").replace(/^(\d+)$/, "$1 ft")} (${nf(rod, 2)} m)`;
+    $("#hookVal").textContent = "#" + h;  $("#tcDepthV").textContent = nf(depth) + " m";
+    $("#fldLen").classList.toggle("hidden", type !== "dry"); $("#fldDry").classList.toggle("hidden", type !== "dry"); $("#fldDepth").classList.toggle("hidden", type === "dry"); $("#fldFlies").classList.toggle("hidden", type === "dry"); $("#fldEuro").classList.toggle("hidden", type !== "euro"); $("#fldRod").classList.toggle("hidden", type !== "euro");
     $$("#tcFlies button").forEach(b => { b.disabled = type === "ind" && b.dataset.v === "3"; });
     let nflies = flies; if (type === "ind" && nflies > 2) { nflies = 2; setSeg("tcFlies", "2"); }
-    const sp = spec(type, {row, len, depth, flies: nflies, mat});
-    const mm = (HOOKS[h] || HOOKS[h + 1] || [0])[0];
-    const third = type === "dry" ? ["~" + nf(mm) + " mm", "Körperlänge ≈"] : type === "ind" ? [nf(sp.ind, 2) + " m", "Indikator–Fliege"] : ["60–90 cm", "Sighter"];
-    $("#tcTiles").innerHTML = `<div><b>${nf(sp.total, 1)} m</b><span>Gesamtlänge Vorfach</span></div><div><b>${x}X · ${nf(row[1], 2)} mm</b><span>Tippet-Stärke · ca. ${lbOf(row[1])} lb</span></div><div><b>${esc(third[0])}</b><span>${esc(third[1])}</span></div><div><b>${sp.flies}</b><span>${sp.flies === 1 ? "Fliege" : "Fliegen"}</span></div>`;
+    const sp = spec(type, {row, len, depth, flies: nflies, mat, euro, rod, rodTxt, dry, x, hook: h});
+    $("#tcLenV").textContent = cm(sp.tipLen || len) + " cm";
+    const third = type === "dry" ? [cm(sp.tipLen) + " cm", "Tippet-Länge"] : type === "ind" ? [nf(sp.ind, 2) + " m", "Indikator–Fliege"] : [nf(sp.tipLen, 1) + " m", "Tippet-Länge"];
+    $("#tcTiles").innerHTML = `<div><b>${nf(sp.total, 1)} m</b><span>${type === "euro" ? "Euro-Line bis Endfliege (2 × Rute)" : "Gesamtlänge Vorfach"}</span></div><div><b>${xOf(sp.tip || row[1])} · ${nf(sp.tip || row[1], 2)} mm</b><span>Tippet-Stärke · ca. ${lbOf(sp.tip || row[1])} lb</span></div><div><b>${esc(third[0])}</b><span>${esc(third[1])}</span></div><div><b>${sp.flies}</b><span>${sp.flies === 1 ? "Fliege" : "Fliegen"}</span></div>`;
     $("#leaderSvg").innerHTML = innerWidth < 700 ? svgV(sp) : svg(sp);
     const matches = ALL.filter(g => h >= Math.min(...g.hook) && h <= Math.max(...g.hook));
-    $("#tcOut").innerHTML = `<h4>Teile und Material</h4><div class="cal-wrap"><table class="cmp"><thead><tr><th>Teil</th><th>Länge</th><th>Durchmesser · X · lb</th><th>Material</th></tr></thead><tbody>${sp.parts.filter(p => p.len > 0).map(p => `<tr><td>${esc(p.n)}</td><td>${p.len >= 1 ? nf(p.len, 2) + " m" : cm(p.len) + " cm"}</td><td>${dTxt(p.d)}<br><small class="xlb">${xlb(p.d)}</small></td><td>${esc(p.mat)}</td></tr>`).join("")}</tbody></table></div>
-      <h4>Hinweise zu ${esc(sp.title)}</h4><ul class="mistakes">${sp.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul>
+    $("#tcOut").innerHTML = `<h4>Teile und Material</h4><div class="cal-wrap"><table class="cmp"><thead><tr><th>Teil</th><th>Länge</th><th>Durchmesser · X · lb</th><th>Material</th></tr></thead><tbody>${sp.parts.map(p => p.kind === "ring" ? `<tr><td>Tippetring</td><td>–</td><td>${p.sz ? p.sz + " Ring" : "Ring"}</td><td>${esc(p.mat)}</td></tr>` : `<tr><td>${esc(p.n)}</td><td>${p.len >= 1 ? nf(p.len, 2) + " m" : cm(p.len) + " cm"}</td><td>${dTxt(p.d)}<br><small class="xlb">${xlbP(p)}</small></td><td>${esc(p.mat)}</td></tr>`).join("")}</tbody></table></div>
+      <h4>Hinweise zu ${esc(sp.title)}</h4><ul class="mistakes">${sp.notes.map(n => `<li>${esc(n)}</li>`).join("")}</ul>${sp.src ? `<p class="hint src">Quellen: ${sp.src.map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${esc(t)}</a>`).join(" · ")}</p>` : ""}
       <p class="hint">Richtwerte, die je nach Rute, Gewässer und Hersteller abweichen. ${mat === "fc" ? "Fluorocarbon sinkt und ist fast unsichtbar: ideal für Nymphen." : "Nylon schwimmt: gut für Trockenfliegen."} Faustregel: Hakengröße ÷ 3 = X-Stärke.</p>
       <h4>Passt zu ${matches.length} Gruppen in #${h}</h4><div class="pillrow">${matches.slice(0, 14).map(g => `<button type="button" class="pill" data-open="${g.id}">${esc(g.de)}</button>`).join("")}${matches.length > 14 ? `<span class="hint">+ ${matches.length - 14} weitere</span>` : ""}</div>`;
     $("#hookVis").innerHTML = Object.keys(HOOKS).map(Number).sort((a, b) => b - a).map(s => `<span class="hk${s === h ? " cur" : ""}" data-h="${s}"><svg width="${Math.max(12, 70 / (s * .45 + 1))}" viewBox="0 0 40 60" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M10 6v34c0 11 6 16 14 16 9 0 12-7 12-14v-6"/></svg>${s}</span>`).join("");
@@ -418,6 +425,6 @@ const setSeg = (id, v) => { const inp = document.getElementById(id); inp.value =
 })();
 
 /* ---------- Tab-Hook ---------- */
-window.onTab = id => { if (id === "now" && window._renderFinder) _renderFinder(); if (id === "box" && window._drawBox) _drawBox(); };
+window.onTab = id => { if (id === "now" && window._renderFinder) _renderFinder(); };
 
 document.addEventListener("click", e => { const b = e.target.closest("[data-scroll]"); if (b) { const el = document.getElementById(b.dataset.scroll); if (el) el.scrollIntoView({behavior: "smooth", block: "start"}); } });

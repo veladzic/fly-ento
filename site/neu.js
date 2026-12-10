@@ -115,29 +115,103 @@ const PREY = [
   /* ---------- Atlas ---------- */
   /* Verknüpfung Atlas <-> Baukasten: fehlende Zuordnungen ergänzen, alle weiteren Baukasten-Muster als eigene Zeilen anhängen */
   const BFLY = {"Gold Ribbed Hare’s Ear": "hares", "Kauffmann’s Stonefly": "kaufmannstone", "Barr’s Emerger": "barrsemerger", "Sparkle Pupa": "caddispupa", "Griffith’s Gnat": "griffith", "CDC Spent Spinner": "cdcspent", "Foam Ant": "foamant", "Dave’s Hopper": "daveshopper", "Hawthorn Fly": "hawthorn"};
+  /* Atlas-Angaben für alle Baukasten-Muster, die nicht in PATTERNS stehen: [Typ, Imitiert, Haken, Einsatz, Gruppen] */
+  const BINFO = {
+    cdcdun: ["Trockenfliege", "Eintagsfliegen-Dun mit CDC-Flügel, sehr natürlich im Film", "#14–20", "ruhiges Wasser, selektive Fische", ["baetidae", "ephemerellidae"]],
+    bwo: ["Trockenfliege", "Blue Winged Olive: olivgraue Baetis- und Serratella-Duns", "#16–22", "kühle, bedeckte Tage im Frühjahr und Herbst", ["baetidae", "ephemerellidae"]],
+    pmd: ["Trockenfliege", "Pale Morning Dun: helle, gelbliche Ephemerella-Duns", "#14–18", "Sommer, späte Vormittage", ["ephemerellidae"]],
+    marchbrown: ["Trockenfliege", "Märzbraune: große braune Klammerer-Duns (Rhithrogena, Ecdyonurus)", "#12–14", "März bis Mai, mittags", ["heptageniidae"]],
+    quillgordon: ["Trockenfliege", "Frühe graue Eintagsfliege (Epeorus)", "#12–14", "Frühjahr, erste Schlüpfe", ["heptageniidae"]],
+    hendrickson: ["Trockenfliege", "Rötlich-grauer Ephemerella-Dun", "#12–14", "April bis Mai, Nachmittag", ["ephemerellidae"]],
+    greendrake: ["Trockenfliege", "Große Maifliege (Ephemera danica)", "#8–12", "Mai bis Juni, Maifliegenschlupf", ["ephemeridae"]],
+    yellowsally: ["Trockenfliege", "Gelbe kleine Steinfliegen (Isoperla, Chloroperla)", "#14–16", "Mai bis Juli, abends", ["chloroperlidae", "perlodidae"]],
+    blackgnat: ["Trockenfliege", "Kleine schwarze Fliegen, Märzfliege, Zuckmücken", "#16–20", "Frühjahr, windige Tage", ["bibio", "midge_adult"]],
+    mosquito: ["Trockenfliege", "Mücken und kleine graue Fliegen", "#14–18", "Sommer, Bäche und Seen", ["midge_adult"]],
+    sparkledun: ["Emerger", "Schlüpfende Eintagsfliege mit Larvenhülle", "#14–20", "Schlupf, glatte Strecken", ["baetidae", "ephemerellidae"]],
+    xcaddis: ["Emerger", "Schlüpfende Köcherfliege mit Larvenhülle", "#14–18", "Köcherfliegenschlupf, abends", ["hydropsychidae", "brachycentridae"]],
+    trico: ["Spinner", "Winzige Tricos und Kleine Weiße beim Spinnerfall", "#20–24", "Sommermorgen, Spinnerfall", ["leptohyphidae", "caenidae"]],
+    coachman: ["Attraktor", "Kein bestimmtes Insekt: klassischer Attraktor mit rotem Band", "#10–16", "Gebirgsbäche, Erkunden", []],
+    greywulff: ["Attraktor", "Große graue Eintagsfliegen, schwimmt in rauem Wasser", "#10–14", "Gebirgsbäche, Maifliegenzeit", ["ephemeridae"]],
+    irresistible: ["Attraktor", "Unsinkbarer Hirschhaar-Körper: große Eintags- und Köcherfliegen", "#10–16", "Taschenwasser, Dry-Dropper", []],
+    globug: ["Attraktor", "Fischei", "#10–16", "Winter und Frühjahr, zur Laichzeit", []],
+    chernobyl: ["Terrestrial", "Große Heuschrecken und Käfer; trägt eine schwere Nymphe", "#6–10", "Sommer, Dry-Dropper", ["caelifera", "tettigonia"]],
+    flyingant: ["Terrestrial", "Fliegende Ameisen beim Schwärmflug", "#14–18", "Spätsommer, schwüle Tage", ["alate"]],
+    stimiduo: ["Terrestrial", "Heuschrecke aus Schaumstoff", "#8–12", "Sommer, Wiesenufer", ["caelifera", "tettigonia"]],
+    renegade: ["Nassfliege", "Allround-Fliege mit zwei Hecheln, nass oder trocken", "#10–16", "Gebirgsbäche, Seen", []],
+    ptsofthackle: ["Nassfliege", "Aufsteigende Eintagsfliegen-Nymphe mit Rebhuhn-Hechel", "#12–16", "Schlupf, Swing am Ende der Drift", ["baetidae"]],
+    woolyworm: ["Nassfliege", "Raupen, Steinfliegennymphen und Egel", "#6–12", "Seen, Gebirgsbäche", ["geometridae", "leech"]],
+    flashpt: ["Nymphe", "Eintagsfliegen-Nymphe kurz vor dem Schlupf, Glitzerrücken", "#14–18", "ganzjährig, vor allem vor dem Schlupf", ["baetidae", "leptophlebiidae"]],
+    flashhares: ["Nymphe", "Kriecher und Klammerer kurz vor dem Schlupf, Glitzerrücken", "#10–16", "ganzjährig", ["ephemerellidae", "heptageniidae"]],
+    hotspotpt: ["Nymphe", "Pheasant Tail mit Hotspot am Kopf (Euro-Variante)", "#14–18", "klares Wasser, Euronymphing", ["baetidae"]],
+    twobit: ["Nymphe", "Eintagsfliegen-Nymphe mit zwei Kugeln, sinkt sehr schnell", "#14–18", "tiefe, schnelle Rinnen", ["baetidae", "heptageniidae"]],
+    jignymph: ["Nymphe", "Schwere Jig-Nymphe: Eintagsfliegen-Nymphen am Grund", "#12–18", "Euronymphing, tiefe Strömung", ["baetidae", "heptageniidae"]],
+    duracell: ["Nymphe", "Jig-Nymphe mit orangem Hotspot, Euro-Attraktor", "#12–16", "Euronymphing, Herbst", ["baetidae"]],
+    blowtorch: ["Nymphe", "Jig-Nymphe mit Glitzer-Hotspot, Attraktor", "#12–16", "Euronymphing, trübes Wasser", ["baetidae"]],
+    rainbowwarrior: ["Nymphe", "Glitzernde Attraktor-Nymphe: Baetis und Zuckmücken", "#16–20", "trübes Licht, Staustrecken", ["baetidae", "midge_pupa"]],
+    wd40: ["Nymphe", "Zuckmückenpuppe und kleine Baetis-Emerger", "#18–22", "Winter, ruhige Strecken", ["midge_pupa", "baetidae"]],
+    brassie: ["Nymphe", "Zuckmückenlarve aus Messingdraht, sinkt schnell", "#16–22", "Winter, Staustrecken", ["midge_larva"]],
+    discomidge: ["Nymphe", "Glitzernde Zuckmückenlarve", "#18–22", "Winter, klares Wasser", ["midge_larva"]],
+    serendipity: ["Nymphe", "Zuckmücken- und Köcherfliegenpuppe", "#14–20", "Seen und Staustrecken", ["midge_pupa"]],
+    rubberlegs: ["Nymphe", "Große Steinfliegennymphe mit Gummibeinen", "#6–12", "ganzjährig, tiefe schnelle Rinnen", ["perlidae", "pteronarcyidae"]],
+    goldenstone: ["Nymphe", "Goldgelbe Steinfliegennymphe (Perla)", "#6–10", "Frühjahr bis Sommer, schnelles Wasser", ["perlidae"]],
+    sowbug: ["Nymphe", "Wasserassel", "#14–18", "kalkreiche Bäche, Krautbänke, ganzjährig", ["asellus"]],
+    caddislarva: ["Nymphe", "Köcherfliegenlarve ohne Köcher, grün oder creme", "#10–16", "ganzjährig, Strömung", ["rhyacophilidae", "hydropsychidae"]],
+    birdsnest: ["Nymphe", "Struppige Allround-Nymphe: Köcherlarven und Eintagsfliegen", "#10–16", "ganzjährig", ["limnephilidae", "heptageniidae"]],
+    waltsworm: ["Nymphe", "Unauffällige Allround-Nymphe: Flohkrebs, Köcherlarve, Eintagsfliegennymphe", "#10–16", "ganzjährig, Euronymphing", ["gammarus", "limnephilidae"]],
+    sexywalts: ["Nymphe", "Walt's Worm mit Glanz: Flohkrebs und Köcherlarve", "#12–16", "Euronymphing", ["gammarus", "limnephilidae"]],
+    mopfly: ["Nymphe", "Große Köcherlarve oder Made; Reizfliege", "#8–12", "Hochwasser, trübes Wasser", ["limnephilidae"]],
+    squirmy: ["Nymphe", "Wurm, sehr beweglich", "#10–14", "nach Regen, Hochwasser", ["leech"]],
+    clouser: ["Streamer", "Kleinfische und Brut, läuft mit der Hakenspitze nach oben", "#2–8", "Seen, tiefe Rinnen, Barsch und Hecht", []],
+    zonker: ["Streamer", "Kleinfische; der Kaninchenstreifen bewegt sich lebendig", "#2–8", "Hochwasser, große Forellen", []],
+    sculpin: ["Streamer", "Koppe (Groppe) am Grund", "#2–6", "Dämmerung, große Bachforellen", []],
+    mickeyfinn: ["Streamer", "Klassischer Bucktail in Gelb und Rot: Kleinfische", "#6–10", "trübes Wasser, Bachforelle", []],
+    blackghost: ["Streamer", "Klassischer Federstreamer: Kleinfische", "#4–10", "Seen, Dämmerung", []],
+    grayghost: ["Streamer", "Klassischer Federstreamer: schlanke Weißfische", "#2–8", "Seen, Frühjahr", []],
+    eggleech: ["Streamer", "Egel mit Ei-Kopf", "#4–10", "Herbst und Winter, zur Laichzeit", ["leech"]],
+    bunnyleech: ["Streamer", "Egel aus Kaninchenstreifen", "#4–10", "Seen, trübes Wasser", ["leech"]],
+    sexdungeon: ["Streamer", "Großer Gelenkstreamer für Raubforellen", "#2–4", "Hochwasser, große Bachforellen, Herbst", []],
+    minidungeon: ["Streamer", "Kleiner Gelenkstreamer", "#4–6", "Herbst, Bachforellen", []],
+    homeinvader: ["Streamer", "Gelenkstreamer: Kleinfische", "#2–4", "Herbst, große Forellen", []],
+    circuspeanut: ["Streamer", "Auffälliger Gelenkstreamer", "#2–4", "Herbst, trübes Wasser", []],
+    sparkleminnow: ["Streamer", "Glitzernder Kleinfisch", "#4–8", "klares Wasser, sonnige Tage", []],
+    kreelex: ["Streamer", "Blinkender Kleinfisch aus Flash", "#2–6", "trübes Wasser, Barsch und Forelle", []],
+    dahlberg: ["Streamer", "Hirschhaar-Diver: Maus, Frosch oder Kleinfisch an der Oberfläche", "#2–6", "Hecht und Barsch, Abenddämmerung", []],
+    deceiver: ["Streamer", "Beutefisch, im Süß- und Salzwasser", "#2–6", "Hecht, Meer", []],
+    coneheadmuddler: ["Streamer", "Koppe und Heuschrecke, Kegelkopf sinkt", "#4–10", "Dämmerung, trübes Wasser", ["caelifera"]],
+    maraboumuddler: ["Streamer", "Muddler mit Marabou-Schwanz: Koppe", "#4–10", "Dämmerung", []],
+    slumpbuster: ["Streamer", "Kleinfische aus Kaninchenstreifen", "#4–10", "ganzjährig, Hochwasser", []],
+    meatwhistle: ["Streamer", "Jig-Streamer: Krebs und Koppe", "#1/0–2", "Barsch, große Forellen", []],
+    jjspecial: ["Streamer", "Bugger mit Gummibeinen: Kleinfische und Krebse", "#4–8", "Hochwasser, trübes Wasser", []],
+    autumnsplendor: ["Streamer", "Braun-oranger Bugger mit Gummibeinen", "#4–8", "Herbst, Bachforellen", []],
+    complextwist: ["Streamer", "Woolly Bugger mit Chenille-Twist: Egel und Kleinfische", "#4–8", "Hochwasser", ["leech"]],
+    thinmint: ["Streamer", "Woolly-Bugger-Variante: Egel und Kleinfische", "#6–10", "Seen und Bäche", ["leech"]],
+    crystalbugger: ["Streamer", "Woolly Bugger mit Glitzerkörper", "#6–10", "ganzjährig", ["leech", "anisoptera"]],
+    beadbugger: ["Streamer", "Woolly Bugger mit Kugelkopf", "#6–10", "ganzjährig", ["leech", "anisoptera"]]
+  };
   let at = "Alle", aq = "", EXTRA = [], atLim = 24;
-  const baseRows = () => PATTERNS.map(p => { const q = p.slice(); q[7] = p[7] || BFLY[p[0]] || ""; return q; });
+  /* Name wie im Baukasten, der alte Atlas-Name bleibt als Suchbegriff (Spalte 8) */
+  const baseRows = () => PATTERNS.map(p => { const q = p.slice(); q[7] = p[7] || BFLY[p[0]] || ""; const f = typeof FB !== "undefined" && FB.FLIES.find(x => x.id === q[7]); if (f && f.name !== p[0]) { q[0] = f.name; q[8] = p[0]; } return q; });
   const allRows = () => baseRows().concat(EXTRA);
   function buildExtras() {
     if (typeof FB === "undefined") return;
     const used = new Set(baseRows().map(p => p[7]).filter(Boolean));
-    EXTRA = FB.FLIES.filter(f => !used.has(f.id)).map(f => { const h = f.slots.find(s => s.type === "hook"); return [f.name, FB.TYPES[f.type] || "", f.tag, h ? "#" + h.size : "", "Schwierigkeit: " + FB.DIFF[f.diff], [], "", f.id]; });
+    EXTRA = FB.FLIES.filter(f => !used.has(f.id)).map(f => { const h = f.slots.find(s => s.type === "hook"); const i = BINFO[f.id]; return i ? [f.name, i[0], i[1], i[2], i[3], i[4].filter(g => GROUP_BY_ID[g]), "", f.id] : [f.name, FB.TYPES[f.type] || "", f.tag, h ? "#" + h.size : "", "", [], "", f.id]; }).sort((a, b) => a[0].localeCompare(b[0], "de"));
   }
   const typesOf = () => ["Alle", ...Array.from(new Set(allRows().map(p => p[1]).filter(Boolean)))];
   function drawAtlas() {
     buildExtras();
     $("#atTypes").innerHTML = typesOf().map(t => `<button type="button" class="chip-btn ${t === at ? "on" : ""}" data-at="${E(t)}">${E(t)}</button>`).join("");
     const q = fold(aq.trim());
-    const list = allRows().filter(p => (at === "Alle" || p[1] === at) && (!q || fold(p.slice(0, 5).join(" ")).includes(q)));
-    $("#atCount").textContent = list.length + " Muster · " + list.filter(p => p[7]).length + " davon im Baukasten";
+    const list = allRows().filter(p => (at === "Alle" || p[1] === at) && (!q || fold(p.slice(0, 5).join(" ") + " " + (p[8] || "") + " " + p[5].map(g => GROUP_BY_ID[g] ? GROUP_BY_ID[g].de : "").join(" ")).includes(q)));
+    $("#atCount").textContent = list.length + " Muster, alle auch im Baukasten";
     const shown = list.slice(0, atLim);
-    $("#atBody").innerHTML = shown.map(p => `<tr><td data-label="Muster"><b>${E(p[0])}</b>${p[6] ? ` <button type="button" class="pill" data-rec="${p[6]}">Rezept</button>` : ""}${p[7] ? ` <button type="button" class="pill" data-bfly="${p[7]}">Im Baukasten</button>` : ""}</td><td data-label="Typ">${E(p[1])}</td><td data-label="Imitiert">${E(p[2])}${p[5].length ? `<div class="pillrow">${p[5].map(pill).join("")}</div>` : ""}</td><td data-label="Haken">${E(p[3])}</td><td data-label="Einsatz">${E(p[4])}</td></tr>`).join("") || `<tr><td colspan="5">Kein Muster gefunden.</td></tr>`;
+    $("#atBody").innerHTML = shown.map(p => `<tr><td data-label="Muster"><b>${E(p[0])}</b>${p[8] ? `<small class="at-alias">${E(p[8])}</small>` : ""}${p[6] ? ` <button type="button" class="pill" data-rec="${p[6]}">Rezept</button>` : ""}${p[7] ? ` <button type="button" class="pill" data-bfly="${p[7]}">Im Baukasten</button>` : ""}</td><td data-label="Typ">${E(p[1])}</td><td data-label="Imitiert">${E(p[2])}${p[5].length ? `<div class="pillrow">${p[5].map(pill).join("")}</div>` : ""}</td><td data-label="Haken">${E(p[3])}</td><td data-label="Einsatz">${E(p[4])}</td></tr>`).join("") || `<tr><td colspan="5">Kein Muster gefunden.</td></tr>`;
     const more = $("#atMore"); more.classList.toggle("hidden", list.length <= atLim); more.textContent = "Weitere " + Math.min(24, list.length - atLim) + " Muster anzeigen (" + (list.length - atLim) + " übrig)";
   }
   window.atlasRefresh = drawAtlas;
-  window.atlasRowFor = id => baseRows().find(p => p[7] === id) || null;
+  window.atlasRowFor = id => { buildExtras(); return allRows().find(p => p[7] === id) || null; };
   window.atlasFind = name => { aq = name || ""; at = "Alle"; atLim = 24; const i = $("#atQ"); if (i) i.value = aq; drawAtlas(); showTab("atlas"); };
-  $("#tab-atlas").innerHTML = `<div class="page-head"><h2>Muster &amp; Rezepte</h2><p>Bewährte Muster mit Typ, Imitation, Hakengröße und Einsatzzeit. Jedes Muster lässt sich im Baukasten nachbauen, bei vielen gibt es ein Binderezept.</p></div>
+  $("#tab-atlas").innerHTML = `<div class="page-head"><h2>Muster-Atlas</h2><p>Bewährte Muster mit Typ, Imitation, Hakengröße und Einsatzzeit. Jedes Muster lässt sich im Baukasten nachbauen, bei vielen gibt es ein Binderezept.</p></div>
     <div class="filterbar"><div class="fb-row"><label class="sr" for="atQ">Muster suchen</label><input type="search" id="atQ" placeholder="Muster, Insekt oder Einsatz suchen …"></div><div class="fb-row pillrow" id="atTypes"></div></div>
     <p class="hint" id="atCount"></p>
     <div class="cal-wrap"><table class="cmp stack"><thead><tr><th>Muster</th><th>Typ</th><th>Imitiert</th><th>Haken</th><th>Einsatz</th></tr></thead><tbody id="atBody"></tbody></table></div>

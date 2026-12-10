@@ -18,28 +18,37 @@ function toast(t) {
 
 /* ========== Navigation ========== */
 const GROUPS = [
-  {k: "water", t: "Am Wasser", short: "Am Wasser", d: "Schnelle Antworten am Wasser: was gerade fliegt, wohin du wirfst und welches Vorfach zum Haken passt.",
-   tabs: [["now", "Jetzt"], ["spot", "Wasserart"], ["tip", "Haken & Vorfach"], ["cond", "Bedingungen"]]},
-  {k: "tie", t: "Wiki", short: "Wiki", d: "Alles zum Nachschlagen und Binden: Insekten, Bestimmung, Beute & Probe, Technik, Gewässer lesen, Saison, Muster mit Rezepten, Fliegen-Baukasten, deine Box und das Fangbuch.",
-   tabs: [["wiki", "Wiki"],
-          ["tree", "Insekten", [["tree", "Organigramm"], ["mayfly", "Eintagsfliegen"], ["caddis", "Köcherfliegen"], ["stone", "Steinfliegen"], ["life", "Lebenszyklen"], ["gloss", "Glossar"]]],
-          ["key", "Bestimmung", [["key", "Bestimmung"], ["prey", "Beute der Fische"], ["probe", "Probe & Wasserqualität"]]],
-          ["tech", "Fischen", [["tech", "Technik"], ["read", "Gewässer lesen"]]],
-          ["cal", "Saison & Karte", [["cal", "Schlupfkalender"], ["map", "Weltkarte"]]],
+  {k: "water", t: "Am Wasser", short: "Am Wasser", d: "Schnelle Antworten beim Fischen: welche Fliege jetzt, wo der Fisch steht, welches Vorfach und wie die Bedingungen sind.",
+   tabs: [["now", "Fliegenwahl"], ["spot", "Wasserart"], ["tip", "Vorfach"], ["cond", "Bedingungen"]]},
+  {k: "tie", t: "Wiki", short: "Wiki", d: "Alles zum Nachschlagen und Binden: Insekten, Bestimmen, Techniken, Saison, Muster und Fliegen bauen.",
+   tabs: [["whub", "Übersicht"],
+          ["tech", "Techniken", [["tech", "Technik nach Stadium"], ["read", "Gewässer lesen"]]],
+          ["cal", "Saison", [["cal", "Schlupfkalender"], ["map", "Weltkarte"]]],
           ["atlas", "Muster", [["atlas", "Muster-Atlas"], ["rec", "Binderezepte"], ["starter", "Starter-Box"]]],
-          ["builder", "Fliegen bauen"],
-          ["box", "Box & Fangbuch"]]}
+          ["builder", "Fliegen bauen"]]}
+];
+/* Wiki-Übersicht: jede Seite des Wiki mit Ziel und kurzer Erklärung (auch für die Startseite) */
+const WIKI_MAP = [
+  {t: "Insekten", hub: true, items: [["tree", "Alle Insektengruppen", "Übersicht mit Suche, Filter und Monat"], ["mayfly", "Eintagsfliegen", "Lebenszyklus, Arten, Muster"], ["caddis", "Köcherfliegen", "Lebenszyklus, Arten, Muster"], ["stone", "Steinfliegen", "Lebenszyklus, Arten, Muster"], ["life", "Lebenszyklen", "Vom Ei bis zum Spinner"]]},
+  {t: "Bestimmen", hub: true, items: [["key", "Tier bestimmen", "Schritt für Schritt zur Gruppe"], ["prey", "Beute der Fische", "Was Forelle, Äsche, Barbe und Döbel fressen"], ["probe", "Probe & Wasserqualität", "Kescherprobe und Zeigertiere"]]},
+  {t: "Nachschlagen", hub: true, items: [["wiki", "Wiki-Artikel", "Insektenkunde, Anatomie, Haken, Material, Binden, Fischen"], ["gloss", "Glossar", "Fachbegriffe kurz erklärt"]]},
+  {t: "Techniken", items: [["tech", "Technik nach Stadium", "Wie du Nymphe, Emerger und Trockenfliege anbietest"], ["read", "Gewässer lesen", "Flussschema mit allen Standplätzen"]]},
+  {t: "Saison", items: [["cal", "Schlupfkalender", "Wann welche Gruppe schlüpft"], ["map", "Weltkarte", "Wo die Gruppen vorkommen"]]},
+  {t: "Muster & Binden", items: [["atlas", "Muster-Atlas", "Alle 105 Muster mit Einsatz"], ["rec", "Binderezepte", "Material und Bindeschritte"], ["starter", "Starter-Box", "Die wichtigsten Muster für den Anfang"], ["builder", "Fliegen bauen", "Baukasten mit 2D- und 3D-Vorschau"]]}
 ];
 /* Ein Reiter kann mehrere Seiten bündeln (Eintrag mit Liste); innen wählt eine Umschaltleiste die Seite. */
-const TAB_GROUP = {}, TAB_ALIAS = {}, CLUSTER = {};
+const TAB_GROUP = {}, TAB_ALIAS = {}, CLUSTER = {}, BACK = {};
 GROUPS.forEach(g => g.tabs.forEach(t => (t[2] || [[t[0]]]).forEach(([id]) => { TAB_GROUP[id] = g; TAB_ALIAS[id] = t[0]; if (t[2]) CLUSTER[id] = t[2]; })));
+/* Seiten der Wiki-Übersicht: gehören zum Reiter „Übersicht“, oben steht „‹ Wiki-Übersicht“ und die Nachbarseiten */
+WIKI_MAP.filter(s => s.hub).forEach(s => s.items.forEach(([id]) => { TAB_GROUP[id] = GROUPS[1]; TAB_ALIAS[id] = "whub"; CLUSTER[id] = s.items.map(([k, t]) => [k, t]); BACK[id] = s.t; }));
 function clusterSeg(id) {
   const c = CLUSTER[id]; if (!c) return;
   c.forEach(([i]) => {
     const p = document.getElementById("tab-" + i); if (!p) return;
     let bar = p.querySelector(":scope > .segbar");
     if (!bar) { bar = document.createElement("div"); bar.className = "segbar"; p.insertBefore(bar, p.firstChild); }
-    bar.innerHTML = `<div class="seg">${c.map(([k, t]) => `<button type="button" data-go="${k}" class="${k === id ? "on" : ""}">${esc(t)}</button>`).join("")}</div>`;
+    bar.innerHTML = (BACK[i] ? `<div class="crumb"><button type="button" class="backlink" data-go="whub">‹ Wiki-Übersicht</button><span>${esc(BACK[i])}</span></div>` : "") +
+      `<div class="seg">${c.map(([k, t]) => `<button type="button" data-go="${k}" class="${k === id ? "on" : ""}">${esc(t)}</button>`).join("")}</div>`;
   });
 }
 const lastTab = {};
@@ -66,15 +75,19 @@ function showTab(id) {
   history.replaceState(null, "", "#" + id);
   window.scrollTo({top: 0});
 }
-$("#tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { if (b.dataset.group === "home") return showTab("home"); const g = GROUPS.find(x => x.k === b.dataset.group); showTab(lastTab[g.k] || g.tabs[0][0]); } });
+$("#tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { if (b.dataset.group === "home") return showTab("home"); const g = GROUPS.find(x => x.k === b.dataset.group), here = b.getAttribute("aria-selected") === "true"; showTab(here ? g.tabs[0][0] : lastTab[g.k] || g.tabs[0][0]); } });
 $("#subnav").addEventListener("click", e => { const b = e.target.closest("button"); if (b) showTab(b.dataset.tab); });
 document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) showTab(b.dataset.go); });
 $(".brand").addEventListener("click", e => { e.preventDefault(); showTab("home"); });
 (function stickyOffset() { const set = () => document.documentElement.style.setProperty("--hh", $(".top").offsetHeight + "px"); set(); addEventListener("resize", set); })();
 
 /* ========== Startseite ========== */
-$("#homeCards").innerHTML = GROUPS.map(g => `<article class="hcard ${g.k}"><h2>${esc(g.t)}</h2><p>${esc(g.d)}</p>
-  <div class="pillrow">${g.tabs.flatMap(t => t[2] || [[t[0], t[1]]]).map(([id, t]) => `<button type="button" class="pill" data-go="${id}">${esc(t)}</button>`).join("")}</div></article>`).join("");
+const homePills = list => `<div class="pillrow">${list.map(([id, t]) => `<button type="button" class="pill" data-go="${id}">${esc(t)}</button>`).join("")}</div>`;
+$("#homeCards").innerHTML = `<article class="hcard water"><h2>${esc(GROUPS[0].t)}</h2><p>${esc(GROUPS[0].d)}</p>${homePills(GROUPS[0].tabs)}</article>
+  <article class="hcard tie"><h2>Wiki</h2><p>${esc(GROUPS[1].d)}</p>${WIKI_MAP.map(sec => `<h3 class="hc-sub">${esc(sec.t)}</h3>${homePills(sec.items)}`).join("")}</article>`;
+/* Wiki-Übersicht */
+$("#tab-whub").innerHTML = `<div class="page-head"><h2>Wiki</h2><p>Alles zum Nachschlagen und Binden. Tippe auf ein Thema.</p></div>` +
+  WIKI_MAP.map(sec => `<section class="hub-sec"><h3>${esc(sec.t)}</h3><div class="hub-grid">${sec.items.map(([id, t, d]) => `<button type="button" class="hub-tile" data-go="${id}"><b>${esc(t)}</b><span>${esc(d)}</span></button>`).join("")}</div></section>`).join("");
 $("#homeMonth").textContent = MONTHS_LONG[NOW];
 (function homeActive() {
   const gs = ALL.filter(g => g.season[NOW] >= 2).sort((a, b) => b.season[NOW] - a.season[NOW] || a.de.localeCompare(b.de, "de")).slice(0, 14);
@@ -442,8 +455,8 @@ $("#keyMode").addEventListener("click", e => { const b = e.target.closest("butto
 renderKey();
 
 /* ========== Praxis ========== */
-const HOOKS = {4:[18,"Streamer, Salmonfly, große Wiesenheuschrecke"],6:[15,"große Steinfliege, Maikäfer, Grünes Heupferd"],8:[12,"Großer Hopper, Libellenlarve, Maifliege"],10:[10,"Köcherfliege, Schnake, Ephemera"],12:[8,"Sedge, Märzfliege, Hopper klein"],14:[6.5,"Kriecher-Eintagsfliege, Marienkäfer, Köcherfliege"],16:[5,"Baetis, Ameise, Blattlaus groß"],18:[4,"kleine Baetis, Fliegende Ameise, Kriebelmücke"],20:[3,"Caenis, kleine Zuckmücke, Trico"],22:[2.5,"Mikro-Köcher, Midge-Emerger"],24:[2,"Trico, Zuckmücke"],26:[1.5,"Winz-Caenis, Midge-Adult"]};
-$("#hookTable").innerHTML = `<thead><tr><th>Größe</th><th>Körperlänge ≈</th><th>Typische Beute</th></tr></thead><tbody>${Object.keys(HOOKS).map(Number).sort((a, b) => a - b).map(s => `<tr><td>#${s}</td><td>${HOOKS[s][0]} mm</td><td>${esc(HOOKS[s][1])}</td></tr>`).join("")}</tbody>`;
+const HOOKS = {4:["ab 15 mm","Streamer, Salmonfly, große Wiesenheuschrecke"],6:["ab 15 mm","große Steinfliege, Maikäfer, Grünes Heupferd"],8:["ab 15 mm","Großer Hopper, Libellenlarve, Maifliege"],10:["ca. 10–15 mm","Köcherfliege, Schnake, Ephemera"],12:["ca. 10–15 mm","Sedge, Märzfliege, Hopper klein"],14:["7–10 mm","Kriecher-Eintagsfliege, Marienkäfer, Köcherfliege"],16:["7–10 mm","Baetis, Ameise, Blattlaus groß"],18:["7–10 mm","kleine Baetis, Fliegende Ameise, Kriebelmücke"],20:["2–7 mm","Caenis, kleine Zuckmücke, Trico"],22:["2–7 mm","Mikro-Köcher, Midge-Emerger"],24:["2–7 mm","Trico, Zuckmücke"],26:["2–7 mm","Winz-Caenis, Midge-Adult"]};
+$("#hookTable").innerHTML = `<thead><tr><th>Größe</th><th>Körperlänge Eintagsfliege</th><th>Beispiele</th></tr></thead><tbody>${Object.keys(HOOKS).map(Number).sort((a, b) => a - b).map(s => `<tr><td>#${s}</td><td>${HOOKS[s][0]}</td><td>${esc(HOOKS[s][1])}</td></tr>`).join("")}</tbody>`;
 $("#tips").innerHTML = [
   ["Wasser lesen", "Beobachte 10 Minuten, bevor du auswirfst: Gibt es Ringe (Steiger), Schwärme über dem Wasser, Insekten auf Steinen oder Spinnweben? Das sagt dir Ordnung und Stadium."],
   ["Stadium bestimmen", "Steiger im Film = Emerger/Dun; flatternde Insekten und Spritzer = Köcherfliege; Spinnerfall am Abend = Spent-Muster. Ohne Anzeichen: Nymphe am Grund."],
@@ -461,4 +474,6 @@ $("#starter").addEventListener("click", e => { const b = e.target.closest("[data
 /* ========== Start ========== */
 const start = location.hash.slice(1);
 showTab(start || "home");
+/* Spätere Skripte (Insekten-Details, Wiki, Baukasten) zeichnen ihre Seiten neu: danach Menüleiste der Startseite erneut setzen */
+addEventListener("DOMContentLoaded", () => clusterSeg(TAB_ALIAS[location.hash.slice(1)] ? location.hash.slice(1) : ""));
 applyFilters();

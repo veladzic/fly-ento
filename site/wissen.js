@@ -7,7 +7,7 @@ const TECH = [
   {k: "nymph", t: "Nymphe am Grund", sub: "Larven, Nymphen, Puppen",
    when: "Immer, wenn nichts steigt. Bei kaltem Wasser (unter etwa 10 °C) ist es die wichtigste Methode, weil die Fische tief stehen und kaum nach oben gehen.",
    idea: "Die Fliege driftet frei wie ein natürliches Insekt in der unteren Wasserschicht, dort wo die Fische die meiste Nahrung finden. Die Strömung ist am Grund deutlich langsamer als an der Oberfläche, deshalb muss die Fliege sinken, bevor sie am Fisch ankommt: Wirf deutlich oberhalb der Stelle an.",
-   gear: "Indikator-Vorfach (Länge etwa 1,5× Wassertiefe) oder Euro-Vorfach mit Sighter. Beschwerte Nymphe (Kugelkopf) oder Schrot. Tippet 4X–6X.",
+   gear: "Indikator-Vorfach (Indikator etwa 1,5 × Wassertiefe über der unteren Fliege) oder Euro-Vorfach mit Sighter. Beschwerte Nymphe (Kugelkopf) oder Schrot. Tippet meist 4X–5X, sehr kleine Nymphen 5X–6X.",
    bite: "Der Indikator stoppt, zuckt, taucht schräg oder bewegt sich anders als die Strömung. Beim Euronymphing zeigt sich der Biss als Zupfen oder Stopp im Sighter. Im Zweifel anschlagen: kurz und flüssig, nicht ruckartig.",
    err: ["Fliege driftet zu hoch: Sie muss nahe am Grund laufen, gelegentlich leicht anticken.", "Schnur zieht die Fliege (Drag): Schnur mit Mending oder hoher Rutenhaltung entlasten.", "Zu grobes Tippet in klarem, langsamem Wasser."],
    flow: {riffle: "Mehr Gewicht, kurze Drift, Fliege in die kleinen Taschen und Kanten. Die Fische müssen schnell zugreifen und sind weniger scheu.",

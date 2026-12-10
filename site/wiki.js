@@ -12,7 +12,7 @@
   const CAT_LINKS = {
     insekten: [["tree", "Insekten-Organigramm"], ["key", "Bestimmung"]],
     anatomie: [["builder", "Fliege im Baukasten bauen"]],
-    haken: [["tip", "Haken & Vorfach"], ["builder", "Hakentypen im Baukasten"]],
+    haken: [["tip", "Vorfach & Haken"], ["builder", "Hakentypen im Baukasten"]],
     material: [["builder", "Materialien im Baukasten ausprobieren"]],
     technik: [["rec", "Binderezepte"], ["builder", "Bindeanleitung im Baukasten"]],
     fischen: [["tech", "Technik nach Stadium"], ["read", "Gewässer lesen"], ["cond", "Bedingungen & Tipps"]]
@@ -22,7 +22,7 @@
   let subsOpen = true, cat = WIKI[0].id, cur = WIKI[0].nodes[0].id, q = "";
 
   const host = $("#tab-wiki");
-  host.innerHTML = `<div class="page-head"><h2>Wiki</h2><p>Nachschlagewerk zum Fliegenbinden und Fischen: Insektenkunde, Anatomie der Fliege, Haken, Material, Techniken und Fischen.</p></div>
+  host.innerHTML = `<div class="page-head"><h2>Wiki-Artikel</h2><p>Nachschlagewerk zum Fliegenbinden und Fischen: Insektenkunde, Anatomie der Fliege, Haken, Material, Techniken und Fischen.</p></div>
     <div class="filterbar"><div class="fb-row"><label class="sr" for="wkQ">Wiki durchsuchen</label><input type="search" id="wkQ" placeholder="Wiki durchsuchen, zum Beispiel Dubbing, Gape oder Emerger …"></div>
     <div class="wk-tabs" id="wkCats" role="tablist"></div><div class="wk-subs" id="wkNodes"></div></div>
     <div id="wkBody" class="wk"></div>`;

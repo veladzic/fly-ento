@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1E5F74">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=67">
+<link rel="stylesheet" href="style.css?v=82">
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt</a>
@@ -32,7 +32,7 @@
     <h1>Was frisst die Forelle?</h1>
     <p class="lead">Erst nachsehen, was gerade aktiv ist, dann Haken, Vorfach und Fliege wählen.</p>
     <div class="hero-actions">
-      <button class="btn pri big" type="button" data-go="now">Jetzt am Wasser →</button>
+      <button class="btn pri big" type="button" data-go="now">Welche Fliege jetzt? →</button>
       <form class="homesearch" id="homeSearch" role="search">
         <label class="sr" for="homeQ">Suche</label>
         <input id="homeQ" type="search" placeholder="Insekt oder Muster suchen: Baetis, Hopper, Elk Hair Caddis …" autocomplete="off">
@@ -44,7 +44,7 @@
     <div class="pillrow" id="homeActive"></div>
     <p class="hint">Hauptzeit in Mitteleuropa. <button class="linkbtn" data-go="now">Mit Wetter, Wassertemperatur und Tageszeit auswerten →</button></p></div>
   <div class="quick" aria-label="Schnellzugriff">
-    <button class="qk" type="button" data-go="box"><b>Fang eintragen</b><span>Fangbuch</span></button>
+    <button class="qk" type="button" data-go="spot"><b>Wo steht der Fisch?</b><span>Wasserart</span></button>
     <button class="qk" type="button" data-go="tip"><b>Tippet berechnen</b><span>Haken → Vorfach</span></button>
     <button class="qk" type="button" data-go="key"><b>Tier bestimmen</b><span>Schritt für Schritt</span></button>
     <button class="qk" type="button" data-go="rec"><b>Muster binden</b><span>Rezepte</span></button>
@@ -61,6 +61,7 @@
 <section class="panel-sec hidden" id="tab-probe" role="tabpanel"></section>
 <section class="panel-sec hidden" id="tab-prey" role="tabpanel"></section>
 <section class="panel-sec hidden" id="tab-atlas" role="tabpanel"></section>
+<section class="panel-sec hidden" id="tab-whub" role="tabpanel"></section>
 <section class="panel-sec hidden" id="tab-wiki" role="tabpanel"></section>
 <section class="panel-sec hidden" id="tab-builder" role="tabpanel"></section>
 <section class="panel-sec hidden" id="tab-gloss" role="tabpanel"></section>
@@ -70,6 +71,7 @@
 
 <!-- ===== Organigramm ===== -->
 <section class="panel-sec hidden" id="tab-tree" role="tabpanel">
+  <div class="page-head"><h2>Alle Insektengruppen</h2><p>Suche, filtere nach Monat oder Lebensraum und tippe eine Gruppe an.</p></div>
   <div class="filterbar">
     <div class="fb-row"><label class="sr" for="q">Suche</label>
       <input id="q" type="search" placeholder="Suchen: Baetidae, Hopper, Caddis, Salmonfly …" autocomplete="off">
@@ -101,7 +103,7 @@
 
 <!-- ===== Karte ===== -->
 <section class="panel-sec hidden" id="tab-map" role="tabpanel">
-  <div class="page-head"><h2>Wo kommen sie vor?</h2>
+  <div class="page-head"><h2>Weltkarte</h2>
     <p>Verbreitung und Bedeutung für Fliegenfischer je Weltregion (0–3). Gruppe wählen, Region anklicken – oder umgekehrt.</p></div>
   <div class="map-grid">
     <div class="map-ctl">
@@ -123,7 +125,7 @@
 
 <!-- ===== Jetzt am Wasser ===== -->
 <section class="panel-sec hidden" id="tab-now" role="tabpanel">
-  <div class="page-head"><h2>Jetzt am Wasser</h2><p>Bedingungen einstellen, Empfehlung ablesen.</p></div>
+  <div class="page-head"><h2>Fliegenwahl</h2><p>Welche Fliege jetzt? Bedingungen einstellen, Empfehlung ablesen.</p></div>
   <div class="tool-grid">
     <form class="panel finder" id="finder" onsubmit="return false">
       <div class="panel-h"><h3>Bedingungen</h3><button class="linkbtn" type="button" id="fReset">zurücksetzen</button></div>
@@ -182,7 +184,7 @@
 
 <!-- ===== Bestimmung ===== -->
 <section class="panel-sec hidden" id="tab-key" role="tabpanel">
-  <div class="page-head"><h2>Bestimmungshilfe</h2><p>Du hast ein Tier in der Hand oder im Netz – welche Gruppe ist es?</p></div>
+  <div class="page-head"><h2>Tier bestimmen</h2><p>Du hast ein Tier in der Hand oder im Netz – welche Gruppe ist es?</p></div>
   <div class="chips" id="keyMode" role="group" aria-label="Bestimmungsart">
     <button class="chip-btn on" data-m="adult">Fliegendes Insekt (Adult)</button>
     <button class="chip-btn" data-m="larva">Larve / Nymphe im Wasser</button>
@@ -197,46 +199,9 @@
   <div class="rec-grid" id="recGrid"></div>
 </section>
 
-<!-- ===== Meine Box ===== -->
-<section class="panel-sec hidden" id="tab-box" role="tabpanel">
-  <div class="page-head"><h2>Meine Box &amp; Fangbuch</h2><p>Alles bleibt in deinem Browser, nichts wird hochgeladen.</p></div>
-  <div class="seg lg" data-input="boxView"><button type="button" data-v="log" class="on">Fangbuch</button><button type="button" data-v="box">Fliegenbox</button><button type="button" data-v="miss">Was fehlt?</button></div><input type="hidden" id="boxView" value="log">
-
-  <div class="bx" id="bx-log">
-    <div class="log-stats" id="logStats"></div>
-    <div class="tool-grid log-grid">
-      <form class="panel logform" id="logForm">
-        <div class="panel-h"><h3>Fang eintragen</h3></div>
-        <div class="two"><label class="fld"><span class="fl">Datum</span><input type="date" id="lDate" required></label>
-        <label class="fld"><span class="fl">Gewässer</span><input type="text" id="lWater" placeholder="z. B. Soča, Tolmin" required></label></div>
-        <div class="two"><label class="fld"><span class="fl">Fisch</span><select id="lFish"><option>Bachforelle</option><option>Regenbogenforelle</option><option>Marmorata</option><option>Äsche</option><option>Saibling</option><option>Huchen</option><option>Döbel</option><option>Barbe</option><option>Hecht</option><option>Andere</option></select></label>
-        <label class="fld"><span class="fl">Länge (cm)</span><input type="number" id="lLen" min="5" max="200" inputmode="numeric"></label></div>
-        <label class="fld"><span class="fl">Muster</span><input type="text" id="lFly" list="flyList" placeholder="z. B. Pheasant Tail" required><datalist id="flyList"></datalist></label>
-        <div class="two"><label class="fld"><span class="fl">Haken #</span><input type="number" id="lHook" min="2" max="28" step="1" inputmode="numeric"></label>
-        <label class="fld"><span class="fl">Wasser °C</span><input type="number" id="lTemp" min="0" max="30" step="0.5" inputmode="decimal"></label></div>
-        <label class="fld"><span class="fl">Notiz</span><input type="text" id="lNote" placeholder="Schlupf, Tageszeit, Wetter …"></label>
-        <button class="btn pri" type="submit">Eintragen</button>
-      </form>
-      <div class="result"><div class="cal-wrap"><table class="cmp" id="logTable"></table></div>
-        <div class="btnrow"><button class="btn" id="logCsv" type="button">CSV exportieren</button><button class="btn" id="logJson" type="button">Sicherung (JSON)</button><label class="btn filebtn">Sicherung laden<input type="file" id="logLoad" accept="application/json" hidden></label><button class="btn danger" id="logClear" type="button">Fangbuch leeren</button></div>
-        <p class="hint" id="logMsg" aria-live="polite"></p></div>
-    </div>
-  </div>
-
-  <div class="bx hidden" id="bx-box">
-    <div class="filterbar"><div class="fb-row"><label class="sr" for="boxQ">Muster suchen</label><input type="search" id="boxQ" placeholder="Muster suchen …"><span class="hint" id="boxCount"></span></div></div>
-    <div id="boxList" class="boxlist"></div>
-  </div>
-
-  <div class="bx hidden" id="bx-miss">
-    <div class="filterbar"><div class="fb-row"><label class="sel"><span>Für den Monat</span><select id="boxMonth"></select></label><span class="hint">Hauptgruppen des Monats und deine Muster dazu.</span></div></div>
-    <div id="boxMissing" class="missing"></div>
-  </div>
-</section>
-
 <!-- ===== Haken & Vorfach ===== -->
 <section class="panel-sec hidden" id="tab-tip" role="tabpanel">
-  <div class="page-head"><h2>Haken &amp; Vorfach</h2><p>Hakengröße und Vorfach-Typ wählen: Tippet, Aufbau, Längen und Material siehst du sofort.</p></div>
+  <div class="page-head"><h2>Vorfach &amp; Haken</h2><p>Hakengröße und Vorfach-Typ wählen: Tippet, Aufbau, Längen und Material siehst du sofort.</p></div>
   <div class="tool-grid">
     <div class="panel" id="tipCalc">
       <div class="panel-h"><h3>Eingabe</h3></div>
@@ -244,7 +209,13 @@
         <input type="range" id="tcHook" min="4" max="26" step="2" value="14" aria-label="Hakengröße"><div class="hookvis" id="hookVis" aria-label="Größen"></div></div>
       <div class="fld"><span class="fl">Vorfach-Typ</span>
         <div class="seg" data-input="leaderType"><button type="button" data-v="dry" class="on">Trockenfliege</button><button type="button" data-v="ind">Indikator</button><button type="button" data-v="euro">Euronymphe</button></div><input type="hidden" id="leaderType" value="dry"></div>
-      <div class="fld" id="fldLen"><span class="fl">Vorfachlänge <b id="tcLenV">2,7 m</b></span><input type="range" id="tcLen" min="1.5" max="5.5" step="0.1" value="2.7" aria-label="Vorfachlänge"></div>
+      <div class="fld hidden" id="fldEuro"><span class="fl">Mikro-Vorfach (4X)</span>
+        <div class="seg" data-input="euroKind"><button type="button" data-v="micro" class="on">Egan · Basis + Sighter</button><button type="button" data-v="sighter">Olsen · nur Sighter</button></div><input type="hidden" id="euroKind" value="micro"></div>
+      <div class="fld hidden" id="fldRod"><span class="fl">Rutenlänge</span>
+        <div class="seg" data-input="rodLen"><button type="button" data-v="10" class="on">10 ft</button><button type="button" data-v="10.5">10′6″</button><button type="button" data-v="11">11 ft</button></div><input type="hidden" id="rodLen" value="10"></div>
+      <div class="fld" id="fldDry"><span class="fl">Formel</span>
+        <div class="seg" data-input="dryKind"><button type="button" data-v="harvey" class="on">Harvey Original</button><button type="button" data-v="tb">Troutbitten</button></div><input type="hidden" id="dryKind" value="harvey"></div>
+      <div class="fld" id="fldLen"><span class="fl">Tippet-Länge <b id="tcLenV">70 cm</b></span><input type="range" id="tcLen" min="0.5" max="1.2" step="0.05" value="0.7" aria-label="Tippet-Länge"></div>
       <div class="fld hidden" id="fldDepth"><span class="fl">Wassertiefe <b id="tcDepthV">0,8 m</b></span><input type="range" id="tcDepth" min="0.2" max="3" step="0.1" value="0.8" aria-label="Wassertiefe"></div>
       <div class="fld hidden" id="fldFlies"><span class="fl">Anzahl Fliegen</span>
         <div class="seg" data-input="tcFlies"><button type="button" data-v="1" class="on">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button></div><input type="hidden" id="tcFlies" value="1"></div>
@@ -253,8 +224,8 @@
     </div>
     <div class="result"><div class="tiles" id="tcTiles"></div><div id="leaderSvg"></div><div id="tcOut"></div></div>
   </div>
-  <details class="fold"><summary>Tabelle: Hakengrößen und typische Beute</summary><div class="cal-wrap"><table class="cmp" id="hookTable"></table></div><p class="hint">Körperlänge der Fliege ≈ 2/3 bis 4/5 des Hakenschenkels. Die Schenkellänge schwankt je nach Hakenmodell um bis zu 20 %, die Werte sind daher nur Richtwerte. Im Zweifel das echte Insekt messen.</p></details>
-  <details class="fold"><summary>Tabelle: Tippet-Stärken (X)</summary><div class="cal-wrap"><table class="cmp" id="xTable"></table></div></details>
+  <details class="fold"><summary>Tabelle: Hakengrößen und typische Beute</summary><div class="cal-wrap"><table class="cmp" id="hookTable"></table></div><p class="hint">Körperlänge erwachsener Eintagsfliegen nach dem <a href="https://www.troutnut.com/taxonomic-key/110/Easy-Anglers-Key-to-Identify-Common-Adult-Mayflies" target="_blank" rel="noopener">Bestimmungsschlüssel von Troutnut</a>: 2–7 mm → #20 und kleiner, 7–10 mm → #14–18, ab 15 mm → #8 und größer. Für #10–12 nennt der Schlüssel keine eigene Stufe, 10–15 mm ist daraus abgeleitet. Die Beispiele rechts sind Richtwerte und nicht einzeln belegt; im Zweifel das echte Insekt messen.</p></details>
+  <details class="fold"><summary>Tabelle: Tippet-Stärken (X) nach Orvis</summary><div class="cal-wrap"><table class="cmp" id="xTable"></table></div></details>
 </section>
 
 <!-- ===== Bedingungen & Tipps ===== -->
@@ -301,19 +272,19 @@
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Bildansicht"><img alt=""><p></p></div>
 
-<script src="data.js?v=67"></script>
-<script src="data_extra.js?v=67"></script>
-<script src="subphotos.js?v=67"></script>
-<script src="mapdata.js?v=67"></script>
-<script src="app.js?v=67"></script>
-<script src="features.js?v=67"></script>
-<script src="deep.js?v=67"></script>
-<script src="wissen.js?v=67"></script>
-<script src="neu.js?v=67"></script>
-<script src="wiki-data.js?v=67"></script>
-<script src="wiki.js?v=67"></script>
-<script src="builder-data.js?v=67"></script>
-<script src="builder2d.js?v=67"></script>
-<script src="builder.js?v=67"></script>
+<script src="data.js?v=82"></script>
+<script src="data_extra.js?v=82"></script>
+<script src="subphotos.js?v=82"></script>
+<script src="mapdata.js?v=82"></script>
+<script src="app.js?v=82"></script>
+<script src="features.js?v=82"></script>
+<script src="deep.js?v=82"></script>
+<script src="wissen.js?v=82"></script>
+<script src="neu.js?v=82"></script>
+<script src="wiki-data.js?v=82"></script>
+<script src="wiki.js?v=82"></script>
+<script src="builder-data.js?v=82"></script>
+<script src="builder2d.js?v=82"></script>
+<script src="builder.js?v=82"></script>
 </body>
 </html>
