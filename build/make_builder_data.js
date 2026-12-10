@@ -6,13 +6,17 @@ const d = JSON.parse(fs.readFileSync(path.join(root, "build/builder-data.json"),
 const de = o => (o && typeof o === "object" && "de" in o ? o.de : o);
 const { O } = require("./fly_overrides.js");
 const { EXTRA } = require("./extra_flies.js");
+const { C } = require("./fly_factcheck.js");
 EXTRA.forEach(f => { if (!d.FLIES.some(x => x.id === f.id)) d.FLIES.push(f); });
 d.MATERIALS.body.push({ id: "foam", de: "Schaumstoff", en: "Foam" }, { id: "rubber", de: "Gummi / Silikon", en: "Rubber" });
 d.MATERIALS.head.push({ id: "deerhair", de: "Rehhaar (gesponnen)", en: "Spun deer hair" });
-d.MATERIALS.hook.push({ id: "jig", de: "Jig-Haken kurz (45°-Öhr, Krallenspitze, ohne Widerhaken)", en: "Jig hook (90° eye)" });
+d.MATERIALS.hook.push({ id: "jig", de: "Jig-Haken (Öhr 60–90° abgewinkelt)", en: "Jig hook" });
+d.MATERIALS.tail.push({ id: "hackletip", de: "Hechelspitzen", en: "Hackle tips" });
+d.MATERIALS.wing.find(m => m.id === "elk").de = "Elkhaar (Wapiti)";
 d.SLOT_DEFS.body.hasStyle = true;
 d.SLOT_DEFS.hook.hasStyle = true;
 d.FLIES.forEach(f => { if (O[f.id]) O[f.id](f); });
+Object.keys(C).forEach(id => { const f = d.FLIES.find(x => x.id === id); if (!f) throw new Error("Faktencheck: Muster fehlt " + id); C[id](f); if (f.steps.length !== f.stepParts.length) throw new Error("Schritte passen nicht: " + id); });
 const out = {
   SIZES: d.SIZES,
   COLORS: d.COLORS.map(c => ({ id: c.id, n: c.de, hex: c.hex, metal: !!c.metal, barred: !!c.barred })),

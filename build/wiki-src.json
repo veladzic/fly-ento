@@ -65,7 +65,7 @@
          "en": "Stages"
         },
         "text": {
-         "de": "Ei → Nymphe (1–3 Jahre!) → Dun (Subimago) → Spinner (Imago). Einziges Insekt mit zwei Flügelstadien.",
+         "de": "Ei → Nymphe (meist 1 Jahr; Baetis mehrere Generationen pro Jahr, große Arten 2–3 Jahre) → Dun (Subimago) → Spinner (Imago). Einziges Insekt mit zwei Flügelstadien.",
          "en": "Egg → Nymph (1–3 years!) → Dun (subimago) → Spinner (imago). Only insect with two winged stages."
         }
        },
@@ -99,11 +99,11 @@
       "rows": [
        {
         "term": {
-         "de": "Baetis (BWO, Olive)",
+         "de": "Baetis (Olives; in Nordamerika „BWO“)",
          "en": "Baetis (BWO)"
         },
         "text": {
-         "de": "#16–22, blaugrau-oliv. Ganzjährig, besonders Herbst/Winter. Pheasant Tail Nymphe, CDC BWO, Sparkle Dun.",
+         "de": "#14–22, oliv. Hauptschlupf Februar–April und im Herbst, einzelne auch im Winter. Pheasant Tail Nymphe, CDC BWO, Sparkle Dun.",
          "en": "#16–22, blue-grey-olive. Year-round, especially autumn/winter. Pheasant Tail Nymph, CDC BWO, Sparkle Dun."
         }
        },
@@ -172,7 +172,7 @@
          "en": "Antennae & wings"
         },
         "text": {
-         "de": "KEINE Schwanzfäden. Sehr lange, nach vorn gestreckte Fühler. Behaarte Flügel (kein Geäder-Muster).",
+         "de": "KEINE Schwanzfäden. Sehr lange, nach vorn gestreckte Fühler. Behaarte Flügel; die Adern sind unter den Haaren oft schwer zu sehen.",
          "en": "NO tails (cerci). Very long, forward-pointing antennae. Hairy wings (no clear venation pattern)."
         }
        },
@@ -182,7 +182,7 @@
          "en": "Body"
         },
         "text": {
-         "de": "Schlanker, zylindrischer Körper. Behaarte Augen. Gesamtgröße #8–#22.",
+         "de": "Schlanker, zylindrischer Körper. Gesamtgröße #8–#22.",
          "en": "Slender, cylindrical body. Hairy eyes. Overall size #8–#22."
         }
        }
@@ -277,7 +277,7 @@
          "en": "Wing posture"
         },
         "text": {
-         "de": "Im Ruhezustand völlig flach und parallel auf dem Rücken — wie ein Hubschrauber-Rotor über dem Körper.",
+         "de": "Im Ruhezustand flach und parallel auf dem Rücken.",
          "en": "At rest completely flat, parallel on the back — like helicopter blades over the body."
         }
        },
@@ -287,7 +287,7 @@
          "en": "Body & cerci"
         },
         "text": {
-         "de": "Breit, flach, robust gepanzert. Genau 2 kurze, dicke Cerci. Kräftige Fühler (V-Form).",
+         "de": "Flacher Körper. 2 Schwanzfäden (Cerci): bei großen Arten lang, bei kleinen (Nemouridae, Leuctridae) stark verkürzt und kaum sichtbar. Lange, vielgliedrige Fühler.",
          "en": "Broad, flat, robustly armoured. Exactly 2 short, thick cerci. Stout antennae (V-shape)."
         }
        },
@@ -297,7 +297,7 @@
          "en": "Water quality"
         },
         "text": {
-         "de": "Indikator für eiskaltes, sauerstoffreiches Wasser. Fehlen = Wasserverschmutzung.",
+         "de": "Zeiger für kühles, sauerstoffreiches, sauberes Wasser; sie fehlen aber auch natürlich in warmen oder stehenden Gewässern.",
          "en": "Indicator of cold, oxygen-rich water. Absence = water pollution."
         }
        }
@@ -315,7 +315,7 @@
          "en": "No pupal stage"
         },
         "text": {
-         "de": "Hemimetabole Entwicklung — kein freies Puppenstadium. Nymphen krabbeln zum Ufer und schlüpfen auf Steinen (Exuvien!)",
+         "de": "Hemimetabole Entwicklung — kein Puppenstadium. Nymphen krabbeln zum Schlupf ans Ufer und schlüpfen auf Steinen (Exuvien!)",
          "en": "Hemimetabolous development — no free pupal stage. Nymphs crawl to shore and emerge on rocks (exuviae!)."
         }
        },
@@ -325,7 +325,7 @@
          "en": "Development time"
         },
         "text": {
-         "de": "1–3 Jahre als Nymphe, je nach Art. Erwachsene leben nur wenige Wochen.",
+         "de": "1–4 Jahre als Nymphe, je nach Art. Erwachsene leben nur wenige Wochen.",
          "en": "1–3 years as nymph, depending on species. Adults live only a few weeks."
         }
        }
@@ -343,8 +343,8 @@
          "en": "Heavy nymphs"
         },
         "text": {
-         "de": "Pat's Rubber Legs, Kaufman's Stone, Prince Nymph, Girdle Bug — mit schwerem Tungsten-Bead.",
-         "en": "Pat's Rubber Legs, Kaufman's Stone, Prince Nymph, Girdle Bug — with heavy tungsten bead."
+         "de": "Pat's Rubber Legs, Kaufmann's Stone, Prince Nymph, Girdle Bug — mit schwerem Tungsten-Bead.",
+         "en": "Pat's Rubber Legs, Kaufmann's Stone, Prince Nymph, Girdle Bug — with heavy tungsten bead."
         }
        },
        {
@@ -392,7 +392,7 @@
          "en": "Size & shape"
         },
         "text": {
-         "de": "Meist winzig (#18–26). Keine Schwanzfäden. Männchen mit buschigen, gefiederten Fühlern. Bucklig wirkender Thorax.",
+         "de": "Klein bis mittelgroß (2–14 mm, Haken etwa #10–26). Keine Schwanzfäden. Männchen mit buschigen, gefiederten Fühlern. Bucklig wirkender Thorax.",
          "en": "Usually tiny (#18–26). No tails. Males with bushy, feathered antennae. Humped-looking thorax."
         }
        }
@@ -410,7 +410,7 @@
          "en": "Hatch"
         },
         "text": {
-         "de": "Massenphänomen — schlüpfen selbst im Winter bei 2°C. Puppe hängt oft stundenlang regungslos im Oberflächenfilm.",
+         "de": "Massenphänomen, einzelne Arten schlüpfen auch im Winter. Vor dem Schlupf hängt die Puppe im Oberflächenfilm.",
          "en": "Mass phenomenon — hatch even in winter at 2°C. Pupa hangs motionless in surface film for hours."
         }
        },
@@ -511,11 +511,11 @@
       "rows": [
        {
         "term": {
-         "de": "Klinkhammer",
+         "de": "Klinkhåmer Special",
          "en": "Klinkhammer"
         },
         "text": {
-         "de": "Parachute-Post als Schwimmanker; Körper und Thorax hängen tief im Film. Einer der effektivsten Emerger weltweit.",
+         "de": "Die Parachute-Hechel trägt die Fliege, der Hinterleib hängt unter der Oberfläche. Imitiert schlüpfende Eintags- und Köcherfliegen (Hans van Klinken).",
          "en": "Parachute post as float anchor; body and thorax hang deep in the surface film. One of the most effective emergers worldwide."
         }
        },
@@ -535,7 +535,7 @@
          "en": "Sparkle Dun"
         },
         "text": {
-         "de": "Antron-Yarn imitiert den alten Schuck. Kein Flügel nötig — das Glitzern des Antron reicht für selektive Forellen.",
+         "de": "Comparadun mit Rehhaarflügel. Ein Schuck aus Zelon ersetzt die Schwänzchen (Craig Mathews).",
          "en": "Antron-Yarn imitates the old shuck. No wing needed — the sparkle of the Antron suffices for selective trout."
         }
        },
@@ -545,7 +545,7 @@
          "en": "RS2"
         },
         "text": {
-         "de": "Dünner Quill-Körper mit kurzen CDC-Flügeln. Extrem effektiv für Midges und BWO in Hakengröße 18–24.",
+         "de": "Schlanker Körper aus Biberunterwolle, kurzer Flügel aus Hechelflaum oder CDC (Rim Chung). Für Midges und kleine Eintagsfliegen, #18–24.",
          "en": "Slim quill body with short CDC wings. Extremely effective for midges and BWO on hook sizes 18–24."
         }
        }
@@ -929,11 +929,11 @@
        },
        {
         "term": {
-         "de": "Curved / Klinkhammer",
+         "de": "Curved / Klinkhamer",
          "en": "Curved / Klinkhammer"
         },
         "text": {
-         "de": "Gebogener Schenkel für Nymphen/Emerger; Klinkhammer-Haken: Bogen nach oben, Öhr nach oben.",
+         "de": "Gebogener Schenkel für Nymphen/Emerger; Klinkhamer-Haken (z. B. Partridge 15BN): gebogener Schenkel, gerades Öhr.",
          "en": "Curved shank for nymphs/emergers; Klinkhammer hook: bend up, eye up."
         }
        },
@@ -943,7 +943,7 @@
          "en": "Jig hook"
         },
         "text": {
-         "de": "90°-gebogenes Öhr + slotted bead = kopflastig, Spitze oben → hakt selten den Grund.",
+         "de": "Öhr je nach Modell um 60–90° nach oben gebogen; mit geschlitzter Perle läuft die Fliege mit der Spitze nach oben und hängt seltener am Grund.",
          "en": "90°-bent eye + slotted bead = head-heavy, point up → rarely snags the bottom."
         }
        }
@@ -1078,7 +1078,7 @@
          "en": "Measurement"
         },
         "text": {
-         "de": "Aught (8/0, 6/0...) ist herstellerabhängig; Denier (g/9000 m) ist die einzige vergleichbare Größe weltweit.",
+         "de": "Aught (8/0, 6/0 …) ist herstellerabhängig. Denier (Gramm pro 9000 m) misst das Gewicht, nicht die Dicke; zwischen GSP, Nylon und Polyester sagt er wenig über den Durchmesser.",
          "en": "Aught (8/0, 6/0...) is brand-dependent; denier (g/9000 m) is the only universally comparable measure."
         }
        },
@@ -1088,7 +1088,7 @@
          "en": "GSP / Dyneema"
         },
         "text": {
-         "de": "Max. Reißkraft pro Durchmesser, kaum Dehnung — schneidet Material, Knoten rutschen leichter. Für Saltwater-Muster.",
+         "de": "Max. Reißkraft pro Durchmesser, kaum Dehnung — schneidet Material, Knoten rutschen leichter. Für Rehhaar spinnen und große Muster.",
          "en": "Max breaking strength per diameter, minimal stretch — cuts material, knots slip more easily. For saltwater patterns."
         }
        },
@@ -1117,7 +1117,7 @@
      {
       "isTable": true,
       "heading": {
-       "de": "Aught ↔ Denier Umrechnung",
+       "de": "Aught und Denier: Beispiele (keine feste Umrechnung)",
        "en": "Aught ↔ Denier conversion"
       },
       "cols": [
@@ -1126,7 +1126,7 @@
         "en": "Aught"
        },
        {
-        "de": "Denier",
+        "de": "Denier (Beispiele)",
         "en": "Denier"
        },
        {
@@ -1141,7 +1141,7 @@
       "rows": [
        [
         "3/0",
-        "~280",
+        "UNI 220 · Danville 116",
         "#1/0–4",
         {
          "de": "Streamer, Hecht",
@@ -1150,7 +1150,7 @@
        ],
        [
         "6/0",
-        "~140",
+        "Veevus 110",
         "#6–12",
         {
          "de": "Nymphen, Nass, Streamer",
@@ -1159,7 +1159,7 @@
        ],
        [
         "8/0",
-        "~70",
+        "UNI 72 · Veevus 110",
         "#12–18",
         {
          "de": "Universal: Trocken & Nymphe",
@@ -1168,7 +1168,7 @@
        ],
        [
         "10/0",
-        "~50",
+        "Veevus 110",
         "#16–20",
         {
          "de": "Kleine Trockenfliegen",
@@ -1177,7 +1177,7 @@
        ],
        [
         "14/0",
-        "~30",
+        "Veevus 70",
         "#18–24",
         {
          "de": "Midges, Tricos, Mikro",
@@ -1186,7 +1186,7 @@
        ],
        [
         "16/0",
-        "~18",
+        "Veevus 50",
         "#22–28",
         {
          "de": "Kleinste Muster",
@@ -1244,12 +1244,20 @@
        },
        {
         "term": {
-         "de": "Henne/CDC (nass)",
+         "de": "Henne (nass)",
          "en": "Hen/CDC (wet)"
         },
         "text": {
-         "de": "Weich/webbig → Soft Hackle, Beine, Auftrieb durch CDC-Öl. Pulsiert im Strom.",
+         "de": "Weich, viele Fasern → Soft Hackle und Beine. Pulsiert im Strom.",
          "en": "Soft/webby → soft hackle, legs, flotation via CDC oil. Pulses in current."
+        }
+       },
+       {
+        "term": {
+         "de": "CDC"
+        },
+        "text": {
+         "de": "Federn vom Bürzel der Ente, sehr schwimmfähig. Für Trockenfliegen und Emerger."
         }
        }
       ]
@@ -1266,7 +1274,7 @@
          "en": "Coq de Leon"
         },
         "text": {
-         "de": "Extrem steife, gesprenkelte Fasern für Tails. Imitiert die Cerci der Eintagsfliege perfekt.",
+         "de": "Steife, gesprenkelte Fasern, beliebt für Schwänze von Eintagsfliegen-Mustern.",
          "en": "Extremely stiff, speckled fibres for tails. Perfectly imitates mayfly cerci."
         }
        },
@@ -1296,7 +1304,7 @@
          "en": "Biots"
         },
         "text": {
-         "de": "Gefieder-Randhaare für segmentierte Körper (Biot Nymphe, Biots Tails).",
+         "de": "Kurze, steife, spitz zulaufende Fasern aus Schwungfedern von Gans oder Truthahn; für segmentierte Körper und Schwänze.",
          "en": "Primary feather edge fibres for segmented bodies (biot nymph, biot tails)."
         }
        },
@@ -1466,7 +1474,7 @@
        },
        {
         "term": {
-         "de": "Elk (Elch)",
+         "de": "Elk (Wapiti)",
          "en": "Elk"
         },
         "text": {
@@ -1480,7 +1488,7 @@
          "en": "Coastal deer"
         },
         "text": {
-         "de": "Feine, gerade Spitzen — sauberster Fächer-/Comparadun-Flügel. Weniger Fläre.",
+         "de": "Feine, gerade Spitzen, flärt wenig — gut für Comparadun-Flügel.",
          "en": "Fine, straight tips — cleanest fan/Comparadun wing. Less flare."
         }
        }
@@ -1518,7 +1526,7 @@
          "en": "Calf body"
         },
         "text": {
-         "de": "Fein, gerade, wenig Bulk — saubere Comparadun-Posts, Spinner-Flügel.",
+         "de": "Fein, oft leicht gewellt, für Haarflügel wie beim Royal Wulff.",
          "en": "Fine, straight, low bulk — clean Comparadun posts, spinner wings."
         }
        }
@@ -1643,7 +1651,7 @@
          "en": "UV resin"
         },
         "text": {
-         "de": "Forellen sehen UV → bei Tiefe/Trübung einsetzen. In klarem flachen Wasser sparsam.",
+         "de": "Härtet unter UV-Licht in Sekunden aus; der Name kommt vom Aushärten.",
          "en": "Trout see UV → use in depth/turbidity. Use sparingly in clear shallow water."
         }
        }
@@ -1964,7 +1972,7 @@
          "en": "Application tip"
         },
         "text": {
-         "de": "Immer in dünnen Schichten auftragen und zwischen den Lagen ausshärten. Dicker Auftrag bleibt klebrig.",
+         "de": "Immer in dünnen Schichten auftragen und zwischen den Lagen aushärten. Ob die Oberfläche klebrig bleibt, hängt vom Harz ab.",
          "en": "Always apply in thin layers and cure between coats. Thick applications remain tacky."
         }
        }
@@ -2089,7 +2097,7 @@
          "en": "Common mistake"
         },
         "text": {
-         "de": "Bündel zu groß — Faden schneidet nicht durch alle Haare. Maximal 15–20 Haare pro Bündel.",
+         "de": "Bündel zu groß — Faden schneidet nicht durch alle Haare. Bündel etwa bleistiftdick.",
          "en": "Bundle too large — thread fails to cut through all hairs. Maximum 15–20 hairs per bundle."
         }
        }
@@ -2174,7 +2182,7 @@
          "en": "Tail"
         },
         "text": {
-         "de": "Flaches Ausströmgebiet — Fische stehen hier beim Schlupf und warten auf abtriftende Nymphen. Beste Zone für Trockenfliegen.",
+         "de": "Flaches Ausströmgebiet — Fische stehen hier beim Schlupf und warten auf abtriftende Nymphen.",
          "en": "Shallow outflow zone — fish hold here during hatches waiting for drifting nymphs. Best zone for dry flies."
         }
        }
@@ -2432,7 +2440,7 @@
          "en": "Drag & drag control"
         },
         "text": {
-         "de": "Drag: Schnur zieht Fliege schneller als Wasser darunter — sofortige Verweigerung selektiver Fische. Upstream-Mend, Reach Cast, Slack Line dagegen.",
+         "de": "Drag: Die Schnur zieht die Fliege schneller oder langsamer als die Strömung. Selektive Fische verweigern dann oft. Upstream-Mend, Reach Cast, Slack Line dagegen.",
          "en": "Drag: line pulls fly faster than water beneath — immediate refusal by selective fish. Upstream mend, reach cast, slack line are the remedies."
         }
        },
@@ -2470,7 +2478,7 @@
          "en": "Tuck cast"
         },
         "text": {
-         "de": "Rute am Ende des Vorwärtswurfs abrupt stoppen — Nymphe taucht mit Schwung steil unter die Oberfläche. Schnell auf Tiefe ohne Gewicht.",
+         "de": "Rute am Ende des Vorwärtswurfs abrupt stoppen. Die beschwerte Nymphe schlägt unter das Vorfach zurück, taucht zuerst ein und sinkt sofort. Funktioniert nur mit beschwerter Fliege oder Schrot.",
          "en": "Stop the rod abruptly at the end of the forward cast — nymph plunges steeply under the surface. Quick depth without weight."
         }
        },
@@ -2480,7 +2488,7 @@
          "en": "Lazy-S / slack line"
         },
         "text": {
-         "de": "Schlaufen in die Schnur einbauen um mehrere Strömungsbänder zu überqueren. Jede Schlaufe gibt eine Sekunde Extra-Drift.",
+         "de": "Schlaufen in die Schnur einbauen, um mehrere Strömungsbänder zu überqueren. Die Schlaufen verlängern die dragfreie Drift.",
          "en": "Build loops into the line to cross multiple current lanes. Each loop gives one second of extra drift."
         }
        }

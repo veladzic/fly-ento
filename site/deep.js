@@ -17,7 +17,7 @@ mayfly: {
      behavior: "Die Nymphe löst sich vom Grund, treibt oder schwimmt nach oben und häutet sich am Oberflächenfilm. Dies ist der verletzlichste Moment: Die Fische nehmen oft gezielt Emerger und lassen schon fertige Duns durch.",
      fish: {how: "Emerger im Film, Soft Hackle mit leichtem Schwung am Ende der Drift. Wenn Fische steigen, aber keine Duns zu sehen sind: ein Emerger!", depth: "Film bis 10 cm", flies: ["Klinkhamer Special", "Partridge & Orange", "CDC Emerger"], hook: "#12–20"}, pics: []},
     {k: "dun", t: "Dun (Subimago)", when: "je nach Art Vormittag bis Abend", look: ["Matt, oft dunkler gefärbt", "Flügel aufrecht wie Segel", "Kürzere Schwanzfäden als der Spinner"],
-     behavior: "Der Dun treibt Sekunden bis Minuten flugunfähig und fliegt dann zur Ufervegetation, wo er sich zum Spinner häutet. Baetis schlüpft oft mittags, Kriecher und Grabende abends.",
+     behavior: "Der Dun treibt Sekunden bis Minuten flugunfähig und fliegt dann zur Ufervegetation, wo er sich zum Spinner häutet. Baetis schlüpft oft mittags, die Maifliege ab dem frühen Nachmittag, viele Kriecher abends.",
      fish: {how: "Trockenfliege dragfrei, Parachute oder Comparadun. Auf gezielt steigende Einzelfische anspielen. Feines Tippet (5X–6X).", depth: "Oberfläche", flies: ["Adams", "Parachute BWO", "Comparadun"], hook: "#12–20"}, pics: ["ins_ephemeroptera.jpg", "fly_sumpfeintagsfliegen.jpg"]},
     {k: "spinner", t: "Spinner (Imago)", when: "Abend und Morgen", look: ["Glänzender Körper, klare Flügel", "Sehr lange Schwanzfäden", "Nach der Eiablage: Flügel flach im Film (spent)"],
      behavior: "Spinner paaren sich im Tanzflug über Wasser oder Ufer, die Weibchen legen Eier und fallen erschöpft aufs Wasser. Der Spinnerfall ist oft ebenso wichtig wie der Schlupf. Die Fische steigen dabei sanft und gleichmäßig („sipping“).",
@@ -32,8 +32,8 @@ mayfly: {
 
 caddis: {
   orderId: "caddis", title: "Köcherfliegen", en: "Caddisflies · Sedges", lat: "Trichoptera", icon: "ins_trichoptera.jpg",
-  lead: "Die zweite Hauptnahrung der Forellen: ganzjährig als Larve am Grund, im Sommer als Puppe und als schnelle Adulte an der Oberfläche. Ihr Schlupf ist schneller und hektischer als der der Eintagsfliegen.",
-  facts: [["Verwandlung", "vollständig: Larve → Puppe → Adult"], ["Larvenzeit", "meist 1 Jahr"], ["Adulte", "bis zu mehreren Wochen"], ["Schwanzfäden", "keine"], ["Haken", "#8–22"], ["Hauptsaison", "April–Oktober, Spitze Juni–September"]],
+  lead: "Wichtige Forellennahrung: ganzjährig als Larve am Grund, im Sommer als Puppe und als schnelle Adulte an der Oberfläche. Ihr Schlupf ist schneller und hektischer als der der Eintagsfliegen.",
+  facts: [["Verwandlung", "vollständig: Larve → Puppe → Adult"], ["Larvenzeit", "meist 1 Jahr"], ["Adulte", "meist rund 4 Wochen, mit Sommerruhe bis 6 Monate"], ["Schwanzfäden", "keine"], ["Haken", "#8–22"], ["Hauptsaison", "April–Oktober, Spitze Juni–September"]],
   stages: [
     {k: "ei", t: "Ei", when: "Sommer bis Herbst", look: ["In Gallertpaketen", "An Steinen oder Pflanzen"],
      behavior: "Die Weibchen tauchen zur Eiablage teils bis zum Grund, laufen unter Wasser oder lassen die Eier aus der Luft fallen. Einige Arten tauchen dafür unter, getragen von einer silbrigen Luftschicht. Die Eiablage verläuft meist verstreuter als ein Spinnerfall bei Eintagsfliegen.",
@@ -42,7 +42,7 @@ caddis: {
      behavior: "Köcherbauer ziehen ihr Gehäuse mit sich, Netzbauer spinnen Fangnetze in der Strömung, freilebende Larven jagen räuberisch ohne Köcher. Bei Hochwasser und Schlupf-Drift werden viele Larven abgespült.",
      fish: {how: "Dead Drift am Grund (Czech Nymph, Euronymphe), bei Köcherlarven auch langsam am Grund führen.", depth: "Grundnah", flies: ["Peeping Caddis", "Czech Nymph", "Green Caddis Larva"], hook: "#8–16"}, pics: ["ins_limnephilidae.jpg", "fly_kocherbauer.jpg", "fly_freilebende.jpg"]},
     {k: "puppe", t: "Puppe & Aufstieg", when: "vor dem Schlupf", look: ["Ruderbeine zum Schwimmen", "Flügelscheiden und lange Fühler", "Oft von Luftbläschen glänzend"],
-     behavior: "Im verschlossenen Köcher oder Kokon verpuppt sich die Larve. Die reife Puppe schneidet sich frei und driftet oft minutenlang am Grund, bevor sie, getragen von Luftbläschen, zur Oberfläche aufsteigt. Dabei und im Film ist sie besonders gefährdet. An der Oberfläche platzt die Haut, und das Adult schlüpft in Sekunden.",
+     behavior: "Im verschlossenen Köcher oder Kokon verpuppt sich die Larve. Die reife Puppe schneidet sich frei und driftet oft minutenlang am Grund, bevor sie, getragen von Luftbläschen, zur Oberfläche aufsteigt. Dabei und im Film ist sie besonders gefährdet. Viele Arten schlüpfen an der Oberfläche und fliegen sofort ab, andere kriechen dazu ans Ufer.",
      fish: {how: "Puppenmuster in Aufstiegsstrecken: schwingen lassen und am Ende leicht anheben (Lift). Dropper unter Trockenfliege.", depth: "Mittelwasser bis Film", flies: ["Sparkle Pupa", "Partridge & Orange", "Impostor Pupa"], hook: "#12–18"}, pics: ["fly_netzbauer.jpg"]},
     {k: "adult", t: "Adult", when: "Abend bis Nacht", look: ["Flügel dachförmig, behaart", "Sehr lange Fühler", "Keine Schwanzfäden"],
      behavior: "Die Adulten laufen und flattern über die Oberfläche („skitten“). Das provoziert wilde Bisse. Tagsüber sitzen sie in der Ufervegetation, abends und nachts fliegen die Weibchen zur Eiablage aufs Wasser. Viele Arten sind nachtaktiv.",
@@ -59,17 +59,17 @@ caddis: {
 stone: {
   orderId: "stone", title: "Steinfliegen", en: "Stoneflies", lat: "Plecoptera", icon: "ins_plecoptera.jpg",
   lead: "Zeiger für sauberes, kaltes, sauerstoffreiches Wasser. Die großen Steinfliegen sind das ganze Jahr ein fetter Happen, und ihr Schlupf ist am Ufer.",
-  facts: [["Verwandlung", "unvollständig, ohne Puppe"], ["Nymphenzeit", "1–3 Jahre (große Arten)"], ["Adulte", "1–3 Wochen"], ["Schwanzfäden", "2, kurz und kräftig"], ["Haken", "#4–18"], ["Hauptsaison", "ganzjährig, große Arten Mai–Juli"]],
+  facts: [["Verwandlung", "unvollständig, ohne Puppe"], ["Nymphenzeit", "1 Jahr, große Arten bis 4 Jahre"], ["Adulte", "1–3 Wochen"], ["Schwanzfäden", "2, bei großen Arten lang, bei kleinen kaum sichtbar"], ["Haken", "#4–20"], ["Hauptsaison", "ganzjährig, große Arten Mai–Juli"]],
   stages: [
     {k: "ei", t: "Ei", when: "Sommer", look: ["Dunkle Eipakete am Hinterleib der Weibchen"],
      behavior: "Die Weibchen tragen die Eier am Hinterleib und tupfen sie beim Überfliegen oder Sitzen auf das Wasser. Die Larven schlüpfen nach Wochen.",
      fish: {how: "Nicht direkt befischbar. Eiablageflüge am Abend deuten auf aktive Fische.", depth: "–", flies: [], hook: "–"}, pics: []},
     {k: "nymph", t: "Nymphe", when: "ganzjährig, 1–3 Jahre", look: ["2 Schwanzfäden", "2 Krallen pro Fuß", "Breit, flach, kräftige Beine", "Flügelscheiden parallel"],
      behavior: "Steinfliegennymphen leben unter Steinen und in Kies. Sie sind schlechte Schwimmer und werden bei Hochwasser leicht abgespült. Vor dem Schlupf wandern sie zum Ufer.",
-     fish: {how: "Schwere Nymphe knapp über dem Grund, Dead Drift an Steinen; vor dem Schlupf zum Ufer führen, Ufernähe befischen.", depth: "Grund, Ufer", flies: ["Pat’s Rubber Legs", "Kaufman’s Stone", "Golden Stone Nymph"], hook: "#4–12"}, pics: ["ins_perlidae.jpg", "fly_grosse-steinfliegen.jpg", "fly_riesensteinfliegen.jpg"]},
-    {k: "wanderung", t: "Wanderung & Schlupf", when: "Dämmerung bis Nacht", look: ["Nymphe krabbelt ans Ufer", "Leere Hüllen (Exuvien) an Steinen und Büschen"],
+     fish: {how: "Schwere Nymphe knapp über dem Grund, Dead Drift an Steinen; vor dem Schlupf zum Ufer führen, Ufernähe befischen.", depth: "Grund, Ufer", flies: ["Pat’s Rubber Legs", "Kaufmann’s Stone", "Golden Stone Nymph"], hook: "#4–12"}, pics: ["ins_perlidae.jpg", "fly_grosse-steinfliegen.jpg", "fly_riesensteinfliegen.jpg"]},
+    {k: "wanderung", t: "Wanderung & Schlupf", when: "je nach Art: große Arten nachts oder früh morgens, Yellow Sally tagsüber", look: ["Nymphe krabbelt ans Ufer", "Leere Hüllen (Exuvien) an Steinen und Büschen"],
      behavior: "Die Nymphen verlassen das Wasser, krabbeln an Steine oder Pflanzen und häuten sich dort. Das Schlupfsignal ist oft die Wassertemperatur. Eine Exuvienkontrolle am Ufer verrät, welche Art gerade schlüpft.",
-     fish: {how: "Nymphe im Uferbereich langsam führen. Fische fressen in der Uferzone besonders aktiv.", depth: "Ufer, flach", flies: ["Kaufman’s Stone", "Prince Nymph"], hook: "#6–14"}, pics: []},
+     fish: {how: "Nymphe im Uferbereich langsam führen. Fische fressen in der Uferzone besonders aktiv.", depth: "Ufer, flach", flies: ["Kaufmann’s Stone", "Prince Nymph"], hook: "#6–14"}, pics: []},
     {k: "adult", t: "Adult", when: "je nach Art Winter bis Sommer", look: ["Flügel flach und parallel auf dem Rücken", "2 kurze Schwanzfäden", "Kräftige Fühler"],
      behavior: "Steinfliegen sind schwache Flieger. Sie sitzen auf Steinen und Büschen und fallen bei Wind oft ins Wasser. Die Weibchen flattern zur Eiablage über das Wasser.",
      fish: {how: "Trockenfliege (Stimulator, Golden Stone Adult) an Ufern, unter überhängenden Büschen. Wenn der Salmonfly schlüpft, genügt ein lauter Aufprall.", depth: "Oberfläche am Ufer", flies: ["Stimulator", "Golden Stone Adult", "Yellow Sally"], hook: "#4–16"}, pics: ["ins_plecoptera.jpg", "fly_uferfliegen.jpg"]}
@@ -86,9 +86,9 @@ const COMPARE = {cols: ["Merkmal", "Eintagsfliegen", "Köcherfliegen", "Steinfli
   ["Larve / Nymphe", "Meist 3 Schwanzfäden, Kiemen seitlich, 1 Kralle pro Fuß", "Raupenartig, keine Schwanzfäden, Nachschieber mit Haken am Hinterende, oft im Köcher", "2 Schwanzfäden, flach, 2 Krallen pro Fuß"],
   ["Puppe", "keine", "ja, im Köcher oder Kokon", "keine"],
   ["Flügel in Ruhe", "aufrecht wie Segel", "dachförmig, behaart", "flach auf dem Rücken"],
-  ["Schwanzfäden (Adult)", "2–3, sehr lang", "keine", "2, kurz"],
+  ["Schwanzfäden (Adult)", "2–3, sehr lang", "keine", "2, bei kleinen Arten kaum sichtbar"],
   ["Fühler", "kurz", "lang", "mittel bis lang"],
-  ["Schlupf", "im Oberflächenfilm", "schnell von unten, rennt", "am Ufer auf Steinen"],
+  ["Schlupf", "meist im Oberflächenfilm, manche kriechen ans Ufer", "an der Oberfläche oder am Ufer, oft schnell", "am Ufer auf Steinen"],
   ["Wichtigster Moment", "Emerger, Dun, Spinnerfall", "Puppe und skatende Adulte", "Nymphe am Ufer, Adult am Ufer"]]};
 
 (function deepPages() {

@@ -391,8 +391,8 @@ renderCal();
   const imitate = {
     mayfly: ["Nymphe: Pheasant Tail, Hare’s Ear (dead drift)", "Emerger: Klinkhamer, CDC-Emerger (im Film)", "Dun: Parachute, Comparadun, Adams", "Spinner: CDC Spent Spinner, Rusty Spinner"],
     caddis: ["Larve: Peeping Caddis, Czech Nymph (am Grund)", "Puppe: Sparkle Pupa, Soft Hackle (aufsteigend)", "Adult: Elk Hair Caddis, Goddard Caddis (skaten)"],
-    stone: ["Nymphe: Rubber Legs, Kaufman’s Stone (tief)", "Adult: Stimulator, Golden Stone Adult (Ufer)"],
-    midge: ["Larve: Bloodworm, San Juan Worm", "Puppe/Emerger: Zebra Midge, Shipman’s Buzzer", "Adult: Griffith’s Gnat, Black Gnat"]};
+    stone: ["Nymphe: Rubber Legs, Kaufmann’s Stone (tief)", "Adult: Stimulator, Golden Stone Adult (Ufer)"],
+    midge: ["Larve: Bloodworm, San Juan Worm (wird auch als Bloodworm gefischt)", "Puppe/Emerger: Zebra Midge, Shipman’s Buzzer", "Adult: Griffith’s Gnat, Black Gnat"]};
   const find = id => { let o; DATA.forEach(b => b.orders.forEach(x => { if (x.id === id) o = x; })); return [o, DATA.find(b => b.orders.includes(o))]; };
   $("#lifeGrid").innerHTML = picks.map(id => {
     const [o, b] = find(id);
@@ -402,8 +402,8 @@ renderCal();
   }).join("");
   const rows = [
     ["Flügel in Ruhe", "aufrecht wie ein Segel", "dachförmig, behaart", "flach auf dem Rücken", "nur 2 Flügel"],
-    ["Schwanzfäden", "2–3, sehr lang", "keine", "2, kurz und kräftig", "keine"],
-    ["Fühler", "kurz, unscheinbar", "lang, oft körperlang", "kräftig, lang (V-Form)", "Männchen buschig"],
+    ["Schwanzfäden", "2–3, sehr lang", "keine", "2, bei großen Arten lang, bei kleinen kurz", "keine"],
+    ["Fühler", "kurz, unscheinbar", "lang, oft körperlang", "lang, vielgliedrig", "Männchen buschig"],
     ["Körper", "schlank, nach oben gebogen", "behaart, mittelkräftig", "breit, flach, robust", "winzig, schlank"],
     ["Verwandlung", "unvollständig + Dun-Stadium", "vollständig mit Puppe", "unvollständig", "vollständig mit Puppe"],
     ["Typische Hakengröße", "#12–22", "#10–20", "#4–16", "#16–26"],
@@ -415,15 +415,15 @@ renderCal();
 const NODES = {
 adult: {
   start: {q: "Wie viele Flügel hat das Tier?", sub: "Zähle die deutlich sichtbaren Flügel.", opts: [
-    ["2 Flügel", "Mücken & Fliegen (Zweiflügler)", "dipt"], ["4 Flügel", "Typische Insektenflügel", "four"], ["Harte Flügeldecken", "Käfer", "R:beetles"], ["Keine oder verkümmert", "Ameisen, Raupen, Flügellose", "R:ants"]]},
+    ["2 Flügel, keine Schwanzfäden", "Mücken & Fliegen (Zweiflügler)", "dipt"], ["2 Flügel, aufrecht wie ein Segel, 2–3 Schwanzfäden", "Eintagsfliege ohne Hinterflügel (z. B. Cloeon, Caenis)", "R:mayfly"], ["4 Flügel", "Typische Insektenflügel", "four"], ["Harte Flügeldecken", "Käfer", "R:beetles"], ["Keine oder verkümmert", "Ameisen, Raupen, Flügellose", "R:ants"]]},
   dipt: {q: "Wie sieht die Mücke/Fliege aus?", opts: [
-    ["Winzig, schlanke Mücke, buschige Fühler (♂)", "Keine Stechmücke – Zuckmücke", "R:midge"], ["Sehr lange Beine, groß und schlank", "Schnake", "R:flies:tipulidae"], ["Schwarz, behaart, hängende Beine", "Märzfliege (April/Mai)", "R:flies:bibio"], ["Winzig, gedrungen, buckelig", "Kriebelmücke", "R:aqother:simuliidae"], ["Gelb-schwarz wie Wespe", "Schwebfliege", "R:flies:syrphidae"]]},
+    ["Schlanke Mücke ohne Stechrüssel, Vorderbeine oft angehoben, ♂ mit buschigen Fühlern", "Zuckmücke (sticht nicht)", "R:midge"], ["Sehr lange Beine, groß und schlank", "Schnake", "R:flies:tipulidae"], ["Schwarz, behaart, hängende Beine", "Märzfliege (April/Mai)", "R:flies:bibio"], ["Winzig, gedrungen, buckelig", "Kriebelmücke", "R:aqother:simuliidae"], ["Gelb-schwarz wie Wespe", "Schwebfliege", "R:flies:syrphidae"]]},
   four: {q: "Wie hält das Tier die Flügel in Ruhe?", opts: [
-    ["Aufrecht wie ein Segel", "Dazu 2–3 lange Schwanzfäden", "R:mayfly"], ["Dachförmig, behaart, lange Fühler", "Keine Schwanzfäden", "R:caddis"], ["Flach und parallel auf dem Rücken", "2 kurze Schwanzfäden, kräftige Fühler", "R:stone"], ["Abgespreizt, große Facettenaugen", "Groß, rasanter Flieger", "R:odonata"], ["Geschuppt, Saugrüssel", "Schmetterling / Nachtfalter", "R:lepi"], ["Wespentaille, gestreift", "Hautflügler", "R:hymen"], ["Kleine, dachförmige Flügel, springend", "Zikaden und Blattläuse", "R:leafhoppers"], ["Lange Sprungbeine, derbe Flügel", "Heuschrecken", "R:hoppers"]]}
+    ["Aufrecht wie ein Segel", "Dazu 2–3 lange Schwanzfäden", "R:mayfly"], ["Dachförmig, behaart, lange Fühler", "Keine Schwanzfäden", "R:caddis"], ["Flach und parallel auf dem Rücken", "2 Schwanzfäden (bei kleinen Arten kaum sichtbar), lange Fühler", "R:stone"], ["Große Facettenaugen, langer schlanker Hinterleib", "Libellen: Großlibellen Flügel abgespreizt, Kleinlibellen meist über dem Rücken zusammengelegt", "R:odonata"], ["Geschuppt, Saugrüssel", "Schmetterling / Nachtfalter", "R:lepi"], ["Wespentaille, gestreift", "Hautflügler", "R:hymen"], ["Kleine, dachförmige Flügel, springend", "Zikaden und Blattläuse", "R:leafhoppers"], ["Lange Sprungbeine, derbe Flügel", "Heuschrecken", "R:hoppers"]]}
 },
 larva: {
   start: {q: "Wie sieht das Tier aus?", sub: "Steine umdrehen, Netz in die Strömung halten (Kicksampling).", opts: [
-    ["Mit 3 Schwanzfäden und Kiemenblättchen seitlich", "Schlank bis kräftig", "R:mayfly"], ["Flach, 2 Schwanzfäden, 2 Krallen pro Fuß", "Breit, robust", "R:stone"], ["Raupenartig, weicher Hinterleib, 3 Beinpaare vorn", "Oft im Köcher aus Steinchen/Pflanzen", "R:caddis"], ["Wurmartig, ohne Beine, oft rot", "Kleine „Würmer“ im Schlamm", "R:midge"], ["Breit, mit Fangmaske, kräftig", "Räuber im Stillwasser", "R:odonata"], ["Seitlich abgeflachter Krebs", "Springt beim Herausnehmen", "R:crust:gammarus"], ["Flach, 7 Beinpaare, grau", "Wasserassel", "R:crust:asellus"], ["Bräunlich, mit Beinen, Atemrohr", "Wasserkäfer/-wanzen", "R:aqother"]]}
+    ["Kiemenblättchen seitlich am Hinterleib, 2–3 Schwanzfäden", "1 Kralle pro Fuß", "R:mayfly"], ["Flach, 2 Schwanzfäden, 2 Krallen pro Fuß", "Breit, robust", "R:stone"], ["Raupenartig, weicher Hinterleib, 3 Beinpaare vorn", "Oft im Köcher aus Steinchen/Pflanzen", "R:caddis"], ["Wurmartig, ohne echte Beine (nur Stummelfüße), oft rot", "Kleine „Würmer“ im Schlamm", "R:midge"], ["Keulenförmig, mit Fächern am Kopf", "Sitzt auf Steinen in der Strömung – Kriebelmückenlarve", "R:aqother:simuliidae"], ["Fangmaske unter dem Kopf", "Libellenlarve: Kleinlibelle schlank mit 3 Blattkiemen am Ende, Großlibelle gedrungen ohne Blattkiemen", "R:odonata"], ["Seitlich abgeflachter Krebs", "Springt beim Herausnehmen", "R:crust:gammarus"], ["Flach, 7 Beinpaare, grau", "Wasserassel", "R:crust:asellus"], ["6 Beine mit Ruderbeinen, kräftigen Zangen oder seitlichen Kiemenfäden", "Wasserwanzen, Käferlarven, Schlammfliegenlarven", "R:aqother"]]}
 }};
 const keyState = {mode: "adult", path: ["start"], labels: []};
 function findOrder(id) { let o; DATA.forEach(b => b.orders.forEach(x => { if (x.id === id) o = x; })); return o; }

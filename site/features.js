@@ -15,9 +15,9 @@ const ORDER_OF = id => { let o = null; DATA.forEach(b => b.orders.forEach(x => {
 /* ---------- Binderezepte (Daten) ---------- */
 const RECIPES = [
  {id:"pheasant-tail", name:"Pheasant Tail Nymph", type:"Nymphe", groups:["baetidae","leptophlebiidae","ephemerellidae"], hook:"Nymphenhaken #12–18", thread:"braun 8/0",
-  parts:[["Schwanz","4–6 Fasern vom Fasanen-Schwanzfeder"],["Körper","Fasanenfasern, um Kupferdraht gedreht und vorwärts gewickelt"],["Rippung","Kupferdraht (fein), gegenläufig in engen Spiralen"],["Thorax","Pfauenfeder-Herl"],["Flügelscheide & Beine","Fasanenfasern, über den Thorax nach vorn gelegt, Enden bleiben als Beine"],["Optional","Goldkugel oder Wolfram-Kugel vor dem Haken-Öhr"]],
+  parts:[["Schwanz","4–6 Fasern vom Fasanen-Schwanzfeder"],["Körper","Fasanenfasern, vorwärts gewickelt"],["Rippung","Kupferdraht (fein), gegenläufig in engen Spiralen"],["Thorax","Pfauenfeder-Herl"],["Flügelscheide & Beine","Fasanenfasern, über den Thorax nach vorn gelegt, Enden bleiben als Beine"],["Optional","Goldkugel oder Wolfram-Kugel vor dem Haken-Öhr"]],
   steps:["Haken einspannen, Faden am Hakenbogen anlegen, Kupferdraht einbinden.","5 Fasanenfasern (Spitzen als Schwanz, etwa Hakenschenkel-Länge) einbinden.","Fasern zusammendrehen und bis zur Thorax-Position vorwickeln, festbinden.","Draht gegenläufig in engen Spiralen vorwickeln und festbinden.","Pfauenherl für den Thorax einbinden, wickeln; 3–4 Fasanenfasern für die Flügelscheide einbinden.","Fasern über den Thorax nach vorn legen, abbinden, Enden als Beine zurückstehen lassen; Kopf, Abschlussknoten, Lack."],
-  tip:"Frank Sawyers Original verwendet nur Kupferdraht ohne Faden. Eine Wolfram-Kugel bringt die Fliege schnell zum Grund."},
+  tip:"Dieses Rezept ist die Variante mit Pfauen-Thorax (Al Troth). Frank Sawyers Original kommt ohne Faden und ohne Pfau aus: nur feiner Kupferdraht und Fasanenfasern. Eine Wolfram-Kugel bringt die Fliege schnell zum Grund."},
  {id:"hares-ear", name:"Gold Ribbed Hare’s Ear", type:"Nymphe", groups:["ephemerellidae","heptageniidae","limnephilidae"], hook:"Nymphenhaken #10–16", thread:"braun oder oliv 8/0",
   parts:[["Schwanz","Grannenhaare vom Hasenohr"],["Körper","Hasenohr-Dubbing (ruppig)"],["Rippung","Goldenes Oval-Tinsel"],["Flügelscheide","Stück Truthahn-Schwanzfeder, gelackt"],["Thorax","Dubbing, mit Dubbingnadel aufgerauht"]],
   steps:["Faden anlegen; Schwanz aus Hasenohr-Grannen einbinden.","Tinsel einbinden, Dubbing locker auf den Faden drehen.","Körper bis zum Thorax wickeln, Tinsel gegenläufig spiralen.","Truthahnfeder-Stück als Flügelscheide einbinden.","Thorax dubben, Flügelscheide nach vorn legen und festbinden.","Thorax mit einer Nadel aufrauen: die „Beine“ machen die Fliege lebendig."],
@@ -27,8 +27,8 @@ const RECIPES = [
   steps:["Faden anlegen, Flügel-Hechelspitzen auf dem Schenkel einbinden und aufrichten.","Schwanz aus gemischten Hechelfasern einbinden.","Zwei Hechelfedern (braun und grizzly) hinter dem Flügel einbinden.","Dubbing auf den Faden drehen und den Körper formen.","Beide Hecheln gemeinsam vor und hinter dem Flügel wickeln, abbinden.","Kopf formen und Abschlussknoten."],
   tip:"Der Klassiker unter den Allround-Trockenfliegen: imitiert Eintagsfliegen und Köcherfliegen in vielen Größen."},
  {id:"elk-hair-caddis", name:"Elk Hair Caddis", type:"Trockenfliege", groups:["limnephilidae","hydropsychidae","brachycentridae","sericostomatidae"], hook:"Trockenfliegenhaken #10–18", thread:"braun oder oliv 8/0",
-  parts:[["Körper","Hasenohr- oder Kunstdubbing (tan, oliv)"],["Hechel","Braun, durch den ganzen Körper palmiert"],["Rippung","Feiner Golddraht, durch die Hechel gewickelt"],["Flügel","Elchhaar, natürliche Farbe, dachförmig"]],
-  steps:["Faden anlegen, Hechel am Hakenbogen einbinden.","Körper dubben bis kurz hinter das Öhr.","Hechel vorwärts palmieren und abbinden.","Draht gegenläufig durch die Hechel wickeln und abbinden.","Elchhaar auslesen, Spitzen ausrichten und als Flügel über den Körper binden.","Überstehende Haare knapp hinter dem Öhr abschneiden, Kopf mit Lack."],
+  parts:[["Körper","Hasenohr- oder Kunstdubbing (tan, oliv)"],["Hechel","Braun, durch den ganzen Körper palmiert"],["Rippung","Feiner Golddraht, durch die Hechel gewickelt"],["Flügel","Elkhaar, natürliche Farbe, dachförmig"]],
+  steps:["Faden anlegen, feinen Golddraht und Hechel am Hakenbogen einbinden.","Körper dubben bis kurz hinter das Öhr.","Hechel vorwärts palmieren und abbinden.","Draht gegenläufig durch die Hechel wickeln und abbinden.","Elkhaar auslesen, Spitzen ausrichten und als Flügel über den Körper binden.","Überstehende Haare knapp hinter dem Öhr abschneiden, Kopf mit Lack."],
   tip:"Schwimmt auch im Wellengang hervorragend. Zupfen oder „Skaten“ löst oft aggressive Bisse aus."},
  {id:"zebra-midge", name:"Zebra Midge", type:"Emerger / Puppe", groups:["midge_pupa","midge_larva"], hook:"Gebogener Nymphenhaken #16–20", thread:"schwarz 8/0 oder 70 Den",
   parts:[["Körper","Fadenkörper, glatt und eng gewickelt"],["Rippung","Feiner Silberdraht"],["Kopf","Silber- oder Wolframkugel"]],
@@ -44,19 +44,19 @@ const RECIPES = [
   tip:"Der Hinterleib hängt im Film, die Hechel trägt die Fliege – das macht den Klinkhamer zu einem sehr guten Emerger-Muster."},
  {id:"cdc-spinner", name:"CDC Spent Spinner", type:"Trockenfliege", groups:["caenidae","leptohyphidae","baetidae"], hook:"Trockenfliegenhaken #14–22", thread:"braun oder grau 8/0",
   parts:[["Schwanz","Microfibbets oder Zelfasern, gespreizt"],["Körper","Faden oder feines Dubbing, rötlich-braun"],["Flügel","CDC-Federn, nach beiden Seiten gespreizt („spent“)"],["Thorax","Feines Dubbing"]],
-  steps:["Faden anlegen, Schwanzfasern am Bogen einbinden (V-förmig spreizen).","Körper aus Faden oder dünnem Dubbing wickeln.","CDC-Federn quer über den Haken binden und nach hinten abstehen lassen.","Mit etwas Dubbing den Thorax formen und Kopf abbinden."],
+  steps:["Faden anlegen, Schwanzfasern am Bogen einbinden (V-förmig spreizen).","Körper aus Faden oder dünnem Dubbing wickeln.","CDC-Federn quer über den Haken binden, sodass sie flach nach beiden Seiten abstehen.","Mit etwas Dubbing den Thorax formen und Kopf abbinden."],
   tip:"Imitiert den erschöpften Spinner im Film: ideal für den abendlichen Spinnerfall."},
  {id:"san-juan-worm", name:"San Juan Worm", type:"Nymphe", groups:["midge_larva"], hook:"Nymphenhaken #10–14", thread:"rot oder rosa 6/0",
   parts:[["Körper","Chenille (Ultra Chenille) in Rot, Rosa, Fleisch oder Oliv"]],
-  steps:["Haken einspannen, Faden anlegen und am Bogen abbinden.","Chenille einbinden, bis zum Öhr wickeln (nicht zu dick) und abbinden.","Enden der Chenille mit der Flamme anschmelzen oder kürzen."],
+  steps:["Haken einspannen, Faden anlegen.","Chenille oben auf den Hakenschenkel legen und am Hakenbogen sowie hinter dem Öhr festbinden; beide Enden stehen über.","Enden der Chenille mit der Flamme anschmelzen oder kürzen."],
   tip:"Besonders nach Regen und Hochwasser, wenn Würmer ausgeschwemmt werden. Auch ein guter Dropper."},
  {id:"woolly-bugger", name:"Woolly Bugger", type:"Streamer", groups:["anisoptera","leech","sialidae","dytiscidae"], hook:"3xl Streamerhaken #6–10", thread:"schwarz 6/0",
   parts:[["Schwanz","Marabou, schwarz oder oliv"],["Körper","Chenille"],["Hechel","Sattelhechel, palmiert"],["Rippung","Draht, durch die Hechel gewickelt"],["Optional","Bleidraht oder Kugel für Gewicht"]],
   steps:["Haken einspannen; Bleidraht oder Kugel optional anbringen.","Marabou als Schwanz (etwa Hakenschenkel-Länge) einbinden.","Hechel und Draht einbinden, Chenille einbinden und vorwärts wickeln.","Hechel palmiert vorwickeln und mit Draht gegenläufig sichern.","Kopf formen, Abschlussknoten."],
   tip:"Vielseitigstes Muster: Egel, Libellenlarve, Fischchen. Farben Schwarz, Oliv und Braun decken fast alles ab."},
  {id:"stimulator", name:"Stimulator", type:"Trockenfliege", groups:["perlidae","pteronarcyidae","perlodidae"], hook:"3xl Trockenfliegenhaken #6–12", thread:"orange oder gelb 6/0",
-  parts:[["Schwanz","Elchhaar"],["Körper","Dubbing in Gelb oder Orange, mit Hechel palmiert"],["Rippung","Draht"],["Flügel","Elchhaar"],["Hechel","Grizzly und Braun, vorn gewickelt"],["Thorax","Dubbing, orange oder amber"]],
-  steps:["Faden anlegen, Elchhaar als Schwanz einbinden.","Hechel und Draht einbinden, Körper dubben und die Hechel palmieren.","Elchhaar als Flügel einbinden.","Zweite Hechel einbinden, Thorax dubben, Hechel wickeln.","Kopf und Abschlussknoten."],
+  parts:[["Schwanz","Elkhaar"],["Körper","Dubbing in Gelb oder Orange, mit Hechel palmiert"],["Rippung","Draht"],["Flügel","Elkhaar"],["Hechel","Grizzly und Braun, vorn gewickelt"],["Thorax","Dubbing, orange oder amber"]],
+  steps:["Faden anlegen, Elkhaar als Schwanz einbinden.","Hechel und Draht einbinden, Körper dubben und die Hechel palmieren.","Elkhaar als Flügel einbinden.","Zweite Hechel einbinden, Thorax dubben, Hechel wickeln.","Kopf und Abschlussknoten."],
   tip:"Sehr gut sichtbar und schwimmt hoch: Basis für große Steinfliegen und als Indikator vor einer Nymphe."},
  {id:"foam-ant", name:"Foam Ant", type:"Terrestrial", groups:["lasius","formica","camponotus","alate"], hook:"Trockenfliegenhaken #14–18", thread:"schwarz 8/0",
   parts:[["Hinterleib","Schaumstoff (2 mm), zwei Segmente"],["Hechel","Schwarz, kurz, als Beine"],["Flügel","Optional: wenige weiße Fasern oder CDC"]],
@@ -67,8 +67,8 @@ const RECIPES = [
   steps:["Faden anlegen, Körper aus Faden bis kurz hinter das Öhr wickeln.","Rebhuhnfeder mit der Spitze nach vorn einbinden.","Feder 1–2 Mal wickeln, Fasern nach hinten streichen.","Abbinden, Kopf formen und Abschlussknoten."],
   tip:"Als Dropper „schwingen“ lassen: imitiert aufsteigende Puppen und ertrunkene Insekten."},
  {id:"sparkle-pupa", name:"Sparkle Pupa", type:"Emerger / Puppe", groups:["hydropsychidae","limnephilidae","brachycentridae"], hook:"Nymphen- oder Trockenfliegenhaken #12–16", thread:"braun oder oliv 8/0",
-  parts:[["Unterkörper","Antron-Dubbing, oliv"],["Überkörper","Antron-Garn, durchsichtig"],["Flügel","Hirschhaar oder Elchhaar, kurz"],["Kopf","Pfauenherl"]],
-  steps:["Haken einspannen, Faden anlegen, Antron-Dubbing zu einem Unterkörper formen.","Antron-Garn einbinden und als Hülle über den Körper legen.","Kurze Hirschhaar-Flügel an der Oberseite einbinden.","Kopf aus Pfauenherl, Abschlussknoten."],
+  parts:[["Unterkörper","Antron-Dubbing, oliv"],["Überkörper","Antron-Garn, durchsichtig"],["Flügel","Hirschhaar oder Elkhaar, kurz"],["Kopf","Dubbing, braun"]],
+  steps:["Haken einspannen, Faden anlegen, Antron-Dubbing zu einem Unterkörper formen.","Antron-Garn einbinden und als Hülle über den Körper legen.","Kurze Hirschhaar-Flügel an der Oberseite einbinden.","Kopf aus Dubbing, Abschlussknoten."],
   tip:"Gary LaFontaines Idee: die Luftbläschen am Körper der aufsteigenden Puppe werden durch das Antron nachgebildet."}
 ];
 const RECIPE_BY_GROUP = {};
@@ -396,7 +396,6 @@ const setSeg = (id, v) => { const inp = document.getElementById(id); inp.value =
 /* ---------- Bedingungen ---------- */
 (function cond() {
   const T = $("#cdTemp");
-  const ZONES = [[4, "träge", "bad"], [8, "langsam", "warn"], [16, "optimal", "good"], [20, "gestresst", "warn"], [99, "kritisch", "bad"]];
   function act(t) {
     if (t < 4) return ["träge", "Sehr kalt: der Stoffwechsel ist stark gedrosselt, die Fische fressen kaum. Nur in der Tagesmitte, tiefe ruhige Gumpen, kleine Nymphen und Zuckmücken, sehr langsam.", "bad"];
     if (t < 10) return ["gedrosselt", "Kühl: Fische stehen tief und fressen verhalten. Nymphen und Zuckmücken-Muster nahe am Grund, besonders in der warmen Tagesmitte.", "warn"];
@@ -404,7 +403,7 @@ const setSeg = (id, v) => { const inp = document.getElementById(id); inp.value =
     if (t < 20) return ["warm", "Grenzbereich: früh am Morgen fischen, schnelles, sauerstoffreiches Wasser suchen, Fische kurz drillen und schonend zurücksetzen. Äschen sind empfindlicher als Forellen, bei ihnen schon ab etwa 18 °C vorsichtig sein.", "warn"];
     return ["Angeln einstellen", "Zu warm: ab etwa 20 °C stehen Forellen unter Stress, der Sauerstoff wird knapp und die Sterblichkeit nach dem Drill steigt. Besser pausieren oder auf andere Arten ausweichen.", "bad"];
   }
-  const INS = [["Winter-Steinfliegen, Nemouridae", 0, 8], ["Zuckmücken", 0, 26], ["Baetidae", 4, 16], ["Heptageniidae / Ephemerellidae", 8, 16], ["Grabende (Ephemera)", 9, 16], ["Köcherfliegen", 10, 24], ["Ameisen, Käfer", 12, 26], ["Caenidae / Tricos", 14, 26], ["Heuschrecken, Zikaden", 16, 26]];
+  const INS = [["Winter-Steinfliegen, Nemouridae", 0, 8], ["Zuckmücken", 0, 26], ["Baetidae", 4, 16], ["Heptageniidae / Ephemerellidae", 10, 18], ["Grabende (Ephemera)", 9, 16], ["Köcherfliegen", 10, 24], ["Ameisen, Käfer", 12, 26], ["Caenidae / Tricos", 14, 26], ["Heuschrecken, Zikaden", 16, 26]];
   function render() {
     const t = +T.value; $("#cdTempV").textContent = t + " °C"; $("#cdMk").style.left = (t / 26 * 100) + "%";
     const [lbl, txt, cls] = act(t), color = $("#cdColor").value, wx = $("#cdWx").value;
@@ -415,7 +414,7 @@ const setSeg = (id, v) => { const inp = document.getElementById(id); inp.value =
       <div class="cards2"><article class="card-s"><h4>Aktive Insekten bei ${t} °C</h4><div class="chiprow">${ins}</div><button class="btn" type="button" data-go="now">Passende Gruppen anzeigen →</button></article>
       <article class="card-s"><h4>Wasserfarbe</h4><p>${esc(colTxt)}</p></article>
       ${wxTxt ? `<article class="card-s"><h4>Wetter</h4><p>${esc(wxTxt)}</p></article>` : ""}</div>
-      <p class="hint">Richtwerte für Bach- und Regenbogenforelle; einzelne Gewässer und Arten weichen ab.</p>`;
+      <p class="hint">Richtwerte für Bach- und Regenbogenforelle; einzelne Gewässer und Arten weichen ab. Die Insekten-Spannen sind grobe Erfahrungswerte, entscheidend ist der Schlupf am Wasser.</p>`;
   }
   $("#condCalc").addEventListener("input", render); render();
   const FT = $("#fTemp");
