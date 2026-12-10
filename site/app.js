@@ -455,8 +455,20 @@ $("#keyMode").addEventListener("click", e => { const b = e.target.closest("butto
 renderKey();
 
 /* ========== Praxis ========== */
-const HOOKS = {4:["ab 15 mm","Streamer, Salmonfly, große Wiesenheuschrecke"],6:["ab 15 mm","große Steinfliege, Maikäfer, Grünes Heupferd"],8:["ab 15 mm","Großer Hopper, Libellenlarve, Maifliege"],10:["ca. 10–15 mm","Köcherfliege, Schnake, Ephemera"],12:["ca. 10–15 mm","Sedge, Märzfliege, Hopper klein"],14:["7–10 mm","Kriecher-Eintagsfliege, Marienkäfer, Köcherfliege"],16:["7–10 mm","Baetis, Ameise, Blattlaus groß"],18:["7–10 mm","kleine Baetis, Fliegende Ameise, Kriebelmücke"],20:["2–7 mm","Caenis, kleine Zuckmücke, Trico"],22:["2–7 mm","Mikro-Köcher, Midge-Emerger"],24:["2–7 mm","Trico, Zuckmücke"],26:["2–7 mm","Winz-Caenis, Midge-Adult"]};
-$("#hookTable").innerHTML = `<thead><tr><th>Größe</th><th>Körperlänge Eintagsfliege</th><th>Beispiele</th></tr></thead><tbody>${Object.keys(HOOKS).map(Number).sort((a, b) => a - b).map(s => `<tr><td>#${s}</td><td>${HOOKS[s][0]}</td><td>${esc(HOOKS[s][1])}</td></tr>`).join("")}</tbody>`;
+/* Hakengröße → [Körperlänge Eintagsfliege (Troutnut-Schlüssel), Beispiele mit der Hakengröße, die die Quelle nennt; Quellen im Hinweis unter der Tabelle] */
+const HOOKS = {4:["ab 15 mm","Koppe und Kleinfisch als Streamer (Muddler Minnow #2–10)"],
+  6:["ab 15 mm","große Steinfliegenlarve (langschenklig #6–10), Grashüpfer (#6–14), Fischbrut (#6–12)"],
+  8:["ab 15 mm","Maifliege Ephemera danica, Subimago (#8–10), Maikäfer (#8), große Steinfliege Perla/Dinocras (#8–10)"],
+  10:["ca. 10–15 mm","Maifliege als Spinner (#10), Köcherfliege Halesus radiatus (#10), Schnake (#8–12), Steinfliegenlarve Perlodes (#10 langschenklig)"],
+  12:["ca. 10–15 mm","Märzbraune Rhithrogena germanica (#12), Märzfliege Bibio marci (#12–14), Gartenlaubkäfer (#12)"],
+  14:["7–10 mm","Große Dunkle Olive Baetis rhodani (#14), Köcherfliege Brachycentrus subnubilus (#14), Gelbe Maifliege Heptagenia sulphurea (#14), Käfer (#14)"],
+  16:["7–10 mm","Baetis vernus (#16), Alainites muticus (#16), Serratella ignita (#16), Ameise (#14–16), Bibio johannis (#16–18)"],
+  18:["7–10 mm","Baetis scambus (#18), Kriebelmücke (#18–20), Fliegende Ameise (#16–20), Serratella-Larve (#18)"],
+  20:["2–7 mm","Caenis (#20–22), Blattlaus (#20), Köcherfliege Agapetus, Puppe (#20), Zuckmücke (#16–20)"],
+  22:["2–7 mm","Caenis (#20–22), Zuckmücke im Film (#18–22), Zuckmückenlarve (#20–22)"],
+  24:["2–7 mm","Zuckmückenpuppe (#24), Blattlaus und kleine Mücken (#24), Caenis (#20–24)"],
+  26:["2–7 mm","Zuckmücke adult (#26–30), Caenis (#22–26), Kriebelmücke (Naturgröße #20–26)"]};
+$("#hookTable").innerHTML = `<thead><tr><th>Größe</th><th>Körperlänge Eintagsfliege</th><th>Beispiele (Größe laut Quelle)</th></tr></thead><tbody>${Object.keys(HOOKS).map(Number).sort((a, b) => a - b).map(s => `<tr><td>#${s}</td><td>${HOOKS[s][0]}</td><td>${esc(HOOKS[s][1])}</td></tr>`).join("")}</tbody>`;
 $("#tips").innerHTML = [
   ["Wasser lesen", "Beobachte 10 Minuten, bevor du auswirfst: Gibt es Ringe (Steiger), Schwärme über dem Wasser, Insekten auf Steinen oder Spinnweben? Das sagt dir Ordnung und Stadium."],
   ["Stadium bestimmen", "Steiger im Film = Emerger/Dun; flatternde Insekten und Spritzer = Köcherfliege; Spinnerfall am Abend = Spent-Muster. Ohne Anzeichen: Nymphe am Grund."],

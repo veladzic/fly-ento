@@ -2212,7 +2212,7 @@
          "en": "Run"
         },
         "text": {
-         "de": "Mitteltief, gleichmäßige Strömung zwischen Riffle und Pool. Gut für Nymphen und Trockenliegen, Fische gleichmäßig verteilt.",
+         "de": "Mitteltief, gleichmäßige Strömung zwischen Riffle und Pool. Gut für Nymphen und Trockenfliegen, Fische gleichmäßig verteilt.",
          "en": "Medium depth, even current between riffle and pool. Good for nymphs and dry flies, fish spread evenly."
         }
        },
@@ -2288,7 +2288,7 @@
          "en": "Principle"
         },
         "text": {
-         "de": "Je höher die X-Zahl, desto dünner. Faustformel: Hakengröße ÷ 4 = X-Zahl. #16 → 4X, #20 → 5X, #24 → 6X.",
+         "de": "Je höher die X-Zahl, desto dünner: 0X = 0,011″ (0,28 mm), je X 0,001″ dünner. Faustregel nach Orvis: Hakengröße ÷ 3 = X (#16 → 5X, #12 → 4X); der Vorfach-Rechner nutzt diese Regel. Andere rechnen ÷ 4 (#16 → 4X) und fischen damit etwas dicker.",
          "en": "Higher X number = thinner tippet. Rule of thumb: hook size ÷ 4 = X. #16 → 4X, #20 → 5X, #24 → 6X."
         }
        },
@@ -2298,7 +2298,7 @@
          "en": "0X–3X"
         },
         "text": {
-         "de": "Grob (0,28–0,20 mm, 15–8 lb). Für große Streamer, Lachs, Pike. Widerstandsfähig, aber sichtbar.",
+         "de": "Grob (0,28–0,20 mm, 15,5–8,5 lb laut Orvis). Für große Streamer, Lachs, Pike. Widerstandsfähig, aber sichtbar.",
          "en": "Coarse (0.28–0.20 mm, 15–8 lb). For large streamers, salmon, pike. Robust but visible."
         }
        },
@@ -2308,7 +2308,7 @@
          "en": "4X–5X"
         },
         "text": {
-         "de": "Universal (0,17–0,15 mm, 6–4,5 lb). Standard für Nymphen und Trockenfliegen in mittleren Größen #12–18.",
+         "de": "Universal (0,18–0,15 mm, 6–4,75 lb laut Orvis). Standard für Nymphen und Trockenfliegen in mittleren Größen #12–18.",
          "en": "Universal (0.17–0.15 mm, 6–4.5 lb). Standard for nymphs and dry flies in mid-sizes #12–18."
         }
        },
@@ -2318,7 +2318,7 @@
          "en": "6X–7X"
         },
         "text": {
-         "de": "Fein (0,13–0,10 mm, 3–1,1 lb). Für Midges, Trico, selektive Fische in klarem Wasser. Vorsicht bei Drill!",
+         "de": "Fein (0,13–0,10 mm, 3,5–2,5 lb laut Orvis). Für Midges, Trico, selektive Fische in klarem Wasser. Vorsicht bei Drill!",
          "en": "Fine (0.13–0.10 mm, 3–1.1 lb). For midges, Trico, selective fish in clear water. Careful in the fight!"
         }
        }
@@ -2346,7 +2346,7 @@
          "en": "Nylon (monofilament)"
         },
         "text": {
-         "de": "Geringere Dichte (schwimmt), weicher, elastischer. Besser für Trockenfliegenfischen — bleibt im Oberflächenfilm.",
+         "de": "Leichter als Fluorocarbon und sinkt langsamer, weicher und geschmeidiger. Harvey und Troutbitten nehmen für die dünnen Teile des Trockenfliegen-Vorfachs weiches Nylon.",
          "en": "Lower density (floats), softer, more elastic. Better for dry fly fishing — stays in the surface film."
         }
        },
@@ -2356,7 +2356,7 @@
          "en": "When to use which?"
         },
         "text": {
-         "de": "Nymphen/Streamer → Fluoro. Trockenliegen → Nylon. Parachute-Post sichtbar → Fluoro egal. Budget knapp → Nylon überall akzeptabel.",
+         "de": "Nymphen/Streamer → Fluorocarbon. Trockenfliegen → weiches Nylon. Budget knapp → Nylon geht überall.",
          "en": "Nymphs/streamers → fluoro. Dry flies → nylon. Parachute post visible → fluoro irrelevant. Tight budget → nylon acceptable everywhere."
         }
        }
@@ -2374,7 +2374,7 @@
          "en": "60-20-20 rule"
         },
         "text": {
-         "de": "60% dickes Butt-Stück (Energie-Transfer), 20% Übergangssektionen (graduell dünner), 20% Tippet. Ergibt sauberen Turnover.",
+         "de": "Nach Charles Ritz: 60 % Basis, 20 % Mittelteil, der schnell dünner wird, 20 % Tippet (Fly Fisherman, 2016). Das sind nur Anteile, keine fertige Formel. Beim Blutknoten sollen zwei Stücke nicht mehr als 0,002″ (0,05 mm) auseinanderliegen (Orvis). Fertige Formeln (Harvey, Troutbitten) stehen im Vorfach-Rechner.",
          "en": "60% thick butt section (energy transfer), 20% transition sections (gradually thinner), 20% tippet. Creates clean turnover."
         }
        },
@@ -2394,7 +2394,7 @@
          "en": "Tippet length"
         },
         "text": {
-         "de": "Trockenfliegen: 45–75 cm. Nymphen: 30–50 cm. Euro Nymphing: Kein klassisches Vorfach — sehr langes Vorfach-System.",
+         "de": "Trockenfliege: Harvey 56–76 cm, Troutbitten 51–122 cm. Nymphe am Indikator: 61–122 cm 4X/5X unter dem 3X-Indikator-Stück (Troutbitten). Euronymphe: Tippet füllt bis 2 × Rutenlänge auf (Egan, Olsen).",
          "en": "Dry flies: 45–75 cm. Nymphs: 30–50 cm. Euro nymphing: no classic leader — very long leader system."
         }
        }
@@ -2422,7 +2422,7 @@
          "en": "Dead drift"
         },
         "text": {
-         "de": "Fliege driftet mit exakt der Strömungsgeschwindigkeit — keine künstliche Bewegung. Standard für Nymphen und Trockenliegen. Drag vermeiden.",
+         "de": "Fliege driftet mit exakt der Strömungsgeschwindigkeit — keine künstliche Bewegung. Standard für Nymphen und Trockenfliegen. Drag vermeiden.",
          "en": "Fly drifts at exactly the current speed — no artificial movement. Standard for nymphs and dry flies. Avoid drag."
         }
        },
@@ -2546,7 +2546,7 @@
          "en": "Contact nymphing"
         },
         "text": {
-         "de": "Kein Schnurdurchhang auf dem Wasser — Schnur straff von Rutenspitze zur Nymphe. Jede kleinste Bewegung der Nymphe ist sofort spürbar.",
+         "de": "Vorfach möglichst gerade von der Rutenspitze zur Fliege, keine Fliegenschnur auf dem Wasser. Durchhang ist Schlaffschnur und kostet Bisserkennung (George Daniel). Bei leichten Rigs mit dünnem Vorfach sieht man die Bisse meist am Sighter, statt sie zu fühlen.",
          "en": "No line sag on the water — line taut from rod tip to nymph. Every tiniest nymph movement is immediately detectable."
         }
        },
@@ -2556,7 +2556,7 @@
          "en": "Sighter"
         },
         "text": {
-         "de": "40–60 cm leuchtend orange/gelb/zweifarbiges Monofilament im Vorfach. Jedes Zucken, Stoppen oder Vorwärtsschiessen = Biss.",
+         "de": "Farbiges Monofil im Vorfach, das den Kontakt zeigt. Bei Egan ein kurzes Stück am Ende des 4X-Vorfachs, bei Olsen ist das ganze 4,6-m-Vorfach Sighter. Zucken, Stoppen oder Seitwärtsbewegung kann ein Biss sein, aber auch Grundkontakt.",
          "en": "40–60 cm brightly orange/yellow/bi-colour monofilament in the leader. Any twitch, stop or surge forward = take."
         }
        },
@@ -2566,7 +2566,7 @@
          "en": "Leader system"
         },
         "text": {
-         "de": "Typisch: dünne Fliegenschnur oder Level Line + 5–7 m Mono-Vorfach + Sighter + Tippet. Keine Schnur auf dem Wasser.",
+         "de": "Heute (Egan, Olsen 2024–2025): Euro-Line ohne Schlaufe → 4,3–4,6 m gleich dickes Mikro-Vorfach 4X mit Sighter → Tippetring → Tippet; gesamt etwa 2 × Rutenlänge. Keine Schnur auf dem Wasser.",
          "en": "Typical: thin fly line or level line + 5–7 m mono leader + sighter + tippet. No fly line on the water."
         }
        }
@@ -2584,7 +2584,7 @@
          "en": "Jig nymph"
         },
         "text": {
-         "de": "60°-Jig-Haken: Hakenpunkt zeigt nach oben — bis 80% weniger Grundhänger. Standard im modernen Euro Nymphing.",
+         "de": "Jig-Haken mit nach oben abgewinkeltem Öhr, je nach Modell 60° bis 90° (Fly Fisherman, 2025). Mit Tungstenperle läuft die Fliege meist mit der Spitze nach oben und hängt dadurch seltener am Grund; hängerfrei ist sie aber nicht (Firehole). Kam aus dem internationalen Wettkampffischen und ist heute weit verbreitet.",
          "en": "60° jig hook: hook point rides up — up to 80% fewer snags. Standard in modern Euro nymphing."
         }
        },
@@ -2594,17 +2594,17 @@
          "en": "Perdigon"
         },
         "text": {
-         "de": "UV-Lackkörper, ultraschlank, tungsten bead — sinkt extrem schnell. Für reißende, tiefe Gewässer. Spanische Entwicklung.",
+         "de": "Sehr schlanke, glatte Nymphe mit dünnem UV-Harz-Überzug, meist mit Tungstenperle; sinkt dadurch schnell. Stark, wo Forellen in schnellem Wasser kleine Fliegen nehmen. Entwickelt vom spanischen Wettkampfteam, populär gemacht von den Franzosen; die ersten wurden auf normale Wettkampfhaken gebunden (Fly Fisherman, 2023). „Perdigón“ heißt spanisch Schrotkugel.",
          "en": "UV lacquer body, ultra-slim, tungsten bead — sinks extremely fast. For fast, deep water. Spanish development."
         }
        },
        {
         "term": {
-         "de": "Tungsten Bead",
+         "de": "Tungsten-Perle",
          "en": "Tungsten bead"
         },
         "text": {
-         "de": "Dichte 19,3 g/cm³ (Gold: 19,3). Sinkt 3× schneller als Messing. Standard für tiefes, schnelles Wasser.",
+         "de": "Reines Wolfram hat 19,25 g/cm³, fast so viel wie Gold. Bindeperlen sind aber Wolfram-Schwermetall mit etwas Nickel und Eisen, damit sie nicht spröde sind: je nach Sorte 17–18,5 g/cm³ (Firehole, 2026). Messing hat etwa 8,4 g/cm³, eine gleich große Tungstenperle wiegt also gut das Doppelte. Wie viel schneller die Fliege sinkt, hängt von Perle, Fliege und Tippet ab; Händlertests reichen von etwa 1,2× bis über 3×.",
          "en": "Density 19.3 g/cm³ (same as gold). Sinks 3× faster than brass. Standard for deep, fast water."
         }
        }
@@ -2622,7 +2622,7 @@
          "en": "Czech nymphing"
         },
         "text": {
-         "de": "Kurze Würfe, 2–3 schwere Nymphen, direktes Durchleiten durch tiefe Furchen. Entwickelt von tschechischen Weltmeistern in den 1980ern.",
+         "de": "Fischen auf kurze Distanz, kaum mehr als eine Rutenlänge, fast unter der Rutenspitze; 2–3 unterschiedlich schwere Nymphen, Vorfach höchstens rutenlang. Die Methode stammt aus Polen: Tschechische Wettkampfangler lernten sie 1984 bei einem internationalen Wettkampf dort kennen und entwickelten sie weiter (Global FlyFisher). Slavoj Svoboda wurde 1986 Einzelweltmeister.",
          "en": "Short casts, 2–3 heavy nymphs, direct leading through deep channels. Developed by Czech world champions in the 1980s."
         }
        },
@@ -2632,18 +2632,26 @@
          "en": "French nymphing"
         },
         "text": {
-         "de": "Lange dünne Vorfächer (7–10 m), leichte Fliegen, für mittlere Tiefen und Distanz. Entwickelt von französischen Wettkampf-Anglern.",
+         "de": "Sehr lange, dünne Vorfächer (je nach Quelle etwa 5,5–9 m) mit kleineren, leichten Nymphen, für klares, eher flaches Wasser und scheue Fische auf Distanz. Im FIPS-Wettkampf ist das Vorfach seit 2012 auf 2 × Rutenlänge begrenzt. Das lange Vorfach wird Piam (Jura, Mitte der 1980er) zugeschrieben.",
          "en": "Long fine leaders (7–10 m), lighter flies, for medium depths and distance. Developed by French competition anglers."
         }
        },
        {
         "term": {
-         "de": "Lift & Drop",
+         "de": "Anheben am Driftende",
          "en": "Lift & drop"
         },
         "text": {
-         "de": "Nymphe durch Heben der Rute am Ende des Drifts nach oben ziehen — imitiert aufsteigende Nymphe. Biss oft genau beim Absenken.",
+         "de": "Am Ende der Drift die Nymphe vom Grund aufsteigen lassen wie eine schlüpfende Larve; Bisse kommen oft während des Aufsteigens (Hatch Magazine; ebenso beim Czech Nymphing beschrieben).",
          "en": "Pull nymph upward at drift's end by raising the rod — imitates ascending nymph. Take often comes right on the drop."
+        }
+       },
+       {
+        "term": {
+         "de": "Jiggen"
+        },
+        "text": {
+         "de": "Fliege mit dem Unterarm anheben und kontrolliert absinken lassen; Bisse kommen oft beim Absinken, vor allem in tieferem, langsamerem Wasser (George Daniel, Fly Fisherman 2024)."
         }
        }
       ]

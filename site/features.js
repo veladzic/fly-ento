@@ -268,9 +268,9 @@ const setSeg = (id, v) => { const inp = document.getElementById(id); inp.value =
       }
       notes.push("Das Vorfach soll in S-Kurven landen, damit die Fliege dragfrei treibt. Dafür den Vorwärtswurf hart stoppen und die Rutenspitze danach Richtung Wasser sinken lassen (Troutbitten).");
       notes.push(`Tippet nach der Orvis-Regel: Hakengröße ÷ 3 = X (#${o.hook} → ${xRule}X). Eine Stufe dicker bei voluminösen Schaumstoff-Fliegen, damit sich das Vorfach nicht verdreht; feiner bei sehr klarem oder langsamem Wasser (Orvis).`);
-      notes.push("Die 60/20/20-Regel (Charles Ritz zugeschrieben) gibt nur Anteile vor: 60 % Basis, 20 % Verjüngung, 20 % Tippet. Die Verjüngung braucht mehrere Stufen; beim Blutknoten sollen zwei Stücke nicht mehr als 0,002″ (0,05 mm) auseinanderliegen (Orvis).");
-      notes.push("Bei scheuen Fischen in flachem, sehr klarem Wasser länger fischen: Orvis nennt 3,7 m (12 ft), für extrem scheue Forellen 4,6 m (15 ft).");
-      notes.push("Ein Fliegenwechsel kostet etwa 10 cm Tippet; nach 5–6 Wechseln neues Tippet anknoten (Fly Fisherman, 2016).");
+      notes.push("Die 60/20/20-Formel stammt von Charles Ritz: 60 % Basis, 20 % Mittelteil, der schnell dünner wird, 20 % Tippet (Fly Fisherman, 2016). Das sind nur Anteile; der Mittelteil braucht mehrere Stufen, denn der Blutknoten ist nur für Stücke gedacht, die höchstens 0,002″ (0,05 mm) auseinanderliegen (Orvis).");
+      notes.push("Länger fischen, wenn das Wasser flach, niedrig oder sehr klar ist: Orvis nennt dafür 3,7 m (12 ft), für scheue Forellen in extrem klarem Wasser 4,6 m (15 ft).");
+      notes.push("Jeder Fliegenwechsel kostet etwa 10 cm (4″) Tippet; nach 5–6 Wechseln ist das Tippet aufgebraucht und wird mit Chirurgen- oder Blutknoten neu angesetzt (Fly Fisherman, 2016).");
       if (o.mat === "fc") notes.push("Beide Formeln nehmen für die dünnen Teile weiches Nylon. Fluorocarbon ist dichter und sinkt schneller.");
       return {parts, flies: 1, total: parts.reduce((s, p) => s + p.len, 0), tip: dT, tipLen: tl, notes, title: o.dry === "tb" ? "Trockenfliege · Troutbitten" : "Trockenfliege · Harvey Original", src: src.concat([SRC.orvisTip, SRC.orvisBlood, SRC.orvisLen, SRC.kesel])};
     }
