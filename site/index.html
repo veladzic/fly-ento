@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1E5F74">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=84">
+<link rel="stylesheet" href="style.css?v=96">
 </head>
 <body>
 <a class="skip" href="#main">Zum Inhalt</a>
@@ -209,13 +209,15 @@
         <input type="range" id="tcHook" min="4" max="26" step="2" value="14" aria-label="Hakengröße"><div class="hookvis" id="hookVis" aria-label="Größen"></div></div>
       <div class="fld"><span class="fl">Vorfach-Typ</span>
         <div class="seg" data-input="leaderType"><button type="button" data-v="dry" class="on">Trockenfliege</button><button type="button" data-v="ind">Indikator</button><button type="button" data-v="euro">Euronymphe</button></div><input type="hidden" id="leaderType" value="dry"></div>
-      <div class="fld hidden" id="fldEuro"><span class="fl">Mikro-Vorfach (4X)</span>
-        <div class="seg" data-input="euroKind"><button type="button" data-v="micro" class="on">Egan · Basis + Sighter</button><button type="button" data-v="sighter">Olsen · nur Sighter</button></div><input type="hidden" id="euroKind" value="micro"></div>
-      <div class="fld hidden" id="fldRod"><span class="fl">Rutenlänge</span>
-        <div class="seg" data-input="rodLen"><button type="button" data-v="10" class="on">10 ft</button><button type="button" data-v="10.5">10′6″</button><button type="button" data-v="11">11 ft</button></div><input type="hidden" id="rodLen" value="10"></div>
-      <div class="fld" id="fldDry"><span class="fl">Formel</span>
-        <div class="seg" data-input="dryKind"><button type="button" data-v="harvey" class="on">Harvey Original</button><button type="button" data-v="tb">Troutbitten</button></div><input type="hidden" id="dryKind" value="harvey"></div>
-      <div class="fld" id="fldLen"><span class="fl">Tippet-Länge <b id="tcLenV">70 cm</b></span><input type="range" id="tcLen" min="0.5" max="1.2" step="0.05" value="0.7" aria-label="Tippet-Länge"></div>
+      <div class="fld hidden" id="fldEuro"><span class="fl">Vorfach-Art</span>
+        <div class="seg" data-input="euroKind"><button type="button" data-v="micro" class="on">Micro</button><button type="button" data-v="long">Long Line</button></div><input type="hidden" id="euroKind" value="micro"></div>
+      <div class="fld" id="fldRod"><span class="fl">Rutenlänge <b id="rodLenV">9 ft · 2,74 m</b></span><input type="range" id="rodLen" min="6" max="11" step="0.5" value="9" aria-label="Rutenlänge in Fuß"></div>
+      <div class="fld" id="fldWt"><span class="fl">Schnurklasse</span>
+        <div class="seg" data-input="rodWt"><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button><button type="button" data-v="4">4</button><button type="button" data-v="5" class="on">5</button><button type="button" data-v="6">6</button><button type="button" data-v="7">7</button><button type="button" data-v="8">8</button></div><input type="hidden" id="rodWt" value="5"></div>
+      <div class="fld" id="fldDry"><span class="fl">Vorfach</span>
+        <div class="seg" data-input="dryKind"><button type="button" data-v="min" class="on">Minimal</button><button type="button" data-v="all">Allround</button></div><input type="hidden" id="dryKind" value="min"></div>
+      <div class="fld" id="fldLen"><span class="fl">Vorfachlänge</span>
+        <div class="seg" data-input="lenMode"><button type="button" data-v="rod" class="on">Wie Rute</button><button type="button" data-v="long">Lang</button></div><input type="hidden" id="lenMode" value="rod"></div>
       <div class="fld hidden" id="fldDepth"><span class="fl">Wassertiefe <b id="tcDepthV">0,8 m</b></span><input type="range" id="tcDepth" min="0.2" max="3" step="0.1" value="0.8" aria-label="Wassertiefe"></div>
       <div class="fld hidden" id="fldFlies"><span class="fl">Anzahl Fliegen</span>
         <div class="seg" data-input="tcFlies"><button type="button" data-v="1" class="on">1</button><button type="button" data-v="2">2</button><button type="button" data-v="3">3</button></div><input type="hidden" id="tcFlies" value="1"></div>
@@ -272,19 +274,19 @@
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Bildansicht"><img alt=""><p></p></div>
 
-<script src="data.js?v=84"></script>
-<script src="data_extra.js?v=84"></script>
-<script src="subphotos.js?v=84"></script>
-<script src="mapdata.js?v=84"></script>
-<script src="app.js?v=84"></script>
-<script src="features.js?v=84"></script>
-<script src="deep.js?v=84"></script>
-<script src="wissen.js?v=84"></script>
-<script src="neu.js?v=84"></script>
-<script src="wiki-data.js?v=84"></script>
-<script src="wiki.js?v=84"></script>
-<script src="builder-data.js?v=84"></script>
-<script src="builder2d.js?v=84"></script>
-<script src="builder.js?v=84"></script>
+<script src="data.js?v=96"></script>
+<script src="data_extra.js?v=96"></script>
+<script src="subphotos.js?v=96"></script>
+<script src="mapdata.js?v=96"></script>
+<script src="app.js?v=96"></script>
+<script src="features.js?v=96"></script>
+<script src="deep.js?v=96"></script>
+<script src="wissen.js?v=96"></script>
+<script src="neu.js?v=96"></script>
+<script src="wiki-data.js?v=96"></script>
+<script src="wiki.js?v=96"></script>
+<script src="builder-data.js?v=96"></script>
+<script src="builder2d.js?v=96"></script>
+<script src="builder.js?v=96"></script>
 </body>
 </html>

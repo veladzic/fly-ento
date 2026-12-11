@@ -2354,7 +2354,7 @@
          "en": "Nylon (monofilament)"
         },
         "text": {
-         "de": "Leichter als Fluorocarbon und sinkt langsamer, weicher und geschmeidiger. Harvey und Troutbitten nehmen für die dünnen Teile des Trockenfliegen-Vorfachs weiches Nylon.",
+         "de": "Leichter als Fluorocarbon und sinkt langsamer, weicher und geschmeidiger. Die Trockenfliegen-Formeln im Vorfach-Rechner sind aus normalem Monofil (Nylon).",
          "en": "Lower density (floats), softer, more elastic. Better for dry fly fishing — stays in the surface film."
         }
        },
@@ -2382,7 +2382,7 @@
          "en": "60-20-20 rule"
         },
         "text": {
-         "de": "Nach Charles Ritz: 60 % Basis, 20 % Mittelteil, der schnell dünner wird, 20 % Tippet (Fly Fisherman, 2016). Das sind nur Anteile, keine fertige Formel. Beim Blutknoten sollen zwei Stücke nicht mehr als 0,002″ (0,05 mm) auseinanderliegen (Orvis). Fertige Formeln (Harvey, Troutbitten) stehen im Vorfach-Rechner.",
+         "de": "Nach Charles Ritz: 60 % Basis, 20 % Mittelteil, der schnell dünner wird, 20 % Tippet (Fly Fisherman, 2016). Das sind nur Anteile, keine fertige Formel. Beim Blutknoten sollen zwei Stücke nicht mehr als 0,002″ (0,05 mm) auseinanderliegen (Orvis); bei größeren Sprüngen den Chirurgenknoten nehmen, er verbindet auch sehr unterschiedliche Durchmesser. Fertige Formeln mit höchstens vier Knoten stehen im Vorfach-Rechner.",
          "en": "60% thick butt section (energy transfer), 20% transition sections (gradually thinner), 20% tippet. Creates clean turnover."
         }
        },
@@ -2402,8 +2402,8 @@
          "en": "Tippet length"
         },
         "text": {
-         "de": "Trockenfliege: Harvey 56–76 cm, Troutbitten 51–122 cm. Nymphe am Indikator: 61–122 cm 4X/5X unter dem 3X-Indikator-Stück (Troutbitten). Euronymphe: Tippet füllt bis 2 × Rutenlänge auf (Egan, Olsen).",
-         "en": "Dry flies: 45–75 cm. Nymphs: 30–50 cm. Euro nymphing: no classic leader — very long leader system."
+         "de": "Trockenfliege: Minimal-Formel 109–163 cm bei 3X–5X, 25–36 cm bei 6X–7X; Allround-Formel 36–61 cm, je nach Vorfachlänge. Indikator: 53–61 cm 5X Fluorocarbon. Euronymphe Micro: etwa 90 cm zur einzelnen Fliege; Long Line: 1,7 m (5½ ft) bis zur ersten Fliege, dann 56–61 cm zwischen den Fliegen.",
+         "en": "Dry fly: minimal formula 109–163 cm at 3X–5X, 25–36 cm at 6X–7X; all-round formula 36–61 cm, depending on leader length. Indicator: 53–61 cm 5X fluorocarbon. Euro micro: about 90 cm to a single fly; long line: 1.7 m (5½ ft) to the first fly, then 56–61 cm between flies."
         }
        }
       ]
@@ -2564,8 +2564,8 @@
          "en": "Sighter"
         },
         "text": {
-         "de": "Farbiges Monofil im Vorfach, das den Kontakt zeigt. Bei Egan ein kurzes Stück am Ende des 4X-Vorfachs, bei Olsen ist das ganze 4,6-m-Vorfach Sighter. Zucken, Stoppen oder Seitwärtsbewegung kann ein Biss sein, aber auch Grundkontakt.",
-         "en": "40–60 cm brightly orange/yellow/bi-colour monofilament in the leader. Any twitch, stop or surge forward = take."
+         "de": "Farbiges Monofil im Vorfach, das den Kontakt zeigt. Beim Long-Line-Vorfach ein eigenes zweifarbiges Stück über dem Tippetring (um 0,23 mm), beim Micro-Vorfach ist das ganze dünne Hi-Viz-Stück der Sighter. Zucken, Stoppen oder Seitwärtsbewegung kann ein Biss sein, aber auch Grundkontakt.",
+         "en": "Coloured mono in the leader that shows contact. On the long-line leader a separate two-colour piece above the tippet ring (about 0.23 mm); on the micro leader the whole thin hi-viz piece is the sighter. A twitch, stop or sideways move can be a take, but also bottom contact."
         }
        },
        {
@@ -2574,8 +2574,8 @@
          "en": "Leader system"
         },
         "text": {
-         "de": "Heute (Egan, Olsen 2024–2025): Euro-Line ohne Schlaufe → 4,3–4,6 m gleich dickes Mikro-Vorfach 4X mit Sighter → Tippetring → Tippet; gesamt etwa 2 × Rutenlänge. Keine Schnur auf dem Wasser.",
-         "en": "Typical: thin fly line or level line + 5–7 m mono leader + sighter + tippet. No fly line on the water."
+         "de": "Zwei Arten: Micro ist ein gleich dickes Hi-Viz-Stück um 0,14 mm, zugleich Sighter, direkt an 6X–8X-Tippet, für kleine Nymphen nah unter der Rutenspitze. Long Line ist Hi-Viz 0,31 mm → Maxima 0,25 mm → Sighter 0,23 mm → Tippetring, für zwei bis drei Fliegen auf Distanz bis etwa 35 ft. Ein gleich dickes 4X-Vorfach gilt als Allround-Micro. Keine Schnur auf dem Wasser.",
+         "en": "Two types: micro is a level hi-viz piece of about 0.14 mm that is also the sighter, straight to 6X–8X tippet, for small nymphs close under the rod tip. Long line is hi-viz 0.31 mm → Maxima 0.25 mm → sighter 0.23 mm → tippet ring, for two to three flies at distance up to about 35 ft. A level 4X leader counts as an all-round micro. No fly line on the water."
         }
        }
       ]

@@ -1,7 +1,7 @@
 "use strict";
 /* Offline-Modus: Grundseite beim Installieren speichern, Fotos beim Ansehen. */
-const VERSION = "flyento-v84";
-const CORE = ["./", "index.html", "style.css?v=84", "data.js?v=84", "data_extra.js?v=84", "subphotos.js?v=84", "mapdata.js?v=84", "app.js?v=84", "features.js?v=84", "deep.js?v=84", "wissen.js?v=84", "neu.js?v=84", "manifest.webmanifest", "icon-192.png", "builder-data.js?v=84", "builder2d.js?v=84", "wiki-data.js?v=84", "wiki.js?v=84", "builder.js?v=84", "builder3d.js?v=84", "lib/three.min.js?v=84", "lib/OrbitControls.js?v=84"];
+const VERSION = "flyento-v96";
+const CORE = ["./", "index.html", "style.css?v=96", "data.js?v=96", "data_extra.js?v=96", "subphotos.js?v=96", "mapdata.js?v=96", "app.js?v=96", "features.js?v=96", "deep.js?v=96", "wissen.js?v=96", "neu.js?v=96", "manifest.webmanifest", "icon-192.png", "builder-data.js?v=96", "builder2d.js?v=96", "wiki-data.js?v=96", "wiki.js?v=96", "builder.js?v=96", "builder3d.js?v=96", "lib/three.min.js?v=96", "lib/OrbitControls.js?v=96"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => Promise.all(CORE.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));

@@ -404,7 +404,7 @@ abbr{text-decoration:underline dotted;cursor:help}
 .card-s h4{margin:0;font-size:12.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}.card-s p{margin:0;font-size:14.5px}
 .fold{background:#fff;border:1px solid var(--border);border-radius:14px;padding:4px 18px;margin-top:16px}
 .fold summary{cursor:pointer;font-weight:700;padding:12px 0}.fold[open]{padding-bottom:14px}
-.leader{width:100%;max-width:640px;height:auto;display:block;background:#fff;border:1px solid var(--border);border-radius:14px;padding:6px;color:var(--ink)}
+.leader{width:100%;max-width:none;height:auto;display:block;background:#fff;border:1px solid var(--border);border-radius:14px;padding:6px;color:var(--ink)}
 .leader .lt{font:700 11.5px 'Inter Tight',sans-serif;fill:var(--ink)}.leader .lt2{font:11px 'IBM Plex Mono',monospace;fill:var(--muted)}
 .hookvis{display:flex;gap:2px;align-items:flex-end;flex-wrap:wrap;min-height:46px}
 .hookvis .hk{display:flex;flex-direction:column;align-items:center;font-size:10.5px;color:var(--muted);cursor:pointer;padding:2px 3px;border-radius:6px}
@@ -694,6 +694,7 @@ button.bcard:hover{border-color:var(--water);box-shadow:var(--shadow)}
 .bsmat{margin:0 0 8px;padding-left:18px;font-size:14px;color:var(--soft)}
 .btn.pri2{background:var(--water);color:#fff;border-color:var(--water)}
 .btn:disabled{opacity:.45;cursor:default}
+.seg button:disabled{opacity:.4;cursor:not-allowed}
 .bstepslist{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
 .bstepslist button{width:100%;text-align:left;border:1px solid var(--border);background:#fff;border-radius:10px;padding:9px 10px;font:inherit;font-size:14px;cursor:pointer}
 .bstepslist button.on{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -798,6 +799,11 @@ details.gl>summary::after{content:"▾";color:var(--soft);margin-left:4px}
 details.gl[open]>summary::after{content:"▴"}
 details.gl>summary .chip{margin-left:auto}
 details.gl>p{margin:0;padding:0 14px 14px;color:var(--soft);line-height:1.5}
+/* Vorfach-Hinweise nach Thema */
+#tcOut details.lnotes{margin:14px 0 8px}
+.lnotes-in{padding:0 14px 14px}
+.lnotes-in h5{margin:14px 0 6px;font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.lnotes-in h5:first-child{margin-top:4px}
 /* Baukasten mobil: Vorschau bleibt beim Bearbeiten der Teile oben sichtbar */
 @media (max-width:700px){
   .bleft{display:contents}
