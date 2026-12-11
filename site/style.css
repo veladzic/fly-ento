@@ -212,8 +212,8 @@ table.cmp{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
 .sf:hover{border-color:var(--water)}
 .sf img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;display:block}
 .sf div{padding:8px 10px 10px;font-size:13px}.sf b{display:block;font-size:14px}
-.foot{font-size:13.5px;color:var(--muted);max-width:900px}
 .site-foot{text-align:center;padding:24px;color:var(--muted);font-size:13px}
+.site-foot .credit{font-size:11.5px;margin:4px 0 0;opacity:.8}
 
 /* Dialog */
 .dlg{position:fixed;inset:0;z-index:50;background:rgba(12,18,14,.7);display:flex;align-items:flex-start;justify-content:center;padding:4vh 14px;overflow:auto}
@@ -331,9 +331,6 @@ abbr{text-decoration:underline dotted;cursor:help}
 .hcard{background:#fff;border:1px solid var(--border);border-top:5px solid var(--water);border-radius:16px;padding:18px 20px}
 .hcard.ins{border-top-color:var(--land)}.hcard.tie{border-top-color:var(--other)}
 .hcard h2{margin:0 0 4px;font-size:21px}.hcard p{margin:0 0 12px;color:var(--soft);font-size:14.5px}
-.site-foot details{max-width:900px;margin:0 auto 10px;text-align:left}
-.site-foot summary{cursor:pointer;font-weight:600;text-align:center}
-.site-foot .foot{margin:8px 0 0}
 .tabs button[aria-selected=true]{background:#EEF1EC;color:var(--ink)}
 @media (max-width:640px){.tabs{width:100%;justify-content:space-between}.tabs button{flex:1;padding:9px 6px;font-size:13.5px}.subnav{padding-left:14px;padding-right:14px}.hero{padding-top:28px}}
 
@@ -924,3 +921,32 @@ details.gl>p{margin:0;padding:0 14px 14px;color:var(--soft);line-height:1.5}
 .lang button[aria-pressed=true]{background:#EEF1EC;color:var(--ink)}
 .lang-foot{margin:6px 0 10px}.lang-foot .linkbtn[aria-pressed=true]{font-weight:700;text-decoration:none;color:var(--ink)}
 @media (max-width:700px){.lang{margin-left:auto}}
+/* Knoten */
+.knot-cats{margin:0 0 14px}
+.knot-grid{align-items:start}
+.knot{scroll-margin-top:130px}
+.knot summary{display:block;cursor:pointer;list-style:none;position:relative;padding:12px 40px 12px 16px}
+.knot summary::-webkit-details-marker{display:none}
+.knot summary::after{content:"+";position:absolute;right:16px;top:14px;font:600 20px/1 'IBM Plex Mono',monospace;color:var(--muted)}
+.knot[open] summary::after{content:"\2212"}
+.knot summary h3{margin:0 0 2px;font-size:19px}
+.knot summary .mono{font-size:12.5px;color:var(--muted)}
+.knot summary p{margin:6px 0 0;font-size:14px;color:var(--soft)}
+.knot .src{margin:12px 0 0}
+.knot-go{margin:2px 0 10px}
+/* Knoten-Zeichnungen */
+.kfig{margin:6px 0 4px;background:#fff;border:1px solid var(--border);border-radius:12px;padding:8px 8px 6px}
+.kfig svg{display:block;width:100%;height:auto}
+.kl{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:3.2}
+.kl-a{stroke:#24414B}.kl-b{stroke:#A8742E}.kl-f{stroke:#D9A21B;stroke-width:5}.kl-d{stroke:#24414B;stroke-width:7}.kl-di{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.kl-h{stroke:#8A948E;stroke-width:4.2}.kl-t{stroke:#C9D2CD;stroke-width:12;opacity:.85}.kl-x{stroke:#E07B39;stroke-width:2;stroke-dasharray:5 4}
+.kl.kbk{opacity:.45}.kh-d{stroke-width:13}
+.kl.cur{stroke:#E07B39}
+.kh{fill:none;stroke:#fff;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.kdrop path{fill:#9CC7D6}
+.kctl{display:flex;align-items:center;gap:6px;margin-top:4px}
+.kctl .kpos{flex:1;text-align:center;font:600 13px 'IBM Plex Mono',monospace;color:var(--muted)}
+.kbtn{min-width:40px;min-height:36px;border:1px solid var(--border);border-radius:9px;background:#fff;font-weight:700;cursor:pointer}
+.kbtn.kplay{padding:0 12px;min-width:auto}
+.ksteps li{cursor:pointer;border-radius:6px;padding:1px 4px;margin-left:-4px}
+.ksteps li.on{background:#FCEBDD;color:var(--ink)}

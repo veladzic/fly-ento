@@ -15,7 +15,7 @@
     haken: [["tip", T("Vorfach & Haken", "Leader & hook")], ["builder", T("Hakentypen im Baukasten", "Hook types in the fly builder")]],
     material: [["builder", T("Materialien im Baukasten ausprobieren", "Try materials in the fly builder")]],
     technik: [["rec", T("Binderezepte", "Tying recipes")], ["builder", T("Bindeanleitung im Baukasten", "Tying steps in the fly builder")]],
-    fischen: [["tech", T("Technik nach Stadium", "Technique by stage")], ["read", T("Gewässer lesen", "Reading the water")], ["cond", T("Bedingungen & Tipps", "Conditions & tips")]]
+    fischen: [["knot", T("Knoten-Anleitungen", "Knot instructions")], ["tech", T("Technik nach Stadium", "Technique by stage")], ["read", T("Gewässer lesen", "Reading the water")], ["cond", T("Bedingungen & Tipps", "Conditions & tips")]]
   };
   /* Inhalt: WIKI (Deutsch) oder WIKI_EN (Englisch, fehlende Texte dort schon auf Deutsch ergänzt) */
   const W = EN && typeof WIKI_EN !== "undefined" ? WIKI_EN : WIKI;

@@ -19,7 +19,7 @@ function toast(t) {
 /* ========== Navigation ========== */
 const GROUPS = [
   {k: "water", t: T("Am Wasser", "On the water"), short: T("Am Wasser", "On the water"), d: T("Schnelle Antworten beim Fischen: welche Fliege jetzt, wo der Fisch steht, welches Vorfach und wie die Bedingungen sind.", "Quick answers while fishing: which fly to use now, where the fish hold, which leader to rig and what the conditions are like."),
-   tabs: [["now", T("Fliegenwahl", "Fly choice")], ["spot", T("Wasserart", "Water type")], ["tip", T("Vorfach", "Leader")], ["cond", T("Bedingungen", "Conditions")]]},
+   tabs: [["now", T("Fliegenwahl", "Fly choice")], ["spot", T("Wasserart", "Water type")], ["tip", T("Vorfach", "Leader")], ["knot", T("Knoten", "Knots")], ["cond", T("Bedingungen", "Conditions")]]},
   {k: "tie", t: "Wiki", short: "Wiki", d: T("Alles zum Nachschlagen und Binden: Insekten, Bestimmen, Techniken, Saison, Muster und Fliegen bauen.", "Everything to look up and tie: insects, identification, techniques, season, patterns and fly building."),
    tabs: [["whub", T("Übersicht", "Overview")],
           ["tech", T("Techniken", "Techniques"), [["tech", T("Technik nach Stadium", "Technique by stage")], ["read", T("Gewässer lesen", "Reading water")]]],

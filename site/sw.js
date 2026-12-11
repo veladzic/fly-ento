@@ -1,7 +1,7 @@
 "use strict";
 /* Offline-Modus: Grundseite beim Installieren speichern, Fotos beim Ansehen. */
-const VERSION = "flyento-v98";
-const CORE = ["./", "index.html", "style.css?v=98", "i18n.js?v=98", "data.js?v=98", "data_extra.js?v=98", "data-en.js?v=98", "data_extra-en.js?v=98", "subphotos.js?v=98", "mapdata.js?v=98", "app.js?v=98", "features.js?v=98", "deep.js?v=98", "wissen.js?v=98", "neu.js?v=98", "manifest.webmanifest", "icon-192.png", "builder-data.js?v=98", "builder-data-en.js?v=98", "builder2d.js?v=98", "wiki-data.js?v=98", "wiki.js?v=98", "builder.js?v=98", "builder3d.js?v=98", "lib/three.min.js?v=98", "lib/OrbitControls.js?v=98"];
+const VERSION = "flyento-v100";
+const CORE = ["./", "index.html", "style.css?v=100", "i18n.js?v=100", "data.js?v=100", "data_extra.js?v=100", "data-en.js?v=100", "data_extra-en.js?v=100", "subphotos.js?v=100", "mapdata.js?v=100", "app.js?v=100", "features.js?v=100", "deep.js?v=100", "wissen.js?v=100", "neu.js?v=100", "manifest.webmanifest", "icon-192.png", "builder-data.js?v=100", "builder-data-en.js?v=100", "builder2d.js?v=100", "wiki-data.js?v=100", "wiki.js?v=100", "knots-data.js?v=100", "knot-art.js?v=100", "knots.js?v=100", "builder.js?v=100", "builder3d.js?v=100", "lib/three.min.js?v=100", "lib/OrbitControls.js?v=100"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => Promise.all(CORE.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));

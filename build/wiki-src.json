@@ -2680,148 +2680,30 @@
   },
   "nodes": [
    {
-    "id": "ressourcen/guides",
+    "id": "ressourcen/privat",
     "num": "24",
     "label": {
-     "de": "Guides von Ventures Fly",
-     "en": "Ventures Fly guides"
+     "de": "Meine PDFs",
+     "en": "My PDFs"
     },
     "svgId": "",
     "sections": [
      {
       "heading": {
-       "de": "Kostenlose PDF-Guides (Englisch)",
-       "en": "Free PDF guides"
+       "de": "Privater Ordner",
+       "en": "Private folder"
       },
       "rows": [
        {
         "term": {
-         "de": "Year-Round Hatch Chart",
-         "en": "Year-Round Hatch Chart"
+         "de": "Google Drive „flyfishing“",
+         "en": "Google Drive “flyfishing”"
         },
         "text": {
-         "de": "Welche Insekten in welchen Monaten schlüpfen, je kurz beschrieben: von Zuckmücken übers ganze Jahr bis zu Drakes, Yellow Sally und PMD im Frühsommer. Für Forellengewässer, Temperaturen in °F.",
-         "en": "Which insects hatch in which months, each briefly described: from midges all year round to drakes, Yellow Sally and PMD in early summer. For trout water, temperatures in °F."
+         "de": "Deine eigenen Kopien der Guides und Bücher als PDF. Der Ordner ist eingeschränkt und öffnet sich nur nach Anmeldung mit deinem Google-Konto.",
+         "en": "Your own copies of the guides and books as PDF. The folder is restricted and opens only after signing in with your Google account."
         },
-        "url": "https://venturesflyco.com/pages/lm-yr-hatchchart"
-       },
-       {
-        "term": {
-         "de": "Rigs & Knots Pocket Guide",
-         "en": "Rigs & Knots Pocket Guide"
-        },
-        "text": {
-         "de": "Aufbau von der Fliegenschnur bis zur Fliege, drei wichtige Knoten und Montagen: eine oder zwei Trockenfliegen, Dry Dropper, Doppel-Nymphe, Streamer an Schwimm- und Sinkschnur, dazu wie man jede Montage fischt.",
-         "en": "The fly line system, three important knots and rigs: single and double dry fly, dry dropper, double nymph, streamer on floating and sinking line, plus how to fish each rig."
-        },
-        "url": "https://venturesflyco.com/pages/lm-rigsandknots-pg"
-       },
-       {
-        "term": {
-         "de": "Nymphing Pocket Guide",
-         "en": "Nymphing Pocket Guide"
-        },
-        "text": {
-         "de": "Die richtige Nymphe wählen, Ausrüstung, Nymphen-Montagen, Wurf und Präsentation, Fisch und Fresszone finden.",
-         "en": "Picking the right nymph, essential gear, nymph rigs, casting and presentation, finding fish and the strike zone."
-        },
-        "url": "https://venturesflyco.com/pages/lm-nymphing-pg"
-       },
-       {
-        "term": {
-         "de": "Finding Fish eBook",
-         "en": "Finding Fish eBook"
-        },
-        "text": {
-         "de": "Gewässer lesen, mit je einem Kapitel zu Taschenwasser, Riffles, Pools und Runs.",
-         "en": "Reading water, with one chapter each on pocket water, riffles, pools and runs."
-        },
-        "url": "https://venturesflyco.com/pages/lm-findingfish-ebook"
-       },
-       {
-        "term": {
-         "de": "Right Fly eBook",
-         "en": "Right Fly eBook"
-        },
-        "text": {
-         "de": "Die passende Fliege wählen: Grundlagen von Match the Hatch, genau beobachten, Muster für Eintagsfliegen, Köcherfliegen, Zuckmücken, Steinfliegen sowie Flohkrebse, Wasserasseln und Landinsekten.",
-         "en": "Picking the right fly: matching-the-hatch basics, observation skills, and patterns for mayflies, caddisflies, midges, stoneflies, plus scuds, sow bugs and terrestrials."
-        },
-        "url": "https://venturesflyco.com/pages/lm-rightfly-ebook"
-       },
-       {
-        "term": {
-         "de": "Mayfly, Caddis, Stonefly & Midge Pocket Guides",
-         "en": "Mayfly, Caddis, Stonefly & Midge Pocket Guides"
-        },
-        "text": {
-         "de": "Je ein kurzer Guide pro Insektengruppe: erkennen, Lebenszyklus, wann fischen oder wichtige Arten, Nymphen- und Trockenfliegen-Muster. Zu finden in der Guide-Übersicht.",
-         "en": "One short guide per insect group: identification, life cycle, when to fish or common species, nymph and dry fly patterns. Listed on the guides overview page."
-        },
-        "url": "https://venturesflyco.com/pages/guides-ebooks-library"
-       }
-      ]
-     }
-    ]
-   },
-   {
-    "id": "ressourcen/buecher",
-    "num": "25",
-    "label": {
-     "de": "Bücher zum Fliegenbinden",
-     "en": "Fly tying books"
-    },
-    "svgId": "",
-    "sections": [
-     {
-      "heading": {
-       "de": "Bindebücher (Englisch)",
-       "en": "Tying books"
-      },
-      "rows": [
-       {
-        "term": {
-         "de": "The Orvis Fly-Tying Guide",
-         "en": "The Orvis Fly-Tying Guide"
-        },
-        "text": {
-         "de": "Über 1.000 Farbfotos mit Schritt-für-Schritt-Anleitungen für gängige Muster. Tom Rosenbauer, Lyons Press, überarbeitete Ausgabe 2019.",
-         "en": "Over 1,000 color photos with step-by-step instructions for popular patterns. Tom Rosenbauer, Lyons Press, revised edition 2019."
-        },
-        "url": "https://www.orvis.com/p/orvis-fly-tying-guide-revised/2YKS"
-       },
-       {
-        "term": {
-         "de": "The Orvis Guide to Beginning Fly Tying",
-         "en": "The Orvis Guide to Beginning Fly Tying"
-        },
-        "text": {
-         "de": "101 Tipps für absolute Einsteiger zu den häufigsten Anfängerfragen, auch zum Einrichten des Bindeplatzes. David Klausmeyer, Skyhorse 2012. Link: E-Book-Ausleihe über OverDrive.",
-         "en": "101 tips for the absolute beginner on the most common newcomer questions, including setting up a tying area. David Klausmeyer, Skyhorse 2012. Link: e-book lending via OverDrive."
-        },
-        "url": "https://www.overdrive.com/media/1011482/the-orvis-guide-to-beginning-fly-tying"
-       },
-       {
-        "term": {
-         "de": "The Fly-Tying Bible",
-         "en": "The Fly-Tying Bible"
-        },
-        "text": {
-         "de": "100 Forellen- und Lachsfliegen in Schritt-für-Schritt-Fotos. Peter Gathercole, 2003. Link: Open Library.",
-         "en": "100 trout and salmon flies in step-by-step photos. Peter Gathercole, 2003. Link: Open Library."
-        },
-        "url": "https://openlibrary.org/isbn/9781854108654"
-       },
-       {
-        "term": {
-         "de": "The Handbook of Fly Tying",
-         "en": "The Handbook of Fly Tying"
-        },
-        "text": {
-         "de": "Vorbereitende Techniken, dann Schwänze, Rippung, Hecheln und Flügel binden, mit Schritt-für-Schritt-Fotos. Peter Gathercole, Crowood.",
-         "en": "Preparatory techniques, then tying tails, ribbing, hackles and wings, with step-by-step photos. Peter Gathercole, Crowood."
-        },
-        "url": "https://www.crowood.com/products/handbook-of-fly-tying"
+        "url": "https://drive.google.com/drive/folders/1B7K9q0LcPeSe37zOMK3R8tQlHK4jFh-h"
        }
       ]
      }

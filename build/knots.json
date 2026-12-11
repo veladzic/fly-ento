@@ -1,0 +1,738 @@
+[
+ {
+  "id": "clinch",
+  "cat": "fly",
+  "name": {
+   "de": "Verbesserter Clinchknoten",
+   "en": "Improved clinch knot"
+  },
+  "use": {
+   "de": "Befestigt die Fliege am Tippet; ein schneller, weit verbreiteter Standardknoten.",
+   "en": "Attaches the fly to the tippet; a quick, very common standard knot."
+  },
+  "steps": [
+   {
+    "de": "Führe das freie Ende des Tippets durch das Öhr des Hakens.",
+    "en": "Pass the tag end of the tippet through the hook eye."
+   },
+   {
+    "de": "Wickle das freie Ende etwa fünfmal um die Hauptschnur, als ordentliche Spirale. Halte die Windungen dabei mit den Fingern fest.",
+    "en": "Wrap the tag end around the standing line about five times, forming a neat spiral. Hold the wraps with your fingers as you go."
+   },
+   {
+    "de": "Führe das freie Ende durch die Schlaufe direkt am Öhr.",
+    "en": "Pass the tag end through the loop next to the eye."
+   },
+   {
+    "de": "Führe das freie Ende zusätzlich durch die große Schlaufe, die dabei entstanden ist (das ist der „verbesserte“ Zusatzdurchzug).",
+    "en": "Then pass the tag end back through the big loop that formed (this extra tuck is the \"improved\" part)."
+   },
+   {
+    "de": "Feuchte den Knoten an und ziehe ihn mit einem zügigen Zug an Fliege und Hauptschnur fest. Lass das freie Ende dabei los.",
+    "en": "Moisten the knot and snug it down with a quick pull on the fly and the standing line. Let go of the tag end as you tighten."
+   },
+   {
+    "de": "Schneide das freie Ende ganz dicht am Knoten ab.",
+    "en": "Trim the tag end very close to the knot."
+   }
+  ],
+  "tips": [
+   {
+    "de": "Eine Quelle empfiehlt fünf oder mehr Windungen, bei dickerer Schnur auch vier. Für Schnur über 30 lb Tragkraft wird der Knoten nicht empfohlen, weil er schwerer zu knüpfen ist.",
+    "en": "One source recommends five or more turns, four on heavier line. It does not recommend this knot for line over 30 lb test because it is harder to tie."
+   },
+   {
+    "de": "Ziehe vor dem Festziehen das freie Ende an die Spirale heran.",
+    "en": "Draw the tag end down against the spirals before tightening."
+   }
+  ],
+  "src": [
+   [
+    "Improved Clinch Knot (Animated Knots)",
+    "https://www.animatedknots.com/improved-clinch-knot"
+   ],
+   [
+    "Clinch Knot animation (Orvis Fly Fishing Knots)",
+    "https://howtoflyfish.orvis.com/fly-fishing-knots/clinch-knot-animation?lang=en"
+   ],
+   [
+    "Clinch knot (Wikipedia)",
+    "https://en.wikipedia.org/wiki/Clinch_knot"
+   ],
+   [
+    "Fishing Knots 101 (Fly Fisherman)",
+    "https://www.flyfisherman.com/editorial/fishing-knots-101/468205"
+   ]
+  ],
+  "anim": "https://www.animatedknots.com/improved-clinch-knot"
+ },
+ {
+  "id": "palomar",
+  "cat": "fly",
+  "name": {
+   "de": "Palomarknoten",
+   "en": "Palomar knot"
+  },
+  "use": {
+   "de": "Befestigt die Fliege oder den Haken am vorderen Tippet; gilt als sehr stark und zuverlässig.",
+   "en": "Attaches a fly or hook to the tippet; considered very strong and reliable."
+  },
+  "steps": [
+   {
+    "de": "Lege etwa 20 bis 30 cm Tippet doppelt und führe die Schlaufe von der Seite durch das Öhr.",
+    "en": "Double about 8 to 12 in (20 to 30 cm) of tippet into a loop and pass the loop through the hook eye."
+   },
+   {
+    "de": "Knüpfe mit der doppelten Schnur einen lockeren Überhandknoten. Ziehe ihn noch nicht zu.",
+    "en": "Tie a loose overhand knot with the doubled line. Do not tighten it yet."
+   },
+   {
+    "de": "Führe die Schlaufe über die Fliege hinweg, sodass die Fliege ganz durch die Schlaufe geht.",
+    "en": "Pass the loop over the fly so the whole fly goes through the loop."
+   },
+   {
+    "de": "Schiebe die Schlaufe nach oben auf die Schnur, direkt oberhalb des Öhrs.",
+    "en": "Slide the loop up the line to just above the hook eye."
+   },
+   {
+    "de": "Feuchte den Knoten an und ziehe freies Ende und Hauptschnur gleichmäßig fest.",
+    "en": "Moisten the knot and pull the tag end and the standing line evenly to snug it down."
+   },
+   {
+    "de": "Schneide das freie Ende auf etwa 3 mm ab.",
+    "en": "Trim the tag end to about 1/8 in (3 mm)."
+   }
+  ],
+  "tips": [
+   {
+    "de": "Mache die Schlaufe groß genug, damit die Fliege leicht hindurchpasst.",
+    "en": "Make the loop large enough that the fly passes through easily."
+   },
+   {
+    "de": "Wird die Schlaufe unterhalb des Öhrs um den Knoten gezogen, kann sich der Haken frei drehen.",
+    "en": "Letting the loop pull down around the knot below the eye lets the hook rotate freely."
+   }
+  ],
+  "src": [
+   [
+    "Palomar Knot (Animated Knots)",
+    "https://www.animatedknots.com/palomar-knot"
+   ],
+   [
+    "Palomar knot (Wikipedia)",
+    "https://en.wikipedia.org/wiki/Palomar_knot"
+   ]
+  ],
+  "anim": "https://www.animatedknots.com/palomar-knot"
+ },
+ {
+  "id": "uni",
+  "cat": "fly",
+  "name": {
+   "de": "Uni-Knoten",
+   "en": "Uni knot"
+  },
+  "aka": {
+   "de": "Grinner-Knoten (britisch), Duncan-Schlaufe",
+   "en": "Grinner knot (UK), Duncan loop"
+  },
+  "use": {
+   "de": "Befestigt die Fliege am Tippet; lässt sich mit der Schlaufe nachziehen und eignet sich auch zum Verbinden zweier Schnüre.",
+   "en": "Attaches the fly to the tippet; tightens by sliding down, and can also join two lines."
+  },
+  "steps": [
+   {
+    "de": "Führe das freie Ende durch das Öhr und ziehe etwa 15 cm Tippet hindurch.",
+    "en": "Pass the tag end through the hook eye and pull about 6 in (15 cm) of tippet through."
+   },
+   {
+    "de": "Lege das freie Ende zurück parallel zur Hauptschnur, sodass eine Schlaufe entsteht. Der obere Teil der Schlaufe ist doppelt, der untere einfach.",
+    "en": "Fold the tag end back alongside the standing line to form a loop. The loop is doubled at the top and single at the bottom."
+   },
+   {
+    "de": "Wickle das freie Ende fünfmal um beide Schnüre innerhalb der Schlaufe, weg von der Fliege.",
+    "en": "Wrap the tag end around both lines inside the loop five times, working away from the fly."
+   },
+   {
+    "de": "Feuchte den Knoten an.",
+    "en": "Moisten the knot."
+   },
+   {
+    "de": "Ziehe am freien Ende, bis sich die Windungen zusammenziehen, und schiebe den Knoten an der Hauptschnur zum Öhr.",
+    "en": "Pull the tag end to close the wraps, then slide the knot along the standing line toward the eye."
+   },
+   {
+    "de": "Ziehe Fliege, freies Ende und Hauptschnur fest und schneide das freie Ende ab.",
+    "en": "Pull the fly, the tag end and the standing line to snug it down, then trim the tag end."
+   }
+  ],
+  "tips": [
+   {
+    "de": "Eine Quelle nennt Material unter 20 lb Tragkraft als geeignet. Eine zweite Quelle gibt bei diesem Knoten etwa 82 % der Schnurfestigkeit an.",
+    "en": "One source says it works best with material under 20 lb test. Another source cites about 82% retained line strength for this knot."
+   }
+  ],
+  "src": [
+   [
+    "Uni Knot (Animated Knots)",
+    "https://www.animatedknots.com/uni-knot"
+   ],
+   [
+    "Uni Knot animation (Orvis Fly Fishing Knots)",
+    "https://howtoflyfish.orvis.com/fly-fishing-knots/uni-knot-animation?lang=en"
+   ],
+   [
+    "Uni knot (Wikipedia)",
+    "https://en.wikipedia.org/wiki/Uni_knot"
+   ]
+  ],
+  "anim": "https://howtoflyfish.orvis.com/fly-fishing-knots/uni-knot-animation?lang=en"
+ },
+ {
+  "id": "eugene",
+  "cat": "fly",
+  "name": {
+   "de": "Eugene-Bend-Knoten",
+   "en": "Eugene bend knot"
+  },
+  "use": {
+   "de": "Befestigt die Fliege am Tippet; wird als stärker als der verbesserte Clinchknoten beschrieben.",
+   "en": "Attaches the fly to the tippet; described as stronger than the improved clinch knot."
+  },
+  "steps": [
+   {
+    "de": "Führe die Schnur durch das Öhr und lege das freie Ende als Schlaufe unter die Hauptschnur zurück.",
+    "en": "Pass the line through the hook eye, then loop the tag end back under the standing line."
+   },
+   {
+    "de": "Halte die Schnur um die Spitze des Zeigefingers und wickle das freie Ende viermal um die beiden parallelen Schnüre, zurück in Richtung Öhr.",
+    "en": "Hold the line around the tip of your index finger and wrap the tag end four times around the two parallel lines, working back toward the eye."
+   },
+   {
+    "de": "Führe das freie Ende durch die kleine Schlaufe, die der Finger hält.",
+    "en": "Pass the tag end through the small loop your finger is holding."
+   },
+   {
+    "de": "Ziehe den Knoten locker auf der Hauptschnur zusammen.",
+    "en": "Snug the knot down onto the standing line."
+   },
+   {
+    "de": "Feuchte Knoten und Schnur an und schiebe den Knoten mit den Fingerspitzen zum Öhr, nicht durch Zug an der Hauptschnur.",
+    "en": "Moisten the knot and line and slide the knot to the hook eye with your fingertips, not by pulling the standing line."
+   },
+   {
+    "de": "Sitzt der Knoten am Öhr, ziehe ihn fest und schneide das freie Ende ab.",
+    "en": "Once the knot sits at the eye, pull it tight and trim the tag end."
+   }
+  ],
+  "tips": [
+   {
+    "de": "Mit dünnerem Tippet ist der Knoten leichter zu knüpfen als mit dickem.",
+    "en": "The knot is easier to tie in light tippet than in heavy line."
+   },
+   {
+    "de": "Eine Quelle gibt an, er behalte etwa 95 % der Bruchlast. Diese Zahl stammt nur aus einer Quelle.",
+    "en": "One source says it is said to retain 95% of the line's breaking strength. That figure comes from a single source."
+   }
+  ],
+  "src": [
+   [
+    "Pitzen (Eugene Bend) Knot (NetKnots)",
+    "https://www.netknots.com/index.php?cID=344"
+   ],
+   [
+    "Fly Fishing Knots (Fly Fisherman)",
+    "https://www.flyfisherman.com/editorial/fly-fishing-knots-2/152933"
+   ]
+  ],
+  "anim": "https://www.netknots.com/index.php?cID=344"
+ },
+ {
+  "id": "nonslip",
+  "cat": "loop",
+  "name": {
+   "de": "Non-Slip-Schlaufe",
+   "en": "Non-slip loop knot"
+  },
+  "aka": {
+   "de": "Kreh-Schlaufe, Non-Slip Mono Loop",
+   "en": "Kreh loop, non-slip mono loop"
+  },
+  "use": {
+   "de": "Bildet eine feste Schlaufe am Ende des Vorfachs, in der die Fliege frei beweglich hängt.",
+   "en": "Makes a fixed loop at the end of the leader so the fly hangs and moves freely."
+  },
+  "steps": [
+   {
+    "de": "Knüpfe etwa 25 cm vom Ende entfernt einen lockeren Überhandknoten ins Vorfach. Ziehe ihn nicht zu.",
+    "en": "Tie a loose overhand knot in the leader, leaving about 10 in (25 cm) of tag end. Do not tighten it."
+   },
+   {
+    "de": "Führe das freie Ende durch das Öhr der Fliege.",
+    "en": "Pass the tag end through the hook eye."
+   },
+   {
+    "de": "Führe das freie Ende zurück durch den Überhandknoten, auf derselben Seite hinein, auf der es ihn verlassen hat.",
+    "en": "Bring the tag end back through the overhand knot, entering on the same side it exited."
+   },
+   {
+    "de": "Wickle das freie Ende locker um die Hauptschnur. Die Anzahl der Windungen hängt von der Schnurstärke ab (siehe Tipps).",
+    "en": "Wrap the tag end loosely around the standing line. The number of turns depends on line strength (see tips)."
+   },
+   {
+    "de": "Führe das freie Ende wieder durch den Überhandknoten, in dieselbe Richtung wie zuvor.",
+    "en": "Pass the tag end back through the overhand knot."
+   },
+   {
+    "de": "Stelle die Größe der Schlaufe ein, solange die Windungen noch locker sind. Der Abstand zwischen Fliege und Knoten bestimmt die Schlaufengröße.",
+    "en": "Set the loop size while the wraps are still loose. The distance from the fly to the knot sets the loop size."
+   },
+   {
+    "de": "Feuchte den Knoten an, ziehe an Hauptschnur und Schlaufe fest und schneide das freie Ende ab.",
+    "en": "Moisten the knot, snug it down by pulling the standing line and the loop, and trim the tag end."
+   }
+  ],
+  "tips": [
+   {
+    "de": "Windungen nach einer Quelle: 6 bis 8 lb Tragkraft 7, 8 bis 12 lb 5, 15 bis 40 lb 4, 50 bis 60 lb 3, über 60 lb 2. Eine andere Quelle nennt 6 Windungen unter 8 lb und 5 Windungen bis 40 lb.",
+    "en": "Turns per one source: 6 to 8 lb test 7, 8 to 12 lb 5, 15 to 40 lb 4, 50 to 60 lb 3, over 60 lb 2. Another source says 6 turns under 8 lb and 5 turns up to 40 lb."
+   },
+   {
+    "de": "Am besten mit Monofil unter 20 lb Tragkraft. Eine Quelle berichtet, dass Knoten dieser Art in Fluorocarbon deutlich unter der Nennfestigkeit versagen.",
+    "en": "Works best in monofilament under 20 lb test. One source reports that non-slip loop knots fail well below rated strength in fluorocarbon."
+   }
+  ],
+  "src": [
+   [
+    "Non-Slip Mono Knot (Animated Knots)",
+    "https://www.animatedknots.com/non-slip-mono-knot"
+   ],
+   [
+    "Non-Slip Mono Loop (Orvis Fly Fishing Knots)",
+    "https://howtoflyfish.orvis.com/fly-fishing-knots/non-slip-mono-loop"
+   ]
+  ],
+  "anim": "https://www.animatedknots.com/non-slip-mono-knot"
+ },
+ {
+  "id": "perfection",
+  "cat": "loop",
+  "name": {
+   "de": "Perfection Loop",
+   "en": "Perfection loop"
+  },
+  "aka": {
+   "de": "Angler's Loop",
+   "en": "Angler's loop"
+  },
+  "use": {
+   "de": "Bildet eine kleine, saubere Schlaufe am Ende von Vorfach oder Tippet, die in einer Linie mit der Hauptschnur liegt; gut für Schlaufe-zu-Schlaufe-Verbindungen.",
+   "en": "Makes a small, clean loop at the end of a leader or tippet that lines up with the standing line; used for loop-to-loop connections."
+  },
+  "steps": [
+   {
+    "de": "Lege eine einfache Schlaufe, indem du das freie Ende hinter die Hauptschnur führst. Das freie Ende zeigt im rechten Winkel zur Hauptschnur nach rechts.",
+    "en": "Make a single loop by passing the tag end behind the standing line. The tag end points right, at a right angle to the standing line."
+   },
+   {
+    "de": "Lege eine zweite, kleinere Schlaufe vor die erste: Führe das freie Ende vor der ersten Schlaufe herum und dann dahinter. Drücke beide flach aufeinander.",
+    "en": "Make a second, smaller loop in front of the first: wrap the tag end around the front of the first loop, then behind it. Press the two loops flat together."
+   },
+   {
+    "de": "Lege das freie Ende nach links zwischen die beiden Schlaufen, sodass es im rechten Winkel zur Hauptschnur zeigt. Halte die Stelle, an der sich die Schlaufen überlappen, fest.",
+    "en": "Fold the tag end to the other side, between the two loops, so it points left at a right angle to the standing line. Pinch the overlap point."
+   },
+   {
+    "de": "Greife hinter die erste Schlaufe und ziehe die zweite, kleinere Schlaufe durch sie hindurch.",
+    "en": "Reach behind the first loop and pull the second, smaller loop through it."
+   },
+   {
+    "de": "Ziehe die zweite Schlaufe in Linie mit der Hauptschnur fest. Halte dabei das freie Ende nicht fest und belaste es nicht.",
+    "en": "Tighten by pulling the second loop in line with the standing line. Do not hold or pull on the tag end."
+   },
+   {
+    "de": "Prüfe den Knoten: Das freie Ende muss im rechten Winkel stehen und die Schlaufe in Linie liegen. Wenn nicht, schneide den Knoten ab und knüpfe neu. Sonst das freie Ende abschneiden.",
+    "en": "Check the knot: the tag end must be at a right angle and the loop in line. If not, cut it off and retie. Otherwise trim the tag end."
+   }
+  ],
+  "tips": [
+   {
+    "de": "Feuchte den Knoten vor dem Festziehen an.",
+    "en": "Moisten the knot before tightening."
+   }
+  ],
+  "src": [
+   [
+    "Perfection Loop animation (Orvis Fly Fishing Knots)",
+    "https://howtoflyfish.orvis.com/fly-fishing-knots/perfection-loop-animation?lang=en"
+   ],
+   [
+    "Perfection Loop Knot (Animated Knots)",
+    "https://www.animatedknots.com/perfection-loop-knot"
+   ]
+  ],
+  "anim": "https://www.animatedknots.com/perfection-loop-knot"
+ },
+ {
+  "id": "blood",
+  "cat": "join",
+  "name": {
+   "de": "Blutknoten",
+   "en": "Blood knot"
+  },
+  "aka": {
+   "de": "Barrel Knot",
+   "en": "Barrel knot"
+  },
+  "use": {
+   "de": "Verbindet zwei Stücke Vorfach oder Tippet ähnlicher Stärke zu einem glatten, sauberen Knoten.",
+   "en": "Joins two pieces of leader or tippet of similar diameter in a smooth, clean knot."
+  },
+  "steps": [
+   {
+    "de": "Lege die beiden Schnüre zu einem X übereinander. Auf jeder Seite bleiben etwa 12 bis 15 cm freies Ende.",
+    "en": "Cross the two strands to form an X, leaving 5 to 6 in (12 to 15 cm) of tag end on each side."
+   },
+   {
+    "de": "Halte beide Hauptschnüre mit den Fingern. Wickle ein freies Ende vom X weg um die andere Hauptschnur. Halte die Schlaufe am X mit der freien Hand offen.",
+    "en": "Hold each standing line in your fingers. Wind one tag end around the other strand's standing line, working away from the X, and pinch the loop at the X open."
+   },
+   {
+    "de": "Führe dieses freie Ende durch die Schlaufe am X.",
+    "en": "Pass that tag end through the loop at the X."
+   },
+   {
+    "de": "Wickle das andere freie Ende in derselben Anzahl Windungen in die Gegenrichtung und führe es von der anderen Seite durch dieselbe Schlaufe.",
+    "en": "Wind the other tag end the same number of turns in the opposite direction and pass it back through the same loop from the other side."
+   },
+   {
+    "de": "Prüfe, dass die freien Enden weit genug herausstehen. Feuchte den Knoten an und ziehe schnell an beiden Hauptschnüren. Ziehe nicht an den freien Enden.",
+    "en": "Check that the tag ends stick out far enough. Moisten the knot and pull both standing lines quickly. Do not pull the tag ends."
+   },
+   {
+    "de": "Schneide die freien Enden dicht am Knoten ab.",
+    "en": "Trim the tag ends close to the knot."
+   }
+  ],
+  "tips": [
+   {
+    "de": "Eine Quelle nennt 3 bis 7 Windungen je nach Schnurdurchmesser: weniger bei dicker, mehr bei dünner Schnur.",
+    "en": "One source gives 3 to 7 turns depending on line diameter: fewer for thicker line, more for finer line."
+   },
+   {
+    "de": "Sehen die Windungen unordentlich aus, schneide den Knoten ab und knüpfe neu.",
+    "en": "If the coils look messy, cut it off and start over."
+   }
+  ],
+  "src": [
+   [
+    "Blood Knot animation (Orvis Fly Fishing Knots)",
+    "https://howtoflyfish.orvis.com/fly-fishing-knots/blood-knot-animation"
+   ],
+   [
+    "Fly Fishing Knots (Fly Fisherman)",
+    "https://www.flyfisherman.com/editorial/fly-fishing-knots-2/152933"
+   ]
+  ],
+  "anim": "https://howtoflyfish.orvis.com/fly-fishing-knots/blood-knot-animation"
+ },
+ {
+  "id": "surgeon",
+  "cat": "join",
+  "name": {
+   "de": "Chirurgenknoten",
+   "en": "Surgeon's knot"
+  },
+  "use": {
+   "de": "Verbindet Vorfach- oder Tippetstücke ähnlicher oder sehr unterschiedlicher Stärke; stark und leicht zu knüpfen.",
+   "en": "Joins leader or tippet pieces of similar or very different diameters; strong and easy to tie."
+  },
+  "steps": [
+   {
+    "de": "Lege die Enden der beiden Schnüre etwa 10 bis 15 cm nebeneinander.",
+    "en": "Lay the ends of the two lines side by side, overlapping about 4 to 6 in (10 to 15 cm)."
+   },
+   {
+    "de": "Bilde mit beiden Schnüren zusammen eine Schlaufe und klemme die Kreuzungsstelle mit Daumen und Zeigefinger.",
+    "en": "Form a loop in the overlapped section and pinch where the loop meets the strands."
+   },
+   {
+    "de": "Führe die beiden freien Enden zusammen zweimal durch die Schlaufe. Feuchte sie an, damit sie zusammenbleiben.",
+    "en": "Pass the two ends together through the loop twice. Moisten them so they stay together."
+   },
+   {
+    "de": "Halte kurzes und langes Ende auf jeder Seite und ziehe zügig und fest an.",
+    "en": "Hold the short and long ends on each side and pull quickly and firmly."
+   },
+   {
+    "de": "Prüfe, dass alle Stränge anliegen, und schneide die freien Enden dicht am Knoten ab.",
+    "en": "Make sure all strands are snug, then trim the tag ends as close as possible."
+   }
+  ],
+  "tips": [
+   {
+    "de": "Eine Quelle merkt an, der Knoten sei nicht so sauber wie der Blutknoten.",
+    "en": "One source notes it is not as clean as the blood knot."
+   }
+  ],
+  "src": [
+   [
+    "Surgeon's Knot animation (Orvis Fly Fishing Knots)",
+    "https://howtoflyfish.orvis.com/fly-fishing-knots/surgeon-s-knot-animation?lang=en"
+   ],
+   [
+    "Fishing Knots 101 (Fly Fisherman)",
+    "https://www.flyfisherman.com/editorial/fishing-knots-101/468205"
+   ]
+  ],
+  "anim": "https://howtoflyfish.orvis.com/fly-fishing-knots/surgeon-s-knot-animation?lang=en"
+ },
+ {
+  "id": "doubleuni",
+  "cat": "join",
+  "name": {
+   "de": "Doppelter Uni-Knoten",
+   "en": "Double uni knot"
+  },
+  "aka": {
+   "de": "Uni-zu-Uni, Double Grinner",
+   "en": "Uni-to-uni, double grinner"
+  },
+  "use": {
+   "de": "Verbindet zwei Schnüre; eine Alternative zum Blutknoten, auch für Schnüre unterschiedlichen Materials.",
+   "en": "Joins two lines; an alternative to the blood knot, also for lines of different material or strength."
+  },
+  "steps": [
+   {
+    "de": "Lege die Enden beider Schnüre nebeneinander, mehrere Zentimeter überlappend.",
+    "en": "Overlap the two line ends side by side."
+   },
+   {
+    "de": "Lege das Ende der ersten Schnur zurück und wickle es drei- bis viermal um beide Schnüre und durch die dabei gebildete Schlaufe. Ziehe am freien Ende fest.",
+    "en": "Double the end of the first line back and wrap it 3 to 4 times around both lines and through the loop it formed. Pull the tag end to tighten."
+   },
+   {
+    "de": "Knüpfe mit dem Ende der zweiten Schnur dasselbe, mit gleich vielen Windungen.",
+    "en": "Repeat with the end of the second line, using the same number of wraps."
+   },
+   {
+    "de": "Jetzt sind zwei Uni-Knoten geknüpft. Feuchte beide an.",
+    "en": "You now have two uni knots. Moisten them."
+   },
+   {
+    "de": "Ziehe die beiden Hauptschnüre in entgegengesetzte Richtungen, sodass sich die Knoten ineinanderschieben.",
+    "en": "Pull the standing lines in opposite directions so the two knots slide together."
+   },
+   {
+    "de": "Schneide die freien Enden dicht am Knoten ab.",
+    "en": "Clip the tag ends close to the knot."
+   }
+  ],
+  "tips": [
+   {
+    "de": "Eine Quelle nennt für Mono oder Fluorocarbon 5 oder mehr Windungen (weniger bei dickerer Schnur) und für geflochtene Schnur 6 bis 8. Die Schritte oben geben 3 bis 4 Windungen je Seite an.",
+    "en": "One source gives 5 or more turns for mono or fluorocarbon (fewer for heavier line) and 6 to 8 for braided line. The steps above give 3 to 4 wraps per side."
+   },
+   {
+    "de": "Einige Angler finden den Knoten leichter zu knüpfen als den Blutknoten.",
+    "en": "Some anglers find this knot easier to tie than the blood knot."
+   }
+  ],
+  "src": [
+   [
+    "Double Uni Knot (NetKnots)",
+    "https://netknots.com/fishing_knots/double-uni-knot"
+   ],
+   [
+    "Uni Knot (Animated Knots)",
+    "https://www.animatedknots.com/uni-knot"
+   ]
+  ],
+  "anim": "https://netknots.com/fishing_knots/double-uni-knot"
+ },
+ {
+  "id": "nail",
+  "cat": "line",
+  "name": {
+   "de": "Nagelknoten",
+   "en": "Nail knot"
+  },
+  "use": {
+   "de": "Verbindet das Vorfach dauerhaft mit der Fliegenschnur (und das Backing mit der Fliegenschnur).",
+   "en": "Permanently attaches the leader to the fly line (and backing to the fly line)."
+  },
+  "steps": [
+   {
+    "de": "Lege Fliegenschnur und Vorfachende gerade nebeneinander. Lege ein dünnes Röhrchen parallel zur Fliegenschnur, mit der offenen Seite zur Schnurspitze. Das Vorfachstück lässt du etwa 25 cm überstehen.",
+    "en": "Straighten the fly line and leader. Lay a tube parallel to the fly line with its open end toward the line tip. Leave about 10 in (25 cm) of leader tag end alongside the line."
+   },
+   {
+    "de": "Klemme das Vorfach etwa 2,5 cm vom Schnurende entfernt gegen die Schnur.",
+    "en": "About 1 in (2.5 cm) from the end of the fly line, pinch the leader against the line."
+   },
+   {
+    "de": "Wickle das freie Ende zurück über sich selbst, die Fliegenschnur und das Röhrchen, in Richtung Schnurende. Lege jede Windung eng an die vorherige.",
+    "en": "Wind the tag end back over itself, the fly line and the tube, moving toward the line end. Keep each wrap tight against the previous one."
+   },
+   {
+    "de": "Mache fünf Windungen und halte sie mit den Fingern fest.",
+    "en": "Make five wraps and hold them pinched."
+   },
+   {
+    "de": "Führe das freie Ende durch das Röhrchen, sodass es unter den Windungen verläuft.",
+    "en": "Pass the tag end through the tube so it runs under the wraps."
+   },
+   {
+    "de": "Ziehe das Röhrchen heraus, ohne die Windungen loszulassen.",
+    "en": "Pull the tube out while keeping the wraps pinched."
+   },
+   {
+    "de": "Ziehe abwechselnd am freien Ende und an der Hauptschnur, bis die Windungen glatt und gleichmäßig anliegen. Ziehe dann beide Enden fest.",
+    "en": "Pull alternately on the tag end and the standing leader until the coils are smooth and even, then pull both ends firmly."
+   },
+   {
+    "de": "Prüfe den Knoten mit kräftigem Zug an Fliegenschnur und Vorfach. Schneide beide freien Enden dicht ab.",
+    "en": "Test the knot with a hard pull on the fly line and leader, then trim the tag ends close."
+   }
+  ],
+  "tips": [
+   {
+    "de": "Sind die Windungen ungleichmäßig, schiebe das Vorfach ab und knüpfe neu, statt zu korrigieren.",
+    "en": "If the coils are uneven, slip the leader off and retie rather than forcing it."
+   }
+  ],
+  "src": [
+   [
+    "Nail Knot animation (Orvis Fly Fishing Knots)",
+    "https://howtoflyfish.orvis.com/fly-fishing-knots/nail-knot-animation?lang=en"
+   ],
+   [
+    "Fishing Knots 101 (Fly Fisherman)",
+    "https://www.flyfisherman.com/editorial/fishing-knots-101/468205"
+   ]
+  ],
+  "anim": "https://howtoflyfish.orvis.com/fly-fishing-knots/nail-knot-animation?lang=en"
+ },
+ {
+  "id": "albright",
+  "cat": "line",
+  "name": {
+   "de": "Albright-Knoten",
+   "en": "Albright knot"
+  },
+  "use": {
+   "de": "Verbindet Schnüre sehr unterschiedlicher Stärke, zum Beispiel Fliegenschnur und Backing.",
+   "en": "Joins lines of very different diameter or material, for example fly line and backing."
+  },
+  "steps": [
+   {
+    "de": "Biege das Ende der dickeren Schnur zu einer Schlaufe mit mindestens 10 cm Überlappung.",
+    "en": "Bend the end of the heavier line into a loop with at least 4 in (10 cm) of overlap."
+   },
+   {
+    "de": "Führe die dünnere Schnur durch die Schlaufe. Etwa 5 cm der dickeren Schnur stehen über, etwa 7,5 cm der dünneren sind frei.",
+    "en": "Pass the lighter line through the loop. About 2 in (5 cm) of the heavier line's end sticks out and about 3 in (7.5 cm) of the lighter line is free."
+   },
+   {
+    "de": "Wickle die dünnere Schnur in 5 bis 12 Windungen um den doppelten Teil der dickeren Schnur, in Richtung der Schlaufe.",
+    "en": "Wind the lighter line 5 to 12 turns around the doubled section of the heavier line, working toward the loop."
+   },
+   {
+    "de": "Führe die dünnere Schnur auf derselben Seite zurück durch die Schlaufe, auf der sie hineingegangen ist.",
+    "en": "Pass the lighter line back through the loop on the same side it entered."
+   },
+   {
+    "de": "Ziehe beide Hauptschnüre langsam an, sodass die Windungen zum Schlaufenende wandern, ohne abzurutschen. Zum Schluss abwechselnd am freien Ende und an der Hauptschnur der dünneren Schnur ziehen.",
+    "en": "Slowly pull both standing lines so the coils move toward the loop end without slipping off. At the end, alternate pulling the lighter line's tag end and its standing part until snug."
+   },
+   {
+    "de": "Ziehe beide Hauptschnüre kräftig an, um den Sitz zu prüfen, und schneide die freien Enden ab.",
+    "en": "Pull hard on both standing lines to check it will not slip, then trim the tag ends."
+   }
+  ],
+  "tips": [
+   {
+    "de": "Mehr Windungen bei großem Unterschied der Schnurstärken, weniger bei ähnlichen Stärken.",
+    "en": "Use more turns when the lines differ greatly in size and fewer when they are similar."
+   },
+   {
+    "de": "Lege die Windungen glatt und eng nebeneinander.",
+    "en": "Keep the wraps smooth and tightly spaced."
+   }
+  ],
+  "src": [
+   [
+    "Albright Knot animation (Orvis Fly Fishing Knots)",
+    "https://howtoflyfish.orvis.com/fly-fishing-knots/albright-knot-animation?lang=en"
+   ],
+   [
+    "Fishing Knots 101 (Fly Fisherman)",
+    "https://www.flyfisherman.com/editorial/fishing-knots-101/468205"
+   ]
+  ],
+  "anim": "https://howtoflyfish.orvis.com/fly-fishing-knots/albright-knot-animation?lang=en"
+ },
+ {
+  "id": "stopper",
+  "cat": "stop",
+  "name": {
+   "de": "Stoppknoten",
+   "en": "Stopper knot"
+  },
+  "aka": {
+   "de": "Bobber-Stopper, Float-Stopper",
+   "en": "Bobber stopper knot, float stopper knot"
+  },
+  "use": {
+   "de": "Ein Knoten, der als verschiebbarer Anschlag um die Hauptschnur geknüpft wird, etwa um die Position eines Schwimmers festzulegen.",
+   "en": "A knot tied around the main line as an adjustable stop, for example to set the position of a float."
+  },
+  "steps": [
+   {
+    "de": "Lege ein kurzes Stück Schnur (etwa 15 bis 30 cm) an die Stelle der Hauptschnur, an der der Anschlag sitzen soll.",
+    "en": "Lay a short piece of line (about 6 to 12 in, 15 to 30 cm) against the main line where the stop should sit."
+   },
+   {
+    "de": "Lege das Stück zu einer Schlaufe zurück und halte die Kreuzungsstelle fest.",
+    "en": "Double it back to form a loop and hold the point where it crosses the main line."
+   },
+   {
+    "de": "Wickle das Ende zwei- bis fünfmal um beide Schnüre und führe es jedes Mal durch die offene Schlaufe.",
+    "en": "Wrap the end 2 to 5 times around both lines, passing it through the open loop each time."
+   },
+   {
+    "de": "Feuchte den Knoten an und ziehe beide Enden in entgegengesetzte Richtungen, bis er fest, aber noch verschiebbar sitzt.",
+    "en": "Moisten the knot and pull both ends in opposite directions until it grips firmly but can still be moved."
+   },
+   {
+    "de": "Schneide die freien Enden ab.",
+    "en": "Trim the tag ends."
+   }
+  ],
+  "tips": [
+   {
+    "de": "Die Quellen nennen unterschiedliche Windungszahlen (2 bis 3, 3 bis 4, bis 5). Beginne mit wenigen und nimm mehr, wenn der Knoten rutscht. Dünne geflochtene Schnur braucht mehr Windungen.",
+    "en": "Sources give different turn counts (2 to 3, 3 to 4, up to 5). Start with few and add more if it slips. Thin braided line needs more turns."
+   },
+   {
+    "de": "Ein Uni-Knoten ist ein sehr ähnlicher Knoten, wird aber mit einer einzigen Schnur geknüpft. Zieht man einen Uni-Knoten zu fest, geht die Verschiebbarkeit verloren.",
+    "en": "A uni knot is a very similar knot but is tied with a single line. Tying a uni-style stopper too tight loses the adjustability."
+   }
+  ],
+  "src": [
+   [
+    "Bobber Stopper Knot (The Knots Manual)",
+    "https://www.theknotsmanual.com/knots/fishing-knots/bobber-stopper-knot/"
+   ],
+   [
+    "Bobber Stopper Knot (NetKnots)",
+    "https://www.netknots.com/fishing_knots/bobber-stopper-knot"
+   ],
+   [
+    "How to Tie the Bobber Stop Knot (The Bear Essentials)",
+    "https://thebearessentials.com/blogs/knot-tying/how-to-tie-the-bobber-stop-knot"
+   ]
+  ],
+  "anim": "https://www.netknots.com/fishing_knots/bobber-stopper-knot"
+ }
+]

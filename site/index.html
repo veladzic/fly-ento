@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1E5F74">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=98">
+<link rel="stylesheet" href="style.css?v=100">
 </head>
 <body>
 <a class="skip" href="#main" data-en="Skip to content">Zum Inhalt</a>
@@ -231,6 +231,8 @@
   <details class="fold"><summary data-en="Table: tippet sizes (X) after Orvis">Tabelle: Tippet-Stärken (X) nach Orvis</summary><div class="cal-wrap"><table class="cmp" id="xTable"></table></div></details>
 </section>
 
+<section class="panel-sec hidden" id="tab-knot" role="tabpanel"></section>
+
 <!-- ===== Bedingungen & Tipps ===== -->
 <section class="panel-sec hidden" id="tab-cond" role="tabpanel">
   <div class="page-head"><h2 data-en="Conditions &amp; tips">Bedingungen &amp; Tipps</h2><p data-en="Water temperature, water color and weather decide how and with what you fish.">Wassertemperatur, Wasserfarbe und Wetter bestimmen, wie und womit du fischst.</p></div>
@@ -262,9 +264,7 @@
 </section>
 </main>
 
-<footer class="site-foot"><details><summary data-en="Sources &amp; notes">Quellen &amp; Hinweise</summary><p class="foot" data-en-html="Hook sizes are guide values and vary with water, species and season. Season data refer to the temperate latitudes of Central Europe and can differ by several weeks regionally. German group names are partly common angler terms, not official vernacular names; the scientific names are what counts. The world map shows rough distribution and fly-fishing relevance per region, not species ranges.&lt;br&gt;
-  Insect photos: Wikipedia / Wikimedia Commons (various authors, licenses see Commons) · Subgroup photos partly from GBIF / iNaturalist (CC0, CC BY, author named in the enlarged photo) · Pattern photos: Umpqua Feather Merchants · Map geometry: Natural Earth (public domain) · for private use only.">Hakengrößen sind Richtwerte und variieren je nach Gewässer, Art und Saison. Saisonangaben beziehen sich auf gemäßigte Breiten Mitteleuropas und können regional um mehrere Wochen abweichen. Deutsche Gruppennamen sind teils gebräuchliche Angler-Bezeichnungen und keine amtlichen Trivialnamen; maßgeblich sind die wissenschaftlichen Namen. Die Weltkarte zeigt grobe Verbreitung und Fliegenfischer-Relevanz je Region, keine Artverbreitung.<br>
-  Insektenfotos: Wikipedia / Wikimedia Commons (diverse Urheber, Lizenzen siehe Commons) · Untergruppen-Fotos teils von GBIF / iNaturalist (CC0, CC BY, Urheber im vergrößerten Foto genannt) · Musterfotos: Umpqua Feather Merchants · Kartengeometrie: Natural Earth (gemeinfrei) · nur für privaten Gebrauch.</p></details><p class="lang-foot"><span data-en="Language / Sprache:">Sprache / Language:</span> <button type="button" class="linkbtn" data-lang="en">English</button> · <button type="button" class="linkbtn" data-lang="de">Deutsch</button></p><p data-en="Fly Ento – fly fishing entomology. Tight lines!">Fly Ento – Entomologie für Fliegenfischer. Petri Heil!</p></footer>
+<footer class="site-foot"><p class="lang-foot"><span data-en="Language / Sprache:">Sprache / Language:</span> <button type="button" class="linkbtn" data-lang="en">English</button> · <button type="button" class="linkbtn" data-lang="de">Deutsch</button></p><p data-en="Fly Ento – fly fishing entomology. Tight lines!">Fly Ento – Entomologie für Fliegenfischer. Petri Heil!</p><p class="credit" data-en="Photos: Wikimedia Commons, GBIF / iNaturalist, Umpqua · Map: Natural Earth">Fotos: Wikimedia Commons, GBIF / iNaturalist, Umpqua · Karte: Natural Earth</p></footer>
 
 <!-- Detail-Dialog -->
 <div class="dlg hidden" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
@@ -276,23 +276,26 @@
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Bildansicht" data-en-aria-label="Image view"><img alt=""><p></p></div>
 
-<script src="i18n.js?v=98"></script>
-<script src="data.js?v=98"></script>
-<script src="data_extra.js?v=98"></script>
-<script src="data-en.js?v=98"></script>
-<script src="data_extra-en.js?v=98"></script>
-<script src="subphotos.js?v=98"></script>
-<script src="mapdata.js?v=98"></script>
-<script src="app.js?v=98"></script>
-<script src="features.js?v=98"></script>
-<script src="deep.js?v=98"></script>
-<script src="wissen.js?v=98"></script>
-<script src="neu.js?v=98"></script>
-<script src="wiki-data.js?v=98"></script>
-<script src="wiki.js?v=98"></script>
-<script src="builder-data.js?v=98"></script>
-<script src="builder-data-en.js?v=98"></script>
-<script src="builder2d.js?v=98"></script>
-<script src="builder.js?v=98"></script>
+<script src="i18n.js?v=100"></script>
+<script src="data.js?v=100"></script>
+<script src="data_extra.js?v=100"></script>
+<script src="data-en.js?v=100"></script>
+<script src="data_extra-en.js?v=100"></script>
+<script src="subphotos.js?v=100"></script>
+<script src="mapdata.js?v=100"></script>
+<script src="app.js?v=100"></script>
+<script src="features.js?v=100"></script>
+<script src="deep.js?v=100"></script>
+<script src="wissen.js?v=100"></script>
+<script src="neu.js?v=100"></script>
+<script src="wiki-data.js?v=100"></script>
+<script src="wiki.js?v=100"></script>
+<script src="knots-data.js?v=100"></script>
+<script src="knot-art.js?v=100"></script>
+<script src="knots.js?v=100"></script>
+<script src="builder-data.js?v=100"></script>
+<script src="builder-data-en.js?v=100"></script>
+<script src="builder2d.js?v=100"></script>
+<script src="builder.js?v=100"></script>
 </body>
 </html>
