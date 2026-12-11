@@ -9,15 +9,15 @@
   const MAT = (type, id) => (FB.MATERIALS[type] || []).find(m => m.id === id);
   const clone = b => ({ id: b.id, custom: !!b.custom, slots: b.slots.map(s => ({ ...s })) });
   const BV = ((document.currentScript && /[?&]v=([^&]+)/.exec(document.currentScript.src)) || [0, "0"])[1];
-  const WEIGHTS = { light: "Leicht", med: "Mittel", heavy: "Schwer" };
+  const WEIGHTS = { light: T("Leicht", "Light"), med: T("Mittel", "Medium"), heavy: T("Schwer", "Heavy") };
   const STYLES = {
-    hackle: { collar: "Kragen (Catskill)", palmered: "Gepalmert (über den Körper)", legs: "Gummibeine (abstehend)", bugs: "Käfer-/Ameisenbeine (gegliedert)", knot: "Heuschreckenbeine (geknotet)" },
-    body: { normal: "Normal (verjüngt)", ant: "Ameise (zwei Segmente)", beetle: "Käfer (Rückenschild)", hump: "Buckel (Rehhaar, Humpy)", foam: "Schaumstoff-Körper (Chernobyl)", ball: "Kugel (Glo Bug)", worm: "Wurm (lang, ragt über den Bogen)", scud: "Flohkrebs (Rückenschild)", isopod: "Bachassel (oval, Rückenschild)" },
-    hook: { blacknickel: "Black Nickel (dunkel, wie Fulling Mill)", bronze: "Bronze", nickel: "Vernickelt (hell)" },
-    wing: { upright: "Aufrecht", tent: "Dachförmig (Köcherfliege)", spent: "Ausgebreitet (Spinner)", post: "Pfosten", parachute: "Parachute", streamer: "Streamer-Flügel", wound: "Kragen aus Flügelmaterial" },
+    hackle: { collar: T("Kragen (Catskill)", "Collar (Catskill)"), palmered: T("Gepalmert (über den Körper)", "Palmered (over the body)"), legs: T("Gummibeine (abstehend)", "Rubber legs (splayed)"), bugs: T("Käfer-/Ameisenbeine (gegliedert)", "Beetle/ant legs (jointed)"), knot: T("Heuschreckenbeine (geknotet)", "Hopper legs (knotted)") },
+    body: { normal: T("Normal (verjüngt)", "Normal (tapered)"), ant: T("Ameise (zwei Segmente)", "Ant (two segments)"), beetle: T("Käfer (Rückenschild)", "Beetle (shellback)"), hump: T("Buckel (Rehhaar, Humpy)", "Hump (deer hair, Humpy)"), foam: T("Schaumstoff-Körper (Chernobyl)", "Foam body (Chernobyl)"), ball: T("Kugel (Glo Bug)", "Ball (Glo Bug)"), worm: T("Wurm (lang, ragt über den Bogen)", "Worm (long, extends past the bend)"), scud: T("Flohkrebs (Rückenschild)", "Scud (shellback)"), isopod: T("Bachassel (oval, Rückenschild)", "Sowbug (oval, shellback)") },
+    hook: { blacknickel: T("Black Nickel (dunkel, wie Fulling Mill)", "Black nickel (dark, like Fulling Mill)"), bronze: "Bronze", nickel: T("Vernickelt (hell)", "Nickel-plated (bright)") },
+    wing: { upright: T("Aufrecht", "Upright"), tent: T("Dachförmig (Köcherfliege)", "Tent (caddisfly)"), spent: T("Ausgebreitet (Spinner)", "Spent (spinner)"), post: T("Pfosten", "Post"), parachute: "Parachute", streamer: T("Streamer-Flügel", "Streamer wing"), wound: T("Kragen aus Flügelmaterial", "Collar of wing material") },
   };
   const SHELLED = new Set(["beetle", "hump", "foam", "scud", "isopod"]);
-  const LENS = { short: "Kurz", med: "Mittel", long: "Lang", xlong: "Sehr lang" };
+  const LENS = { short: T("Kurz", "Short"), med: T("Mittel", "Medium"), long: T("Lang", "Long"), xlong: T("Sehr lang", "Extra long") };
   const TYPE_COL = { dry: ["#FBF0D9", "#7A4E12"], nymph: ["#E4EEF1", "#1E5F74"], streamer: ["#EDE9F6", "#4F3D86"] };
   const colorSet = type => type === "bead" ? ["gold", "silver", "copper", "black", "orange", "red"]
     : type === "rib" ? ["gold", "silver", "copper", "red", "black"]
@@ -51,28 +51,28 @@
 
   /* ---------- Hilfen ---------- */
   const beadMm = size => size >= 20 ? 1.5 : size === 18 ? 2.0 : size === 16 ? 2.3 : size === 14 ? 2.8 : size === 12 ? 3.3 : size === 10 ? 3.8 : size === 8 ? 4.0 : size === 6 ? 4.6 : 5.5;
-  const wireMm = size => size >= 18 ? ".010″ (0,25 mm)" : size >= 12 ? ".015″ (0,38 mm)" : size >= 8 ? ".020″ (0,50 mm)" : ".025″ (0,65 mm)";
+  const wireMm = size => size >= 18 ? T(".010″ (0,25 mm)", ".010″ (0.25 mm)") : size >= 12 ? T(".015″ (0,38 mm)", ".015″ (0.38 mm)") : size >= 8 ? T(".020″ (0,50 mm)", ".020″ (0.50 mm)") : T(".025″ (0,65 mm)", ".025″ (0.65 mm)");
   const partText = s => {
     const def = FB.SLOT_DEFS[s.type], m = MAT(s.type, s.material), c = s.color && COLOR(s.color), a = [];
     if (m) a.push(m.n); if (def.color && c) a.push(c.n);
     if (def.size && s.size) a.push("#" + s.size);
     if (def.weight && s.weight) a.push(WEIGHTS[s.weight] || s.weight);
     if (s.style && !(s.type === "body" && s.style === "normal") && !(s.type === "hook" && s.style === "blacknickel")) a.push((STYLES[s.type] || {})[s.style] || s.style);
-    if (s.type === "body" && s.shell && SHELLED.has(s.style)) { const sc = COLOR(s.shell); if (sc) a.push("Rücken: " + sc.n); }
+    if (s.type === "body" && s.shell && SHELLED.has(s.style)) { const sc = COLOR(s.shell); if (sc) a.push(T("Rücken: ", "Shellback: ") + sc.n); }
     return a.join(" · ");
   };
   function warnings() {
     const b = st.build, w = [], get = t => slotOf(b, t), on = s => isOn(s);
     const ft = flyType(), bead = get("bead"), weight = get("weight"), hook = get("hook"), hackle = get("hackle"), thread = get("thread"), wing = get("wing");
-    if (ft === "dry" && on(weight)) w.push("Beschwerung an einer Trockenfliege: Sie schwimmt dann nicht mehr.");
-    if (ft === "dry" && on(bead)) w.push("Eine Perle zieht eine Trockenfliege unter Wasser.");
-    if (on(bead) && hook && hook.size >= 18 && bead.material === "tungsten") w.push("Perle ist für Hakengröße #" + hook.size + " sehr groß; eher Perlen unter 2 mm verwenden.");
-    if (on(hackle) && hackle.material === "cdc" && thread && thread.material === "140d") w.push("140-Denier-Faden zerdrückt empfindliches CDC. Feineren Faden wählen.");
-    if (hook && hook.material === "dry" && (on(weight) && weight.material === "dumbbell" || (on(bead) && bead.material === "tungsten"))) w.push("Ein leichter Trockenhaken ist für Beschwerung zu schwach und kann sich aufbiegen.");
-    if (hook && hook.material === "streamer" && hook.size >= 14) w.push("Streamerhaken in Größe #" + hook.size + " ist sehr klein; üblich sind #2 bis #10.");
-    if (hook && hook.material === "dry" && hook.size <= 8 && !on(wing)) w.push("Große Trockenfliegen schwimmen besser mit Flügel oder Hechel aus Haar.");
-    if (on(wing) && wing.style === "streamer" && ft !== "streamer") w.push("Der lange Streamer-Flügel passt eher zu Streamern.");
-    if (ft === "streamer" && thread && thread.material === "8/0") w.push("8/0-Faden reißt bei Rehhaar und Streamern leicht. 6/0 oder 140 Denier ist stabiler.");
+    if (ft === "dry" && on(weight)) w.push(T("Beschwerung an einer Trockenfliege: Sie schwimmt dann nicht mehr.", "Weight on a dry fly: it will no longer float."));
+    if (ft === "dry" && on(bead)) w.push(T("Eine Perle zieht eine Trockenfliege unter Wasser.", "A bead pulls a dry fly under water."));
+    if (on(bead) && hook && hook.size >= 18 && bead.material === "tungsten") w.push(T("Perle ist für Hakengröße #" + hook.size + " sehr groß; eher Perlen unter 2 mm verwenden.", "The bead is very large for hook size #" + hook.size + "; better use beads under 2 mm."));
+    if (on(hackle) && hackle.material === "cdc" && thread && thread.material === "140d") w.push(T("140-Denier-Faden zerdrückt empfindliches CDC. Feineren Faden wählen.", "140-denier thread crushes delicate CDC. Choose a finer thread."));
+    if (hook && hook.material === "dry" && (on(weight) && weight.material === "dumbbell" || (on(bead) && bead.material === "tungsten"))) w.push(T("Ein leichter Trockenhaken ist für Beschwerung zu schwach und kann sich aufbiegen.", "A light dry-fly hook is too weak for weight and can bend open."));
+    if (hook && hook.material === "streamer" && hook.size >= 14) w.push(T("Streamerhaken in Größe #" + hook.size + " ist sehr klein; üblich sind #2 bis #10.", "A streamer hook in size #" + hook.size + " is very small; #2 to #10 are usual."));
+    if (hook && hook.material === "dry" && hook.size <= 8 && !on(wing)) w.push(T("Große Trockenfliegen schwimmen besser mit Flügel oder Hechel aus Haar.", "Large dry flies float better with a wing or hackle made of hair."));
+    if (on(wing) && wing.style === "streamer" && ft !== "streamer") w.push(T("Der lange Streamer-Flügel passt eher zu Streamern.", "The long streamer wing suits streamers better."));
+    if (ft === "streamer" && thread && thread.material === "8/0") w.push(T("8/0-Faden reißt bei Rehhaar und Streamern leicht. 6/0 oder 140 Denier ist stabiler.", "8/0 thread breaks easily with deer hair and streamers. 6/0 or 140 denier is stronger."));
     return w;
   }
   const atlasFor = id => window.atlasRowFor ? atlasRowFor(id) : null;
@@ -81,11 +81,11 @@
   function catalogHtml() {
     const q = st.q.trim().toLowerCase();
     const list = FB.FLIES.filter(f => (st.filter === "all" || f.type === st.filter) && (!q || (f.name + " " + f.tag).toLowerCase().includes(q)));
-    const chips = [["all", "Alle"], ["dry", "Trockenfliegen"], ["nymph", "Nymphen"], ["streamer", "Streamer"]].map(([k, n]) => `<button type="button" class="chip-btn ${st.filter === k ? "on" : ""}" data-bf="${k}">${n}</button>`).join("");
+    const chips = [["all", T("Alle", "All")], ["dry", T("Trockenfliegen", "Dry flies")], ["nymph", T("Nymphen", "Nymphs")], ["streamer", T("Streamer", "Streamers")]].map(([k, n]) => `<button type="button" class="chip-btn ${st.filter === k ? "on" : ""}" data-bf="${k}">${n}</button>`).join("");
     const cards = list.slice(0, st.lim).map(f => { const c = TYPE_COL[f.type]; return `<button type="button" class="bcard" data-fly="${f.id}"><span class="bthumb" data-thumb="${f.id}"></span><span class="bname">${E(f.name)}</span><span class="bmeta"><span class="btag" style="background:${c[0]};color:${c[1]}">${FB.TYPES[f.type]}</span><span class="bdiff">${FB.DIFF[f.diff]}</span></span><span class="bsub">${E(f.tag)}</span></button>`; }).join("");
-    return `<div class="filterbar"><div class="fb-row"><label class="sr" for="bQ">Muster suchen</label><input type="search" id="bQ" placeholder="Muster suchen, zum Beispiel Adams oder Bugger …" value="${E(st.q)}"></div><div class="fb-row pillrow">${chips}</div></div>
-      <p class="hint">${list.length} Muster. Tippe eins an, um es anzupassen, oder starte mit einer leeren Fliege.</p>
-      <div class="bgrid"><button type="button" class="bcard bnew" data-new="1"><span class="bplus">+</span><span class="bname">Eigene Fliege bauen</span><span class="bsub">Starte bei null und setze Haken, Körper, Hechel und Flügel selbst zusammen.</span></button>${cards}</div>${list.length > st.lim ? `<button type="button" class="btn more-btn" data-bmore="1">Weitere ${Math.min(24, list.length - st.lim)} Muster anzeigen (${list.length - st.lim} übrig)</button>` : ""}`;
+    return `<div class="filterbar"><div class="fb-row"><label class="sr" for="bQ">${T("Muster suchen", "Search patterns")}</label><input type="search" id="bQ" placeholder="${T("Muster suchen, zum Beispiel Adams oder Bugger …", "Search patterns, for example Adams or Bugger …")}" value="${E(st.q)}"></div><div class="fb-row pillrow">${chips}</div></div>
+      <p class="hint">${T(`${list.length} Muster. Tippe eins an, um es anzupassen, oder starte mit einer leeren Fliege.`, `${list.length} ${list.length === 1 ? "pattern" : "patterns"}. Tap one to customize it, or start with a blank fly.`)}</p>
+      <div class="bgrid"><button type="button" class="bcard bnew" data-new="1"><span class="bplus">+</span><span class="bname">${T("Eigene Fliege bauen", "Build your own fly")}</span><span class="bsub">${T("Starte bei null und setze Haken, Körper, Hechel und Flügel selbst zusammen.", "Start from scratch and put together hook, body, hackle and wing yourself.")}</span></button>${cards}</div>${list.length > st.lim ? `<button type="button" class="btn more-btn" data-bmore="1">${T(`Weitere ${Math.min(24, list.length - st.lim)} Muster anzeigen (${list.length - st.lim} übrig)`, `Show ${Math.min(24, list.length - st.lim)} more patterns (${list.length - st.lim} left)`)}</button>` : ""}`;
   }
   let thumbObs = null;
   function paintThumbs() {
@@ -100,23 +100,23 @@
   /* ---------- Baukasten ---------- */
   function editorRow(t) {
     const def = FB.SLOT_DEFS[t], s = slotOf(st.build, t), open = st.open.has(t);
-    if (!s) return `<div class="bslot off"><div class="bsum"><span class="bsw" style="background:#E3E8E2"></span><span class="bsl"><b>${def.n}</b><small>Nicht dabei</small></span><button type="button" class="btn sm2" data-add="${t}">Hinzufügen</button></div></div>`;
+    if (!s) return `<div class="bslot off"><div class="bsum"><span class="bsw" style="background:#E3E8E2"></span><span class="bsl"><b>${def.n}</b><small>${T("Nicht dabei", "Not included")}</small></span><button type="button" class="btn sm2" data-add="${t}">${T("Hinzufügen", "Add")}</button></div></div>`;
     const on = isOn(s), c = def.color && s.color ? COLOR(s.color) : null;
     const sw = c ? `<span class="bsw" style="background:${c.barred ? "repeating-linear-gradient(45deg,#d8d8d8 0 3px,#3a3a3a 3px 6px)" : c.hex}"></span>` : `<span class="bsw" style="background:#9aa1a8"></span>`;
-    const toggle = def.optional ? `<label class="bsw-on" title="${on ? "Ausschalten" : "Einschalten"}"><input type="checkbox" data-on="${t}" ${on ? "checked" : ""}><span>${on ? "An" : "Aus"}</span></label>` : "";
+    const toggle = def.optional ? `<label class="bsw-on" title="${on ? T("Ausschalten", "Turn off") : T("Einschalten", "Turn on")}"><input type="checkbox" data-on="${t}" ${on ? "checked" : ""}><span>${on ? T("An", "On") : T("Aus", "Off")}</span></label>` : "";
     let body = "";
     if (on) {
       const mats = FB.MATERIALS[t] || [];
       body += `<label class="fld"><span>Material</span><select data-f="material" data-t="${t}">${mats.map(m => `<option value="${m.id}" ${m.id === s.material ? "selected" : ""}>${E(m.n)}</option>`).join("")}</select></label>`;
-      if (def.color) body += `<div class="fld"><span>Farbe</span><div class="bsws">${colorSet(t).map(id => { const cc = COLOR(id); return `<button type="button" class="bsq ${s.color === id ? "on" : ""}" data-color="${id}" data-t="${t}" title="${E(cc.n)}" aria-label="${E(cc.n)}" style="background:${cc.barred ? "repeating-linear-gradient(45deg,#d8d8d8 0 3px,#3a3a3a 3px 6px)" : cc.hex}"></button>`; }).join("")}</div></div>`;
-      if (def.size) body += `<label class="fld"><span>Hakengröße</span><select data-f="size" data-t="${t}">${FB.SIZES.map(z => `<option value="${z}" ${z === s.size ? "selected" : ""}>#${z}</option>`).join("")}</select></label>`;
-      if (def.weight && s.material !== "dumbbell") body += `<label class="fld"><span>Menge</span><select data-f="weight" data-t="${t}">${Object.entries(WEIGHTS).map(([k, n]) => `<option value="${k}" ${k === s.weight ? "selected" : ""}>${n}</option>`).join("")}</select></label>`;
-      if (def.style) body += `<label class="fld"><span>Stil</span><select data-f="style" data-t="${t}">${Object.entries(STYLES[t]).map(([k, n]) => `<option value="${k}" ${k === s.style ? "selected" : ""}>${n}</option>`).join("")}</select></label>`;
-      if (t === "body" && SHELLED.has(s.style)) body += `<div class="fld"><span>Rückenfarbe</span><div class="bsws">${colorSet("body").map(id => { const cc = COLOR(id); return `<button type="button" class="bsq ${s.shell === id ? "on" : ""}" data-shell="${id}" title="${E(cc.n)}" aria-label="${E(cc.n)}" style="background:${cc.hex}"></button>`; }).join("")}</div></div>`;
-      if (def.len) body += `<label class="fld"><span>Faserlänge</span><select data-f="hackLen" data-t="${t}">${Object.entries(LENS).map(([k, n]) => `<option value="${k}" ${k === (s.hackLen || "med") ? "selected" : ""}>${n}</option>`).join("")}</select></label>`;
-      if (def.sweep) body += `<label class="fld"><span>Neigung nach hinten: <b data-sw>${s.hackSweep != null ? s.hackSweep : 18}°</b></span><input type="range" min="0" max="60" step="3" value="${s.hackSweep != null ? s.hackSweep : 18}" data-f="hackSweep" data-t="${t}"></label>`;
-    } else body = `<p class="hint">Dieses Bauteil ist ausgeschaltet.</p>`;
-    return `<details class="bslot ${on ? "" : "off"}" data-slot="${t}" ${open ? "open" : ""}><summary class="bsum">${sw}<span class="bsl"><b>${def.n}</b><small>${on ? E(partText(s)) : "Aus"}</small></span>${toggle}</summary><div class="bbody">${body}</div></details>`;
+      if (def.color) body += `<div class="fld"><span>${T("Farbe", "Color")}</span><div class="bsws">${colorSet(t).map(id => { const cc = COLOR(id); return `<button type="button" class="bsq ${s.color === id ? "on" : ""}" data-color="${id}" data-t="${t}" title="${E(cc.n)}" aria-label="${E(cc.n)}" style="background:${cc.barred ? "repeating-linear-gradient(45deg,#d8d8d8 0 3px,#3a3a3a 3px 6px)" : cc.hex}"></button>`; }).join("")}</div></div>`;
+      if (def.size) body += `<label class="fld"><span>${T("Hakengröße", "Hook size")}</span><select data-f="size" data-t="${t}">${FB.SIZES.map(z => `<option value="${z}" ${z === s.size ? "selected" : ""}>#${z}</option>`).join("")}</select></label>`;
+      if (def.weight && s.material !== "dumbbell") body += `<label class="fld"><span>${T("Menge", "Amount")}</span><select data-f="weight" data-t="${t}">${Object.entries(WEIGHTS).map(([k, n]) => `<option value="${k}" ${k === s.weight ? "selected" : ""}>${n}</option>`).join("")}</select></label>`;
+      if (def.style) body += `<label class="fld"><span>${T("Stil", "Style")}</span><select data-f="style" data-t="${t}">${Object.entries(STYLES[t]).map(([k, n]) => `<option value="${k}" ${k === s.style ? "selected" : ""}>${n}</option>`).join("")}</select></label>`;
+      if (t === "body" && SHELLED.has(s.style)) body += `<div class="fld"><span>${T("Rückenfarbe", "Shellback color")}</span><div class="bsws">${colorSet("body").map(id => { const cc = COLOR(id); return `<button type="button" class="bsq ${s.shell === id ? "on" : ""}" data-shell="${id}" title="${E(cc.n)}" aria-label="${E(cc.n)}" style="background:${cc.hex}"></button>`; }).join("")}</div></div>`;
+      if (def.len) body += `<label class="fld"><span>${T("Faserlänge", "Fiber length")}</span><select data-f="hackLen" data-t="${t}">${Object.entries(LENS).map(([k, n]) => `<option value="${k}" ${k === (s.hackLen || "med") ? "selected" : ""}>${n}</option>`).join("")}</select></label>`;
+      if (def.sweep) body += `<label class="fld"><span>${T("Neigung nach hinten", "Sweep back")}: <b data-sw>${s.hackSweep != null ? s.hackSweep : 18}°</b></span><input type="range" min="0" max="60" step="3" value="${s.hackSweep != null ? s.hackSweep : 18}" data-f="hackSweep" data-t="${t}"></label>`;
+    } else body = `<p class="hint">${T("Dieses Bauteil ist ausgeschaltet.", "This component is turned off.")}</p>`;
+    return `<details class="bslot ${on ? "" : "off"}" data-slot="${t}" ${open ? "open" : ""}><summary class="bsum">${sw}<span class="bsl"><b>${def.n}</b><small>${on ? E(partText(s)) : T("Aus", "Off")}</small></span>${toggle}</summary><div class="bbody">${body}</div></details>`;
   }
   function stepsHtml() {
     const f = st.flyId && FLY(st.flyId); let steps, parts;
@@ -128,7 +128,7 @@
     const i = Math.min(st.step, steps.length - 1);
     return { steps, parts, i };
   }
-  const STEP_TXT = { bead: "Perle aufziehen", hook: "Haken einspannen", thread: "Faden anlegen", weight: "Beschwerungsdraht wickeln", tail: "Schwanz einbinden", body: "Körper wickeln", rib: "Rippung gegenwickeln", thorax: "Brustkorb dubben", hackle: "Hechel wickeln", wing: "Flügel aufsetzen", head: "Kopf formen und abbinden" };
+  const STEP_TXT = { bead: T("Perle aufziehen", "slide on the bead"), hook: T("Haken einspannen", "clamp the hook in the vise"), thread: T("Faden anlegen", "start the thread"), weight: T("Beschwerungsdraht wickeln", "wrap the weighting wire"), tail: T("Schwanz einbinden", "tie in the tail"), body: T("Körper wickeln", "wrap the body"), rib: T("Rippung gegenwickeln", "counter-wrap the rib"), thorax: T("Brustkorb dubben", "dub the thorax"), hackle: T("Hechel wickeln", "wrap the hackle"), wing: T("Flügel aufsetzen", "mount the wing"), head: T("Kopf formen und abbinden", "form the head and tie off") };
 
   function stepViewHtml() {
     const { steps, parts, i } = stepsHtml();
@@ -137,53 +137,53 @@
     const only = last ? null : set;
     const svg = FBDraw.render(st.build, { uid: "st", only, q: 0.7 });
     const newOnes = (parts[i] || []).map(t => { const s = slotOf(st.build, t); return s && isOn(s) ? `<li><b>${FB.SLOT_DEFS[t].n}:</b> ${E(partText(s))}</li>` : ""; }).join("");
-    return `<div class="bstepview"><div class="bstage sm">${svg}</div><div class="bstepbody"><p class="bsno">Schritt ${i + 1} von ${steps.length}</p><p class="bstxt">${E(steps[i])}</p><ul class="bsmat">${newOnes}</ul>
-      <div class="btnrow"><button type="button" class="btn sm2" data-step="-1" ${i === 0 ? "disabled" : ""}>Zurück</button><button type="button" class="btn sm2 pri2" data-step="1" ${last ? "disabled" : ""}>Weiter</button></div></div></div>
+    return `<div class="bstepview"><div class="bstage sm">${svg}</div><div class="bstepbody"><p class="bsno">${T(`Schritt ${i + 1} von ${steps.length}`, `Step ${i + 1} of ${steps.length}`)}</p><p class="bstxt">${E(steps[i])}</p><ul class="bsmat">${newOnes}</ul>
+      <div class="btnrow"><button type="button" class="btn sm2" data-step="-1" ${i === 0 ? "disabled" : ""}>${T("Zurück", "Back")}</button><button type="button" class="btn sm2 pri2" data-step="1" ${last ? "disabled" : ""}>${T("Weiter", "Next")}</button></div></div></div>
       <ol class="bstepslist">${steps.map((t, k) => `<li><button type="button" class="${k === i ? "on" : ""}" data-gostep="${k}">${E(t)}</button></li>`).join("")}</ol>`;
   }
 
   function atlasBlock() {
     const f = st.flyId && FLY(st.flyId), p = f && atlasFor(f.id); if (!p) return "";
     const pills = (p[5] || []).map(id => GROUP_BY_ID[id] ? `<button type="button" class="pill" data-open-grp="${id}">${E(GROUP_BY_ID[id].de)}</button>` : "").join("");
-    return `<div class="bat"><h4>Was dieses Muster imitiert</h4><p>${E(p[2])}</p><p class="hint">Haken ${E(p[3])} · ${E(p[4])}</p><div class="pillrow">${pills}${p[6] ? `<button type="button" class="pill" data-rec="${p[6]}">Binderezept</button>` : ""}<button type="button" class="pill" data-atfind="${E(p[0])}">Im Muster-Atlas</button></div></div>`;
+    return `<div class="bat"><h4>${T("Was dieses Muster imitiert", "What this pattern imitates")}</h4><p>${E(p[2])}</p><p class="hint">${T("Haken", "Hook")} ${E(p[3])} · ${E(p[4])}</p><div class="pillrow">${pills}${p[6] ? `<button type="button" class="pill" data-rec="${p[6]}">${T("Binderezept", "Tying recipe")}</button>` : ""}<button type="button" class="pill" data-atfind="${E(p[0])}">${T("Im Muster-Atlas", "In the pattern atlas")}</button></div></div>`;
   }
 
   function buildHtml() {
     const f = st.flyId && FLY(st.flyId), type = flyType(), c = TYPE_COL[type];
     const hook = slotOf(st.build, "hook");
     const rows = FB.SLOT_ORDER.map(editorRow).join("");
-    return `<div class="bhead"><button type="button" class="btn sm2" data-view="catalog">Alle Muster</button><div class="bnamewrap"><label class="sr" for="bName">Name</label><input id="bName" class="bnameinp" type="text" maxlength="40" value="${E(st.name)}"></div><span class="btag" style="background:${c[0]};color:${c[1]}">${FB.TYPES[type]}</span>${f ? `<span class="bdiff">${FB.DIFF[f.diff]}</span>` : ""}</div>
-      ${f ? `<p class="hint">${E(f.tag)}</p>` : `<p class="hint">Eigene Fliege: Schalte Bauteile ein und aus und stelle Material und Farbe ein.</p>`}
+    return `<div class="bhead"><button type="button" class="btn sm2" data-view="catalog">${T("Alle Muster", "All patterns")}</button><div class="bnamewrap"><label class="sr" for="bName">Name</label><input id="bName" class="bnameinp" type="text" maxlength="40" value="${E(st.name)}"></div><span class="btag" style="background:${c[0]};color:${c[1]}">${FB.TYPES[type]}</span>${f ? `<span class="bdiff">${FB.DIFF[f.diff]}</span>` : ""}</div>
+      ${f ? `<p class="hint">${E(f.tag)}</p>` : `<p class="hint">${T("Eigene Fliege: Schalte Bauteile ein und aus und stelle Material und Farbe ein.", "Your own fly: turn components on and off and set material and color.")}</p>`}
       <div class="bgridmain">
         <div class="bleft"><div class="bprev">
-          <div class="bprevbar"><div class="seg"><button type="button" class="${st.mode === "2d" ? "on" : ""}" data-mode="2d">2D</button><button type="button" class="${st.mode === "3d" ? "on" : ""}" data-mode="3d">3D drehbar</button></div><span class="bsize">${hook ? `${(MAT("hook", hook.material) || {}).n || ""} · #${hook.size}` : ""}</span></div>
+          <div class="bprevbar"><div class="seg"><button type="button" class="${st.mode === "2d" ? "on" : ""}" data-mode="2d">2D</button><button type="button" class="${st.mode === "3d" ? "on" : ""}" data-mode="3d">${T("3D drehbar", "3D, rotatable")}</button></div><span class="bsize">${hook ? `${(MAT("hook", hook.material) || {}).n || ""} · #${hook.size}` : ""}</span></div>
           <div class="bstage" id="bStage"></div>
           <p class="hint" id="bHint"></p>
           <div id="bWarn"></div>
         </div>
         ${atlasBlock()}
-        <div class="bactions"><button type="button" class="btn pri" data-act="save">Build speichern</button><button type="button" class="btn" data-act="shop">Einkaufsliste</button><button type="button" class="btn" data-act="yaml">YAML speichern</button><label class="btn bfile">YAML laden<input type="file" accept=".yaml,.yml,.txt" data-act="load" hidden></label><button type="button" class="btn" data-act="reset">${f ? "Zurücksetzen" : "Neu beginnen"}</button></div>
+        <div class="bactions"><button type="button" class="btn pri" data-act="save">${T("Build speichern", "Save build")}</button><button type="button" class="btn" data-act="shop">${T("Einkaufsliste", "Shopping list")}</button><button type="button" class="btn" data-act="yaml">${T("YAML speichern", "Save YAML")}</button><label class="btn bfile">${T("YAML laden", "Load YAML")}<input type="file" accept=".yaml,.yml,.txt" data-act="load" hidden></label><button type="button" class="btn" data-act="reset">${f ? T("Zurücksetzen", "Reset") : T("Neu beginnen", "Start over")}</button></div>
         <p class="hint bnote" id="bNote" role="status"></p>
         <div id="bShop"></div>
         </div>
-        <div class="bright"><h3 class="bh3">Komponenten</h3><div id="bEdit">${rows}</div>
-          <h3 class="bh3">Bindeanleitung</h3><div id="bSteps"></div></div>
+        <div class="bright"><h3 class="bh3">${T("Komponenten", "Components")}</h3><div id="bEdit">${rows}</div>
+          <h3 class="bh3">${T("Bindeanleitung", "Tying steps")}</h3><div id="bSteps"></div></div>
       </div>`;
   }
 
   function shopText() {
-    const b = st.build, L = [`Einkaufsliste: ${st.name}`, `${FB.TYPES[flyType()]}`, ""];
-    const h = slotOf(b, "hook"); if (h) L.push(`Haken: ${(MAT("hook", h.material) || {}).n}, Größe #${h.size}`);
-    FB.SLOT_ORDER.forEach(t => { const s = slotOf(b, t); if (!s || !isOn(s) || t === "hook") return; let line = `${FB.SLOT_DEFS[t].n}: ${partText(s)}`; if (t === "bead" && h) line += ` (Ø ca. ${beadMm(h.size)} mm)`; if (t === "weight" && h && s.material !== "dumbbell") line += ` (Draht ${wireMm(h.size)})`; L.push(line); });
+    const b = st.build, L = [T(`Einkaufsliste: ${st.name}`, `Shopping list: ${st.name}`), `${FB.TYPES[flyType()]}`, ""];
+    const h = slotOf(b, "hook"); if (h) L.push(T(`Haken: ${(MAT("hook", h.material) || {}).n}, Größe #${h.size}`, `Hook: ${(MAT("hook", h.material) || {}).n}, size #${h.size}`));
+    FB.SLOT_ORDER.forEach(t => { const s = slotOf(b, t); if (!s || !isOn(s) || t === "hook") return; let line = `${FB.SLOT_DEFS[t].n}: ${partText(s)}`; if (t === "bead" && h) line += T(` (Ø ca. ${decSep(beadMm(h.size))} mm)`, ` (Ø approx. ${beadMm(h.size)} mm)`); if (t === "weight" && h && s.material !== "dumbbell") line += T(` (Draht ${wireMm(h.size)})`, ` (wire ${wireMm(h.size)})`); L.push(line); });
     return L.join("\n");
   }
   function toYaml() {
-    const b = st.build, L = ["# Fly Ento · Fliegen-Baukasten", `name: ${JSON.stringify(st.name)}`, `type: ${flyType()}`, `base: ${st.flyId || "eigene"}`, "slots:"];
+    const b = st.build, L = [T("# Fly Ento · Fliegen-Baukasten", "# Fly Ento · Fly builder"), `name: ${JSON.stringify(st.name)}`, `type: ${flyType()}`, `base: ${st.flyId || T("eigene", "custom")}`, "slots:"];
     b.slots.forEach(s => { L.push(`  - type: ${s.type}`); Object.entries(s).forEach(([k, v]) => { if (k !== "type") L.push(`    ${k}: ${typeof v === "string" && /[:#]/.test(v) ? JSON.stringify(v) : v}`); }); });
     return L.join("\n") + "\n";
   }
   function fromYaml(text) {
-    const slots = []; let cur = null, name = "Geladene Fliege", base = null;
+    const slots = []; let cur = null, name = T("Geladene Fliege", "Loaded fly"), base = null;
     text.split(/\r?\n/).forEach(line => {
       if (!line.trim() || line.trim().startsWith("#")) return;
       let m;
@@ -193,7 +193,7 @@
       if (cur && (m = line.match(/^\s+(\w+):\s*(.*)$/))) { let v = m[2].trim(); if (v === "true") v = true; else if (v === "false") v = false; else if (/^-?\d+(\.\d+)?$/.test(v)) v = Number(v); else if (/^".*"$/.test(v)) { try { v = JSON.parse(v); } catch (e) {} } cur[m[1]] = v; }
     });
     const ok = slots.filter(s => FB.SLOT_DEFS[s.type]);
-    if (!ok.length || !ok.find(s => s.type === "hook")) throw new Error("Keine gültige Fliege in der Datei.");
+    if (!ok.length || !ok.find(s => s.type === "hook")) throw new Error(T("Keine gültige Fliege in der Datei.", "No valid fly in the file."));
     return { name, base, slots: ok };
   }
 
@@ -201,30 +201,30 @@
   function paintPreview() {
     const stage = $("#bStage"); if (!stage) return;
     const hint = $("#bHint");
-    if (st.mode === "2d") { if (window.FB3D && FB3D.active()) FB3D.destroy(); stage.innerHTML = FBDraw.render(st.build, { uid: "pv", q: 1 }); if (hint) hint.textContent = "Seitenansicht mit Hakenöhr links. Die Größe der Fliege folgt der Hakengröße."; }
-    else { stage.innerHTML = '<p class="hint bload">3D wird geladen …</p>'; if (hint) hint.textContent = "Ziehen zum Drehen, Mausrad oder zwei Finger zum Zoomen."; load3D().then(() => { if (st.mode !== "3d" || !$("#bStage")) return; $("#bStage").innerHTML = ""; FB3D.mount($("#bStage"), st.build); }).catch(() => { const s = $("#bStage"); if (s) s.innerHTML = '<p class="hint bload">Die 3D-Ansicht konnte nicht geladen werden. Du bist vermutlich offline und hast die Seite noch nicht gespeichert.</p>'; }); }
+    if (st.mode === "2d") { if (window.FB3D && FB3D.active()) FB3D.destroy(); stage.innerHTML = FBDraw.render(st.build, { uid: "pv", q: 1 }); if (hint) hint.textContent = T("Seitenansicht mit Hakenöhr links. Die Größe der Fliege folgt der Hakengröße.", "Side view with the hook eye on the left. The fly's size follows the hook size."); }
+    else { stage.innerHTML = '<p class="hint bload">' + T("3D wird geladen …", "Loading 3D …") + '</p>'; if (hint) hint.textContent = T("Ziehen zum Drehen, Mausrad oder zwei Finger zum Zoomen.", "Drag to rotate, mouse wheel or two fingers to zoom."); load3D().then(() => { if (st.mode !== "3d" || !$("#bStage")) return; $("#bStage").innerHTML = ""; FB3D.mount($("#bStage"), st.build); }).catch(() => { const s = $("#bStage"); if (s) s.innerHTML = '<p class="hint bload">' + T("Die 3D-Ansicht konnte nicht geladen werden. Du bist vermutlich offline und hast die Seite noch nicht gespeichert.", "The 3D view could not be loaded. You are probably offline and have not saved the page yet.") + '</p>'; }); }
   }
   function paintSide() {
     const w = warnings(), el = $("#bWarn");
-    if (el) el.innerHTML = w.length ? `<ul class="bwarn">${w.map(x => `<li>${E(x)}</li>`).join("")}</ul>` : `<p class="bok">Keine Unverträglichkeiten gefunden.</p>`;
+    if (el) el.innerHTML = w.length ? `<ul class="bwarn">${w.map(x => `<li>${E(x)}</li>`).join("")}</ul>` : `<p class="bok">${T("Keine Unverträglichkeiten gefunden.", "No conflicts found.")}</p>`;
     const sp = $("#bSteps"); if (sp) sp.innerHTML = stepViewHtml();
-    const shop = $("#bShop"); if (shop) shop.innerHTML = st.shop ? `<div class="bshop"><h4>Einkaufsliste</h4><pre>${E(shopText())}</pre><div class="btnrow"><button type="button" class="btn sm2" data-act="copyshop">Kopieren</button><button type="button" class="btn sm2" data-act="dlshop">Als Datei</button></div></div>` : "";
+    const shop = $("#bShop"); if (shop) shop.innerHTML = st.shop ? `<div class="bshop"><h4>${T("Einkaufsliste", "Shopping list")}</h4><pre>${E(shopText())}</pre><div class="btnrow"><button type="button" class="btn sm2" data-act="copyshop">${T("Kopieren", "Copy")}</button><button type="button" class="btn sm2" data-act="dlshop">${T("Als Datei", "As a file")}</button></div></div>` : "";
   }
   function refresh() { if (st.mode === "3d" && window.FB3D && FB3D.active()) FB3D.update(st.build); else paintPreview(); paintSide(); }
   function note(t) { st.toast = t; const n = $("#bNote"); if (n) n.textContent = t; setTimeout(() => { if (st.toast === t) { st.toast = ""; const n2 = $("#bNote"); if (n2) n2.textContent = ""; } }, 3500); }
 
   function minehtml() {
-    if (!saved.length) return `<div class="empty"><p><b>Noch keine Builds gespeichert.</b></p><p class="hint">Öffne ein Muster, passe es an und tippe auf „Build speichern“. Deine Builds bleiben auf diesem Gerät.</p><button type="button" class="btn pri" data-view="catalog">Muster ansehen</button></div>`;
-    return `<p class="hint">${saved.length === 1 ? "1 gespeicherter Build" : saved.length + " gespeicherte Builds"}, nur auf diesem Gerät.</p><div class="bgrid">${saved.map(s => { const c = TYPE_COL[s.type] || TYPE_COL.nymph; return `<div class="bcard bsaved"><span class="bthumb" data-sthumb="${s.sid}"></span><span class="bname">${E(s.name)}</span><span class="bmeta"><span class="btag" style="background:${c[0]};color:${c[1]}">${FB.TYPES[s.type] || ""}</span><span class="bdiff">${new Date(s.t).toLocaleDateString("de-DE")}</span></span><span class="btnrow"><button type="button" class="btn sm2" data-oset="${s.sid}">Öffnen</button><button type="button" class="btn sm2 danger" data-del="${s.sid}">Löschen</button></span></div>`; }).join("")}</div>`;
+    if (!saved.length) return `<div class="empty"><p><b>${T("Noch keine Builds gespeichert.", "No builds saved yet.")}</b></p><p class="hint">${T("Öffne ein Muster, passe es an und tippe auf „Build speichern“. Deine Builds bleiben auf diesem Gerät.", "Open a pattern, customize it and tap “Save build”. Your builds stay on this device.")}</p><button type="button" class="btn pri" data-view="catalog">${T("Muster ansehen", "Browse patterns")}</button></div>`;
+    return `<p class="hint">${saved.length === 1 ? T("1 gespeicherter Build", "1 saved build") : saved.length + T(" gespeicherte Builds", " saved builds")}${T(", nur auf diesem Gerät.", ", only on this device.")}</p><div class="bgrid">${saved.map(s => { const c = TYPE_COL[s.type] || TYPE_COL.nymph; return `<div class="bcard bsaved"><span class="bthumb" data-sthumb="${s.sid}"></span><span class="bname">${E(s.name)}</span><span class="bmeta"><span class="btag" style="background:${c[0]};color:${c[1]}">${FB.TYPES[s.type] || ""}</span><span class="bdiff">${new Date(s.t).toLocaleDateString(T("de-DE", "en-US"))}</span></span><span class="btnrow"><button type="button" class="btn sm2" data-oset="${s.sid}">${T("Öffnen", "Open")}</button><button type="button" class="btn sm2 danger" data-del="${s.sid}">${T("Löschen", "Delete")}</button></span></div>`; }).join("")}</div>`;
   }
 
   function draw() {
-    const seg = `<div class="seg lg" role="tablist" aria-label="Baukasten"><button type="button" class="${st.view === "catalog" ? "on" : ""}" data-view="catalog">Muster</button><button type="button" class="${st.view === "build" ? "on" : ""}" data-view="build">Baukasten</button><button type="button" class="${st.view === "mine" ? "on" : ""}" data-view="mine">Deine Builds${saved.length ? " (" + saved.length + ")" : ""}</button></div>`;
-    const head = `<div class="page-head"><h2>Fliegen bauen</h2><p>Setze eine Fliege Bauteil für Bauteil zusammen: Haken, Körper, Hechel, Flügel. Du siehst sie sofort von der Seite oder in 3D, bekommst die Bindeanleitung und eine Einkaufsliste. Alles läuft auf deinem Gerät, auch offline.</p></div>`;
+    const seg = `<div class="seg lg" role="tablist" aria-label="${T("Baukasten", "Fly builder")}"><button type="button" class="${st.view === "catalog" ? "on" : ""}" data-view="catalog">${T("Muster", "Patterns")}</button><button type="button" class="${st.view === "build" ? "on" : ""}" data-view="build">${T("Baukasten", "Builder")}</button><button type="button" class="${st.view === "mine" ? "on" : ""}" data-view="mine">${T("Deine Builds", "Your builds")}${saved.length ? " (" + saved.length + ")" : ""}</button></div>`;
+    const head = `<div class="page-head"><h2>${T("Fliegen bauen", "Build flies")}</h2><p>${T("Setze eine Fliege Bauteil für Bauteil zusammen: Haken, Körper, Hechel, Flügel. Du siehst sie sofort von der Seite oder in 3D, bekommst die Bindeanleitung und eine Einkaufsliste. Alles läuft auf deinem Gerät, auch offline.", "Put a fly together component by component: hook, body, hackle, wing. You see it right away from the side or in 3D, and get the tying steps and a shopping list. Everything runs on your device, even offline.")}</p></div>`;
     let main;
     if (st.view === "catalog") main = catalogHtml();
     else if (st.view === "mine") main = minehtml();
-    else { if (!st.build) { st.build = makeScratch(); st.flyId = null; st.name = "Meine Fliege"; } main = buildHtml(); }
+    else { if (!st.build) { st.build = makeScratch(); st.flyId = null; st.name = T("Meine Fliege", "My fly"); } main = buildHtml(); }
     if (window.FB3D && FB3D.active() && st.view !== "build") FB3D.destroy();
     host.innerHTML = head + seg + `<div id="bMain">${main}</div>`;
     if (st.view === "catalog") paintThumbs();
@@ -239,7 +239,7 @@
   }
   function openScratch() {
     const sc = store.get("flyento.scratch", null);
-    st.flyId = null; if (sc && sc.build && sc.build.slots) { st.build = clone(sc.build); st.build.custom = true; st.name = sc.name || "Meine Fliege"; } else { st.build = makeScratch(); st.name = "Meine Fliege"; }
+    st.flyId = null; if (sc && sc.build && sc.build.slots) { st.build = clone(sc.build); st.build.custom = true; st.name = sc.name || T("Meine Fliege", "My fly"); } else { st.build = makeScratch(); st.name = T("Meine Fliege", "My fly"); }
     st.step = 0; st.shop = false; st.view = "build"; draw();
   }
 
@@ -252,7 +252,7 @@
   }
   function rerenderSlot(t) { const old = host.querySelector(`[data-slot="${t}"]`) || host.querySelector(`#bEdit > .bslot:nth-child(${FB.SLOT_ORDER.indexOf(t) + 1})`); const tmp = document.createElement("div"); tmp.innerHTML = editorRow(t); if (old && tmp.firstElementChild) old.replaceWith(tmp.firstElementChild); }
   function download(name, text, mime) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text], { type: mime || "text/plain" })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); }
-  const fileBase = () => (st.name || "fliege").replace(/[^a-z0-9äöüß]+/gi, "_").replace(/^_|_$/g, "") || "fliege";
+  const fileBase = () => (st.name || T("fliege", "fly")).replace(/[^a-z0-9äöüß]+/gi, "_").replace(/^_|_$/g, "") || T("fliege", "fly");
 
   host.addEventListener("click", e => {
     const t = e.target;
@@ -273,12 +273,12 @@
     if ((b = t.closest("[data-open-grp]"))) { if (typeof openGroup === "function") openGroup(b.dataset.openGrp); return; }
     if ((b = t.closest("[data-act]"))) {
       const a = b.dataset.act;
-      if (a === "save") { const sid = "b" + Date.now(); const fly = st.flyId && FLY(st.flyId); saved = [{ sid, flyId: st.flyId, name: st.name || "Meine Fliege", type: flyType(), custom: !fly, slots: st.build.slots.map(s => ({ ...s })), t: Date.now() }, ...saved.filter(x => !(x.flyId && x.flyId === st.flyId && x.name === st.name))].slice(0, 40); persistSaved(); note("Gespeichert unter „Deine Builds“."); const seg = host.querySelector('[data-view="mine"]'); if (seg) seg.textContent = "Deine Builds (" + saved.length + ")"; }
+      if (a === "save") { const sid = "b" + Date.now(); const fly = st.flyId && FLY(st.flyId); saved = [{ sid, flyId: st.flyId, name: st.name || T("Meine Fliege", "My fly"), type: flyType(), custom: !fly, slots: st.build.slots.map(s => ({ ...s })), t: Date.now() }, ...saved.filter(x => !(x.flyId && x.flyId === st.flyId && x.name === st.name))].slice(0, 40); persistSaved(); note(T("Gespeichert unter „Deine Builds“.", "Saved under “Your builds”.")); const seg = host.querySelector('[data-view="mine"]'); if (seg) seg.textContent = T("Deine Builds", "Your builds") + " (" + saved.length + ")"; }
       else if (a === "shop") { st.shop = !st.shop; paintSide(); }
-      else if (a === "yaml") { download(fileBase() + ".yaml", toYaml(), "application/x-yaml"); note("YAML-Datei gespeichert."); }
-      else if (a === "reset") { if (st.flyId) openFly(st.flyId); else { st.build = makeScratch(); st.name = "Meine Fliege"; persistScratch(); draw(); } }
-      else if (a === "copyshop") { if (navigator.clipboard) navigator.clipboard.writeText(shopText()).then(() => note("Einkaufsliste kopiert."), () => note("Kopieren nicht möglich.")); }
-      else if (a === "dlshop") { download(fileBase() + "_einkaufsliste.txt", shopText(), "text/plain"); }
+      else if (a === "yaml") { download(fileBase() + ".yaml", toYaml(), "application/x-yaml"); note(T("YAML-Datei gespeichert.", "YAML file saved.")); }
+      else if (a === "reset") { if (st.flyId) openFly(st.flyId); else { st.build = makeScratch(); st.name = T("Meine Fliege", "My fly"); persistScratch(); draw(); } }
+      else if (a === "copyshop") { if (navigator.clipboard) navigator.clipboard.writeText(shopText()).then(() => note(T("Einkaufsliste kopiert.", "Shopping list copied.")), () => note(T("Kopieren nicht möglich.", "Copying is not possible."))); }
+      else if (a === "dlshop") { download(fileBase() + T("_einkaufsliste.txt", "_shopping_list.txt"), shopText(), "text/plain"); }
     }
   });
   host.addEventListener("input", e => {
@@ -291,7 +291,7 @@
     const t = e.target;
     if (t.matches("select[data-f]")) { setField(t.dataset.t, t.dataset.f, t.value); rerenderSlot(t.dataset.t); refresh(); return; }
     if (t.matches("input[data-on]")) { const s = slotOf(st.build, t.dataset.on); if (!s) return; s.enabled = t.checked; if (t.checked) st.open.add(t.dataset.on); persistScratch(); rerenderSlot(t.dataset.on); refresh(); return; }
-    if (t.matches('input[data-act="load"]')) { const file = t.files && t.files[0]; if (!file) return; const r = new FileReader(); r.onload = () => { try { const p = fromYaml(String(r.result)); st.flyId = p.base && FLY(p.base) ? p.base : null; st.build = { id: st.flyId || "scratch", custom: !st.flyId, slots: p.slots }; st.name = p.name; st.step = 0; persistScratch(); st.view = "build"; draw(); note("Fliege aus der Datei geladen."); } catch (err) { note(err.message || "Datei nicht lesbar."); } }; r.readAsText(file); t.value = ""; }
+    if (t.matches('input[data-act="load"]')) { const file = t.files && t.files[0]; if (!file) return; const r = new FileReader(); r.onload = () => { try { const p = fromYaml(String(r.result)); st.flyId = p.base && FLY(p.base) ? p.base : null; st.build = { id: st.flyId || "scratch", custom: !st.flyId, slots: p.slots }; st.name = p.name; st.step = 0; persistScratch(); st.view = "build"; draw(); note(T("Fliege aus der Datei geladen.", "Fly loaded from the file.")); } catch (err) { note(err.message || T("Datei nicht lesbar.", "File not readable.")); } }; r.readAsText(file); t.value = ""; }
   });
   host.addEventListener("toggle", e => { const d = e.target; if (d.matches && d.matches("details.bslot")) { if (d.open) st.open.add(d.dataset.slot); else st.open.delete(d.dataset.slot); } }, true);
 

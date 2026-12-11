@@ -1,7 +1,7 @@
 "use strict";
 /* Offline-Modus: Grundseite beim Installieren speichern, Fotos beim Ansehen. */
-const VERSION = "flyento-v96";
-const CORE = ["./", "index.html", "style.css?v=96", "data.js?v=96", "data_extra.js?v=96", "subphotos.js?v=96", "mapdata.js?v=96", "app.js?v=96", "features.js?v=96", "deep.js?v=96", "wissen.js?v=96", "neu.js?v=96", "manifest.webmanifest", "icon-192.png", "builder-data.js?v=96", "builder2d.js?v=96", "wiki-data.js?v=96", "wiki.js?v=96", "builder.js?v=96", "builder3d.js?v=96", "lib/three.min.js?v=96", "lib/OrbitControls.js?v=96"];
+const VERSION = "flyento-v98";
+const CORE = ["./", "index.html", "style.css?v=98", "i18n.js?v=98", "data.js?v=98", "data_extra.js?v=98", "data-en.js?v=98", "data_extra-en.js?v=98", "subphotos.js?v=98", "mapdata.js?v=98", "app.js?v=98", "features.js?v=98", "deep.js?v=98", "wissen.js?v=98", "neu.js?v=98", "manifest.webmanifest", "icon-192.png", "builder-data.js?v=98", "builder-data-en.js?v=98", "builder2d.js?v=98", "wiki-data.js?v=98", "wiki.js?v=98", "builder.js?v=98", "builder3d.js?v=98", "lib/three.min.js?v=98", "lib/OrbitControls.js?v=98"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => Promise.all(CORE.map(u => c.add(u).catch(() => {})))).then(() => self.skipWaiting()));

@@ -558,7 +558,7 @@ const FBDraw = (function () {
 
     // Größe/Fläche
     const ox = (H.W - H.cw * k) / 2 + 22 * k, oy = H.Hh * H.oy;
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${H.W} ${H.Hh}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Fliege in Seitenansicht"><g transform="translate(${f1(ox)},${f1(oy)}) scale(${f1(k * 100) / 100})">${o.join("")}</g></svg>`;
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${H.W} ${H.Hh}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${T("Fliege in Seitenansicht", "Fly, side view")}"><g transform="translate(${f1(ox)},${f1(oy)}) scale(${f1(k * 100) / 100})">${o.join("")}</g></svg>`;
   }
 
   return { render, makeHook, colorOf, shade, hookGeom, layout, finishOf };

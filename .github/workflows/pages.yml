@@ -24,19 +24,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check JavaScript syntax
         run: |
-          node --check site/data.js
-          node --check site/data_extra.js
-          node --check site/subphotos.js
-          node --check site/app.js
-          node --check site/features.js
-          node --check site/deep.js
-          node --check site/wissen.js
-          node --check site/neu.js
-          node --check site/builder-data.js
-          node --check site/builder2d.js
-          node --check site/builder.js
-          node --check site/builder3d.js
-          node --check site/sw.js
+          for f in site/*.js; do node --check "$f" || exit 1; done
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

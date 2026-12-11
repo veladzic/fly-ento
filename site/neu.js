@@ -3,110 +3,110 @@
 
 /* ============ MUSTER-ATLAS ============ */
 const PATTERNS = [
-  ["Pheasant Tail", "Nymphe", "Schlanke Eintagsfliegen-Nymphen (Baetis, Sumpfeintagsfliegen)", "#12–18", "ganzjährig, Standardnymphe", ["baetidae", "leptophlebiidae"], "pheasant-tail", "ptn"],
-  ["Gold Ribbed Hare’s Ear", "Nymphe", "Kriecher, Klammerer und Köcherfliegenlarven: ein Allrounder", "#10–16", "ganzjährig", ["ephemerellidae", "heptageniidae", "limnephilidae"], "hares-ear"],
-  ["Prince Nymph", "Nymphe", "Vor allem Attraktor; groß gebunden auch Steinfliegennymphe", "#10–14", "Frühjahr, leicht getrübtes Wasser", ["perlodidae", "perlidae"], "", "prince"],
-  ["Copper John", "Nymphe", "Eintagsfliegen-Nymphen; Kupferdraht und Kugelkopf, sinkt schnell", "#12–18", "tiefe Pools, schnelle Strömung, Hochwasser", ["baetidae", "heptageniidae"], "", "copperjohn"],
-  ["Zebra Midge", "Nymphe", "Zuckmückenlarve und -puppe", "#16–22", "ganzjährig, im Winter besonders wichtig", ["midge_larva", "midge_pupa"], "zebra-midge", "zebra"],
-  ["Perdigon", "Nymphe", "Schlanke Nymphen, Zuckmückenlarven; sehr schlank und schwer, sinkt schnell", "#12–18", "Euronymphing, Strömung", ["baetidae", "midge_larva"], "", "perdigon"],
-  ["Frenchie", "Nymphe", "Eintagsfliegen-Nymphen, Pheasant-Tail-Variante mit auffälligem Punkt", "#14–18", "Euronymphing, klares Wasser", ["baetidae"], "", "frenchie"],
-  ["Czech Nymph", "Nymphe", "Freilebende Köcherfliegenlarven und Flohkrebse; schwer, gerippt", "#8–14", "schnelles Wasser, Tightline", ["rhyacophilidae", "hydropsychidae", "gammarus"], "", "czech"],
-  ["Flohkrebs (Scud)", "Nymphe", "Gammarus: halbmondförmig, grau-oliv bis orange", "#12–16", "kalkreiche Bäche, Krautbänke, ganzjährig", ["gammarus"], "", "scud"],
-  ["Kaufmann’s Stonefly", "Nymphe", "Große Steinfliegen-Nymphe, flach und dunkel", "#6–10", "vor und während des Steinfliegenschlupfs", ["perlidae", "pteronarcyidae"], ""],
-  ["Damselfly Nymph", "Nymphe", "Kleinlibellenlarve, schlank mit Schwanzblättchen", "#10–12", "Sommer, Krautbänke, Seen", ["zygoptera"], "", "damsel"],
-  ["San Juan Worm", "Nymphe", "Würmer; wirkt besonders nach Regen und bei trübem Wasser", "#10–14", "nach Regen, Hochwasser", [], "san-juan-worm", "sanjuan"],
-  ["Partridge & Orange", "Nassfliege", "Emerger und aufsteigende Nymphe (Soft Hackle)", "#12–16", "Schlupf, Swing am Ende der Drift", ["baetidae", "ephemerellidae"], "partridge-orange", "partridgeorange"],
-  ["Klinkhamer", "Emerger", "Emerger, Zuckmücke und Köcherfliege im Oberflächenfilm", "#10–18", "Schlupf, ruhige Strecken", ["baetidae", "midge_pupa", "limnephilidae"], "klinkhamer", "klinkhammer"],
-  ["Barr’s Emerger", "Emerger", "Baetis/BWO-Emerger", "#16–20", "kühle, bedeckte Tage, Herbst und Frühjahr", ["baetidae"], ""],
-  ["RS2", "Emerger", "Winzige Baetis- und Zuckmücken-Emerger", "#20–24", "selektive Fische, klares Wasser", ["baetidae", "midge_pupa"], "", "rs2"],
-  ["Sparkle Pupa", "Puppe", "Aufsteigende Köcherfliegenpuppe mit Luftblase", "#12–16", "Köcherfliegenschlupf, Swing", ["limnephilidae", "hydropsychidae"], "sparkle-pupa"],
-  ["Griffith’s Gnat", "Trockenfliege", "Zuckmücken im Cluster; sichtbar und dennoch klein", "#18–22", "ruhige Pools, kalte Tage", ["midge_adult"], "griffiths-gnat"],
-  ["Adams", "Trockenfliege", "Allgemeine graue Eintagsfliege", "#12–18", "ganzjährig, wenn nichts Genaueres bekannt", ["baetidae", "ephemerellidae"], "adams", "adams_std"],
-  ["Parachute Adams", "Trockenfliege", "Wie Adams, liegt tiefer im Film, gut sichtbar", "#12–20", "ruhige bis mittlere Strömung", ["baetidae", "ephemerellidae"], "", "adams"],
-  ["BWO Comparadun", "Trockenfliege", "Baetis-Dun, ohne Hackle, im Film", "#16–20", "Herbst und Frühjahr, kühle Tage", ["baetidae"], "", "comparadun"],
-  ["CDC Spent Spinner", "Spinner", "Spinner mit flachen Flügeln im Film", "#12–18", "Abend, Spinnerfall", ["baetidae", "ephemerellidae", "heptageniidae"], "cdc-spinner"],
-  ["Rusty Spinner", "Spinner", "Rostfarbener Spinner vieler Eintagsfliegen", "#14–18", "Abend, Spinnerfall", ["baetidae", "heptageniidae"], "", "rustyspinner"],
-  ["Light Cahill", "Trockenfliege", "Helle, cremefarbene Eintagsfliegen im Sommer", "#12–16", "Sommerabende", ["heptageniidae"], "", "cahill"],
-  ["Elk Hair Caddis", "Trockenfliege", "Adulte Köcherfliege; schwimmt auch in rauem Wasser", "#12–18", "Sommer, Abend, mit Skitter", ["limnephilidae", "brachycentridae", "hydropsychidae"], "elk-hair-caddis", "caddis"],
-  ["Goddard Caddis", "Trockenfliege", "Adulte Köcherfliege, Hirschhaar-Körper, sehr schwimmfähig", "#10–14", "Köcherfliegenschlupf, schnelles Wasser", ["limnephilidae"], "", "goddard"],
-  ["Stimulator", "Trockenfliege", "Große Steinfliegen und Köcherfliegen, auch Attraktor und Indikator", "#6–12", "Sommer, Dry-Dropper", ["perlidae", "limnephilidae"], "stimulator", "stimulator"],
-  ["Royal Wulff", "Attraktor", "Kein genaues Insekt; sichtbar, schwimmt gut in rauer Strömung", "#8–16", "Gebirgsbäche, Taschenwasser", [], "", "wulff"],
-  ["Humpy", "Attraktor", "Pocketwater-Fliege, hoch schwimmend, gut sichtbar", "#10–16", "Taschenwasser und Riffles", [], "", "humpy"],
-  ["Foam Ant", "Terrestrial", "Ameise", "#14–18", "Sommer und Spätsommer, Ufer", ["lasius", "alate"], "foam-ant"],
-  ["Foam Beetle", "Terrestrial", "Käfer", "#12–16", "Sommer, bewachsene Ufer", ["coccinellidae", "phyllopertha"], "", "beetle"],
-  ["Dave’s Hopper", "Terrestrial", "Heuschrecke", "#8–12", "Sommer, windige Tage, Wiesenufer", ["caelifera", "tettigonia"], ""],
-  ["Hawthorn Fly", "Terrestrial", "Märzfliege (Bibio): schwarz, lange Beine", "#12–14", "Frühjahr (April, Mai), windige Tage", ["bibio"], ""],
-  ["Woolly Bugger", "Streamer", "Fischbrut, Egel, Libellenlarven", "#4–10", "Hochwasser, große Fische, kaltes Wasser", ["leech", "anisoptera"], "woolly-bugger", "woolly"],
-  ["Muddler Minnow", "Streamer", "Koppe (Groppe) und große Heuschrecke", "#4–10", "Dämmerung, trübes Wasser", ["caelifera"], "", "muddler"]
+  ["Pheasant Tail", T("Nymphe", "Nymph"), T("Schlanke Eintagsfliegen-Nymphen (Baetis, Sumpfeintagsfliegen)", "Slender mayfly nymphs (Baetis, prong-gilled mayflies)"), "#12–18", T("ganzjährig, Standardnymphe", "year-round, standard nymph"), ["baetidae", "leptophlebiidae"], "pheasant-tail", "ptn"],
+  ["Gold Ribbed Hare’s Ear", T("Nymphe", "Nymph"), T("Kriecher, Klammerer und Köcherfliegenlarven: ein Allrounder", "Crawlers, clingers and caddis larvae: an all-rounder"), "#10–16", T("ganzjährig", "year-round"), ["ephemerellidae", "heptageniidae", "limnephilidae"], "hares-ear"],
+  ["Prince Nymph", T("Nymphe", "Nymph"), T("Vor allem Attraktor; groß gebunden auch Steinfliegennymphe", "Mainly an attractor; tied large, also a stonefly nymph"), "#10–14", T("Frühjahr, leicht getrübtes Wasser", "spring, slightly stained water"), ["perlodidae", "perlidae"], "", "prince"],
+  ["Copper John", T("Nymphe", "Nymph"), T("Eintagsfliegen-Nymphen; Kupferdraht und Kugelkopf, sinkt schnell", "Mayfly nymphs; copper wire and bead head, sinks fast"), "#12–18", T("tiefe Pools, schnelle Strömung, Hochwasser", "deep pools, fast current, high water"), ["baetidae", "heptageniidae"], "", "copperjohn"],
+  ["Zebra Midge", T("Nymphe", "Nymph"), T("Zuckmückenlarve und -puppe", "Midge larva and pupa"), "#16–22", T("ganzjährig, im Winter besonders wichtig", "year-round, especially important in winter"), ["midge_larva", "midge_pupa"], "zebra-midge", "zebra"],
+  ["Perdigon", T("Nymphe", "Nymph"), T("Schlanke Nymphen, Zuckmückenlarven; sehr schlank und schwer, sinkt schnell", "Slender nymphs, midge larvae; very slim and heavy, sinks fast"), "#12–18", T("Euronymphing, Strömung", "Euro nymphing, current"), ["baetidae", "midge_larva"], "", "perdigon"],
+  ["Frenchie", T("Nymphe", "Nymph"), T("Eintagsfliegen-Nymphen, Pheasant-Tail-Variante mit auffälligem Punkt", "Mayfly nymphs, Pheasant Tail variant with a conspicuous spot"), "#14–18", T("Euronymphing, klares Wasser", "Euro nymphing, clear water"), ["baetidae"], "", "frenchie"],
+  ["Czech Nymph", T("Nymphe", "Nymph"), T("Freilebende Köcherfliegenlarven und Flohkrebse; schwer, gerippt", "Free-living caddis larvae and scuds; heavy, ribbed"), "#8–14", T("schnelles Wasser, Tightline", "fast water, tight-line"), ["rhyacophilidae", "hydropsychidae", "gammarus"], "", "czech"],
+  [T("Flohkrebs (Scud)", "Scud"), T("Nymphe", "Nymph"), T("Gammarus: halbmondförmig, grau-oliv bis orange", "Gammarus: crescent-shaped, gray-olive to orange"), "#12–16", T("kalkreiche Bäche, Krautbänke, ganzjährig", "calcium-rich streams, weed beds, year-round"), ["gammarus"], "", "scud"],
+  ["Kaufmann’s Stonefly", T("Nymphe", "Nymph"), T("Große Steinfliegen-Nymphe, flach und dunkel", "Large stonefly nymph, flat and dark"), "#6–10", T("vor und während des Steinfliegenschlupfs", "before and during the stonefly hatch"), ["perlidae", "pteronarcyidae"], ""],
+  ["Damselfly Nymph", T("Nymphe", "Nymph"), T("Kleinlibellenlarve, schlank mit Schwanzblättchen", "Damselfly larva, slender with tail gills"), "#10–12", T("Sommer, Krautbänke, Seen", "summer, weed beds, lakes"), ["zygoptera"], "", "damsel"],
+  ["San Juan Worm", T("Nymphe", "Nymph"), T("Würmer; wirkt besonders nach Regen und bei trübem Wasser", "Worms; works especially after rain and in murky water"), "#10–14", T("nach Regen, Hochwasser", "after rain, high water"), [], "san-juan-worm", "sanjuan"],
+  ["Partridge & Orange", T("Nassfliege", "Wet fly"), T("Emerger und aufsteigende Nymphe (Soft Hackle)", "Emerger and rising nymph (soft hackle)"), "#12–16", T("Schlupf, Swing am Ende der Drift", "hatch, swing at the end of the drift"), ["baetidae", "ephemerellidae"], "partridge-orange", "partridgeorange"],
+  ["Klinkhamer", "Emerger", T("Emerger, Zuckmücke und Köcherfliege im Oberflächenfilm", "Emerger, midge and caddisfly in the surface film"), "#10–18", T("Schlupf, ruhige Strecken", "hatch, calm stretches"), ["baetidae", "midge_pupa", "limnephilidae"], "klinkhamer", "klinkhammer"],
+  ["Barr’s Emerger", "Emerger", T("Baetis/BWO-Emerger", "Baetis/BWO emerger"), "#16–20", T("kühle, bedeckte Tage, Herbst und Frühjahr", "cool, overcast days, fall and spring"), ["baetidae"], ""],
+  ["RS2", "Emerger", T("Winzige Baetis- und Zuckmücken-Emerger", "Tiny Baetis and midge emergers"), "#20–24", T("selektive Fische, klares Wasser", "selective fish, clear water"), ["baetidae", "midge_pupa"], "", "rs2"],
+  ["Sparkle Pupa", T("Puppe", "Pupa"), T("Aufsteigende Köcherfliegenpuppe mit Luftblase", "Rising caddis pupa with air bubble"), "#12–16", T("Köcherfliegenschlupf, Swing", "caddis hatch, swing"), ["limnephilidae", "hydropsychidae"], "sparkle-pupa"],
+  ["Griffith’s Gnat", T("Trockenfliege", "Dry fly"), T("Zuckmücken im Cluster; sichtbar und dennoch klein", "Clustered midges; visible yet small"), "#18–22", T("ruhige Pools, kalte Tage", "calm pools, cold days"), ["midge_adult"], "griffiths-gnat"],
+  ["Adams", T("Trockenfliege", "Dry fly"), T("Allgemeine graue Eintagsfliege", "General gray mayfly"), "#12–18", T("ganzjährig, wenn nichts Genaueres bekannt", "year-round, when nothing more specific is known"), ["baetidae", "ephemerellidae"], "adams", "adams_std"],
+  ["Parachute Adams", T("Trockenfliege", "Dry fly"), T("Wie Adams, liegt tiefer im Film, gut sichtbar", "Like the Adams, sits lower in the film, easy to see"), "#12–20", T("ruhige bis mittlere Strömung", "slow to moderate current"), ["baetidae", "ephemerellidae"], "", "adams"],
+  ["BWO Comparadun", T("Trockenfliege", "Dry fly"), T("Baetis-Dun, ohne Hackle, im Film", "Baetis dun, no hackle, in the film"), "#16–20", T("Herbst und Frühjahr, kühle Tage", "fall and spring, cool days"), ["baetidae"], "", "comparadun"],
+  ["CDC Spent Spinner", "Spinner", T("Spinner mit flachen Flügeln im Film", "Spinner with flat wings in the film"), "#12–18", T("Abend, Spinnerfall", "evening, spinner fall"), ["baetidae", "ephemerellidae", "heptageniidae"], "cdc-spinner"],
+  ["Rusty Spinner", "Spinner", T("Rostfarbener Spinner vieler Eintagsfliegen", "Rust-colored spinner of many mayflies"), "#14–18", T("Abend, Spinnerfall", "evening, spinner fall"), ["baetidae", "heptageniidae"], "", "rustyspinner"],
+  ["Light Cahill", T("Trockenfliege", "Dry fly"), T("Helle, cremefarbene Eintagsfliegen im Sommer", "Pale, cream-colored mayflies in summer"), "#12–16", T("Sommerabende", "summer evenings"), ["heptageniidae"], "", "cahill"],
+  ["Elk Hair Caddis", T("Trockenfliege", "Dry fly"), T("Adulte Köcherfliege; schwimmt auch in rauem Wasser", "Adult caddisfly; floats even in rough water"), "#12–18", T("Sommer, Abend, mit Skitter", "summer, evening, with a skitter"), ["limnephilidae", "brachycentridae", "hydropsychidae"], "elk-hair-caddis", "caddis"],
+  ["Goddard Caddis", T("Trockenfliege", "Dry fly"), T("Adulte Köcherfliege, Hirschhaar-Körper, sehr schwimmfähig", "Adult caddisfly, deer-hair body, very buoyant"), "#10–14", T("Köcherfliegenschlupf, schnelles Wasser", "caddis hatch, fast water"), ["limnephilidae"], "", "goddard"],
+  ["Stimulator", T("Trockenfliege", "Dry fly"), T("Große Steinfliegen und Köcherfliegen, auch Attraktor und Indikator", "Large stoneflies and caddisflies, also an attractor and indicator"), "#6–12", T("Sommer, Dry-Dropper", "summer, dry-dropper"), ["perlidae", "limnephilidae"], "stimulator", "stimulator"],
+  ["Royal Wulff", T("Attraktor", "Attractor"), T("Kein genaues Insekt; sichtbar, schwimmt gut in rauer Strömung", "No specific insect; visible, floats well in rough current"), "#8–16", T("Gebirgsbäche, Taschenwasser", "mountain streams, pocket water"), [], "", "wulff"],
+  ["Humpy", T("Attraktor", "Attractor"), T("Pocketwater-Fliege, hoch schwimmend, gut sichtbar", "Pocket-water fly, rides high, easy to see"), "#10–16", T("Taschenwasser und Riffles", "pocket water and riffles"), [], "", "humpy"],
+  ["Foam Ant", "Terrestrial", T("Ameise", "Ant"), "#14–18", T("Sommer und Spätsommer, Ufer", "summer and late summer, banks"), ["lasius", "alate"], "foam-ant"],
+  ["Foam Beetle", "Terrestrial", T("Käfer", "Beetle"), "#12–16", T("Sommer, bewachsene Ufer", "summer, vegetated banks"), ["coccinellidae", "phyllopertha"], "", "beetle"],
+  ["Dave’s Hopper", "Terrestrial", T("Heuschrecke", "Grasshopper"), "#8–12", T("Sommer, windige Tage, Wiesenufer", "summer, windy days, meadow banks"), ["caelifera", "tettigonia"], ""],
+  ["Hawthorn Fly", "Terrestrial", T("Märzfliege (Bibio): schwarz, lange Beine", "March fly (Bibio): black, long legs"), "#12–14", T("Frühjahr (April, Mai), windige Tage", "spring (April, May), windy days"), ["bibio"], ""],
+  ["Woolly Bugger", "Streamer", T("Fischbrut, Egel, Libellenlarven", "Fish fry, leeches, dragonfly larvae"), "#4–10", T("Hochwasser, große Fische, kaltes Wasser", "high water, big fish, cold water"), ["leech", "anisoptera"], "woolly-bugger", "woolly"],
+  ["Muddler Minnow", "Streamer", T("Koppe (Groppe) und große Heuschrecke", "Sculpin and large grasshopper"), "#4–10", T("Dämmerung, trübes Wasser", "dusk, murky water"), ["caelifera"], "", "muddler"]
 ];
 
 /* ============ PROBE & WASSERQUALITÄT ============ */
 const KICK_STEPS = [
-  "Prüfe vorher die Regeln: Das Entnehmen von Tieren aus dem Wasser kann eingeschränkt sein. In Bayern z. B. erstreckt sich das Fischereirecht auch auf Fischnährtiere, in Schottland ist das Stören von Laichbetten verboten. Frage den Bewirtschafter.",
-  "Wähle eine Stelle mit Kies oder Steinen in Strömung. Stelle das Netz flussabwärts von dir senkrecht auf den Grund, die Öffnung gegen die Strömung. Du stehst direkt oberhalb des Netzes.",
-  "Wirble mit den Füßen den Boden etwa einen Meter oberhalb des Netzes auf (kicken), etwa 20 bis 30 Sekunden. Die Tiere treiben ins Netz.",
-  "Kippe den Inhalt in eine helle Schale mit sauberem Wasser. So erkennst du Größe, Form und Farbe.",
-  "Vergleiche die häufigsten Tiere mit den Fliegen in deiner Box. Du brauchst keinen Artnamen, nur Größe, Form und Farbe.",
-  "Setze alle Tiere sofort zurück ins Wasser, geschützte Arten (Krebse, Muscheln) sofort."
+  T("Prüfe vorher die Regeln: Das Entnehmen von Tieren aus dem Wasser kann eingeschränkt sein. In Bayern z. B. erstreckt sich das Fischereirecht auch auf Fischnährtiere, in Schottland ist das Stören von Laichbetten verboten. Frage den Bewirtschafter.", "Check the rules first: taking animals out of the water may be restricted. In Bavaria, for example, fishing rights also cover fish-food organisms, and in Scotland disturbing spawning beds is prohibited. Ask the fishery manager."),
+  T("Wähle eine Stelle mit Kies oder Steinen in Strömung. Stelle das Netz flussabwärts von dir senkrecht auf den Grund, die Öffnung gegen die Strömung. Du stehst direkt oberhalb des Netzes.", "Pick a spot with gravel or stones in the current. Set the net upright on the bottom downstream of you, with the opening facing into the current. You stand directly upstream of the net."),
+  T("Wirble mit den Füßen den Boden etwa einen Meter oberhalb des Netzes auf (kicken), etwa 20 bis 30 Sekunden. Die Tiere treiben ins Netz.", "Stir up the bottom with your feet about one meter upstream of the net (kicking) for about 20 to 30 seconds. The animals drift into the net."),
+  T("Kippe den Inhalt in eine helle Schale mit sauberem Wasser. So erkennst du Größe, Form und Farbe.", "Empty the contents into a light-colored tray with clean water. That way you can see size, shape and color."),
+  T("Vergleiche die häufigsten Tiere mit den Fliegen in deiner Box. Du brauchst keinen Artnamen, nur Größe, Form und Farbe.", "Compare the most common animals with the flies in your box. You don't need a species name, just size, shape and color."),
+  T("Setze alle Tiere sofort zurück ins Wasser, geschützte Arten (Krebse, Muscheln) sofort.", "Put all animals back in the water right away, protected species (crayfish, mussels) immediately.")
 ];
 const KICK_MAP = [
-  ["Schlanke Nymphe, 3 Schwanzfäden, schwimmt flink", "Eintagsfliege (z. B. Baetis)", "Pheasant Tail #16–20"],
-  ["Flache, breite Nymphe unter Steinen, 2–3 Schwanzfäden", "Klammerer (Heptageniidae)", "Hare’s Ear oder flache Nymphe #10–14"],
-  ["Robuste Nymphe, ruppiges Aussehen, zwischen Steinen", "Kriecher (Ephemerellidae)", "Hare’s Ear #12–16"],
-  ["Larve im Köcher aus Sand oder Steinchen", "Köcherfliege (z. B. Limnephilidae)", "Köcherlarven-Imitation #10–14"],
-  ["Grüne oder gelbliche Larve ohne Köcher", "Freilebende Köcherfliege (Rhyacophila)", "Czech Nymph, Green Rock Worm #10–14"],
-  ["Große, kräftige Nymphe mit 2 Schwanzfäden", "Steinfliege", "Stonefly Nymph #6–10"],
-  ["Seitlich gedrückt, krümmt sich, hüpft", "Flohkrebs (Gammarus)", "Scud #12–16"],
-  ["Rote oder helle Würmchen", "Zuckmückenlarven", "Zebra Midge #16–20"],
-  ["Flach, grau, viele Beine", "Wasserassel", "Isopod / Scud in grau"]
+  [T("Schlanke Nymphe, 3 Schwanzfäden, schwimmt flink", "Slender nymph, 3 tails, swims quickly"), T("Eintagsfliege (z. B. Baetis)", "Mayfly (e.g. Baetis)"), "Pheasant Tail #16–20"],
+  [T("Flache, breite Nymphe unter Steinen, 2–3 Schwanzfäden", "Flat, wide nymph under stones, 2–3 tails"), T("Klammerer (Heptageniidae)", "Clinger (Heptageniidae)"), T("Hare’s Ear oder flache Nymphe #10–14", "Hare’s Ear or flat nymph #10–14")],
+  [T("Robuste Nymphe, ruppiges Aussehen, zwischen Steinen", "Sturdy nymph, rough-looking, between stones"), T("Kriecher (Ephemerellidae)", "Crawler (Ephemerellidae)"), "Hare’s Ear #12–16"],
+  [T("Larve im Köcher aus Sand oder Steinchen", "Larva in a case of sand or small stones"), T("Köcherfliege (z. B. Limnephilidae)", "Caddisfly (e.g. Limnephilidae)"), T("Köcherlarven-Imitation #10–14", "Cased caddis imitation #10–14")],
+  [T("Grüne oder gelbliche Larve ohne Köcher", "Green or yellowish larva without a case"), T("Freilebende Köcherfliege (Rhyacophila)", "Free-living caddisfly (Rhyacophila)"), "Czech Nymph, Green Rock Worm #10–14"],
+  [T("Große, kräftige Nymphe mit 2 Schwanzfäden", "Large, robust nymph with 2 tails"), T("Steinfliege", "Stonefly"), "Stonefly Nymph #6–10"],
+  [T("Seitlich gedrückt, krümmt sich, hüpft", "Flattened sideways, curls up, hops"), T("Flohkrebs (Gammarus)", "Scud (Gammarus)"), "Scud #12–16"],
+  [T("Rote oder helle Würmchen", "Red or pale little worms"), T("Zuckmückenlarven", "Midge larvae"), "Zebra Midge #16–20"],
+  [T("Flach, grau, viele Beine", "Flat, gray, many legs"), T("Wasserassel", "Aquatic sowbug"), T("Isopod / Scud in grau", "Isopod / scud in gray")]
 ];
 const AMPEL = [
-  ["Empfindlich (gute Wasserqualität)", "Steinfliegen allgemein, Klammerer (Heptageniidae), Kriecher (Ephemerellidae), viele Köcherfliegen (z. B. Rhyacophilidae, Brachycentridae)"],
-  ["Mittel (breite Toleranz)", "Schwimmer (Baetidae), Netzbauer (Hydropsychidae), Köcherbauer (Limnephilidae, mittel bis empfindlich), Flohkrebse"],
-  ["Tolerant (belastete oder schlammige Strecken)", "Rote Zuckmückenlarven (Chironomus), Wasserasseln, Egel, Schlammröhrenwürmer"]
+  [T("Empfindlich (gute Wasserqualität)", "Sensitive (good water quality)"), T("Steinfliegen allgemein, Klammerer (Heptageniidae), Kriecher (Ephemerellidae), viele Köcherfliegen (z. B. Rhyacophilidae, Brachycentridae)", "Stoneflies in general, clingers (Heptageniidae), crawlers (Ephemerellidae), many caddisflies (e.g. Rhyacophilidae, Brachycentridae)")],
+  [T("Mittel (breite Toleranz)", "Moderate (broad tolerance)"), T("Schwimmer (Baetidae), Netzbauer (Hydropsychidae), Köcherbauer (Limnephilidae, mittel bis empfindlich), Flohkrebse", "Swimmers (Baetidae), net-spinners (Hydropsychidae), case builders (Limnephilidae, moderate to sensitive), scuds")],
+  [T("Tolerant (belastete oder schlammige Strecken)", "Tolerant (polluted or silty stretches)"), T("Rote Zuckmückenlarven (Chironomus), Wasserasseln, Egel, Schlammröhrenwürmer", "Red midge larvae (Chironomus), aquatic sowbugs, leeches, sludge worms")]
 ];
 const SAPRO = [
-  ["I", "unbelastet bis sehr gering belastet", "unter 1,5", "Perla marginata (Steinfliege, 1,2); Epeorus assimilis (Eintagsfliege, 1,3)"],
-  ["I–II", "gering belastet", "1,5–1,8", "–"],
-  ["II", "mäßig belastet", "1,8–2,3", "Brachycentrus subnubilus (Köcherfliege, 2,0); Gammarus roeseli (Flohkrebs, 2,2)"],
-  ["II–III", "kritisch belastet", "2,3–2,7", "–"],
-  ["III", "stark verschmutzt", "2,7–3,2", "Wasserassel Asellus aquaticus (2,8); Eintags-, Stein- und Köcherfliegen fehlen meist"],
-  ["III–IV", "sehr stark verschmutzt", "3,2–3,5", "Rote Zuckmückenlarve Chironomus plumosus (3,4)"],
-  ["IV", "übermäßig verschmutzt", "3,5–4,0", "–"]
+  ["I", T("unbelastet bis sehr gering belastet", "unpolluted to very slightly polluted"), T("unter 1,5", "below 1.5"), T("Perla marginata (Steinfliege, 1,2); Epeorus assimilis (Eintagsfliege, 1,3)", "Perla marginata (stonefly, 1.2); Epeorus assimilis (mayfly, 1.3)")],
+  ["I–II", T("gering belastet", "slightly polluted"), T("1,5–1,8", "1.5–1.8"), "–"],
+  ["II", T("mäßig belastet", "moderately polluted"), T("1,8–2,3", "1.8–2.3"), T("Brachycentrus subnubilus (Köcherfliege, 2,0); Gammarus roeseli (Flohkrebs, 2,2)", "Brachycentrus subnubilus (caddisfly, 2.0); Gammarus roeseli (scud, 2.2)")],
+  ["II–III", T("kritisch belastet", "critically polluted"), T("2,3–2,7", "2.3–2.7"), "–"],
+  ["III", T("stark verschmutzt", "heavily polluted"), T("2,7–3,2", "2.7–3.2"), T("Wasserassel Asellus aquaticus (2,8); Eintags-, Stein- und Köcherfliegen fehlen meist", "Aquatic sowbug Asellus aquaticus (2.8); mayflies, stoneflies and caddisflies are usually absent")],
+  ["III–IV", T("sehr stark verschmutzt", "very heavily polluted"), T("3,2–3,5", "3.2–3.5"), T("Rote Zuckmückenlarve Chironomus plumosus (3,4)", "Red midge larva Chironomus plumosus (3.4)")],
+  ["IV", T("übermäßig verschmutzt", "excessively polluted"), T("3,5–4,0", "3.5–4.0"), "–"]
 ];
 
 /* ============ BEUTE DER FISCHE ============ */
 const PREY = [
-  {k: "bachforelle", t: "Bachforelle", lead: "Opportunist: frisst, was in der Drift ankommt und mit wenig Aufwand zu fangen ist.",
-   stand: "Strömungskanten, hinter Steinen, unter Ufern. Größere Fische stehen mit Deckung im Rücken.",
-   food: "In nahrungsreichen Bächen stammt der Hauptteil der Beute aus dem Wasser: Eintagsfliegen, Zweiflügler (Zuckmücken und andere), Krebse. In Seen und Stauräumen spielen Fische und Krebse eine größere Rolle. Große Forellen fressen zunehmend Fische, Krebse und große Insekten.",
-   season: "Spätsommer: weniger Wasserinsekten, mehr Landinsekten (Ameisen, Käfer, Heuschrecken). Winter: Nymphen und Zuckmücken. Frühjahr und Herbst: Baetis und andere Eintagsfliegen.",
-   tips: "Größe und Silhouette zuerst, dann Muster. Prüfe, was treibt, bevor du die Fliege wählst.",
-   src: "Quelle: allgemeine Fachliteratur; keine einzelne Studie geprüft"},
-  {k: "regenbogen", t: "Regenbogenforelle", lead: "In Mitteleuropa meist besetzt. Sehr aktiv, nimmt auch auffällige Fliegen.",
-   stand: "Schnelleres, freies Wasser, Strömungszungen, Pool-Einläufe.",
-   food: "Wie die Bachforelle: Insektenlarven, Zuckmücken, Flohkrebse, Landinsekten, kleine Fische. Besetzte Fische nehmen nach dem Besatz zunächst oft alles Auffällige, später werden sie selektiver.",
-   season: "Frühjahr: Nymphen, Streamer; Sommer: Trockenfliegen und Terrestrials; Herbst: Baetis.",
-   tips: "Gröberes Tippet und größere Muster sind eher möglich als bei Bachforelle oder Äsche.",
-   src: "Quelle: allgemeine Erfahrung; keine gewässerspezifische Studie geprüft"},
-  {k: "aesche", t: "Äsche", lead: "Feiner Fresser mit vielen kleinen Aufnahmen, steht oft im offenen Wasser.",
-   stand: "Run und Pool, freie Strömung, tiefere Strecken. Steigt zum Futter senkrecht auf.",
-   food: "Überwiegend Wasserinsekten. In Untersuchungen wurden aus der Drift vor allem Eintagsfliegen bevorzugt gefressen. Sie nimmt auch Bodentiere (Köcherfliegenlarven, Schnecken und Muscheln, Krebstiere). Landinsekten ergänzen die Nahrung, besonders im Spätsommer. Ein einzelner Fisch ist oft auf nur 2–3 Beutetypen fixiert.",
-   season: "Ändert sich mit Saison, Alter und Fluss. Ältere Äschen fressen mehr am Boden.",
-   tips: "Auf Eintagsfliegen-Schlupf und -Spinnerfall setzen. Kleine Fliegen, feines Tippet, sauber präsentieren. Wenn sie ablehnt: Größe und Silhouette prüfen.",
-   src: "Quelle: Nature Scientific Reports (2019) und weitere Arbeiten zur Äschenernährung"},
-  {k: "barbe", t: "Barbe", lead: "Grundfresser mit unterständigem Maul, wühlt im Kies.",
-   stand: "Schnelle Kiesbänke und Rinnen, hinter Steinen. Oft in Gruppen.",
-   food: "Vorwiegend Bodentiere: kleine Krebse, Insektenlarven, Muscheln, Eintags- und Zuckmückenlarven. Junge Fische fressen viele Zuckmückenlarven und Kieselalgen.",
-   season: "Wärmere Monate: aktiv am Grund. Im Winter oft in großen Gruppen in ruhigeren Abschnitten.",
-   tips: "Beschwerte Nymphe oder Streamer am Grund. Trockenfliegen spielen selten eine Rolle.",
-   src: "Quellen: FishBase, Wikipedia (Barbus barbus), Studien zu Barben"},
-  {k: "doebel", t: "Döbel", lead: "Allesfresser mit großem Maul, nimmt auch große Fliegen.",
-   stand: "Unter Überhängen und Bäumen, in Pool-Köpfen, im Schatten.",
-   food: "Wasser- und Landinsekten, Pflanzenteile, Fische und andere Kleintiere. Junge Fische fressen gemischt in flachen Uferzonen, große vor allem Flohkrebse und Kleinfische, gelegentlich Flusskrebse.",
-   season: "Spätsommer: Heuschrecken und Käfer wirken gut.",
-   tips: "Hopper, Käfer, Nymphen, kleine Streamer. Vorsichtig anschleichen: Döbel sind scheu.",
-   src: "Quellen: Wikipedia (Squalius cephalus), Fachartikel zur Ernährung"}
+  {k: "bachforelle", t: T("Bachforelle", "Brown trout"), lead: T("Opportunist: frisst, was in der Drift ankommt und mit wenig Aufwand zu fangen ist.", "Opportunist: eats whatever comes down in the drift and can be caught with little effort."),
+   stand: T("Strömungskanten, hinter Steinen, unter Ufern. Größere Fische stehen mit Deckung im Rücken.", "Current seams, behind rocks, under banks. Bigger fish hold with cover at their back."),
+   food: T("In nahrungsreichen Bächen stammt der Hauptteil der Beute aus dem Wasser: Eintagsfliegen, Zweiflügler (Zuckmücken und andere), Krebse. In Seen und Stauräumen spielen Fische und Krebse eine größere Rolle. Große Forellen fressen zunehmend Fische, Krebse und große Insekten.", "In food-rich streams most of the prey comes from the water: mayflies, true flies (midges and others), crustaceans. In lakes and reservoirs, fish and crustaceans play a bigger role. Large trout increasingly eat fish, crustaceans and large insects."),
+   season: T("Spätsommer: weniger Wasserinsekten, mehr Landinsekten (Ameisen, Käfer, Heuschrecken). Winter: Nymphen und Zuckmücken. Frühjahr und Herbst: Baetis und andere Eintagsfliegen.", "Late summer: fewer aquatic insects, more terrestrials (ants, beetles, grasshoppers). Winter: nymphs and midges. Spring and fall: Baetis and other mayflies."),
+   tips: T("Größe und Silhouette zuerst, dann Muster. Prüfe, was treibt, bevor du die Fliege wählst.", "Size and silhouette first, then pattern. Check what is drifting before you choose the fly."),
+   src: T("Quelle: allgemeine Fachliteratur; keine einzelne Studie geprüft", "Source: general technical literature; no single study checked")},
+  {k: "regenbogen", t: T("Regenbogenforelle", "Rainbow trout"), lead: T("In Mitteleuropa meist besetzt. Sehr aktiv, nimmt auch auffällige Fliegen.", "Mostly stocked in Central Europe. Very active, also takes flashy flies."),
+   stand: T("Schnelleres, freies Wasser, Strömungszungen, Pool-Einläufe.", "Faster, open water, current tongues, pool inlets."),
+   food: T("Wie die Bachforelle: Insektenlarven, Zuckmücken, Flohkrebse, Landinsekten, kleine Fische. Besetzte Fische nehmen nach dem Besatz zunächst oft alles Auffällige, später werden sie selektiver.", "Like the brown trout: insect larvae, midges, scuds, terrestrials, small fish. Right after stocking, stocked fish often take anything conspicuous; later they become more selective."),
+   season: T("Frühjahr: Nymphen, Streamer; Sommer: Trockenfliegen und Terrestrials; Herbst: Baetis.", "Spring: nymphs, streamers; summer: dry flies and terrestrials; fall: Baetis."),
+   tips: T("Gröberes Tippet und größere Muster sind eher möglich als bei Bachforelle oder Äsche.", "Heavier tippet and larger patterns are more feasible than with brown trout or grayling."),
+   src: T("Quelle: allgemeine Erfahrung; keine gewässerspezifische Studie geprüft", "Source: general experience; no water-specific study checked")},
+  {k: "aesche", t: T("Äsche", "Grayling"), lead: T("Feiner Fresser mit vielen kleinen Aufnahmen, steht oft im offenen Wasser.", "Delicate feeder taking many small items, often holds in open water."),
+   stand: T("Run und Pool, freie Strömung, tiefere Strecken. Steigt zum Futter senkrecht auf.", "Runs and pools, open current, deeper stretches. Rises vertically to food."),
+   food: T("Überwiegend Wasserinsekten. In Untersuchungen wurden aus der Drift vor allem Eintagsfliegen bevorzugt gefressen. Sie nimmt auch Bodentiere (Köcherfliegenlarven, Schnecken und Muscheln, Krebstiere). Landinsekten ergänzen die Nahrung, besonders im Spätsommer. Ein einzelner Fisch ist oft auf nur 2–3 Beutetypen fixiert.", "Mostly aquatic insects. In studies, mayflies were the preferred prey taken from the drift. It also takes bottom-dwelling animals (caddis larvae, snails and mussels, crustaceans). Terrestrials supplement the diet, especially in late summer. A single fish is often fixed on just 2–3 prey types."),
+   season: T("Ändert sich mit Saison, Alter und Fluss. Ältere Äschen fressen mehr am Boden.", "Changes with season, age and river. Older grayling feed more on the bottom."),
+   tips: T("Auf Eintagsfliegen-Schlupf und -Spinnerfall setzen. Kleine Fliegen, feines Tippet, sauber präsentieren. Wenn sie ablehnt: Größe und Silhouette prüfen.", "Focus on mayfly hatches and spinner falls. Small flies, fine tippet, clean presentation. If it refuses: check size and silhouette."),
+   src: T("Quelle: Nature Scientific Reports (2019) und weitere Arbeiten zur Äschenernährung", "Source: Nature Scientific Reports (2019) and further work on grayling diet")},
+  {k: "barbe", t: T("Barbe", "Barbel"), lead: T("Grundfresser mit unterständigem Maul, wühlt im Kies.", "Bottom feeder with an underslung mouth, roots through the gravel."),
+   stand: T("Schnelle Kiesbänke und Rinnen, hinter Steinen. Oft in Gruppen.", "Fast gravel bars and runs, behind rocks. Often in groups."),
+   food: T("Vorwiegend Bodentiere: kleine Krebse, Insektenlarven, Muscheln, Eintags- und Zuckmückenlarven. Junge Fische fressen viele Zuckmückenlarven und Kieselalgen.", "Mainly bottom-dwelling animals: small crustaceans, insect larvae, mussels, mayfly and midge larvae. Young fish eat many midge larvae and diatoms."),
+   season: T("Wärmere Monate: aktiv am Grund. Im Winter oft in großen Gruppen in ruhigeren Abschnitten.", "Warmer months: active on the bottom. In winter often in large groups in calmer sections."),
+   tips: T("Beschwerte Nymphe oder Streamer am Grund. Trockenfliegen spielen selten eine Rolle.", "Weighted nymph or streamer on the bottom. Dry flies rarely play a role."),
+   src: T("Quellen: FishBase, Wikipedia (Barbus barbus), Studien zu Barben", "Sources: FishBase, Wikipedia (Barbus barbus), studies on barbel")},
+  {k: "doebel", t: T("Döbel", "Chub"), lead: T("Allesfresser mit großem Maul, nimmt auch große Fliegen.", "Omnivore with a big mouth, also takes large flies."),
+   stand: T("Unter Überhängen und Bäumen, in Pool-Köpfen, im Schatten.", "Under overhangs and trees, at the heads of pools, in the shade."),
+   food: T("Wasser- und Landinsekten, Pflanzenteile, Fische und andere Kleintiere. Junge Fische fressen gemischt in flachen Uferzonen, große vor allem Flohkrebse und Kleinfische, gelegentlich Flusskrebse.", "Aquatic and terrestrial insects, plant matter, fish and other small animals. Young fish eat a mixed diet in shallow margins, large ones mainly scuds and small fish, occasionally crayfish."),
+   season: T("Spätsommer: Heuschrecken und Käfer wirken gut.", "Late summer: grasshoppers and beetles work well."),
+   tips: T("Hopper, Käfer, Nymphen, kleine Streamer. Vorsichtig anschleichen: Döbel sind scheu.", "Hoppers, beetles, nymphs, small streamers. Approach carefully: chub are wary."),
+   src: T("Quellen: Wikipedia (Squalius cephalus), Fachartikel zur Ernährung", "Sources: Wikipedia (Squalius cephalus), technical articles on diet")}
 ];
 
 (function neuPages() {
@@ -120,77 +120,81 @@ const PREY = [
   const BFLY = {"Gold Ribbed Hare’s Ear": "hares", "Kaufmann’s Stonefly": "kaufmannstone", "Barr’s Emerger": "barrsemerger", "Sparkle Pupa": "caddispupa", "Griffith’s Gnat": "griffith", "CDC Spent Spinner": "cdcspent", "Foam Ant": "foamant", "Dave’s Hopper": "daveshopper", "Hawthorn Fly": "hawthorn"};
   /* Atlas-Angaben für alle Baukasten-Muster, die nicht in PATTERNS stehen: [Typ, Imitiert, Haken, Einsatz, Gruppen] */
   const BINFO = {
-    cdcdun: ["Trockenfliege", "Eintagsfliegen-Dun mit CDC-Flügel, sehr natürlich im Film", "#14–20", "ruhiges Wasser, selektive Fische", ["baetidae", "ephemerellidae"]],
-    bwo: ["Trockenfliege", "Blue Winged Olive: olivgraue Baetis- und Serratella-Duns", "#16–22", "kühle, bedeckte Tage im Frühjahr und Herbst", ["baetidae", "ephemerellidae"]],
-    pmd: ["Trockenfliege", "Pale Morning Dun: helle, gelbliche Ephemerella-Duns", "#14–18", "Sommer, späte Vormittage", ["ephemerellidae"]],
-    marchbrown: ["Trockenfliege", "Märzbraune: große braune Klammerer-Duns (Rhithrogena, Ecdyonurus)", "#12–14", "März bis Mai, mittags", ["heptageniidae"]],
-    quillgordon: ["Trockenfliege", "Frühe graue Eintagsfliege (Epeorus)", "#12–14", "Frühjahr, erste Schlüpfe", ["heptageniidae"]],
-    hendrickson: ["Trockenfliege", "Rötlich-grauer Ephemerella-Dun", "#12–14", "April bis Mai, Nachmittag", ["ephemerellidae"]],
-    greendrake: ["Trockenfliege", "Große Maifliege (Ephemera danica)", "#8–12", "Mai bis Juni, Maifliegenschlupf", ["ephemeridae"]],
-    yellowsally: ["Trockenfliege", "Gelbe kleine Steinfliegen (Isoperla, Chloroperla)", "#14–16", "Mai bis Juli, abends", ["chloroperlidae", "perlodidae"]],
-    blackgnat: ["Trockenfliege", "Kleine schwarze Fliegen, Märzfliege, Zuckmücken", "#16–20", "Frühjahr, windige Tage", ["bibio", "midge_adult"]],
-    mosquito: ["Trockenfliege", "Mücken und kleine graue Fliegen", "#14–18", "Sommer, Bäche und Seen", ["midge_adult"]],
-    sparkledun: ["Emerger", "Schlüpfende Eintagsfliege mit Larvenhülle", "#14–20", "Schlupf, glatte Strecken", ["baetidae", "ephemerellidae"]],
-    xcaddis: ["Emerger", "Schlüpfende Köcherfliege mit Puppenhülle", "#14–18", "Köcherfliegenschlupf, abends", ["hydropsychidae", "brachycentridae"]],
-    trico: ["Spinner", "Winzige Tricos und Kleine Weiße beim Spinnerfall", "#20–24", "Sommermorgen, Spinnerfall", ["leptohyphidae", "caenidae"]],
-    coachman: ["Attraktor", "Kein bestimmtes Insekt: klassischer Attraktor mit rotem Band", "#10–16", "Gebirgsbäche, Erkunden", []],
-    greywulff: ["Attraktor", "Große graue Eintagsfliegen (ursprünglich Gray Drakes), schwimmt in rauem Wasser", "#10–14", "Gebirgsbäche", ["siphlonuridae", "ephemeridae"]],
-    irresistible: ["Attraktor", "Sehr schwimmfähiger, gesponnener Hirschhaar-Körper (Joe Messinger); Attraktor, auch Eintagsfliegen", "#10–16", "Taschenwasser, Dry-Dropper", []],
-    globug: ["Attraktor", "Fischei", "#10–16", "Winter und Frühjahr, zur Laichzeit", []],
-    chernobyl: ["Terrestrial", "Große Heuschrecken (Mormon Cricket) und Steinfliegen; trägt eine schwere Nymphe", "#6–10", "Sommer, Dry-Dropper", ["caelifera", "tettigonia", "perlidae"]],
-    flyingant: ["Terrestrial", "Fliegende Ameisen beim Schwärmflug", "#14–18", "Spätsommer, schwüle Tage", ["alate"]],
-    stimiduo: ["Terrestrial", "Heuschrecke aus Schaumstoff", "#8–12", "Sommer, Wiesenufer", ["caelifera", "tettigonia"]],
-    renegade: ["Trockenfliege", "Allround-Fliege mit zwei Hecheln, nass oder trocken", "#12–18", "Gebirgsbäche, Seen", []],
-    ptsofthackle: ["Nassfliege", "Aufsteigende Eintagsfliegen-Nymphe mit Rebhuhn-Hechel", "#12–16", "Schlupf, Swing am Ende der Drift", ["baetidae"]],
-    woolyworm: ["Nassfliege", "Ursprünglich Bärenspinner-Raupe (Woolly Bear); heute große Larven von Steinfliegen und Libellen", "#6–12", "Seen, Gebirgsbäche", ["perlidae", "anisoptera"]],
-    flashpt: ["Nymphe", "Eintagsfliegen-Nymphe; der Glitzerrücken soll die Gasblase schlupfbereiter Nymphen andeuten (Händlerangabe)", "#14–18", "ganzjährig, vor allem vor dem Schlupf", ["baetidae", "leptophlebiidae"]],
-    flashhares: ["Nymphe", "Kriecher und Klammerer; der Glitzerrücken soll die Gasblase schlupfbereiter Nymphen andeuten (Händlerangabe)", "#10–16", "ganzjährig", ["ephemerellidae", "heptageniidae"]],
-    hotspotpt: ["Nymphe", "Pheasant Tail mit leuchtendem Thorax (Hotspot)", "#14–18", "klares Wasser", ["baetidae"]],
-    twobit: ["Nymphe", "Eintagsfliegen-Nymphe mit zwei Kugeln, sinkt sehr schnell", "#14–18", "tiefe, schnelle Rinnen", ["baetidae", "heptageniidae"]],
-    jignymph: ["Nymphe", "Schwere Jig-Nymphe: Eintagsfliegen-Nymphen am Grund", "#12–18", "Euronymphing, tiefe Strömung", ["baetidae", "heptageniidae"]],
-    duracell: ["Nymphe", "Jig-Nymphe mit Glitzerkörper und CDC-Kragen, Euro-Muster", "#12–16", "Euronymphing, Herbst", ["baetidae"]],
-    blowtorch: ["Nymphe", "Jig-Nymphe mit Glitzerkörper und zwei orangen Hotspots (Schwanz und Kragen), Attraktor", "#12–16", "Euronymphing, trübes Wasser", ["baetidae"]],
-    rainbowwarrior: ["Nymphe", "Attraktor-Nymphe (Lance Egan); kann Zuckmückenpuppen, Flohkrebse oder Wasserasseln andeuten", "#16–20", "Staustrecken", ["midge_pupa", "gammarus", "asellus"]],
-    wd40: ["Nymphe", "Zuckmückenpuppe und kleine Baetis-Emerger", "#18–22", "Winter, ruhige Strecken", ["midge_pupa", "baetidae"]],
-    brassie: ["Nymphe", "Zuckmückenlarve aus Kupferdraht, sinkt schnell", "#16–22", "Winter, Staustrecken", ["midge_larva"]],
-    discomidge: ["Nymphe", "Glitzernde Zuckmückenpuppe (wird auch als Larve gefischt)", "#18–22", "Winter, klares Wasser", ["midge_pupa", "midge_larva"]],
-    serendipity: ["Nymphe", "Zuckmücken- und Köcherfliegenpuppe", "#14–20", "Seen und Staustrecken", ["midge_pupa"]],
-    rubberlegs: ["Nymphe", "Große Steinfliegennymphe mit Gummibeinen", "#6–12", "ganzjährig, tiefe schnelle Rinnen", ["perlidae", "pteronarcyidae"]],
-    goldenstone: ["Nymphe", "Goldgelbe Steinfliegennymphe (Perla)", "#6–10", "Frühjahr bis Sommer, schnelles Wasser", ["perlidae"]],
-    sowbug: ["Nymphe", "Wasserassel", "#14–18", "kalkreiche Bäche, Krautbänke, ganzjährig", ["asellus"]],
-    caddislarva: ["Nymphe", "Köcherfliegenlarve ohne Köcher, grün oder creme", "#10–16", "ganzjährig, Strömung", ["rhyacophilidae", "hydropsychidae"]],
-    birdsnest: ["Nymphe", "Struppige Allround-Nymphe: Köcherlarven und Eintagsfliegen", "#10–16", "ganzjährig", ["limnephilidae", "heptageniidae"]],
-    waltsworm: ["Nymphe", "Unauffällige Allround-Nymphe: Flohkrebs, Köcherlarve, Eintagsfliegennymphe", "#10–16", "ganzjährig, Euronymphing", ["gammarus", "limnephilidae"]],
-    sexywalts: ["Nymphe", "Walt's Worm mit Glanz: Flohkrebs und Köcherlarve", "#12–16", "Euronymphing", ["gammarus", "limnephilidae"]],
-    mopfly: ["Nymphe", "Schnakenlarve (Tipula), große Köcherfliegenlarve; in Chartreuse auch Raupe", "#8–12", "Hochwasser, trübes Wasser", ["tipulidae", "limnephilidae"]],
-    squirmy: ["Nymphe", "Wurm, sehr beweglich", "#10–14", "nach Regen, Hochwasser", []],
-    clouser: ["Streamer", "Kleinfische und Brut, läuft mit der Hakenspitze nach oben", "#2–8", "Seen, tiefe Rinnen, Barsch und Hecht", []],
-    zonker: ["Streamer", "Kleinfische; der Kaninchenstreifen bewegt sich lebendig", "#2–8", "Hochwasser, große Forellen", []],
-    sculpin: ["Streamer", "Koppe (Groppe) am Grund", "#2–6", "Dämmerung, große Bachforellen", []],
-    mickeyfinn: ["Streamer", "Klassischer Bucktail in Gelb und Rot: Kleinfische", "#6–10", "trübes Wasser, Bachforelle", []],
-    blackghost: ["Streamer", "Klassischer Federstreamer: Kleinfische", "#4–10", "Seen, Dämmerung", []],
-    grayghost: ["Streamer", "Klassischer Federstreamer: Stint (Smelt) und andere schlanke Kleinfische", "#2–8", "Seen, Frühjahr", []],
-    eggleech: ["Streamer", "Egel mit Ei-Kopf", "#4–10", "Herbst und Winter, zur Laichzeit", ["leech"]],
-    bunnyleech: ["Streamer", "Egel aus Kaninchenstreifen", "#4–10", "Seen, trübes Wasser", ["leech"]],
-    sexdungeon: ["Streamer", "Großer Gelenkstreamer (Kelly Galloup): Koppe, Krebs, Kleinfisch", "#1/0 vorn, #2 hinten", "Hochwasser, große Bachforellen, Herbst", []],
-    minidungeon: ["Streamer", "Kleiner Gelenkstreamer", "#4–6", "Herbst, Bachforellen", []],
-    homeinvader: ["Streamer", "Einhaken-Streamer (Doug McKnight): Kleinfische, kleine Forellen, Koppen", "#2–6", "Herbst, große Forellen", []],
-    circuspeanut: ["Streamer", "Gelenkstreamer (Russ Maddin): Koppe", "#6–8 (Original), größere Varianten üblich", "Herbst, trübes Wasser", []],
-    sparkleminnow: ["Streamer", "Glitzernder Kleinfisch", "#4–8", "klares Wasser, sonnige Tage", []],
-    kreelex: ["Streamer", "Blinkender Kleinfisch aus Flash", "#2–6", "trübes Wasser, Barsch und Forelle", []],
-    dahlberg: ["Streamer", "Hirschhaar-Diver: Maus, Frosch oder Kleinfisch an der Oberfläche", "#2–6", "Hecht und Barsch, Abenddämmerung", []],
-    deceiver: ["Streamer", "Beutefisch, im Süß- und Salzwasser", "#2–6", "Hecht, Meer", []],
-    coneheadmuddler: ["Streamer", "Koppe und Heuschrecke, Kegelkopf sinkt", "#4–10", "Dämmerung, trübes Wasser", ["caelifera"]],
-    maraboumuddler: ["Streamer", "Muddler mit Marabou-Schwanz: Koppe", "#4–10", "Dämmerung", []],
-    slumpbuster: ["Streamer", "Kleinfische; Flügel und Kragen aus Eichhörnchen-Zonkerstreifen (Pine Squirrel)", "#4–10", "ganzjährig, Hochwasser", []],
-    meatwhistle: ["Streamer", "Jig-Streamer: Krebs und Koppe", "#1/0–2", "Barsch, große Forellen", []],
-    jjspecial: ["Streamer", "Bugger mit Gummibeinen: Kleinfische und Krebse", "#4–8", "Hochwasser, trübes Wasser", []],
-    autumnsplendor: ["Streamer", "Braun-oranger Bugger mit Gummibeinen", "#4–8", "Herbst, Bachforellen", []],
-    complextwist: ["Streamer", "Bugger-artiger Streamer: Chenille und zwei Schlappen-Federn zusammen verdrillt", "#2–4", "Hochwasser", []],
-    thinmint: ["Streamer", "Woolly-Bugger-Variante: Koppe und andere Kleinfische", "#6–10", "Seen und Bäche", []],
-    crystalbugger: ["Streamer", "Woolly Bugger mit Glitzerkörper", "#6–10", "ganzjährig", ["leech", "anisoptera"]],
-    beadbugger: ["Streamer", "Woolly Bugger mit Kugelkopf", "#6–10", "ganzjährig", ["leech", "anisoptera"]]
+    cdcdun: [T("Trockenfliege", "Dry fly"), T("Eintagsfliegen-Dun mit CDC-Flügel, sehr natürlich im Film", "Mayfly dun with CDC wing, very natural in the film"), "#14–20", T("ruhiges Wasser, selektive Fische", "calm water, selective fish"), ["baetidae", "ephemerellidae"]],
+    bwo: [T("Trockenfliege", "Dry fly"), T("Blue Winged Olive: olivgraue Baetis- und Serratella-Duns", "Blue Winged Olive: olive-gray Baetis and Serratella duns"), "#16–22", T("kühle, bedeckte Tage im Frühjahr und Herbst", "cool, overcast days in spring and fall"), ["baetidae", "ephemerellidae"]],
+    pmd: [T("Trockenfliege", "Dry fly"), T("Pale Morning Dun: helle, gelbliche Ephemerella-Duns", "Pale Morning Dun: pale, yellowish Ephemerella duns"), "#14–18", T("Sommer, späte Vormittage", "summer, late mornings"), ["ephemerellidae"]],
+    marchbrown: [T("Trockenfliege", "Dry fly"), T("Märzbraune: große braune Klammerer-Duns (Rhithrogena, Ecdyonurus)", "March Brown: large brown clinger duns (Rhithrogena, Ecdyonurus)"), "#12–14", T("März bis Mai, mittags", "March to May, midday"), ["heptageniidae"]],
+    quillgordon: [T("Trockenfliege", "Dry fly"), T("Frühe graue Eintagsfliege (Epeorus)", "Early gray mayfly (Epeorus)"), "#12–14", T("Frühjahr, erste Schlüpfe", "spring, first hatches"), ["heptageniidae"]],
+    hendrickson: [T("Trockenfliege", "Dry fly"), T("Rötlich-grauer Ephemerella-Dun", "Reddish-gray Ephemerella dun"), "#12–14", T("April bis Mai, Nachmittag", "April to May, afternoon"), ["ephemerellidae"]],
+    greendrake: [T("Trockenfliege", "Dry fly"), T("Große Maifliege (Ephemera danica)", "Large mayfly (Ephemera danica)"), "#8–12", T("Mai bis Juni, Maifliegenschlupf", "May to June, Ephemera danica hatch"), ["ephemeridae"]],
+    yellowsally: [T("Trockenfliege", "Dry fly"), T("Gelbe kleine Steinfliegen (Isoperla, Chloroperla)", "Small yellow stoneflies (Isoperla, Chloroperla)"), "#14–16", T("Mai bis Juli, abends", "May to July, evenings"), ["chloroperlidae", "perlodidae"]],
+    blackgnat: [T("Trockenfliege", "Dry fly"), T("Kleine schwarze Fliegen, Märzfliege, Zuckmücken", "Small black flies, March fly, midges"), "#16–20", T("Frühjahr, windige Tage", "spring, windy days"), ["bibio", "midge_adult"]],
+    mosquito: [T("Trockenfliege", "Dry fly"), T("Mücken und kleine graue Fliegen", "Gnats and small gray flies"), "#14–18", T("Sommer, Bäche und Seen", "summer, streams and lakes"), ["midge_adult"]],
+    sparkledun: ["Emerger", T("Schlüpfende Eintagsfliege mit Larvenhülle", "Emerging mayfly with nymphal shuck"), "#14–20", T("Schlupf, glatte Strecken", "hatch, smooth stretches"), ["baetidae", "ephemerellidae"]],
+    xcaddis: ["Emerger", T("Schlüpfende Köcherfliege mit Puppenhülle", "Emerging caddisfly with pupal shuck"), "#14–18", T("Köcherfliegenschlupf, abends", "caddis hatch, evenings"), ["hydropsychidae", "brachycentridae"]],
+    trico: ["Spinner", T("Winzige Tricos und Kleine Weiße beim Spinnerfall", "Tiny Tricos and Caenis during the spinner fall"), "#20–24", T("Sommermorgen, Spinnerfall", "summer mornings, spinner fall"), ["leptohyphidae", "caenidae"]],
+    coachman: [T("Attraktor", "Attractor"), T("Kein bestimmtes Insekt: klassischer Attraktor mit rotem Band", "No specific insect: classic attractor with a red band"), "#10–16", T("Gebirgsbäche, Erkunden", "mountain streams, prospecting"), []],
+    greywulff: [T("Attraktor", "Attractor"), T("Große graue Eintagsfliegen (ursprünglich Gray Drakes), schwimmt in rauem Wasser", "Large gray mayflies (originally Gray Drakes), floats in rough water"), "#10–14", T("Gebirgsbäche", "mountain streams"), ["siphlonuridae", "ephemeridae"]],
+    irresistible: [T("Attraktor", "Attractor"), T("Sehr schwimmfähiger, gesponnener Hirschhaar-Körper (Joe Messinger); Attraktor, auch Eintagsfliegen", "Very buoyant spun deer-hair body (Joe Messinger); attractor, also mayflies"), "#10–16", T("Taschenwasser, Dry-Dropper", "pocket water, dry-dropper"), []],
+    globug: [T("Attraktor", "Attractor"), T("Fischei", "Fish egg"), "#10–16", T("Winter und Frühjahr, zur Laichzeit", "winter and spring, during spawning"), []],
+    chernobyl: ["Terrestrial", T("Große Heuschrecken (Mormon Cricket) und Steinfliegen; trägt eine schwere Nymphe", "Large grasshoppers (Mormon cricket) and stoneflies; holds up a heavy nymph"), "#6–10", T("Sommer, Dry-Dropper", "summer, dry-dropper"), ["caelifera", "tettigonia", "perlidae"]],
+    flyingant: ["Terrestrial", T("Fliegende Ameisen beim Schwärmflug", "Flying ants during swarming flights"), "#14–18", T("Spätsommer, schwüle Tage", "late summer, muggy days"), ["alate"]],
+    stimiduo: ["Terrestrial", T("Heuschrecke aus Schaumstoff", "Foam grasshopper"), "#8–12", T("Sommer, Wiesenufer", "summer, meadow banks"), ["caelifera", "tettigonia"]],
+    renegade: [T("Trockenfliege", "Dry fly"), T("Allround-Fliege mit zwei Hecheln, nass oder trocken", "All-round fly with two hackles, wet or dry"), "#12–18", T("Gebirgsbäche, Seen", "mountain streams, lakes"), []],
+    ptsofthackle: [T("Nassfliege", "Wet fly"), T("Aufsteigende Eintagsfliegen-Nymphe mit Rebhuhn-Hechel", "Rising mayfly nymph with partridge hackle"), "#12–16", T("Schlupf, Swing am Ende der Drift", "hatch, swing at the end of the drift"), ["baetidae"]],
+    woolyworm: [T("Nassfliege", "Wet fly"), T("Ursprünglich Bärenspinner-Raupe (Woolly Bear); heute große Larven von Steinfliegen und Libellen", "Originally a tiger moth caterpillar (woolly bear); today large stonefly and dragonfly larvae"), "#6–12", T("Seen, Gebirgsbäche", "lakes, mountain streams"), ["perlidae", "anisoptera"]],
+    flashpt: [T("Nymphe", "Nymph"), T("Eintagsfliegen-Nymphe; der Glitzerrücken soll die Gasblase schlupfbereiter Nymphen andeuten (Händlerangabe)", "Mayfly nymph; the flashback is meant to suggest the gas bubble of nymphs about to hatch (retailer claim)"), "#14–18", T("ganzjährig, vor allem vor dem Schlupf", "year-round, especially before the hatch"), ["baetidae", "leptophlebiidae"]],
+    flashhares: [T("Nymphe", "Nymph"), T("Kriecher und Klammerer; der Glitzerrücken soll die Gasblase schlupfbereiter Nymphen andeuten (Händlerangabe)", "Crawlers and clingers; the flashback is meant to suggest the gas bubble of nymphs about to hatch (retailer claim)"), "#10–16", T("ganzjährig", "year-round"), ["ephemerellidae", "heptageniidae"]],
+    hotspotpt: [T("Nymphe", "Nymph"), T("Pheasant Tail mit leuchtendem Thorax (Hotspot)", "Pheasant Tail with a bright thorax (hot spot)"), "#14–18", T("klares Wasser", "clear water"), ["baetidae"]],
+    twobit: [T("Nymphe", "Nymph"), T("Eintagsfliegen-Nymphe mit zwei Kugeln, sinkt sehr schnell", "Mayfly nymph with two beads, sinks very fast"), "#14–18", T("tiefe, schnelle Rinnen", "deep, fast runs"), ["baetidae", "heptageniidae"]],
+    jignymph: [T("Nymphe", "Nymph"), T("Schwere Jig-Nymphe: Eintagsfliegen-Nymphen am Grund", "Heavy jig nymph: mayfly nymphs near the bottom"), "#12–18", T("Euronymphing, tiefe Strömung", "Euro nymphing, deep current"), ["baetidae", "heptageniidae"]],
+    duracell: [T("Nymphe", "Nymph"), T("Jig-Nymphe mit Glitzerkörper und CDC-Kragen, Euro-Muster", "Jig nymph with flashy body and CDC collar, Euro pattern"), "#12–16", T("Euronymphing, Herbst", "Euro nymphing, fall"), ["baetidae"]],
+    blowtorch: [T("Nymphe", "Nymph"), T("Jig-Nymphe mit Glitzerkörper und zwei orangen Hotspots (Schwanz und Kragen), Attraktor", "Jig nymph with flashy body and two orange hot spots (tail and collar), attractor"), "#12–16", T("Euronymphing, trübes Wasser", "Euro nymphing, murky water"), ["baetidae"]],
+    rainbowwarrior: [T("Nymphe", "Nymph"), T("Attraktor-Nymphe (Lance Egan); kann Zuckmückenpuppen, Flohkrebse oder Wasserasseln andeuten", "Attractor nymph (Lance Egan); can suggest midge pupae, scuds or sowbugs"), "#16–20", T("Staustrecken", "impounded stretches"), ["midge_pupa", "gammarus", "asellus"]],
+    wd40: [T("Nymphe", "Nymph"), T("Zuckmückenpuppe und kleine Baetis-Emerger", "Midge pupa and small Baetis emergers"), "#18–22", T("Winter, ruhige Strecken", "winter, calm stretches"), ["midge_pupa", "baetidae"]],
+    brassie: [T("Nymphe", "Nymph"), T("Zuckmückenlarve aus Kupferdraht, sinkt schnell", "Copper-wire midge larva, sinks fast"), "#16–22", T("Winter, Staustrecken", "winter, impounded stretches"), ["midge_larva"]],
+    discomidge: [T("Nymphe", "Nymph"), T("Glitzernde Zuckmückenpuppe (wird auch als Larve gefischt)", "Flashy midge pupa (also fished as a larva)"), "#18–22", T("Winter, klares Wasser", "winter, clear water"), ["midge_pupa", "midge_larva"]],
+    serendipity: [T("Nymphe", "Nymph"), T("Zuckmücken- und Köcherfliegenpuppe", "Midge and caddis pupa"), "#14–20", T("Seen und Staustrecken", "lakes and impounded stretches"), ["midge_pupa"]],
+    rubberlegs: [T("Nymphe", "Nymph"), T("Große Steinfliegennymphe mit Gummibeinen", "Large stonefly nymph with rubber legs"), "#6–12", T("ganzjährig, tiefe schnelle Rinnen", "year-round, deep fast runs"), ["perlidae", "pteronarcyidae"]],
+    goldenstone: [T("Nymphe", "Nymph"), T("Goldgelbe Steinfliegennymphe (Perla)", "Golden-yellow stonefly nymph (Perla)"), "#6–10", T("Frühjahr bis Sommer, schnelles Wasser", "spring to summer, fast water"), ["perlidae"]],
+    sowbug: [T("Nymphe", "Nymph"), T("Wasserassel", "Aquatic sowbug"), "#14–18", T("kalkreiche Bäche, Krautbänke, ganzjährig", "calcium-rich streams, weed beds, year-round"), ["asellus"]],
+    caddislarva: [T("Nymphe", "Nymph"), T("Köcherfliegenlarve ohne Köcher, grün oder creme", "Caseless caddis larva, green or cream"), "#10–16", T("ganzjährig, Strömung", "year-round, current"), ["rhyacophilidae", "hydropsychidae"]],
+    birdsnest: [T("Nymphe", "Nymph"), T("Struppige Allround-Nymphe: Köcherlarven und Eintagsfliegen", "Scruffy all-round nymph: caddis larvae and mayflies"), "#10–16", T("ganzjährig", "year-round"), ["limnephilidae", "heptageniidae"]],
+    waltsworm: [T("Nymphe", "Nymph"), T("Unauffällige Allround-Nymphe: Flohkrebs, Köcherlarve, Eintagsfliegennymphe", "Drab all-round nymph: scud, caddis larva, mayfly nymph"), "#10–16", T("ganzjährig, Euronymphing", "year-round, Euro nymphing"), ["gammarus", "limnephilidae"]],
+    sexywalts: [T("Nymphe", "Nymph"), T("Walt's Worm mit Glanz: Flohkrebs und Köcherlarve", "Walt's Worm with sparkle: scud and caddis larva"), "#12–16", T("Euronymphing", "Euro nymphing"), ["gammarus", "limnephilidae"]],
+    mopfly: [T("Nymphe", "Nymph"), T("Schnakenlarve (Tipula), große Köcherfliegenlarve; in Chartreuse auch Raupe", "Crane fly larva (Tipula), large caddis larva; in chartreuse also a caterpillar"), "#8–12", T("Hochwasser, trübes Wasser", "high water, murky water"), ["tipulidae", "limnephilidae"]],
+    squirmy: [T("Nymphe", "Nymph"), T("Wurm, sehr beweglich", "Worm, very lively"), "#10–14", T("nach Regen, Hochwasser", "after rain, high water"), []],
+    clouser: ["Streamer", T("Kleinfische und Brut, läuft mit der Hakenspitze nach oben", "Baitfish and fry, rides hook point up"), "#2–8", T("Seen, tiefe Rinnen, Barsch und Hecht", "lakes, deep runs, perch and pike"), []],
+    zonker: ["Streamer", T("Kleinfische; der Kaninchenstreifen bewegt sich lebendig", "Baitfish; the rabbit strip moves in a lifelike way"), "#2–8", T("Hochwasser, große Forellen", "high water, big trout"), []],
+    sculpin: ["Streamer", T("Koppe (Groppe) am Grund", "Sculpin on the bottom"), "#2–6", T("Dämmerung, große Bachforellen", "dusk, big brown trout"), []],
+    mickeyfinn: ["Streamer", T("Klassischer Bucktail in Gelb und Rot: Kleinfische", "Classic bucktail in yellow and red: baitfish"), "#6–10", T("trübes Wasser, Bachforelle", "murky water, brown trout"), []],
+    blackghost: ["Streamer", T("Klassischer Federstreamer: Kleinfische", "Classic feather-wing streamer: baitfish"), "#4–10", T("Seen, Dämmerung", "lakes, dusk"), []],
+    grayghost: ["Streamer", T("Klassischer Federstreamer: Stint (Smelt) und andere schlanke Kleinfische", "Classic feather-wing streamer: smelt and other slender baitfish"), "#2–8", T("Seen, Frühjahr", "lakes, spring"), []],
+    eggleech: ["Streamer", T("Egel mit Ei-Kopf", "Leech with an egg head"), "#4–10", T("Herbst und Winter, zur Laichzeit", "fall and winter, during spawning"), ["leech"]],
+    bunnyleech: ["Streamer", T("Egel aus Kaninchenstreifen", "Rabbit-strip leech"), "#4–10", T("Seen, trübes Wasser", "lakes, murky water"), ["leech"]],
+    sexdungeon: ["Streamer", T("Großer Gelenkstreamer (Kelly Galloup): Koppe, Krebs, Kleinfisch", "Large articulated streamer (Kelly Galloup): sculpin, crayfish, baitfish"), T("#1/0 vorn, #2 hinten", "#1/0 front, #2 rear"), T("Hochwasser, große Bachforellen, Herbst", "high water, big brown trout, fall"), []],
+    minidungeon: ["Streamer", T("Kleiner Gelenkstreamer", "Small articulated streamer"), "#4–6", T("Herbst, Bachforellen", "fall, brown trout"), []],
+    homeinvader: ["Streamer", T("Einhaken-Streamer (Doug McKnight): Kleinfische, kleine Forellen, Koppen", "Single-hook streamer (Doug McKnight): baitfish, small trout, sculpins"), "#2–6", T("Herbst, große Forellen", "fall, big trout"), []],
+    circuspeanut: ["Streamer", T("Gelenkstreamer (Russ Maddin): Koppe", "Articulated streamer (Russ Maddin): sculpin"), T("#6–8 (Original), größere Varianten üblich", "#6–8 (original), larger variants common"), T("Herbst, trübes Wasser", "fall, murky water"), []],
+    sparkleminnow: ["Streamer", T("Glitzernder Kleinfisch", "Flashy baitfish"), "#4–8", T("klares Wasser, sonnige Tage", "clear water, sunny days"), []],
+    kreelex: ["Streamer", T("Blinkender Kleinfisch aus Flash", "Flashing baitfish made of flash"), "#2–6", T("trübes Wasser, Barsch und Forelle", "murky water, perch and trout"), []],
+    dahlberg: ["Streamer", T("Hirschhaar-Diver: Maus, Frosch oder Kleinfisch an der Oberfläche", "Deer-hair diver: mouse, frog or baitfish at the surface"), "#2–6", T("Hecht und Barsch, Abenddämmerung", "pike and perch, at dusk"), []],
+    deceiver: ["Streamer", T("Beutefisch, im Süß- und Salzwasser", "Baitfish, in fresh and salt water"), "#2–6", T("Hecht, Meer", "pike, sea"), []],
+    coneheadmuddler: ["Streamer", T("Koppe und Heuschrecke, Kegelkopf sinkt", "Sculpin and grasshopper, cone head sinks"), "#4–10", T("Dämmerung, trübes Wasser", "dusk, murky water"), ["caelifera"]],
+    maraboumuddler: ["Streamer", T("Muddler mit Marabou-Schwanz: Koppe", "Muddler with marabou tail: sculpin"), "#4–10", T("Dämmerung", "dusk"), []],
+    slumpbuster: ["Streamer", T("Kleinfische; Flügel und Kragen aus Eichhörnchen-Zonkerstreifen (Pine Squirrel)", "Baitfish; wing and collar of squirrel zonker strip (pine squirrel)"), "#4–10", T("ganzjährig, Hochwasser", "year-round, high water"), []],
+    meatwhistle: ["Streamer", T("Jig-Streamer: Krebs und Koppe", "Jig streamer: crayfish and sculpin"), "#1/0–2", T("Barsch, große Forellen", "perch, big trout"), []],
+    jjspecial: ["Streamer", T("Bugger mit Gummibeinen: Kleinfische und Krebse", "Bugger with rubber legs: baitfish and crayfish"), "#4–8", T("Hochwasser, trübes Wasser", "high water, murky water"), []],
+    autumnsplendor: ["Streamer", T("Braun-oranger Bugger mit Gummibeinen", "Brown-orange bugger with rubber legs"), "#4–8", T("Herbst, Bachforellen", "fall, brown trout"), []],
+    complextwist: ["Streamer", T("Bugger-artiger Streamer: Chenille und zwei Schlappen-Federn zusammen verdrillt", "Bugger-style streamer: chenille and two schlappen feathers twisted together"), "#2–4", T("Hochwasser", "high water"), []],
+    thinmint: ["Streamer", T("Woolly-Bugger-Variante: Koppe und andere Kleinfische", "Woolly Bugger variant: sculpin and other baitfish"), "#6–10", T("Seen und Bäche", "lakes and streams"), []],
+    crystalbugger: ["Streamer", T("Woolly Bugger mit Glitzerkörper", "Woolly Bugger with a flashy body"), "#6–10", T("ganzjährig", "year-round"), ["leech", "anisoptera"]],
+    beadbugger: ["Streamer", T("Woolly Bugger mit Kugelkopf", "Woolly Bugger with a bead head"), "#6–10", T("ganzjährig", "year-round"), ["leech", "anisoptera"]]
   };
+  /* Typ-Namen wie in PATTERNS/BINFO (gleiche Sprache, damit der Typ-Filter passt); FB.TYPES nur als Rückfall */
+  const FTYPE = {dry: T("Trockenfliege", "Dry fly"), nymph: T("Nymphe", "Nymph"), streamer: "Streamer"};
+  /* "Alle" ist der interne Filterwert, angezeigt wird ALL_L */
+  const ALL_L = T("Alle", "All");
   let at = "Alle", aq = "", EXTRA = [], atLim = 24;
   /* Name wie im Baukasten, der alte Atlas-Name bleibt als Suchbegriff (Spalte 8) */
   const baseRows = () => PATTERNS.map(p => { const q = p.slice(); q[7] = p[7] || BFLY[p[0]] || ""; const f = typeof FB !== "undefined" && FB.FLIES.find(x => x.id === q[7]); if (f && f.name !== p[0]) { q[0] = f.name; q[8] = p[0]; } return q; });
@@ -198,28 +202,28 @@ const PREY = [
   function buildExtras() {
     if (typeof FB === "undefined") return;
     const used = new Set(baseRows().map(p => p[7]).filter(Boolean));
-    EXTRA = FB.FLIES.filter(f => !used.has(f.id)).map(f => { const h = f.slots.find(s => s.type === "hook"); const i = BINFO[f.id]; return i ? [f.name, i[0], i[1], i[2], i[3], i[4].filter(g => GROUP_BY_ID[g]), "", f.id] : [f.name, FB.TYPES[f.type] || "", f.tag, h ? "#" + h.size : "", "", [], "", f.id]; }).sort((a, b) => a[0].localeCompare(b[0], "de"));
+    EXTRA = FB.FLIES.filter(f => !used.has(f.id)).map(f => { const h = f.slots.find(s => s.type === "hook"); const i = BINFO[f.id]; return i ? [f.name, i[0], i[1], i[2], i[3], i[4].filter(g => GROUP_BY_ID[g]), "", f.id] : [f.name, FTYPE[f.type] || FB.TYPES[f.type] || "", f.tag, h ? "#" + h.size : "", "", [], "", f.id]; }).sort((a, b) => a[0].localeCompare(b[0], LANG));
   }
   const typesOf = () => ["Alle", ...Array.from(new Set(allRows().map(p => p[1]).filter(Boolean)))];
   function drawAtlas() {
     buildExtras();
-    $("#atTypes").innerHTML = typesOf().map(t => `<button type="button" class="chip-btn ${t === at ? "on" : ""}" data-at="${E(t)}">${E(t)}</button>`).join("");
+    $("#atTypes").innerHTML = typesOf().map(t => `<button type="button" class="chip-btn ${t === at ? "on" : ""}" data-at="${E(t)}">${E(t === "Alle" ? ALL_L : t)}</button>`).join("");
     const q = fold(aq.trim());
     const list = allRows().filter(p => (at === "Alle" || p[1] === at) && (!q || fold(p.slice(0, 5).join(" ") + " " + (p[8] || "") + " " + p[5].map(g => GROUP_BY_ID[g] ? GROUP_BY_ID[g].de : "").join(" ")).includes(q)));
-    $("#atCount").textContent = list.length + " Muster, alle auch im Baukasten";
+    $("#atCount").textContent = list.length + T(" Muster, alle auch im Baukasten", list.length === 1 ? " pattern, also in the fly builder" : " patterns, all also in the fly builder");
     const shown = list.slice(0, atLim);
-    $("#atBody").innerHTML = shown.map(p => `<tr><td data-label="Muster"><b>${E(p[0])}</b>${p[8] ? `<small class="at-alias">${E(p[8])}</small>` : ""}${p[6] ? ` <button type="button" class="pill" data-rec="${p[6]}">Rezept</button>` : ""}${p[7] ? ` <button type="button" class="pill" data-bfly="${p[7]}">Im Baukasten</button>` : ""}</td><td data-label="Typ">${E(p[1])}</td><td data-label="Imitiert">${E(p[2])}${p[5].length ? `<div class="pillrow">${p[5].map(pill).join("")}</div>` : ""}</td><td data-label="Haken">${E(p[3])}</td><td data-label="Einsatz">${E(p[4])}</td></tr>`).join("") || `<tr><td colspan="5">Kein Muster gefunden.</td></tr>`;
-    const more = $("#atMore"); more.classList.toggle("hidden", list.length <= atLim); more.textContent = "Weitere " + Math.min(24, list.length - atLim) + " Muster anzeigen (" + (list.length - atLim) + " übrig)";
+    $("#atBody").innerHTML = shown.map(p => `<tr><td data-label="${T("Muster", "Pattern")}"><b>${E(p[0])}</b>${p[8] ? `<small class="at-alias">${E(p[8])}</small>` : ""}${p[6] ? ` <button type="button" class="pill" data-rec="${p[6]}">${T("Rezept", "Recipe")}</button>` : ""}${p[7] ? ` <button type="button" class="pill" data-bfly="${p[7]}">${T("Im Baukasten", "In the fly builder")}</button>` : ""}</td><td data-label="${T("Typ", "Type")}">${E(p[1])}</td><td data-label="${T("Imitiert", "Imitates")}">${E(p[2])}${p[5].length ? `<div class="pillrow">${p[5].map(pill).join("")}</div>` : ""}</td><td data-label="${T("Haken", "Hook")}">${E(p[3])}</td><td data-label="${T("Einsatz", "Use")}">${E(p[4])}</td></tr>`).join("") || `<tr><td colspan="5">${T("Kein Muster gefunden.", "No pattern found.")}</td></tr>`;
+    const more = $("#atMore"); more.classList.toggle("hidden", list.length <= atLim); more.textContent = T("Weitere " + Math.min(24, list.length - atLim) + " Muster anzeigen (" + (list.length - atLim) + " übrig)", "Show " + Math.min(24, list.length - atLim) + (list.length - atLim === 1 ? " more pattern (" : " more patterns (") + (list.length - atLim) + " left)");
   }
   window.atlasRefresh = drawAtlas;
   window.atlasRowFor = id => { buildExtras(); return allRows().find(p => p[7] === id) || null; };
   window.atlasFind = name => { aq = name || ""; at = "Alle"; atLim = 24; const i = $("#atQ"); if (i) i.value = aq; drawAtlas(); showTab("atlas"); };
-  $("#tab-atlas").innerHTML = `<div class="page-head"><h2>Muster-Atlas</h2><p>Bewährte Muster mit Typ, Imitation, Hakengröße und Einsatzzeit. Jedes Muster lässt sich im Baukasten nachbauen, bei vielen gibt es ein Binderezept.</p></div>
-    <div class="filterbar"><div class="fb-row"><label class="sr" for="atQ">Muster suchen</label><input type="search" id="atQ" placeholder="Muster, Insekt oder Einsatz suchen …"></div><div class="fb-row pillrow" id="atTypes"></div></div>
+  $("#tab-atlas").innerHTML = `<div class="page-head"><h2>${T("Muster-Atlas", "Pattern atlas")}</h2><p>${T("Bewährte Muster mit Typ, Imitation, Hakengröße und Einsatzzeit. Jedes Muster lässt sich im Baukasten nachbauen, bei vielen gibt es ein Binderezept.", "Proven patterns with type, what they imitate, hook size and when to fish them. Every pattern can be rebuilt in the fly builder, and many have a tying recipe.")}</p></div>
+    <div class="filterbar"><div class="fb-row"><label class="sr" for="atQ">${T("Muster suchen", "Search patterns")}</label><input type="search" id="atQ" placeholder="${T("Muster, Insekt oder Einsatz suchen …", "Search pattern, insect or use …")}"></div><div class="fb-row pillrow" id="atTypes"></div></div>
     <p class="hint" id="atCount"></p>
-    <div class="cal-wrap"><table class="cmp stack"><thead><tr><th>Muster</th><th>Typ</th><th>Imitiert</th><th>Haken</th><th>Einsatz</th></tr></thead><tbody id="atBody"></tbody></table></div>
+    <div class="cal-wrap"><table class="cmp stack"><thead><tr><th>${T("Muster", "Pattern")}</th><th>${T("Typ", "Type")}</th><th>${T("Imitiert", "Imitates")}</th><th>${T("Haken", "Hook")}</th><th>${T("Einsatz", "Use")}</th></tr></thead><tbody id="atBody"></tbody></table></div>
     <button type="button" class="btn more-btn hidden" id="atMore"></button>
-    <p class="hint">Hakengrößen sind Richtwerte. Als Orientierung: Größe und Silhouette zuerst, Farbe danach.</p>`;
+    <p class="hint">${T("Hakengrößen sind Richtwerte. Als Orientierung: Größe und Silhouette zuerst, Farbe danach.", "Hook sizes are guidelines. As a rule of thumb: size and silhouette first, color second.")}</p>`;
   $("#atQ").addEventListener("input", e => { aq = e.target.value; atLim = 24; drawAtlas(); });
   $("#atTypes").addEventListener("click", e => { const b = e.target.closest("[data-at]"); if (b) { at = b.dataset.at; atLim = 24; drawAtlas(); } });
   $("#atMore").addEventListener("click", () => { atLim += 24; drawAtlas(); });
@@ -228,20 +232,20 @@ const PREY = [
 
   /* ---------- Probe & Wasserqualität ---------- */
   const tb = (cols, rows) => `<div class="cal-wrap"><table class="cmp"><thead><tr>${cols.map(c => `<th>${E(c)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${E(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
-  $("#tab-probe").innerHTML = `<div class="page-head"><h2>Probe &amp; Wasserqualität</h2><p>Mit einem Netz in wenigen Minuten sehen, was im Wasser lebt, und daraus Fliege und Gewässerzustand ableiten.</p></div>
-    <h3 class="sub">Kick-Sampling in 6 Schritten</h3>
+  $("#tab-probe").innerHTML = `<div class="page-head"><h2>${T("Probe &amp; Wasserqualität", "Sampling &amp; water quality")}</h2><p>${T("Mit einem Netz in wenigen Minuten sehen, was im Wasser lebt, und daraus Fliege und Gewässerzustand ableiten.", "Use a net to see in a few minutes what lives in the water, and work out the fly and the condition of the stream from it.")}</p></div>
+    <h3 class="sub">${T("Kick-Sampling in 6 Schritten", "Kick sampling in 6 steps")}</h3>
     <ol class="steps">${KICK_STEPS.map(s => `<li>${E(s)}</li>`).join("")}</ol>
-    <div class="flowhl"><b>Nicht in Laichgruben kicken:</b> Forellen laichen im Herbst und Winter, Äschen im Frühjahr im Kies. Aufgewühlte Kiesflächen ohne Algenbewuchs und flache Gruben sind meist Laichplätze: Lass sie in Ruhe.</div>
-    <h3 class="sub">Was du findest und was du anbietest</h3>
-    ${tb(["Das siehst du", "Das ist es", "Das bietest du an"], KICK_MAP)}
-    <p class="hint">Nimm die Tiere, die am häufigsten sind und in der Größe passen. Der Fisch frisst, was massenhaft da ist.</p>
-    <h3 class="sub">Was die Probe über das Wasser sagt</h3>
-    <p>Eintags-, Stein- und Köcherfliegen (EPT) reagieren empfindlich auf Verschmutzung. Viele verschiedene EPT-Tiere deuten auf gute Wasserqualität hin. Überwiegen rote Zuckmückenlarven und Wasserasseln, ist die Strecke belastet oder schlammig.</p>
-    ${tb(["Toleranz", "Gruppen"], AMPEL)}
-    <p class="hint">Grobe Faustregel. Die Toleranz schwankt auch innerhalb der Gruppen; genauere Werte gibt es auf Familienebene.</p>
-    <h3 class="sub">Beispiel: Saprobien-System (Gewässergüte nach Indikatorarten)</h3>
-    ${tb(["Güteklasse", "Zustand", "Saprobienindex", "Beispiele"], SAPRO)}
-    <p class="hint">Angaben nach dem Hessen-Verfahren (HLNUG). Die Grenzen sind gewässertypspezifisch und gelten nicht in allen Ländern gleich.</p>`;
+    <div class="flowhl">${T("<b>Nicht in Laichgruben kicken:</b> Forellen laichen im Herbst und Winter, Äschen im Frühjahr im Kies. Aufgewühlte Kiesflächen ohne Algenbewuchs und flache Gruben sind meist Laichplätze: Lass sie in Ruhe.", "<b>Don't kick in redds:</b> trout spawn in the gravel in fall and winter, grayling in spring. Disturbed gravel patches without algae growth and shallow pits are usually spawning sites: leave them alone.")}</div>
+    <h3 class="sub">${T("Was du findest und was du anbietest", "What you find and what you fish")}</h3>
+    ${tb([T("Das siehst du", "What you see"), T("Das ist es", "What it is"), T("Das bietest du an", "What you fish")], KICK_MAP)}
+    <p class="hint">${T("Nimm die Tiere, die am häufigsten sind und in der Größe passen. Der Fisch frisst, was massenhaft da ist.", "Go by the animals that are most common and match them in size. Fish eat what is there in large numbers.")}</p>
+    <h3 class="sub">${T("Was die Probe über das Wasser sagt", "What the sample tells you about the water")}</h3>
+    <p>${T("Eintags-, Stein- und Köcherfliegen (EPT) reagieren empfindlich auf Verschmutzung. Viele verschiedene EPT-Tiere deuten auf gute Wasserqualität hin. Überwiegen rote Zuckmückenlarven und Wasserasseln, ist die Strecke belastet oder schlammig.", "Mayflies, stoneflies and caddisflies (EPT) are sensitive to pollution. Many different EPT animals point to good water quality. If red midge larvae and aquatic sowbugs dominate, the stretch is polluted or silty.")}</p>
+    ${tb([T("Toleranz", "Tolerance"), T("Gruppen", "Groups")], AMPEL)}
+    <p class="hint">${T("Grobe Faustregel. Die Toleranz schwankt auch innerhalb der Gruppen; genauere Werte gibt es auf Familienebene.", "Rough rule of thumb. Tolerance also varies within the groups; more precise values exist at family level.")}</p>
+    <h3 class="sub">${T("Beispiel: Saprobien-System (Gewässergüte nach Indikatorarten)", "Example: saprobic system (water quality by indicator species)")}</h3>
+    ${tb([T("Güteklasse", "Quality class"), T("Zustand", "Condition"), T("Saprobienindex", "Saprobic index"), T("Beispiele", "Examples")], SAPRO)}
+    <p class="hint">${T("Angaben nach dem Hessen-Verfahren (HLNUG). Die Grenzen sind gewässertypspezifisch und gelten nicht in allen Ländern gleich.", "Values follow the Hessen method (HLNUG). The limits are specific to each water type and are not the same in all countries.")}</p>`;
 
   /* ---------- Beute ---------- */
   let pk = "bachforelle";
@@ -249,16 +253,16 @@ const PREY = [
     const p = PREY.find(x => x.k === pk);
     $("#prBtns").innerHTML = PREY.map(x => `<button type="button" role="tab" data-pk="${x.k}" aria-selected="${x.k === pk}">${E(x.t)}</button>`).join("");
     $("#prCard").innerHTML = `<article class="stage-card"><div class="st-h"><h3>${E(p.t)}</h3></div><p class="lead2">${E(p.lead)}</p>
-      <h4>Wo sie steht</h4><p>${E(p.stand)}</p>
-      <h4>Was sie frisst</h4><p>${E(p.food)}</p>
-      <h4>Im Jahresverlauf</h4><p>${E(p.season)}</p>
-      <div class="flowhl"><b>So nutzt du es:</b> ${E(p.tips)}</div>
+      <h4>${T("Wo sie steht", "Where it holds")}</h4><p>${E(p.stand)}</p>
+      <h4>${T("Was sie frisst", "What it eats")}</h4><p>${E(p.food)}</p>
+      <h4>${T("Im Jahresverlauf", "Through the year")}</h4><p>${E(p.season)}</p>
+      <div class="flowhl"><b>${T("So nutzt du es:", "How to use it:")}</b> ${E(p.tips)}</div>
       <p class="hint">${E(p.src)}</p></article>`;
   }
-  $("#tab-prey").innerHTML = `<div class="page-head"><h2>Beute der Fische</h2><p>Was frisst welcher Fisch, wo steht er und was heißt das für die Fliege?</p></div>
+  $("#tab-prey").innerHTML = `<div class="page-head"><h2>${T("Beute der Fische", "Fish prey")}</h2><p>${T("Was frisst welcher Fisch, wo steht er und was heißt das für die Fliege?", "What does each fish eat, where does it hold and what does that mean for your fly?")}</p></div>
     <div class="stagebar" id="prBtns" role="tablist"></div><div id="prCard"></div>
-    <div class="flowhl"><b>Grundregel:</b> Fische sind oft auf wenige Beutetypen fixiert. Zuerst herausfinden, was treibt oder im Netz ist (siehe Probe), dann Größe und Silhouette passend wählen.</div>
-    <p class="hint">Quellen: <a href="https://www.nature.com/articles/s41598-019-55000-5" target="_blank" rel="noopener">Nature Scientific Reports: Äschenernährung</a> · <a href="https://fishbase.se/summary/4472" target="_blank" rel="noopener">FishBase: Barbe</a> · <a href="https://en.wikipedia.org/wiki/Squalius_cephalus" target="_blank" rel="noopener">Wikipedia: Döbel</a></p>`;
+    <div class="flowhl">${T("<b>Grundregel:</b> Fische sind oft auf wenige Beutetypen fixiert. Zuerst herausfinden, was treibt oder im Netz ist (siehe Probe), dann Größe und Silhouette passend wählen.", "<b>Basic rule:</b> fish are often fixed on a few prey types. First find out what is drifting or in the net (see Sampling), then pick a matching size and silhouette.")}</div>
+    <p class="hint">${T("Quellen:", "Sources:")} <a href="https://www.nature.com/articles/s41598-019-55000-5" target="_blank" rel="noopener">${T("Nature Scientific Reports: Äschenernährung", "Nature Scientific Reports: grayling diet")}</a> · <a href="https://fishbase.se/summary/4472" target="_blank" rel="noopener">${T("FishBase: Barbe", "FishBase: barbel")}</a> · <a href="https://en.wikipedia.org/wiki/Squalius_cephalus" target="_blank" rel="noopener">${T("Wikipedia: Döbel", "Wikipedia: chub")}</a></p>`;
   $("#prBtns").addEventListener("click", e => { const b = e.target.closest("[data-pk]"); if (b) { pk = b.dataset.pk; drawPrey(); } });
   drawPrey();
 
@@ -266,7 +270,7 @@ const PREY = [
   const foot = document.querySelector(".site-foot");
   if (foot && /^https?:$/.test(location.protocol) && "serviceWorker" in navigator) {
     const box = document.createElement("div"); box.className = "offline";
-    box.innerHTML = `<button type="button" class="btn" id="offBtn">Offline speichern</button><span class="hint" id="offMsg">Lädt alle Seiten und Fotos auf dieses Gerät, damit die Seite auch ohne Empfang läuft.</span>`;
+    box.innerHTML = `<button type="button" class="btn" id="offBtn">${T("Offline speichern", "Save offline")}</button><span class="hint" id="offMsg">${T("Lädt alle Seiten und Fotos auf dieses Gerät, damit die Seite auch ohne Empfang läuft.", "Downloads all pages and photos to this device so the site also works without a signal.")}</span>`;
     foot.insertBefore(box, foot.firstChild);
     navigator.serviceWorker.register("sw.js").catch(() => {});
     $("#offBtn").addEventListener("click", async () => {
@@ -280,10 +284,10 @@ const PREY = [
         const cache = await caches.open("flyento-photos-v1"); let n = 0;
         for (let i = 0; i < urls.length; i += 8) {
           await Promise.all(urls.slice(i, i + 8).map(u => cache.match(u).then(h => h || cache.add(u)).catch(() => {})));
-          n = Math.min(urls.length, i + 8); msg.textContent = "Speichere … " + n + " von " + urls.length;
+          n = Math.min(urls.length, i + 8); msg.textContent = T("Speichere … " + n + " von " + urls.length, "Saving … " + n + " of " + urls.length);
         }
-        msg.textContent = "Fertig: " + urls.length + " Fotos gespeichert. Die Seite läuft jetzt auch ohne Empfang.";
-      } catch (e) { msg.textContent = "Speichern nicht möglich (Speicher voll oder gesperrt)."; }
+        msg.textContent = T("Fertig: " + urls.length + " Fotos gespeichert. Die Seite läuft jetzt auch ohne Empfang.", "Done: " + urls.length + " photos saved. The site now works without a signal too.");
+      } catch (e) { msg.textContent = T("Speichern nicht möglich (Speicher voll oder gesperrt).", "Saving not possible (storage full or blocked)."); }
       btn.disabled = false;
     });
   }

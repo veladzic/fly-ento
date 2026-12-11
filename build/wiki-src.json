@@ -66,7 +66,7 @@
         },
         "text": {
          "de": "Ei → Nymphe (meist 1 Jahr; Baetis mehrere Generationen pro Jahr, große Arten 2–3 Jahre) → Dun (Subimago) → Spinner (Imago). Einziges Insekt mit zwei Flügelstadien.",
-         "en": "Egg → Nymph (1–3 years!) → Dun (subimago) → Spinner (imago). Only insect with two winged stages."
+         "en": "Egg → nymph (usually 1 year; Baetis several generations per year, large species 2–3 years) → dun (subimago) → spinner (imago). The only insect with two winged stages."
         }
        },
        {
@@ -100,11 +100,11 @@
        {
         "term": {
          "de": "Baetis (Olives; in Nordamerika „BWO“)",
-         "en": "Baetis (BWO)"
+         "en": "Baetis (olives; in North America “BWO”)"
         },
         "text": {
          "de": "#14–22, oliv. Hauptschlupf Februar–April und im Herbst, einzelne auch im Winter. Pheasant Tail Nymphe, CDC BWO, Sparkle Dun.",
-         "en": "#16–22, blue-grey-olive. Year-round, especially autumn/winter. Pheasant Tail Nymph, CDC BWO, Sparkle Dun."
+         "en": "#14–22, olive. Main hatch February–April and in fall, a few also in winter. Pheasant Tail Nymph, CDC BWO, Sparkle Dun."
         }
        },
        {
@@ -173,7 +173,7 @@
         },
         "text": {
          "de": "KEINE Schwanzfäden. Sehr lange, nach vorn gestreckte Fühler. Behaarte Flügel; die Adern sind unter den Haaren oft schwer zu sehen.",
-         "en": "NO tails (cerci). Very long, forward-pointing antennae. Hairy wings (no clear venation pattern)."
+         "en": "NO tails. Very long, forward-pointing antennae. Hairy wings; the veins are often hard to see under the hairs."
         }
        },
        {
@@ -183,7 +183,7 @@
         },
         "text": {
          "de": "Schlanker, zylindrischer Körper. Gesamtgröße #8–#22.",
-         "en": "Slender, cylindrical body. Hairy eyes. Overall size #8–#22."
+         "en": "Slender, cylindrical body. Overall size #8–#22."
         }
        }
       ]
@@ -278,7 +278,7 @@
         },
         "text": {
          "de": "Im Ruhezustand flach und parallel auf dem Rücken.",
-         "en": "At rest completely flat, parallel on the back — like helicopter blades over the body."
+         "en": "At rest flat and parallel on the back."
         }
        },
        {
@@ -288,7 +288,7 @@
         },
         "text": {
          "de": "Flacher Körper. 2 Schwanzfäden (Cerci): bei großen Arten lang, bei kleinen (Nemouridae, Leuctridae) stark verkürzt und kaum sichtbar. Lange, vielgliedrige Fühler.",
-         "en": "Broad, flat, robustly armoured. Exactly 2 short, thick cerci. Stout antennae (V-shape)."
+         "en": "Flat body. 2 tails (cerci): long in large species, much shortened and barely visible in small ones (Nemouridae, Leuctridae). Long, many-segmented antennae."
         }
        },
        {
@@ -298,7 +298,7 @@
         },
         "text": {
          "de": "Zeiger für kühles, sauerstoffreiches, sauberes Wasser; sie fehlen aber auch natürlich in warmen oder stehenden Gewässern.",
-         "en": "Indicator of cold, oxygen-rich water. Absence = water pollution."
+         "en": "Indicator of cool, oxygen-rich, clean water; but they are also naturally absent from warm or still waters."
         }
        }
       ]
@@ -316,7 +316,7 @@
         },
         "text": {
          "de": "Hemimetabole Entwicklung — kein Puppenstadium. Nymphen krabbeln zum Schlupf ans Ufer und schlüpfen auf Steinen (Exuvien!)",
-         "en": "Hemimetabolous development — no free pupal stage. Nymphs crawl to shore and emerge on rocks (exuviae!)."
+         "en": "Hemimetabolous development — no pupal stage. Nymphs crawl to shore to hatch and emerge on rocks (exuviae!)"
         }
        },
        {
@@ -326,7 +326,7 @@
         },
         "text": {
          "de": "1–4 Jahre als Nymphe, je nach Art. Erwachsene leben nur wenige Wochen.",
-         "en": "1–3 years as nymph, depending on species. Adults live only a few weeks."
+         "en": "1–4 years as a nymph, depending on species. Adults live only a few weeks."
         }
        }
       ]
@@ -393,7 +393,7 @@
         },
         "text": {
          "de": "Klein bis mittelgroß (2–14 mm, Haken etwa #10–26). Keine Schwanzfäden. Männchen mit buschigen, gefiederten Fühlern. Bucklig wirkender Thorax.",
-         "en": "Usually tiny (#18–26). No tails. Males with bushy, feathered antennae. Humped-looking thorax."
+         "en": "Small to medium-sized (2–14 mm, hooks about #10–26). No tails. Males with bushy, feathered antennae. Humped-looking thorax."
         }
        }
       ]
@@ -411,7 +411,7 @@
         },
         "text": {
          "de": "Massenphänomen, einzelne Arten schlüpfen auch im Winter. Vor dem Schlupf hängt die Puppe im Oberflächenfilm.",
-         "en": "Mass phenomenon — hatch even in winter at 2°C. Pupa hangs motionless in surface film for hours."
+         "en": "Mass phenomenon; some species also hatch in winter. Before hatching, the pupa hangs in the surface film."
         }
        },
        {
@@ -512,11 +512,11 @@
        {
         "term": {
          "de": "Klinkhåmer Special",
-         "en": "Klinkhammer"
+         "en": "Klinkhåmer Special"
         },
         "text": {
          "de": "Die Parachute-Hechel trägt die Fliege, der Hinterleib hängt unter der Oberfläche. Imitiert schlüpfende Eintags- und Köcherfliegen (Hans van Klinken).",
-         "en": "Parachute post as float anchor; body and thorax hang deep in the surface film. One of the most effective emergers worldwide."
+         "en": "The parachute hackle supports the fly, the abdomen hangs below the surface. Imitates emerging mayflies and caddisflies (Hans van Klinken)."
         }
        },
        {
@@ -536,7 +536,7 @@
         },
         "text": {
          "de": "Comparadun mit Rehhaarflügel. Ein Schuck aus Zelon ersetzt die Schwänzchen (Craig Mathews).",
-         "en": "Antron-Yarn imitates the old shuck. No wing needed — the sparkle of the Antron suffices for selective trout."
+         "en": "Comparadun with a deer-hair wing. A Zelon shuck replaces the tail (Craig Mathews)."
         }
        },
        {
@@ -546,7 +546,7 @@
         },
         "text": {
          "de": "Schlanker Körper aus Biberunterwolle, kurzer Flügel aus Hechelflaum oder CDC (Rim Chung). Für Midges und kleine Eintagsfliegen, #18–24.",
-         "en": "Slim quill body with short CDC wings. Extremely effective for midges and BWO on hook sizes 18–24."
+         "en": "Slim body of beaver underfur, short wing of hackle fluff or CDC (Rim Chung). For midges and small mayflies, #18–24."
         }
        }
       ]
@@ -930,11 +930,11 @@
        {
         "term": {
          "de": "Curved / Klinkhamer",
-         "en": "Curved / Klinkhammer"
+         "en": "Curved / Klinkhamer"
         },
         "text": {
          "de": "Gebogener Schenkel für Nymphen/Emerger; Klinkhamer-Haken (z. B. Partridge 15BN): gebogener Schenkel, gerades Öhr.",
-         "en": "Curved shank for nymphs/emergers; Klinkhammer hook: bend up, eye up."
+         "en": "Curved shank for nymphs/emergers; Klinkhamer hook (e.g. Partridge 15BN): curved shank, straight eye."
         }
        },
        {
@@ -944,7 +944,7 @@
         },
         "text": {
          "de": "Öhr je nach Modell um 60–90° nach oben gebogen; mit geschlitzter Perle läuft die Fliege mit der Spitze nach oben und hängt seltener am Grund.",
-         "en": "90°-bent eye + slotted bead = head-heavy, point up → rarely snags the bottom."
+         "en": "Eye bent up 60–90° depending on the model; with a slotted bead the fly rides point up and snags the bottom less often."
         }
        }
       ]
@@ -1079,7 +1079,7 @@
         },
         "text": {
          "de": "Aught (8/0, 6/0 …) ist herstellerabhängig. Denier (Gramm pro 9000 m) misst das Gewicht, nicht die Dicke; zwischen GSP, Nylon und Polyester sagt er wenig über den Durchmesser.",
-         "en": "Aught (8/0, 6/0...) is brand-dependent; denier (g/9000 m) is the only universally comparable measure."
+         "en": "Aught (8/0, 6/0 …) depends on the manufacturer. Denier (grams per 9000 m) measures weight, not thickness; between GSP, nylon and polyester it says little about diameter."
         }
        },
        {
@@ -1089,7 +1089,7 @@
         },
         "text": {
          "de": "Max. Reißkraft pro Durchmesser, kaum Dehnung — schneidet Material, Knoten rutschen leichter. Für Rehhaar spinnen und große Muster.",
-         "en": "Max breaking strength per diameter, minimal stretch — cuts material, knots slip more easily. For saltwater patterns."
+         "en": "Max. breaking strength per diameter, hardly any stretch — cuts material, knots slip more easily. For spinning deer hair and large patterns."
         }
        },
        {
@@ -1118,7 +1118,7 @@
       "isTable": true,
       "heading": {
        "de": "Aught und Denier: Beispiele (keine feste Umrechnung)",
-       "en": "Aught ↔ Denier conversion"
+       "en": "Aught and denier: examples (no fixed conversion)"
       },
       "cols": [
        {
@@ -1127,7 +1127,7 @@
        },
        {
         "de": "Denier (Beispiele)",
-        "en": "Denier"
+        "en": "Denier (examples)"
        },
        {
         "de": "Hakengröße",
@@ -1245,19 +1245,21 @@
        {
         "term": {
          "de": "Henne (nass)",
-         "en": "Hen/CDC (wet)"
+         "en": "Hen (wet)"
         },
         "text": {
          "de": "Weich, viele Fasern → Soft Hackle und Beine. Pulsiert im Strom.",
-         "en": "Soft/webby → soft hackle, legs, flotation via CDC oil. Pulses in current."
+         "en": "Soft, many fibers → soft hackles and legs. Pulses in the current."
         }
        },
        {
         "term": {
-         "de": "CDC"
+         "de": "CDC",
+         "en": "CDC"
         },
         "text": {
-         "de": "Federn vom Bürzel der Ente, sehr schwimmfähig. Für Trockenfliegen und Emerger."
+         "de": "Federn vom Bürzel der Ente, sehr schwimmfähig. Für Trockenfliegen und Emerger.",
+         "en": "Feathers from the duck's rump, very buoyant. For dry flies and emergers."
         }
        }
       ]
@@ -1275,7 +1277,7 @@
         },
         "text": {
          "de": "Steife, gesprenkelte Fasern, beliebt für Schwänze von Eintagsfliegen-Mustern.",
-         "en": "Extremely stiff, speckled fibres for tails. Perfectly imitates mayfly cerci."
+         "en": "Stiff, speckled fibers, popular for tails on mayfly patterns."
         }
        },
        {
@@ -1305,7 +1307,7 @@
         },
         "text": {
          "de": "Kurze, steife, spitz zulaufende Fasern aus Schwungfedern von Gans oder Truthahn; für segmentierte Körper und Schwänze.",
-         "en": "Primary feather edge fibres for segmented bodies (biot nymph, biot tails)."
+         "en": "Short, stiff, tapered fibers from goose or turkey flight feathers; for segmented bodies and tails."
         }
        },
        {
@@ -1475,7 +1477,7 @@
        {
         "term": {
          "de": "Elk (Wapiti)",
-         "en": "Elk"
+         "en": "Elk (wapiti)"
         },
         "text": {
          "de": "Steifer als Reh, flärt weniger. Ideal für Caddis-Flügel (Elk Hair Caddis), Caddis-Körper.",
@@ -1489,7 +1491,7 @@
         },
         "text": {
          "de": "Feine, gerade Spitzen, flärt wenig — gut für Comparadun-Flügel.",
-         "en": "Fine, straight tips — cleanest fan/Comparadun wing. Less flare."
+         "en": "Fine, straight tips, flares little — good for Comparadun wings."
         }
        }
       ]
@@ -1527,7 +1529,7 @@
         },
         "text": {
          "de": "Fein, oft leicht gewellt, für Haarflügel wie beim Royal Wulff.",
-         "en": "Fine, straight, low bulk — clean Comparadun posts, spinner wings."
+         "en": "Fine, often slightly wavy, for hair wings such as on the Royal Wulff."
         }
        }
       ]
@@ -1652,7 +1654,7 @@
         },
         "text": {
          "de": "Härtet unter UV-Licht in Sekunden aus; der Name kommt vom Aushärten.",
-         "en": "Trout see UV → use in depth/turbidity. Use sparingly in clear shallow water."
+         "en": "Cures under UV light in seconds; the name comes from the curing."
         }
        }
       ]
@@ -1973,7 +1975,7 @@
         },
         "text": {
          "de": "Immer in dünnen Schichten auftragen und zwischen den Lagen aushärten. Ob die Oberfläche klebrig bleibt, hängt vom Harz ab.",
-         "en": "Always apply in thin layers and cure between coats. Thick applications remain tacky."
+         "en": "Always apply in thin layers and cure between coats. Whether the surface stays tacky depends on the resin."
         }
        }
       ]
@@ -2098,7 +2100,7 @@
         },
         "text": {
          "de": "Bündel zu groß — Faden schneidet nicht durch alle Haare. Bündel etwa bleistiftdick.",
-         "en": "Bundle too large — thread fails to cut through all hairs. Maximum 15–20 hairs per bundle."
+         "en": "Bundle too large — thread doesn't cut through all the hairs. Bundle about as thick as a pencil."
         }
        }
       ]
@@ -2183,7 +2185,7 @@
         },
         "text": {
          "de": "Flaches Ausströmgebiet — Fische stehen hier beim Schlupf und warten auf abtriftende Nymphen.",
-         "en": "Shallow outflow zone — fish hold here during hatches waiting for drifting nymphs. Best zone for dry flies."
+         "en": "Shallow outflow zone — fish hold here during hatches, waiting for drifting nymphs."
         }
        }
       ]
@@ -2297,7 +2299,7 @@
         },
         "text": {
          "de": "Je höher die X-Zahl, desto dünner: 0X = 0,011″ (0,28 mm), je X 0,001″ dünner. Faustregel nach Orvis: Hakengröße ÷ 3 = X (#16 → 5X, #12 → 4X); der Vorfach-Rechner nutzt diese Regel. Andere rechnen ÷ 4 (#16 → 4X) und fischen damit etwas dicker.",
-         "en": "Higher X number = thinner tippet. Rule of thumb: hook size ÷ 4 = X. #16 → 4X, #20 → 5X, #24 → 6X."
+         "en": "The higher the X number, the thinner: 0X = 0.011″ (0.28 mm), each X 0.001″ thinner. Rule of thumb from Orvis: hook size ÷ 3 = X (#16 → 5X, #12 → 4X); the leader calculator uses this rule. Others use ÷ 4 (#16 → 4X) and so fish slightly heavier tippet."
         }
        },
        {
@@ -2307,7 +2309,7 @@
         },
         "text": {
          "de": "Grob (0,28–0,20 mm, 15,5–8,5 lb laut Orvis). Für große Streamer, Lachs, Pike. Widerstandsfähig, aber sichtbar.",
-         "en": "Coarse (0.28–0.20 mm, 15–8 lb). For large streamers, salmon, pike. Robust but visible."
+         "en": "Coarse (0.28–0.20 mm, 15.5–8.5 lb per Orvis). For large streamers, salmon, pike. Tough but visible."
         }
        },
        {
@@ -2317,7 +2319,7 @@
         },
         "text": {
          "de": "Universal (0,18–0,15 mm, 6–4,75 lb laut Orvis). Standard für Nymphen und Trockenfliegen in mittleren Größen #12–18.",
-         "en": "Universal (0.17–0.15 mm, 6–4.5 lb). Standard for nymphs and dry flies in mid-sizes #12–18."
+         "en": "Universal (0.18–0.15 mm, 6–4.75 lb per Orvis). Standard for nymphs and dry flies in medium sizes #12–18."
         }
        },
        {
@@ -2327,7 +2329,7 @@
         },
         "text": {
          "de": "Fein (0,13–0,10 mm, 3,5–2,5 lb laut Orvis). Für Midges, Trico, selektive Fische in klarem Wasser. Vorsicht bei Drill!",
-         "en": "Fine (0.13–0.10 mm, 3–1.1 lb). For midges, Trico, selective fish in clear water. Careful in the fight!"
+         "en": "Fine (0.13–0.10 mm, 3.5–2.5 lb per Orvis). For midges, Trico, selective fish in clear water. Careful when playing fish!"
         }
        }
       ]
@@ -2355,7 +2357,7 @@
         },
         "text": {
          "de": "Leichter als Fluorocarbon und sinkt langsamer, weicher und geschmeidiger. Die Trockenfliegen-Formeln im Vorfach-Rechner sind aus normalem Monofil (Nylon).",
-         "en": "Lower density (floats), softer, more elastic. Better for dry fly fishing — stays in the surface film."
+         "en": "Lighter than fluorocarbon and sinks more slowly, softer and more supple. The dry-fly formulas in the leader calculator use regular monofilament (nylon)."
         }
        },
        {
@@ -2365,7 +2367,7 @@
         },
         "text": {
          "de": "Nymphen/Streamer → Fluorocarbon. Trockenfliegen → weiches Nylon. Budget knapp → Nylon geht überall.",
-         "en": "Nymphs/streamers → fluoro. Dry flies → nylon. Parachute post visible → fluoro irrelevant. Tight budget → nylon acceptable everywhere."
+         "en": "Nymphs/streamers → fluorocarbon. Dry flies → soft nylon. Tight budget → nylon works everywhere."
         }
        }
       ]
@@ -2383,7 +2385,7 @@
         },
         "text": {
          "de": "Nach Charles Ritz: 60 % Basis, 20 % Mittelteil, der schnell dünner wird, 20 % Tippet (Fly Fisherman, 2016). Das sind nur Anteile, keine fertige Formel. Beim Blutknoten sollen zwei Stücke nicht mehr als 0,002″ (0,05 mm) auseinanderliegen (Orvis); bei größeren Sprüngen den Chirurgenknoten nehmen, er verbindet auch sehr unterschiedliche Durchmesser. Fertige Formeln mit höchstens vier Knoten stehen im Vorfach-Rechner.",
-         "en": "60% thick butt section (energy transfer), 20% transition sections (gradually thinner), 20% tippet. Creates clean turnover."
+         "en": "After Charles Ritz: 60% butt, 20% middle section that tapers quickly, 20% tippet (Fly Fisherman, 2016). These are only proportions, not a ready-made formula. With a blood knot, two pieces should differ by no more than 0.002″ (0.05 mm) (Orvis); for bigger jumps use the surgeon's knot, which also joins very different diameters. Ready-made formulas with at most four knots are in the leader calculator."
         }
        },
        {
@@ -2441,7 +2443,7 @@
         },
         "text": {
          "de": "Drag: Die Schnur zieht die Fliege schneller oder langsamer als die Strömung. Selektive Fische verweigern dann oft. Upstream-Mend, Reach Cast, Slack Line dagegen.",
-         "en": "Drag: line pulls fly faster than water beneath — immediate refusal by selective fish. Upstream mend, reach cast, slack line are the remedies."
+         "en": "Drag: the line pulls the fly faster or slower than the current. Selective fish then often refuse. Upstream mend, reach cast, slack line are the remedies."
         }
        },
        {
@@ -2479,7 +2481,7 @@
         },
         "text": {
          "de": "Rute am Ende des Vorwärtswurfs abrupt stoppen. Die beschwerte Nymphe schlägt unter das Vorfach zurück, taucht zuerst ein und sinkt sofort. Funktioniert nur mit beschwerter Fliege oder Schrot.",
-         "en": "Stop the rod abruptly at the end of the forward cast — nymph plunges steeply under the surface. Quick depth without weight."
+         "en": "Stop the rod abruptly at the end of the forward cast. The weighted nymph kicks back under the leader, enters the water first and sinks immediately. Only works with a weighted fly or split shot."
         }
        },
        {
@@ -2489,7 +2491,7 @@
         },
         "text": {
          "de": "Schlaufen in die Schnur einbauen, um mehrere Strömungsbänder zu überqueren. Die Schlaufen verlängern die dragfreie Drift.",
-         "en": "Build loops into the line to cross multiple current lanes. Each loop gives one second of extra drift."
+         "en": "Build loops into the line to cross several current lanes. The loops lengthen the drag-free drift."
         }
        }
       ]
@@ -2555,7 +2557,7 @@
         },
         "text": {
          "de": "Vorfach möglichst gerade von der Rutenspitze zur Fliege, keine Fliegenschnur auf dem Wasser. Durchhang ist Schlaffschnur und kostet Bisserkennung (George Daniel). Bei leichten Rigs mit dünnem Vorfach sieht man die Bisse meist am Sighter, statt sie zu fühlen.",
-         "en": "No line sag on the water — line taut from rod tip to nymph. Every tiniest nymph movement is immediately detectable."
+         "en": "Leader as straight as possible from rod tip to fly, no fly line on the water. Sag is slack line and costs strike detection (George Daniel). With light rigs and a thin leader you usually see takes on the sighter rather than feel them."
         }
        },
        {
@@ -2593,7 +2595,7 @@
         },
         "text": {
          "de": "Jig-Haken mit nach oben abgewinkeltem Öhr, je nach Modell 60° bis 90° (Fly Fisherman, 2025). Mit Tungstenperle läuft die Fliege meist mit der Spitze nach oben und hängt dadurch seltener am Grund; hängerfrei ist sie aber nicht (Firehole). Kam aus dem internationalen Wettkampffischen und ist heute weit verbreitet.",
-         "en": "60° jig hook: hook point rides up — up to 80% fewer snags. Standard in modern Euro nymphing."
+         "en": "Jig hook with an upturned eye, 60° to 90° depending on the model (Fly Fisherman, 2025). With a tungsten bead the fly usually rides point up and so snags the bottom less often; it is not snag-free, though (Firehole). It came from international competition fishing and is now widespread."
         }
        },
        {
@@ -2603,7 +2605,7 @@
         },
         "text": {
          "de": "Sehr schlanke, glatte Nymphe mit dünnem UV-Harz-Überzug, meist mit Tungstenperle; sinkt dadurch schnell. Stark, wo Forellen in schnellem Wasser kleine Fliegen nehmen. Entwickelt vom spanischen Wettkampfteam, populär gemacht von den Franzosen; die ersten wurden auf normale Wettkampfhaken gebunden (Fly Fisherman, 2023). „Perdigón“ heißt spanisch Schrotkugel.",
-         "en": "UV lacquer body, ultra-slim, tungsten bead — sinks extremely fast. For fast, deep water. Spanish development."
+         "en": "Very slim, smooth nymph with a thin coat of UV resin, usually with a tungsten bead; so it sinks fast. Strong where trout take small flies in fast water. Developed by the Spanish competition team, made popular by the French; the first ones were tied on regular competition hooks (Fly Fisherman, 2023). “Perdigón” is Spanish for a shot pellet."
         }
        },
        {
@@ -2613,7 +2615,7 @@
         },
         "text": {
          "de": "Reines Wolfram hat 19,25 g/cm³, fast so viel wie Gold. Bindeperlen sind aber Wolfram-Schwermetall mit etwas Nickel und Eisen, damit sie nicht spröde sind: je nach Sorte 17–18,5 g/cm³ (Firehole, 2026). Messing hat etwa 8,4 g/cm³, eine gleich große Tungstenperle wiegt also gut das Doppelte. Wie viel schneller die Fliege sinkt, hängt von Perle, Fliege und Tippet ab; Händlertests reichen von etwa 1,2× bis über 3×.",
-         "en": "Density 19.3 g/cm³ (same as gold). Sinks 3× faster than brass. Standard for deep, fast water."
+         "en": "Pure tungsten has 19.25 g/cm³, almost as much as gold. Tying beads, however, are tungsten heavy alloy with some nickel and iron so they are not brittle: 17–18.5 g/cm³ depending on the grade (Firehole, 2026). Brass has about 8.4 g/cm³, so a tungsten bead of the same size weighs a bit more than twice as much. How much faster the fly sinks depends on bead, fly and tippet; dealer tests range from about 1.2× to over 3×."
         }
        }
       ]
@@ -2631,7 +2633,7 @@
         },
         "text": {
          "de": "Fischen auf kurze Distanz, kaum mehr als eine Rutenlänge, fast unter der Rutenspitze; 2–3 unterschiedlich schwere Nymphen, Vorfach höchstens rutenlang. Die Methode stammt aus Polen: Tschechische Wettkampfangler lernten sie 1984 bei einem internationalen Wettkampf dort kennen und entwickelten sie weiter (Global FlyFisher). Slavoj Svoboda wurde 1986 Einzelweltmeister.",
-         "en": "Short casts, 2–3 heavy nymphs, direct leading through deep channels. Developed by Czech world champions in the 1980s."
+         "en": "Fishing at short range, hardly more than a rod length, almost under the rod tip; 2–3 nymphs of different weights, leader at most one rod length. The method comes from Poland: Czech competition anglers got to know it there at an international competition in 1984 and developed it further (Global FlyFisher). Slavoj Svoboda became individual world champion in 1986."
         }
        },
        {
@@ -2641,26 +2643,185 @@
         },
         "text": {
          "de": "Sehr lange, dünne Vorfächer (je nach Quelle etwa 5,5–9 m) mit kleineren, leichten Nymphen, für klares, eher flaches Wasser und scheue Fische auf Distanz. Im FIPS-Wettkampf ist das Vorfach seit 2012 auf 2 × Rutenlänge begrenzt. Das lange Vorfach wird Piam (Jura, Mitte der 1980er) zugeschrieben.",
-         "en": "Long fine leaders (7–10 m), lighter flies, for medium depths and distance. Developed by French competition anglers."
+         "en": "Very long, thin leaders (about 5.5–9 m depending on the source) with smaller, light nymphs, for clear, rather shallow water and wary fish at distance. In FIPS competition the leader has been limited to 2 × rod length since 2012. The long leader is attributed to Piam (Jura, mid-1980s)."
         }
        },
        {
         "term": {
          "de": "Anheben am Driftende",
-         "en": "Lift & drop"
+         "en": "Lift at the end of the drift"
         },
         "text": {
          "de": "Am Ende der Drift die Nymphe vom Grund aufsteigen lassen wie eine schlüpfende Larve; Bisse kommen oft während des Aufsteigens (Hatch Magazine; ebenso beim Czech Nymphing beschrieben).",
-         "en": "Pull nymph upward at drift's end by raising the rod — imitates ascending nymph. Take often comes right on the drop."
+         "en": "At the end of the drift let the nymph rise from the bottom like an emerging larva; takes often come during the rise (Hatch Magazine; also described for Czech nymphing)."
         }
        },
        {
         "term": {
-         "de": "Jiggen"
+         "de": "Jiggen",
+         "en": "Jigging"
         },
         "text": {
-         "de": "Fliege mit dem Unterarm anheben und kontrolliert absinken lassen; Bisse kommen oft beim Absinken, vor allem in tieferem, langsamerem Wasser (George Daniel, Fly Fisherman 2024)."
+         "de": "Fliege mit dem Unterarm anheben und kontrolliert absinken lassen; Bisse kommen oft beim Absinken, vor allem in tieferem, langsamerem Wasser (George Daniel, Fly Fisherman 2024).",
+         "en": "Lift the fly with your forearm and let it sink under control; takes often come on the drop, especially in deeper, slower water (George Daniel, Fly Fisherman 2024)."
         }
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ressourcen",
+  "label": {
+   "de": "Ressourcen",
+   "en": "Resources"
+  },
+  "nodes": [
+   {
+    "id": "ressourcen/guides",
+    "num": "24",
+    "label": {
+     "de": "Guides von Ventures Fly",
+     "en": "Ventures Fly guides"
+    },
+    "svgId": "",
+    "sections": [
+     {
+      "heading": {
+       "de": "Kostenlose PDF-Guides (Englisch)",
+       "en": "Free PDF guides"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "Year-Round Hatch Chart",
+         "en": "Year-Round Hatch Chart"
+        },
+        "text": {
+         "de": "Welche Insekten in welchen Monaten schlüpfen, je kurz beschrieben: von Zuckmücken übers ganze Jahr bis zu Drakes, Yellow Sally und PMD im Frühsommer. Für Forellengewässer, Temperaturen in °F.",
+         "en": "Which insects hatch in which months, each briefly described: from midges all year round to drakes, Yellow Sally and PMD in early summer. For trout water, temperatures in °F."
+        },
+        "url": "https://venturesflyco.com/pages/lm-yr-hatchchart"
+       },
+       {
+        "term": {
+         "de": "Rigs & Knots Pocket Guide",
+         "en": "Rigs & Knots Pocket Guide"
+        },
+        "text": {
+         "de": "Aufbau von der Fliegenschnur bis zur Fliege, drei wichtige Knoten und Montagen: eine oder zwei Trockenfliegen, Dry Dropper, Doppel-Nymphe, Streamer an Schwimm- und Sinkschnur, dazu wie man jede Montage fischt.",
+         "en": "The fly line system, three important knots and rigs: single and double dry fly, dry dropper, double nymph, streamer on floating and sinking line, plus how to fish each rig."
+        },
+        "url": "https://venturesflyco.com/pages/lm-rigsandknots-pg"
+       },
+       {
+        "term": {
+         "de": "Nymphing Pocket Guide",
+         "en": "Nymphing Pocket Guide"
+        },
+        "text": {
+         "de": "Die richtige Nymphe wählen, Ausrüstung, Nymphen-Montagen, Wurf und Präsentation, Fisch und Fresszone finden.",
+         "en": "Picking the right nymph, essential gear, nymph rigs, casting and presentation, finding fish and the strike zone."
+        },
+        "url": "https://venturesflyco.com/pages/lm-nymphing-pg"
+       },
+       {
+        "term": {
+         "de": "Finding Fish eBook",
+         "en": "Finding Fish eBook"
+        },
+        "text": {
+         "de": "Gewässer lesen, mit je einem Kapitel zu Taschenwasser, Riffles, Pools und Runs.",
+         "en": "Reading water, with one chapter each on pocket water, riffles, pools and runs."
+        },
+        "url": "https://venturesflyco.com/pages/lm-findingfish-ebook"
+       },
+       {
+        "term": {
+         "de": "Right Fly eBook",
+         "en": "Right Fly eBook"
+        },
+        "text": {
+         "de": "Die passende Fliege wählen: Grundlagen von Match the Hatch, genau beobachten, Muster für Eintagsfliegen, Köcherfliegen, Zuckmücken, Steinfliegen sowie Flohkrebse, Wasserasseln und Landinsekten.",
+         "en": "Picking the right fly: matching-the-hatch basics, observation skills, and patterns for mayflies, caddisflies, midges, stoneflies, plus scuds, sow bugs and terrestrials."
+        },
+        "url": "https://venturesflyco.com/pages/lm-rightfly-ebook"
+       },
+       {
+        "term": {
+         "de": "Mayfly, Caddis, Stonefly & Midge Pocket Guides",
+         "en": "Mayfly, Caddis, Stonefly & Midge Pocket Guides"
+        },
+        "text": {
+         "de": "Je ein kurzer Guide pro Insektengruppe: erkennen, Lebenszyklus, wann fischen oder wichtige Arten, Nymphen- und Trockenfliegen-Muster. Zu finden in der Guide-Übersicht.",
+         "en": "One short guide per insect group: identification, life cycle, when to fish or common species, nymph and dry fly patterns. Listed on the guides overview page."
+        },
+        "url": "https://venturesflyco.com/pages/guides-ebooks-library"
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "id": "ressourcen/buecher",
+    "num": "25",
+    "label": {
+     "de": "Bücher zum Fliegenbinden",
+     "en": "Fly tying books"
+    },
+    "svgId": "",
+    "sections": [
+     {
+      "heading": {
+       "de": "Bindebücher (Englisch)",
+       "en": "Tying books"
+      },
+      "rows": [
+       {
+        "term": {
+         "de": "The Orvis Fly-Tying Guide",
+         "en": "The Orvis Fly-Tying Guide"
+        },
+        "text": {
+         "de": "Über 1.000 Farbfotos mit Schritt-für-Schritt-Anleitungen für gängige Muster. Tom Rosenbauer, Lyons Press, überarbeitete Ausgabe 2019.",
+         "en": "Over 1,000 color photos with step-by-step instructions for popular patterns. Tom Rosenbauer, Lyons Press, revised edition 2019."
+        },
+        "url": "https://www.orvis.com/p/orvis-fly-tying-guide-revised/2YKS"
+       },
+       {
+        "term": {
+         "de": "The Orvis Guide to Beginning Fly Tying",
+         "en": "The Orvis Guide to Beginning Fly Tying"
+        },
+        "text": {
+         "de": "101 Tipps für absolute Einsteiger zu den häufigsten Anfängerfragen, auch zum Einrichten des Bindeplatzes. David Klausmeyer, Skyhorse 2012. Link: E-Book-Ausleihe über OverDrive.",
+         "en": "101 tips for the absolute beginner on the most common newcomer questions, including setting up a tying area. David Klausmeyer, Skyhorse 2012. Link: e-book lending via OverDrive."
+        },
+        "url": "https://www.overdrive.com/media/1011482/the-orvis-guide-to-beginning-fly-tying"
+       },
+       {
+        "term": {
+         "de": "The Fly-Tying Bible",
+         "en": "The Fly-Tying Bible"
+        },
+        "text": {
+         "de": "100 Forellen- und Lachsfliegen in Schritt-für-Schritt-Fotos. Peter Gathercole, 2003. Link: Open Library.",
+         "en": "100 trout and salmon flies in step-by-step photos. Peter Gathercole, 2003. Link: Open Library."
+        },
+        "url": "https://openlibrary.org/isbn/9781854108654"
+       },
+       {
+        "term": {
+         "de": "The Handbook of Fly Tying",
+         "en": "The Handbook of Fly Tying"
+        },
+        "text": {
+         "de": "Vorbereitende Techniken, dann Schwänze, Rippung, Hecheln und Flügel binden, mit Schritt-für-Schritt-Fotos. Peter Gathercole, Crowood.",
+         "en": "Preparatory techniques, then tying tails, ribbing, hackles and wings, with step-by-step photos. Peter Gathercole, Crowood."
+        },
+        "url": "https://www.crowood.com/products/handbook-of-fly-tying"
        }
       ]
      }
