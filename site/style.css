@@ -937,13 +937,6 @@ details.gl>p{margin:0;padding:0 14px 14px;color:var(--soft);line-height:1.5}
 /* Knoten-Zeichnungen */
 .kfig{margin:6px 0 4px;background:#fff;border:1px solid var(--border);border-radius:12px;padding:8px 8px 6px}
 .kfig svg{display:block;width:100%;height:auto}
-.kl{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:3.2}
-.kl-a{stroke:#24414B}.kl-b{stroke:#A8742E}.kl-f{stroke:#D9A21B;stroke-width:5}.kl-d{stroke:#24414B;stroke-width:7}.kl-di{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.kl-h{stroke:#8A948E;stroke-width:4.2}.kl-t{stroke:#C9D2CD;stroke-width:12;opacity:.85}.kl-x{stroke:#E07B39;stroke-width:2;stroke-dasharray:5 4}
-.kl.kbk{opacity:.45}.kh-d{stroke-width:13}
-.kl.cur{stroke:#E07B39}
-.kh{fill:none;stroke:#fff;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
-.kdrop path{fill:#9CC7D6}
 .kctl{display:flex;align-items:center;gap:6px;margin-top:4px}
 .kctl .kpos{flex:1;text-align:center;font:600 13px 'IBM Plex Mono',monospace;color:var(--muted)}
 .kbtn{min-width:40px;min-height:36px;border:1px solid var(--border);border-radius:9px;background:#fff;font-weight:700;cursor:pointer}
