@@ -58,6 +58,28 @@ const KNOT_STYLE = {
   }
   /* fester Knoten: enge Windungen */
   const coil = (xs, xe, yc, n, c = "a", r = 6.5, o = {}) => helix(xs, xe, yc, r, n, { k: .18, c, zf: 20, zb: 2, ...o });
+  /* zwei Schnüre nebeneinander (Paar): Mittellinie aus kubischen Bézier-Stücken [x0,y0,x1,y1,x2,y2,x3,y3,z],
+     jede Schnur bleibt als eigener Schlauch sichtbar (ca links, cb rechts der Laufrichtung) */
+  function twin(segs, off = 4, ca = "a", cb = "b") {
+    const pieces = [], A0 = [], A1 = [];
+    segs.forEach(sg => {
+      const [x0, y0, x1, y1, x2, y2, x3, y3, z] = sg, A = [], B = [];
+      for (let i = 0; i <= 16; i++) {
+        const t = i / 16, u = 1 - t;
+        const px = u * u * u * x0 + 3 * u * u * t * x1 + 3 * u * t * t * x2 + t * t * t * x3;
+        const py = u * u * u * y0 + 3 * u * u * t * y1 + 3 * u * t * t * y2 + t * t * t * y3;
+        let dx = 3 * u * u * (x1 - x0) + 6 * u * t * (x2 - x1) + 3 * t * t * (x3 - x2);
+        let dy = 3 * u * u * (y1 - y0) + 6 * u * t * (y2 - y1) + 3 * t * t * (y3 - y2);
+        if (Math.hypot(dx, dy) < 1e-6) { dx = (t < .5 ? x2 - x0 : x3 - x1); dy = (t < .5 ? y2 - y0 : y3 - y1); }
+        const L = Math.hypot(dx, dy) || 1, nx = dy / L, ny = -dx / L;
+        A.push([px + nx * off, py + ny * off]); B.push([px - nx * off, py - ny * off]);
+      }
+      pieces.push(pc(P(A), z, ca), pc(P(B), z + .5, cb));
+      A0.push(A); A1.push(B);
+    });
+    const r = q => [r1(q[0]), r1(q[1])];
+    return { pieces, a0: r(A0[0][0]), b0: r(A1[0][0]), a1: r(A0[A0.length - 1][16]), b1: r(A1[A1.length - 1][16]) };
+  }
   /* Schrittfolge: Grundbild + je Schritt neue Stücke. null = unverändert, "drop" = anfeuchten,
      {view: [...], add: [...], drop} = eigenes Bild für diesen Schritt */
   function prog(base, groups) {
@@ -87,27 +109,40 @@ const KNOT_STYLE = {
       { view: fin(pc(`M${e + 12} ${Y + 5} L${e + 9} ${Y + 12}`, 25)) }]));
   })();
 
-  /* ---------- Palomar ---------- */
+  /* ---------- Palomar (Haken hängt; Öhr unten im lockeren Überhandknoten) ---------- */
   (function () {
-    const e = 150, y = 70, H = hookV(e, y);
-    const ends = [pc(`M300 ${y} C330 ${y} 350 ${y - 8} 400 ${y - 8}`), pc(`M300 ${y} C326 ${y} 342 ${y + 10} 364 ${y + 24}`)];
-    const s1 = [pc(`M300 ${y} L${e - 52} ${y}`, 10, "d")];
-    const kn = [pc(`M${e - 52} ${y} C${e - 88} ${y} ${e - 88} ${y - 60} ${e - 36} ${y - 62} L${e + 46} ${y - 62} C${e + 78} ${y - 62} ${e + 86} ${y - 42} ${e + 86} ${y - 18}`, 12, "d"),
-      pc(`M${e + 86} ${y - 18} L${e + 86} ${y + 20}`, 22, "d"), pc(`M${e + 86} ${y + 20} C${e + 86} ${y + 52} ${e + 48} ${y + 52} ${e + 48} ${y + 20}`, 22, "d"),
-      pc(`M${e + 48} ${y + 20} L${e + 48} ${y - 18}`, 4, "d"), pc(`M${e + 48} ${y - 18} L${e + 48} ${y - 46}`, 16, "d"), pc(`M${e + 48} ${y - 46} L${e + 46} ${y - 92}`, 16, "d")];
-    const over = [pc(`M${e + 46} ${y - 92} C${e + 42} ${y - 132} ${e - 128} ${y - 120} ${e - 116} ${y + 40} C${e - 108} ${y + 140} ${e + 4} ${y + 146} ${e + 46} ${y + 122}`, 16, "d")];
-    /* Schritt 4: Schlaufe ist über die Fliege gezogen und wird bis knapp über das Öhr hochgeschoben */
-    const up = [pc(`M${e + 46} ${y - 92} C${e + 44} ${y - 124} ${e - 100} ${y - 116} ${e - 92} ${y - 20} C${e - 88} ${y + 30} ${e - 40} ${y + 40} ${e - 6} ${y + 26}`, 16, "d"),
-      pc(`M${e - 6} ${y + 26} L${e + 8} ${y + 20}`, -2, "d"), pc(`M${e + 8} ${y + 20} C${e + 20} ${y + 14} ${e + 26} ${y + 4} ${e + 30} ${y - 6}`, 16, "d")];
-    const tight = [pc(`M400 ${y - 8} C350 ${y - 8} 300 ${y} ${e + 34} ${y}`), ...coil(e + 34, e + 8, y, 3, "a", 7).pieces,
-      pc(`M${e + 8} ${y + 9} C${e - 14} ${y + 20} ${e - 14} ${y - 22} ${e + 8} ${y - 10}`, 24, "d")];
-    A("palomar", -52, 262, [
+    const e = 200, q = 150, T = 40, H = hookV(e, q);
+    const ends = [pc(`M330 ${T} C356 ${T} 372 ${T - 8} 400 ${T - 8}`), pc(`M330 ${T} C352 ${T} 366 ${T + 10} 386 ${T + 24}`)];
+    const s1 = [pc(`M330 ${T} C272 ${T} 262 ${q} ${e} ${q} L${e - 62} ${q}`, 10, "d")];
+    /* lockerer Überhandknoten mit der doppelten Schnur: oben über, unter, über */
+    const kn = [pc(`M330 ${T} L150 ${T}`, 10, "d"),
+      pc(`M150 ${T} C112 ${T} 102 78 110 104 C120 134 160 ${q} ${e} ${q}`, 10, "d"),
+      pc(`M${e} ${q} C244 ${q} 268 122 264 86`, 10, "d"),
+      pc(`M264 86 C262 62 254 40 242 28`, 22, "d"),
+      pc(`M242 28 C232 12 210 12 204 26`, 12, "d"),
+      pc(`M204 26 C201 34 198 44 196 54`, 4, "d"),
+      pc(`M196 54 C190 72 160 84 132 92`, 12, "d"),
+      pc(`M132 92 L100 100`, 22, "d")];
+    const tip = pc(`M100 100 L74 106`, 12, "d");
+    /* Schritt 3: Schlaufe geöffnet und über den Haken gelegt; oben läuft sie hinter dem Schenkel */
+    const over = [pc(`M100 100 C86 104 74 114 72 132`, 14, "d"),
+      pc(`M72 132 C50 196 82 286 160 288 C236 290 254 232 234 196`, 12),
+      pc(`M234 196 C224 178 210 172 196 171`, -2),
+      pc(`M196 171 C150 168 100 160 72 132`, 12)];
+    /* Schritt 4: Schlaufe über den Haken nach oben geschoben, sie liegt jetzt um das Öhr; Knoten noch locker */
+    const w4 = helix(e + 66, e + 14, q, 12, 2);
+    const up = [pc(`M400 ${q - 8} C350 ${q - 8} 314 ${q} ${e + 66} ${q}`), pc(`M${e + 66} ${q} L${e + 8} ${q}`), ...w4.pieces,
+      pc(`M${e + 10} ${q + 12} C${e - 34} ${q + 36} ${e - 34} ${q - 36} ${e + 10} ${q - 12}`, 24, "d"),
+      pc(`M${e + 66} ${q + 10} C${e + 84} ${q + 22} ${e + 92} ${q + 38} ${e + 98} ${q + 54}`, 22)];
+    const tight = [pc(`M400 ${q - 8} C350 ${q - 8} 300 ${q} ${e + 34} ${q}`), ...coil(e + 34, e + 8, q, 3, "a", 7).pieces,
+      pc(`M${e + 8} ${q + 9} C${e - 14} ${q + 20} ${e - 14} ${q - 22} ${e + 8} ${q - 10}`, 24, "d")];
+    A("palomar", 0, 300, [
       { show: H, add: [...ends, ...s1] },
-      { show: [...H, ...ends, ...s1], add: kn },
-      { show: [...H, ...ends, ...s1, ...kn], add: over },
-      { show: [...H, ...ends, ...s1, ...kn], add: [...up, x(`M${e - 112} ${y + 90} L${e - 112} ${y + 10}`)] },
-      { show: [...H, ...tight, pc(`M${e + 34} ${y + 7} C${e + 52} ${y + 16} ${e + 62} ${y + 30} ${e + 70} ${y + 44}`, 22)], add: [x(`M${e + 120} ${y - 30} L${e + 180} ${y - 30}`), x(`M${e + 92} ${y + 50} L${e + 112} ${y + 78}`)], drop: true },
-      { show: [...H, ...tight, pc(`M${e + 34} ${y + 7} L${e + 39} ${y + 12}`, 22)], add: [] }
+      { show: [...H, ...ends], add: [...kn, tip] },
+      { show: [...H, ...ends, ...kn], add: [...over, x(`M34 130 L34 236`)] },
+      { show: H, add: [...up, x(`M${e - 70} ${q + 96} L${e - 70} ${q + 24}`)] },
+      { show: [...H, ...tight, pc(`M${e + 34} ${q + 7} C${e + 52} ${q + 16} ${e + 62} ${q + 30} ${e + 70} ${q + 44}`, 22)], add: [x(`M${e + 120} ${q - 30} L${e + 180} ${q - 30}`), x(`M${e + 92} ${q + 50} L${e + 112} ${q + 78}`)], drop: true },
+      { show: [...H, ...tight, pc(`M${e + 34} ${q + 7} L${e + 39} ${q + 12}`, 22)], add: [] }
     ]);
   })();
 
@@ -187,6 +222,33 @@ const KNOT_STYLE = {
       { view: fin(pc(`M${X + 13} 156 L${X + 19} 155`, 21)) }]));
   })();
 
+  /* ---------- Easy Blood Knot / Springerknoten (Schlaufe mitten in der Schnur) ---------- */
+  (function () {
+    const L = 60;
+    /* Schritt 1: Schlaufe legen, der Strang von links liegt oben */
+    const s1 = [pc(`M0 ${L} L150 ${L}`), pc(`M250 ${L} L400 ${L}`), pc(`M150 ${L} C186 ${L} 214 72 220 100`, 14),
+      pc(`M220 100 C230 140 222 178 200 178 C178 178 170 140 180 100`, 10), pc(`M180 100 C186 72 214 ${L} 250 ${L}`, 6)];
+    /* Schritt 2: links und rechts der Mitte umeinander gewickelt, in der Mitte bleibt eine Öffnung */
+    const wl = helix(112, 176, L, 8, 3), wr = helix(288, 224, L, 8, 3);
+    const twist = [pc(`M0 ${L} L180 ${L}`), pc(`M220 ${L} L400 ${L}`), ...wl.pieces, ...wr.pieces,
+      pc(`M180 ${L} C188 ${L - 22} 212 ${L - 22} 220 ${L}`, 12)];
+    const hang = [{ ...pc(`M181 ${L + 4} C186 96 172 172 200 172 C228 172 214 96 219 ${L + 4}`, 12), na: true }];
+    /* Schritt 3: Schlaufe von hinten durch die Öffnung nach oben gezogen */
+    const thru = [pc(`M181 ${L + 4} C184 ${L - 6} 186 ${L - 14} 187 ${L - 24}`, 4),
+      pc(`M187 ${L - 24} C188 ${L - 50} 184 ${L - 90} 200 ${L - 94} C216 ${L - 90} 212 ${L - 50} 213 ${L - 24}`, 14),
+      pc(`M213 ${L - 24} C214 ${L - 14} 216 ${L - 6} 219 ${L + 4}`, 4)];
+    /* fest: Wicklungen links und rechts, die Schlaufe steht ab */
+    const tight = [pc(`M0 ${L} L400 ${L}`), ...coil(158, 196, L, 3).pieces, ...coil(242, 204, L, 3).pieces,
+      pc(`M195 ${L - 5} C188 ${L - 34} 182 ${L - 76} 200 ${L - 80} C218 ${L - 76} 212 ${L - 34} 205 ${L - 5}`, 22)];
+    A("dropper", -50, 240, [
+      { show: [], add: s1 },
+      { show: [], add: [...twist, ...hang] },
+      { show: twist, add: [...thru, x(`M200 150 L200 ${L + 14}`)] },
+      { show: [], add: [...tight, x(`M120 ${L + 34} L50 ${L + 34}`), x(`M280 ${L + 34} L350 ${L + 34}`)] },
+      { show: tight, add: [] }
+    ]);
+  })();
+
   /* ---------- Blutknoten ---------- */
   (function () {
     const sA = pc(`M0 ${Y + 4} L188 ${Y + 2} C198 ${Y + 1} 210 ${Y - 10} 222 ${Y - 28}`, 12, "a");
@@ -203,25 +265,33 @@ const KNOT_STYLE = {
       { view: [...body, pc(`M200 ${Y + 6} L202 ${Y + 12}`, 22, "a"), pc(`M200 ${Y - 6} L198 ${Y - 12}`, 22, "b")] }]));
   })();
 
-  /* ---------- Chirurgenknoten (beide Schnüre zusammen, doppelt durch die Schlaufe) ---------- */
+  /* ---------- Chirurgenknoten: beide Schnüre bleiben sichtbar (blau von links, orange von rechts) ---------- */
   (function () {
-    const s1 = [pc(`M0 ${Y - 5} L300 ${Y - 5}`, 10, "a"), pc(`M400 ${Y + 5} L100 ${Y + 5}`, 10, "b")];
-    const left = [pc(`M0 ${Y - 5} C70 ${Y - 5} 90 ${Y} 110 ${Y}`, 10, "a"), pc(`M86 ${Y + 9} C96 ${Y + 6} 102 ${Y} 110 ${Y}`, 10, "b")];
-    const loop = [pc(`M110 ${Y} L190 ${Y}`, 8, "d"), pc(`M190 ${Y} C236 ${Y} 252 ${Y - 40} 230 ${Y - 66} C208 ${Y - 92} 158 ${Y - 82} 157 ${Y - 46} C156 ${Y - 26} 162 ${Y - 12} 168 ${Y - 4}`, 12, "d"),
-      pc(`M168 ${Y - 4} L176 ${Y + 10}`, 18, "d"), pc(`M176 ${Y + 10} C180 ${Y + 20} 184 ${Y + 28} 188 ${Y + 36}`, 18, "d")];
-    const thru = [pc(`M188 ${Y + 36} C196 ${Y + 46} 206 ${Y + 32} 205 ${Y + 14}`, 20, "d"), pc(`M205 ${Y + 14} L204 ${Y - 14}`, 4, "d"), pc(`M204 ${Y - 14} L202 ${Y - 60}`, 20, "d"),
-      pc(`M202 ${Y - 60} L200 ${Y - 104}`, 20, "d"), pc(`M200 ${Y - 104} C198 ${Y - 130} 286 ${Y - 126} 288 ${Y - 52} C290 ${Y + 12} 264 ${Y + 46} 234 ${Y + 42}`, 20, "d"),
-      pc(`M234 ${Y + 42} C226 ${Y + 38} 226 ${Y + 26} 227 ${Y + 14}`, 22, "d"), pc(`M227 ${Y + 14} L226 ${Y - 16}`, 4, "d"), pc(`M226 ${Y - 16} L224 ${Y - 58}`, 22, "d"),
-      pc(`M224 ${Y - 58} L222 ${Y - 108}`, 22, "d"), pc(`M222 ${Y - 108} C220 ${Y - 136} 326 ${Y - 134} 340 ${Y - 52} L346 ${Y - 8}`, 22, "d")];
-    const ends = [pc(`M346 ${Y - 8} C360 ${Y} 376 ${Y + 4} 400 ${Y + 4}`, 22, "b"), pc(`M346 ${Y - 8} C356 ${Y - 14} 366 ${Y - 24} 376 ${Y - 36}`, 22, "a")];
+    const ya = Y - 4, yb = Y + 4;
+    const s1 = [pc(`M0 ${ya} L300 ${ya}`, 10, "a"), pc(`M400 ${yb} L100 ${yb}`, 10, "b")];
+    const left = [pc(`M0 ${ya} L110 ${ya}`, 10, "a"), pc(`M110 ${yb} L90 ${yb}`, 10, "b")];
+    /* Schlaufe aus beiden Schnüren zusammen: nach rechts, oben herum, vorne über sich selbst nach unten */
+    const loopSegs = [[110, Y, 150, Y, 210, Y, 250, Y, 10], [250, Y, 286, Y, 300, 24, 262, 10, 12],
+      [262, 10, 224, -4, 156, -6, 148, 30, 12], [148, 30, 145, 50, 148, 70, 152, 96, 22]];
+    const hang = [152, 96, 156, 120, 180, 140, 230, 140, 12];
+    /* zweimal von hinten durch die Schlaufe: unter der unteren Kante durch, vorne über die obere Kante */
+    const passSegs = [[152, 96, 155, 116, 170, 124, 188, 118, 12], [188, 118, 194, 110, 194, 92, 194, 66, 4],
+      [194, 66, 194, 40, 194, 20, 194, -16, 24], [194, -16, 196, -46, 290, -48, 314, -6, 12],
+      [314, -6, 330, 30, 326, 100, 296, 118, 12], [296, 118, 270, 130, 230, 130, 222, 110, 12],
+      [222, 110, 220, 98, 220, 90, 221, 66, 4], [221, 66, 222, 40, 222, 20, 224, -14, 26],
+      [224, -14, 226, -30, 262, -24, 300, -14, 28], [300, -14, 314, -10, 326, -8, 338, -8, 28]];
+    const lp = twin(loopSegs, 4), hg = twin([hang], 4), ps = twin(passSegs, 4);
+    const hangEnds = [pc(`M${hg.b1[0]} ${hg.b1[1]} C${hg.b1[0] + 70} ${hg.b1[1]} 380 ${Y + 20} 400 ${Y + 20}`, 12, "b"), pc(`M${hg.a1[0]} ${hg.a1[1]} L${hg.a1[0] + 40} ${hg.a1[1]}`, 12, "a")];
+    const passEnds = [pc(`M${ps.b1[0]} ${ps.b1[1]} C364 ${ps.b1[1]} 380 ${Y - 4} 400 ${Y}`, 28, "b"), pc(`M${ps.a1[0]} ${ps.a1[1]} C346 ${ps.a1[1]} 352 ${ps.a1[1] - 1} 358 ${ps.a1[1] - 2}`, 28, "a")];
+    /* fest: links blaue Hauptschnur und oranges Ende, rechts orange Hauptschnur und blaues Ende */
     const body = [pc(`M0 ${Y} L176 ${Y}`, 10, "a"), pc(`M400 ${Y} L224 ${Y}`, 10, "b"),
-      pc(`M176 ${Y - 8} C192 ${Y - 22} 208 ${Y + 22} 224 ${Y + 8}`, 18, "d"), pc(`M176 ${Y + 8} C192 ${Y + 22} 208 ${Y - 22} 224 ${Y - 8}`, 20, "d")];
-    A("surgeon", -64, 200, [
+      ...twin([[176, Y - 8, 194, Y - 8, 206, Y + 8, 224, Y + 8, 18]], 4).pieces, ...twin([[176, Y + 8, 194, Y + 8, 206, Y - 8, 224, Y - 8, 20]], 4).pieces];
+    A("surgeon", -64, 214, [
       { show: [], add: s1 },
-      { show: left, add: loop },
-      { show: [...left, ...loop], add: [...thru, ...ends], drop: true },
-      { show: [...body, pc(`M224 ${Y - 8} L248 ${Y - 30}`, 22, "a"), pc(`M176 ${Y + 8} L152 ${Y + 30}`, 22, "b")], add: [x(`M120 ${Y + 40} L50 ${Y + 40}`), x(`M280 ${Y + 40} L350 ${Y + 40}`)] },
-      { show: [...body, pc(`M224 ${Y - 8} L230 ${Y - 13}`, 22, "a"), pc(`M176 ${Y + 8} L170 ${Y + 13}`, 22, "b")], add: [] }
+      { show: left, add: [...lp.pieces, ...hg.pieces, ...hangEnds] },
+      { show: [...left, ...lp.pieces], add: [...ps.pieces, ...passEnds], drop: true },
+      { show: [...body, pc(`M226 ${Y - 10} L248 ${Y - 32}`, 22, "a"), pc(`M174 ${Y + 10} L152 ${Y + 32}`, 22, "b")], add: [x(`M120 ${Y + 46} L50 ${Y + 46}`), x(`M280 ${Y + 46} L350 ${Y + 46}`)] },
+      { show: [...body, pc(`M226 ${Y - 10} L231 ${Y - 15}`, 22, "a"), pc(`M174 ${Y + 10} L169 ${Y + 15}`, 22, "b")], add: [] }
     ]);
   })();
 
@@ -323,7 +393,7 @@ function knotDraw(svg, id, k, anim) {
     const caps = (r, f) => eps.map((q, i) => free[i] ? circ(q, r, f) : "").join("");
     const dots = eps.map((q, i) => free[i] ? "" : circ(q, s.w / 2 - .3, s.fill)).join("");
     const mid = p.c === "d" ? `<path class="kp" d="${p.d}" fill="none" stroke="${s.line}" stroke-width="1.3"/>` : "";
-    const arrow = add && j === last ? `<path d="${p.d}" fill="none" stroke="none" marker-end="url(#${mk})" data-arrow="1"/>` : "";
+    const arrow = add && j === last && !p.na ? `<path d="${p.d}" fill="none" stroke="none" marker-end="url(#${mk})" data-arrow="1"/>` : "";
     return `<g${tag}><path class="kp" d="${p.d}" fill="none" stroke="${s.line}" stroke-width="${wo}" stroke-linejoin="round"/>${caps(wo / 2, s.line)}` +
       `<path class="kp" d="${p.d}" fill="none" stroke="${s.fill}" stroke-width="${s.w}" stroke-linejoin="round"/>${caps(s.w / 2, s.fill)}${dots}${mid}${arrow}</g>`;
   };

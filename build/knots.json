@@ -374,6 +374,61 @@
   "anim": "https://www.animatedknots.com/perfection-loop-knot"
  },
  {
+  "id": "dropper",
+  "cat": "loop",
+  "name": {
+   "de": "Easy Blood Knot",
+   "en": "Easy blood knot"
+  },
+  "aka": {
+   "de": "Springerknoten, Springerschlaufe, Dropper Loop",
+   "en": "Dropper loop, Springerknoten"
+  },
+  "use": {
+   "de": "Bildet eine abstehende Schlaufe mitten im Vorfach. Daran hängst du einen Seitenarm, eine zusätzliche Fliege oder ein Blei ein.",
+   "en": "Makes a loop that stands out from the middle of the leader. Use it to attach a dropper, an extra fly or a weight."
+  },
+  "steps": [
+   {
+    "de": "Lege an der Stelle, an der der Seitenarm sitzen soll, eine Schlaufe ins Vorfach.",
+    "en": "Form a loop in the leader where the dropper should sit."
+   },
+   {
+    "de": "Wickle einen der beiden nebeneinanderliegenden Stränge drei- bis fünfmal um den anderen (oder verdrille beide). In der Mitte zwischen den Wicklungen bleibt eine kleine Öffnung.",
+    "en": "Wrap one of the two side-by-side strands around the other three to five times (or twist both together). Leave a small opening in the middle between the wraps."
+   },
+   {
+    "de": "Ziehe die Schlaufe durch die Öffnung in der Mitte.",
+    "en": "Pull the loop through the opening in the middle."
+   },
+   {
+    "de": "Ziehe den Knoten an beiden Schnurenden fest. Halte dabei die Schlaufe fest (zum Beispiel mit den Zähnen), damit sie nicht zurück durch die Öffnung rutscht.",
+    "en": "Tighten by pulling both ends of the line. Hold the loop meanwhile (for example in your teeth) so it does not slip back through the opening."
+   },
+   {
+    "de": "Lass die Schlaufe ganz, dann hält der Knoten am meisten, und schlaufe Haken, Fliege oder Blei ein. Oder schneide die Schlaufe dicht am Knoten auf und nutze einen Strang als Seitenarm.",
+    "en": "Leave the loop whole for the most strength and loop on a hook, fly or weight. Or cut the loop close to the knot and use one strand as the dropper."
+   }
+  ],
+  "tips": [
+   {
+    "de": "Wie viele Wicklungen passen, hängt vom Schnurdurchmesser ab: Bei sehr dicker, steifer Schnur lässt sich der Knoten mit zu vielen Wicklungen kaum noch zuziehen.",
+    "en": "How many wraps work depends on line diameter: with very thick, stiff line the knot hardly tightens if you use too many wraps."
+   },
+   {
+    "de": "Du kannst einen Haken oder eine Fliege direkt mit einbinden: vorher auffädeln, dann die Schlaufe legen und beides zusammen durch die Öffnung ziehen. Lass dafür genug Platz zwischen den Wicklungen.",
+    "en": "You can tie a hook or fly in directly: thread it on first, then form the loop and pull both through the opening together. Leave enough room between the wraps for this."
+   }
+  ],
+  "src": [
+   [
+    "Springerknoten (Dr. Catch)",
+    "https://www.doctor-catch.com/de/angelknoten-und-montagen/springerknoten"
+   ]
+  ],
+  "anim": "https://www.doctor-catch.com/de/angelknoten-und-montagen/springerknoten"
+ },
+ {
   "id": "blood",
   "cat": "join",
   "name": {

@@ -271,7 +271,7 @@ const WORDS = [
   });
   openDelegate($("#tab-read")); drawHab();
 
-  /* ---------- Am Wasser: Wasserart antippen, Tipp bekommen ---------- */
+  /* ---------- Wiki (Techniken): Wasserart antippen, Tipp bekommen ---------- */
   const HAB_COL = {riffle: "#9CC7D6", run: "#A9CFDC", pool: "#5E9DB5", tail: "#C3DDE6", eddy: "#7FB1C4", seam: "linear-gradient(90deg,#5E9DB5 50%,#C3DDE6 50%)", cut: "#8B6B3E", weed: "#3E7D3A", pocket: "#9CC7D6"};
   let spot = null;
   function drawSpot() {
