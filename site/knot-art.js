@@ -175,12 +175,14 @@ const KNOT_STYLE = {
   (function () {
     const base = [pc(`M200 270 L200 188`)];
     const s1 = [pc(`M200 188 C200 166 256 160 256 108 C256 44 144 44 144 108 C144 150 178 170 193 178`, 12), pc(`M193 178 L209 185`, 3), pc(`M209 185 L268 194`, 12)];
-    const s2 = [pc(`M268 194 C302 194 306 126 268 124 L178 124 C146 124 144 162 178 162`, 22), pc(`M178 162 L248 165`, 4)];
-    const s3 = [pc(`M248 165 C272 165 272 145 248 145 L128 145`, 16)];
+    /* zweite Schlaufe: rechts hoch, vorne über die erste Schlaufe nach links, hinter ihr zurück nach rechts */
+    const s2 = [pc(`M268 194 C300 196 304 120 266 120`, 14), pc(`M266 120 L132 120 C104 120 100 166 132 166`, 22), pc(`M132 166 L256 166`, 4)];
+    /* freies Ende zwischen den beiden Schlaufen nach links */
+    const s3 = [pc(`M256 166 C274 166 274 143 256 143 L134 143`, 16)];
     const X = 200, fin = tag => [pc(`M${X} 270 L${X} 178`), pc(`M${X - 4} 140 C${X - 32} 100 ${X - 28} 46 ${X} 46 C${X + 28} 46 ${X + 32} 100 ${X + 4} 140 L${X + 2} 178`, 12),
       pc(`M${X - 4} 140 L${X - 2} 178`, 12), pc(`M${X - 13} 172 L${X + 13} 166`, 20), pc(`M${X - 13} 160 L${X + 13} 154`, 20), pc(`M${X - 13} 148 L${X + 13} 142`, 20), tag];
     A("perfection", 30, 250, prog(base, [s1, s2, s3,
-      { view: [...base, ...s1, ...s2, ...s3], add: [x(`M222 118 L222 40`)] },
+      { view: [...base, ...s1, ...s2, ...s3], add: [x(`M200 112 L200 40`)] },
       { view: fin(pc(`M${X + 13} 156 C${X + 26} 156 ${X + 40} 152 ${X + 54} 146`, 21)), drop: true },
       { view: fin(pc(`M${X + 13} 156 L${X + 19} 155`, 21)) }]));
   })();
