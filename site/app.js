@@ -18,11 +18,12 @@ function toast(t) {
 
 /* ========== Navigation ========== */
 /* Wiki-Übersicht: jede Seite des Wiki mit Ziel und kurzer Erklärung (auch für die Startseite), nach Wichtigkeit sortiert:
-   erst die Natur (Insekten, Bestimmen), dann die Praxis (Techniken, Fliegen, Ausrüstung), dann Saison und Nachschlagen. */
+   erst die Natur (Insekten, Bestimmen), dann die Praxis (Techniken, Würfe, Fliegen, Ausrüstung), dann Saison und Nachschlagen. */
 const WIKI_MAP = [
   {t: T("Insekten", "Insects"), hub: true, items: [["tree", T("Alle Insektengruppen", "All insect groups"), T("Übersicht mit Suche, Filter und Monat", "Overview with search, filter and month")], ["mayfly", T("Eintagsfliegen", "Mayflies"), T("Lebenszyklus, Arten, Muster", "Life cycle, species, patterns")], ["caddis", T("Köcherfliegen", "Caddisflies"), T("Lebenszyklus, Arten, Muster", "Life cycle, species, patterns")], ["stone", T("Steinfliegen", "Stoneflies"), T("Lebenszyklus, Arten, Muster", "Life cycle, species, patterns")], ["life", T("Lebenszyklen", "Life cycles"), T("Vom Ei bis zum Spinner", "From egg to spinner")]]},
   {t: T("Bestimmen", "Identify"), hub: true, items: [["key", T("Tier bestimmen", "Identify a specimen"), T("Schritt für Schritt zur Gruppe", "Step by step to the group")], ["prey", T("Beute der Fische", "Fish prey"), T("Was Forelle, Äsche, Barbe und Döbel fressen", "What trout, grayling, barbel and chub eat")], ["probe", T("Probe & Wasserqualität", "Sampling & water quality"), T("Kescherprobe und Zeigertiere", "Kick-net sample and indicator species")]]},
-  {t: T("Techniken", "Techniques"), items: [["overhead", T("Einhandwürfe", "Single-hand casts"), T("13 Würfe vom Überkopfwurf bis zur umgedrehten Schlaufe, mit Animationen", "13 casts from the overhead cast to the inverted loop, animated")], ["read", T("Gewässer lesen", "Reading water"), T("Flussschema mit allen Standplätzen", "River diagram with all holding lies")], ["tech", T("Technik nach Stadium", "Technique by stage"), T("Wie du Nymphe, Emerger und Trockenfliege anbietest", "How to present nymph, emerger and dry fly")], ["spey", T("Spey-Würfe", "Spey casts"), T("Rollwurf bis Perry Poke, mit Animationen", "Roll cast to Perry Poke, animated")], ["castlex", T("Werf-Lexikon", "Casting lexicon"), T("Griff, Timing, Schnurhand, Fehler und mehr zum Nachschlagen", "Grip, timing, line hand, faults and more to look up")]]},
+  {t: T("Techniken", "Techniques"), items: [["read", T("Gewässer lesen", "Reading water"), T("Flussschema mit allen Standplätzen", "River diagram with all holding lies")], ["tech", T("Technik nach Stadium", "Technique by stage"), T("Wie du Nymphe, Emerger und Trockenfliege anbietest", "How to present nymph, emerger and dry fly")]]},
+  {t: T("Würfe", "Casts"), items: [["overhead", T("Einhandwürfe", "Single-hand casts"), T("13 Würfe vom Überkopfwurf bis zur umgedrehten Schlaufe, mit Animationen", "13 casts from the overhead cast to the inverted loop, animated")], ["spey", T("Spey-Würfe", "Spey casts"), T("Rollwurf bis Perry Poke, mit Animationen", "Roll cast to Perry Poke, animated")], ["castlex", T("Werf-Lexikon", "Casting lexicon"), T("Griff, Timing, Schnurhand, Fehler und mehr zum Nachschlagen", "Grip, timing, line hand, faults and more to look up")]]},
   {t: T("Fliegen", "Flies"), items: [["atlas", T("Muster-Atlas", "Pattern atlas"), T("Alle 105 Muster mit Einsatz", "All 105 patterns and how to use them")], ["starter", T("Starter-Box", "Starter box"), T("Die wichtigsten Muster für den Anfang", "The key patterns to start with")], ["tying", T("Fliegen binden", "Fly tying"), T("Werkzeug, Material und Techniken, und wofür was taugt", "Tools, materials and techniques, and what each is for")], ["rec", T("Binderezepte", "Tying recipes"), T("Material und Bindeschritte", "Materials and tying steps")], ["builder", T("Fliegen bauen", "Fly builder"), T("Baukasten mit 2D- und 3D-Vorschau", "Builder with 2D and 3D preview")]]},
   {t: T("Ausrüstung", "Gear"), items: [["gear", T("Ausrüstung nach Technik", "Gear by technique"), T("Technik wählen und sehen, was du dafür brauchst", "Pick a technique and see what you need for it")], ["rod", T("Ruten-Konfigurator", "Rod configurator"), T("Länge, Klasse und Aktion wählen und im Netzdiagramm sehen, was die Rute kann", "Pick length, line weight and action and see in a radar chart what the rod does")]]},
   {t: T("Saison", "Season"), items: [["cal", T("Schlupfkalender", "Hatch calendar"), T("Wann welche Gruppe schlüpft", "When each group hatches")], ["map", T("Weltkarte", "World map"), T("Wo die Gruppen vorkommen", "Where the groups occur")]]},
@@ -34,7 +35,7 @@ const GROUPS = [
   {k: "water", t: T("Am Wasser", "On the water"), short: T("Am Wasser", "On the water"), d: T("Schnelle Antworten beim Fischen: welche Fliege jetzt, wie die Bedingungen sind, welches Vorfach und welcher Knoten.", "Quick answers while fishing: which fly to use now, what the conditions are like, which leader to rig and which knot to tie."),
    tabs: [["now", T("Fliegenwahl", "Fly choice")], ["cond", T("Bedingungen", "Conditions")], ["tip", T("Vorfach", "Leader")], ["knot", T("Knoten", "Knots")]]},
   {k: "tie", t: "Wiki", short: "Wiki", d: T("Alles zum Nachschlagen, nach Wichtigkeit: Insekten und Bestimmen, Techniken und Würfe, Fliegen und Binden, Ausrüstung, Saison, Glossar und Ressourcen.", "Everything to look up, by importance: insects and identification, techniques and casts, flies and tying, gear, season, glossary and resources."),
-   tabs: [["whub", T("Übersicht", "Overview")], CL("overhead"), CL("atlas"), CL("gear"), CL("cal")]}
+   tabs: [["whub", T("Übersicht", "Overview")], CL("read"), CL("overhead"), CL("atlas"), CL("gear"), CL("cal")]}
 ];
 /* Ein Reiter kann mehrere Seiten bündeln (Eintrag mit Liste); innen wählt eine Umschaltleiste die Seite. */
 const TAB_GROUP = {}, TAB_ALIAS = {}, CLUSTER = {}, BACK = {};
@@ -187,7 +188,7 @@ function pageMenu(host, items) {
     close();
     if (it.go) it.go();
     const el = typeof it.el === "function" ? it.el() : it.el; if (!el) return;
-    if (el.tagName === "DETAILS") el.open = true;
+    for (let d = el.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
     /* Sofort springen und kurz danach nachjustieren: nachladende Bilder darüber verschieben sonst das Ziel */
     const go = () => { const y = el.getBoundingClientRect().top - navBottom() - box.offsetHeight - 10; if (Math.abs(y) > 3) scrollTo(0, scrollY + y); };
     go(); setTimeout(go, 250); setTimeout(go, 700);
@@ -216,6 +217,17 @@ const castHeads = host => headsOf(host).map(s => {
   return {...s, go: () => { const sel = host.querySelector("[data-pick]"), o = sel && sel.querySelector(`option[data-id="${id}"]`);
     if (o && sel.value !== o.value) { sel.value = o.value; sel.dispatchEvent(new Event("change")); } }};
 });
+/* Lange Seiten aufräumen: jeder Abschnitt (Zwischenüberschrift direkt im Container bis zur nächsten) wird zur Klappe.
+   open: Nummern der Abschnitte, die offen starten. Die Überschrift bleibt ein h3 im summary, Menü und Suche finden sie weiter. */
+function foldSections(root, open = [0]) {
+  [...root.children].filter(el => el.matches("h3.sub")).forEach((h, i) => {
+    const d = document.createElement("details"), s = document.createElement("summary"), body = document.createElement("div");
+    d.className = "pg-fold"; d.open = open.includes(i); body.className = "pg-body";
+    h.before(d);
+    for (let n = h.nextElementSibling; n && !n.matches("h3.sub");) { const nx = n.nextElementSibling; body.append(n); n = nx; }
+    s.append(h); d.append(s, body);
+  });
+}
 
 /* ========== Startseite ========== */
 /* Werkzeuge am Wasser: das, was man beim Fischen am häufigsten braucht */
@@ -255,12 +267,12 @@ function drawRecent() {
   box.innerHTML = l.length ? `<span>${T("Zuletzt:", "Recent:")}</span>${l.map(id => `<button type="button" class="pill" data-go="${id}">${esc(PAGE_NAME[id])}</button>`).join("")}` : "";
 }
 /* Wiki-Übersicht als Fadenkreuz. Oben die Natur, unten die Praxis, jede Hälfte nach Wichtigkeit im Uhrzeigersinn:
-   oben links Insekten (¼), oben rechts Bestimmen (⅙) und Saison (1/12); unten rechts Techniken (¼), unten links Fliegen (⅙)
+   oben links Insekten (¼), oben rechts Bestimmen (⅙) und Saison (1/12); unten rechts Techniken (⅛) und Würfe (⅛), unten links Fliegen (⅙)
    und Ausrüstung (1/12). Nachschlagen (Artikel, Glossar) ist die Mitte. Außen ein Ring mit einem Segment je Seite. */
 (function wikiCross() {
   const S = id => WIKI_MAP.findIndex(x => x.items.some(i => i[0] === id));
   const AREAS = [{i: S("tree"), a0: -90, a1: 0}, {i: S("key"), a0: 0, a1: 60}, {i: S("cal"), a0: 60, a1: 90},
-    {i: S("overhead"), a0: 90, a1: 180}, {i: S("atlas"), a0: 180, a1: 240}, {i: S("gear"), a0: 240, a1: 270}, {i: S("wiki"), mid: true}];
+    {i: S("read"), a0: 90, a1: 135}, {i: S("overhead"), a0: 135, a1: 180}, {i: S("atlas"), a0: 180, a1: 240}, {i: S("gear"), a0: 240, a1: 270}, {i: S("wiki"), mid: true}];
   /* Winkel: 0 Grad = oben, im Uhrzeigersinn; -90..0 ist oben links */
   const C = 200, R0 = 54, R1 = 148, R2 = 186, f = v => v.toFixed(1);
   const pt = (r, a) => { const t = (a - 90) * Math.PI / 180; return [C + r * Math.cos(t), C + r * Math.sin(t)]; };

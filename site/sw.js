@@ -1,6 +1,6 @@
 "use strict";
 /* Offline-Modus: Grundseite beim Installieren speichern, Fotos beim Ansehen. */
-const VERSION = "flyento-v108";
+const VERSION = "flyento-v109";
 const CORE = ["./", "index.html", "style.css?v=108", "i18n.js?v=108", "data.js?v=108", "data_extra.js?v=108", "data-en.js?v=108", "data_extra-en.js?v=108", "subphotos.js?v=108", "mapdata.js?v=108", "key-art.js?v=108", "app.js?v=108", "features.js?v=108", "deep.js?v=108", "wissen.js?v=108", "neu.js?v=108", "manifest.webmanifest", "icon-192.png", "builder-data.js?v=108", "builder-data-en.js?v=108", "builder2d.js?v=108", "wiki-data.js?v=108", "wiki.js?v=108", "knots-data.js?v=108", "knot-art.js?v=108", "knots.js?v=108", "cast-anim.js?v=108", "overhead-data.js?v=108", "overhead.js?v=108", "spey-data.js?v=108", "spey.js?v=108", "castlex.js?v=108", "tying-data.js?v=108", "tying-art.js?v=108", "tying.js?v=108", "rod.js?v=108", "gear.js?v=108", "builder.js?v=108", "search.js?v=108", "builder3d.js?v=108", "lib/three.min.js?v=108", "lib/OrbitControls.js?v=108"];
 
 self.addEventListener("install", e => {

@@ -76,7 +76,10 @@
         if (el.closest(SKIP) || el.closest(".page-head")) return;
         let t = txt(el), body = "";
         if (!t || t.length > 90) return;
-        if (el.matches("summary")) { const d = el.parentElement; body = txt(d).slice(t.length); }
+        /* Seitenklappen: das summary enthält die Überschrift, Treffer ist die Überschrift mit dem Text der Klappe */
+        if (el.matches("summary") && el.querySelector("h3,h4")) return;
+        if (el.parentElement.matches("summary")) body = txt(el.closest("details")).slice(t.length);
+        else if (el.matches("summary")) { const d = el.parentElement; body = txt(d).slice(t.length); }
         else if (el.matches("dt")) body = txt(el.nextElementSibling);
         else { for (let n = el.nextElementSibling, i = 0; n && i < 4 && !n.matches("h2,h3,h4"); n = n.nextElementSibling, i++) body += " " + txt(n); }
         const cd = el.closest("[data-casts]"), before = cd ? pickCast(sec, cd.dataset.casts.split(" ")[0]) : null;

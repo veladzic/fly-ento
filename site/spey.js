@@ -290,14 +290,15 @@
     "Wear glasses and a cap when practising and start with a piece of yarn instead of a hook. ([FFI](ffi), [MidCurrent](mid)) At first practise only the back stroke and watch where and how the anchor lands: straight, in the right place and without bouncing. ([Ashland Fly Shop (Video)](ashland))")}
 
   ${h("Welcher Wurf wann", "Which cast when")}
-  ${table([["Wurf", "Cast"], ["Wind weht", "Wind blows"], ["Ufer (Rechtshänder)", "Bank (right-handed)"], ["Anker", "Anchor"], ["Richtungswechsel", "Change of direction"], ["Schwierigkeit", "Difficulty"]], [
-    [["Rollwurf", "Roll cast"], ["kaum", "hardly"], ["beide", "both"], ["liegend, vor dir", "sustained, in front of you"], ["kaum", "hardly any"], ["leicht", "easy"]],
-    [["Switch Cast", "Switch cast"], ["kaum", "hardly"], ["beide", "both"], ["kurz, neben dir", "touch-and-go, beside you"], ["kaum", "hardly any"], ["mittel", "medium"]],
-    [same("Double Spey"), ["stromab", "downstream"], ["rechts", "right"], ["liegend, stromab", "sustained, downstream"], ["bis etwa 90°", "up to about 90°"], ["leicht bis mittel", "easy to medium"]],
-    [same("Snake Roll{adv}"), ["stromab", "downstream"], ["rechts", "right"], ["kurz, stromab", "touch-and-go, downstream"], ["auch über 90°", "even beyond 90°"], ["mittel", "medium"]],
-    [same("Snap-T / Circle-C"), ["stromauf", "upstream"], ["links", "left"], ["liegend, stromauf", "sustained, upstream"], ["ja", "yes"], ["mittel", "medium"]],
-    [same("Single Spey{adv}"), ["stromauf", "upstream"], ["links", "left"], ["kurz, stromauf", "touch-and-go, upstream"], ["bis etwa 90°", "up to about 90°"], ["schwer", "hard"]],
-    [same("Perry Poke{adv}"), ["je nach Seite", "depending on side"], ["beide", "both"], ["liegend, neu gesetzt", "sustained, re-set"], ["als Korrektur", "as a correction"], ["mittel", "medium"]]])}
+  ${table([["Wurf", "Cast"], ["Wind weht", "Wind blows"], ["Ufer (Rechtshänder)", "Bank (right-handed)"], ["Anker", "Anchor"], ["Richtungswechsel", "Change of direction"], ["Schwierigkeit", "Difficulty"], ["Besonderheit", "What's special"]], [
+    [["Rollwurf", "Roll cast"], ["kaum", "hardly"], ["beide", "both"], ["liegend, vor dir", "sustained, in front of you"], ["kaum", "hardly any"], ["leicht", "easy"], ["am einfachsten, aber wenig Weite", "easiest, but short range"]],
+    [["Switch Cast", "Switch cast"], ["kaum", "hardly"], ["beide", "both"], ["kurz, neben dir", "touch-and-go, beside you"], ["kaum", "hardly any"], ["mittel", "medium"], ["Fliege tippt kurz auf, mehr Weite als der Rollwurf", "the fly touches down briefly, more distance than the roll cast"]],
+    [same("Double Spey"), ["stromab", "downstream"], ["rechts", "right"], ["liegend, stromab", "sustained, downstream"], ["bis etwa 90°", "up to about 90°"], ["leicht bis mittel", "easy to medium"], ["gutmütig, du hast Zeit; auch mit Sinkspitze und schwerer Fliege", "forgiving, you have time; also with a sink tip and a heavy fly"]],
+    [same("Snake Roll{adv}"), ["stromab", "downstream"], ["rechts", "right"], ["kurz, stromab", "touch-and-go, downstream"], ["auch über 90°", "even beyond 90°"], ["mittel", "medium"], ["eine leise Kreisbewegung; nur für leichte Fliegen", "one quiet circular movement; light flies only"]],
+    [same("Snap-T"), ["stromauf", "upstream"], ["links", "left"], ["liegend, stromauf", "sustained, upstream"], ["ja", "yes"], ["mittel", "medium"], ["Spitze schnappt gerade nach unten und zurück (ein „T“), ruckartig; nur mit kurzen Köpfen", "the tip snaps straight down and back (a “T”), abrupt; short heads only"]],
+    [same("Circle-C"), ["stromauf", "upstream"], ["links", "left"], ["liegend, stromauf", "sustained, upstream"], ["ja", "yes"], ["mittel", "medium"], ["Spitze fährt einen runden Bogen (ein „C“), sanfter; auch für schwere Fliegen, Sinkspitzen und längere Schnur", "the tip travels a round arc (a “C”), gentler; also for heavy flies, sink tips and longer line"]],
+    [same("Single Spey{adv}"), ["stromauf", "upstream"], ["links", "left"], ["kurz, stromauf", "touch-and-go, upstream"], ["bis etwa 90°", "up to about 90°"], ["schwer", "hard"], ["ein einziger Schwung, kaum Wasserberührung; das Timing ist heikel", "a single sweep, hardly any water contact; the timing is tricky"]],
+    [same("Perry Poke{adv}"), ["je nach Seite", "depending on side"], ["beide", "both"], ["liegend, neu gesetzt", "sustained, re-set"], ["als Korrektur", "as a correction"], ["mittel", "medium"], ["die Schnur fällt als Haufen vor dich; für schwere Sinkspitzen und enge Stellen", "the line drops in a pile in front of you; for heavy sink tips and tight spots"]]])}
   ${p("Die Ufer gelten für Würfe über die rechte Schulter. Am anderen Ufer wirfst du über die linke Schulter oder mit der linken Hand. Für Linkshänder sind die Ufer vertauscht. „Wind stromauf“ heißt: Er bläst flussaufwärts. Die Schwierigkeit ist eine Einschätzung.",
     "The banks apply to casts over the right shoulder. On the other bank you cast over your left shoulder or with your left hand. For left-handers the banks are swapped. “Wind upstream” means it blows up the river. The difficulty is an estimate.")}
   ${p("**Sinnvolle Lernreihenfolge:** Rollwurf, Switch Cast, Double Spey, Circle-C, Snake Roll, Single Spey, Perry Poke.",
@@ -336,5 +337,7 @@
   const details = $$(".spy-detail", host), showCast = id => details.forEach(d => { d.hidden = !d.dataset.casts.split(" ").includes(id); });
   showCast(SPEY_DATA.geo.pdefault);
   host.addEventListener("spy-cast", e => showCast(e.detail.id));
+  /* Abschnitte als Klappen, nur die Animation startet offen */
+  foldSections(host.firstElementChild);
   pageMenu(host, () => castHeads(host));
 })();

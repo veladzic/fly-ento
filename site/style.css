@@ -1284,3 +1284,17 @@ body.sx-open{overflow:hidden}
 .src-page{scroll-margin-top:130px}
 .cfg-ver b.cfg-mb{color:var(--ink);font-weight:700}
 .cfg-row .linkbtn{align-self:flex-start;text-align:left}
+
+/* Seitenklappen auf langen Seiten (Einhand- und Spey-Würfe): jeder Abschnitt klappt auf, die Animation startet offen */
+.pg-fold{background:#fff;border:1px solid var(--border);border-radius:14px;margin:12px 0}
+.pg-fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;min-height:54px;padding:10px 46px 10px 16px;position:relative;border-radius:13px}
+.pg-fold>summary::-webkit-details-marker{display:none}
+.pg-fold>summary::after{content:"▾";position:absolute;right:18px;top:50%;transform:translateY(-50%);color:var(--soft);font-size:18px}
+.pg-fold[open]>summary::after{content:"▴"}
+.pg-fold>summary:hover,.pg-fold[open]>summary{background:var(--water-tint)}
+.pg-fold[open]>summary{border-bottom:1px solid var(--border);border-radius:13px 13px 0 0}
+.pg-fold>summary h3.sub{margin:0;font-size:18px}
+.pg-body{padding:6px 16px 16px}
+.pg-body>h3.sub:first-child,.pg-body>.spy-fig:first-child{margin-top:10px}
+.spey .pg-body>p,.spey .pg-body>ul,.spey .pg-body>ol{max-width:760px}
+@media (max-width:600px){.pg-body{padding:4px 10px 12px}.pg-fold>summary{padding-left:12px}}

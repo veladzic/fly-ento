@@ -416,5 +416,7 @@
   const details = $$(".spy-detail", host), showCast = id => details.forEach(d => { d.hidden = !d.dataset.casts.split(" ").includes(id); });
   showCast(OVERHEAD_DATA.geo.pdefault);
   host.addEventListener("spy-cast", e => showCast(e.detail.id));
+  /* Abschnitte als Klappen, nur die Animation startet offen */
+  foldSections(host.firstElementChild);
   pageMenu(host, () => castHeads(host));
 })();
