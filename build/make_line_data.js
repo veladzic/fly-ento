@@ -113,6 +113,28 @@ for (const [b, f] of Object.entries(FILES)) {
     lines.push(e);
   }
 }
+/* Einhandköpfe länger als 9,1 m ohne Herstellerwert für die ersten 30 Fuß: aus Kopfgewicht und Kopflänge schätzen.
+   Geeicht an allen Größen, für die der Hersteller beides nennt: erste 30 ft / (Kopf · 30 / Länge), Median und 10–90 %-Spanne je Längenbereich */
+const EST = [[30, 36], [36, 42], [42, 50]].map(([a, b]) => {
+  const r = [];
+  for (const l of lines) if (l.hw && l.byClass && !TWO_KINDS.includes(l.k)) for (const x of new Set(Object.values(l.hw)))
+    if ((x.base || l.base) === "head" && x.ft > a && x.ft <= b && x.g30 != null && !x.g30e) r.push(x.g30 / (x.gr * 30 / x.ft));
+  r.sort((p, q) => p - q); const q = f => r[Math.floor(f * (r.length - 1))], f = q(0.5);
+  return {from: a, to: b, f: Math.round(f * 1000) / 1000, lo: Math.round((q(0.1) / f - 1) * 100), hi: Math.round((q(0.9) / f - 1) * 100), n: r.length};
+});
+/* Unplausibel: ein langer Kopf (ab 38 ft), dessen Gesamtgewicht nicht über der AFFTA-Obergrenze seiner Klasse liegt. Dann ist unklar, ob die Angabe den ganzen Kopf oder die ersten 30 ft meint: keine Schätzung */
+const AF_HI = {1: 66, 2: 86, 3: 106, 4: 126, 5: 146, 6: 168, 7: 193, 8: 218, 9: 250, 10: 290, 11: 342, 12: 392, 13: 465, 14: 515, 15: 580};
+let nEst = 0, nQ = 0;
+for (const l of lines) if (l.hw && l.byClass && !TWO_KINDS.includes(l.k)) for (const [k, x] of Object.entries(l.hw)) {
+  if (x.g30p != null || x.g30q) continue;
+  const e = EST.findIndex(b => x.ft > b.from && x.ft <= b.to);
+  if ((x.base || l.base) !== "head" || x.g30 != null || e < 0) continue;
+  if (x.ft >= 38 && AF_HI[k] && x.gr <= AF_HI[k] + 8) { x.g30q = 1; nQ++; continue; }
+  x.g30 = Math.round(x.gr * 30 / x.ft * EST[e].f); x.g30p = e; nEst++;
+}
+console.log("unklare Kopfangaben:", nQ);
+console.log("geschätzte erste 30 ft:", nEst, JSON.stringify(EST));
+
 /* Gewichte: Ruten aus Herstellertabellen, Fliegen und Perlen zum Vergleich */
 let weights = {rods: [], flies: []};
 if (fs.existsSync(path.join(__dirname, "rod-weights.json"))) {
@@ -149,7 +171,7 @@ const months = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "A
 const d = new Date(), checkedTxt = `${months[d.getMonth()]} ${d.getFullYear()}`;
 const out = `/* Schnur-Ratgeber: Fliegenschnüre von RIO, Scientific Anglers und Vision nach den Herstellerseiten (${checkedTxt}).
    Gebaut von build/make_line_data.js, nicht von Hand ändern. */
-const LINE_DATA = ${JSON.stringify({checked: checkedTxt, brands: Object.fromEntries(Object.entries(BRANDS).filter(([b]) => lines.some(l => l.b === b))), lines, weights})};
+const LINE_DATA = ${JSON.stringify({checked: checkedTxt, est: EST, brands: Object.fromEntries(Object.entries(BRANDS).filter(([b]) => lines.some(l => l.b === b))), lines, weights})};
 `;
 fs.writeFileSync(path.join(__dirname, "..", "site", "line-data.js"), out);
 const by = {}; lines.forEach(l => by[l.b] = (by[l.b] || 0) + 1);

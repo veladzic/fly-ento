@@ -55,7 +55,8 @@
     /* Bei Gleichstand zuerst die Spezialisten: je weniger Einsätze eine Schnur hat, desto genauer passt sie */
     /* Belastung: in der Norm nach vorne, überladen nach hinten, denn dann bleibt nichts für die Fliege */
     const st = load(l).st;
-    s += st === "ok" ? 0.5 : st === "lo" ? -0.5 : st === "over" ? -1 : st === "max" ? -2 : 0;
+    const ld0 = load(l);
+    s += st === "ok" ? 0.5 : ld0.des ? (st === "max" ? -0.6 : -0.3) : st === "lo" ? -0.5 : st === "over" ? -1 : st === "max" ? -2 : 0;
     return s - l.u.length * 0.05;
   }
   const rg = (a, pre = "", post = "") => a[0] === a[1] ? `${pre}${a[0]}${post}` : `${pre}${a[0]}–${pre}${a[1]}${post}`;
@@ -66,7 +67,7 @@
   const cmpW = hx => !hx || !rod.gr ? null : rod.two ? (hx.base !== "30" ? hx.gr : null) : (hx.g30 != null ? hx.g30 : null);
   function headFor(l) {
     if (!l.hw) return null;
-    const sz = Object.entries(l.hw).map(([k, x]) => { const base = x.base || l.base, gr = grOf(x); return {k, gr, ft: x.ft, base, g30: x.g30 != null ? x.g30 : base === "30" ? gr : null, g30e: x.g30e, body: x.body, tip: x.tip}; }).filter(x => x.gr);
+    const sz = Object.entries(l.hw).map(([k, x]) => { const base = x.base || l.base, gr = grOf(x); return {k, gr, ft: x.ft, base, g30: x.g30 != null ? x.g30 : base === "30" ? gr : null, g30e: x.g30e, g30p: x.g30p, g30q: x.g30q, body: x.body, tip: x.tip}; }).filter(x => x.gr);
     if (!rod.two || l.byClass) return sz.find(x => x.k === String(rod.w)) || null;
     if (!rod.gr) return null;
     const mid = (rod.gr.lo + rod.gr.hi) / 2, inWin = sz.filter(x => x.gr >= rod.gr.lo - 25 && x.gr <= rod.gr.hi + 25);
@@ -78,7 +79,11 @@
   const hwVal = x => x.tip ? T(`${grG(x.gr)} mit Spitze: Körper ${x.body} grain${x.ft ? `, ${n1(x.ft, x.ft % 1 ? 1 : 0)} Fuß` : ""}, dazu die empfohlene Spitze ${n1(x.tip[0], 0)}–${n1(x.tip[1], 0)} g (gerechnet mit der Mitte)`,
       `${grG(x.gr)} with tip: body ${x.body} gr${x.ft ? `, ${x.ft} ft` : ""}, plus the recommended tip of ${x.tip[0]}–${x.tip[1]} g (counted at the midpoint)`)
     : x.base === "30" ? T(`erste 9,1 m ${grG(x.gr)}`, `first 30 ft ${grG(x.gr)}`)
-    : `${grG(x.gr)}${x.ft ? T(`, ${n1(x.ft, x.ft % 1 ? 1 : 0)} Fuß`, `, ${x.ft} ft`) : ""}${x.g30e ? T(", Kopf kürzer als 9,1 m, zählt ganz", ", head shorter than 30 ft, counts in full") : x.g30 ? T(`, erste 9,1 m ${Math.round(x.g30)} grain`, `, first 30 ft ${Math.round(x.g30)} gr`) : ""}`;
+    : `${grG(x.gr)}${x.ft ? T(`, ${n1(x.ft, x.ft % 1 ? 1 : 0)} Fuß`, `, ${x.ft} ft`) : ""}${x.g30e ? T(", Kopf kürzer als 9,1 m, zählt ganz", ", head shorter than 30 ft, counts in full") : x.g30p != null ? T(`, erste 9,1 m etwa ${Math.round(x.g30)} grain (geschätzt)`, `, first 30 ft about ${Math.round(x.g30)} gr (estimated)`) : x.g30 ? T(`, erste 9,1 m ${Math.round(x.g30)} grain`, `, first 30 ft ${Math.round(x.g30)} gr`) : ""}`;
+  /* Schätzung der ersten 9,1 m: wie genau sie bei Schnüren mit beiden Angaben trifft */
+  const EST = LINE_DATA.est || [];
+  const estTxt = x => { const e = EST[x.g30p]; if (!e) return ""; return T(`Geschätzt: Der Hersteller nennt nur den ganzen Kopf (${n1(x.ft, x.ft % 1 ? 1 : 0)} Fuß, ${Math.round(x.gr)} grain). Die ersten 9,1 m sind daraus nach Länge umgerechnet. Bei ${e.n} Schnurgrößen, für die Hersteller beides nennen, liegt so eine Schätzung meist zwischen −${-e.lo} % und +${e.hi} % vom echten Wert.`,
+    `Estimated: the maker only gives the whole head (${x.ft} ft, ${Math.round(x.gr)} gr). The first 30 ft are worked out from it by length. Across ${e.n} line sizes where makers give both, such an estimate usually lands between −${-e.lo} % and +${e.hi} % of the real value.`); };
   const hwTxt = (l, x) => x ? `${x.base === "30" ? T("Gewicht", "Weight") : T("Keule", "Head")} ${rod.two && !l.byClass ? x.k + " gr" : "#" + rod.w}: ${hwVal(x)}` : "";
   const FR = {0.25: "¼", 0.5: "½", 0.75: "¾", 1: "1", 1.5: "1½", 2: "2", 2.5: "2½"};
   const heavyTxt = x => x === 0 ? T("nach AFFTA-Norm", "true to AFFTA") : T(`${FR[x] || x} ${x > 1 ? "Klassen" : "Klasse"} schwerer als die Norm`, `${FR[x] || x} ${x > 1 ? "sizes" : "size"} heavier than the standard`);
@@ -87,12 +92,17 @@
     const hx = headFor(l), cw = cmpW(hx), win = rod.gr, up = rod.up;
     if (cw == null) return {hx, cw: null, st: hx ? "na" : "none"};
     const st = cw < win.lo ? "lo" : cw <= win.hi ? "ok" : up && cw <= up.hi ? "over" : "max";
-    return {hx, cw, st, free: win.hi - cw, freeUp: up ? up.hi - cw : null};
+    /* mk: der Hersteller verkauft genau diese Größe für die Klasse der Rute. Dann ist mehr oder weniger Gewicht als die Norm seine Bauweise, keine Fehlwahl */
+    const mk = !rod.two || !!l.byClass, des = mk && st !== "ok";
+    return {hx, cw, st, mk, des, eq: des ? eqClass(cw) : null, free: win.hi - cw, freeUp: up ? up.hi - cw : null};
   }
   const ST = {ok: ["✓", T("in der Norm", "within the norm")], lo: ["▽", T("leichter als die Norm", "lighter than the norm")],
     over: ["▲", T("überladen, in der Reserve einer Klasse", "overloaded, within one class of reserve")], max: ["▲▲", T("überladen, auch über einer Klasse mehr", "overloaded, even beyond one class up")],
     na: ["–", T("nicht vergleichbar", "not comparable")], none: ["–", T("keine Gewichtsangabe", "no weight given")]};
+  const DES = {hv: ["◆", T("schwerer als die Norm, vom Hersteller so gebaut", "heavier than the norm, built that way by the maker")], lt: ["◇", T("leichter als die Norm, vom Hersteller so gebaut", "lighter than the norm, built that way by the maker")]};
   const pill = (ld, long) => {
+    if (ld.des) { const k = ld.st === "lo" ? "lt" : "hv", n = Math.round(ld.st === "lo" ? rod.gr.lo - ld.cw : -ld.free);
+      return `<span class="lg-st st-hv"><i aria-hidden="true">${DES[k][0]}</i>${h(long ? DES[k][1] : ld.eq && ld.eq !== rod.w ? T(`wie #${ld.eq} gebaut`, `built like #${ld.eq}`) : T(`${k === "hv" ? "+" : "−"}${n} gr, so gebaut`, `${k === "hv" ? "+" : "−"}${n} gr, by design`))}</span>`; }
     const t = long ? ST[ld.st][1] : ld.st === "ok" ? T(`${Math.round(ld.free)} gr frei`, `${Math.round(ld.free)} gr free`)
       : ld.st === "lo" ? T(`${Math.round(rod.gr.lo - ld.cw)} gr leichter`, `${Math.round(rod.gr.lo - ld.cw)} gr light`)
       : ld.st === "over" || ld.st === "max" ? T(`${Math.round(-ld.free)} gr überladen`, `${Math.round(-ld.free)} gr over`) : ST[ld.st][1];
@@ -105,18 +115,18 @@
     if (l.a) tags.push(`<span>${h(l.a === "fast" ? T("für schnelle Ruten", "for fast rods") : l.a === "slow" ? T("für langsame und mittlere Ruten", "for slow and medium rods") : T("für jede Aktion", "for any action"))}</span>`);
     if (l.t && l.t !== "all") tags.push(`<span>${h(l.t === "cold" ? T("kaltes Wasser", "cold water") : l.t === "tropical" ? T("tropisch", "tropical") : l.t === "warm" ? T("warmes Wasser", "warm water") : T("gemäßigt", "temperate"))}</span>`);
     const len = l.head && !(hx && hx.ft) ? `<p>${h(T(`Kopf ${String(l.head).replace(/\./g, ",")} Fuß`, `Head ${l.head} ft`))}</p>` : "";
-    return `<div class="lg-det">${hx ? `<p class="lg-hw">${h(hwTxt(l, hx))}</p>` : ""}${len}<p>${h(T(l.de, l.en))}</p>${tags.length ? `<p class="lg-tags">${tags.join("")}</p>` : ""}${mode === "find" && i != null ? `<button type="button" class="linkbtn" data-lg="check" data-v="${i}">${h(T("Für meine Rute prüfen →", "Check it for my rod →"))}</button>` : ""}</div>`;
+    return `<div class="lg-det">${hx ? `<p class="lg-hw">${h(hwTxt(l, hx))}</p>` : ""}${hx && hx.g30p != null && !rod.two ? `<p class="rd-note">${h(estTxt(hx))}</p>` : ""}${ld.st === "na" && hx && hx.g30q && mode !== "check" ? `<p class="rd-note">${h(T(`Unklar: Der Hersteller nennt ${Math.round(hx.gr)} grain als Gewicht des ganzen Kopfs (${n1(hx.ft, hx.ft % 1 ? 1 : 0)} Fuß). Das ist so viel, wie die Norm für die ersten 9,1 m erlaubt; bei so langem Kopf wären die ersten 9,1 m dann weit leichter als die Norm. Ob die Angabe den ganzen Kopf oder die ersten 9,1 m meint, ist offen, deshalb keine Schätzung.`, `Unclear: the maker gives ${Math.round(hx.gr)} gr as the weight of the whole head (${hx.ft} ft). That is the most the standard allows for the first 30 ft; with a head this long, the first 30 ft would then be far lighter than the standard. Whether the figure means the whole head or the first 30 ft is open, so no estimate.`))}</p>` : ""}${ld.st === "na" && hx && hx.ft && !hx.g30q ? `<p class="rd-note">${h(T(`Nicht vergleichbar: Der Hersteller nennt nur den ganzen Kopf (${n1(hx.ft, hx.ft % 1 ? 1 : 0)} Fuß). Bei Köpfen über 50 Fuß ist die Umrechnung auf die ersten 9,1 m zu ungenau.`, `Not comparable: the maker only gives the whole head (${hx.ft} ft). For heads over 50 ft, working out the first 30 ft is too inaccurate.`))}</p>` : ""}${len}<p>${h(T(l.de, l.en))}</p>${tags.length ? `<p class="lg-tags">${tags.join("")}</p>` : ""}${mode === "find" && i != null ? `<button type="button" class="linkbtn" data-lg="check" data-v="${i}">${h(T("Für meine Rute prüfen →", "Check it for my rod →"))}</button>` : ""}</div>`;
   }
   /* Tabellenzeile: antippen zeigt Einzelheiten darunter und lädt die Schnur in die Belastungsanzeige */
   const dzTxt = l => (l.dz || []).map(k => DZ[k]).join(", ") + (l.sink ? ` (${l.sink})` : "");
   /* Spalte Keule: der Wert, mit dem die Belastung rechnet (erste 9,1 m, wenn der Hersteller sie nennt) */
-  const hwCell = hx => { if (!hx) return "–"; const f30 = hx.base === "30" || (hx.g30 != null && !hx.g30e); return `${Math.round(f30 && hx.base !== "30" ? hx.g30 : hx.gr)} gr<small>${h(f30 ? T("erste 9,1 m", "first 30 ft") : hx.tip ? T("mit Spitze", "with tip") : hx.ft ? T(`Kopf ${n1(hx.ft, hx.ft % 1 ? 1 : 0)} Fuß`, `${hx.ft} ft head`) : "")}</small>`; };
+  const hwCell = hx => { if (!hx) return "–"; const f30 = hx.base === "30" || (hx.g30 != null && !hx.g30e); return `${hx.g30p != null ? "≈" : ""}${Math.round(f30 && hx.base !== "30" ? hx.g30 : hx.gr)} gr<small>${h(f30 ? (hx.g30p != null ? T("erste 9,1 m, geschätzt", "first 30 ft, estimated") : T("erste 9,1 m", "first 30 ft")) : hx.tip ? T("mit Spitze", "with tip") : hx.ft ? T(`Kopf ${n1(hx.ft, hx.ft % 1 ? 1 : 0)} Fuß`, `${hx.ft} ft head`) : "")}</small>`; };
   function row(l, i) {
     const ld = load(l), on = sel === i;
     let mini = "";
     if (ld.cw != null) {
       const top = (rod.up ? rod.up.hi : rod.gr.hi) * 1.08, pc = v => (Math.min(v, top) / top * 100).toFixed(1) + "%";
-      mini = `<span class="lg-mini m-${ld.st}" aria-hidden="true"><i style="width:${pc(ld.cw)}"></i><b style="left:${pc(rod.gr.hi)}"></b></span>`;
+      mini = `<span class="lg-mini m-${ld.des ? "hv" : ld.st}" aria-hidden="true"><i style="width:${pc(ld.cw)}"></i><b style="left:${pc(rod.gr.hi)}"></b></span>`;
     }
     const kind = T(l.kd || l.k, l.k);
     return `<tr class="lg-tr${on ? " on" : ""}" id="lg-${i}" data-lg="pick" data-v="${i}">
@@ -161,7 +171,7 @@
   /* ---------- Schnur prüfen: passt eine bestimmte Schnur zur eingestellten Rute, und wenn nicht, warum ---------- */
   const TW = new Set(TWO.concat("switch"));
   const ACTN = [T("langsam", "slow"), T("mittel", "medium"), T("mittel-schnell", "medium-fast"), T("schnell", "fast")];
-  const sizeOf = (l, k) => { const x = l.hw && l.hw[k]; if (!x) return null; const base = x.base || l.base, gr = grOf(x); return gr ? {k, gr, ft: x.ft, base, g30: x.g30 != null ? x.g30 : base === "30" ? gr : null, g30e: x.g30e, body: x.body, tip: x.tip} : null; };
+  const sizeOf = (l, k) => { const x = l.hw && l.hw[k]; if (!x) return null; const base = x.base || l.base, gr = grOf(x); return gr ? {k, gr, ft: x.ft, base, g30: x.g30 != null ? x.g30 : base === "30" ? gr : null, g30e: x.g30e, g30p: x.g30p, g30q: x.g30q, body: x.body, tip: x.tip} : null; };
   /* Rute, für die eine Schnur gebaut ist: Typ aus den Einsätzen, Klasse aus dem Angebot (Zweihand: Fenster nahe der Mitte der Kopfgewichte) */
   function rodFor(l) {
     const u = l.u.find(x => avail(x) || x === "switch") || "";
@@ -210,6 +220,14 @@
     for (let w = TY.w[0]; w <= TY.w[1]; w++) { const g = rodGrains({...rod, w}); if (cw >= g.lo - 1 && cw <= g.hi + 1) return w; const d = Math.min(Math.abs(cw - g.lo), Math.abs(cw - g.hi)); if (!best || d < best.d) best = {w, d}; }
     return best && best.d < 15 ? best.w : null;
   }
+  /* Gewicht als Kommaklasse nach Norm (zwischen den Fenstermitten linear), für die Faustregel 1,5 m Schnur = eine Klasse */
+  function fracClass(cw) {
+    if (!window.rodTypes || !window.rodGrains) return null;
+    const TY = rodTypes[rod.type], M = [];
+    for (let w = TY.w[0]; w <= TY.w[1]; w++) { const x = rodGrains({...rod, w}); M.push([w, (x.lo + x.hi) / 2]); }
+    for (let i = 0; i < M.length - 1; i++) if (cw >= M[i][1] && cw < M[i + 1][1]) return M[i][0] + (cw - M[i][1]) / (M[i + 1][1] - M[i][1]);
+    return null;
+  }
   function checks(l) {
     const it = []; let K = T("Rutentyp", "Rod type");
     const add = (st, t) => it.push({k: K, s: st, t});
@@ -240,8 +258,21 @@
     /* 3. Belastung: Keule gegen das Fenster */
     if (f !== false) {
       const ld = load(l), w = rod.w;
-      K = T("Belastung", "Load");
-      if (ld.st === "ok") add("ok", T(`Keule in der Norm: ${grG(ld.free)} frei für die Fliege.`, `Head within the norm: ${grG(ld.free)} left for the fly.`));
+      K = ld.hx && ld.hx.g30p != null && !rod.two ? T("Belastung (geschätzt)", "Load (estimated)") : T("Belastung", "Load");
+      /* Vom Hersteller für diese Klasse gebaut: Abweichung von der Norm ist Bauweise, Wirkung nach der Faustregel 1,5 m Schnur = eine Klasse */
+      const ftM = f => n1(f * 0.3048, 1);
+      if (ld.des) {
+        const hv = ld.st !== "lo", n = Math.round(hv ? -ld.free : rod.gr.lo - ld.cw), eq = ld.eq, fc = fracClass(ld.cw), d = fc == null ? 0 : Math.abs(fc - w), fte = Math.round(hv ? 30 - 5 * d : 30 + 5 * d);
+        const like = eq && eq !== w ? T(` und wiegt so viel wie #${eq}`, `, as heavy as a #${eq}`) : "";
+        const why = l.heavy != null && l.heavy > 0 && hv ? T(`Der Hersteller baut sie bewusst ${heavyTxt(l.heavy)}.`, `The maker builds it ${heavyTxt(l.heavy)} on purpose.`)
+          : T(`Der Hersteller verkauft sie für #${w}, das Mehrgewicht ist also seine Bauweise. Viele moderne Schnüre sind schwerer als die Norm.`, `The maker sells it for #${w}, so the extra weight is by design. Many modern lines run heavier than the standard.`);
+        const eff = rod.two || d < 0.5 || d > 4 ? "" : hv
+          ? T(` Sie lädt die Rute schon mit etwa ${ftM(fte)} m Schnur vor der Spitze so wie eine Norm-#${w} mit 9,1 m: gut, wenn wenig Schnur draußen ist, etwa bei kurzen Würfen, Rollwürfen und Spey-Würfen.`, ` It loads the rod with about ${fte} ft of line outside the tip the way a standard #${w} does with 30 ft: good when little line is out, as in short casts, roll casts and spey casts.`)
+          : T(` Sie lädt die Rute erst mit etwa ${ftM(fte)} m Schnur vor der Spitze so wie eine Norm-#${w} mit 9,1 m: eher für weite Würfe.`, ` It only loads the rod with about ${fte} ft of line outside the tip the way a standard #${w} does with 30 ft: more for long casts.`);
+        add("info", hv ? T(`Erste 9,1 m ${n} grain über der Norm${like}. `, `First 30 ft ${n} grains above the norm${like}. `) + (hv ? why : "") + eff
+          : T(`Erste 9,1 m ${n} grain leichter als die Norm${like}. Der Hersteller verkauft sie für #${w}, das ist also seine Bauweise.`, `First 30 ft ${n} grains lighter than the norm${like}. The maker sells it for #${w}, so this is by design.`) + eff);
+      }
+      else if (ld.st === "ok") add("ok", T(`Keule in der Norm: ${grG(ld.free)} frei für die Fliege.`, `Head within the norm: ${grG(ld.free)} left for the fly.`));
       else if (ld.st === "lo") add("warn", T(`Keule ${Math.round(rod.gr.lo - ld.cw)} grain leichter als die Norm deiner Rute.`, `Head ${Math.round(rod.gr.lo - ld.cw)} grains lighter than your rod's norm.`));
       else if (ld.st === "over") add("warn", T(`Keule ${Math.round(-ld.free)} grain über der Norm, noch innerhalb einer Klasse mehr (#${w + 1}).`, `Head ${Math.round(-ld.free)} grains above the norm, still within one class up (#${w + 1}).`));
       else if (ld.st === "max") {
@@ -249,6 +280,7 @@
         add(byMaker ? "warn" : "no", byMaker ? T(`Der Hersteller baut sie für #${w}, die Keule liegt aber ${Math.round(-ld.free)} grain über der Norm${eq ? ` und wiegt so viel wie #${eq}` : ""}. Sie lädt die Rute deutlich stärker.`, `The maker builds it for #${w}, but the head is ${Math.round(-ld.free)} grains above the norm${eq ? `, as heavy as a #${eq}` : ""}. It loads the rod much harder.`)
           : T(`Keule ${Math.round(-ld.free)} grain über der Norm, schwerer als eine Klasse mehr.`, `Head ${Math.round(-ld.free)} grains above the norm, heavier than one class up.`));
       }
+      else if (ld.st === "na" && ld.hx && ld.hx.g30q) { const hx = ld.hx; add("unk", T(`Unklar: Der Hersteller nennt ${Math.round(hx.gr)} grain als Gewicht des ganzen Kopfs (${n1(hx.ft, hx.ft % 1 ? 1 : 0)} Fuß). Das ist so viel, wie die Norm für die ersten 9,1 m erlaubt; bei so langem Kopf wären die ersten 9,1 m dann weit leichter als die Norm. Ob die Angabe den ganzen Kopf oder die ersten 9,1 m meint, ist offen, deshalb keine Schätzung.`, `Unclear: the maker gives ${Math.round(hx.gr)} gr as the weight of the whole head (${hx.ft} ft). That is the most the standard allows for the first 30 ft; with a head this long, the first 30 ft would then be far lighter than the standard. Whether the figure means the whole head or the first 30 ft is open, so no estimate.`)); }
       else if (ld.st === "na") add("unk", T("Belastung nicht prüfbar: Hersteller und Norm messen verschieden (ganzer Kopf gegen die ersten 9,1 m).", "Load can't be checked: maker and norm measure differently (whole head vs the first 30 ft)."));
       else if (rod.two && !l.byClass && l.hw && rod.gr) {
         const ks = Object.keys(l.hw).map(Number).filter(Boolean).sort((a, b) => a - b), below = ks.filter(k => k < rod.gr.lo).pop(), above = ks.find(k => k > rod.gr.hi);
@@ -258,7 +290,7 @@
       /* Tipp: dieselbe Schnur eine Klasse leichter oder schwerer */
       if ((ld.st === "over" || ld.st === "max" || ld.st === "lo") && (!rod.two || l.byClass) && rod.gr) {
         const w2 = ld.st === "lo" ? w + 1 : w - 1, c = cmpW(sizeOf(l, String(w2)));
-        if (c != null && c >= rod.gr.lo && c <= rod.gr.hi) tip = T(`Dieselbe Schnur in #${w2} liegt mit ${Math.round(c)} grain in der Norm deiner #${w}-Rute.`, `The same line in #${w2} sits within your #${w} rod's norm at ${Math.round(c)} grains.`);
+        if (c != null && c >= rod.gr.lo && c <= rod.gr.hi) tip = T(`Wer es nach Norm will: Dieselbe Schnur in #${w2} liegt mit ${Math.round(c)} grain in der Norm deiner #${w}-Rute.`, `If you want it true to the standard: the same line in #${w2} sits within your #${w} rod's norm at ${Math.round(c)} grains.`);
       }
       /* 4. Aktion laut Hersteller */
       K = T("Aktion", "Action");
@@ -266,7 +298,7 @@
       else if (l.a === "slow" && rod.act === 3) add("warn", T("Der Hersteller baut sie für langsame und mittlere Ruten, deine ist schnell.", "The maker builds it for slow and medium rods; yours is fast."));
       else if (l.a) add("ok", T("Passt zur Aktion deiner Rute.", "Suits your rod's action."));
     }
-    const lvl = it.some(x => x.s === "no") ? "no" : it.some(x => x.s === "warn") ? "warn" : "ok";
+    const lvl = it.some(x => x.s === "no") ? "no" : it.some(x => x.s === "warn") ? "warn" : it.some(x => x.s === "info") ? "okm" : "ok";
     return {it, tip, fix, lvl};
   }
   function drawPick() {
@@ -284,9 +316,9 @@
     fixCfg = null;
     if (!l) { $("#lgOut").innerHTML = `<div class="lg-lh"><h4>${h(T("Schnur prüfen", "Check a line"))}</h4></div><p class="rd-note">${h(T("Links eine Schnur suchen und antippen.", "Search for a line on the left and tap it."))}</p>`; return; }
     const c = checks(l), ld = load(l);
-    const V = {ok: ["✓", "st-ok", T("Passt zu deiner Rute", "Fits your rod")], warn: ["!", "st-over", T("Passt mit Einschränkungen", "Fits with caveats")], no: ["✗", "st-max", T("Passt nicht zu deiner Rute", "Doesn't fit your rod")]}[c.lvl];
-    const CK = {ok: "st-ok", warn: "st-over", no: "st-max", unk: "st-na"};
-    const IC = {ok: ["✓", T("passt", "fits")], warn: ["!", T("Einschränkung", "caveat")], no: ["✗", T("passt nicht", "doesn't fit")], unk: ["?", T("unbekannt", "unknown")]};
+    const V = {ok: ["✓", "st-ok", T("Passt zu deiner Rute", "Fits your rod")], okm: ["✓", "st-ok", T("Passt zu deiner Rute, laut Hersteller", "Fits your rod, per the maker")], warn: ["!", "st-over", T("Passt mit Einschränkungen", "Fits with caveats")], no: ["✗", "st-max", T("Passt nicht zu deiner Rute", "Doesn't fit your rod")]}[c.lvl];
+    const CK = {ok: "st-ok", warn: "st-over", no: "st-max", unk: "st-na", info: "st-hv"};
+    const IC = {info: ["◆", T("so gebaut", "by design")], ok: ["✓", T("passt", "fits")], warn: ["!", T("Einschränkung", "caveat")], no: ["✗", T("passt nicht", "doesn't fit")], unk: ["?", T("unbekannt", "unknown")]};
     const meta = [BR[l.b].n, T(l.kd || l.k, l.k), (l.dz || []).map(k => DZ[k]).join(", ") + (l.sink ? ` (${l.sink})` : ""), wTxt(l)].filter(Boolean).join(" · ");
     fixCfg = c.fix;
     $("#lgOut").innerHTML = `<div class="lg-vd"><p class="lg-vk">${h(T("Prüfung für deine Rute:", "Check for your rod:"))} ${h(rod.name)}</p><h4>${h(l.n)}</h4><p class="lg-vm">${h(meta)}</p>
