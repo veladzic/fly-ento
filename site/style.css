@@ -967,6 +967,7 @@ details.gl>p{margin:0;padding:0 14px 14px;color:var(--soft);line-height:1.5}
 .spy-banks{align-items:center;margin-bottom:6px}
 .spy-banks[hidden]{display:none}
 .spy-hint{font-size:13px;color:var(--soft);margin-left:4px}
+.spy-fam{color:var(--soft);margin-top:-4px}
 .spy-step{min-height:46px;font-size:16px;line-height:23px}
 .spy-btn{font:inherit;font-size:14px;min-height:40px;padding:7px 12px;border-radius:8px;cursor:pointer;color:var(--cds-text-primary);background:transparent;border:1px solid var(--cds-chart-axis)}
 .spy-btn:hover{background:#F5F7F4}

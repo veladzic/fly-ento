@@ -46,6 +46,7 @@
   <div class="spy-details">
   <section class="spy-detail" data-casts="roll switch" hidden>
   ${h("Rollwurf und Switch Cast", "Roll cast and switch cast")}
+  <p class="spy-fam">${md(T("Familie: Der Rollwurf hat einen **liegenden Anker (Sustained)**, der Switch Cast einen **kurzen Anker (Touch-and-Go)**.", "Family: the roll cast has a **sustained anchor**, the switch cast a **touch-and-go anchor**."))}</p>
   ${p("Die Basis für alles Weitere, beide ohne nennenswerten Richtungswechsel. Sitzen diese zwei, ist jeder andere Spey-Wurf nur noch eine Frage der Vorbereitung.",
     "The basis for everything else, both without any real change of direction. Once these two work, every other spey cast is just a question of the setup.")}
   ${p("**Rollwurf:** Rute langsam zurückziehen, bis die Schnur hinter der Schulter hängt. Kurz warten, dann gerade nach vorne beschleunigen und hoch stoppen. Sehr leicht zu lernen, aber wenig Reichweite, weil der D-Loop klein bleibt.",
@@ -57,6 +58,7 @@
   </section>
   <section class="spy-detail" data-casts="single" hidden>
   ${h("Single Spey", "Single Spey")}
+  <p class="spy-fam">${md(T("Familie: **kurzer Anker (Touch-and-Go)**: Die Fliege tippt nur auf, du wirfst sofort.", "Family: **touch-and-go anchor**: the fly only touches down and you cast at once."))}</p>
   ${p("Der eleganteste Richtungswechsel: ein einziger Schwung, kaum Wasserberührung. Für **Wind stromauf**. Technisch anspruchsvoll, weil du auf den Anker nicht warten darfst.",
     "The most elegant change of direction: a single sweep with hardly any water contact. For **wind blowing upstream**. Technically demanding, because you must not wait for the anchor.")}
   ${list("ol", [
@@ -69,6 +71,7 @@
   </section>
   <section class="spy-detail" data-casts="double" hidden>
   ${h("Double Spey", "Double Spey")}
+  <p class="spy-fam">${md(T("Familie: **liegender Anker (Sustained)**: Die Schnur liegt auf dem Wasser, du hast Zeit.", "Family: **sustained anchor**: the line lies on the water and you have time."))}</p>
   ${p("Der gutmütigste Richtungswechsel: Die Schnur liegt zwischendurch auf dem Wasser, du hast also Zeit. Für **Wind stromab**, auch mit Sinktip oder schweren Nymphen.",
     "The most forgiving change of direction: the line lies on the water in between, so you have time. For **wind blowing downstream**, also with a sink tip or heavy nymphs.")}
   ${list("ol", [
@@ -83,6 +86,7 @@
   </section>
   <section class="spy-detail" data-casts="snake" hidden>
   ${h("Snake Roll", "Snake Roll")}
+  <p class="spy-fam">${md(T("Familie: **kurzer Anker (Touch-and-Go)**: Die Fliege tippt nur auf, du wirfst sofort.", "Family: **touch-and-go anchor**: the fly only touches down and you cast at once."))}</p>
   ${p("Die schnelle Alternative zum Double Spey bei **Wind stromab**: eine einzige, leise Kreisbewegung. Stark bei großen Winkeln, auch über 90°.",
     "The quick alternative to the Double Spey with **wind blowing downstream**: a single, quiet circular movement. Strong at big angles, even beyond 90°.")}
   ${list("ol", [
@@ -98,6 +102,7 @@
   </section>
   <section class="spy-detail" data-casts="snap circle" hidden>
   ${h("Snap-T und Circle-C", "Snap-T and Circle-C")}
+  <p class="spy-fam">${md(T("Familie: beide mit **liegendem Anker (Sustained)**: Die Schnur liegt auf dem Wasser, du hast Zeit.", "Family: both have a **sustained anchor**: the line lies on the water and you have time."))}</p>
   ${p("Die einfachere Alternative zum Single Spey bei **Wind stromauf**: Der Anker liegt fest, das Timing ist unkritisch. Dafür platscht es, an kleinen, klaren Bächen also mit Bedacht.",
     "The easier alternative to the Single Spey with **wind blowing upstream**: the anchor is set firmly and the timing is not critical. On the other hand it splashes, so use it with care on small, clear streams.")}
   ${list("ol", [
@@ -114,6 +119,7 @@
   </section>
   <section class="spy-detail" data-casts="poke" hidden>
   ${h("Perry Poke", "Perry Poke")}
+  <p class="spy-fam">${md(T("Familie: **liegender Anker (Sustained)**: Die Schnur liegt auf dem Wasser, du hast Zeit. Der Anker wird dabei neu gesetzt.", "Family: **sustained anchor**: the line lies on the water and you have time. The anchor is re-set in the process."))}</p>
   ${p("Der Rettungswurf: Er setzt einen verpatzten Anker neu und hilft bei schweren Sinktips oder wenig Platz hinten. Es gibt ihn stromauf und stromab, die Seite bestimmt der Wind. Am besten mit kurzen Schussköpfen.",
     "The rescue cast: it re-sets a botched anchor and helps with heavy sink tips or little room behind you. There is an upstream and a downstream version; the wind decides the side. Best with short shooting heads.")}
   ${list("ol", [
