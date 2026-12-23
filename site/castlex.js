@@ -1,6 +1,6 @@
 "use strict";
 /* Wiki (Techniken): Werf-Lexikon. Techniken rund um das Werfen, die keine eigenen Würfe sind, zum Nachschlagen.
-   Quellen stehen nicht im Text, sondern zugeklappt am Ende jedes Eintrags. */
+   Quellen stehen nicht im Text, sondern gesammelt im Quellen-Verzeichnis (Ressourcen); am Eintrag bleibt nur das Video. */
 (function castLexicon() {
   const host = $("#tab-castlex");
   if (!host) return;
@@ -257,14 +257,15 @@
   const L = x => T(x[0], x[1]);
   const fold = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const text = e => [L(e.n), L(e.d), ...(e.how || []).map(L), e.watch ? L(e.watch) : "", e.fix ? L(e.fix) : ""].join(" ");
+  E.forEach(e => addSrc("castlex", (e.src || []).map(k => S[k])));
   function card(e, open) {
     const b = (lab, x) => x ? `<p><b>${esc(lab)}</b> ${md(L(x))}</p>` : "";
-    const src = [`<a href="${esc(YT(e.v[0]) + "&t=" + e.v[1] + "s")}" target="_blank" rel="noopener">${esc(V)}</a>`]
-      .concat((e.src || []).map(k => `<a href="${esc(S[k][1])}" target="_blank" rel="noopener">${esc(S[k][0])}</a>`)).join(" · ");
-    return `<details class="gl"${open ? " open" : ""}><summary>${esc(L(e.n))}<span class="chip">${esc(G[e.g])}</span></summary><div class="gl-b">
+    /* Nur das Video bleibt am Eintrag, die übrigen Quellen stehen im Quellen-Verzeichnis (Ressourcen) */
+    const vid = `<p class="spy-vid"><span aria-hidden="true">▶</span> <a href="${esc(YT(e.v[0]) + "&t=" + e.v[1] + "s")}" target="_blank" rel="noopener">${esc(V)}</a></p>`;
+    return `<details class="gl" id="cl-${E.indexOf(e)}"${open ? " open" : ""}><summary>${esc(L(e.n))}<span class="chip">${esc(G[e.g])}</span></summary><div class="gl-b">
       <p>${md(L(e.d))}</p>${e.how ? `<ul>${e.how.map(x => `<li>${md(L(x))}</li>`).join("")}</ul>` : ""}
       ${b(T("Darauf achten:", "Watch for:"), e.watch)}${b(T("Typische Fehler:", "Typical mistakes:"), e.fix)}
-      <details class="spy-src"><summary>${esc(T("Quellen", "Sources"))}</summary><p>${src}</p></details></div></details>`;
+      ${vid}</div></details>`;
   }
   let gc = "", q = "";
   function draw() {
@@ -282,5 +283,10 @@
     <p class="hint" id="clCount"></p><div class="glossary" id="clList"></div>`;
   $("#clQ").addEventListener("input", e => { q = e.target.value; draw(); });
   $("#clCats").addEventListener("click", e => { const b = e.target.closest("[data-g]"); if (b) { gc = b.dataset.g; draw(); } });
+  /* ☰ Inhalt: Kategorie antippen filtert, Eintrag antippen öffnet ihn */
+  const reset = () => { if (gc || q) { gc = ""; q = ""; $("#clQ").value = ""; draw(); } };
+  pageMenu(host, () => [{t: T("Alle Einträge", "All entries"), go: reset, el: () => $("#clList")}].concat(Object.keys(G).map(k => ({
+    t: G[k], go: () => { gc = k; q = ""; $("#clQ").value = ""; draw(); }, el: () => $("#clList"),
+    sub: E.filter(e => e.g === k).map(e => ({t: L(e.n), go: reset, el: () => $("#cl-" + E.indexOf(e))}))}))));
   draw();
 })();

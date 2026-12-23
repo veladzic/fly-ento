@@ -6,16 +6,12 @@
   const D = TYING, L = x => Array.isArray(x) ? T(x[0], x[1] ?? x[0]) : x;
   const fold = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
-  /* Quellen: nicht im Text, sondern zugeklappt am Ende eines Abschnitts. Bücher ohne Link, Webseiten mit Link */
+  /* Quellen: nicht im Text, sondern im Quellen-Verzeichnis (Ressourcen). Bücher ohne Link, Webseiten mit Link */
   let SRC = new Set();
   const cite = ks => { (ks || []).forEach(k => D.src[k] && SRC.add(k)); return ""; };
   const srcs = () => {
-    const by = new Map();
-    SRC.forEach(k => { const s = D.src[k], t = L(s.t); if (!by.has(t)) by.set(t, []); by.get(t).push(s); });
-    const a = (s, t) => s.u ? `<a href="${esc(s.u)}" target="_blank" rel="noopener">${esc(t)}</a>` : `<i>${esc(t)}</i>`;
-    const out = [...by].map(([t, ss]) => ss.length === 1 ? a(ss[0], t) : `${esc(t)} ${ss.map((s, i) => a(s, String(i + 1))).join(", ")}`).join(" · ");
-    SRC = new Set();
-    return out ? `<details class="spy-src"><summary>${esc(T("Quellen", "Sources"))}</summary><p>${out}</p></details>` : "";
+    addSrc("tying", [...SRC].map(k => { const x = D.src[k]; return [L(x.t), x.u]; }));
+    SRC = new Set(); return "";
   };
   const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
   const p = x => `<p>${md(L(x))}</p>`;
@@ -27,26 +23,45 @@
       `<tr>${r.map((c, i) => `<td data-label="${esc(hd[i])}">${md(L(c))}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   };
   const wiki = (id, x) => `<button type="button" class="ty-wiki" data-wiki="${esc(id)}">${esc(L(x))} →</button>`;
-  const fold1 = (title, body, chip) => `<details class="gl"><summary>${esc(title)}${chip ? `<span class="chip">${esc(chip)}</span>` : ""}</summary><div class="gl-b">${body}</div></details>`;
+  const ART = id => id && typeof TYART === "function" ? TYART(id) : "";
+  /* Beispielmuster bei den Materialien: bekannte Muster führen in den Muster-Atlas */
+  let PN = null;
+  const pkey = x => fold(x).replace(/[-–]/g, " ").replace(/\s+/g, " ").trim();
+  const patNames = () => { const fb = typeof FB !== "undefined" && FB.FLIES; if (PN && (PN.fb || !fb)) return PN.m;
+    const m = new Map(), add = n => { if (n) m.set(pkey(n), n); };
+    if (typeof ALL !== "undefined") ALL.forEach(g => (g.flies || []).forEach(add)); if (fb) FB.FLIES.forEach(f => add(f.name));
+    PN = {m, fb: !!fb}; return m; };
+  const exLinks = str => str.split(/,\s*/).map(x => { const k = pkey(x), m = patNames(); let hit = m.get(k);
+    if (!hit) for (const [pk, v] of m) if (k.startsWith(pk + " ")) { hit = v; break; }
+    return hit ? `<button type="button" class="linkbtn" data-atfind="${esc(hit)}">${esc(x)}</button>` : esc(x); }).join(", ");
+  const fold1 = (title, body, chip, art) => `<details class="gl${art ? " ty-has-art" : ""}" data-t="${esc(title)}"><summary>${art ? `<span class="ty-thumb">${art}</span>` : ""}<span class="ty-st">${esc(title)}</span>${chip ? `<span class="chip">${esc(chip)}</span>` : ""}</summary><div class="gl-b">${art ? `<div class="ty-pic">${art}</div>` : ""}${body}</div></details>`;
+  const big = (fn, x) => typeof TYART === "function" && TYART[fn] ? `<figure class="ty-fig">${TYART[fn]()}<figcaption>${esc(L(x))}</figcaption></figure>` : "";
 
   /* ---------- Bausteine ---------- */
   const PART = D.parts, TYPE = D.types, CAT = D.cats;
   const tags = (ks, M) => (ks || []).map(k => `<span class="ty-tag">${esc(L(M[k]))}</span>`).join("");
 
+  /* Commons-Foto mit sichtbarer Angabe von Urheber und Lizenz */
+  const PH = D.photos || {};
+  const pic = k => { const x = PH[k]; if (!x) return ""; const cap = L(x.c);
+    const lic = x.u ? `<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.l)}</a>` : esc(x.l === "Public Domain" ? T("gemeinfrei", "public domain") : x.l);
+    /* Fulling Mill: Produktfoto mit Genehmigung, Link auf die Produktseite; freigestellte Fotos ganz zeigen statt beschneiden */
+    if (x.fm) return `<figure class="ty-photo fm"><img loading="lazy" src="${photo("ty_" + k + ".jpg")}" alt="${esc(cap)}"><figcaption>${esc(cap)}<span>${esc(T("Foto: ", "Photo: "))}<a href="${esc("https://www.fullingmill.co.uk/" + x.fm)}" target="_blank" rel="noopener">Fulling Mill</a>, ${esc(T("mit Genehmigung", "used with permission"))}</span></figcaption></figure>`;
+    return `<figure class="ty-photo"><img loading="lazy" src="${photo("ty_" + k + ".jpg")}" alt="${esc(cap)}"><figcaption>${esc(cap)}<span>${esc(T("Foto: ", "Photo: "))}<a href="${esc("https://commons.wikimedia.org/wiki/" + encodeURI(x.t.replace(/ /g, "_")))}" target="_blank" rel="noopener">${esc(x.a)}</a>, ${lic}, Wikimedia Commons</span></figcaption></figure>`; };
   function toolCard(t) {
     cite(t.src);
-    return fold1(L(t.n), `${p(t.d)}${t.look ? `<p><b>${esc(T("Worauf achten:", "What to look for:"))}</b> ${md(L(t.look))}</p>` : ""}`, t.must ? T("Grundausstattung", "Basic kit") : "");
+    return fold1(L(t.n), `${p(t.d)}${pic(t.pic)}${t.look ? `<p><b>${esc(T("Worauf achten:", "What to look for:"))}</b> ${md(L(t.look))}</p>` : ""}`, t.must ? T("Grundausstattung", "Basic kit") : "", ART(t.art));
   }
   function techCard(t) {
     cite(t.src);
     const b = (lab, x) => x ? `<p><b>${esc(lab)}</b> ${md(L(x))}</p>` : "";
-    return fold1(L(t.n), `${t.d ? p(t.d) : ""}${t.steps ? list("ol", t.steps) : ""}${b(T("Darauf achten:", "Watch for:"), t.tip)}${b(T("Typischer Fehler:", "Typical mistake:"), t.err)}${t.wiki ? `<p>${wiki(t.wiki, ["Mehr im Wiki", "More in the wiki"])}</p>` : ""}`, t.lvl ? L(t.lvl) : "");
+    return fold1(L(t.n), `${t.d ? p(t.d) : ""}${t.steps ? list("ol", t.steps) : ""}${b(T("Darauf achten:", "Watch for:"), t.tip)}${b(T("Typischer Fehler:", "Typical mistake:"), t.err)}${t.wiki ? `<p>${wiki(t.wiki, ["Mehr dazu weiter unten", "More on this below"])}</p>` : ""}`, t.lvl ? L(t.lvl) : "", ART(t.art));
   }
   function matCard(m) {
-    const ex = m.ex ? `<p><b>${esc(T("Beispiele:", "Examples:"))}</b> ${esc(L(m.ex))}</p>` : "";
+    const ex = m.ex ? `<p><b>${esc(T("Beispiele:", "Examples:"))}</b> ${exLinks(L(m.ex))}</p>` : "";
     return `<details class="gl ty-mat"><summary><span>${esc(L(m.n))}${m.alt ? `<small> · ${esc(L(m.alt))}</small>` : ""}</span><span class="chip">${esc(L(CAT[m.cat]))}</span></summary><div class="gl-b">
       ${p(m.d)}
-      <p class="ty-use"><b>${esc(T("Wofür:", "Used for:"))}</b> ${tags(m.parts, PART)}<span class="ty-sep"></span>${tags(m.types, TYPE)}</p>${ex}</div></details>`;
+      <p class="ty-use"><b>${esc(T("Wofür:", "Used for:"))}</b> ${tags(m.parts, PART)}<span class="ty-sep"></span>${tags(m.types, TYPE)}</p>${ex}${pic(m.pic)}</div></details>`;
   }
 
   /* ---------- Materialkatalog mit Filtern ---------- */
@@ -62,29 +77,26 @@
   const opt = (M, none) => `<option value="">${esc(none)}</option>` + Object.keys(M).map(k => `<option value="${k}">${esc(L(M[k]))}</option>`).join("");
 
   /* ---------- Seite ---------- */
-  const JUMP = [["start", ["Einstieg", "Getting started"]], ["tools", ["Werkzeug", "Tools"]], ["hooks", ["Haken", "Hooks"]], ["thread", ["Bindefaden", "Thread"]],
-    ["mats", ["Materialien", "Materials"]], ["tech", ["Techniken", "Techniques"]], ["prop", ["Proportionen", "Proportions"]], ["desk", ["Arbeitsplatz", "Workspace"]]];
 
   const S = D.sec;
   host.innerHTML = `<div class="spey ty">
   <div class="page-head"><h2>${esc(T("Fliegen binden", "Fly tying"))}</h2>${p(S.intro)}</div>
-  <nav class="ty-jump" aria-label="${esc(T("Abschnitte", "Sections"))}">${JUMP.map(([id, x]) => `<button type="button" class="chip-btn" data-jump="${id}">${esc(L(x))}</button>`).join("")}</nav>
 
   ${h("start", ["Einstieg: was du zuerst brauchst", "Getting started: what you need first"])}
   ${p(S.kit.intro)}${list("ul", S.kit.items)}${S.kit.first ? p(S.kit.first) : ""}${cite(S.kit.src)}${srcs()}
 
   ${h("tools", ["Werkzeug", "Tools"])}
-  ${p(S.tools)}<div class="glossary">${D.tools.map(toolCard).join("")}</div>${srcs()}
+  ${p(S.tools)}${pic("tools")}<div class="glossary" id="tyTools">${D.tools.map(toolCard).join("")}</div>${srcs()}
 
   ${h("hooks", ["Haken", "Hooks"])}
-  ${S.hooks.map(p).join("")}${S.hookTable ? table(S.hookTable.head, S.hookTable.rows) : ""}
-  <p>${wiki("haken/anatomy", ["Haken-Anatomie im Wiki", "Hook anatomy in the wiki"])} ${wiki("haken/sizes", ["Größensystem im Wiki", "Size system in the wiki"])}</p>${cite(S.hookSrc)}${srcs()}
+  ${big("anatomy", ["Teile eines Hakens. Die Öffnung (Gap) ist der Abstand zwischen Schenkel und Spitze.", "Parts of a hook. The gap is the distance between shank and point."])}${S.hooks.map(p).join("")}${S.hookTable ? table(S.hookTable.head, S.hookTable.rows) : ""}
+  ${window.wikiFolds ? wikiFolds(["haken/anatomy", "haken/sizes"]) : ""}${cite(S.hookSrc)}${srcs()}
 
   ${h("thread", ["Bindefaden", "Thread"])}
-  ${S.thread.map(p).join("")}${table(S.threadSize.head, S.threadSize.rows)}${table(S.threadKind.head, S.threadKind.rows)}${cite(S.threadSrc)}${srcs()}
+  ${S.thread.map(p).join("")}${table(S.threadSize.head, S.threadSize.rows)}${table(S.threadKind.head, S.threadKind.rows)}${window.wikiFolds ? wikiFolds(["material/thread"]) : ""}${cite(S.threadSrc)}${srcs()}
 
   ${h("mats", ["Materialien und wofür sie taugen", "Materials and what they are for"])}
-  ${p(S.mats)}
+  ${p(S.mats)}${pic("materials")}${window.wikiFolds ? wikiFolds(["material/hackle", "material/dubbing", "material/hair", "material/flash"]) : ""}
   <div class="filterbar">
     <div class="fb-row"><label class="sr" for="tyQ">${esc(T("Material suchen", "Search materials"))}</label><input type="search" id="tyQ" placeholder="${esc(T("Material, Fliegenteil oder Muster suchen …", "Search material, fly part or pattern …"))}"></div>
     <div class="fb-row pillrow" id="tyCats"><button type="button" class="chip-btn on" data-c="">${esc(T("Alle", "All"))}</button>${Object.keys(CAT).map(k => `<button type="button" class="chip-btn" data-c="${k}">${esc(L(CAT[k]))}</button>`).join("")}</div>
@@ -94,18 +106,18 @@
   <p class="hint" id="tyCount"></p><div class="glossary" id="tyMats"></div>${D.mats.forEach(m => cite(m.src)) ?? ""}${srcs()}
 
   ${h("tech", ["Grundtechniken", "Basic techniques"])}
-  ${p(S.tech)}<div class="glossary">${D.tech.map(techCard).join("")}</div>${srcs()}
+  ${p(S.tech)}<div class="glossary" id="tyTech">${D.tech.map(techCard).join("")}</div>${window.wikiFolds ? wikiFolds(["technik/thread", "technik/dubbing", "technik/finishing", "technik/hair"]) : ""}${srcs()}
 
   ${h("prop", ["Proportionen", "Proportions"])}
-  ${p(S.prop.intro)}${table(S.prop.head, S.prop.rows)}<p>${wiki("anatomie/proportions", ["Proportionen im Wiki", "Proportions in the wiki"])} ${wiki("anatomie/types", ["Aufbau nach Fliegentyp", "Build by fly type"])}</p>${cite(S.prop.src)}${srcs()}
+  ${p(S.prop.intro)}${big("proportions", ["Trockenfliege: Schwanz und Flügel etwa eine Schenkellänge, Hechelfasern 1,5- bis 2-mal die Öffnung.", "Dry fly: tail and wing about one shank length, hackle fibres 1.5 to 2 times the gap."])}${table(S.prop.head, S.prop.rows)}${window.wikiFolds ? wikiFolds(["anatomie/parts", "anatomie/proportions", "anatomie/types"]) : ""}${cite(S.prop.src)}${srcs()}
 
   ${h("desk", ["Arbeitsplatz und Pflege", "Workspace and care"])}
-  ${list("ul", S.desk.items)}${cite(S.desk.src)}${srcs()}
+  ${list("ul", S.desk.items)}${pic("bench")}${cite(S.desk.src)}${srcs()}
   </div>`;
 
+  document.addEventListener("DOMContentLoaded", () => { PN = null; drawMats(); });
   host.addEventListener("click", e => {
-    const j = e.target.closest("[data-jump]"), w = e.target.closest("[data-wiki]"), c = e.target.closest("#tyCats [data-c]");
-    if (j) $("#ty-" + j.dataset.jump)?.scrollIntoView({block: "start", behavior: "smooth"});
+    const w = e.target.closest("[data-wiki]"), c = e.target.closest("#tyCats [data-c]");
     if (w && window.openWiki) openWiki(w.dataset.wiki);
     if (c) { F.cat = c.dataset.c; drawMats(); }
   });
@@ -113,4 +125,9 @@
   $("#tyPart").addEventListener("change", e => { F.part = e.target.value; drawMats(); });
   $("#tyType").addEventListener("change", e => { F.type = e.target.value; drawMats(); });
   drawMats();
+  /* ☰ Inhalt: Abschnitte, darunter Werkzeuge, Materialarten und Techniken */
+  const cards = sel => $$(sel + " > details").map(d => ({t: d.dataset.t, el: d}));
+  pageMenu(host, () => headsOf(host).map(s => ({...s,
+    sub: s.el.id === "ty-tools" ? cards("#tyTools") : s.el.id === "ty-tech" ? cards("#tyTech") :
+      s.el.id === "ty-mats" ? Object.keys(CAT).map(k => ({t: L(CAT[k]), go: () => { F.cat = k; drawMats(); }, el: $("#tyMats")})) : []})));
 })();

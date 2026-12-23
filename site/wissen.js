@@ -271,32 +271,6 @@ const WORDS = [
   });
   openDelegate($("#tab-read")); drawHab();
 
-  /* ---------- Wiki (Techniken): Wasserart antippen, Tipp bekommen ---------- */
-  const HAB_COL = {riffle: "#9CC7D6", run: "#A9CFDC", pool: "#5E9DB5", tail: "#C3DDE6", eddy: "#7FB1C4", seam: "linear-gradient(90deg,#5E9DB5 50%,#C3DDE6 50%)", cut: "#8B6B3E", weed: "#3E7D3A", pocket: "#9CC7D6"};
-  let spot = null;
-  function drawSpot() {
-    $("#spotList").innerHTML = HABS.map(h => {
-      const [name, sub] = h.t.replace(")", "").split(" ("), on = h.k === spot;
-      return `<li class="spot ${on ? "on" : ""}"><button type="button" class="spot-b" data-spot="${h.k}" aria-expanded="${on}">
-        <i class="spot-sw" style="background:${HAB_COL[h.k]}"></i><span><b>${E(name)}</b>${sub ? `<em>${E(sub)}</em>` : ""}<small>${E(h.look)}</small></span><svg class="spot-ch" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-        ${on ? `<div class="spot-tip"><p class="spot-how"><b>${T("So fischst du es:", "How to fish it:")}</b> ${E(h.how)}</p><p><b>${T("Wo der Fisch steht:", "Where the fish holds:")}</b> ${E(h.fish)}</p>
-          ${h.groups.length ? `<div class="pillrow">${h.groups.map(pill).join("")}</div>` : ""}
-          <button type="button" class="linkbtn" data-spotwiki="${h.k}">${T("Warum hier Futter ist, mit Schema im Wiki →", "Why there’s food here, with diagram in the wiki →")}</button></div>` : ""}</li>`;
-    }).join("");
-    $$("#spotSvg .hz").forEach(g => g.classList.toggle("on", g.dataset.hab === spot));
-  }
-  $("#tab-spot").innerHTML = `<div class="page-head"><h2>${T("Welche Wasserart hast du vor dir?", "What type of water are you looking at?")}</h2><p>${T("Such sie im Schema oder in der Liste und tippe drauf: Du bekommst sofort den Tipp.", "Find it in the diagram or in the list and tap it: you’ll get the tip right away.")}</p></div>
-    <div class="riverbox" id="spotSvg">${diagram()}</div><p class="hint">${T("Schema eines Flussabschnitts, nicht maßstäblich.", "Diagram of a river section, not to scale.")}<span class="mob-only">${T(" Seitlich wischen für den ganzen Abschnitt.", " Swipe sideways to see the whole section.")}</span></p>
-    <ul class="spotlist" id="spotList"></ul>`;
-  $("#tab-spot").addEventListener("click", e => {
-    const w = e.target.closest("[data-spotwiki]"); if (w) { hab = w.dataset.spotwiki; drawHab(); showTab("read"); return; }
-    const z = e.target.closest("#spotSvg [data-hab]"); if (z) { spot = z.dataset.hab; drawSpot(); $(`#spotList [data-spot="${spot}"]`).closest(".spot").scrollIntoView({block: "start", behavior: "smooth"}); return; }
-    const b = e.target.closest("[data-spot]"); if (!b) return;
-    spot = spot === b.dataset.spot ? null : b.dataset.spot; drawSpot();
-    if (spot) $(`#spotList [data-spot="${spot}"]`).closest(".spot").scrollIntoView({block: "start", behavior: "smooth"});
-  });
-  openDelegate($("#tab-spot")); drawSpot();
-
   /* ---------- Glossar ---------- */
   let gc = "Alle", gq = "";
   const cats = ["Alle", ...Array.from(new Set(WORDS.map(x => x[1])))];
@@ -308,7 +282,7 @@ const WORDS = [
     const q = fold(gq.trim());
     const list = WORDS.filter(x => (gc === "Alle" || x[1] === gc) && (!q || fold(x[0] + " " + x[2]).includes(q))).sort((a, b) => a[0].localeCompare(b[0], LANG));
     $("#glCount").textContent = T(list.length + " Begriffe", list.length + (list.length === 1 ? " term" : " terms"));
-    $("#glList").innerHTML = list.map(x => `<details class="gl"${q && list.length <= 8 ? " open" : ""}><summary>${E(x[0])}<span class="chip">${E(catLabel(x[1]))}</span></summary><p>${E(x[2])}</p></details>`).join("") || `<p class="empty">${T("Kein Begriff gefunden.", "No term found.")}</p>`;
+    $("#glList").innerHTML = list.map(x => `<details class="gl" id="gw-${WORDS.indexOf(x)}"${q && list.length <= 8 ? " open" : ""}><summary>${E(x[0])}<span class="chip">${E(catLabel(x[1]))}</span></summary><p>${E(x[2])}</p></details>`).join("") || `<p class="empty">${T("Kein Begriff gefunden.", "No term found.")}</p>`;
   }
   $("#tab-gloss").innerHTML = `<div class="page-head"><h2>${T("Glossar", "Glossary")}</h2><p>${T("Die wichtigsten Begriffe aus Entomologie, Fliegenbinden, Technik und Gewässerkunde, durchsuchbar.", "The key terms from entomology, fly tying, technique and water types, searchable.")}</p></div>
     <div class="filterbar"><div class="fb-row"><label class="sr" for="glQ">${T("Begriff suchen", "Search terms")}</label><input type="search" id="glQ" placeholder="${T("Begriff suchen …", "Search terms …")}"></div><div class="fb-row pillrow" id="glCats"></div></div>
@@ -316,4 +290,8 @@ const WORDS = [
   $("#glQ").addEventListener("input", e => { gq = e.target.value; drawGloss(); });
   $("#glCats").addEventListener("click", e => { const b = e.target.closest("[data-gc]"); if (b) { gc = b.dataset.gc; drawGloss(); } });
   drawGloss();
+  /* ☰ Inhalt: Bereich antippen filtert, Begriff antippen öffnet ihn */
+  const glReset = () => { if (gc !== "Alle" || gq) { gc = "Alle"; gq = ""; $("#glQ").value = ""; drawGloss(); } };
+  pageMenu($("#tab-gloss"), () => cats.map(c => ({t: catLabel(c), el: () => $("#glList"), go: () => { gc = c; gq = ""; $("#glQ").value = ""; drawGloss(); },
+    sub: c === "Alle" ? [] : WORDS.filter(x => x[1] === c).sort((a, b) => a[0].localeCompare(b[0], LANG)).map(x => ({t: x[0], go: glReset, el: () => $("#gw-" + WORDS.indexOf(x))}))})));
 })();

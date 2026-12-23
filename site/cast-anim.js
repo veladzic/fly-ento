@@ -386,7 +386,7 @@ const CASTKIT = (function () {
       /* adv = fortgeschrittener Wurf: eigene Reihe mit Badge */
       const cb = adv => list.map((c, j) => !!c.src.adv === adv ? btn(c.name, "cast", ` data-i="${j}" aria-pressed="false"`) : "").join("");
       /* Am Handy statt der Knopfreihen ein Auswahlmenü (CSS blendet um), fortgeschrittene Würfe in eigener Gruppe */
-      const hasAdv = list.some(c => c.src.adv), opts = adv => list.map((c, j) => !!c.src.adv === adv ? `<option value="${j}">${esc(c.name)}</option>` : "").join("");
+      const hasAdv = list.some(c => c.src.adv), opts = adv => list.map((c, j) => !!c.src.adv === adv ? `<option value="${j}" data-id="${ids[j]}">${esc(c.name)}</option>` : "").join("");
       const pick = `<label class="spy-pick"><span class="spy-pick-l">${esc(T("Wurf", "Cast"))}</span><select data-pick>${hasAdv
         ? `<optgroup label="${esc(T("Grundwürfe", "Basic casts"))}">${opts(false)}</optgroup><optgroup label="${esc(T("Fortgeschritten", "Advanced"))}">${opts(true)}</optgroup>` : opts(false)}</select>${hasAdv ? badge() : ""}</label>`;
       const html = (many ? pick + `<div class="spy-row spy-casts">${cb(false)}</div>` + (hasAdv ? `<div class="spy-row spy-casts spy-adv">${badge()}${cb(true)}</div>` : "") : "") +

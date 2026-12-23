@@ -11,10 +11,12 @@
   const hasArt = id => typeof KNOT_ART !== "undefined" && KNOT_ART[id];
   const fig = k => hasArt(k.id) ? `<figure class="kfig" data-kid="${k.id}" data-k="0"><svg viewBox="0 0 400 ${KNOT_ART[k.id].h}" role="img" aria-label="${esc(T("Zeichnung: ", "Drawing: ") + L(k.name))}"></svg>
     <div class="kctl"><button type="button" class="kbtn" data-kstep="-1" aria-label="${T("Schritt zurück", "Previous step")}">‹</button><span class="kpos"></span><button type="button" class="kbtn" data-kstep="1" aria-label="${T("Nächster Schritt", "Next step")}">›</button><button type="button" class="kbtn kplay" data-kplay>${T("▶ Abspielen", "▶ Play")}</button></div></figure>` : "";
+  /* Nachweise stehen im Quellen-Verzeichnis (Ressourcen); am Knoten bleibt nur der Link zur Animation */
+  KNOTS.forEach(k => addSrc("knot", k.src || []));
   const card = k => `<details class="rec knot" id="knot-${k.id}" data-cat="${k.cat}"><summary><h3>${esc(L(k.name))}</h3>${k.aka ? `<span class="mono">${esc(L(k.aka))}</span>` : ""}<p>${esc(L(k.use))}</p></summary><div class="rec-in">
     ${fig(k)}<h4>${T("Schritt für Schritt", "Step by step")}</h4><ol class="ksteps">${k.steps.map((s, i) => `<li data-k="${i}">${esc(L(s))}</li>`).join("")}</ol>
     ${(k.tips || []).map(t => `<p class="tp">${esc(L(t))}</p>`).join("")}
-    ${k.anim || (k.src && k.src.length) ? `<p class="hint src">${k.anim ? link(k.anim, T("Animation / Fotos", "Animation / photos") + " ↗") : ""}${k.anim && k.src.length ? " · " : ""}${k.src.length ? T("Quelle", "Source") + ": " + k.src.map(([t, u]) => link(u, t)).join(", ") : ""}</p>` : ""}</div></details>`;
+    ${k.anim ? `<p class="hint src">${link(k.anim, T("Animation / Fotos", "Animation / photos") + " ↗")}</p>` : ""}</div></details>`;
   let cat = "all";
   host.innerHTML = `<div class="page-head"><h2>${T("Knoten", "Knots")}</h2><p>${T("Die wichtigen Knoten fürs Fliegenfischen, Schritt für Schritt. Knoten antippen für die Anleitung.", "The key fly fishing knots, step by step. Tap a knot for the instructions.")}</p></div>
     <div class="chips knot-cats" id="knotCats" role="group" aria-label="${T("Einsatz", "Use")}">${CATS.map(([k, t]) => `<button type="button" class="chip-btn${k === cat ? " on" : ""}" data-kc="${k}">${esc(t)}</button>`).join("")}</div>

@@ -58,20 +58,17 @@
     saskagit: "https://scientificanglers.com/?p=6649"
   };
   /* **fett** und [Text](Quelle) */
-  /* Quellen stehen nicht im Text: md entfernt Klammern mit Quellen-Links und sammelt sie; srcs() setzt sie am Ende
-     eines Abschnitts als zugeklappte Zeile „Quellen“ ab, cite() sammelt nur. **fett** und [Text](Quelle) */
+  /* Quellen stehen nicht im Text: md entfernt Klammern mit Quellen-Links und sammelt sie, srcs() meldet sie an das
+     Quellen-Verzeichnis (Seite „Ressourcen“), cite() sammelt nur. **fett** und [Text](Quelle) */
   let SRC = new Map(), REST = new Map();
   const note = (k, t) => { if (U[k] && !SRC.has(k)) SRC.set(k, t); };
   const cite = (...ks) => { ks.forEach(([k, t]) => note(k, t)); return ""; };
   const hold = () => { SRC.forEach((t, k) => REST.set(k, t)); SRC = new Map(); return ""; };
   const srcs = (rest) => {
-    const m = rest ? new Map([...REST, ...SRC]) : SRC, by = new Map();
-    m.forEach((t, k) => { if (!by.has(t)) by.set(t, []); by.get(t).push(k); });
-    /* t ist schon maskiert (aus md) */
-    const a = (k, t) => `<a href="${esc(U[k])}" target="_blank" rel="noopener">${t}</a>`;
-    const out = [...by].map(([t, ks]) => ks.length === 1 ? a(ks[0], t) : `${t} ${ks.map((k, i) => a(k, String(i + 1))).join(", ")}`).join(" · ");
+    const m = rest ? new Map([...REST, ...SRC]) : SRC;
+    addSrc("spey", [...m].map(([k, t]) => [t, U[k]]));
     SRC = new Map(); if (rest) REST = new Map();
-    return out ? `<details class="spy-src"><summary>${esc(T("Quellen", "Sources"))}</summary><p>${out}</p></details>` : "";
+    return "";
   };
   const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
     .replace(/\s*\((?:\[[^\]]+\]\(\w+\)(?:,\s*)?)+\)/g, g => { g.replace(/\[([^\]]+)\]\((\w+)\)/g, (m, t, k) => note(k, t)); return ""; })
@@ -86,6 +83,43 @@
   const p = (de, en) => `<p>${md(T(de, en))}</p>`;
   const list = (tag, items) => `<${tag}>${items.map(([de, en]) => `<li>${md(T(de, en))}</li>`).join("")}</${tag}>`;
   const fig = (id, de, en) => `<figure class="spy-fig"><div data-w="${id}"></div><figcaption>${esc(T(de, en))}</figcaption></figure>`;
+  /* Vorschwung in drei Bildern: A Abschussposition, B Hände vor bei gleichem Rutenwinkel, C erst jetzt schließt sich der Keil */
+  const abcFig = () => {
+    const ink = "var(--cds-text-primary)", q = "var(--cds-text-secondary)", col = "var(--cds-chart-categorical-1)", hl = "var(--cds-chart-categorical-2)";
+    const f = v => v.toFixed(1), P = a => f(a[0]) + " " + f(a[1]), L = 108, gy = 214;
+    const ln = (a, b, w, c = ink, x = "") => `<line x1="${f(a[0])}" y1="${f(a[1])}" x2="${f(b[0])}" y2="${f(b[1])}" stroke="${c}" stroke-width="${w}" stroke-linecap="round"${x}/>`;
+    const pose = (ox, k) => {
+      const top = k === "a" ? [ox + 104, 126] : k === "b" ? [ox + 130, 125] : [ox + 134, 122];
+      const r = (k === "c" ? 28 : -40) * Math.PI / 180, d = [Math.sin(r), -Math.cos(r)];
+      const tip = [top[0] + d[0] * L, top[1] + d[1] * L], bot = [top[0] - d[0] * 34, top[1] - d[1] * 34];
+      const elb = k === "c" ? [top[0] - d[0] * 26, top[1] - d[1] * 26] : [top[0] - 4, top[1] + 24];
+      return {top, tip, bot, elb, d};
+    };
+    const rodPath = (o, bend) => { const m = [(o.bot[0] + o.tip[0]) / 2 - o.d[1] * bend, (o.bot[1] + o.tip[1]) / 2 + o.d[0] * bend]; return `M${P(o.bot)}Q${P(m)} ${P(o.tip)}`; };
+    const arrow = (x1, y, x2) => `<path d="M${x1} ${y}H${x2}m-6 -4l6 4l-6 4" fill="none" stroke="${hl}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const panel = (ox, k) => {
+      const o = pose(ox, k), sh = [ox + 112, 130];
+      let s = `<rect x="${ox}" y="${gy}" width="236" height="18" fill="${col}" fill-opacity="0.14"/>`;
+      if (k !== "a") { const g = pose(ox, k === "b" ? "a" : "b"); s += `<path d="${rodPath(g, 0)}" fill="none" stroke="${q}" stroke-width="2" stroke-dasharray="5 4" stroke-opacity="0.7"/>`; }
+      /* Schnur: hinten der D-Loop, vorne der Anker; bei C rollt die Schlaufe nach vorne ab */
+      s += k === "c"
+        ? `<path d="M${P(o.tip)}Q${ox + 234} ${o.tip[1] - 3} ${ox + 230} ${o.tip[1] + 9}Q${ox + 214} ${o.tip[1] + 17} ${ox + 172} ${o.tip[1] + 20}L${ox + 70} ${o.tip[1] + 30}" fill="none" stroke="${col}" stroke-width="2.5"/>`
+        : `<path d="M${P(o.tip)}C${ox + (k === "b" ? 0 : 4)} ${o.tip[1] + 26} ${ox + 2} ${gy - 12} ${ox + 52} ${gy - 1}L${ox + 176} ${gy - 1}" fill="none" stroke="${col}" stroke-width="2.5"/><circle cx="${ox + 178}" cy="${gy - 1}" r="4" fill="${col}"/>`;
+      s += ln([ox + 109, 186], [ox + 104, gy], 7) + ln([ox + 115, 186], [ox + 120, gy], 7) + `<rect x="${ox + 102}" y="128" width="20" height="60" rx="8" fill="${q}"/>`;
+      s += `<circle cx="${ox + 112}" cy="113" r="10.5" fill="${ink}"/><path d="M${ox + 112} 103H${ox + 130}V109H${ox + 112}Z" fill="${ink}"/>`;
+      s += `<path d="${rodPath(o, k === "b" ? 9 : 0)}" fill="none" stroke="${ink}" stroke-width="3.6" stroke-linecap="round"/>`;
+      s += ln(sh, o.bot, 6) + ln(sh, o.elb, 6) + ln(o.elb, o.top, 6) + `<circle cx="${f(o.top[0])}" cy="${f(o.top[1])}" r="4.5" fill="${ink}"/><circle cx="${f(o.bot[0])}" cy="${f(o.bot[1])}" r="4.5" fill="${ink}"/>`;
+      if (k !== "c") { const u = [o.top[0] - o.d[0] * 24, o.top[1] - o.d[1] * 24], v = [o.top[0] + (o.elb[0] - o.top[0]) * 0.95, o.top[1] + (o.elb[1] - o.top[1]) * 0.95];
+        s += `<path d="M${P(o.top)}L${P(u)}L${P(v)}Z" fill="${hl}" fill-opacity="0.55" stroke="${hl}" stroke-width="1.5" stroke-linejoin="round"/>`; }
+      if (k === "b") s += arrow(ox + 90, 90, ox + 132);
+      if (k === "c") { const g = pose(ox, "b"); s += `<path d="M${f(g.tip[0] + 6)} ${f(g.tip[1] - 8)}A118 118 0 0 1 ${f(o.tip[0] - 12)} ${f(o.tip[1] - 2)}" fill="none" stroke="${hl}" stroke-width="2.2" stroke-linecap="round"/><path d="M${f(o.tip[0] - 20)} ${f(o.tip[1] - 6)}l8 4l-7 5" fill="none" stroke="${hl}" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`; }
+      return s + `<text x="${ox + 6}" y="26" font-size="24" font-weight="700" fill="${ink}">${k.toUpperCase()}</text>`;
+    };
+    const lab = T("Vorschwung in drei Bildern: A Abschussposition, B Hände vor bei gleichem Rutenwinkel, C der Keil schließt sich", "Forward stroke in three frames: A key position, B hands forward at the same rod angle, C the wedge closes");
+    const svg = `<svg viewBox="0 0 732 234" role="img" aria-label="${esc(lab)}" style="width:100%;height:auto;display:block">${panel(0, "a")}${panel(248, "b")}${panel(496, "c")}</svg>`;
+    const cell = (k, de, en) => `<div><b>${k}</b> ${md(T(de, en))}</div>`;
+    return `<figure class="spy-fig spy-abc">${svg}<div class="abc-row">${cell("A", "**Abschussposition:** Rute bei etwa 1 Uhr, obere Hand auf Schulterhöhe und nicht vor der Schulter. Zwischen Unterarm und Griff ein kleiner Keil (orange).", "**Key position:** rod at about 1 o'clock, top hand at shoulder height and not in front of the shoulder. A small wedge (orange) between forearm and butt.")}${cell("B", "**Hände vor, Winkel bleibt:** Beide Hände wandern nach vorne, die Rute kippt dabei nicht. Das lädt die Rute, der D-Loop bleibt hinten.", "**Hands forward, angle stays:** both hands travel forward without tipping the rod. This loads the rod, and the D-loop stays behind.")}${cell("C", "**Jetzt schließt sich der Keil:** Die untere Hand zieht zu dir, die Rute dreht nach vorne und stoppt hoch. Die Schlaufe rollt schmal und parallel zum Wasser ab.", "**Now the wedge closes:** the bottom hand pulls in, the rod turns over and stops high. The loop unrolls narrow and parallel to the water.")}</div><figcaption>${md(T("Häufigster Fehler: Die Rute schon zwischen A und B drehen, also über die untere Hand kippen. Dann schrumpft der D-Loop und die Schlaufe wird weit. ([House of Fly (Video)](hof))", "Most common mistake: turning the rod already between A and B, tipping it over the bottom hand. The D-loop then shrinks and the loop opens up. ([House of Fly (Video)](hof))"))}</figcaption></figure>`;
+  };
   const table = (head, rows) => {
     const hd = head.map(([de, en]) => T(de, en));
     return `<div class="cal-wrap"><table class="cmp stack spy-tbl"><thead><tr>${hd.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${rows.map(r =>
@@ -127,7 +161,7 @@
   <p class="spy-fam">${md(T("Familie: **kurzer Anker (Touch-and-Go)**: Die Fliege tippt nur auf, du wirfst sofort.", "Family: **touch-and-go anchor**: the fly only touches down and you cast at once."))}</p>
   <p class="spy-fly">${md(T("**Am besten für:** **Nymphe** und **Trockenfliege** in freier Drift ([Fly Fisherman](fftrout)). Mit der Einhandrute auch **Streamer** an der Sinkspitze: Der Wurf holt die schwere Fliege an die Oberfläche ([MidCurrent](mcsh)).", "**Best for:** **nymph** and **dry fly** on a dead drift ([Fly Fisherman](fftrout)). With a single-hand rod also a **streamer** on a sink tip: the cast brings the heavy fly to the surface ([MidCurrent](mcsh))."))}</p>
   <p class="spy-fly">${md(T("**Rute und Schnur:** Geht schon mit 9 Fuß Klasse 5 und einer Einhand-Spey-Schnur ([RIO](fblove)), auch mit 10,5 Fuß Klasse 3 und etwas schwererer Schnur ([Fin & Fire](finfire)). Bei Zweihand-Forellenruten schnitten kürzere Modelle mit Scandi-Schnur schlechter ab als längere ([Trident](trident)). Mit kurzen Skagit-Köpfen gelingt er den meisten schlecht ([Manic](manic)).", "**Rod and line:** Works on a 9 ft 5 weight with a single-hand spey line ([RIO](fblove)), and on a 10.5 ft 3 weight with a slightly heavier line ([Fin & Fire](finfire)). Among two-handed trout rods, shorter models did worse with Scandi lines than longer ones ([Trident](trident)). With short Skagit heads it falls apart for most casters ([Manic](manic))."))}</p>
-  ${vid(["Video (Zweihandrute)", "Video (two-handed rod)", "https://www.youtube.com/watch?v=wXkg7u5ECJ8"])}
+  ${vid(["Video (Zweihandrute)", "Video (two-handed rod)", "https://www.youtube.com/watch?v=wXkg7u5ECJ8"], ["im Vergleich mit anderen Spey-Würfen", "compared with other spey casts", "https://www.youtube.com/watch?v=NnTBWbheqA8&t=840s"])}
   ${p("Der eleganteste Richtungswechsel: ein einziger Schwung, kaum Wasserberührung. Für **Wind stromauf**. Technisch anspruchsvoll, weil du auf den Anker nicht warten darfst.",
     "The most elegant change of direction: a single sweep with hardly any water contact. For **wind blowing upstream**. Technically demanding, because you must not wait for the anchor.")}
   ${list("ol", [
@@ -144,7 +178,7 @@
   <p class="spy-fam">${md(T("Familie: **liegender Anker (Sustained)**: Die Schnur liegt auf dem Wasser, du hast Zeit.", "Family: **sustained anchor**: the line lies on the water and you have time."))}</p>
   <p class="spy-fly">${md(T("**Am besten für:** schwere und beschwerte Fliegen wie **Streamer**, Sinkspitzen und Skagit-Köpfe ([Fly Fisherman](fftrout), [Sexyloops](sxsnake90)).", "**Best for:** heavy and weighted flies such as **streamers**, sink tips and Skagit heads ([Fly Fisherman](fftrout), [Sexyloops](sxsnake90))."))}</p>
   <p class="spy-fly">${md(T("**Rute und Schnur:** Eine bestimmte Rutenlänge nennen die Anleitungen nicht. Er passt zu Skagit-Köpfen, Sinkspitzen und beschwerten Fliegen ([Fly Fisherman](fftrout)). Normale Einhand-Überkopfschnüre sind für Würfe mit liegendem Anker nicht ideal ([Deneki](deneki)).", "**Rod and line:** The guides name no particular rod length. It suits Skagit heads, sink tips and weighted flies ([Fly Fisherman](fftrout)). Standard single-hand overhead lines are not ideal for sustained-anchor casts ([Deneki](deneki))."))}</p>
-  ${vid(["Video mit Einhandrute", "Video with a single-hand rod", "https://www.youtube.com/watch?v=T6vZ7p5GlEY"], ["mit Zweihandrute", "with a two-handed rod", "https://www.youtube.com/watch?v=kGzoB1qVDzM"])}
+  ${vid(["Video mit Einhandrute", "Video with a single-hand rod", "https://www.youtube.com/watch?v=T6vZ7p5GlEY"], ["mit Zweihandrute", "with a two-handed rod", "https://www.youtube.com/watch?v=kGzoB1qVDzM"], ["im Vergleich mit anderen Spey-Würfen", "compared with other spey casts", "https://www.youtube.com/watch?v=NnTBWbheqA8&t=840s"])}
   ${p("Der gutmütigste Richtungswechsel: Die Schnur liegt zwischendurch auf dem Wasser, du hast also Zeit. Für **Wind stromab**, auch mit Sinktip oder schweren Nymphen.",
     "The most forgiving change of direction: the line lies on the water in between, so you have time. For **wind blowing downstream**, also with a sink tip or heavy nymphs.")}
   ${list("ol", [
@@ -183,7 +217,7 @@
   <p class="spy-fam">${md(T("Familie: beide mit **liegendem Anker (Sustained)**: Die Schnur liegt auf dem Wasser, du hast Zeit.", "Family: both have a **sustained anchor**: the line lies on the water and you have time."))}</p>
   <p class="spy-fly">${md(T("**Am besten für:** Snap-T: vor allem **Trockenfliege** ([Sexyloops](sxsnapt)), manche werfen damit auch schwere Sinkspitzen mit **Streamer** ([MidCurrent](mcsnapt)). Circle-C: **Streamer**, schwere **Nymphen**-Montagen und Sinkspitzen ([Sexyloops](sxcircle), [Sexyloops](sxsnapt)).", "**Best for:** Snap-T: mainly the **dry fly** ([Sexyloops](sxsnapt)); some also use it for heavy sink tips with a **streamer** ([MidCurrent](mcsnapt)). Circle-C: **streamers**, heavy **nymph** rigs and sink tips ([Sexyloops](sxcircle), [Sexyloops](sxsnapt))."))}</p>
   <p class="spy-fly">${md(T("**Rute und Schnur:** Beide gehen auch mit der Einhand-Forellenrute ([Gink & Gasoline](ggsnapt), [Fin & Fire](finfire)), etwa 9 Fuß Klasse 5 mit Einhand-Spey-Schnur ([RIO](fblove)). Für Würfe mit liegendem Anker sind Skagit-Köpfe am stärksten: am kleinen Bach an 7,5 Fuß Klasse 3 bis 4, für Streamer an 9 Fuß Klasse 5 ([North 40](n40)). Normale Überkopfschnüre sind dafür nicht ideal ([Deneki](deneki)).", "**Rod and line:** Both also work on a single-hand trout rod ([Gink & Gasoline](ggsnapt), [Fin & Fire](finfire)), for example a 9 ft 5 weight with a single-hand spey line ([RIO](fblove)). Skagit heads are strongest for sustained-anchor casts: on small water on a 7.5 ft 3 or 4 weight, for streamers on a 9 ft 5 weight ([North 40](n40)). Standard overhead lines are not ideal for them ([Deneki](deneki))."))}</p>
-  ${vid(["Video: Snap-T", "Video: Snap-T", "https://www.youtube.com/watch?v=u4thaZs2umo"], ["Circle-C", "Circle-C", "https://www.youtube.com/watch?v=dNsSYVAM_KI"])}
+  ${vid(["Video: Snap-T", "Video: Snap-T", "https://www.youtube.com/watch?v=u4thaZs2umo"], ["Circle-C", "Circle-C", "https://www.youtube.com/watch?v=dNsSYVAM_KI"], ["im Vergleich mit anderen Spey-Würfen", "compared with other spey casts", "https://www.youtube.com/watch?v=NnTBWbheqA8&t=840s"])}
   ${p("Die einfachere Alternative zum Single Spey bei **Wind stromauf**: Der Anker liegt fest, das Timing ist unkritisch. Dafür platscht es, an kleinen, klaren Bächen also mit Bedacht.",
     "The easier alternative to the Single Spey with **wind blowing upstream**: the anchor is set firmly and the timing is not critical. On the other hand it splashes, so use it with care on small, clear streams.")}
   ${list("ol", [
@@ -221,6 +255,7 @@
 
   ${h("Grundlagen", "Basics")}
   ${fig("basics", "Grundprinzip · D-Loop, Anker, 180-Grad-Regel", "Basic principle · D-loop, anchor, 180-degree rule")}
+  ${vid(["Video: Snap-T, Single und Double Spey hintereinander, jeweils an der Abschussposition angehalten (etwa 2 Minuten)", "Video: Snap-T, single and double spey in a row, each paused at the key position (about 2 minutes)", "https://www.youtube.com/watch?v=NnTBWbheqA8&t=840s"])}
   ${list("ul", [
     ["**Ein Ablauf für alle Würfe:** Jeder Spey-Wurf hat dieselben Schritte: Schnur in Position bringen, mit dem Schwung den Anker zum Ziel ausrichten und den D-Loop bilden, dann der Vorschwung. Die Würfe unterscheiden sich nur darin, wie sie den Anker zum Ziel ausrichten. Der Vorschwung ist immer der des Rollwurfs, deshalb übst du ihn am besten dort ([FFI](ffish), [Ashland Fly Shop (Video)](ashland), [House of Fly (Video)](hof)).",
       "**One sequence for every cast:** Every Spey cast has the same steps: bring the line into position, use the sweep to point the anchor at the target and form the D-loop, then make the forward stroke. The casts differ only in how they point the anchor at the target. The forward stroke is always the roll cast's, so that is the best place to practise it ([FFI](ffish), [Ashland Fly Shop (Video)](ashland), [House of Fly (Video)](hof))."],
@@ -247,6 +282,8 @@
     ["**Einhand-Vorteil:** Die freie Hand zieht im Vorschwung kurz an der Schnur (Haul). Das bringt spürbar mehr Tempo.",
       "**Single-hand advantage:** Your free hand gives the line a short pull during the forward stroke (haul). That adds noticeable speed."],
     ["**Ufer:** Linkes und rechtes Ufer gelten immer mit Blick stromab.", "**Banks:** Left and right bank always refer to looking downstream."]])}
+  ${abcFig()}
+  ${vid(["Video: A, B und C vorgeführt (etwa 1 Minute)", "Video: A, B and C demonstrated (about 1 minute)", "https://www.youtube.com/watch?v=NnTBWbheqA8&t=1542s"])}
   ${p("**Rute und Schnur:** Für Spey-Würfe mit der Einhandrute eignet sich fast jede Rute ab 9 Fuß, mit einem Schusskopf passend zum Gewicht der Rute ([Fly Fisherman](fftrout)). Je länger die Rute, desto leichter der Wurf, bis sie zu kopflastig wird ([Manic](manic)). Einhand-Skagit-Köpfe gibt es ab 150 Grain für Ruten der Klassen 3 bis 8 ([North 40](n40b)). Zweihand-Forellenruten sind meist 10,5 bis 12 Fuß lang, unter überhängenden Bäumen wird das zum Problem ([MidCurrent](mcspey)). Ihre Klasse entspricht etwa einer Einhandrute mit drei Klassen mehr ([Field & Stream](fstrout)). Skagit-Köpfe sind kurz und tragen ihre Masse vorne: für schwere Fliegen, Sinkspitzen und sperrige Muster. Scandi-Köpfe sind länger und laufen nach vorne fein aus: für leichte Fliegen und eine weiche Präsentation ([Ashland Fly Shop (Video)](ashland2)).",
     "**Rod and line:** Almost any single-hand rod of 9 ft or longer works for spey casts, with a shooting head matched to the rod's weight ([Fly Fisherman](fftrout)). The longer the rod, the easier the cast, until it gets too tip-heavy ([Manic](manic)). Single-hand Skagit heads start at 150 grains, for 3 to 8 weight rods ([North 40](n40b)). Two-handed trout rods are usually 10.5 to 12 ft long, which becomes a problem under overhanging trees ([MidCurrent](mcspey)). Their weight roughly matches a single-hand rod three sizes heavier ([Field & Stream](fstrout)). Skagit heads are short and carry their mass up front: for heavy flies, sink tips and bulky patterns. Scandi heads are longer with a fine front taper: for light flies and a soft presentation ([Ashland Fly Shop (Video)](ashland2)).")}
   ${p("Zum Üben Brille und Kappe tragen und mit einem Wollfaden statt Haken beginnen. ([FFI](ffi), [MidCurrent](mid)) Übe anfangs nur den Rückschwung und schau, wo und wie der Anker landet: gerade, an der richtigen Stelle und ohne zu hüpfen. ([Ashland Fly Shop (Video)](ashland))",
@@ -292,11 +329,12 @@
     [["Schnur klebt hinter dir am Wasser", "The line sticks to the water behind you"], same("Trunking"), ["Spitze am Ende des Sweeps steigen lassen, nicht absenken", "let the tip rise at the end of the sweep, don't lower it"]],
     [["Es schmatzt und spritzt beim Vorschwung, der Wurf verpufft", "It slurps and sprays on the forward stroke, the cast fizzles"], ["zu langer Anker", "Anchor too long"], ["früher starten, kurz bevor der Anker aufsetzt; weniger Schnur auflegen", "start earlier, just before the anchor touches; put less line on the water"]]])}
   ${cite(["ffi", "FFI"], ["ashland", "Ashland Fly Shop (Video)"], ["hof", "House of Fly (Video)"])}
-  ${h("Quellen zu Grundlagen und Tabellen", "Sources for basics and tables")}${srcs(true)}
+  ${srcs(true)}
   </div>`;
   $$("[data-w]", host).forEach(el => A.mount(el, el.dataset.w));
   /* Unter dem Player steht nur die Anleitung zum gewählten Wurf, sonst wird die Seite zu lang */
   const details = $$(".spy-detail", host), showCast = id => details.forEach(d => { d.hidden = !d.dataset.casts.split(" ").includes(id); });
   showCast(SPEY_DATA.geo.pdefault);
   host.addEventListener("spy-cast", e => showCast(e.detail.id));
+  pageMenu(host, () => castHeads(host));
 })();

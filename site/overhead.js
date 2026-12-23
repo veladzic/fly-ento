@@ -72,20 +72,17 @@
     fmssh: "https://blog.fishingmegastore.com/2013/08/a-guide-to-shooting-heads.html"
   };
   /* **fett** und [Text](Quelle) */
-  /* Quellen stehen nicht im Text: md entfernt Klammern mit Quellen-Links und sammelt sie; srcs() setzt sie am Ende
-     eines Abschnitts als zugeklappte Zeile „Quellen“ ab, cite() sammelt nur. **fett** und [Text](Quelle) */
+  /* Quellen stehen nicht im Text: md entfernt Klammern mit Quellen-Links und sammelt sie, srcs() meldet sie an das
+     Quellen-Verzeichnis (Seite „Ressourcen“), cite() sammelt nur. **fett** und [Text](Quelle) */
   let SRC = new Map(), REST = new Map();
   const note = (k, t) => { if (U[k] && !SRC.has(k)) SRC.set(k, t); };
   const cite = (...ks) => { ks.forEach(([k, t]) => note(k, t)); return ""; };
   const hold = () => { SRC.forEach((t, k) => REST.set(k, t)); SRC = new Map(); return ""; };
   const srcs = (rest) => {
-    const m = rest ? new Map([...REST, ...SRC]) : SRC, by = new Map();
-    m.forEach((t, k) => { if (!by.has(t)) by.set(t, []); by.get(t).push(k); });
-    /* t ist schon maskiert (aus md) */
-    const a = (k, t) => `<a href="${esc(U[k])}" target="_blank" rel="noopener">${t}</a>`;
-    const out = [...by].map(([t, ks]) => ks.length === 1 ? a(ks[0], t) : `${t} ${ks.map((k, i) => a(k, String(i + 1))).join(", ")}`).join(" · ");
+    const m = rest ? new Map([...REST, ...SRC]) : SRC;
+    addSrc("overhead", [...m].map(([k, t]) => [t, U[k]]));
     SRC = new Map(); if (rest) REST = new Map();
-    return out ? `<details class="spy-src"><summary>${esc(T("Quellen", "Sources"))}</summary><p>${out}</p></details>` : "";
+    return "";
   };
   const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>")
     .replace(/\s*\((?:\[[^\]]+\]\(\w+\)(?:,\s*)?)+\)/g, g => { g.replace(/\[([^\]]+)\]\((\w+)\)/g, (m, t, k) => note(k, t)); return ""; })
@@ -374,8 +371,8 @@
     [["Parachute Cast{adv}", "Parachute cast{adv}"], ["stromab, Kehrwasser, ganz nahe Fische", "downstream, back eddies, very close fish"], ["nötig", "needed"], ["mit einem Bauch zwischen Spitze und Wasser", "with a belly between the tip and the water"]],
     [["Slack-Leader-Wurf{adv}", "Slack-leader cast{adv}"], ["genau treffen und trotzdem loses Vorfach, langsames Wasser", "accurate yet with a slack leader, slow water"], ["nötig", "needed"], ["gerade, das Vorfach in Wellen", "straight, the leader in waves"]],
     [["Umgedrehte Schlaufe{adv}", "Inverted loop{adv}"], ["unter Büsche und tief hängende Äste", "under bushes and low-hanging branches"], ["flach", "low"], ["kopfüber abgerollt, unter dem Ast", "unrolled upside down, under the branch"]]])}
-  ${p("Quellen in der Anleitung zum jeweiligen Wurf: im Player oben auswählen. **Reihenfolge zum Lernen:** Erst müssen Überkopfwurf und Schnurschießen sicher sitzen, dann kommt der Doppelzug ([Orvis](odh)).",
-    "Sources are in the guide to each cast: select it in the player above. **Learning order:** the overhead cast and shooting line must be consistent first, then comes the double haul ([Orvis](odh)).")}
+  ${p("**Reihenfolge zum Lernen:** Erst müssen Überkopfwurf und Schnurschießen sicher sitzen, dann kommt der Doppelzug ([Orvis](odh)).",
+    "**Learning order:** the overhead cast and shooting line must be consistent first, then comes the double haul ([Orvis](odh)).")}
   ${p("**Bei Wind** ([Fly Fisherman](ffwind), [Sexyloops](sxwind)):", "**In wind** ([Fly Fisherman](ffwind), [Sexyloops](sxwind)):")}
   ${list("ul", [
     ["**Von hinten:** kurzer Rückwurf, vorne mehr Schnur schießen lassen. Schwere Fliegen kommen schnell nach vorne, pass auf deinen Kopf auf.", "**From behind:** short back cast, shoot more line on the forward cast. Heavy flies come forward fast, so watch your head."],
@@ -412,11 +409,12 @@
       ["gerade Bahn, früher stoppen, die Pause abwarten, den Rückwurf höher ansetzen ([Gink & Gasoline](ggstop), [Sexyloops](sxback), [MidCurrent](mcpile))", "straight path, stop earlier, wait out the pause, aim the back cast higher ([Gink & Gasoline](ggstop), [Sexyloops](sxback), [MidCurrent](mcpile))"]]])}
   ${p("„Kriechen“ (Creep) heißt: Die Rute wandert in der Pause schon in Richtung des nächsten Wurfs. Das verkürzt den Schlag ([FFI](ffi), [Sexyloops](sxess)).",
     "“Creep” means the rod already moves toward the next cast during the pause. It shortens the stroke ([FFI](ffi), [Sexyloops](sxess)).")}
-  ${h("Quellen zu Grundlagen und Tabellen", "Sources for basics and tables")}${srcs(true)}
+  ${srcs(true)}
   </div>`;
   $$("[data-w]", host).forEach(el => A.mount(el, el.dataset.w));
   /* Unter dem Player steht nur die Anleitung zum gewählten Wurf, sonst wird die Seite zu lang */
   const details = $$(".spy-detail", host), showCast = id => details.forEach(d => { d.hidden = !d.dataset.casts.split(" ").includes(id); });
   showCast(OVERHEAD_DATA.geo.pdefault);
   host.addEventListener("spy-cast", e => showCast(e.detail.id));
+  pageMenu(host, () => castHeads(host));
 })();

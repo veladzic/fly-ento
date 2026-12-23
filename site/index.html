@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1E5F74">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=106">
+<link rel="stylesheet" href="style.css?v=108">
 </head>
 <body>
 <a class="skip" href="#main" data-en="Skip to content">Zum Inhalt</a>
@@ -29,40 +29,35 @@
 <main id="main">
 <section class="panel-sec" id="tab-home" role="tabpanel">
   <div class="hero" id="start">
-    <p class="eyebrow mono">Fly Fishing Entomology</p>
-    <h1 data-en="What are the trout eating?">Was frisst die Forelle?</h1>
-    <p class="lead" data-en="First check what is active right now, then pick hook, leader and fly.">Erst nachsehen, was gerade aktiv ist, dann Haken, Vorfach und Fliege wählen.</p>
-    <div class="hero-actions">
-      <button class="btn pri big" type="button" data-go="now" data-en="Which fly now? →">Welche Fliege jetzt? →</button>
-      <form class="homesearch" id="homeSearch" role="search">
-        <label class="sr" for="homeQ" data-en="Search">Suche</label>
-        <input id="homeQ" type="search" placeholder="Insekt oder Muster suchen: Baetis, Hopper, Elk Hair Caddis …" data-en-placeholder="Search insect or pattern: Baetis, Hopper, Elk Hair Caddis …" autocomplete="off">
-        <button class="btn" type="submit" data-en="Search">Suchen</button>
-      </form>
-    </div>
+    <h1 data-en="From insect to fly, from cast to fish.">Vom Insekt zur Fliege, vom Wurf zum Fisch.</h1>
+    <p class="lead" data-en="Find fly, leader, knot and cast, or simply search everything.">Fliege, Vorfach, Knoten und Wurf finden, oder einfach alles durchsuchen.</p>
+    <form class="homesearch" id="homeSearch" role="search">
+      <label class="sr" for="homeQ" data-en="Search">Suche</label>
+      <input id="homeQ" type="search" placeholder="Alles durchsuchen: Baetis, Elk Hair Caddis, Rollwurf, Palomar …" data-en-placeholder="Search everything: Baetis, Elk Hair Caddis, roll cast, Palomar …" autocomplete="off">
+      <button class="btn" type="submit" data-en="Search">Suchen</button>
+    </form>
+    <div class="home-recent hidden" id="homeRecent"></div>
   </div>
-  <div class="home-now"><h2><span data-en="Active now in">Jetzt aktiv im</span> <span id="homeMonth"></span></h2>
-    <div class="pillrow" id="homeActive"></div>
-    <p class="hint"><span data-en="Main season in Central Europe.">Hauptzeit in Mitteleuropa.</span> <button class="linkbtn" data-go="now" data-en="Check with weather, water temperature and time of day →">Mit Wetter, Wassertemperatur und Tageszeit auswerten →</button></p></div>
-  <div class="quick" aria-label="Schnellzugriff" data-en-aria-label="Quick access">
-    <button class="qk" type="button" data-go="spot"><b data-en="Where is the fish?">Wo steht der Fisch?</b><span data-en="Water type">Wasserart</span></button>
-    <button class="qk" type="button" data-go="tip"><b data-en="Work out the tippet">Tippet berechnen</b><span data-en="Hook → leader">Haken → Vorfach</span></button>
-    <button class="qk" type="button" data-go="key"><b data-en="Identify a bug">Tier bestimmen</b><span data-en="Step by step">Schritt für Schritt</span></button>
-    <button class="qk" type="button" data-go="rec"><b data-en="Tie a pattern">Muster binden</b><span data-en="Recipes">Rezepte</span></button>
+  <div class="home-now">
+    <div class="hn-head"><h2><span data-en="Active now in">Jetzt aktiv im</span> <span id="homeMonth"></span></h2><button class="btn pri" type="button" data-go="now" data-en="Which fly now? →">Welche Fliege jetzt? →</button></div>
+    <div class="hn-grid" id="homeActive"></div>
+    <div class="hn-pats" id="homePats"></div>
+    <p class="hint"><span data-en="Main season in Central Europe.">Hauptzeit in Mitteleuropa.</span> <button class="linkbtn" type="button" data-go="now" data-en="Check with weather, water temperature and time of day →">Mit Wetter, Wassertemperatur und Tageszeit auswerten →</button></p>
   </div>
-  <h2 class="h2s" data-en="The big three">Die großen Drei</h2>
-  <div class="big3" id="big3"></div>
-  <div class="home-cards" id="homeCards"></div>
-  <ul class="stats" id="stats"></ul>
+  <h2 class="h2s" data-en="At the water">Am Wasser</h2>
+  <div class="tools" id="homeTools"></div>
+  <div class="h2row"><h2 class="h2s" data-en="Look it up in the wiki">Nachschlagen im Wiki</h2><button class="linkbtn" type="button" data-go="whub" data-en="All areas in the crosshair →">Alle Bereiche im Fadenkreuz →</button></div>
+  <div class="areas" id="homeAreas"></div>
 </section>
 
 <section class="panel-sec hidden" id="tab-tech" role="tabpanel"></section>
 <section class="panel-sec hidden" id="tab-read" role="tabpanel"></section>
-<section class="panel-sec hidden" id="tab-spot" role="tabpanel"></section>
 <section class="panel-sec hidden" id="tab-overhead" role="tabpanel"></section>
 <section class="panel-sec hidden" id="tab-spey" role="tabpanel"></section>
 <section class="panel-sec hidden" id="tab-castlex" role="tabpanel"></section>
 <section class="panel-sec hidden" id="tab-tying" role="tabpanel"></section>
+<section class="panel-sec hidden" id="tab-gear" role="tabpanel"></section>
+<section class="panel-sec hidden" id="tab-rod" role="tabpanel"></section>
 <section class="panel-sec hidden" id="tab-probe" role="tabpanel"></section>
 <section class="panel-sec hidden" id="tab-prey" role="tabpanel"></section>
 <section class="panel-sec hidden" id="tab-atlas" role="tabpanel"></section>
@@ -231,7 +226,7 @@
     </div>
     <div class="result"><div class="tiles" id="tcTiles"></div><div id="leaderSvg"></div><div id="tcOut"></div></div>
   </div>
-  <details class="fold"><summary data-en="Table: hook sizes and typical prey">Tabelle: Hakengrößen und typische Beute</summary><div class="cal-wrap"><table class="cmp" id="hookTable"></table></div><p class="hint" data-en-html="Body length of adult mayflies after &lt;a href=&quot;https://www.troutnut.com/taxonomic-key/110/Easy-Anglers-Key-to-Identify-Common-Adult-Mayflies&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Troutnut’s identification key&lt;/a&gt;: 2–7 mm → #20 and smaller, 7–10 mm → #14–18, from 15 mm → #8 and larger. The key gives no step of its own for #10–12; 10–15 mm is derived from it. Examples on the right with the hook size the respective source gives: &lt;a href=&quot;https://www.first-nature.com/insects/index-e.php&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;first-nature.com&lt;/a&gt; (species pages), &lt;a href=&quot;https://www.fishingbreaks.co.uk/pdf/Hatch%20Calendar%202025.pdf&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Fishing Breaks Hatch Calendar 2025&lt;/a&gt;, &lt;a href=&quot;https://www.theessentialfly.com/micro-midge-dry-flies.html&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;The Essential Fly&lt;/a&gt;, &lt;a href=&quot;https://sunrayflyfish.com/blogs/news&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Sunray (David Southall)&lt;/a&gt;, &lt;a href=&quot;https://www.yorkshire-dales-flyfishing.com/dry_flies.htm&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;Yorkshire Dales Flyfishing&lt;/a&gt;, Wikipedia (Muddler Minnow, Dave’s Hopper). Cockchafer, fish fry and stonefly nymph rely only on dealer or forum patterns. The sources partly disagree, Caenis e.g. from #16 to #26. If in doubt, measure the real insect.">Körperlänge erwachsener Eintagsfliegen nach dem <a href="https://www.troutnut.com/taxonomic-key/110/Easy-Anglers-Key-to-Identify-Common-Adult-Mayflies" target="_blank" rel="noopener">Bestimmungsschlüssel von Troutnut</a>: 2–7 mm → #20 und kleiner, 7–10 mm → #14–18, ab 15 mm → #8 und größer. Für #10–12 nennt der Schlüssel keine eigene Stufe, 10–15 mm ist daraus abgeleitet. Beispiele rechts mit der Hakengröße, die die jeweilige Quelle nennt: <a href="https://www.first-nature.com/insects/index-e.php" target="_blank" rel="noopener">first-nature.com</a> (Artseiten), <a href="https://www.fishingbreaks.co.uk/pdf/Hatch%20Calendar%202025.pdf" target="_blank" rel="noopener">Fishing Breaks Hatch Calendar 2025</a>, <a href="https://www.theessentialfly.com/micro-midge-dry-flies.html" target="_blank" rel="noopener">The Essential Fly</a>, <a href="https://sunrayflyfish.com/blogs/news" target="_blank" rel="noopener">Sunray (David Southall)</a>, <a href="https://www.yorkshire-dales-flyfishing.com/dry_flies.htm" target="_blank" rel="noopener">Yorkshire Dales Flyfishing</a>, Wikipedia (Muddler Minnow, Dave’s Hopper). Maikäfer, Fischbrut und Steinfliegenlarve stützen sich nur auf Händler- bzw. Forumsmuster. Die Quellen widersprechen sich teils, Caenis z. B. von #16 bis #26. Im Zweifel das echte Insekt messen.</p></details>
+  <details class="fold"><summary data-en="Table: hook sizes and typical prey">Tabelle: Hakengrößen und typische Beute</summary><div class="cal-wrap"><table class="cmp" id="hookTable"></table></div><p class="hint" data-en="Body length of adult mayflies after an anglers’ identification key: 2–7 mm → #20 and smaller, 7–10 mm → #14–18, from 15 mm → #8 and larger. The key gives no step of its own for #10–12; 10–15 mm is derived from it. The examples on the right carry the hook size the respective source gives. Cockchafer, fish fry and stonefly nymph rely only on dealer or forum patterns. The sources partly disagree, Caenis e.g. from #16 to #26. If in doubt, measure the real insect.">Körperlänge erwachsener Eintagsfliegen nach einem Bestimmungsschlüssel für Angler: 2–7 mm → #20 und kleiner, 7–10 mm → #14–18, ab 15 mm → #8 und größer. Für #10–12 nennt der Schlüssel keine eigene Stufe, 10–15 mm ist daraus abgeleitet. Die Beispiele rechts haben die Hakengröße, die die jeweilige Quelle nennt. Maikäfer, Fischbrut und Steinfliegenlarve stützen sich nur auf Händler- bzw. Forumsmuster. Die Quellen widersprechen sich teils, Caenis z. B. von #16 bis #26. Im Zweifel das echte Insekt messen.</p></details>
   <details class="fold"><summary data-en="Table: tippet sizes (X) after Orvis">Tabelle: Tippet-Stärken (X) nach Orvis</summary><div class="cal-wrap"><table class="cmp" id="xTable"></table></div></details>
 </section>
 
@@ -268,7 +263,7 @@
 </section>
 </main>
 
-<footer class="site-foot"><p class="lang-foot"><span data-en="Language / Sprache:">Sprache / Language:</span> <button type="button" class="linkbtn" data-lang="en">English</button> · <button type="button" class="linkbtn" data-lang="de">Deutsch</button></p><p data-en="Fly Ento – fly fishing entomology. Tight lines!">Fly Ento – Entomologie für Fliegenfischer. Petri Heil!</p><p class="credit" data-en="Photos: Wikimedia Commons, GBIF / iNaturalist, Umpqua · Map: Natural Earth">Fotos: Wikimedia Commons, GBIF / iNaturalist, Umpqua · Karte: Natural Earth</p></footer>
+<footer class="site-foot"><p class="lang-foot"><span data-en="Language / Sprache:">Sprache / Language:</span> <button type="button" class="linkbtn" data-lang="en">English</button> · <button type="button" class="linkbtn" data-lang="de">Deutsch</button></p><p data-en="Fly Lexikon – insects, casts, knots and flies for fly fishers. Tight lines!">Fly Lexikon – Insekten, Würfe, Knoten und Fliegen für Fliegenfischer. Petri Heil!</p></footer>
 
 <!-- Detail-Dialog -->
 <div class="dlg hidden" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlgTitle">
@@ -280,35 +275,39 @@
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Bildansicht" data-en-aria-label="Image view"><img alt=""><p></p></div>
 
-<script src="i18n.js?v=106"></script>
-<script src="data.js?v=106"></script>
-<script src="data_extra.js?v=106"></script>
-<script src="data-en.js?v=106"></script>
-<script src="data_extra-en.js?v=106"></script>
-<script src="subphotos.js?v=106"></script>
-<script src="mapdata.js?v=106"></script>
-<script src="key-art.js?v=106"></script>
-<script src="app.js?v=106"></script>
-<script src="features.js?v=106"></script>
-<script src="deep.js?v=106"></script>
-<script src="wissen.js?v=106"></script>
-<script src="neu.js?v=106"></script>
-<script src="wiki-data.js?v=106"></script>
-<script src="wiki.js?v=106"></script>
-<script src="knots-data.js?v=106"></script>
-<script src="knot-art.js?v=106"></script>
-<script src="knots.js?v=106"></script>
-<script src="cast-anim.js?v=106"></script>
-<script src="overhead-data.js?v=106"></script>
-<script src="overhead.js?v=106"></script>
-<script src="spey-data.js?v=106"></script>
-<script src="spey.js?v=106"></script>
-<script src="castlex.js?v=106"></script>
-<script src="tying-data.js?v=106"></script>
-<script src="tying.js?v=106"></script>
-<script src="builder-data.js?v=106"></script>
-<script src="builder-data-en.js?v=106"></script>
-<script src="builder2d.js?v=106"></script>
-<script src="builder.js?v=106"></script>
+<script src="i18n.js?v=108"></script>
+<script src="data.js?v=108"></script>
+<script src="data_extra.js?v=108"></script>
+<script src="data-en.js?v=108"></script>
+<script src="data_extra-en.js?v=108"></script>
+<script src="subphotos.js?v=108"></script>
+<script src="mapdata.js?v=108"></script>
+<script src="key-art.js?v=108"></script>
+<script src="app.js?v=108"></script>
+<script src="features.js?v=108"></script>
+<script src="deep.js?v=108"></script>
+<script src="wissen.js?v=108"></script>
+<script src="neu.js?v=108"></script>
+<script src="wiki-data.js?v=108"></script>
+<script src="wiki.js?v=108"></script>
+<script src="knots-data.js?v=108"></script>
+<script src="knot-art.js?v=108"></script>
+<script src="knots.js?v=108"></script>
+<script src="cast-anim.js?v=108"></script>
+<script src="overhead-data.js?v=108"></script>
+<script src="overhead.js?v=108"></script>
+<script src="spey-data.js?v=108"></script>
+<script src="spey.js?v=108"></script>
+<script src="castlex.js?v=108"></script>
+<script src="tying-data.js?v=108"></script>
+<script src="tying-art.js?v=108"></script>
+<script src="tying.js?v=108"></script>
+<script src="rod.js?v=108"></script>
+<script src="gear.js?v=108"></script>
+<script src="builder-data.js?v=108"></script>
+<script src="builder-data-en.js?v=108"></script>
+<script src="builder2d.js?v=108"></script>
+<script src="builder.js?v=108"></script>
+<script src="search.js?v=108"></script>
 </body>
 </html>

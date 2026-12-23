@@ -231,7 +231,7 @@ const DATA = [
     { id:"midge_pupa", de:"Zuckmückenpuppe", en:"Buzzer · Midge Pupa", lat:"Chironomidae", hook:[10,20],
       info:"Steigt langsam zur Oberfläche auf – die wichtigste Phase für den Angler. Typische Farben: schwarz, olive, rot, rötlich-braun, mit hellen Atemhörnchen.",
       tip:"Buzzer-Rigs mit 3 Puppen am Vorfach, langsam einziehen oder hängend unter einer Pose. Dichte Dämmerungsschwärme verraten den Schlupf.",
-      flies:["Buzzer","Zebra Midge","Shipman’s Buzzer"], img:"ins_chiropupa.jpg", fly:"fly_puppe.jpg", flyName:"Zebra Midge Tungsten",
+      flies:["Buzzer","Zebra Midge","Shipman’s Buzzer"], img:"ins_midgepupa.jpg", fly:"fly_puppe.jpg", flyName:"Zebra Midge Tungsten",
       season:S("1:1,2:2,3-5:3,6-8:2,9-11:3,12:2"), day:"je nach Art, oft Abend und früher Morgen", water:"beides",
       geo:R("NA3 MA3 SA3 EU3 NAS3 ME3 AF3 AS3 OC3"), geoNote:"Weltweit." },
     { id:"midge_adult", de:"Zuckmücken: Adulte & Emerger", en:"Adult Midge", lat:"Chironomidae", hook:[18,26],

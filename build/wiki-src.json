@@ -2298,8 +2298,8 @@
          "en": "Principle"
         },
         "text": {
-         "de": "Je höher die X-Zahl, desto dünner: 0X = 0,011″ (0,28 mm), je X 0,001″ dünner. Faustregel nach Orvis: Hakengröße ÷ 3 = X (#16 → 5X, #12 → 4X); der Vorfach-Rechner nutzt diese Regel. Andere rechnen ÷ 4 (#16 → 4X) und fischen damit etwas dicker.",
-         "en": "The higher the X number, the thinner: 0X = 0.011″ (0.28 mm), each X 0.001″ thinner. Rule of thumb from Orvis: hook size ÷ 3 = X (#16 → 5X, #12 → 4X); the leader calculator uses this rule. Others use ÷ 4 (#16 → 4X) and so fish slightly heavier tippet."
+         "de": "Je höher die X-Zahl, desto dünner: 0X = 0,011″ (0,28 mm), je X 0,001″ dünner. Gängige Faustregel: Hakengröße ÷ 3 = X (#16 → 5X, #12 → 4X); der Vorfach-Rechner nutzt diese Regel. Andere rechnen ÷ 4 (#16 → 4X) und fischen damit etwas dicker.",
+         "en": "The higher the X number, the thinner: 0X = 0.011″ (0.28 mm), each X 0.001″ thinner. Common rule of thumb: hook size ÷ 3 = X (#16 → 5X, #12 → 4X); the leader calculator uses this rule. Others use ÷ 4 (#16 → 4X) and so fish slightly heavier tippet."
         }
        },
        {
@@ -2308,8 +2308,8 @@
          "en": "0X–3X"
         },
         "text": {
-         "de": "Grob (0,28–0,20 mm, 15,5–8,5 lb laut Orvis). Für große Streamer, Lachs, Pike. Widerstandsfähig, aber sichtbar.",
-         "en": "Coarse (0.28–0.20 mm, 15.5–8.5 lb per Orvis). For large streamers, salmon, pike. Tough but visible."
+         "de": "Grob (0,28–0,20 mm, 15,5–8,5 lb). Für große Streamer, Lachs, Pike. Widerstandsfähig, aber sichtbar.",
+         "en": "Coarse (0.28–0.20 mm, 15.5–8.5 lb). For large streamers, salmon, pike. Tough but visible."
         }
        },
        {
@@ -2318,8 +2318,8 @@
          "en": "4X–5X"
         },
         "text": {
-         "de": "Universal (0,18–0,15 mm, 6–4,75 lb laut Orvis). Standard für Nymphen und Trockenfliegen in mittleren Größen #12–18.",
-         "en": "Universal (0.18–0.15 mm, 6–4.75 lb per Orvis). Standard for nymphs and dry flies in medium sizes #12–18."
+         "de": "Universal (0,18–0,15 mm, 6–4,75 lb). Standard für Nymphen und Trockenfliegen in mittleren Größen #12–18.",
+         "en": "Universal (0.18–0.15 mm, 6–4.75 lb). Standard for nymphs and dry flies in medium sizes #12–18."
         }
        },
        {
@@ -2328,8 +2328,8 @@
          "en": "6X–7X"
         },
         "text": {
-         "de": "Fein (0,13–0,10 mm, 3,5–2,5 lb laut Orvis). Für Midges, Trico, selektive Fische in klarem Wasser. Vorsicht bei Drill!",
-         "en": "Fine (0.13–0.10 mm, 3.5–2.5 lb per Orvis). For midges, Trico, selective fish in clear water. Careful when playing fish!"
+         "de": "Fein (0,13–0,10 mm, 3,5–2,5 lb). Für Midges, Trico, selektive Fische in klarem Wasser. Vorsicht bei Drill!",
+         "en": "Fine (0.13–0.10 mm, 3.5–2.5 lb). For midges, Trico, selective fish in clear water. Careful when playing fish!"
         }
        }
       ]
@@ -2384,8 +2384,8 @@
          "en": "60-20-20 rule"
         },
         "text": {
-         "de": "Nach Charles Ritz: 60 % Basis, 20 % Mittelteil, der schnell dünner wird, 20 % Tippet (Fly Fisherman, 2016). Das sind nur Anteile, keine fertige Formel. Beim Blutknoten sollen zwei Stücke nicht mehr als 0,002″ (0,05 mm) auseinanderliegen (Orvis); bei größeren Sprüngen den Chirurgenknoten nehmen, er verbindet auch sehr unterschiedliche Durchmesser. Fertige Formeln mit höchstens vier Knoten stehen im Vorfach-Rechner.",
-         "en": "After Charles Ritz: 60% butt, 20% middle section that tapers quickly, 20% tippet (Fly Fisherman, 2016). These are only proportions, not a ready-made formula. With a blood knot, two pieces should differ by no more than 0.002″ (0.05 mm) (Orvis); for bigger jumps use the surgeon's knot, which also joins very different diameters. Ready-made formulas with at most four knots are in the leader calculator."
+         "de": "Klassische Aufteilung: 60 % Basis, 20 % Mittelteil, der schnell dünner wird, 20 % Tippet. Das sind nur Anteile, keine fertige Formel. Beim Blutknoten sollen zwei Stücke nicht mehr als 0,002″ (0,05 mm) auseinanderliegen; bei größeren Sprüngen den Chirurgenknoten nehmen, er verbindet auch sehr unterschiedliche Durchmesser. Fertige Formeln mit höchstens vier Knoten stehen im Vorfach-Rechner.",
+         "en": "Classic split: 60% butt, 20% middle section that tapers quickly, 20% tippet. These are only proportions, not a ready-made formula. With a blood knot, two pieces should differ by no more than 0.002″ (0.05 mm); for bigger jumps use the surgeon's knot, which also joins very different diameters. Ready-made formulas with at most four knots are in the leader calculator."
         }
        },
        {
@@ -2556,8 +2556,8 @@
          "en": "Contact nymphing"
         },
         "text": {
-         "de": "Vorfach möglichst gerade von der Rutenspitze zur Fliege, keine Fliegenschnur auf dem Wasser. Durchhang ist Schlaffschnur und kostet Bisserkennung (George Daniel). Bei leichten Rigs mit dünnem Vorfach sieht man die Bisse meist am Sighter, statt sie zu fühlen.",
-         "en": "Leader as straight as possible from rod tip to fly, no fly line on the water. Sag is slack line and costs strike detection (George Daniel). With light rigs and a thin leader you usually see takes on the sighter rather than feel them."
+         "de": "Vorfach möglichst gerade von der Rutenspitze zur Fliege, keine Fliegenschnur auf dem Wasser. Durchhang ist Schlaffschnur und kostet Bisserkennung. Bei leichten Rigs mit dünnem Vorfach sieht man die Bisse meist am Sighter, statt sie zu fühlen.",
+         "en": "Leader as straight as possible from rod tip to fly, no fly line on the water. Sag is slack line and costs strike detection. With light rigs and a thin leader you usually see takes on the sighter rather than feel them."
         }
        },
        {
@@ -2594,8 +2594,8 @@
          "en": "Jig nymph"
         },
         "text": {
-         "de": "Jig-Haken mit nach oben abgewinkeltem Öhr, je nach Modell 60° bis 90° (Fly Fisherman, 2025). Mit Tungstenperle läuft die Fliege meist mit der Spitze nach oben und hängt dadurch seltener am Grund; hängerfrei ist sie aber nicht (Firehole). Kam aus dem internationalen Wettkampffischen und ist heute weit verbreitet.",
-         "en": "Jig hook with an upturned eye, 60° to 90° depending on the model (Fly Fisherman, 2025). With a tungsten bead the fly usually rides point up and so snags the bottom less often; it is not snag-free, though (Firehole). It came from international competition fishing and is now widespread."
+         "de": "Jig-Haken mit nach oben abgewinkeltem Öhr, je nach Modell 60° bis 90°. Mit Tungstenperle läuft die Fliege meist mit der Spitze nach oben und hängt dadurch seltener am Grund; hängerfrei ist sie aber nicht. Kam aus dem internationalen Wettkampffischen und ist heute weit verbreitet.",
+         "en": "Jig hook with an upturned eye, 60° to 90° depending on the model. With a tungsten bead the fly usually rides point up and so snags the bottom less often; it is not snag-free, though. It came from international competition fishing and is now widespread."
         }
        },
        {
@@ -2604,8 +2604,8 @@
          "en": "Perdigon"
         },
         "text": {
-         "de": "Sehr schlanke, glatte Nymphe mit dünnem UV-Harz-Überzug, meist mit Tungstenperle; sinkt dadurch schnell. Stark, wo Forellen in schnellem Wasser kleine Fliegen nehmen. Entwickelt vom spanischen Wettkampfteam, populär gemacht von den Franzosen; die ersten wurden auf normale Wettkampfhaken gebunden (Fly Fisherman, 2023). „Perdigón“ heißt spanisch Schrotkugel.",
-         "en": "Very slim, smooth nymph with a thin coat of UV resin, usually with a tungsten bead; so it sinks fast. Strong where trout take small flies in fast water. Developed by the Spanish competition team, made popular by the French; the first ones were tied on regular competition hooks (Fly Fisherman, 2023). “Perdigón” is Spanish for a shot pellet."
+         "de": "Sehr schlanke, glatte Nymphe mit dünnem UV-Harz-Überzug, meist mit Tungstenperle; sinkt dadurch schnell. Stark, wo Forellen in schnellem Wasser kleine Fliegen nehmen. Entwickelt vom spanischen Wettkampfteam, populär gemacht von den Franzosen; die ersten wurden auf normale Wettkampfhaken gebunden. „Perdigón“ heißt spanisch Schrotkugel.",
+         "en": "Very slim, smooth nymph with a thin coat of UV resin, usually with a tungsten bead; so it sinks fast. Strong where trout take small flies in fast water. Developed by the Spanish competition team, made popular by the French; the first ones were tied on regular competition hooks. “Perdigón” is Spanish for a shot pellet."
         }
        },
        {
@@ -2614,8 +2614,8 @@
          "en": "Tungsten bead"
         },
         "text": {
-         "de": "Reines Wolfram hat 19,25 g/cm³, fast so viel wie Gold. Bindeperlen sind aber Wolfram-Schwermetall mit etwas Nickel und Eisen, damit sie nicht spröde sind: je nach Sorte 17–18,5 g/cm³ (Firehole, 2026). Messing hat etwa 8,4 g/cm³, eine gleich große Tungstenperle wiegt also gut das Doppelte. Wie viel schneller die Fliege sinkt, hängt von Perle, Fliege und Tippet ab; Händlertests reichen von etwa 1,2× bis über 3×.",
-         "en": "Pure tungsten has 19.25 g/cm³, almost as much as gold. Tying beads, however, are tungsten heavy alloy with some nickel and iron so they are not brittle: 17–18.5 g/cm³ depending on the grade (Firehole, 2026). Brass has about 8.4 g/cm³, so a tungsten bead of the same size weighs a bit more than twice as much. How much faster the fly sinks depends on bead, fly and tippet; dealer tests range from about 1.2× to over 3×."
+         "de": "Reines Wolfram hat 19,25 g/cm³, fast so viel wie Gold. Bindeperlen sind aber Wolfram-Schwermetall mit etwas Nickel und Eisen, damit sie nicht spröde sind: je nach Sorte 17–18,5 g/cm³. Messing hat etwa 8,4 g/cm³, eine gleich große Tungstenperle wiegt also gut das Doppelte. Wie viel schneller die Fliege sinkt, hängt von Perle, Fliege und Tippet ab; Händlertests reichen von etwa 1,2× bis über 3×.",
+         "en": "Pure tungsten has 19.25 g/cm³, almost as much as gold. Tying beads, however, are tungsten heavy alloy with some nickel and iron so they are not brittle: 17–18.5 g/cm³ depending on the grade. Brass has about 8.4 g/cm³, so a tungsten bead of the same size weighs a bit more than twice as much. How much faster the fly sinks depends on bead, fly and tippet; dealer tests range from about 1.2× to over 3×."
         }
        }
       ]
@@ -2632,8 +2632,8 @@
          "en": "Czech nymphing"
         },
         "text": {
-         "de": "Fischen auf kurze Distanz, kaum mehr als eine Rutenlänge, fast unter der Rutenspitze; 2–3 unterschiedlich schwere Nymphen, Vorfach höchstens rutenlang. Die Methode stammt aus Polen: Tschechische Wettkampfangler lernten sie 1984 bei einem internationalen Wettkampf dort kennen und entwickelten sie weiter (Global FlyFisher). Slavoj Svoboda wurde 1986 Einzelweltmeister.",
-         "en": "Fishing at short range, hardly more than a rod length, almost under the rod tip; 2–3 nymphs of different weights, leader at most one rod length. The method comes from Poland: Czech competition anglers got to know it there at an international competition in 1984 and developed it further (Global FlyFisher). Slavoj Svoboda became individual world champion in 1986."
+         "de": "Fischen auf kurze Distanz, kaum mehr als eine Rutenlänge, fast unter der Rutenspitze; 2–3 unterschiedlich schwere Nymphen, Vorfach höchstens rutenlang. Die Methode stammt aus Polen: Tschechische Wettkampfangler lernten sie 1984 bei einem internationalen Wettkampf dort kennen und entwickelten sie weiter. 1986 gewann ein tschechischer Angler die Einzel-Weltmeisterschaft.",
+         "en": "Fishing at short range, hardly more than a rod length, almost under the rod tip; 2–3 nymphs of different weights, leader at most one rod length. The method comes from Poland: Czech competition anglers got to know it there at an international competition in 1984 and developed it further. In 1986 a Czech angler won the individual world championship."
         }
        },
        {
@@ -2642,8 +2642,8 @@
          "en": "French nymphing"
         },
         "text": {
-         "de": "Sehr lange, dünne Vorfächer (je nach Quelle etwa 5,5–9 m) mit kleineren, leichten Nymphen, für klares, eher flaches Wasser und scheue Fische auf Distanz. Im FIPS-Wettkampf ist das Vorfach seit 2012 auf 2 × Rutenlänge begrenzt. Das lange Vorfach wird Piam (Jura, Mitte der 1980er) zugeschrieben.",
-         "en": "Very long, thin leaders (about 5.5–9 m depending on the source) with smaller, light nymphs, for clear, rather shallow water and wary fish at distance. In FIPS competition the leader has been limited to 2 × rod length since 2012. The long leader is attributed to Piam (Jura, mid-1980s)."
+         "de": "Sehr lange, dünne Vorfächer (je nach Quelle etwa 5,5–9 m) mit kleineren, leichten Nymphen, für klares, eher flaches Wasser und scheue Fische auf Distanz. Im FIPS-Wettkampf ist das Vorfach seit 2012 auf 2 × Rutenlänge begrenzt. Das lange Vorfach wird einem Angler aus dem Jura zugeschrieben, Mitte der 1980er.",
+         "en": "Very long, thin leaders (about 5.5–9 m depending on the source) with smaller, light nymphs, for clear, rather shallow water and wary fish at distance. In FIPS competition the leader has been limited to 2 × rod length since 2012. The long leader is attributed to an angler from the Jura, mid-1980s."
         }
        },
        {
@@ -2662,8 +2662,8 @@
          "en": "Jigging"
         },
         "text": {
-         "de": "Fliege mit dem Unterarm anheben und kontrolliert absinken lassen; Bisse kommen oft beim Absinken, vor allem in tieferem, langsamerem Wasser (George Daniel, Fly Fisherman 2024).",
-         "en": "Lift the fly with your forearm and let it sink under control; takes often come on the drop, especially in deeper, slower water (George Daniel, Fly Fisherman 2024)."
+         "de": "Fliege mit dem Unterarm anheben und kontrolliert absinken lassen; Bisse kommen oft beim Absinken, vor allem in tieferem, langsamerem Wasser.",
+         "en": "Lift the fly with your forearm and let it sink under control; takes often come on the drop, especially in deeper, slower water."
         }
        }
       ]
