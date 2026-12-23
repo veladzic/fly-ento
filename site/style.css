@@ -910,6 +910,12 @@ details.gl>p{margin:0;padding:0 14px 14px;color:var(--soft);line-height:1.5}
 .knot summary::-webkit-details-marker{display:none}
 .knot summary::after{content:"+";position:absolute;right:16px;top:14px;font:600 20px/1 'IBM Plex Mono',monospace;color:var(--muted)}
 .knot[open] summary::after{content:"\2212"}
+/* Ansicht von außen: fertiger Knoten als Band oben auf der Karte, offen ausgeblendet (dann zeigt die große Zeichnung alle Schritte) */
+.kthumb{display:block;height:86px;margin:0 -24px 10px 0;padding:4px 10px;border-radius:10px;background:var(--water-tint)}
+.kthumb svg{display:block;width:100%;height:100%}
+.knot.has-kt summary::after{top:114px}
+.knot[open] .kthumb{display:none}
+.knot.has-kt[open] summary::after{top:14px}
 .knot summary h3{margin:0 0 2px;font-size:19px}
 .knot summary .mono{font-size:12.5px;color:var(--muted)}
 .knot summary p{margin:6px 0 0;font-size:14px;color:var(--soft)}
