@@ -1,4 +1,4 @@
-# Fly Ento – Fly Fishing Entomology / Entomologie für Fliegenfischer
+# Fly Lexikon – The fly fishing reference / Nachschlagewerk für Fliegenfischer
 
 Interaktive Website: Organigramm der Insekten und Beutetiere, Weltkarte der Verbreitung,
 Schlupfkalender, Lebenszyklen, Bestimmungshilfe, Vorfach-Rechner, Binderezepte, Wiki und Fliegen-Baukasten.

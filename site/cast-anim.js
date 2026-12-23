@@ -167,6 +167,7 @@ const CASTKIT = (function () {
     if (W.vis) { if (!W.ready) { W.ready = true; W.init(); } kick(); }
   }), {rootMargin: "80px"});
 
+  const badge = () => `<span class="spy-badge">${esc(T("Fortgeschritten", "Advanced"))}</span>`;
   const btn = (label, act, extra = "") => `<button type="button" class="spy-btn" data-act="${act}"${extra}>${esc(label)}</button>`;
   const playBtn = () => btn(T("Pause", "Pause"), "play", ` data-pri="1"`);
   const speedBtns = () => [[0.25, T("Superzeitlupe", "Super slow-mo")], [0.5, T("Zeitlupe", "Slow-mo")], [1, T("Normal", "Normal")]]
@@ -212,7 +213,7 @@ const CASTKIT = (function () {
       else { const t = c.d + hold; K = prep(c.ks.concat([loopD(c.d, c.fx, c.fy)], hold ? [loopD(t, c.fx, c.fy)] : [], fwd(t, c.fx, c.fy)), G); f = t + 0.4; }
       const e = K[K.length - 1][0];
       const o = {id, name: c.name, s, vs: c.vs, a: c.a, d: c.d, f, e: c.e ?? (s && !c.k ? e : Infinity), k: K, st: c.st, src: c,
-        cx: c.cx ?? (s < 0 ? -1.9 : s > 0 ? 2.3 : 0.6), hl: c.hl, tr: c.tr, lab: c.lab, deep: c.deep, tree: c.tree, branch: c.branch, target: c.target || G.target, tv: c.tv};
+        cx: c.cx ?? (s < 0 ? -1.9 : s > 0 ? 2.3 : 0.6), hl: c.hl, tr: c.tr, lab: c.lab, deep: c.deep, tree: c.tree, rock: c.rock, branch: c.branch, target: c.target || G.target, tv: c.tv};
       if (s && !c.k) {
         const rest = K[0].slice(1);
         o.k = K.concat(prep([[e + 1.1, s * 35, 8, s * 2.3, 3.6, 0.4, s * 3, 4.5, 0, s * 3.5, 5.5, 0, s * 3.8, 6.4, 0, s * 3.9, 7.3, 0],
@@ -269,6 +270,12 @@ const CASTKIT = (function () {
             `<g fill="${C.good}" opacity="0.35">${[[0, -0.3, 0.75], [-0.42, 0.12, 0.68], [0.42, 0.12, 0.68], [0, 0.3, 0.7]].map(([dx, dy, f]) => `<circle cx="${f1(p[0] + dx * r)}" cy="${f1(cy + dy * r)}" r="${f1(f * r)}"/>`).join("")}</g>`;
         } else s += `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(r)}" fill="${C.good}" opacity="0.35"/><circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(0.22 * k)}" fill="${trunk}" fill-opacity="0.7"/>`;
       }
+      /* Stein im Wasser (rock = [x, y, Radius]), in allen Ansichten */
+      if (c.rock && !sb) {
+        const [rx0, ry0, rr] = c.rock, p = P([rx0, ry0, 0]), rx = se ? rr * S.k : Math.abs(P([rx0 + rr, ry0, 0])[0] - p[0]), ry = ob ? rx : Math.abs(p[1] - P([rx0, ry0, 0.3])[1]);
+        s += ob ? `<ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="${f1(rx)}" ry="${f1(ry * 0.8)}" fill="${C.quiet}" fill-opacity="0.55"/>`
+          : `<path d="M${f1(p[0] - rx)} ${f1(p[1])}A${f1(rx)} ${f1(ry)} 0 0 1 ${f1(p[0] + rx)} ${f1(p[1])}Z" fill="${C.quiet}" fill-opacity="0.55"/>`;
+      }
       if (c.branch && se) {
         const [y0, y1, z] = c.branch, a = P([0, y1 + 1.5, z + 2.6]), b = P([0, y0, z]);
         s += path(`M${f1(a[0])} ${f1(a[1])}Q${f1(a[0] - 12)} ${f1(b[1])} ${f1(b[0])} ${f1(b[1])}`, C.quiet, 5 * m, ` stroke-opacity="0.6"`);
@@ -316,6 +323,7 @@ const CASTKIT = (function () {
       const an = t >= 0.55 && t <= 2, back = t > 0.45 && t < 1.7, d2 = Q[2], fs = 13;
       let s = `<rect y="250" width="226" height="50" fill="${C.grid}"/><rect x="226" y="250" width="486" height="50" fill="${C.col}" fill-opacity="0.14"/>` + wave(226, 251, 50, 9.92, 1.8, 0.7, w, 1.5) + frame(712, 300, 8);
       s += `<ellipse cx="627" cy="250" rx="13" ry="5" fill="none" stroke="${C.ink}" stroke-width="1.5"/>`;
+      s += `<rect x="250" y="247" width="${f1(1.5 * 2.7 * 46)}" height="6" rx="3" fill="${C.good}" fill-opacity="0.35"/>`;
       s += path(trail(K, 0.6, Math.max(0.6, Math.min(t, 2)), P, 40), C.tipc, 2.5, ` stroke-dasharray="7 4"`);
       if (an) s += path(poly(Q.slice(4)), C.good, 13, ` stroke-opacity="0.4"`);
       s += path(smooth(Q), C.col, 3) + `<circle cx="${f1(fly[0])}" cy="${f1(fly[1])}" r="5" fill="${C.col}"/>`;
@@ -323,7 +331,7 @@ const CASTKIT = (function () {
         `<circle cx="250" cy="170" r="10" fill="${C.ink}"/><path d="M250 160H268V166H250Z" fill="${C.ink}"/>`;
       s += word(250, 272, N.du, "middle", fs, 1) + word(627, 272, N.ziel, "middle", fs);
       if (an) s += word((Q[4][0] + fly[0]) / 2 + 14, 272, N.anker, "middle", fs, 1);
-      if (back) s += word(d2[0] + 14, d2[1], N.dl, "start", fs, 1) + word(tp[0] - 8, tp[1] - 10, T("hinten: 1 bis 2 Uhr", "back: 1 to 2 o'clock"), "end", fs);
+      if (back) s += word(d2[0] + 14, d2[1], N.dl, "start", fs, 1) + word(tp[0] - 8, tp[1] - 10, T("hinten: etwa 1 Uhr", "back: about 1 o'clock"), "end", fs);
       if (t > 1.9 && t < 2.7) s += word(tp[0] + 12, tp[1] - 34, T("Stopp: 10 bis 11 Uhr", "stop: 10 to 11 o'clock"), "start", fs);
       return svg(712, 300, T("Von der Seite: D-Loop hinten, Anker vorne", "From the side: D-loop behind, anchor in front"), s);
     }
@@ -334,6 +342,10 @@ const CASTKIT = (function () {
       let s = `<rect width="360" height="236" fill="${C.tint}"/><rect width="360" height="236" fill="${C.col}" fill-opacity="0.08"/><rect y="236" width="360" height="94" fill="${C.grid}"/>`;
       for (let i = 0; i < 26; i++) { const x = ((i * 0.7548) % 1) * 370 - 10, y = 8 + ((i * 0.618) % 1) * 218; s += path(`M${f1(x)} ${f1(y)}q10 ${f1(2.6 * Math.sin(w * 3 + i))} 20 0`, C.col, 1.25, ` stroke-opacity="0.38"`); }
       s += frame(360, 330) + `<circle cx="171" cy="20" r="10" fill="none" stroke="${C.ink}" stroke-width="1.5"/>`;
+      /* Anker-Box: auf der Wurfseite, 0,5 bis 1,5 Rutenlängen neben der Linie zum Ziel, von deiner Querlinie bis 1,5 Rutenlängen nach vorne */
+      { const RL = 2.7, [x1, y1] = P([0.5 * RL, 1.5 * RL]), [x2] = P([1.5 * RL, 0]), y2 = 236;
+        s += `<rect x="${f1(x1)}" y="${f1(y1)}" width="${f1(x2 - x1)}" height="${f1(y2 - y1)}" rx="4" fill="${C.good}" fill-opacity="0.1" stroke="${C.good}" stroke-width="1.5" stroke-dasharray="6 4"/>` +
+          word((x1 + x2) / 2, y1 + 16, T("Anker-Box", "Anchor box"), "middle", 12); }
       if (an) s += path(poly(Q.slice(b.ab)), ok ? C.good : C.bad, 11, ` stroke-opacity="0.35" stroke-linejoin="round"`);
       s += path(an ? poly(Q.slice(2)) : smooth(Q), C.col, 2.5, ` stroke-linejoin="round"`);
       if (an) s += path(smooth(Q.slice(0, 3)), C.col, 2.5);
@@ -371,7 +383,13 @@ const CASTKIT = (function () {
     /* Player und Wurf-Animationen: Wurf wählen, Ansicht, Phasen, Regler */
     function castWidget(el, ids, player) {
       const list = ids.map(id => cast(id)), many = list.length > 1, pv = G.pviews;
-      const html = (many ? `<div class="spy-row">${list.map((c, j) => btn(c.name, "cast", ` data-i="${j}" aria-pressed="false"`)).join("")}</div>` : "") +
+      /* adv = fortgeschrittener Wurf: eigene Reihe mit Badge */
+      const cb = adv => list.map((c, j) => !!c.src.adv === adv ? btn(c.name, "cast", ` data-i="${j}" aria-pressed="false"`) : "").join("");
+      /* Am Handy statt der Knopfreihen ein Auswahlmenü (CSS blendet um), fortgeschrittene Würfe in eigener Gruppe */
+      const hasAdv = list.some(c => c.src.adv), opts = adv => list.map((c, j) => !!c.src.adv === adv ? `<option value="${j}">${esc(c.name)}</option>` : "").join("");
+      const pick = `<label class="spy-pick"><span class="spy-pick-l">${esc(T("Wurf", "Cast"))}</span><select data-pick>${hasAdv
+        ? `<optgroup label="${esc(T("Grundwürfe", "Basic casts"))}">${opts(false)}</optgroup><optgroup label="${esc(T("Fortgeschritten", "Advanced"))}">${opts(true)}</optgroup>` : opts(false)}</select>${hasAdv ? badge() : ""}</label>`;
+      const html = (many ? pick + `<div class="spy-row spy-casts">${cb(false)}</div>` + (hasAdv ? `<div class="spy-row spy-casts spy-adv">${badge()}${cb(true)}</div>` : "") : "") +
         `<div class="spy-row spy-banks" hidden></div><div class="spy-step"><b></b> <span></span></div>
         <div class="spy-cols"><div class="spy-col"><div class="spy-row spy-views"></div><div class="spy-scene" data-s="a"></div></div>
         <div class="spy-col"><div class="spy-lbl">${esc(VIEW.oben)}</div><div class="spy-scene" data-s="b"></div></div></div>` +
@@ -389,6 +407,9 @@ const CASTKIT = (function () {
         const c = cur(); W.dur = c.dur; rng.max = c.dur;
         if (player) el.dispatchEvent(new CustomEvent("spy-cast", {bubbles: true, detail: {id: ids[W.n]}}));
         R.querySelectorAll('[data-act="cast"]').forEach(b => b.setAttribute("aria-pressed", +b.dataset.i === W.n));
+        const sel = $r("[data-pick]"), pb = $r(".spy-pick .spy-badge");
+        if (sel) sel.value = W.n;
+        if (pb) pb.hidden = !src().adv;
         const bk = $r(".spy-banks"), fl = !!src().flip, side = fl && (W.mir ? -src().s : src().s);
         bk.hidden = !fl;
         bk.innerHTML = fl ? [-1, 1].map(b => btn(b < 0 ? T("Linkes Ufer", "Left bank") : T("Rechtes Ufer", "Right bank"), "bank", ` data-b="${b}" aria-pressed="${b === side}"`)).join("") +
@@ -418,6 +439,8 @@ const CASTKIT = (function () {
         else if (a === "th") { W.t = c.st[+b.dataset.j][0]; if (!RM.matches) { W.on = true; kick(); } }
       };
       rng.addEventListener("input", () => { W.on = false; W.t = +rng.value; W.sync(); });
+      const sel = $r("[data-pick]");
+      if (sel) sel.addEventListener("change", () => { W.act("cast", {dataset: {i: sel.value}}); W.sync(); });
       return W;
     }
 

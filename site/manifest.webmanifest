@@ -1,7 +1,7 @@
 {
-  "name": "Fly Ento – Entomologie für Fliegenfischer",
-  "short_name": "Fly Ento",
-  "description": "Insekten, Schlupfkalender, Technik und Fliegenmuster für Fliegenfischer.",
+  "name": "Fly Lexikon – Nachschlagewerk für Fliegenfischer",
+  "short_name": "Fly Lexikon",
+  "description": "Insekten, Schlupfkalender, Würfe, Knoten und Fliegenmuster für Fliegenfischer.",
   "lang": "de",
   "start_url": "./index.html",
   "scope": "./",

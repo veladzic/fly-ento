@@ -33,6 +33,8 @@ const OVERHEAD_DATA = (function () {
   const LOOP = T("Schlaufe", "Loop"), SIDE = T("von der Seite", "from the side"), BEHIND = T("von hinten", "from behind");
   /* Seitwurf: Wurfebene um 75 Grad zur Seite gekippt */
   const TL = {tilt: 75};
+  /* Umgedrehte Schlaufe: Fliegenschenkel unten, der obere Schenkel fällt steil von der Spitze ab */
+  const IV = {inv: 1, drop: 0.7, L: 4.8};
   /* Schlangenwurf: Schnur in Bögen, die die Strömung nach und nach gerade zieht */
   const wig = [[[0.5, 3.8, 0.45], [0, 4.75, 0], [0.65, 5.75, 0], [0, 6.7, 0], [0.3, 7.6, 0]],
     [[0.8, 3.85, 0.45], [0.6, 4.8, 0], [1.2, 5.75, 0], [0.9, 6.7, 0], [1.15, 7.6, 0]],
@@ -144,6 +146,74 @@ const OVERHEAD_DATA = (function () {
         [1.36, "Vorwurf fast senkrecht über Kopf, die Rute etwas schräg", "Forward cast almost straight overhead, the rod tilted a little"],
         [1.52, "Hoch stoppen, die weite Schlaufe rollt ab", "Stop high, the wide loop unrolls"],
         [2.15, "Ablegen", "Lay down"]])},
+    /* ---------- Fortgeschritten (adv: eigene Reihe mit Badge im Player) ---------- */
+    /* Kurvenwurf: Seitwurf mit zu viel Kraft und hartem Stopp, das Schnurende schlägt nach links um den Stein (Rechtshänder) */
+    curve: {name: T("Kurvenwurf", "Curve cast"), adv: 1, vs: ["hinten", "seite"], f: 2.05, tilt: 0, rock: [0.25, 5.85, 0.4], target: [-0.45, 6.85], cv: "hinten", bank: BEHIND,
+      k: [k(0, 40, 6, W({fx: 0.9, fy: 7.4})), k(0.5, 75, 15, W({fx: 0.9, fy: 7.4})),
+        sk(k(0.66, 95, 18, B(0, 0.5, TL), [-0.6, 0, 0]), 0.5, 0.82), k(0.82, 135, 18, B(0.1, 0.45, TL)), k(1.05, 138, 17, B(0.45, 0.4, TL)), k(1.3, 140, 16, B(0.8, 0.35, TL)),
+        k(1.45, 140, 16, S(-1, -3, TL)), k(1.65, 140, 16, S(-1, -3, TL)),
+        sk(k(1.81, 90, 18, F(0, 0.4, TL), [-0.7, 0, 0]), 1.65, 1.97), k(1.97, 35, 15, F(0.1, 0.35, TL)), k(2.2, 32, 14, F(0.45, 0.33, TL)), k(2.4, 30, 13, F(0.8, 0.3, TL)),
+        k(2.5, 30, 13, [[1.55, 4.3, 1.6], [1.45, 5.8, 1.4], [1.4, 6.75, 1.25], [1, 7.1, 1.15], [0.5, 6.9, 1.1]]),
+        k(2.62, 30, 11, [[1.5, 4.2, 1.1], [1.3, 5.5, 0.8], [1, 6.4, 0.6], [0.35, 6.95, 0.5], [-0.4, 6.9, 0.45]]),
+        k(2.9, 28, 6, [[1.45, 3.9, 0], [1.2, 5.1, 0], [0.85, 6.1, 0], [0.25, 6.75, 0], [-0.45, 6.85, 0]]),
+        k(3.6, 28, 6, [[1.45, 3.9, 0], [1.2, 5.1, 0], [0.85, 6.1, 0], [0.25, 6.75, 0], [-0.45, 6.85, 0]])],
+      lab: [{t: [1.97, 2.6], i: 0, txt: T("harter Stopp", "hard stop"), dx: 10, dy: -10}],
+      st: st([[0, "Rute flach zur Seite kippen, Rückwurf flach wie beim Seitwurf", "Tilt the rod flat to the side, low back cast as in the side cast"],
+        [1.65, "Vorwurf mit zu viel Kraft, spät und plötzlich beschleunigen", "Forward cast with too much power, accelerate late and suddenly"],
+        [1.97, "Hart stoppen und die Rute dort halten, keine Schnur schießen lassen", "Stop hard and hold the rod there, don't shoot any line"],
+        [2.4, "Die Schlaufe schlägt am Ende nach links um", "The loop kicks over to the left at the end"],
+        [2.9, "Die Fliege liegt hinter dem Stein, die Schnur daneben", "The fly lies behind the rock, the line beside it"]])},
+    /* Parachute: hoch stoppen, Rute oben lassen, die Schnur fällt mit einem Bauch zwischen Spitze und Wasser;
+       dann die Spitze mit der stromab treibenden Fliege langsam senken. Punkte ungekippt (x = 0.22 wie die Rute), cast-anim.js kippt sie mit */
+    para: {name: T("Parachute Cast", "Parachute cast"), adv: 1, vs: ["seite", "hinten"], f: 2.05, e: 3.2, target: [0.3, 4.1], cv: "seite", bank: SIDE,
+      k: [...lift(0, {fy: 5.8}), ...backcast(0.5),
+        sk(k(1.81, 0, 80, F(0, 0.45), mid(-0.3)), 1.65, 1.97), k(1.97, 0, 76, F(0.1, 0.4, {drop: 0})), k(2.2, 0, 75, F(0.5, 0.38, {drop: 0})),
+        k(2.45, 0, 75, F(0.85, 0.34, {drop: 0})), k(2.6, 0, 75, S(1, 4)),
+        k(2.85, 0, 75, [[0.22, 2, 3.7], [0.22, 3, 3.3], [0.22, 4, 2.7], [0.22, 4.8, 1.9], [0.25, 5.4, 1.1]]),
+        k(3.15, 0, 75, [[0.22, 1.3, 2.5], [0.22, 1.7, 1.1], [0.25, 2.3, 0.15], [0.28, 3.2, 0], [0.3, 4.1, 0]]),
+        k(3.95, 0, 52, [[0.22, 2.25, 2.1], [0.25, 2.55, 0.7], [0.28, 3.2, 0], [0.3, 4.1, 0], [0.3, 5, 0]]),
+        k(4.75, 0, 28, [[0.24, 3.05, 1.3], [0.27, 3.5, 0.2], [0.3, 4.4, 0], [0.3, 5.3, 0], [0.3, 6.2, 0]]),
+        k(5.25, 0, 28, [[0.24, 3.05, 1.3], [0.27, 3.5, 0.2], [0.3, 4.4, 0], [0.3, 5.3, 0], [0.3, 6.2, 0]])],
+      lab: [{t: [1.97, 3.9], i: 0, txt: T("Rute oben lassen", "keep the rod up"), v: "seite", dx: 10, dy: -6}],
+      st: st([same, [1.65, "Vorwurf, hoch stoppen: die Spitze steht fast senkrecht", "Forward cast, stop high: the tip points almost straight up"],
+        [1.97, "Rute oben lassen, die Schnur streckt sich in der Luft", "Keep the rod up, the line straightens in the air"],
+        [2.6, "Die Schnur sinkt wie ein Fallschirm aufs Wasser", "The line sinks to the water like a parachute"],
+        [3.15, "Zwischen Spitze und Wasser hängt ein Bauch Schnur", "A belly of line hangs between the tip and the water"],
+        [3.95, "Die Fliege treibt stromab, die Spitze langsam mit ihr senken", "The fly drifts downstream, lower the tip slowly with it"]])},
+    /* Slack Leader: weicher, hoher Vorwurf mit weiter Schlaufe, gleich nach dem Stopp die Rute senken,
+       die Schnurspitze und das Vorfach fallen senkrecht und landen in Wellen (von oben zu sehen) */
+    slack: {name: T("Slack-Leader-Wurf", "Slack-leader cast"), adv: 1, vs: ["seite", "hinten"], f: 2.05, e: 3, target: [0.4, 7.1], cv: "seite", bank: SIDE,
+      k: [...lift(0, {fy: 7.1}), ...backcast(0.5),
+        sk(k(1.81, 0, 74, F(0, 0.7), mid(-0.3)), 1.65, 1.97), k(1.97, 0, 62, F(0.1, 0.68, {drop: 0})),
+        k(2.15, 0, 40, [[0.22, 3.5, 3.8], [0.22, 4.6, 4.35], [0.22, 4.7, 4.75], [0.22, 3.9, 4.95], [0.22, 3, 5]]),
+        k(2.35, 0, 22, [[0.22, 4.2, 3.2], [0.22, 6, 3.95], [0.22, 6.15, 4.3], [0.22, 5.7, 4.4], [0.22, 5.2, 4.4]]),
+        k(2.5, 0, 10, [[0.22, 4.3, 2.4], [0.22, 5.6, 3], [0.22, 6.7, 3.3], [0.25, 7, 2.7], [0.28, 7.1, 2.1]]),
+        k(2.7, 0, 6, [[0.25, 4.2, 1.2], [0.28, 5.4, 1.4], [0.35, 6.4, 1.3], [0.5, 6.9, 0.9], [0.35, 7.1, 0.5]]),
+        k(2.9, 0, 6, [[0.28, 4.1, 0], [0.3, 5.4, 0], [0.6, 6.15, 0], [0, 6.6, 0], [0.4, 7.1, 0]]),
+        k(3.6, 0, 6, [[0.28, 4.1, 0], [0.3, 5.4, 0], [0.6, 6.15, 0], [0, 6.6, 0], [0.4, 7.1, 0]])],
+      lab: [{t: [1.97, 2.35], i: 0, txt: T("Stopp hoch", "high stop"), v: "seite", dx: 10, dy: -8}],
+      st: st([same, [1.65, "Vorwurf hoch gezielt, mit weicher Kraft und weiter Schlaufe", "Forward cast aimed high, with soft power and a wide loop"],
+        [1.97, "Gleich nach dem Stopp die Rute zum Wasser senken", "Right after the stop, lower the rod toward the water"],
+        [2.5, "Schnurspitze und Vorfach fallen senkrecht herunter", "The line tip and leader fall straight down"],
+        [2.9, "Das Vorfach liegt in Wellen, die Fliege genau am Ziel", "The leader lies in waves, the fly right on target"]])},
+    /* Umgedrehte Schlaufe: flacher Rückwurf, vorne läuft die Spitze fast waagerecht und hakt am Ende kurz nach oben (zwei Schläge: die Hand
+       sinkt in der Mitte und kommt wieder hoch). Die Schlaufe rollt kopfüber: Fliegenschenkel unten, knapp über dem Wasser unter dem Ast hindurch */
+    inv: {name: T("Umgedrehte Schlaufe", "Inverted loop"), adv: 1, vs: ["seite", "hinten"], f: 1.9, branch: [5.4, 8.6, 1.6], target: [0.3, 7.2], cv: "seite", bank: SIDE,
+      k: [k(0, 0, 8, W({fy: 7.2})), k(0.4, 0, 30, W({fy: 7.2})),
+        sk(k(0.56, 0, 70, B(0, 0.4, {L: 4.8}), mid(-0.2)), 0.4, 0.72), k(0.72, 180, 58, B(0.1, 0.38, {L: 4.8})), k(0.95, 180, 55, B(0.45, 0.34, {L: 4.8})),
+        k(1.2, 180, 52, B(0.8, 0.3, {L: 4.8})), k(1.28, 180, 51, B(0.93, 0.28, {L: 4.8})), k(1.35, 180, 50, S(-1, -14, {L: 4.8})), k(1.5, 180, 50, S(-1, -14, {L: 4.8})),
+        sk(k(1.68, 0, 58, F(0, 0.3, IV), [0, 0.25, -0.6]), 1.5, 1.68), sk(k(1.8, 0, 55, F(0.05, 0.3, IV), [0, 0.3, 0]), 1.68, 1.8),
+        k(2, 0, 50, F(0.45, 0.3, IV)), k(2.2, 0, 46, F(0.8, 0.3, IV)), k(2.3, 0, 44, F(0.93, 0.28, IV)),
+        k(2.4, 0, 40, [[0.6, 3.4, 2], [0.45, 4.8, 1], [0.35, 6, 0.55], [0.3, 6.8, 0.4], [0.3, 7.25, 0.35]]),
+        k(2.65, 0, 22, [[0.4, 3.6, 0.6], [0.33, 4.8, 0], [0.3, 5.8, 0], [0.3, 6.6, 0], [0.3, 7.2, 0]]),
+        k(3.3, 0, 15, [[0.4, 3.6, 0.3], [0.33, 4.8, 0], [0.3, 5.8, 0], [0.3, 6.6, 0], [0.3, 7.2, 0]])],
+      lab: [{t: [1.95, 2.18], i: 4, txt: T("Fliege unten", "fly below"), v: "seite", dx: 0, dy: 16, a: "middle"}],
+      st: st([[0, "Spitze tief beginnen", "Start with the tip low"],
+        [0.4, "Flacher Rückwurf, nicht bis 12 Uhr", "Low back cast, not up to 12 o'clock"],
+        [1.5, "Vorwurf: die Hand sinkt in der Mitte und kommt wieder hoch, die Spitze läuft fast waagerecht", "Forward cast: your hand dips in the middle and comes back up, the tip travels almost level"],
+        [1.68, "Am Ende hakt die Spitze kurz nach oben, kräftiger Stopp", "At the end the tip hooks up briefly, firm stop"],
+        [2, "Die Schlaufe rollt kopfüber ab, die Fliege läuft unten knapp über dem Wasser", "The loop unrolls upside down, the fly travels below, just above the water"],
+        [2.4, "Die Fliege landet unter dem Ast", "The fly lands under the branch"]])},
     /* Grundlagen: nur der Vorwurf, einmal mit gerader und einmal mit gebogener Bahn der Spitze */
     tight: {name: T("Enge Schlaufe", "Tight loop"), vs: ["seite"], f: 0.75,
       k: [k(0, 180, 80, S(-1, -9)), k(0.35, 180, 80, S(-1, -9)), sk(k(0.51, 0, 72, F(0, 0.3), mid(-0.3)), 0.35, 0.67), k(0.67, 0, 45, F(0.1, 0.3)),
@@ -163,7 +233,7 @@ const OVERHEAD_DATA = (function () {
       title: T("Jeder Überkopfwurf: Rückwurf, Pause, Vorwurf. Die Bahn der Rutenspitze formt die Schlaufe", "Every overhead cast: back cast, pause, forward cast. The path of the rod tip shapes the loop"),
       goodT: T("Richtig: Spitze läuft gerade, enge Schlaufe", "Right: the tip travels straight, tight loop"),
       badT: T("Falsch: Spitze läuft im Bogen, weite Schlaufe", "Wrong: the tip travels in an arc, wide loop")},
-    player: ["pick", "false", "haul", "side", "oval", "reach", "wiggle", "tuck", "steeple"],
+    player: ["pick", "false", "haul", "side", "oval", "reach", "wiggle", "tuck", "steeple", "curve", "para", "slack", "inv"],
     cheat: ["pick", "steeple", "tuck", "false", "side", "oval", "reach", "wiggle"]
   };
 })();

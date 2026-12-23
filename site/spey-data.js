@@ -41,7 +41,7 @@ const SPEY_DATA = (function () {
       st: st([[0, "Rute ruhig heben, die Schnur bleibt gespannt", "Lift the rod smoothly, keep the line tight"],
         [1, "Zügig zurückschwingen, die Fliege hebt ab", "Swing back briskly, the fly lifts off"],
         [1.8, "Fliege tippt neben dir auf: sofort nach vorne", "The fly touches down beside you: go forward at once"]]).concat([[2.2].concat(stop)])},
-    single: {name: "Single Spey", s: -1, vs: ["hinten", "seite"], a: 2.3, d: 2.35, fx: 1.6, fy: 1.9, sweep: 0, bank: T("linkes Ufer", "left bank"),
+    single: {name: "Single Spey", adv: 1, s: -1, vs: ["hinten", "seite"], a: 2.3, d: 2.35, fx: 1.6, fy: 1.9, sweep: 0, bank: T("linkes Ufer", "left bank"),
       ks: [k(0, dangleL), k(1, liftL), [1.5, -10, 34, -1, 2.2, 2.3, -2.2, 2, 1.7, -3.4, 1.8, 1.2, -4.6, 1.6, 0.7, -5.7, 1.5, 0.35],
         [1.95, 70, 45, 2.4, 1.5, 2.8, 2.1, 2.5, 2.1, 1.2, 3.2, 1.4, 0, 3.4, 0.8, -1.2, 3.1, 0.5]],
       st: st([[0, "Spitze ruhig heben, die Schnur löst sich vom Wasser", "Lift the tip smoothly until the line comes off the water"],
@@ -55,7 +55,7 @@ const SPEY_DATA = (function () {
         [0.9, "In hohem Bogen stromauf auf deine linke Seite", "In a high arc upstream to your left side"],
         [1.9, "Schnur liegt, die Fliege bleibt stromab. Kurz warten", "The line lies on the water, the fly stays downstream. Wait briefly"],
         [2.3, "Sweep zurück: tief beginnen, außen herum, steigend", "Sweep back: start low, go round the outside, rising"]]).concat([[3.45].concat(loopOn), [3.85].concat(stop)])},
-    snake: {name: "Snake Roll", s: 1, flip: true, vs: ["stromab", "hinten", "seite"], a: 2.1, d: 2.15, fx: 1.7, fy: 1.9, sweep: 0, sb: true,
+    snake: {name: "Snake Roll", adv: 1, s: 1, flip: true, vs: ["stromab", "hinten", "seite"], a: 2.1, d: 2.15, fx: 1.7, fy: 1.9, sweep: 0, sb: true,
       bank: T("rechtes Ufer, Blick stromab", "right bank, looking downstream"),
       ks: [k(0, dangleR(12)), [0.5, 92, 25, 3.9, 0.8, 0.9, 4.7, 1, 0.2, 5.9, 1.15, 0, 7, 1.3, 0, 8.1, 1.4, 0],
         [0.8, 80, 48, 3.2, 0.7, 2.5, 4.2, 0.9, 1.5, 5.4, 1.1, 0.6, 6.6, 1.3, 0.05, 7.7, 1.4, 0],
@@ -87,7 +87,7 @@ const SPEY_DATA = (function () {
         [1.75, "Die Fliege fliegt im Bogen stromauf", "The fly flies upstream in an arc"],
         [2.5, "Anker liegt. Kurz warten", "The anchor is set. Wait briefly"],
         [2.85, "Sweep stromauf: tief beginnen, außen herum, steigend", "Sweep upstream: start low, go round the outside, rising"]]).concat([[4].concat(loopOn), [4.4].concat(stop)])},
-    poke: {name: "Perry Poke", s: -1, flip: true, vs: ["hinten", "seite"], a: 2.3, d: 3.5, fx: 1, fy: 2.6, sweep: 2.65, bank: T("linkes Ufer", "left bank"),
+    poke: {name: "Perry Poke", adv: 1, s: -1, flip: true, vs: ["hinten", "seite"], a: 2.3, d: 3.5, fx: 1, fy: 2.6, sweep: 2.65, bank: T("linkes Ufer", "left bank"),
       ks: [k(0, dangleL), k(0.9, liftL), [1.35, 0, 65, -0.7, 1.5, 3, -1.8, 1.6, 2.1, -3, 1.6, 1.3, -4.2, 1.6, 0.6, -5.3, 1.6, 0.2],
         [1.85, 120, 65, 1.2, 0.4, 3, 0.9, 1.1, 2, 0.5, 1.7, 1.1, 0, 2.2, 0.3, -0.5, 2.6, 0], k(2.3, pile), k(2.65, pile),
         [3.05, 75, 20, 2.3, 1.5, 1.3, 1.5, 2.1, 0.4, 0.8, 2.5, 0, 0.3, 2.8, 0, -0.1, 2.7, 0]],
@@ -123,7 +123,7 @@ const SPEY_DATA = (function () {
     aria: T("Animierter Spey-Wurf", "Animated spey cast"),
     casts, basics, land,
     drift: T("Die Strömung treibt die Schnur stromab, dann folgt der nächste Wurf", "The current carries the line downstream, then the next cast follows"),
-    player: ["single", "double", "snake", "snap", "circle", "poke", "roll", "switch"],
+    player: ["roll", "switch", "double", "circle", "snap", "snake", "single", "poke"],
     cheat: ["single", "double", "snake", "snap", "circle", "poke"]
   };
 })();

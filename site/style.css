@@ -952,7 +952,7 @@ details.gl>p{margin:0;padding:0 14px 14px;color:var(--soft);line-height:1.5}
 .spy-tbl td:first-child{white-space:normal}
 .spy-fig{margin:12px 0 14px}
 .spy-fig figcaption{margin-top:6px;font-size:13px;color:var(--muted)}
-.spy-w{display:grid;gap:12px;color:var(--cds-text-primary);background:var(--cds-surface-1);border:1px solid var(--border);border-radius:14px;padding:14px}
+.spy-w{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;color:var(--cds-text-primary);background:var(--cds-surface-1);border:1px solid var(--border);border-radius:14px;padding:14px}
 .spy-w svg{width:100%;height:auto;display:block;font-family:inherit}
 .spy-row{display:flex;flex-wrap:wrap;gap:6px}
 .spy-cols{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}
@@ -967,7 +967,19 @@ details.gl>p{margin:0;padding:0 14px 14px;color:var(--soft);line-height:1.5}
 .spy-banks{align-items:center;margin-bottom:6px}
 .spy-banks[hidden]{display:none}
 .spy-hint{font-size:13px;color:var(--soft);margin-left:4px}
-.spy-fam{color:var(--soft);margin-top:-4px}
+.spy-fam,.spy-fly{color:var(--soft);margin-top:-4px}
+.spy-adv{align-items:center;margin-top:6px}
+.spy-badge{display:inline-flex;align-items:center;font-size:12px;font-weight:600;letter-spacing:.02em;line-height:1;padding:5px 9px;border-radius:999px;background:#FBEBD3;color:#8A4B0B;border:1px solid #EBC58F;white-space:nowrap}
+h3 .spy-badge{margin-left:8px;vertical-align:3px}
+.spy-pick{display:none;flex-wrap:wrap;align-items:center;gap:8px}
+.spy-pick-l{font-size:14px;font-weight:600}
+.spy-pick select{flex:1 1 210px;min-width:0;font:inherit;font-size:16px;font-weight:600;min-height:46px;padding:8px 38px 8px 12px;border-radius:10px;border:1.5px solid var(--cds-text-primary);color:var(--cds-text-primary);background:var(--cds-surface-1) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23333' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 14px center/13px;-webkit-appearance:none;appearance:none;cursor:pointer}
+.spy-pick .spy-badge[hidden]{display:none}
+.spy-vid{margin:-2px 0 8px;font-size:14px}
+.spy-vid span{color:var(--ac);margin-right:2px}
+.spy-src{margin:4px 0 8px;font-size:13px;color:var(--soft)}
+.spy-src summary{cursor:pointer;display:inline-block;padding:2px 0}
+.spy-src p{margin:4px 0 0;line-height:1.7}
 .spy-step{min-height:46px;font-size:16px;line-height:23px}
 .spy-btn{font:inherit;font-size:14px;min-height:40px;padding:7px 12px;border-radius:8px;cursor:pointer;color:var(--cds-text-primary);background:transparent;border:1px solid var(--cds-chart-axis)}
 .spy-btn:hover{background:#F5F7F4}
@@ -981,8 +993,33 @@ details.gl>p{margin:0;padding:0 14px 14px;color:var(--soft);line-height:1.5}
 .spy-main{max-width:640px;width:100%;justify-self:center}
 @media (max-width:700px){
   .spy-w{padding:10px;gap:10px}
+  .spy-casts{display:none}
+  .spy-pick{display:flex}
   .spy-btn{min-height:44px;padding:8px 12px}
   .spy-three{grid-template-columns:1fr}
   .spy-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
   .spy-step{font-size:15px}
 }
+/* Fliegen binden */
+.ty-jump{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 10px}
+.ty .sub{scroll-margin-top:80px}
+details.gl>.gl-b{padding:0 14px 12px;color:var(--soft);line-height:1.5}
+details.gl>.gl-b p{margin:0 0 8px}
+details.gl>.gl-b ol,details.gl>.gl-b ul{margin:0 0 8px;padding-left:20px}
+details.gl>summary small{font-weight:400;color:var(--soft)}
+.ty-use{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.ty-tag{font-size:12px;background:var(--tint);color:var(--ac);border-radius:999px;padding:2px 9px}
+.ty-sep{width:1px;height:16px;background:var(--border);margin:0 3px}
+.ty-sels{display:flex;flex-wrap:wrap;gap:8px}
+.ty-sels label{display:flex;flex-direction:column;gap:3px;flex:1 1 180px;font-size:13px;color:var(--soft)}
+.ty-sels select{font:inherit;font-size:15px;color:var(--ink);padding:9px 10px;border:1px solid var(--border);border-radius:10px;background:#fff}
+.ty-wiki{font:inherit;font-size:14px;color:var(--ac);background:none;border:0;padding:4px 0;margin-right:14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+/* Tier bestimmen: Merkmalszeichnungen in den Antworten */
+.opts{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.opt{display:flex;flex-direction:column}
+.opt .opt-art{display:block;margin:-4px -6px 8px;background:#fff;border:1px solid var(--border);border-radius:8px;padding:2px}
+.opt-art svg,.res-art svg{display:block;width:100%;height:auto}
+.res-art{max-width:240px;margin:0 0 10px;background:#F8FAF7;border:1px solid var(--border);border-radius:10px}
+.key-hint{margin:-6px 0 12px;font-size:13.5px;color:var(--soft)}.key-hint span{color:#D9822B}
+@media (max-width:560px){.opts{grid-template-columns:1fr 1fr;gap:8px}.opt{padding:8px 9px}.opt .opt-art{margin:-2px -3px 6px}.opt b{font-size:14px;line-height:1.3}.opt span{font-size:12.5px}}

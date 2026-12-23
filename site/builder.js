@@ -178,7 +178,7 @@
     return L.join("\n");
   }
   function toYaml() {
-    const b = st.build, L = [T("# Fly Ento · Fliegen-Baukasten", "# Fly Ento · Fly builder"), `name: ${JSON.stringify(st.name)}`, `type: ${flyType()}`, `base: ${st.flyId || T("eigene", "custom")}`, "slots:"];
+    const b = st.build, L = [T("# Fly Lexikon · Fliegen-Baukasten", "# Fly Lexikon · Fly builder"), `name: ${JSON.stringify(st.name)}`, `type: ${flyType()}`, `base: ${st.flyId || T("eigene", "custom")}`, "slots:"];
     b.slots.forEach(s => { L.push(`  - type: ${s.type}`); Object.entries(s).forEach(([k, v]) => { if (k !== "type") L.push(`    ${k}: ${typeof v === "string" && /[:#]/.test(v) ? JSON.stringify(v) : v}`); }); });
     return L.join("\n") + "\n";
   }
