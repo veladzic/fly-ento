@@ -66,8 +66,10 @@
     /* Würfe: Auswahl der Wurfseiten */
     $$("section.panel-sec [data-pick]").forEach(sel => { const sec = sel.closest("section.panel-sec"), tab = sec.id.slice(4);
       [...sel.options].forEach(o => o.dataset.id && add("cast", txt(o), pageName(sec), "", () => reveal(tab, sel, pickCast(sec, o.dataset.id)))); });
+    /* Fliegenschnüre aus dem Schnur-Ratgeber (Ruten-Konfigurator) */
+    if (typeof LINE_DATA !== "undefined") LINE_DATA.lines.forEach((l, i) => add("line", l.n, LINE_DATA.brands[l.b].n + " · " + T(l.kd || l.k, l.k), [l.s, T(l.de, l.en)].filter(Boolean).join(" "), () => reveal("rod", () => window.lineGuideShow && lineGuideShow(i))));
     /* Alle übrigen Seiten: Seitentitel, Zwischenüberschriften, aufklappbare Einträge und Glossar */
-    const SKIP = "#tab-home,#tab-whub,#tab-atlas,#tyMats,#knotGrid,.pm,.spy-src,#srcIndex,#credits,.see,svg,.sx,select,.gr-out";
+    const SKIP = "#tab-home,#tab-whub,#tab-atlas,#tyMats,#knotGrid,.pm,.spy-src,#srcIndex,#credits,.lg-ctl,.lg-res,.rod-wline,.see,svg,.sx,select,.gr-out";
     $$("section.panel-sec").forEach(sec => {
       if (sec.matches(SKIP)) return;
       const tab = sec.id.slice(4), pn = pageName(sec), head = sec.querySelector(".page-head");
@@ -90,8 +92,8 @@
 
   /* ---------- Suchen und anzeigen ---------- */
   const KIND = {ins: T("Insekt", "Insect"), pat: T("Fliegenmuster", "Fly pattern"), knot: T("Knoten", "Knot"),
-    mat: T("Bindematerial", "Tying material"), cast: T("Wurf", "Cast"), page: T("Seite", "Page"), sec: ""};
-  const BOOST = {ins: 2, pat: 2, knot: 2, mat: 1, cast: 2, page: 3, sec: 0};
+    mat: T("Bindematerial", "Tying material"), cast: T("Wurf", "Cast"), line: T("Fliegenschnur", "Fly line"), page: T("Seite", "Page"), sec: ""};
+  const BOOST = {ins: 2, pat: 2, knot: 2, mat: 1, cast: 2, line: 2, page: 3, sec: 0};
   let hits = [], sel = 0;
   /* Wortanfang zählt mehr als Wortmitte; kurze Suchwörter (unter 4 Buchstaben) nur am Wortanfang, sonst trifft "elk" auch "Nagelknoten" */
   const atWord = (str, w) => { for (let i = str.indexOf(w); i >= 0; i = str.indexOf(w, i + 1)) if (i === 0 || !/[a-z0-9]/.test(str[i - 1])) return true; return false; };

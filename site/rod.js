@@ -264,8 +264,10 @@
     if (!two) {
       add(T(`#${c.w} nach AFFTA-Norm: ${gr.mid} grain (${gr.lo}–${gr.hi}), also etwa ${g(gr.mid)} g auf den ersten 9,1 m Schnur ohne die dünne Spitze.`,
         `#${c.w} by the AFFTA standard: ${gr.mid} grains (${gr.lo}–${gr.hi}) for the first 30 ft of line, level tip excluded.`), ["affta", "wiki"]);
-      add(T("Viele moderne Schnüre sind schwerer als die Norm. Faustregel: Pro gut 1,5 m mehr oder weniger Schnur in der Luft verschiebt sich die passende Klasse um etwa eins.",
-        "Many modern lines run heavier than the standard. Rule of thumb: every 5 ft more or less line in the air shifts the matching class by about one."), ["ffHeavy"]);
+      add(T("Viele moderne Schnüre sind schwerer als die Norm, damit die Rute auf üblichen Fischdistanzen richtig lädt.",
+        "Many modern lines run heavier than the standard so the rod loads properly at real fishing distances."), ["ffHeavy"]);
+      add(T("Faustregel: Die Norm wiegt die ersten 9,1 m (30 ft). Je 1,5 m (5 ft) Schnur mehr vor der Rutenspitze wiegt die Schnur in der Luft etwa eine Klasse mehr, je 1,5 m weniger eine Klasse weniger. 10,7 m einer #7 wiegen also etwa so viel wie 9,1 m einer #8.",
+        "Rule of thumb: the standard weighs the first 30 ft. Every 5 ft more line outside the rod tip weighs about one class more in the air, every 5 ft less about one class less. So 35 ft of a #7 weighs about as much as 30 ft of a #8."), ["ffHeavy"]);
       if (c.type === "euro") add(T("#4 hilft bei größeren Fliegen und Wind, #2 bringt mehr Gefühl, #3 gilt als am vielseitigsten.", "#4 helps with bigger flies and wind, #2 gives more feel, #3 counts as the most versatile."), ["bearsden", "tridentEuro"]);
     } else {
       add(c.type === "switch"
@@ -314,12 +316,18 @@
   }
 
   /* ---------- Seite ---------- */
-  host.innerHTML = `<div class="page-head"><h2>${h(T("Ruten-Konfigurator", "Rod configurator"))}</h2><p>${h(T("Stell eine Fliegenrute zusammen und sieh, wofür sie gebaut ist und was sie besser oder schlechter kann als der klassische Allrounder. Mit „Als Vergleich merken“ legst du zwei Ruten übereinander.", "Put together a fly rod and see what it is built for and what it does better or worse than the classic all-rounder. With “Keep for comparison” you can lay two rods on top of each other."))}</p></div>
+  host.innerHTML = `<div class="page-head"><h2>${h(T("Ruten-Konfigurator", "Rod configurator"))}</h2><p>${h(T("Stell eine Fliegenrute zusammen und sieh, wofür sie gebaut ist und welche Schnur passt. Im Diagramm liegt der klassische Allrounder 9' #5 gestrichelt darunter. Mit „Als Vergleich merken“ legst du zwei Ruten übereinander.", "Put together a fly rod and see what it is built for and which line suits it. The chart shows the classic 9' #5 all-rounder dashed underneath. With “Keep for comparison” you can lay two rods on top of each other."))}</p></div>
+    <h3 class="sub">${h(T("Konfigurator", "Configurator"))}</h3>
     <div class="rod">
       <div class="rod-ctl" id="rodCtl"></div>
       <div class="rod-out"><div class="rod-chart"><div class="rd-legend" id="rdLeg"></div><div id="rdSvg"></div><div id="rdInfo" aria-live="polite"></div></div><div id="rdTab"></div></div>
     </div>
-    <div class="rod-text" id="rodText"></div>`;
+    <h3 class="sub">${h(T("Schnur-Ratgeber", "Line advisor"))}</h3><div class="lg-wrap" id="lineGuide"></div>
+    <h3 class="sub">${h(T("Wofür sie gebaut ist: Einsatz, Aktion, Länge", "What it is built for: use, action, length"))}</h3><div class="rod-sec" id="rtUse"></div>
+    <h3 class="sub">${h(T("Schnur", "Line"))}</h3><div class="rod-sec" id="rtLine"></div>`;
+  /* Abschnitte als Klappen: Konfigurator und Schnur-Ratgeber starten offen */
+  foldSections(host, [0, 1]);
+  ["#rodCtl", "#lineGuide"].forEach(s => $(s).closest(".pg-fold").classList.add("pg-tool"));
 
   function drawCtl() {
     const ty = TYPES[A.type];
@@ -327,12 +335,13 @@
     $("#rodCtl").innerHTML = `
       <p class="rod-l">${h(T("Typische Ruten", "Typical rods"))}</p><div class="pillrow rod-pre">${PRESETS.map((p, i) => `<button type="button" class="chip-btn" data-pre="${i}">${h(p[0])}</button>`).join("")}</div>
       <p class="rod-l">${h(T("Rutentyp", "Rod type"))}</p>${seg("type", Object.keys(TYPES).map(k => [k, TYPES[k].t]), A.type)}
-      <label class="rod-l" for="rodLen">${h(T("Länge", "Length"))} <b>${ft(A.len)}</b> <span>(${m(A.len)} m)</span></label>
-      <input type="range" id="rodLen" min="${ty.len[0]}" max="${ty.len[1]}" step="0.5" value="${A.len}">
-      <label class="rod-l" for="rodW">${h(T("Schnurklasse", "Line weight"))} <b>#${A.w}</b></label>
-      <input type="range" id="rodW" min="${ty.w[0]}" max="${ty.w[1]}" step="1" value="${A.w}">
+      <label class="rod-l" for="rcLen">${h(T("Länge", "Length"))} <b>${ft(A.len)}</b> <span>(${m(A.len)} m)</span></label>
+      <input type="range" id="rcLen" min="${ty.len[0]}" max="${ty.len[1]}" step="0.5" value="${A.len}">
+      <label class="rod-l" for="rcW">${h(T("Schnurklasse", "Line weight"))} <b>#${A.w}</b></label>
+      <input type="range" id="rcW" min="${ty.w[0]}" max="${ty.w[1]}" step="1" value="${A.w}">
       <p class="rod-l">${h(T("Aktion", "Action"))}</p>${seg("act", ACT.map((t, i) => [i, t]), A.act)}
       ${ty.two ? `<p class="rod-l">${h(T("Schusskopf", "Shooting head"))}</p>${seg("line", [["skagit", "Skagit"], ["scandi", "Scandi"]], A.line)}` : ""}
+      <p class="rod-wline" id="rodWline" aria-live="polite"></p>
       <div class="rod-cmp">${B ? `<button type="button" class="chip-btn" data-cmp="off">${h(T("Vergleich entfernen", "Remove comparison"))}</button>` : `<button type="button" class="chip-btn" data-cmp="on">${h(T("Als Vergleich merken", "Keep for comparison"))}</button>`}</div>`;
   }
   function drawOut() {
@@ -344,32 +353,25 @@
     $("#rdTab").innerHTML = stats(SA, SB, SR) + `<p class="rd-note">${h(T("Die Werte sind eine eigene Einschätzung aus den Faustregeln der Quellen, keine Messwerte. Niemand misst Ruten auf einer Skala von 1 bis 10, und Hersteller benennen Aktionen uneinheitlich.", "The values are our own estimate from the sources’ rules of thumb, not measurements. Nobody rates rods on a 1-to-10 scale, and makers label actions inconsistently."))}</p>`;
     /* Texte */
     const pu = purpose(A), lf = lineFacts(A), [lt, lk] = lengthFacts(A), [at, ak] = ACTF[A.act];
-    const diff = AX.map(a => ({a, d: SA[a.k].raw - SR[a.k].raw})).filter(x => Math.abs(x.d) >= 1.5);
-    const row = (x, dir) => `<li><b>${h(x.a.s)}</b> ${SA[x.a.k].v} ${h(T("statt", "vs"))} ${SR[x.a.k].v}${(() => { const ws = why(x.a.k, SA, SR, dir); return ws.length ? ": " + h(ws.slice(0, 2).map(w => w.w).join(T(" und ", " and "))) : ""; })()}</li>`;
-    const better = diff.filter(x => x.d > 0).sort((p, q) => q.d - p.d), worse = diff.filter(x => x.d < 0).sort((p, q) => p.d - q.d);
     const two = TYPES[A.type].two, castLink = A.type === "single" ? "overhead" : two ? "spey" : "";
-    $("#rodText").innerHTML = `
-      <section class="rod-sec"><h3 class="sub">${h(T("Wofür sie gebaut ist", "What it is built for"))}</h3><ul>${pu.out.map(s => `<li>${h(s)}</li>`).join("")}</ul>${srcs(pu.src)}</section>
-      <section class="rod-sec"><h3 class="sub">${h(T("Besser und schwächer als der Allrounder", "Better and weaker than the all-rounder"))}</h3>
-        ${!better.length && !worse.length ? `<p>${h(T("Ausgewogen: Diese Rute liegt nah am klassischen 9' #5 Allrounder.", "Balanced: this rod sits close to the classic 9' #5 all-rounder."))}</p>` : `<div class="rod-bw">
-        ${better.length ? `<div><h4 class="up">${h(T("Kann besser", "Does better"))}</h4><ul>${better.map(x => row(x, 1)).join("")}</ul></div>` : ""}
-        ${worse.length ? `<div><h4 class="dn">${h(T("Weniger gut", "Does less well"))}</h4><ul>${worse.map(x => row(x, -1)).join("")}</ul></div>` : ""}</div>`}
-        ${srcs(diff.flatMap(x => x.a.src))}</section>
-      <section class="rod-sec"><h3 class="sub">${h(T("Schnur", "Line"))}</h3><ul>${lf.out.map(s => `<li>${h(s)}</li>`).join("")}</ul>${two ? `<p>${h(headFacts(A)[0])}</p>` : ""}${srcs(lf.src.concat(two ? headFacts(A)[1] : []))}</section>
-      <section class="rod-sec"><h3 class="sub">${h(T("Aktion und Länge", "Action and length"))}</h3><p>${h(at)}</p><p>${h(lt)}</p><p class="rd-note">${h(T("Aktion ist nicht genormt: Was ein Hersteller schnell nennt, heißt beim anderen mittel-schnell.", "Action is not standardised: what one maker calls fast, another calls medium-fast."))}</p>
-        ${castLink ? `<button type="button" class="linkbtn" data-go="${castLink}">${h(castLink === "spey" ? T("Spey-Würfe ansehen →", "See Spey casts →") : T("Einhandwürfe ansehen →", "See single-hand casts →"))}</button>` : ""}${srcs(ak.concat(lk, ["trident"]))}</section>
-      <details class="gl rod-dis"><summary>${h(T("Wo die Quellen uneins sind", "Where the sources disagree"))}</summary><div class="gl-b"><ul>
-        <li>${h(T("Vorfachschutz: Mehrere Quellen sagen, eine weiche Spitze schützt feine Vorfächer. Eine andere hält dagegen, jede gute Rute biegt sich genug und der Anhieb zählt mehr.", "Tippet protection: several sources say a soft tip protects fine tippets. Another argues every decent rod flexes enough and the hook set matters more."))}</li>
-        <li>${h(T("Erste Rute: mittel-schnell oder mittel? Beides wird empfohlen. Einig sind sich die Quellen nur, dass schnelle Ruten für Anfänger schwer sind.", "First rod: medium-fast or medium? Both are recommended. The sources only agree that fast rods are hard for beginners."))}</li>
-        <li>${h(T("Genauigkeit: schnelle Ruten durch engere Schlaufen, oder langsame Ruten durch sanftes Ablegen auf kurze Distanz.", "Accuracy: fast rods through tighter loops, or slow rods through a gentle delivery at short range."))}</li>
-        <li>${h(T("Wind: Meist heißt es schwerere Schnur. Ein Schnurhersteller rät zu einer Klasse leichter mit mehr Schnur draußen.", "Wind: most say heavier line. One line maker advises one size lighter with more line out."))}</li>
-        <li>${h(T("Grain bei Scandi und Skagit: mal gleich oder leichter, mal schwerer. Für Kopflängen gibt es keine Norm.", "Grains for Scandi vs Skagit: sometimes equal or lighter, sometimes heavier. There is no standard for head lengths."))}</li>
-      </ul>${srcs(["trident", "bearsden", "gink", "troutbitten", "orvisUK", "orvisAct", "redington", "sa", "echo", "tridentSS"])}</div></details>`;
+    /* Einsatz, Aktion und Länge als eine Tabelle */
+    $("#rtUse").innerHTML = `<table class="rod-kv"><tbody>
+        <tr><th scope="row">${h(T("Einsatz", "Use"))}</th><td><ul>${pu.out.map(s => `<li>${h(s)}</li>`).join("")}</ul></td></tr>
+        <tr><th scope="row">${h(T("Aktion", "Action"))} <span>${h(ACT[A.act])}</span></th><td>${h(at.replace(/^[^:]{2,20}:\s*/, "").replace(/^./, c => c.toUpperCase()))}</td></tr>
+        <tr><th scope="row">${h(T("Länge", "Length"))} <span>${ft(A.len)}</span></th><td>${h(lt)}</td></tr></tbody></table>
+      <p class="rd-note">${h(T("Aktion ist nicht genormt: Was ein Hersteller schnell nennt, heißt beim anderen mittel-schnell.", "Action is not standardised: what one maker calls fast, another calls medium-fast."))}</p>
+      ${castLink ? `<button type="button" class="linkbtn" data-go="${castLink}">${h(castLink === "spey" ? T("Spey-Würfe ansehen →", "See Spey casts →") : T("Einhandwürfe ansehen →", "See single-hand casts →"))}</button>` : ""}${srcs(pu.src.concat(ak, lk, ["trident"]))}`;
+    $("#rtLine").innerHTML = `<ul>${lf.out.map(s => `<li>${h(s)}</li>`).join("")}</ul>${two ? `<p>${h(headFacts(A)[0])}</p>` : ""}${srcs(lf.src.concat(two ? headFacts(A)[1] : []))}`;
   }
-  function draw() { drawCtl(); drawOut(); }
+  /* Der Schnur-Ratgeber (lineguide.js) hört mit: Rutentyp, Klasse, Aktion, Kopf und das grain-Fenster */
+  /* Fenster der nächsten Klasse: so viel Reserve hat man, wenn man für große Fliegen eine Klasse schwerer wählt */
+  const upGr = c => { try { return grains({...c, w: c.w + 1}); } catch (e) { return null; } };
+  const now = () => ({...A, gr: grains(A), up: upGr(A), two: TYPES[A.type].two, name: label(A)});
+  const tell = () => host.dispatchEvent(new CustomEvent("rod-change", {detail: now()}));
+  function draw() { drawCtl(); drawOut(); tell(); }
 
   host.addEventListener("click", e => {
-    const s = e.target.closest("[data-set]"), p = e.target.closest("[data-pre]"), c = e.target.closest("[data-cmp]"), ax = e.target.closest("[data-ax]"), go = e.target.closest("#rodText [data-go]");
+    const s = e.target.closest("[data-set]"), p = e.target.closest("[data-pre]"), c = e.target.closest("[data-cmp]"), ax = e.target.closest("[data-ax]"), go = e.target.closest("#rtUse [data-go]");
     if (go) { showTab(go.dataset.go); scrollTo(0, 0); return; }
     if (s) {
       const k = s.dataset.set, v = s.dataset.v;
@@ -384,9 +386,14 @@
   host.addEventListener("keydown", e => { const ax = e.target.closest("[data-ax]"); if (ax && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); ax.click(); } });
   host.addEventListener("pointerover", e => { const ax = e.target.closest("#rdSvg [data-ax]"); if (ax && e.pointerType === "mouse" && focus !== +ax.dataset.ax) { focus = +ax.dataset.ax; drawOut(); } });
   host.addEventListener("input", e => {
-    if (e.target.id === "rodLen") { A.len = +e.target.value; $('label[for="rodLen"]').innerHTML = `${h(T("Länge", "Length"))} <b>${ft(A.len)}</b> <span>(${m(A.len)} m)</span>`; drawOut(); }
-    if (e.target.id === "rodW") { A.w = +e.target.value; $('label[for="rodW"]').innerHTML = `${h(T("Schnurklasse", "Line weight"))} <b>#${A.w}</b>`; drawOut(); }
+    if (e.target.id === "rcLen") { A.len = +e.target.value; $('label[for="rcLen"]').innerHTML = `${h(T("Länge", "Length"))} <b>${ft(A.len)}</b> <span>(${m(A.len)} m)</span>`; drawOut(); tell(); }
+    if (e.target.id === "rcW") { A.w = +e.target.value; $('label[for="rcW"]').innerHTML = `${h(T("Schnurklasse", "Line weight"))} <b>#${A.w}</b>`; drawOut(); tell(); }
   });
+  window.rodNow = now;
+  /* Für die Schnur-Prüfung: Fenster und Bereiche je Rutentyp */
+  window.rodGrains = grains; window.rodTypes = TYPES;
+  /* Für den Schnur-Ratgeber: Rute auf einen passenden Typ stellen, wenn eine Schnur aus der Suche nicht zur Rute passt */
+  window.rodSet = c => { A = {...A, ...c}; draw(); };
   draw();
-  if (typeof pageMenu === "function") pageMenu(host, () => [{t: T("Konfigurator", "Configurator"), el: $("#rodCtl")}].concat(headsOf(host)));
+  if (typeof pageMenu === "function") pageMenu(host, () => headsOf(host));
 })();

@@ -1,0 +1,5005 @@
+{
+ "brand": "Scientific Anglers",
+ "checked": "2026-12-23",
+ "lines": [
+  {
+   "name": "Magnitude Smooth Infinity Clear Float",
+   "series": "Magnitude Smooth",
+   "kind": "WF",
+   "density": "Floating (clear head or 10 ft clear tip)",
+   "weights": "WF3F-WF8F",
+   "rating": "half size heavy",
+   "head_ft": "47-52",
+   "temp": "temperate",
+   "uses": [
+    "trout-dry",
+    "trout-nymph",
+    "indicator",
+    "streamer",
+    "bass",
+    "carp",
+    "all-round"
+   ],
+   "rod_action": "built for fast rods, works with a range of actions",
+   "note_en": "Clear-floating all-round freshwater line for wary fish; clear head or clear tip; best above 10 °C.",
+   "note_de": "Klar schwimmende Allround-Schnur fürs Süßwasser und scheue Fische, mit klarem Kopf oder klarer Spitze; am besten über 10 °C.",
+   "sizes": {
+    "3": {
+     "head_gr": 155,
+     "gr_30ft": 110,
+     "head_ft": 47
+    },
+    "4": {
+     "head_gr": 190,
+     "gr_30ft": 130,
+     "head_ft": 48
+    },
+    "5": {
+     "head_gr": 225,
+     "gr_30ft": 150,
+     "head_ft": 49
+    },
+    "6": {
+     "head_gr": 265,
+     "gr_30ft": 175,
+     "head_ft": 50
+    },
+    "7": {
+     "head_gr": 305,
+     "gr_30ft": 200,
+     "head_ft": 51
+    },
+    "8": {
+     "head_gr": 350,
+     "gr_30ft": 225,
+     "head_ft": 52
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/magnitude-smooth-infinity-clear-float/"
+  },
+  {
+   "name": "Magnitude Smooth Trout Expert Clear Tip Float",
+   "series": "Magnitude Smooth",
+   "kind": "WF",
+   "density": "Floating (10 ft clear tip)",
+   "weights": "WF4F-WF6F",
+   "rating": "true to weight",
+   "head_ft": "66-70",
+   "temp": "temperate",
+   "uses": [
+    "trout-dry",
+    "trout-nymph"
+   ],
+   "rod_action": null,
+   "note_en": "Long-head presentation line with clear tip for dry flies to pressured trout; optimized above 10 °C.",
+   "note_de": "Präsentationsschnur mit langem Kopf und klarer Spitze für Trockenfliegen auf vorsichtige Forellen; optimiert für über 10 °C.",
+   "sizes": {
+    "4": {
+     "head_gr": 240,
+     "gr_30ft": 120,
+     "head_ft": 66
+    },
+    "5": {
+     "head_gr": 300,
+     "gr_30ft": 140,
+     "head_ft": 68
+    },
+    "6": {
+     "head_gr": 340,
+     "gr_30ft": 160,
+     "head_ft": 70
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/magnitude-smooth-trout-expert-clear-tip-float/"
+  },
+  {
+   "name": "Magnitude Smooth Balance Clear Float",
+   "series": "Magnitude Smooth",
+   "kind": "WF",
+   "density": "Floating (15 ft clear tip or full clear)",
+   "weights": "WF7F-WF12F",
+   "rating": "overweighted (amount not stated)",
+   "head_ft": 43.5,
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Clear-floating saltwater line with a refined taper, accurate close and far, gentler than aggressive flats tapers.",
+   "note_de": "Klar schwimmende Salzwasserschnur mit ausgewogenem Taper, präzise nah und weit, sanfter als aggressive Flats-Schnüre.",
+   "sizes": {
+    "7": {
+     "head_gr": 205,
+     "head_ft": 43.5
+    },
+    "8": {
+     "head_gr": 235,
+     "head_ft": 43.5
+    },
+    "9": {
+     "head_gr": 270,
+     "head_ft": 43.5
+    },
+    "10": {
+     "head_gr": 305,
+     "head_ft": 43.5
+    },
+    "11": {
+     "head_gr": 350,
+     "head_ft": 43.5
+    },
+    "12": {
+     "head_gr": 405,
+     "head_ft": 43.5
+    }
+   },
+   "weight_basis": "first 30 ft",
+   "url": "https://scientificanglers.com/product/magnitude-smooth-balance-clear-float/"
+  },
+  {
+   "name": "Magnitude Smooth Infinity Salt Clear Float",
+   "series": "Magnitude Smooth",
+   "kind": "WF",
+   "density": "Floating (12 ft clear tip or full clear)",
+   "weights": "WF7F-WF12F",
+   "rating": "half size heavy",
+   "head_ft": "48-53",
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Long-head clear saltwater floater, half size heavy, for accurate distance casts and big flies in wind.",
+   "note_de": "Klare Salzwasser-Schwimmschnur mit langem Kopf, eine halbe Klasse schwerer, für präzise Weitwürfe und große Fliegen bei Wind.",
+   "sizes": {
+    "7": {
+     "head_gr": 285,
+     "gr_30ft": 200,
+     "head_ft": 48
+    },
+    "8": {
+     "head_gr": 330,
+     "gr_30ft": 225,
+     "head_ft": 49
+    },
+    "9": {
+     "head_gr": 395,
+     "gr_30ft": 260,
+     "head_ft": 50
+    },
+    "10": {
+     "head_gr": 475,
+     "gr_30ft": 305,
+     "head_ft": 51
+    },
+    "11": {
+     "head_gr": 560,
+     "gr_30ft": 355,
+     "head_ft": 52
+    },
+    "12": {
+     "head_gr": 665,
+     "gr_30ft": 415,
+     "head_ft": 53
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/magnitude-smooth-infinity-salt-clear-tip/"
+  },
+  {
+   "name": "Magnitude Smooth Grand Slam Clear Float",
+   "series": "Magnitude Smooth",
+   "kind": "WF",
+   "density": "Floating (10 ft clear tip or full clear)",
+   "weights": "WF6F-WF12F",
+   "rating": "3/4 size heavy",
+   "head_ft": 40,
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Short, powerful clear flats line for quick shots at bonefish, permit and tarpon with heavy flies.",
+   "note_de": "Kurze, kraftvolle klare Flats-Schnur für schnelle Würfe auf Bonefish, Permit und Tarpon mit schweren Fliegen.",
+   "sizes": {
+    "6": {
+     "head_gr": 230,
+     "gr_30ft": 180,
+     "head_ft": 40
+    },
+    "7": {
+     "head_gr": 255,
+     "gr_30ft": 205,
+     "head_ft": 40
+    },
+    "8": {
+     "head_gr": 300,
+     "gr_30ft": 235,
+     "head_ft": 40
+    },
+    "9": {
+     "head_gr": 335,
+     "gr_30ft": 270,
+     "head_ft": 40
+    },
+    "10": {
+     "head_gr": 405,
+     "gr_30ft": 320,
+     "head_ft": 40
+    },
+    "11": {
+     "head_gr": 450,
+     "gr_30ft": 370,
+     "head_ft": 40
+    },
+    "12": {
+     "head_gr": 515,
+     "gr_30ft": 435,
+     "head_ft": 40
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/magnitude-smooth-grand-slam-clear-tip/"
+  },
+  {
+   "name": "Magnitude Smooth Bonefish Plus Clear Float",
+   "series": "Magnitude Smooth",
+   "kind": "WF",
+   "density": "Floating (10 ft clear tip or full clear; full clear 7-9 wt)",
+   "weights": "WF6F-WF9F",
+   "rating": "half size heavy",
+   "head_ft": 50.5,
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Clear bonefish line: Grand Slam front with a longer head, only half heavy, turns over long leaders.",
+   "note_de": "Klare Bonefish-Schnur: Grand-Slam-Front mit längerem Kopf, nur eine halbe Klasse schwerer, streckt lange Vorfächer.",
+   "sizes": {
+    "6": {
+     "head_gr": 236,
+     "gr_30ft": 174,
+     "head_ft": 50.5
+    },
+    "7": {
+     "head_gr": 269,
+     "gr_30ft": 200,
+     "head_ft": 50.5
+    },
+    "8": {
+     "head_gr": 315,
+     "gr_30ft": 224,
+     "head_ft": 50.5
+    },
+    "9": {
+     "head_gr": 365,
+     "gr_30ft": 259,
+     "head_ft": 50.5
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/magnitude-smooth-bonefish-plus-clear-tip/"
+  },
+  {
+   "name": "Magnitude Smooth Tarpon Clear Float",
+   "series": "Magnitude Smooth",
+   "kind": "WF",
+   "density": "Floating (12 ft clear tip or full clear)",
+   "weights": "WF10F-WF12F",
+   "rating": null,
+   "head_ft": 36,
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Clear tarpon floater with short head for fast loading and a strong core for big fish.",
+   "note_de": "Klare Tarpon-Schwimmschnur mit kurzem Kopf zum schnellen Laden und starkem Kern für große Fische.",
+   "sizes": {
+    "10": {
+     "head_gr": 350,
+     "gr_30ft": 285,
+     "head_ft": 36
+    },
+    "11": {
+     "head_gr": 405,
+     "gr_30ft": 340,
+     "head_ft": 36
+    },
+    "12": {
+     "head_gr": 460,
+     "gr_30ft": 400,
+     "head_ft": 36
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/magnitude-smooth-tarpon-clear-tip/"
+  },
+  {
+   "name": "Magnitude Textured Infinity Clear Float",
+   "series": "Magnitude Textured",
+   "kind": "WF",
+   "density": "Floating (clear head or 10 ft clear tip)",
+   "weights": "WF3F-WF8F",
+   "rating": "half size heavy",
+   "head_ft": "47-52",
+   "temp": "temperate",
+   "uses": [
+    "trout-dry",
+    "trout-nymph",
+    "indicator",
+    "streamer",
+    "bass",
+    "carp",
+    "all-round"
+   ],
+   "rod_action": "built for fast rods, works with a range of actions",
+   "note_en": "Textured version of the clear all-round Infinity: shoots farther, floats high; optimized above 10 °C.",
+   "note_de": "Texturierte Version der klaren Allround-Infinity: schießt weiter, schwimmt höher; optimiert für über 10 °C.",
+   "sizes": {
+    "3": {
+     "head_gr": 155,
+     "gr_30ft": 110,
+     "head_ft": 47
+    },
+    "4": {
+     "head_gr": 190,
+     "gr_30ft": 130,
+     "head_ft": 48
+    },
+    "5": {
+     "head_gr": 225,
+     "gr_30ft": 150,
+     "head_ft": 49
+    },
+    "6": {
+     "head_gr": 260,
+     "gr_30ft": 175,
+     "head_ft": 50
+    },
+    "7": {
+     "head_gr": 305,
+     "gr_30ft": 200,
+     "head_ft": 51
+    },
+    "8": {
+     "head_gr": 350,
+     "gr_30ft": 225,
+     "head_ft": 52
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/magnitude-textured-infinity-clear-float/"
+  },
+  {
+   "name": "Magnitude Textured Trout Expert Clear Tip Float",
+   "series": "Magnitude Textured",
+   "kind": "WF",
+   "density": "Floating (10 ft clear tip)",
+   "weights": "WF4F-WF6F",
+   "rating": "true to weight",
+   "head_ft": "66-70",
+   "temp": "temperate",
+   "uses": [
+    "trout-dry",
+    "trout-nymph"
+   ],
+   "rod_action": null,
+   "note_en": "Textured, true-weight dry-fly line with long head and clear tip for selective trout above 10 °C.",
+   "note_de": "Texturierte, klassengerechte Trockenfliegenschnur mit langem Kopf und klarer Spitze für wählerische Forellen über 10 °C.",
+   "sizes": {
+    "4": {
+     "head_gr": 240,
+     "gr_30ft": 120,
+     "head_ft": 66
+    },
+    "5": {
+     "head_gr": 300,
+     "gr_30ft": 140,
+     "head_ft": 68
+    },
+    "6": {
+     "head_gr": 340,
+     "gr_30ft": 160,
+     "head_ft": 70
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/magnitude-textured-trout-expert-clear-tip-float/"
+  },
+  {
+   "name": "Magnitude Textured Balance Clear Float",
+   "series": "Magnitude Textured",
+   "kind": "WF",
+   "density": "Floating (15 ft clear tip or full clear)",
+   "weights": "WF7F-WF12F",
+   "rating": "overweighted (amount not stated)",
+   "head_ft": 43.5,
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Textured clear saltwater line with a balanced, refined taper for accurate casts at all ranges.",
+   "note_de": "Texturierte klare Salzwasserschnur mit ausgewogenem Taper für präzise Würfe auf jede Distanz.",
+   "sizes": {
+    "7": {
+     "head_gr": 205,
+     "head_ft": 43.5
+    },
+    "8": {
+     "head_gr": 235,
+     "head_ft": 43.5
+    },
+    "9": {
+     "head_gr": 270,
+     "head_ft": 43.5
+    },
+    "10": {
+     "head_gr": 305,
+     "head_ft": 43.5
+    },
+    "11": {
+     "head_gr": 350,
+     "head_ft": 43.5
+    },
+    "12": {
+     "head_gr": 405,
+     "head_ft": 43.5
+    }
+   },
+   "weight_basis": "first 30 ft",
+   "url": "https://scientificanglers.com/product/magnitude-textured-balance-clear-float/"
+  },
+  {
+   "name": "Magnitude Textured Infinity Salt Clear Float",
+   "series": "Magnitude Textured",
+   "kind": "WF",
+   "density": "Floating (12 ft clear tip 7-12 wt; full clear 8-10 wt)",
+   "weights": "WF7F-WF12F",
+   "rating": "half size heavy",
+   "head_ft": "48-53",
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Textured clear long-head saltwater line, half heavy, for distance accuracy and big flies in wind.",
+   "note_de": "Texturierte klare Salzwasserschnur mit langem Kopf, halbe Klasse schwerer, für Präzision auf Distanz und große Fliegen bei Wind.",
+   "sizes": {
+    "7": {
+     "head_gr": 285,
+     "gr_30ft": 200,
+     "head_ft": 48
+    },
+    "8": {
+     "head_gr": 330,
+     "gr_30ft": 225,
+     "head_ft": 49
+    },
+    "9": {
+     "head_gr": 395,
+     "gr_30ft": 260,
+     "head_ft": 50
+    },
+    "10": {
+     "head_gr": 475,
+     "gr_30ft": 305,
+     "head_ft": 51
+    },
+    "11": {
+     "head_gr": 560,
+     "gr_30ft": 355,
+     "head_ft": 52
+    },
+    "12": {
+     "head_gr": 665,
+     "gr_30ft": 415,
+     "head_ft": 53
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/magnitude-textured-infinity-salt-clear-tip/"
+  },
+  {
+   "name": "Magnitude Textured Grand Slam Clear Float",
+   "series": "Magnitude Textured",
+   "kind": "WF",
+   "density": "Floating (10 ft clear tip 6-12 wt; full clear 8-11 wt)",
+   "weights": "WF6F-WF12F",
+   "rating": "3/4 size heavy",
+   "head_ft": 40,
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Textured clear flats line with short powerful head for quick shots and heavy flies in wind.",
+   "note_de": "Texturierte klare Flats-Schnur mit kurzem, kraftvollem Kopf für schnelle Würfe und schwere Fliegen bei Wind.",
+   "sizes": {
+    "6": {
+     "head_gr": 230,
+     "gr_30ft": 180,
+     "head_ft": 40
+    },
+    "7": {
+     "head_gr": 255,
+     "gr_30ft": 205,
+     "head_ft": 40
+    },
+    "8": {
+     "head_gr": 300,
+     "gr_30ft": 235,
+     "head_ft": 40
+    },
+    "9": {
+     "head_gr": 335,
+     "gr_30ft": 270,
+     "head_ft": 40
+    },
+    "10": {
+     "head_gr": 405,
+     "gr_30ft": 320,
+     "head_ft": 40
+    },
+    "11": {
+     "head_gr": 450,
+     "gr_30ft": 370,
+     "head_ft": 40
+    },
+    "12": {
+     "head_gr": 515,
+     "gr_30ft": 435,
+     "head_ft": 40
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/magnitude-textured-grand-slam-clear-float/"
+  },
+  {
+   "name": "Magnitude Textured Bonefish Plus Clear Float",
+   "series": "Magnitude Textured",
+   "kind": "WF",
+   "density": "Floating (10 ft clear tip 6-9 wt; full clear 7-9 wt)",
+   "weights": "WF6F-WF9F",
+   "rating": "half size heavy",
+   "head_ft": 50.5,
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Textured clear bonefish line with longer head, half heavy, for long leaders and stealthy flats casts.",
+   "note_de": "Texturierte klare Bonefish-Schnur mit längerem Kopf, halbe Klasse schwerer, für lange Vorfächer und unauffällige Flats-Würfe.",
+   "sizes": {
+    "6": {
+     "head_gr": 255,
+     "gr_30ft": 175,
+     "head_ft": 50.5
+    },
+    "7": {
+     "head_gr": 280,
+     "gr_30ft": 200,
+     "head_ft": 50.5
+    },
+    "8": {
+     "head_gr": 330,
+     "gr_30ft": 225,
+     "head_ft": 50.5
+    },
+    "9": {
+     "head_gr": 370,
+     "gr_30ft": 260,
+     "head_ft": 50.5
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/magnitude-textured-bonefish-plus-clear-float/"
+  },
+  {
+   "name": "Magnitude Textured Tarpon Clear Float",
+   "series": "Magnitude Textured",
+   "kind": "WF",
+   "density": "Floating (12 ft clear tip or full clear)",
+   "weights": "WF10F-WF12F",
+   "rating": null,
+   "head_ft": 36,
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Textured clear tarpon line: short head for quick loading, strong core for fighting big fish.",
+   "note_de": "Texturierte klare Tarpon-Schnur: kurzer Kopf zum schnellen Laden, starker Kern für den Drill großer Fische.",
+   "sizes": {
+    "10": {
+     "head_gr": 350,
+     "gr_30ft": 285,
+     "head_ft": 36
+    },
+    "11": {
+     "head_gr": 405,
+     "gr_30ft": 340,
+     "head_ft": 36
+    },
+    "12": {
+     "head_gr": 460,
+     "gr_30ft": 400,
+     "head_ft": 36
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/magnitude-textured-tarpon-clear-float/"
+  },
+  {
+   "name": "Amplitude Smooth Infinity",
+   "series": "Amplitude Smooth",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF3F-WF8F (some colors, incl. glow and camo, only in part of the range)",
+   "rating": "half size heavy",
+   "head_ft": "47-52",
+   "temp": "temperate",
+   "uses": [
+    "trout-dry",
+    "trout-nymph",
+    "indicator",
+    "streamer",
+    "bass",
+    "carp",
+    "all-round"
+   ],
+   "rod_action": "built for fast rods, works with a range of actions",
+   "note_en": "Do-it-all freshwater floater with long head: mends well, handles dries through streamers.",
+   "note_de": "Vielseitige Süßwasser-Schwimmschnur mit langem Kopf: lässt sich gut menden, von Trockenfliege bis Streamer.",
+   "sizes": {
+    "3": {
+     "head_gr": 155,
+     "gr_30ft": 110,
+     "head_ft": 47
+    },
+    "4": {
+     "head_gr": 190,
+     "gr_30ft": 130,
+     "head_ft": 48
+    },
+    "5": {
+     "head_gr": 225,
+     "gr_30ft": 150,
+     "head_ft": 49
+    },
+    "6": {
+     "head_gr": 265,
+     "gr_30ft": 175,
+     "head_ft": 50
+    },
+    "7": {
+     "head_gr": 305,
+     "gr_30ft": 200,
+     "head_ft": 51
+    },
+    "8": {
+     "head_gr": 350,
+     "gr_30ft": 225,
+     "head_ft": 52
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/amplitude-smooth-infinity/"
+  },
+  {
+   "name": "Amplitude Smooth Infinity Plus",
+   "series": "Amplitude Smooth",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF4F-WF8F",
+   "rating": "one size heavy (one size down = AFFTA true weight)",
+   "head_ft": "48-52",
+   "temp": "temperate",
+   "uses": [
+    "trout-nymph",
+    "indicator",
+    "streamer",
+    "bass",
+    "all-round"
+   ],
+   "rod_action": "for the fastest rods; go one size lighter for slower rods",
+   "note_en": "Infinity taper scaled up a full size for very fast rods and heavier trout rigs.",
+   "note_de": "Infinity-Taper eine ganze Klasse schwerer, für sehr schnelle Ruten und schwerere Forellen-Montagen.",
+   "sizes": {
+    "4": {
+     "head_gr": 205,
+     "gr_30ft": 140,
+     "head_ft": 48
+    },
+    "5": {
+     "head_gr": 245,
+     "gr_30ft": 160,
+     "head_ft": 49
+    },
+    "6": {
+     "head_gr": 285,
+     "gr_30ft": 185,
+     "head_ft": 50
+    },
+    "7": {
+     "head_gr": 330,
+     "gr_30ft": 210,
+     "head_ft": 51
+    },
+    "8": {
+     "head_gr": 385,
+     "gr_30ft": 240,
+     "head_ft": 52
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/amplitude-smooth-infinity-plus/"
+  },
+  {
+   "name": "Amplitude Smooth Infinity Warm",
+   "series": "Amplitude Smooth",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF5F-WF9F",
+   "rating": "half size heavy",
+   "head_ft": "48-52",
+   "temp": "warm",
+   "uses": [
+    "bass",
+    "carp",
+    "trout-dry",
+    "streamer",
+    "all-round"
+   ],
+   "rod_action": null,
+   "note_en": "Infinity taper with warm-weather coating for summer: small poppers, hoppers and streamers.",
+   "note_de": "Infinity-Taper mit Beschichtung für warmes Wetter, für den Sommer: kleine Popper, Hopper und Streamer.",
+   "sizes": {
+    "5": {
+     "head_gr": 225,
+     "gr_30ft": 150,
+     "head_ft": 48
+    },
+    "6": {
+     "head_gr": 265,
+     "gr_30ft": 175,
+     "head_ft": 49
+    },
+    "7": {
+     "head_gr": 305,
+     "gr_30ft": 200,
+     "head_ft": 50
+    },
+    "8": {
+     "head_gr": 350,
+     "gr_30ft": 225,
+     "head_ft": 51
+    },
+    "9": {
+     "head_gr": 395,
+     "gr_30ft": 260,
+     "head_ft": 52
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/amplitude-smooth-infinity-warm/"
+  },
+  {
+   "name": "Amplitude Smooth MPX",
+   "series": "Amplitude Smooth",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF3F-WF8F",
+   "rating": "half size heavy",
+   "head_ft": "32-42",
+   "temp": "temperate",
+   "uses": [
+    "trout-dry",
+    "trout-nymph",
+    "indicator",
+    "streamer",
+    "bass",
+    "carp",
+    "all-round"
+   ],
+   "rod_action": "built for fast rods, works with a range of actions",
+   "note_en": "Compact front-weighted all-round taper, half heavy, strong with bigger dries, nymphs and streamers.",
+   "note_de": "Kompakter, vorne betonter Allround-Taper, halbe Klasse schwerer, stark mit größeren Trockenfliegen, Nymphen und Streamern.",
+   "sizes": {
+    "3": {
+     "head_gr": 120,
+     "gr_30ft": 110,
+     "head_ft": 32
+    },
+    "4": {
+     "head_gr": 140,
+     "gr_30ft": 130,
+     "head_ft": 34
+    },
+    "5": {
+     "head_gr": 175,
+     "gr_30ft": 150,
+     "head_ft": 36
+    },
+    "6": {
+     "head_gr": 210,
+     "gr_30ft": 175,
+     "head_ft": 38
+    },
+    "7": {
+     "head_gr": 260,
+     "gr_30ft": 200,
+     "head_ft": 40
+    },
+    "8": {
+     "head_gr": 305,
+     "gr_30ft": 225,
+     "head_ft": 42
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/amplitude-smooth-mpx/"
+  },
+  {
+   "name": "Amplitude Smooth Trout GP",
+   "series": "Amplitude Smooth",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF3F-WF8F",
+   "rating": "1/4 size heavy",
+   "head_ft": "49.5-53",
+   "temp": "temperate",
+   "uses": [
+    "trout-dry",
+    "trout-nymph",
+    "all-round"
+   ],
+   "rod_action": null,
+   "note_en": "Finesse-leaning general trout floater with mid-length head, for anglers who seldom fish heavy rigs.",
+   "note_de": "Feiner ausgelegte Allround-Forellenschnur mit mittellangem Kopf, für alle, die selten schwere Montagen fischen.",
+   "sizes": {
+    "3": {
+     "head_gr": 160,
+     "gr_30ft": 105,
+     "head_ft": 49.5
+    },
+    "4": {
+     "head_gr": 185,
+     "gr_30ft": 125,
+     "head_ft": 49.5
+    },
+    "5": {
+     "head_gr": 220,
+     "gr_30ft": 145,
+     "head_ft": 50.5
+    },
+    "6": {
+     "head_gr": 255,
+     "gr_30ft": 170,
+     "head_ft": 51
+    },
+    "7": {
+     "head_gr": 300,
+     "gr_30ft": 195,
+     "head_ft": 52
+    },
+    "8": {
+     "head_gr": 345,
+     "gr_30ft": 220,
+     "head_ft": 53
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/amplitude-smooth-trout-gp/"
+  },
+  {
+   "name": "Amplitude Smooth Trout Expert",
+   "series": "Amplitude Smooth",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF2F-WF7F",
+   "rating": "true to weight",
+   "head_ft": "65-73",
+   "temp": "temperate",
+   "uses": [
+    "trout-dry",
+    "trout-nymph"
+   ],
+   "rod_action": "suits glass and bamboo rods",
+   "note_en": "True-weight long-head line for delicate dry-fly presentations to rising trout at medium to long range.",
+   "note_de": "Klassengerechte Schnur mit langem Kopf für feine Trockenfliegen-Präsentation auf steigende Forellen auf mittlere bis weite Distanz.",
+   "sizes": {
+    "2": {
+     "head_gr": 170,
+     "gr_30ft": 80,
+     "head_ft": 65
+    },
+    "3": {
+     "head_gr": 195,
+     "gr_30ft": 100,
+     "head_ft": 65
+    },
+    "4": {
+     "head_gr": 240,
+     "gr_30ft": 120,
+     "head_ft": 67
+    },
+    "5": {
+     "head_gr": 300,
+     "gr_30ft": 140,
+     "head_ft": 69
+    },
+    "6": {
+     "head_gr": 340,
+     "gr_30ft": 160,
+     "head_ft": 71
+    },
+    "7": {
+     "head_gr": 405,
+     "gr_30ft": 185,
+     "head_ft": 73
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/amplitude-smooth-trout-expert/"
+  },
+  {
+   "name": "Amplitude Smooth Double Taper",
+   "series": "Amplitude Smooth",
+   "kind": "DT",
+   "density": "Floating",
+   "weights": "DT3F-DT5F",
+   "rating": "true to weight",
+   "head_ft": "72-75 (belly)",
+   "temp": "temperate",
+   "uses": [
+    "trout-dry",
+    "trout-nymph",
+    "small-stream"
+   ],
+   "rod_action": "suits classic, glass and bamboo rods",
+   "note_en": "Classic true-weight double taper for delicate dry flies and small nymphs on traditional rods.",
+   "note_de": "Klassische, klassengerechte Doppelt-verjüngte Schnur für feine Trockenfliegen und kleine Nymphen an traditionellen Ruten.",
+   "sizes": {
+    "3": {
+     "head_gr": 100,
+     "belly_ft": 75
+    },
+    "4": {
+     "head_gr": 120,
+     "belly_ft": 73.5
+    },
+    "5": {
+     "head_gr": 140,
+     "belly_ft": 72
+    }
+   },
+   "weight_basis": "first 30 ft",
+   "url": "https://scientificanglers.com/product/amplitude-smooth-double-taper/"
+  },
+  {
+   "name": "Amplitude Smooth Creek Trout",
+   "series": "Amplitude Smooth",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF2F-WF6F",
+   "rating": "one size heavy",
+   "head_ft": "21.5-25",
+   "temp": "temperate",
+   "uses": [
+    "small-stream",
+    "trout-dry",
+    "trout-nymph",
+    "streamer"
+   ],
+   "rod_action": null,
+   "note_en": "Very short, front-weighted head for small creeks: loads at close range, roll casts, turns over weighted flies.",
+   "note_de": "Sehr kurzer, frontlastiger Kopf für kleine Bäche: lädt auf kurze Distanz, gut zum Rollwurf, streckt beschwerte Fliegen.",
+   "sizes": {
+    "2": {
+     "head_gr": 100,
+     "gr_30ft": 100,
+     "head_ft": 21.5
+    },
+    "3": {
+     "head_gr": 120,
+     "gr_30ft": 120,
+     "head_ft": 22
+    },
+    "4": {
+     "head_gr": 140,
+     "gr_30ft": 140,
+     "head_ft": 23
+    },
+    "5": {
+     "head_gr": 160,
+     "gr_30ft": 160,
+     "head_ft": 24
+    },
+    "6": {
+     "head_gr": 185,
+     "gr_30ft": 185,
+     "head_ft": 25
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/amplitude-smooth-creek-trout/"
+  },
+  {
+   "name": "Amplitude Smooth Panfish",
+   "series": "Amplitude Smooth",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF2F-WF6F",
+   "rating": "true to weight",
+   "head_ft": "56-58",
+   "temp": "warm",
+   "uses": [
+    "bass"
+   ],
+   "rod_action": null,
+   "note_en": "True-weight warm-weather floater for panfish: short-to-medium casts with small dries, nymphs and poppers.",
+   "note_de": "Klassengerechte Schwimmschnur für warmes Wetter und Barsche/Sonnenbarsche: kurze bis mittlere Würfe mit kleinen Fliegen und Poppern.",
+   "sizes": {
+    "2": {
+     "head_gr": 80,
+     "head_ft": 56
+    },
+    "3": {
+     "head_gr": 100,
+     "head_ft": 57
+    },
+    "4": {
+     "head_gr": 120,
+     "head_ft": 58
+    },
+    "5": {
+     "head_gr": 140,
+     "head_ft": 58
+    },
+    "6": {
+     "head_gr": 160,
+     "head_ft": 58
+    }
+   },
+   "weight_basis": "first 30 ft",
+   "url": "https://scientificanglers.com/product/amplitude-smooth-panfish/"
+  },
+  {
+   "name": "Amplitude Smooth Carp",
+   "series": "Amplitude Smooth",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF6F-WF8F",
+   "rating": "half size heavy",
+   "head_ft": "45-45.5",
+   "temp": "warm",
+   "uses": [
+    "carp",
+    "bass"
+   ],
+   "rod_action": null,
+   "note_en": "Front-weighted carp taper for fast shots at tailing or cruising carp, with warm-weather coating.",
+   "note_de": "Frontlastiger Karpfen-Taper für schnelle Würfe auf gründelnde oder ziehende Karpfen, mit Beschichtung für Wärme.",
+   "sizes": {
+    "6": {
+     "head_gr": 240,
+     "gr_30ft": 175,
+     "head_ft": 45
+    },
+    "7": {
+     "head_gr": 270,
+     "gr_30ft": 200,
+     "head_ft": 45
+    },
+    "8": {
+     "head_gr": 305,
+     "gr_30ft": 225,
+     "head_ft": 45
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/amplitude-smooth-carp/"
+  },
+  {
+   "name": "Amplitude Smooth Titan Long",
+   "series": "Amplitude Smooth",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF5F-WF10F",
+   "rating": "two sizes heavy",
+   "head_ft": 43,
+   "temp": "temperate",
+   "uses": [
+    "streamer",
+    "bass",
+    "pike-musky",
+    "carp"
+   ],
+   "rod_action": null,
+   "note_en": "Two sizes heavy for big streamers and bass bugs, with long rear taper for mending and control.",
+   "note_de": "Zwei Klassen schwerer für große Streamer und Bass-Bugs, mit langem hinteren Taper zum Menden und für Kontrolle.",
+   "sizes": {
+    "5": {
+     "head_gr": 245,
+     "gr_30ft": 185,
+     "head_ft": 43
+    },
+    "6": {
+     "head_gr": 280,
+     "gr_30ft": 210,
+     "head_ft": 43
+    },
+    "7": {
+     "head_gr": 320,
+     "gr_30ft": 240,
+     "head_ft": 43
+    },
+    "8": {
+     "head_gr": 380,
+     "gr_30ft": 280,
+     "head_ft": 43
+    },
+    "9": {
+     "head_gr": 435,
+     "gr_30ft": 330,
+     "head_ft": 43
+    },
+    "10": {
+     "head_gr": 505,
+     "gr_30ft": 380,
+     "head_ft": 43
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/amplitude-smooth-titan-long/"
+  },
+  {
+   "name": "Amplitude Smooth Anadro Indicator",
+   "series": "Amplitude Smooth",
+   "kind": "Indicator",
+   "density": "Floating",
+   "weights": "WF4F-WF9F",
+   "rating": "1.5 sizes heavy",
+   "head_ft": "60-63",
+   "temp": "temperate",
+   "uses": [
+    "indicator",
+    "trout-nymph",
+    "switch"
+   ],
+   "rod_action": "on switch rods use one size heavier",
+   "note_en": "Long-belly indicator line for big rivers: long mends, heavy nymph and dry-dropper rigs, steelhead too.",
+   "note_de": "Indikatorschnur mit langem Bauch für große Flüsse: weite Mends, schwere Nymphen- und Dry-Dropper-Montagen, auch für Steelhead.",
+   "sizes": {
+    "4": {
+     "head_gr": 280,
+     "gr_30ft": 150,
+     "head_ft": 60
+    },
+    "5": {
+     "head_gr": 325,
+     "gr_30ft": 175,
+     "head_ft": 60
+    },
+    "6": {
+     "head_gr": 355,
+     "gr_30ft": 200,
+     "head_ft": 60
+    },
+    "7": {
+     "head_gr": 405,
+     "gr_30ft": 225,
+     "head_ft": 61
+    },
+    "8": {
+     "head_gr": 455,
+     "gr_30ft": 260,
+     "head_ft": 62
+    },
+    "9": {
+     "head_gr": 560,
+     "gr_30ft": 305,
+     "head_ft": 63
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/amplitude-smooth-anadro-indicator/"
+  },
+  {
+   "name": "Amplitude Smooth Striper",
+   "series": "Amplitude Smooth",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF8F-WF10F",
+   "rating": "two sizes heavy",
+   "head_ft": 30,
+   "temp": "warm",
+   "uses": [
+    "salt-cold",
+    "streamer"
+   ],
+   "rod_action": null,
+   "note_en": "Short, two-sizes-heavy floating head for throwing big flies to striped bass from boat or shore.",
+   "note_de": "Kurzer, zwei Klassen schwererer Schwimmkopf, um große Fliegen vom Boot oder Ufer auf Streifenbarsch zu werfen.",
+   "sizes": {
+    "8": {
+     "head_gr": 280,
+     "gr_30ft": 280,
+     "head_ft": 30
+    },
+    "9": {
+     "head_gr": 330,
+     "gr_30ft": 330,
+     "head_ft": 30
+    },
+    "10": {
+     "head_gr": 380,
+     "gr_30ft": 380,
+     "head_ft": 30
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/amplitude-smooth-striper/"
+  },
+  {
+   "name": "Amplitude Smooth Titan GT",
+   "series": "Amplitude Smooth",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF11F-WF12F",
+   "rating": "one size heavy",
+   "head_ft": 32.5,
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Big-game floater on a 65-lb tropical core for GT, tuna and similar, one size heavy.",
+   "note_de": "Big-Game-Schwimmschnur mit 65-lb-Tropenkern für GT, Thun und Ähnliches, eine Klasse schwerer.",
+   "sizes": {
+    "11": {
+     "head_gr": 495,
+     "gr_30ft": 380,
+     "head_ft": 32.5
+    },
+    "12": {
+     "head_gr": 540,
+     "gr_30ft": 450,
+     "head_ft": 32.5
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/amplitude-smooth-titan-gt/"
+  },
+  {
+   "name": "Amplitude Smooth Tarpon",
+   "series": "Amplitude Smooth",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF10F-WF12F",
+   "rating": null,
+   "head_ft": 36,
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Short-head tarpon line with 45-lb core and muted colors for quick shots at laid-up or moving fish.",
+   "note_de": "Tarpon-Schnur mit kurzem Kopf, 45-lb-Kern und gedeckten Farben für schnelle Würfe auf stehende oder ziehende Fische.",
+   "sizes": {
+    "10": {
+     "head_gr": 350,
+     "gr_30ft": 285,
+     "head_ft": 36
+    },
+    "11": {
+     "head_gr": 405,
+     "gr_30ft": 340,
+     "head_ft": 36
+    },
+    "12": {
+     "head_gr": 460,
+     "gr_30ft": 400,
+     "head_ft": 36
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/amplitude-smooth-tarpon/"
+  },
+  {
+   "name": "Amplitude Smooth Bonefish",
+   "series": "Amplitude Smooth",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF6F-WF9F",
+   "rating": "true to weight",
+   "head_ft": "35.5-41.8",
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "True-weight compound head for soft, accurate deliveries to spooky bonefish, best at 60-80 feet.",
+   "note_de": "Klassengerechter Compound-Kopf für sanfte, präzise Präsentation auf scheue Bonefish, ideal auf etwa 18-24 m.",
+   "sizes": {
+    "6": {
+     "head_gr": 160,
+     "head_ft": 35.5
+    },
+    "7": {
+     "head_gr": 185,
+     "head_ft": 37.5
+    },
+    "8": {
+     "head_gr": 210,
+     "head_ft": 39.7
+    },
+    "9": {
+     "head_gr": 240,
+     "head_ft": 41.8
+    }
+   },
+   "weight_basis": "first 30 ft",
+   "url": "https://scientificanglers.com/product/amplitude-smooth-bonefish/"
+  },
+  {
+   "name": "Amplitude Smooth Bonefish Plus",
+   "series": "Amplitude Smooth",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF6F-WF9F",
+   "rating": "half size heavy",
+   "head_ft": 50.5,
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Grand Slam-based flats taper with a longer head, only half heavy, that turns over long leaders.",
+   "note_de": "Flats-Taper auf Grand-Slam-Basis mit längerem Kopf, nur halbe Klasse schwerer, streckt lange Vorfächer.",
+   "sizes": {
+    "6": {
+     "head_gr": 236,
+     "gr_30ft": 174,
+     "head_ft": 50.5
+    },
+    "7": {
+     "head_gr": 269,
+     "gr_30ft": 200,
+     "head_ft": 50.5
+    },
+    "8": {
+     "head_gr": 315,
+     "gr_30ft": 224,
+     "head_ft": 50.5
+    },
+    "9": {
+     "head_gr": 365,
+     "gr_30ft": 259,
+     "head_ft": 50.5
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/amplitude-smooth-bonefish-plus/"
+  },
+  {
+   "name": "Amplitude Smooth Grand Slam",
+   "series": "Amplitude Smooth",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF6F-WF12F",
+   "rating": "3/4 size heavy",
+   "head_ft": 40,
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Short, powerful tropical flats taper for bonefish, permit, tarpon and redfish, cuts through wind.",
+   "note_de": "Kurzer, kraftvoller tropischer Flats-Taper für Bonefish, Permit, Tarpon und Redfish, setzt sich gegen Wind durch.",
+   "sizes": {
+    "6": {
+     "head_gr": 230,
+     "gr_30ft": 180,
+     "head_ft": 40
+    },
+    "7": {
+     "head_gr": 255,
+     "gr_30ft": 205,
+     "head_ft": 40
+    },
+    "8": {
+     "head_gr": 300,
+     "gr_30ft": 235,
+     "head_ft": 40
+    },
+    "9": {
+     "head_gr": 335,
+     "gr_30ft": 270,
+     "head_ft": 40
+    },
+    "10": {
+     "head_gr": 405,
+     "gr_30ft": 320,
+     "head_ft": 40
+    },
+    "11": {
+     "head_gr": 450,
+     "gr_30ft": 370,
+     "head_ft": 40
+    },
+    "12": {
+     "head_gr": 515,
+     "gr_30ft": 435,
+     "head_ft": 40
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/amplitude-smooth-grand-slam/"
+  },
+  {
+   "name": "Amplitude Smooth Infinity Salt",
+   "series": "Amplitude Smooth",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF7F-WF12F",
+   "rating": "half size heavy",
+   "head_ft": "48-53",
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Long-head tropical saltwater line, half heavy, more accurate at distance than short-head tapers.",
+   "note_de": "Tropische Salzwasserschnur mit langem Kopf, halbe Klasse schwerer, auf Distanz präziser als Kurzkopf-Tapers.",
+   "sizes": {
+    "7": {
+     "head_gr": 285,
+     "gr_30ft": 200,
+     "head_ft": 48
+    },
+    "8": {
+     "head_gr": 330,
+     "gr_30ft": 225,
+     "head_ft": 49
+    },
+    "9": {
+     "head_gr": 395,
+     "gr_30ft": 260,
+     "head_ft": 50
+    },
+    "10": {
+     "head_gr": 475,
+     "gr_30ft": 305,
+     "head_ft": 51
+    },
+    "11": {
+     "head_gr": 560,
+     "gr_30ft": 355,
+     "head_ft": 52
+    },
+    "12": {
+     "head_gr": 665,
+     "gr_30ft": 415,
+     "head_ft": 53
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/amplitude-smooth-infinity-salt/"
+  },
+  {
+   "name": "Amplitude Smooth Redfish Warm",
+   "series": "Amplitude Smooth",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF6F-WF9F",
+   "rating": "half size heavy",
+   "head_ft": 31,
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Very short head for fast shots at tailing redfish in hot weather, on a tropical core.",
+   "note_de": "Sehr kurzer Kopf für schnelle Würfe auf tailende Redfish bei Hitze, mit Tropenkern.",
+   "sizes": {
+    "6": {
+     "head_gr": 180,
+     "gr_30ft": 175,
+     "head_ft": 31
+    },
+    "7": {
+     "head_gr": 205,
+     "gr_30ft": 200,
+     "head_ft": 31
+    },
+    "8": {
+     "head_gr": 235,
+     "gr_30ft": 225,
+     "head_ft": 31
+    },
+    "9": {
+     "head_gr": 275,
+     "gr_30ft": 260,
+     "head_ft": 31
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/amplitude-smooth-redfish-warm/"
+  },
+  {
+   "name": "Amplitude Smooth Redfish Cold",
+   "series": "Amplitude Smooth",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF8F-WF10F",
+   "rating": "half size heavy",
+   "head_ft": 31,
+   "temp": "cold",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Cold-weather version of the short-head redfish line for autumn and winter marsh fishing.",
+   "note_de": "Kaltwasser-Version der Redfish-Schnur mit kurzem Kopf für Herbst und Winter in der Marsch.",
+   "sizes": {
+    "8": {
+     "head_gr": 235,
+     "gr_30ft": 225,
+     "head_ft": 31
+    },
+    "9": {
+     "head_gr": 275,
+     "gr_30ft": 260,
+     "head_ft": 31
+    },
+    "10": {
+     "head_gr": 320,
+     "gr_30ft": 305,
+     "head_ft": 31
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/amplitude-smooth-redfish-cold/"
+  },
+  {
+   "name": "Amplitude Smooth Tropical/Jungle Titan",
+   "series": "Amplitude Smooth",
+   "kind": "WF",
+   "density": "Floating (camo tip)",
+   "weights": "WF6F-WF12F",
+   "rating": "two sizes heavy",
+   "head_ft": 43,
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical",
+    "streamer",
+    "bass"
+   ],
+   "rod_action": null,
+   "note_en": "Two-sizes-heavy tropical line with camo tip for big flies: tarpon, snook, peacock bass, golden dorado.",
+   "note_de": "Zwei Klassen schwerere Tropenschnur mit Tarnspitze für große Fliegen: Tarpon, Snook, Peacock Bass, Goldener Dorado.",
+   "sizes": {
+    "6": {
+     "head_gr": 280,
+     "gr_30ft": 210,
+     "head_ft": 43
+    },
+    "7": {
+     "head_gr": 320,
+     "gr_30ft": 240,
+     "head_ft": 43
+    },
+    "8": {
+     "head_gr": 380,
+     "gr_30ft": 280,
+     "head_ft": 43
+    },
+    "9": {
+     "head_gr": 435,
+     "gr_30ft": 330,
+     "head_ft": 43
+    },
+    "10": {
+     "head_gr": 505,
+     "gr_30ft": 380,
+     "head_ft": 43
+    },
+    "11": {
+     "head_gr": 610,
+     "gr_30ft": 450,
+     "head_ft": 43
+    },
+    "12": {
+     "head_gr": 680,
+     "gr_30ft": 500,
+     "head_ft": 43
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/amplitude-smooth-tropical-jungle-titan/"
+  },
+  {
+   "name": "Amplitude Textured Infinity",
+   "series": "Amplitude Textured",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF3F-WF8F",
+   "rating": "half size heavy",
+   "head_ft": "47-52",
+   "temp": "temperate",
+   "uses": [
+    "trout-dry",
+    "trout-nymph",
+    "indicator",
+    "streamer",
+    "bass",
+    "carp",
+    "all-round"
+   ],
+   "rod_action": "built for fast rods, works with a range of actions",
+   "note_en": "Textured all-round Infinity: textured tip floats higher, textured running line shoots farther.",
+   "note_de": "Texturierte Allround-Infinity: texturierte Spitze schwimmt höher, texturierte Schussschnur fliegt weiter.",
+   "sizes": {
+    "3": {
+     "head_gr": 155,
+     "gr_30ft": 110,
+     "head_ft": 47
+    },
+    "4": {
+     "head_gr": 190,
+     "gr_30ft": 130,
+     "head_ft": 48
+    },
+    "5": {
+     "head_gr": 225,
+     "gr_30ft": 150,
+     "head_ft": 49
+    },
+    "6": {
+     "head_gr": 260,
+     "gr_30ft": 175,
+     "head_ft": 50
+    },
+    "7": {
+     "head_gr": 305,
+     "gr_30ft": 200,
+     "head_ft": 51
+    },
+    "8": {
+     "head_gr": 350,
+     "gr_30ft": 225,
+     "head_ft": 52
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/amplitude-textured-infinity/"
+  },
+  {
+   "name": "Amplitude Textured MPX",
+   "series": "Amplitude Textured",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF3F-WF8F",
+   "rating": "half size heavy",
+   "head_ft": "32-42",
+   "temp": "temperate",
+   "uses": [
+    "trout-dry",
+    "trout-nymph",
+    "indicator",
+    "streamer",
+    "bass",
+    "carp",
+    "all-round"
+   ],
+   "rod_action": "built for fast rods",
+   "note_en": "Textured version of the compact all-round MPX taper for bigger dries, nymphs and streamers.",
+   "note_de": "Texturierte Version des kompakten Allround-Tapers MPX für größere Trockenfliegen, Nymphen und Streamer.",
+   "sizes": {
+    "3": {
+     "head_gr": 120,
+     "gr_30ft": 110,
+     "head_ft": 32
+    },
+    "4": {
+     "head_gr": 140,
+     "gr_30ft": 130,
+     "head_ft": 34
+    },
+    "5": {
+     "head_gr": 175,
+     "gr_30ft": 150,
+     "head_ft": 36
+    },
+    "6": {
+     "head_gr": 210,
+     "gr_30ft": 175,
+     "head_ft": 38
+    },
+    "7": {
+     "head_gr": 260,
+     "gr_30ft": 200,
+     "head_ft": 40
+    },
+    "8": {
+     "head_gr": 305,
+     "gr_30ft": 225,
+     "head_ft": 42
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/amplitude-textured-mpx/"
+  },
+  {
+   "name": "Amplitude Textured Trout GP",
+   "series": "Amplitude Textured",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF3F-WF8F",
+   "rating": "1/4 size heavy",
+   "head_ft": "49.5-53",
+   "temp": "temperate",
+   "uses": [
+    "trout-dry",
+    "trout-nymph",
+    "all-round"
+   ],
+   "rod_action": null,
+   "note_en": "Textured general trout line, quarter heavy, mid-length head for mending and accuracy at distance.",
+   "note_de": "Texturierte Allround-Forellenschnur, ein Viertel schwerer, mittellanger Kopf für Menden und Präzision auf Distanz.",
+   "sizes": {
+    "3": {
+     "head_gr": 160,
+     "gr_30ft": 105,
+     "head_ft": 49.5
+    },
+    "4": {
+     "head_gr": 185,
+     "gr_30ft": 125,
+     "head_ft": 49.5
+    },
+    "5": {
+     "head_gr": 220,
+     "gr_30ft": 145,
+     "head_ft": 50.5
+    },
+    "6": {
+     "head_gr": 255,
+     "gr_30ft": 170,
+     "head_ft": 51
+    },
+    "7": {
+     "head_gr": 300,
+     "gr_30ft": 195,
+     "head_ft": 52
+    },
+    "8": {
+     "head_gr": 345,
+     "gr_30ft": 220,
+     "head_ft": 53
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/amplitude-textured-trout-gp/"
+  },
+  {
+   "name": "Amplitude Textured Trout Expert",
+   "series": "Amplitude Textured",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF2F-WF7F",
+   "rating": "true to weight",
+   "head_ft": "65-73",
+   "temp": "temperate",
+   "uses": [
+    "trout-dry",
+    "trout-nymph"
+   ],
+   "rod_action": "suits glass and bamboo rods",
+   "note_en": "Textured true-weight dry-fly line with long head and long front taper for picky risers.",
+   "note_de": "Texturierte, klassengerechte Trockenfliegenschnur mit langem Kopf und langer Frontverjüngung für wählerische Steiger.",
+   "sizes": {
+    "2": {
+     "head_gr": 170,
+     "gr_30ft": 80,
+     "head_ft": 65
+    },
+    "3": {
+     "head_gr": 195,
+     "gr_30ft": 100,
+     "head_ft": 65
+    },
+    "4": {
+     "head_gr": 240,
+     "gr_30ft": 120,
+     "head_ft": 67
+    },
+    "5": {
+     "head_gr": 300,
+     "gr_30ft": 140,
+     "head_ft": 69
+    },
+    "6": {
+     "head_gr": 340,
+     "gr_30ft": 160,
+     "head_ft": 71
+    },
+    "7": {
+     "head_gr": 405,
+     "gr_30ft": 185,
+     "head_ft": 73
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/amplitude-textured-trout-expert/"
+  },
+  {
+   "name": "Amplitude Textured Double Taper",
+   "series": "Amplitude Textured",
+   "kind": "DT",
+   "density": "Floating",
+   "weights": "DT2F-DT5F",
+   "rating": "true to weight",
+   "head_ft": "72-76.5 (belly)",
+   "temp": "temperate",
+   "uses": [
+    "trout-dry",
+    "trout-nymph",
+    "small-stream"
+   ],
+   "rod_action": "suits classic, glass and bamboo rods",
+   "note_en": "Textured double taper for delicate dry-fly work; textured tip helps flies and line float.",
+   "note_de": "Texturierte Doppelt-verjüngte Schnur für feine Trockenfliegen-Fischerei; die texturierte Spitze schwimmt besonders gut.",
+   "sizes": {
+    "2": {
+     "head_gr": 80,
+     "belly_ft": 76.5
+    },
+    "3": {
+     "head_gr": 100,
+     "belly_ft": 75
+    },
+    "4": {
+     "head_gr": 120,
+     "belly_ft": 73.5
+    },
+    "5": {
+     "head_gr": 140,
+     "belly_ft": 72
+    }
+   },
+   "weight_basis": "first 30 ft",
+   "url": "https://scientificanglers.com/product/amplitude-textured-double-taper/"
+  },
+  {
+   "name": "Amplitude Textured Bass Bug",
+   "series": "Amplitude Textured",
+   "kind": "WF",
+   "density": "Floating (camo tip)",
+   "weights": "WF6F-WF8F",
+   "rating": "two sizes heavy",
+   "head_ft": 43,
+   "temp": "warm",
+   "uses": [
+    "bass",
+    "streamer"
+   ],
+   "rod_action": null,
+   "note_en": "Two-sizes-heavy bass line with warm-weather coating for big, wind-resistant poppers and streamers.",
+   "note_de": "Zwei Klassen schwerere Schwarzbarsch-Schnur mit Hitze-Beschichtung für große, windanfällige Popper und Streamer.",
+   "sizes": {
+    "6": {
+     "head_gr": 280,
+     "gr_30ft": 210,
+     "head_ft": 43
+    },
+    "7": {
+     "head_gr": 320,
+     "gr_30ft": 240,
+     "head_ft": 43
+    },
+    "8": {
+     "head_gr": 380,
+     "gr_30ft": 280,
+     "head_ft": 43
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/amplitude-bass-bug/"
+  },
+  {
+   "name": "Amplitude Textured Anadro Indicator",
+   "series": "Amplitude Textured",
+   "kind": "Indicator",
+   "density": "Floating",
+   "weights": "WF5F-WF9F",
+   "rating": "1.5 sizes heavy",
+   "head_ft": "60-63",
+   "temp": "temperate",
+   "uses": [
+    "indicator",
+    "trout-nymph",
+    "switch"
+   ],
+   "rod_action": "on switch rods use one size heavier",
+   "note_en": "Textured long-belly indicator line for big rivers, heavy nymph rigs and long mends.",
+   "note_de": "Texturierte Indikatorschnur mit langem Bauch für große Flüsse, schwere Nymphenmontagen und weite Mends.",
+   "sizes": {
+    "5": {
+     "head_gr": 325,
+     "gr_30ft": 175,
+     "head_ft": 60
+    },
+    "6": {
+     "head_gr": 355,
+     "gr_30ft": 200,
+     "head_ft": 60
+    },
+    "7": {
+     "head_gr": 405,
+     "gr_30ft": 225,
+     "head_ft": 61
+    },
+    "8": {
+     "head_gr": 455,
+     "gr_30ft": 260,
+     "head_ft": 62
+    },
+    "9": {
+     "head_gr": 560,
+     "gr_30ft": 305,
+     "head_ft": 63
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/amplitude-anadro/"
+  },
+  {
+   "name": "Amplitude Textured Infinity Salt",
+   "series": "Amplitude Textured",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF7F-WF11F",
+   "rating": "half size heavy",
+   "head_ft": "48-52",
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Textured long-head tropical saltwater line, half heavy, for accurate distance casts in wind.",
+   "note_de": "Texturierte tropische Salzwasserschnur mit langem Kopf, halbe Klasse schwerer, für präzise Weitwürfe bei Wind.",
+   "sizes": {
+    "7": {
+     "head_gr": 285,
+     "gr_30ft": 200,
+     "head_ft": 48
+    },
+    "8": {
+     "head_gr": 330,
+     "gr_30ft": 225,
+     "head_ft": 49
+    },
+    "9": {
+     "head_gr": 395,
+     "gr_30ft": 260,
+     "head_ft": 50
+    },
+    "10": {
+     "head_gr": 475,
+     "gr_30ft": 305,
+     "head_ft": 51
+    },
+    "11": {
+     "head_gr": 560,
+     "gr_30ft": 355,
+     "head_ft": 52
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/amplitude-textured-infinity-salt/"
+  },
+  {
+   "name": "Amplitude Textured Grand Slam",
+   "series": "Amplitude Textured",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF7F-WF12F",
+   "rating": "3/4 size heavy",
+   "head_ft": 40,
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Textured short-head flats line for quick shots at moving fish with crabs, shrimp and toads.",
+   "note_de": "Texturierte Flats-Schnur mit kurzem Kopf für schnelle Würfe auf ziehende Fische mit Krabben-, Garnelen- und Toad-Mustern.",
+   "sizes": {
+    "7": {
+     "head_gr": 255,
+     "gr_30ft": 205,
+     "head_ft": 40
+    },
+    "8": {
+     "head_gr": 300,
+     "gr_30ft": 235,
+     "head_ft": 40
+    },
+    "9": {
+     "head_gr": 335,
+     "gr_30ft": 270,
+     "head_ft": 40
+    },
+    "10": {
+     "head_gr": 405,
+     "gr_30ft": 320,
+     "head_ft": 40
+    },
+    "11": {
+     "head_gr": 450,
+     "gr_30ft": 370,
+     "head_ft": 40
+    },
+    "12": {
+     "head_gr": 515,
+     "gr_30ft": 435,
+     "head_ft": 40
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/amplitude-grand-slam/"
+  },
+  {
+   "name": "Amplitude Textured Bonefish",
+   "series": "Amplitude Textured",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF7F-WF9F",
+   "rating": "true to weight",
+   "head_ft": "37.5-41.8",
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Textured true-weight bonefish line with medium compound head for delicate, accurate flats casts.",
+   "note_de": "Texturierte, klassengerechte Bonefish-Schnur mit mittellangem Compound-Kopf für feine, präzise Flats-Würfe.",
+   "sizes": {
+    "7": {
+     "head_gr": 240,
+     "gr_30ft": 185,
+     "head_ft": 37.5
+    },
+    "8": {
+     "head_gr": 280,
+     "gr_30ft": 210,
+     "head_ft": 39.7
+    },
+    "9": {
+     "head_gr": 340,
+     "gr_30ft": 240,
+     "head_ft": 41.8
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/amplitude-bonefish/"
+  },
+  {
+   "name": "Amplitude Textured Bonefish Plus",
+   "series": "Amplitude Textured",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF7F-WF9F",
+   "rating": "half size heavy",
+   "head_ft": 50.5,
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Textured Bonefish Plus: longer head, half heavy, short front taper for long leaders.",
+   "note_de": "Texturierte Bonefish Plus: längerer Kopf, halbe Klasse schwerer, kurze Frontverjüngung für lange Vorfächer.",
+   "sizes": {
+    "7": {
+     "head_gr": 269,
+     "gr_30ft": 200,
+     "head_ft": 50.5
+    },
+    "8": {
+     "head_gr": 315,
+     "gr_30ft": 224,
+     "head_ft": 50.5
+    },
+    "9": {
+     "head_gr": 365,
+     "gr_30ft": 259,
+     "head_ft": 50.5
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/amplitude-textured-bonefish-plus/"
+  },
+  {
+   "name": "Amplitude Textured Tarpon",
+   "series": "Amplitude Textured",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF10F-WF12F",
+   "rating": null,
+   "head_ft": 36,
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Textured short-head tarpon line with high-strength core and muted colors for wary fish.",
+   "note_de": "Texturierte Tarpon-Schnur mit kurzem Kopf, hochfestem Kern und gedeckten Farben für vorsichtige Fische.",
+   "sizes": {
+    "10": {
+     "head_gr": 350,
+     "gr_30ft": 285,
+     "head_ft": 36
+    },
+    "11": {
+     "head_gr": 405,
+     "gr_30ft": 340,
+     "head_ft": 36
+    },
+    "12": {
+     "head_gr": 460,
+     "gr_30ft": 400,
+     "head_ft": 36
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/amplitude-textured-tarpon/"
+  },
+  {
+   "name": "Amplitude Textured Tropical Jungle Titan",
+   "series": "Amplitude Textured",
+   "kind": "WF",
+   "density": "Floating (camo tip)",
+   "weights": "WF8F-WF10F",
+   "rating": "two sizes heavy",
+   "head_ft": 43,
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical",
+    "streamer",
+    "bass"
+   ],
+   "rod_action": null,
+   "note_en": "Textured two-sizes-heavy tropical Titan for big flies to tarpon, snook and jungle species.",
+   "note_de": "Texturierte, zwei Klassen schwerere Tropen-Titan für große Fliegen auf Tarpon, Snook und Dschungelfische.",
+   "sizes": {
+    "8": {
+     "head_gr": 380,
+     "gr_30ft": 280,
+     "head_ft": 43
+    },
+    "9": {
+     "head_gr": 435,
+     "gr_30ft": 330,
+     "head_ft": 43
+    },
+    "10": {
+     "head_gr": 505,
+     "gr_30ft": 380,
+     "head_ft": 43
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/amplitude-tropical-titan/"
+  },
+  {
+   "name": "Mastery Infinity",
+   "series": "Mastery",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF3F-WF8F",
+   "rating": "half size heavy",
+   "head_ft": "47-52",
+   "temp": "temperate",
+   "uses": [
+    "trout-dry",
+    "trout-nymph",
+    "indicator",
+    "streamer",
+    "bass",
+    "carp",
+    "all-round"
+   ],
+   "rod_action": "built for fast rods, works with a range of actions",
+   "note_en": "Mid-price version of the versatile long-head Infinity taper for most freshwater fishing.",
+   "note_de": "Mittelpreisige Version des vielseitigen Infinity-Tapers mit langem Kopf für fast alles im Süßwasser.",
+   "sizes": {
+    "3": {
+     "head_gr": 155,
+     "gr_30ft": 110,
+     "head_ft": 47
+    },
+    "4": {
+     "head_gr": 190,
+     "gr_30ft": 130,
+     "head_ft": 48
+    },
+    "5": {
+     "head_gr": 225,
+     "gr_30ft": 150,
+     "head_ft": 49
+    },
+    "6": {
+     "head_gr": 265,
+     "gr_30ft": 175,
+     "head_ft": 50
+    },
+    "7": {
+     "head_gr": 305,
+     "gr_30ft": 200,
+     "head_ft": 51
+    },
+    "8": {
+     "head_gr": 350,
+     "gr_30ft": 225,
+     "head_ft": 52
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/mastery-infinity/"
+  },
+  {
+   "name": "Mastery MPX",
+   "series": "Mastery",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF3F-WF8F",
+   "rating": "half size heavy",
+   "head_ft": "32-42",
+   "temp": "temperate",
+   "uses": [
+    "trout-dry",
+    "trout-nymph",
+    "indicator",
+    "streamer",
+    "bass",
+    "carp",
+    "all-round"
+   ],
+   "rod_action": null,
+   "note_en": "Mid-price all-round MPX taper, successor of GPX: half heavy, good presentation, handles big flies.",
+   "note_de": "Mittelpreisiger Allround-Taper MPX, Nachfolger der GPX: halbe Klasse schwerer, gute Präsentation, auch für große Fliegen.",
+   "sizes": {
+    "3": {
+     "head_gr": 120,
+     "gr_30ft": 110,
+     "head_ft": 32
+    },
+    "4": {
+     "head_gr": 140,
+     "gr_30ft": 130,
+     "head_ft": 34
+    },
+    "5": {
+     "head_gr": 175,
+     "gr_30ft": 150,
+     "head_ft": 36
+    },
+    "6": {
+     "head_gr": 210,
+     "gr_30ft": 175,
+     "head_ft": 38
+    },
+    "7": {
+     "head_gr": 260,
+     "gr_30ft": 200,
+     "head_ft": 40
+    },
+    "8": {
+     "head_gr": 305,
+     "gr_30ft": 225,
+     "head_ft": 42
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/mastery-mpx/"
+  },
+  {
+   "name": "Mastery Trout GP",
+   "series": "Mastery",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF3F-WF8F",
+   "rating": "1/4 size heavy",
+   "head_ft": "49.5-53",
+   "temp": "temperate",
+   "uses": [
+    "trout-dry",
+    "trout-nymph",
+    "all-round"
+   ],
+   "rod_action": null,
+   "note_en": "Mid-price finesse-leaning general trout line, quarter heavy, for lighter rigs.",
+   "note_de": "Mittelpreisige, feiner ausgelegte Allround-Forellenschnur, ein Viertel schwerer, für leichtere Montagen.",
+   "sizes": {
+    "3": {
+     "head_gr": 160,
+     "gr_30ft": 105,
+     "head_ft": 49.5
+    },
+    "4": {
+     "head_gr": 185,
+     "gr_30ft": 125,
+     "head_ft": 49.5
+    },
+    "5": {
+     "head_gr": 220,
+     "gr_30ft": 145,
+     "head_ft": 50.5
+    },
+    "6": {
+     "head_gr": 255,
+     "gr_30ft": 170,
+     "head_ft": 51
+    },
+    "7": {
+     "head_gr": 300,
+     "gr_30ft": 195,
+     "head_ft": 52
+    },
+    "8": {
+     "head_gr": 345,
+     "gr_30ft": 220,
+     "head_ft": 53
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/mastery-trout-gp/"
+  },
+  {
+   "name": "Mastery Expert Distance",
+   "series": "Mastery",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF5F-WF7F",
+   "rating": "true to weight",
+   "head_ft": "68.5-72.5",
+   "temp": "temperate",
+   "uses": [
+    "trout-dry",
+    "trout-nymph"
+   ],
+   "rod_action": null,
+   "note_en": "Extra-long head and tapers (120 ft line) for smooth distance casting, long mends and wind.",
+   "note_de": "Extralanger Kopf und lange Verjüngungen (36,6 m Schnur) für ruhige Weitwürfe, weite Mends und Wind.",
+   "sizes": {
+    "5": {
+     "head_gr": 300,
+     "gr_30ft": 140,
+     "head_ft": 68.5
+    },
+    "6": {
+     "head_gr": 340,
+     "gr_30ft": 160,
+     "head_ft": 70.5
+    },
+    "7": {
+     "head_gr": 405,
+     "gr_30ft": 185,
+     "head_ft": 72.5
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/mastery-expert-distance/"
+  },
+  {
+   "name": "Mastery Double Taper",
+   "series": "Mastery",
+   "kind": "DT",
+   "density": "Floating",
+   "weights": "DT2F-DT6F",
+   "rating": "true to weight",
+   "head_ft": "75.5-81.5 (belly)",
+   "temp": "temperate",
+   "uses": [
+    "trout-dry",
+    "trout-nymph",
+    "small-stream"
+   ],
+   "rod_action": null,
+   "note_en": "Delicate double taper for short-to-medium dry-fly and small-nymph work on spring creeks and small streams.",
+   "note_de": "Feine Doppelt-verjüngte Schnur für Trockenfliege und kleine Nymphe auf kurze bis mittlere Distanz an Kreidebächen und kleinen Flüssen.",
+   "sizes": {
+    "2": {
+     "head_gr": 80,
+     "belly_ft": 81.5
+    },
+    "3": {
+     "head_gr": 100,
+     "belly_ft": 80
+    },
+    "4": {
+     "head_gr": 120,
+     "belly_ft": 78.5
+    },
+    "5": {
+     "head_gr": 140,
+     "belly_ft": 77
+    },
+    "6": {
+     "head_gr": 160,
+     "belly_ft": 75.5
+    }
+   },
+   "weight_basis": "first 30 ft",
+   "url": "https://scientificanglers.com/product/mastery-double-taper/"
+  },
+  {
+   "name": "Mastery Panfish",
+   "series": "Mastery",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF2F-WF6F",
+   "rating": "true to weight",
+   "head_ft": "56-58",
+   "temp": "warm",
+   "uses": [
+    "bass"
+   ],
+   "rod_action": "bamboo, fiberglass and slower graphite rods",
+   "note_en": "True-weight warm-weather panfish line for short-to-medium casts on slower rods.",
+   "note_de": "Klassengerechte Schnur für Sonnenbarsch & Co. bei Wärme, für kurze bis mittlere Würfe an langsameren Ruten.",
+   "sizes": {
+    "2": {
+     "head_gr": 80,
+     "head_ft": 56
+    },
+    "3": {
+     "head_gr": 100,
+     "head_ft": 57
+    },
+    "4": {
+     "head_gr": 120,
+     "head_ft": 58
+    },
+    "5": {
+     "head_gr": 140,
+     "head_ft": 58
+    },
+    "6": {
+     "head_gr": 160,
+     "head_ft": 58
+    }
+   },
+   "weight_basis": "first 30 ft",
+   "url": "https://scientificanglers.com/product/mastery-panfish/"
+  },
+  {
+   "name": "Mastery Titan Long",
+   "series": "Mastery",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF5F-WF10F",
+   "rating": "two sizes heavy",
+   "head_ft": 43,
+   "temp": "temperate",
+   "uses": [
+    "streamer",
+    "bass",
+    "pike-musky",
+    "carp"
+   ],
+   "rod_action": null,
+   "note_en": "Mid-price two-sizes-heavy big-fly line with long rear taper for control, from boat or wading.",
+   "note_de": "Mittelpreisige, zwei Klassen schwerere Schnur für große Fliegen mit langem hinteren Taper, vom Boot oder watend.",
+   "sizes": {
+    "5": {
+     "head_gr": 245,
+     "gr_30ft": 185,
+     "head_ft": 43
+    },
+    "6": {
+     "head_gr": 280,
+     "gr_30ft": 210,
+     "head_ft": 43
+    },
+    "7": {
+     "head_gr": 320,
+     "gr_30ft": 240,
+     "head_ft": 43
+    },
+    "8": {
+     "head_gr": 380,
+     "gr_30ft": 280,
+     "head_ft": 43
+    },
+    "9": {
+     "head_gr": 435,
+     "gr_30ft": 330,
+     "head_ft": 43
+    },
+    "10": {
+     "head_gr": 505,
+     "gr_30ft": 380,
+     "head_ft": 43
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/mastery-titan-long/"
+  },
+  {
+   "name": "Mastery Bass Bug",
+   "series": "Mastery",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF6F-WF9F",
+   "rating": "two sizes heavy",
+   "head_ft": 43,
+   "temp": "warm",
+   "uses": [
+    "bass",
+    "streamer"
+   ],
+   "rod_action": null,
+   "note_en": "Mid-price two-sizes-heavy bass line with warm-weather coating for big bugs and streamers.",
+   "note_de": "Mittelpreisige, zwei Klassen schwerere Schwarzbarsch-Schnur mit Hitze-Beschichtung für große Bugs und Streamer.",
+   "sizes": {
+    "6": {
+     "head_gr": 280,
+     "gr_30ft": 210,
+     "head_ft": 43
+    },
+    "7": {
+     "head_gr": 320,
+     "gr_30ft": 240,
+     "head_ft": 43
+    },
+    "8": {
+     "head_gr": 380,
+     "gr_30ft": 280,
+     "head_ft": 43
+    },
+    "9": {
+     "head_gr": 435,
+     "gr_30ft": 330,
+     "head_ft": 43
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/mastery-bass-bug/"
+  },
+  {
+   "name": "Mastery Anadro Indicator",
+   "series": "Mastery",
+   "kind": "Indicator",
+   "density": "Floating",
+   "weights": "WF5F-WF9F",
+   "rating": "1.5 sizes heavy",
+   "head_ft": "60-63",
+   "temp": "temperate",
+   "uses": [
+    "indicator",
+    "trout-nymph",
+    "switch"
+   ],
+   "rod_action": "on switch rods use one size heavier",
+   "note_en": "Mid-price long-belly indicator line for roll casts, long mends and heavy nymph rigs.",
+   "note_de": "Mittelpreisige Indikatorschnur mit langem Bauch für Rollwürfe, weite Mends und schwere Nymphenmontagen.",
+   "sizes": {
+    "5": {
+     "head_gr": 325,
+     "gr_30ft": 175,
+     "head_ft": 60
+    },
+    "6": {
+     "head_gr": 355,
+     "gr_30ft": 200,
+     "head_ft": 60
+    },
+    "7": {
+     "head_gr": 405,
+     "gr_30ft": 225,
+     "head_ft": 61
+    },
+    "8": {
+     "head_gr": 455,
+     "gr_30ft": 260,
+     "head_ft": 62
+    },
+    "9": {
+     "head_gr": 560,
+     "gr_30ft": 305,
+     "head_ft": 63
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/mastery-anadro/"
+  },
+  {
+   "name": "Mastery Euro Tactical Nymph Mono",
+   "series": "Mastery",
+   "kind": "Euro nymph",
+   "density": "Floating",
+   "weights": "Level 0-5 wt (.022 in, 80 ft)",
+   "rating": null,
+   "head_ft": null,
+   "temp": "temperate",
+   "uses": [
+    "euro",
+    "trout-nymph"
+   ],
+   "rod_action": "rods 0-5 wt",
+   "note_en": "Ultra-thin level euro-nymphing line on mono core, meets FIPS competition rules, very sensitive.",
+   "note_de": "Ultradünne, unverjüngte Euro-Nymphing-Schnur mit Monokern, wettkampfkonform nach FIPS, sehr sensibel.",
+   "sizes": null,
+   "weight_basis": null,
+   "url": "https://scientificanglers.com/product/mastery-competition-nymph/"
+  },
+  {
+   "name": "Mastery Euro Tactical Nymph Braided Core",
+   "series": "Mastery",
+   "kind": "Euro nymph",
+   "density": "Floating",
+   "weights": "Level or Double Taper, 0-5 wt (.022 in tip, 80 ft)",
+   "rating": null,
+   "head_ft": null,
+   "temp": "temperate",
+   "uses": [
+    "euro",
+    "trout-nymph"
+   ],
+   "rod_action": "rods 0-5 wt",
+   "note_en": "Braided-core euro line with little sag; level version for tight-lining, DT version also casts dries.",
+   "note_de": "Euro-Schnur mit geflochtenem Kern und wenig Durchhang; Level-Version fürs Tightlining, DT-Version wirft auch Trockenfliegen.",
+   "sizes": null,
+   "weight_basis": null,
+   "url": "https://scientificanglers.com/product/mastery-euro-tactical-nymph-braided-core/"
+  },
+  {
+   "name": "Mastery Grand Slam",
+   "series": "Mastery",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF7F-WF10F",
+   "rating": "page says both half size heavy (headline) and 3/4 size heavy (bullets)",
+   "head_ft": 40,
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Mid-price short-head tropical flats line for bonefish, permit and tarpon in wind.",
+   "note_de": "Mittelpreisige tropische Flats-Schnur mit kurzem Kopf für Bonefish, Permit und Tarpon bei Wind.",
+   "sizes": {
+    "7": {
+     "head_gr": 255,
+     "gr_30ft": 205,
+     "head_ft": 40
+    },
+    "8": {
+     "head_gr": 300,
+     "gr_30ft": 235,
+     "head_ft": 40
+    },
+    "9": {
+     "head_gr": 335,
+     "gr_30ft": 270,
+     "head_ft": 40
+    },
+    "10": {
+     "head_gr": 405,
+     "gr_30ft": 320,
+     "head_ft": 40
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/mastery-grand-slam/"
+  },
+  {
+   "name": "Mastery Grand Slam Cold",
+   "series": "Mastery",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF8F-WF12F",
+   "rating": null,
+   "head_ft": 40,
+   "temp": "cold",
+   "uses": [
+    "salt-cold"
+   ],
+   "rod_action": null,
+   "note_en": "Cold-weather Grand Slam taper for stripers and similar, or practice before a tropical trip.",
+   "note_de": "Grand-Slam-Taper für kaltes Wetter, für Streifenbarsch & Co. oder zum Üben vor einer Tropenreise.",
+   "sizes": {
+    "8": {
+     "head_gr": 300,
+     "gr_30ft": 235,
+     "head_ft": 40
+    },
+    "9": {
+     "head_gr": 335,
+     "gr_30ft": 270,
+     "head_ft": 40
+    },
+    "10": {
+     "head_gr": 405,
+     "gr_30ft": 320,
+     "head_ft": 40
+    },
+    "11": {
+     "head_gr": 450,
+     "gr_30ft": 365,
+     "head_ft": 40
+    },
+    "12": {
+     "head_gr": 515,
+     "gr_30ft": 435,
+     "head_ft": 40
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/mastery-grand-slam-cold/"
+  },
+  {
+   "name": "Mastery Saltwater",
+   "series": "Mastery",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF7F-WF10F",
+   "rating": "half size heavy",
+   "head_ft": "37.5-40",
+   "temp": "all",
+   "uses": [
+    "salt-tropical",
+    "salt-cold"
+   ],
+   "rod_action": null,
+   "note_en": "Versatile compound saltwater floater for many species and climates; thin for wind, gentle on flats.",
+   "note_de": "Vielseitige Compound-Salzwasserschnur für viele Arten und Klimazonen; dünn gegen Wind, sanft auf den Flats.",
+   "sizes": {
+    "7": {
+     "head_gr": 250,
+     "gr_30ft": 200,
+     "head_ft": 37.5
+    },
+    "8": {
+     "head_gr": 280,
+     "gr_30ft": 225,
+     "head_ft": 37.5
+    },
+    "9": {
+     "head_gr": 310,
+     "gr_30ft": 260,
+     "head_ft": 37.5
+    },
+    "10": {
+     "head_gr": 395,
+     "gr_30ft": 305,
+     "head_ft": 40
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/mastery-saltwater/"
+  },
+  {
+   "name": "Mastery Tropical/Jungle Titan",
+   "series": "Mastery",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF8F-WF10F",
+   "rating": "two sizes heavy",
+   "head_ft": 33.5,
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical",
+    "streamer",
+    "bass"
+   ],
+   "rod_action": null,
+   "note_en": "Mid-price tropical big-fly line for peacock bass, golden dorado, snook and tarpon.",
+   "note_de": "Mittelpreisige Tropenschnur für große Fliegen auf Peacock Bass, Goldenen Dorado, Snook und Tarpon.",
+   "sizes": {
+    "8": {
+     "head_gr": 310,
+     "gr_30ft": 280,
+     "head_ft": 33.5
+    },
+    "9": {
+     "head_gr": 365,
+     "gr_30ft": 330,
+     "head_ft": 33.5
+    },
+    "10": {
+     "head_gr": 420,
+     "gr_30ft": 380,
+     "head_ft": 33.5
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/mastery-jungle-titan/"
+  },
+  {
+   "name": "Frequency Trout GP",
+   "series": "Frequency",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF3F-WF8F",
+   "rating": "1/4 size heavy",
+   "head_ft": "49.5-53",
+   "temp": "temperate",
+   "uses": [
+    "trout-dry",
+    "trout-nymph",
+    "indicator"
+   ],
+   "rod_action": null,
+   "note_en": "Budget version of the finesse-leaning Trout GP taper for general trout fishing with lighter rigs.",
+   "note_de": "Günstige Version des feiner ausgelegten Trout-GP-Tapers für allgemeines Forellenfischen mit leichteren Montagen.",
+   "sizes": {
+    "3": {
+     "head_gr": 160,
+     "gr_30ft": 105,
+     "head_ft": 49.5
+    },
+    "4": {
+     "head_gr": 185,
+     "gr_30ft": 125,
+     "head_ft": 49.5
+    },
+    "5": {
+     "head_gr": 220,
+     "gr_30ft": 145,
+     "head_ft": 50.5
+    },
+    "6": {
+     "head_gr": 255,
+     "gr_30ft": 170,
+     "head_ft": 51
+    },
+    "7": {
+     "head_gr": 300,
+     "gr_30ft": 195,
+     "head_ft": 52
+    },
+    "8": {
+     "head_gr": 345,
+     "gr_30ft": 220,
+     "head_ft": 53
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/frequency-trout-gp/"
+  },
+  {
+   "name": "Frequency MPX",
+   "series": "Frequency",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF3F-WF8F (orange only 4-6)",
+   "rating": "half size heavy",
+   "head_ft": "32-42",
+   "temp": "temperate",
+   "uses": [
+    "trout-dry",
+    "trout-nymph",
+    "indicator",
+    "streamer",
+    "bass",
+    "carp",
+    "all-round"
+   ],
+   "rod_action": "built for fast rods, works with a range of actions",
+   "note_en": "Budget MPX all-round taper, half heavy, for bigger dries, nymphs and streamers.",
+   "note_de": "Günstiger Allround-Taper MPX, halbe Klasse schwerer, für größere Trockenfliegen, Nymphen und Streamer.",
+   "sizes": {
+    "3": {
+     "head_gr": 120,
+     "gr_30ft": 110,
+     "head_ft": 32
+    },
+    "4": {
+     "head_gr": 140,
+     "gr_30ft": 130,
+     "head_ft": 34
+    },
+    "5": {
+     "head_gr": 175,
+     "gr_30ft": 150,
+     "head_ft": 36
+    },
+    "6": {
+     "head_gr": 210,
+     "gr_30ft": 175,
+     "head_ft": 38
+    },
+    "7": {
+     "head_gr": 260,
+     "gr_30ft": 200,
+     "head_ft": 40
+    },
+    "8": {
+     "head_gr": 305,
+     "gr_30ft": 225,
+     "head_ft": 42
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/frequency-mpx/"
+  },
+  {
+   "name": "Frequency Boost",
+   "series": "Frequency",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF3F-WF8F",
+   "rating": "half size heavy",
+   "head_ft": "32-40",
+   "temp": "temperate",
+   "uses": [
+    "trout-dry",
+    "trout-nymph",
+    "indicator",
+    "streamer",
+    "all-round"
+   ],
+   "rod_action": null,
+   "note_en": "Budget half-heavy general floater, stronger than a trout taper, easy with larger flies.",
+   "note_de": "Günstige, halbe Klasse schwerere Allround-Schwimmschnur, kräftiger als ein Forellen-Taper, gut mit größeren Fliegen.",
+   "sizes": {
+    "3": {
+     "head_gr": 110,
+     "head_ft": 32
+    },
+    "4": {
+     "head_gr": 130,
+     "head_ft": 36
+    },
+    "5": {
+     "head_gr": 150,
+     "head_ft": 36
+    },
+    "6": {
+     "head_gr": 175,
+     "head_ft": 36
+    },
+    "7": {
+     "head_gr": 200,
+     "head_ft": 40
+    },
+    "8": {
+     "head_gr": 225,
+     "head_ft": 40
+    }
+   },
+   "weight_basis": "first 30 ft",
+   "url": "https://scientificanglers.com/product/frequency-boost/"
+  },
+  {
+   "name": "Frequency Double Taper",
+   "series": "Frequency",
+   "kind": "DT",
+   "density": "Floating",
+   "weights": "DT3F-DT6F",
+   "rating": null,
+   "head_ft": null,
+   "temp": "all",
+   "uses": [
+    "trout-dry",
+    "trout-nymph"
+   ],
+   "rod_action": null,
+   "note_en": "Budget all-round trout double taper for delicate dries and nymph rigs.",
+   "note_de": "Günstige Doppelt-verjüngte Allround-Forellenschnur für feine Trockenfliegen und Nymphenmontagen.",
+   "sizes": {
+    "3": {
+     "head_gr": 100
+    },
+    "4": {
+     "head_gr": 120
+    },
+    "5": {
+     "head_gr": 140
+    },
+    "6": {
+     "head_gr": 160
+    }
+   },
+   "weight_basis": "first 30 ft",
+   "url": "https://scientificanglers.com/product/frequency-double-taper/"
+  },
+  {
+   "name": "Frequency Magnum",
+   "series": "Frequency",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF5F-WF8F",
+   "rating": "overweighted (amount not stated)",
+   "head_ft": "35-41",
+   "temp": "temperate",
+   "uses": [
+    "streamer",
+    "bass",
+    "indicator"
+   ],
+   "rod_action": "overweighted to load fast rods",
+   "note_en": "Budget aggressive-head floater for big flies, split shot and wind; bass, big trout, light salt.",
+   "note_de": "Günstige Schwimmschnur mit aggressivem Kopf für große Fliegen, Bleischrot und Wind; Schwarzbarsch, große Forellen, leichtes Salzwasser.",
+   "sizes": {
+    "5": {
+     "head_gr": 150,
+     "head_ft": 35
+    },
+    "6": {
+     "head_gr": 175,
+     "head_ft": 37
+    },
+    "7": {
+     "head_gr": 200,
+     "head_ft": 39
+    },
+    "8": {
+     "head_gr": 225,
+     "head_ft": 41
+    }
+   },
+   "weight_basis": "first 30 ft",
+   "url": "https://scientificanglers.com/product/frequency-magnum/"
+  },
+  {
+   "name": "Frequency Magnum Glow",
+   "series": "Frequency",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF5F-WF8F",
+   "rating": "overweighted (amount not stated)",
+   "head_ft": "35-41",
+   "temp": "temperate",
+   "uses": [
+    "streamer",
+    "bass",
+    "indicator"
+   ],
+   "rod_action": "overweighted to load fast rods",
+   "note_en": "Magnum taper with a glow-in-the-dark coating (charge with UV light) for big flies.",
+   "note_de": "Magnum-Taper mit nachleuchtender Beschichtung (mit UV-Licht aufladen) für große Fliegen.",
+   "sizes": {
+    "5": {
+     "head_gr": 150,
+     "head_ft": 35
+    },
+    "6": {
+     "head_gr": 175,
+     "head_ft": 37
+    },
+    "7": {
+     "head_gr": 200,
+     "head_ft": 39
+    },
+    "8": {
+     "head_gr": 225,
+     "head_ft": 41
+    }
+   },
+   "weight_basis": "first 30 ft",
+   "url": "https://scientificanglers.com/product/frequency-magnum-glow/"
+  },
+  {
+   "name": "Frequency Saltwater",
+   "series": "Frequency",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF7F-WF10F",
+   "rating": "half size heavy",
+   "head_ft": "35-40",
+   "temp": "all",
+   "uses": [
+    "salt-cold",
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Budget compound saltwater floater that loads quickly and cuts wind, on and off the flats.",
+   "note_de": "Günstige Compound-Salzwasser-Schwimmschnur, lädt schnell und setzt sich gegen Wind durch, auf und abseits der Flats.",
+   "sizes": {
+    "7": {
+     "head_gr": 200,
+     "head_ft": 40
+    },
+    "8": {
+     "head_gr": 225,
+     "head_ft": 40
+    },
+    "9": {
+     "head_gr": 260,
+     "head_ft": 40
+    },
+    "10": {
+     "head_gr": 305,
+     "head_ft": 35
+    }
+   },
+   "weight_basis": "first 30 ft",
+   "url": "https://scientificanglers.com/product/frequency-saltwater/"
+  },
+  {
+   "name": "Frequency Intermediate",
+   "series": "Frequency",
+   "kind": "WF",
+   "density": "Intermediate 1.25 ips",
+   "weights": "WF5I-WF8I",
+   "rating": null,
+   "head_ft": "34-38",
+   "temp": "temperate",
+   "uses": [
+    "stillwater",
+    "streamer"
+   ],
+   "rod_action": null,
+   "note_en": "Budget slow-sinking line to pull streamers and wets just under the surface chop in lakes.",
+   "note_de": "Günstige langsam sinkende Schnur, um Streamer und Nassfliegen im See knapp unter die Wellen zu bringen.",
+   "sizes": {
+    "5": {
+     "head_gr": 140,
+     "head_ft": 34
+    },
+    "6": {
+     "head_gr": 160,
+     "head_ft": 36
+    },
+    "7": {
+     "head_gr": 185,
+     "head_ft": 36
+    },
+    "8": {
+     "head_gr": 210,
+     "head_ft": 38
+    }
+   },
+   "weight_basis": "first 30 ft",
+   "url": "https://scientificanglers.com/product/frequency-intermediate/"
+  },
+  {
+   "name": "Frequency Sink Tip",
+   "series": "Frequency",
+   "kind": "WF",
+   "density": "Float / 10 ft Sink 3 tip (2.5-4.0 ips)",
+   "weights": "WF5F/S-WF8F/S",
+   "rating": null,
+   "head_ft": 45,
+   "temp": "temperate",
+   "uses": [
+    "streamer"
+   ],
+   "rod_action": null,
+   "note_en": "Budget floater with 10 ft sinking tip for streamers and wets in moving water.",
+   "note_de": "Günstige Schwimmschnur mit 3 m Sinkspitze für Streamer und Nassfliegen im Fließwasser.",
+   "sizes": {
+    "5": {
+     "head_gr": 140,
+     "head_ft": 45
+    },
+    "6": {
+     "head_gr": 160,
+     "head_ft": 45
+    },
+    "7": {
+     "head_gr": 185,
+     "head_ft": 45
+    },
+    "8": {
+     "head_gr": 210,
+     "head_ft": 45
+    }
+   },
+   "weight_basis": "first 30 ft",
+   "url": "https://scientificanglers.com/product/frequency-sink-tip/"
+  },
+  {
+   "name": "Frequency Full Sink",
+   "series": "Frequency",
+   "kind": "WF",
+   "density": "Full sink: Sink 3 (2.5-4.0 ips) or Sink 6 (5.0-6.0 ips)",
+   "weights": "WF5S-WF8S",
+   "rating": null,
+   "head_ft": "34-38",
+   "temp": "temperate",
+   "uses": [
+    "stillwater",
+    "streamer"
+   ],
+   "rod_action": null,
+   "note_en": "Budget full-sinking line in two sink rates for streamers and wets in lakes and ponds.",
+   "note_de": "Günstige Vollsinkschnur in zwei Sinkraten für Streamer und Nassfliegen in Seen und Teichen.",
+   "sizes": {
+    "5": {
+     "head_gr": 140,
+     "head_ft": 34
+    },
+    "6": {
+     "head_gr": 160,
+     "head_ft": 36
+    },
+    "7": {
+     "head_gr": 185,
+     "head_ft": 36
+    },
+    "8": {
+     "head_gr": 210,
+     "head_ft": 38
+    }
+   },
+   "weight_basis": "first 30 ft",
+   "url": "https://scientificanglers.com/product/frequency-full-sink/"
+  },
+  {
+   "name": "Sonar Stillwater Float",
+   "series": "Sonar Stillwater",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF5F-WF8F",
+   "rating": "two sizes heavy",
+   "head_ft": 45,
+   "temp": "temperate",
+   "uses": [
+    "stillwater",
+    "indicator"
+   ],
+   "rod_action": null,
+   "note_en": "Stillwater floater, two sizes heavy, for long leaders, team flies and indicators on lakes.",
+   "note_de": "Stillwasser-Schwimmschnur, zwei Klassen schwerer, für lange Vorfächer, mehrere Fliegen und Bissanzeiger am See.",
+   "sizes": {
+    "5": {
+     "head_gr": 280,
+     "gr_30ft": 185,
+     "head_ft": 45
+    },
+    "6": {
+     "head_gr": 320,
+     "gr_30ft": 210,
+     "head_ft": 45
+    },
+    "7": {
+     "head_gr": 365,
+     "gr_30ft": 240,
+     "head_ft": 45
+    },
+    "8": {
+     "head_gr": 425,
+     "gr_30ft": 280,
+     "head_ft": 45
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/sonar-stillwater-float/"
+  },
+  {
+   "name": "Sonar Stillwater Hover",
+   "series": "Sonar Stillwater",
+   "kind": "WF",
+   "density": "Hover 0.5 ips",
+   "weights": "WF5H-WF8H",
+   "rating": "two sizes heavy",
+   "head_ft": 45,
+   "temp": "temperate",
+   "uses": [
+    "stillwater"
+   ],
+   "rod_action": null,
+   "note_en": "Almost neutral stillwater line that holds flies just under the film in calm, pressured water.",
+   "note_de": "Fast schwebende Stillwasserschnur, hält Fliegen knapp unter dem Oberflächenfilm, für ruhiges, beangeltes Wasser.",
+   "sizes": {
+    "5": {
+     "head_gr": 280,
+     "gr_30ft": 185,
+     "head_ft": 45
+    },
+    "6": {
+     "head_gr": 320,
+     "gr_30ft": 210,
+     "head_ft": 45
+    },
+    "7": {
+     "head_gr": 365,
+     "gr_30ft": 240,
+     "head_ft": 45
+    },
+    "8": {
+     "head_gr": 425,
+     "gr_30ft": 280,
+     "head_ft": 45
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/sonar-stillwater-hover/"
+  },
+  {
+   "name": "Sonar Stillwater Intermediate",
+   "series": "Sonar Stillwater",
+   "kind": "WF",
+   "density": "Intermediate 1.7 ips",
+   "weights": "WF5I-WF8I",
+   "rating": "two sizes heavy",
+   "head_ft": 45,
+   "temp": "temperate",
+   "uses": [
+    "stillwater"
+   ],
+   "rod_action": null,
+   "note_en": "Stillwater intermediate with steady moderate sink for flies just below the surface, with hang markers.",
+   "note_de": "Stillwasser-Intermediate mit gleichmäßiger, mäßiger Sinkrate für Fliegen knapp unter der Oberfläche, mit Hang-Markierungen.",
+   "sizes": {
+    "5": {
+     "head_gr": 280,
+     "gr_30ft": 185,
+     "head_ft": 45
+    },
+    "6": {
+     "head_gr": 320,
+     "gr_30ft": 210,
+     "head_ft": 45
+    },
+    "7": {
+     "head_gr": 365,
+     "gr_30ft": 240,
+     "head_ft": 45
+    },
+    "8": {
+     "head_gr": 425,
+     "gr_30ft": 280,
+     "head_ft": 45
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/sonar-stillwater-intermediate/"
+  },
+  {
+   "name": "Sonar Stillwater Clear Camo Intermediate",
+   "series": "Sonar Stillwater",
+   "kind": "WF",
+   "density": "Intermediate 2.0 ips (clear, camo core)",
+   "weights": "WF5I-WF8I",
+   "rating": "two sizes heavy",
+   "head_ft": 45,
+   "temp": "temperate",
+   "uses": [
+    "stillwater"
+   ],
+   "rod_action": null,
+   "note_en": "Clear sinking stillwater line with camo core for stealthy shallow subsurface fishing.",
+   "note_de": "Klare sinkende Stillwasserschnur mit Tarnkern für unauffälliges Fischen knapp unter der Oberfläche.",
+   "sizes": {
+    "5": {
+     "head_gr": 280,
+     "gr_30ft": 185,
+     "head_ft": 45
+    },
+    "6": {
+     "head_gr": 320,
+     "gr_30ft": 210,
+     "head_ft": 45
+    },
+    "7": {
+     "head_gr": 365,
+     "gr_30ft": 240,
+     "head_ft": 45
+    },
+    "8": {
+     "head_gr": 425,
+     "gr_30ft": 280,
+     "head_ft": 45
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/sonar-stillwater-clear-camo-intermediate/"
+  },
+  {
+   "name": "Sonar Stillwater Emerger Tip",
+   "series": "Sonar Stillwater",
+   "kind": "WF",
+   "density": "Float / 5.5 ft Sink 2 tip (2.0 ips)",
+   "weights": "WF5F/S-WF8F/S",
+   "rating": "two sizes heavy",
+   "head_ft": 45,
+   "temp": "temperate",
+   "uses": [
+    "stillwater"
+   ],
+   "rod_action": null,
+   "note_en": "Floater with short sinking tip that anchors the line in wind and fishes flies just under the surface.",
+   "note_de": "Schwimmschnur mit kurzer Sinkspitze, verankert die Schnur bei Wind und führt Fliegen knapp unter der Oberfläche.",
+   "sizes": {
+    "5": {
+     "head_gr": 280,
+     "gr_30ft": 185,
+     "head_ft": 45
+    },
+    "6": {
+     "head_gr": 320,
+     "gr_30ft": 210,
+     "head_ft": 45
+    },
+    "7": {
+     "head_gr": 365,
+     "gr_30ft": 240,
+     "head_ft": 45
+    },
+    "8": {
+     "head_gr": 425,
+     "gr_30ft": 280,
+     "head_ft": 45
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/sonar-stillwater-emerger-tip/"
+  },
+  {
+   "name": "Sonar Stillwater Seamless Density",
+   "series": "Sonar Stillwater",
+   "kind": "WF",
+   "density": "Full sink, two densities: Int/Sink 3 (1.25/3.0 ips), Sink 3/Sink 5, Sink 5/Sink 7",
+   "weights": "WF5S-WF8S",
+   "rating": "two sizes heavy",
+   "head_ft": 45,
+   "temp": "temperate",
+   "uses": [
+    "stillwater",
+    "streamer"
+   ],
+   "rod_action": null,
+   "note_en": "Blended-density sinking stillwater lines without hinging, from just under chop down to the bottom.",
+   "note_de": "Stillwasser-Sinkschnüre mit fließendem Dichteübergang ohne Knick, von knapp unter den Wellen bis zum Grund.",
+   "sizes": {
+    "5": {
+     "head_gr": 280,
+     "gr_30ft": 185,
+     "head_ft": 45
+    },
+    "6": {
+     "head_gr": 320,
+     "gr_30ft": 210,
+     "head_ft": 45
+    },
+    "7": {
+     "head_gr": 365,
+     "gr_30ft": 240,
+     "head_ft": 45
+    },
+    "8": {
+     "head_gr": 425,
+     "gr_30ft": 280,
+     "head_ft": 45
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/sonar-stillwater-seamless-density/"
+  },
+  {
+   "name": "Sonar Stillwater Seamless Density Parabolic",
+   "series": "Sonar Stillwater",
+   "kind": "WF",
+   "density": "Full sink Sink 3/Sink 5/Sink 3 (U-shaped sink profile)",
+   "weights": "WF5S-WF8S",
+   "rating": "two sizes heavy",
+   "head_ft": 45,
+   "temp": "temperate",
+   "uses": [
+    "stillwater",
+    "streamer"
+   ],
+   "rod_action": null,
+   "note_en": "Stillwater sinking line that sinks in a U-shape to search a large part of the water column.",
+   "note_de": "Stillwasser-Sinkschnur, die U-förmig absinkt und so einen großen Teil der Wassersäule abfischt.",
+   "sizes": {
+    "5": {
+     "head_gr": 280,
+     "gr_30ft": 185,
+     "head_ft": 45
+    },
+    "6": {
+     "head_gr": 320,
+     "gr_30ft": 210,
+     "head_ft": 45
+    },
+    "7": {
+     "head_gr": 365,
+     "gr_30ft": 240,
+     "head_ft": 45
+    },
+    "8": {
+     "head_gr": 425,
+     "gr_30ft": 280,
+     "head_ft": 45
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/sonar-stillwater-seamless-density-parabolic/"
+  },
+  {
+   "name": "Sonar Titan Full Intermediate",
+   "series": "Sonar",
+   "kind": "WF",
+   "density": "Intermediate 1.25 ips",
+   "weights": "WF6I-WF12I",
+   "rating": null,
+   "head_ft": 33.5,
+   "temp": "temperate",
+   "uses": [
+    "streamer",
+    "pike-musky",
+    "salt-cold",
+    "bass"
+   ],
+   "rod_action": null,
+   "note_en": "Short powerful Titan head in full intermediate to fish big flies just under the surface.",
+   "note_de": "Kurzer, kraftvoller Titan-Kopf als Voll-Intermediate, um große Fliegen knapp unter der Oberfläche zu fischen.",
+   "sizes": {
+    "6": {
+     "head_gr": 230,
+     "gr_30ft": 210,
+     "head_ft": 33.5
+    },
+    "7": {
+     "head_gr": 265,
+     "gr_30ft": 240,
+     "head_ft": 33.5
+    },
+    "8": {
+     "head_gr": 310,
+     "gr_30ft": 280,
+     "head_ft": 33.5
+    },
+    "9": {
+     "head_gr": 365,
+     "gr_30ft": 330,
+     "head_ft": 33.5
+    },
+    "10": {
+     "head_gr": 420,
+     "gr_30ft": 380,
+     "head_ft": 33.5
+    },
+    "11": {
+     "head_gr": 500,
+     "gr_30ft": 450,
+     "head_ft": 33.5
+    },
+    "12": {
+     "head_gr": 550,
+     "gr_30ft": 500,
+     "head_ft": 33.5
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/sonar-titan-full-intermediate/"
+  },
+  {
+   "name": "Sonar Titan Sink Tip",
+   "series": "Sonar",
+   "kind": "WF",
+   "density": "Float with 8-16 ft tip: Int (1.25 ips), Sink 3 (2.5-3.5 ips) or Sink 6 (5.5-6.5 ips)",
+   "weights": "WF5F/S-WF9F/S",
+   "rating": "two sizes heavy",
+   "head_ft": 43,
+   "temp": "temperate",
+   "uses": [
+    "streamer",
+    "bass",
+    "pike-musky"
+   ],
+   "rod_action": null,
+   "note_en": "Two-sizes-heavy streamer line with sink tip in three densities, for boat or wading.",
+   "note_de": "Zwei Klassen schwerere Streamerschnur mit Sinkspitze in drei Dichten, vom Boot oder watend.",
+   "sizes": {
+    "5": {
+     "head_gr": 245,
+     "gr_30ft": 185,
+     "head_ft": 43
+    },
+    "6": {
+     "head_gr": 280,
+     "gr_30ft": 210,
+     "head_ft": 43
+    },
+    "7": {
+     "head_gr": 320,
+     "gr_30ft": 240,
+     "head_ft": 43
+    },
+    "8": {
+     "head_gr": 380,
+     "gr_30ft": 280,
+     "head_ft": 43
+    },
+    "9": {
+     "head_gr": 435,
+     "gr_30ft": 330,
+     "head_ft": 43
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/sonar-titan-sink-tip/"
+  },
+  {
+   "name": "Sonar Titan Sink Tip Mini",
+   "series": "Sonar",
+   "kind": "WF",
+   "density": "Float / 5 ft Sink 5 tip",
+   "weights": "WF5F/S-WF8F/S",
+   "rating": "two sizes heavy",
+   "head_ft": 43,
+   "temp": "warm",
+   "uses": [
+    "streamer",
+    "bass"
+   ],
+   "rod_action": null,
+   "note_en": "Warm-water streamer line with short 5 ft sink tip for shallow subsurface flies, divers and poppers.",
+   "note_de": "Warmwasser-Streamerschnur mit kurzer 1,5-m-Sinkspitze für flach geführte Fliegen, Diver und Popper.",
+   "sizes": {
+    "5": {
+     "head_gr": 245,
+     "gr_30ft": 185,
+     "head_ft": 43
+    },
+    "6": {
+     "head_gr": 270,
+     "gr_30ft": 210,
+     "head_ft": 43
+    },
+    "7": {
+     "head_gr": 320,
+     "gr_30ft": 240,
+     "head_ft": 43
+    },
+    "8": {
+     "head_gr": 365,
+     "gr_30ft": 280,
+     "head_ft": 43
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/sonar-titan-sink-tip-mini/"
+  },
+  {
+   "name": "Sonar Titan 3D Triple Density",
+   "series": "Sonar",
+   "kind": "WF",
+   "density": "Full sink, triple density: Int/Sink 2/Sink 3, Int/Sink 3/Sink 5 (both 6-10 wt), Sink 3/Sink 5/Sink 7 (8-12 wt)",
+   "weights": "WF6S-WF12S",
+   "rating": "two sizes heavy",
+   "head_ft": 33.5,
+   "temp": "temperate",
+   "uses": [
+    "streamer",
+    "pike-musky",
+    "salt-cold",
+    "bass"
+   ],
+   "rod_action": null,
+   "note_en": "Fully tapered triple-density sinking line that casts like a floater and keeps a straight line to the streamer.",
+   "note_de": "Voll verjüngte Sinkschnur mit drei Dichten, wirft sich wie eine Schwimmschnur und hält direkten Kontakt zum Streamer.",
+   "sizes": {
+    "6": {
+     "head_gr": 230,
+     "gr_30ft": 210,
+     "head_ft": 33.5
+    },
+    "7": {
+     "head_gr": 265,
+     "gr_30ft": 240,
+     "head_ft": 33.5
+    },
+    "8": {
+     "head_gr": 310,
+     "gr_30ft": 280,
+     "head_ft": 33.5
+    },
+    "9": {
+     "head_gr": 365,
+     "gr_30ft": 330,
+     "head_ft": 33.5
+    },
+    "10": {
+     "head_gr": 420,
+     "gr_30ft": 380,
+     "head_ft": 33.5
+    },
+    "11": {
+     "head_gr": 500,
+     "gr_30ft": 450,
+     "head_ft": 33.5
+    },
+    "12": {
+     "head_gr": 550,
+     "gr_30ft": 500,
+     "head_ft": 33.5
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/sonar-titan-3d-triple-density/"
+  },
+  {
+   "name": "Sonar Sink 25 Cold",
+   "series": "Sonar",
+   "kind": "WF",
+   "density": "25 ft sinking head, Sink 3 or Sink 6 versions (page: 4.0-8.0 ips), floating running line",
+   "weights": "150-350 gr",
+   "rating": null,
+   "head_ft": 25,
+   "temp": "cold",
+   "uses": [
+    "streamer"
+   ],
+   "rod_action": null,
+   "note_en": "Short fast-sinking 25 ft head with thick handling line to get streamers deep fast in cold water.",
+   "note_de": "Kurzer, schnell sinkender 7,6-m-Kopf mit dicker Handling-Schnur, bringt Streamer in kaltem Wasser schnell tief.",
+   "sizes": {
+    "150 gr": {
+     "head_gr": 150,
+     "head_ft": 25
+    },
+    "200 gr": {
+     "head_gr": 200,
+     "head_ft": 25
+    },
+    "250 gr": {
+     "head_gr": 250,
+     "head_ft": 25
+    },
+    "300 gr": {
+     "head_gr": 300,
+     "head_ft": 25
+    },
+    "350 gr": {
+     "head_gr": 350,
+     "head_ft": 25
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/sonar-sink-25-cold/"
+  },
+  {
+   "name": "Sonar Trout Express",
+   "series": "Sonar",
+   "kind": "WF",
+   "density": "Float running line, intermediate belly, Sink 5 tip (13.5-17 ft)",
+   "weights": "165-275 gr (4-5 wt to 8-9 wt)",
+   "rating": null,
+   "head_ft": "29-31",
+   "temp": "temperate",
+   "uses": [
+    "streamer"
+   ],
+   "rod_action": null,
+   "note_en": "Short rear-weighted sinking-tip head for roll casting big streamers where there is no room for backcasts.",
+   "note_de": "Kurzer, hinten betonter Sinkspitzen-Kopf, um große Streamer per Rollwurf zu werfen, wo kein Platz für Rückwürfe ist.",
+   "sizes": {
+    "165 gr": {
+     "head_gr": 165,
+     "gr_30ft": 165,
+     "head_ft": 29,
+     "rod_wt": {
+      "single_hand": "4-5"
+     }
+    },
+    "185 gr": {
+     "head_gr": 185,
+     "gr_30ft": 185,
+     "head_ft": 29,
+     "rod_wt": {
+      "single_hand": "5-6"
+     }
+    },
+    "210 gr": {
+     "head_gr": 210,
+     "gr_30ft": 210,
+     "head_ft": 29,
+     "rod_wt": {
+      "single_hand": "6-7"
+     }
+    },
+    "240 gr": {
+     "head_gr": 240,
+     "gr_30ft": 240,
+     "head_ft": 30,
+     "rod_wt": {
+      "single_hand": "7-8"
+     }
+    },
+    "275 gr": {
+     "head_gr": 275,
+     "gr_30ft": 275,
+     "head_ft": 31,
+     "rod_wt": {
+      "single_hand": "8-9"
+     }
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/sonar-trout-express/"
+  },
+  {
+   "name": "Sonar Musky Gen 2",
+   "series": "Sonar",
+   "kind": "WF",
+   "density": "Intermediate running line / Sink 5 head",
+   "weights": "350-500 gr (9-10 wt to 11-13 wt)",
+   "rating": null,
+   "head_ft": 25,
+   "temp": "temperate",
+   "uses": [
+    "pike-musky",
+    "streamer"
+   ],
+   "rod_action": null,
+   "note_en": "Powerful sinking musky head with thick running line to turn over huge flies in lakes and rivers.",
+   "note_de": "Kraftvoller sinkender Musky-Kopf mit dicker Schussschnur, streckt riesige Fliegen in Seen und Flüssen.",
+   "sizes": {
+    "350 gr": {
+     "head_gr": 350,
+     "head_ft": 25,
+     "rod_wt": {
+      "single_hand": "9-10"
+     }
+    },
+    "400 gr": {
+     "head_gr": 400,
+     "head_ft": 25,
+     "rod_wt": {
+      "single_hand": "10-12"
+     }
+    },
+    "450 gr": {
+     "head_gr": 450,
+     "head_ft": 25,
+     "rod_wt": {
+      "single_hand": "11-13"
+     }
+    },
+    "500 gr": {
+     "head_gr": 500,
+     "head_ft": 25,
+     "rod_wt": {
+      "single_hand": "11-13"
+     }
+    }
+   },
+   "weight_basis": "first 30 ft",
+   "url": "https://scientificanglers.com/product/sonar-musky-gen-2/"
+  },
+  {
+   "name": "Sonar Musky Custom Cut",
+   "series": "Sonar",
+   "kind": "WF",
+   "density": "Intermediate running line / Sink 5 head",
+   "weights": "800 gr, cut to fit 550-800 gr",
+   "rating": null,
+   "head_ft": 25,
+   "temp": "temperate",
+   "uses": [
+    "pike-musky",
+    "streamer"
+   ],
+   "rod_action": "two-handed musky rods (550-800 gr)",
+   "note_en": "Cut-to-fit sinking musky line for two-handed overhead musky rods from 550 to 800 grains.",
+   "note_de": "Kürzbare sinkende Musky-Schnur für zweihändige Musky-Ruten (Überkopfwurf) von 550 bis 800 Grain.",
+   "sizes": {
+    "800 gr": {
+     "head_gr": 850,
+     "head_ft": 25
+    }
+   },
+   "weight_basis": "first 30 ft",
+   "url": "https://scientificanglers.com/product/sonar-musky-custom-cut/"
+  },
+  {
+   "name": "Sonar Striper Intermediate",
+   "series": "Sonar",
+   "kind": "WF",
+   "density": "Intermediate 1.25 ips",
+   "weights": "WF7I-WF10I",
+   "rating": "two sizes heavy",
+   "head_ft": 30,
+   "temp": "warm",
+   "uses": [
+    "salt-cold",
+    "streamer"
+   ],
+   "rod_action": null,
+   "note_en": "Short, two-sizes-heavy intermediate for big striper flies just below the surface.",
+   "note_de": "Kurze, zwei Klassen schwerere Intermediate für große Streifenbarsch-Fliegen knapp unter der Oberfläche.",
+   "sizes": {
+    "7": {
+     "head_gr": 240,
+     "gr_30ft": 240,
+     "head_ft": 30
+    },
+    "8": {
+     "head_gr": 280,
+     "gr_30ft": 280,
+     "head_ft": 30
+    },
+    "9": {
+     "head_gr": 330,
+     "gr_30ft": 330,
+     "head_ft": 30
+    },
+    "10": {
+     "head_gr": 380,
+     "gr_30ft": 380,
+     "head_ft": 30
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/sonar-striper-intermediate/"
+  },
+  {
+   "name": "Sonar Striper I/5/7",
+   "series": "Sonar",
+   "kind": "WF",
+   "density": "Full sink triple density Int/Sink 5/Sink 7",
+   "weights": "WF8S-WF10S",
+   "rating": "two sizes heavy",
+   "head_ft": 30,
+   "temp": "temperate",
+   "uses": [
+    "salt-cold",
+    "streamer"
+   ],
+   "rod_action": null,
+   "note_en": "Triple-density full-sinking striper line with short head for big flies deep and direct contact.",
+   "note_de": "Vollsinkende Streifenbarsch-Schnur mit drei Dichten und kurzem Kopf für große Fliegen in der Tiefe mit direktem Kontakt.",
+   "sizes": {
+    "8": {
+     "head_gr": 280,
+     "gr_30ft": 280,
+     "head_ft": 30
+    },
+    "9": {
+     "head_gr": 330,
+     "gr_30ft": 330,
+     "head_ft": 30
+    },
+    "10": {
+     "head_gr": 380,
+     "gr_30ft": 380,
+     "head_ft": 30
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/sonar-striper-i-5-7/"
+  },
+  {
+   "name": "Sonar Saltwater Intermediate",
+   "series": "Sonar",
+   "kind": "WF",
+   "density": "Intermediate 1.25 ips (clear)",
+   "weights": "WF7I-WF12I",
+   "rating": null,
+   "head_ft": "38-41",
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Clear slow-sinking tropical saltwater line for stealthy flies just below the surface on the flats.",
+   "note_de": "Klare, langsam sinkende tropische Salzwasserschnur für unauffällige Fliegen knapp unter der Oberfläche auf den Flats.",
+   "sizes": {
+    "7": {
+     "head_gr": 215,
+     "gr_30ft": 200,
+     "head_ft": 38
+    },
+    "8": {
+     "head_gr": 265,
+     "gr_30ft": 225,
+     "head_ft": 38
+    },
+    "9": {
+     "head_gr": 330,
+     "gr_30ft": 260,
+     "head_ft": 38
+    },
+    "10": {
+     "head_gr": 415,
+     "gr_30ft": 305,
+     "head_ft": 41
+    },
+    "11": {
+     "head_gr": 510,
+     "gr_30ft": 355,
+     "head_ft": 41
+    },
+    "12": {
+     "head_gr": 620,
+     "gr_30ft": 415,
+     "head_ft": 41
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/sonar-saltwater-intermediate-2/"
+  },
+  {
+   "name": "Sonar Grand Slam Clear Tip",
+   "series": "Sonar",
+   "kind": "WF",
+   "density": "Float / 8 ft clear intermediate tip (1.25 ips)",
+   "weights": "WF7F/I-WF12F/I",
+   "rating": "3/4 size heavy",
+   "head_ft": 40,
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Grand Slam flats taper with an 8 ft clear intermediate tip for very wary fish.",
+   "note_de": "Grand-Slam-Flats-Taper mit 2,4 m klarer Intermediate-Spitze für sehr vorsichtige Fische.",
+   "sizes": {
+    "7": {
+     "head_gr": 255,
+     "gr_30ft": 205,
+     "head_ft": 40
+    },
+    "8": {
+     "head_gr": 300,
+     "gr_30ft": 235,
+     "head_ft": 40
+    },
+    "9": {
+     "head_gr": 335,
+     "gr_30ft": 270,
+     "head_ft": 40
+    },
+    "10": {
+     "head_gr": 390,
+     "gr_30ft": 320,
+     "head_ft": 40
+    },
+    "11": {
+     "head_gr": 450,
+     "gr_30ft": 365,
+     "head_ft": 40
+    },
+    "12": {
+     "head_gr": 515,
+     "gr_30ft": 435,
+     "head_ft": 40
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/sonar-grand-slam-clear-tip/"
+  },
+  {
+   "name": "Sonar Titan Tropical/Jungle Clear Tip",
+   "series": "Sonar",
+   "kind": "WF",
+   "density": "Float / 15 ft clear intermediate tip (1.25 ips)",
+   "weights": "WF7F/I-WF12F/I",
+   "rating": null,
+   "head_ft": 33.5,
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical",
+    "streamer",
+    "bass"
+   ],
+   "rod_action": null,
+   "note_en": "Titan power with a 15 ft clear sinking tip for stealthy big flies in tropical salt and jungle rivers.",
+   "note_de": "Titan-Kraft mit 4,6 m klarer Sinkspitze für große Fliegen, unauffällig im tropischen Salzwasser und in Dschungelflüssen.",
+   "sizes": {
+    "7": {
+     "head_gr": 265,
+     "gr_30ft": 240,
+     "head_ft": 33.5
+    },
+    "8": {
+     "head_gr": 310,
+     "gr_30ft": 280,
+     "head_ft": 33.5
+    },
+    "9": {
+     "head_gr": 365,
+     "gr_30ft": 330,
+     "head_ft": 33.5
+    },
+    "10": {
+     "head_gr": 420,
+     "gr_30ft": 380,
+     "head_ft": 33.5
+    },
+    "11": {
+     "head_gr": 500,
+     "gr_30ft": 450,
+     "head_ft": 33.5
+    },
+    "12": {
+     "head_gr": 550,
+     "gr_30ft": 500,
+     "head_ft": 33.5
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/sonar-titan-tropical-clear-tip/"
+  },
+  {
+   "name": "Sonar Tropical/Jungle Custom Tip",
+   "series": "Sonar",
+   "kind": "WF",
+   "density": "Sink 7 head (7.75 ips), intermediate running line",
+   "weights": "462 gr, cut to fit 7-15 wt",
+   "rating": null,
+   "head_ft": 35,
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical",
+    "streamer"
+   ],
+   "rod_action": "cut the tip to match rods from 7 to 15 wt (cut chart on page)",
+   "note_en": "Cut-to-fit fast-sinking tropical line: trim the head to match any rod from 7 to 15 wt.",
+   "note_de": "Kürzbare, schnell sinkende Tropenschnur: Kopf auf jede Rute von Klasse 7 bis 15 abstimmen.",
+   "sizes": {
+    "462 gr (uncut)": {
+     "head_gr": 462,
+     "head_ft": 35
+    }
+   },
+   "weight_basis": "first 30 ft",
+   "url": "https://scientificanglers.com/product/sonar-titan-tropical-custom-tip/"
+  },
+  {
+   "name": "Sonar Titan GT",
+   "series": "Sonar",
+   "kind": "WF",
+   "density": "Floating running line, intermediate head (1.25 ips)",
+   "weights": "WF11F/I, WF12F/I, WF14F/I",
+   "rating": null,
+   "head_ft": 32.5,
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "GT line with intermediate head on a 65-lb tropical core for huge flies and brutal fights.",
+   "note_de": "GT-Schnur mit Intermediate-Kopf auf 65-lb-Tropenkern für riesige Fliegen und harte Drills.",
+   "sizes": {
+    "11": {
+     "head_gr": 380,
+     "head_ft": 32.5
+    },
+    "12": {
+     "head_gr": 450,
+     "head_ft": 32.5
+    },
+    "14": {
+     "head_gr": 450,
+     "head_ft": 32.5
+    }
+   },
+   "weight_basis": "first 30 ft",
+   "url": "https://scientificanglers.com/product/sonar-titan-gt/"
+  },
+  {
+   "name": "Sonar Titan Pelagic",
+   "series": "Sonar",
+   "kind": "WF",
+   "density": "Sink 6 head (6.0+ ips), intermediate running line",
+   "weights": "500 gr (11-13 wt), 700 gr (13-15 wt)",
+   "rating": null,
+   "head_ft": 23,
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Fast-sinking big-game line on a 65-lb tropical core for tuna, billfish and other bluewater fish.",
+   "note_de": "Schnell sinkende Big-Game-Schnur auf 65-lb-Tropenkern für Thun, Marlin & Co. im offenen Meer.",
+   "sizes": {
+    "500 gr": {
+     "head_gr": 500,
+     "head_ft": 23,
+     "rod_wt": {
+      "single_hand": "11-13"
+     }
+    },
+    "700 gr": {
+     "head_gr": 700,
+     "head_ft": 23,
+     "rod_wt": {
+      "single_hand": "13-15"
+     }
+    }
+   },
+   "weight_basis": "first 30 ft",
+   "url": "https://scientificanglers.com/product/sonar-titan-pelagic/"
+  },
+  {
+   "name": "Sonar Deep Water Express Shooting Head",
+   "series": "Sonar",
+   "kind": "Shooting head",
+   "density": "Sink 9 (9.0-10.0 ips)",
+   "weights": "850 gr (30 ft, cut to fit)",
+   "rating": null,
+   "head_ft": 30,
+   "temp": "temperate",
+   "uses": [
+    "salt-cold",
+    "salt-tropical"
+   ],
+   "rod_action": "use full length or cut to match the rod",
+   "note_en": "Very fast-sinking 30 ft head to reach 20 ft and deeper; cut to suit the rod.",
+   "note_de": "Sehr schnell sinkender 9-m-Schusskopf für 6 m Tiefe und mehr; auf die Rute kürzbar.",
+   "sizes": {
+    "850 gr": {
+     "head_gr": 850,
+     "head_ft": 30
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/deep-water-express-shooting-head/"
+  },
+  {
+   "name": "Air Cel WF",
+   "series": "Air Cel",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF4F-WF9F (orange 4-6)",
+   "rating": null,
+   "head_ft": 40,
+   "temp": "temperate",
+   "uses": [
+    "trout-dry",
+    "trout-nymph",
+    "streamer",
+    "bass",
+    "all-round"
+   ],
+   "rod_action": null,
+   "note_en": "Simple entry-level floater with mid-length head for trout, bass and panfish in rivers and lakes.",
+   "note_de": "Einfache Einsteiger-Schwimmschnur mit mittellangem Kopf für Forelle, Schwarzbarsch und Sonnenbarsch in Fluss und See.",
+   "sizes": {
+    "4": {
+     "head_gr": 120,
+     "head_ft": 40
+    },
+    "5": {
+     "head_gr": 140,
+     "head_ft": 40
+    },
+    "6": {
+     "head_gr": 160,
+     "head_ft": 40
+    },
+    "7": {
+     "head_gr": 185,
+     "head_ft": 40
+    },
+    "8": {
+     "head_gr": 210,
+     "head_ft": 40
+    },
+    "9": {
+     "head_gr": 240,
+     "head_ft": 40
+    }
+   },
+   "weight_basis": "first 30 ft",
+   "url": "https://scientificanglers.com/product/air-cel-wf/"
+  },
+  {
+   "name": "Air Cel Trout",
+   "series": "Air Cel",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF 5-6 (one line for 5 or 6 wt rods)",
+   "rating": null,
+   "head_ft": 40,
+   "temp": "temperate",
+   "uses": [
+    "trout-dry",
+    "trout-nymph",
+    "streamer"
+   ],
+   "rod_action": "for 5 or 6 wt rods",
+   "note_en": "No-frills entry-level trout floater that fits both 5 and 6 wt rods.",
+   "note_de": "Schlichte Einsteiger-Forellenschnur, passt auf Ruten der Klasse 5 und 6.",
+   "sizes": {
+    "5-6": {
+     "head_gr": 150,
+     "head_ft": 40
+    }
+   },
+   "weight_basis": "first 30 ft",
+   "url": "https://scientificanglers.com/product/aircel-trout-5-6/"
+  },
+  {
+   "name": "Air Cel Kit",
+   "series": "Air Cel",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF3F-WF8F",
+   "rating": null,
+   "head_ft": "34-44",
+   "temp": "temperate",
+   "uses": [
+    "trout-dry",
+    "trout-nymph",
+    "streamer",
+    "all-round"
+   ],
+   "rod_action": null,
+   "note_en": "Starter kit: Air Cel floating line plus 100 yd backing and a 9 ft tapered leader.",
+   "note_de": "Starter-Set: Air-Cel-Schwimmschnur plus 91 m Backing und ein 2,7-m-Vorfach.",
+   "sizes": {
+    "3": {
+     "head_gr": 110,
+     "head_ft": 34
+    },
+    "4": {
+     "head_gr": 130,
+     "head_ft": 36
+    },
+    "5": {
+     "head_gr": 150,
+     "head_ft": 38
+    },
+    "6": {
+     "head_gr": 175,
+     "head_ft": 40
+    },
+    "7": {
+     "head_gr": 200,
+     "head_ft": 42
+    },
+    "8": {
+     "head_gr": 225,
+     "head_ft": 44
+    }
+   },
+   "weight_basis": "first 30 ft",
+   "url": "https://scientificanglers.com/product/air-cel-kit/"
+  },
+  {
+   "name": "Air Cel Level",
+   "series": "Air Cel",
+   "kind": "Level",
+   "density": "Floating",
+   "weights": "L5F-L8F (72 ft)",
+   "rating": null,
+   "head_ft": null,
+   "temp": "temperate",
+   "uses": [
+    "all-round"
+   ],
+   "rod_action": null,
+   "note_en": "Very cheap untapered floating line for basic general fishing.",
+   "note_de": "Sehr günstige, unverjüngte Schwimmschnur für einfaches Allround-Fischen.",
+   "sizes": {
+    "5": {
+     "head_gr": 140
+    },
+    "6": {
+     "head_gr": 160
+    },
+    "7": {
+     "head_gr": 185
+    },
+    "8": {
+     "head_gr": 210
+    }
+   },
+   "weight_basis": "first 30 ft",
+   "url": "https://scientificanglers.com/product/air-cel-level/"
+  },
+  {
+   "name": "Wet Cel Full Sink",
+   "series": "Wet Cel",
+   "kind": "WF",
+   "density": "Full sink: Intermediate 1.25, Sink 2 1.75-2.75, Sink 4 4.0-5.0, Sink 6 4.5-6.0 ips",
+   "weights": "WF5S-WF8S",
+   "rating": null,
+   "head_ft": 40,
+   "temp": "temperate",
+   "uses": [
+    "streamer",
+    "stillwater"
+   ],
+   "rod_action": null,
+   "note_en": "Entry-level full-sinking line in four sink rates for nymphs and streamers.",
+   "note_de": "Einsteiger-Vollsinkschnur in vier Sinkraten für Nymphen und Streamer.",
+   "sizes": {
+    "5": {
+     "head_gr": 140,
+     "head_ft": 40
+    },
+    "6": {
+     "head_gr": 160,
+     "head_ft": 40
+    },
+    "7": {
+     "head_gr": 185,
+     "head_ft": 40
+    },
+    "8": {
+     "head_gr": 210,
+     "head_ft": 40
+    }
+   },
+   "weight_basis": "first 30 ft",
+   "url": "https://scientificanglers.com/product/wetcel/"
+  },
+  {
+   "name": "Wet Cel Sink Tip",
+   "series": "Wet Cel",
+   "kind": "WF",
+   "density": "Float / 12 ft Sink 4 tip (4.0-5.0 ips)",
+   "weights": "WF5F/S-WF8F/S",
+   "rating": null,
+   "head_ft": 40,
+   "temp": "temperate",
+   "uses": [
+    "streamer",
+    "trout-nymph"
+   ],
+   "rod_action": null,
+   "note_en": "Entry-level floater with 12 ft sinking tip for nymphs and streamers.",
+   "note_de": "Einsteiger-Schwimmschnur mit 3,7 m Sinkspitze für Nymphen und Streamer.",
+   "sizes": {
+    "5": {
+     "head_gr": 140,
+     "head_ft": 40
+    },
+    "6": {
+     "head_gr": 160,
+     "head_ft": 40
+    },
+    "7": {
+     "head_gr": 180,
+     "head_ft": 40
+    },
+    "8": {
+     "head_gr": 210,
+     "head_ft": 40
+    }
+   },
+   "weight_basis": "first 30 ft",
+   "url": "https://scientificanglers.com/product/wetcel-sink-tip/"
+  },
+  {
+   "name": "Wet Cel Full Sink Trolling Line",
+   "series": "Wet Cel",
+   "kind": "Level",
+   "density": "Sink 6 (4.5-6.0 ips)",
+   "weights": "Level, 6-8 wt, 140 ft",
+   "rating": null,
+   "head_ft": null,
+   "temp": "temperate",
+   "uses": [
+    "stillwater"
+   ],
+   "rod_action": null,
+   "note_en": "Long untapered sinking line for trolling flies behind a boat.",
+   "note_de": "Lange, unverjüngte Sinkschnur zum Schleppen von Fliegen hinter dem Boot.",
+   "sizes": null,
+   "weight_basis": null,
+   "url": "https://scientificanglers.com/product/wetcel-full-sink-trolling-line/"
+  },
+  {
+   "name": "Integrated Switch",
+   "series": "Two-Handed",
+   "kind": "Switch",
+   "density": "Floating",
+   "weights": "450-670 gr (5-8 wt)",
+   "rating": null,
+   "head_ft": 35,
+   "temp": "temperate",
+   "uses": [
+    "switch",
+    "indicator",
+    "stillwater"
+   ],
+   "rod_action": "modern 10.5-11.5 ft switch rods",
+   "note_en": "One-piece floating switch line built to carry big multi-fly indicator rigs far, into wind, on big lakes.",
+   "note_de": "Durchgehende schwimmende Switch-Schnur, um große Bissanzeiger-Montagen mit mehreren Fliegen weit und gegen Wind zu werfen.",
+   "sizes": {
+    "450 gr": {
+     "head_gr": 450,
+     "head_ft": 35,
+     "rod_wt": {
+      "switch": "5"
+     }
+    },
+    "540 gr": {
+     "head_gr": 540,
+     "head_ft": 35,
+     "rod_wt": {
+      "switch": "6"
+     }
+    },
+    "585 gr": {
+     "head_gr": 585,
+     "head_ft": 35,
+     "rod_wt": {
+      "switch": "7"
+     }
+    },
+    "670 gr": {
+     "head_gr": 670,
+     "head_ft": 35,
+     "rod_wt": {
+      "switch": "8"
+     }
+    }
+   },
+   "weight_basis": "first 30 ft",
+   "url": "https://scientificanglers.com/product/integrated-switch/"
+  },
+  {
+   "name": "Skagit Short",
+   "series": "Two-Handed",
+   "kind": "Skagit head",
+   "density": "Floating",
+   "weights": "210-570 gr",
+   "rating": null,
+   "head_ft": "15.5-20.5",
+   "temp": "temperate",
+   "uses": [
+    "skagit"
+   ],
+   "rod_action": "short spey rods or deep wading",
+   "note_en": "Compact Skagit head for short spey rods or deep wading; pairs with sink tips for steelhead and salmon.",
+   "note_de": "Kompakter Skagit-Kopf für kurze Zweihandruten oder tiefes Waten; mit Sinkspitzen für Steelhead und Lachs.",
+   "sizes": {
+    "210 gr": {
+     "head_gr": 210,
+     "head_ft": 15.5
+    },
+    "240 gr": {
+     "head_gr": 240,
+     "head_ft": 15.5
+    },
+    "270 gr": {
+     "head_gr": 270,
+     "head_ft": 15.5
+    },
+    "300 gr": {
+     "head_gr": 300,
+     "head_ft": 15.5
+    },
+    "330 gr": {
+     "head_gr": 330,
+     "head_ft": 15.5
+    },
+    "360 gr": {
+     "head_gr": 360,
+     "head_ft": 17
+    },
+    "390 gr": {
+     "head_gr": 390,
+     "head_ft": 18
+    },
+    "420 gr": {
+     "head_gr": 420,
+     "head_ft": 18
+    },
+    "450 gr": {
+     "head_gr": 450,
+     "head_ft": 18
+    },
+    "480 gr": {
+     "head_gr": 480,
+     "head_ft": 19
+    },
+    "510 gr": {
+     "head_gr": 510,
+     "head_ft": 19
+    },
+    "540 gr": {
+     "head_gr": 540,
+     "head_ft": 20
+    },
+    "570 gr": {
+     "head_gr": 570,
+     "head_ft": 20.5
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/skagit-short/"
+  },
+  {
+   "name": "Skagit Floating",
+   "series": "Two-Handed",
+   "kind": "Skagit head",
+   "density": "Floating",
+   "weights": "420-600 gr",
+   "rating": null,
+   "head_ft": "21-23.5",
+   "temp": "temperate",
+   "uses": [
+    "skagit"
+   ],
+   "rod_action": null,
+   "note_en": "Fully tapered floating Skagit head that delivers a wide range of sink tips for salmon and steelhead.",
+   "note_de": "Voll verjüngter schwimmender Skagit-Kopf, der viele Sinkspitzen-Längen und -Gewichte für Lachs und Steelhead trägt.",
+   "sizes": {
+    "420 gr": {
+     "head_gr": 420,
+     "head_ft": 21
+    },
+    "450 gr": {
+     "head_gr": 450,
+     "head_ft": 21.5
+    },
+    "480 gr": {
+     "head_gr": 480,
+     "head_ft": 21.5
+    },
+    "510 gr": {
+     "head_gr": 510,
+     "head_ft": 22
+    },
+    "540 gr": {
+     "head_gr": 540,
+     "head_ft": 22.5
+    },
+    "570 gr": {
+     "head_gr": 570,
+     "head_ft": 23
+    },
+    "600 gr": {
+     "head_gr": 600,
+     "head_ft": 23.5
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/skagit-floating/"
+  },
+  {
+   "name": "Scandi",
+   "series": "Two-Handed",
+   "kind": "Scandi head",
+   "density": "Floating",
+   "weights": "380-510 gr (line size 6-8)",
+   "rating": null,
+   "head_ft": "32-34",
+   "temp": "temperate",
+   "uses": [
+    "scandi"
+   ],
+   "rod_action": null,
+   "note_en": "Floating Scandi head for smaller salmon and steelhead flies; use 10 ft Sonar leaders for depth.",
+   "note_de": "Schwimmender Scandi-Kopf für kleinere Lachs- und Steelhead-Fliegen; mit 3-m-Sonar-Polyleadern die Tiefe anpassen.",
+   "sizes": {
+    "6": {
+     "head_gr": 380,
+     "head_ft": 32
+    },
+    "6/7": {
+     "head_gr": 430,
+     "head_ft": 34
+    },
+    "7": {
+     "head_gr": 450,
+     "head_ft": 34
+    },
+    "7/8": {
+     "head_gr": 480,
+     "head_ft": 34
+    },
+    "8": {
+     "head_gr": 510,
+     "head_ft": 34
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/scandi/"
+  },
+  {
+   "name": "Spey Lite Scandi",
+   "series": "Spey Lite",
+   "kind": "Scandi head",
+   "density": "Floating",
+   "weights": "180-420 gr (head or integrated head)",
+   "rating": null,
+   "head_ft": "20-27",
+   "temp": "temperate",
+   "uses": [
+    "trout-spey",
+    "scandi",
+    "single-hand-spey",
+    "switch"
+   ],
+   "rod_action": "light two-handed, switch and single-hand rods (chart on page)",
+   "note_en": "Light Scandi head with long front taper for trout spey: soft hackles, small streamers, even dries.",
+   "note_de": "Leichter Scandi-Kopf mit langer Frontverjüngung für Trout Spey: Soft Hackles, kleine Streamer, sogar Trockenfliegen.",
+   "sizes": {
+    "180 gr": {
+     "head_gr": 180,
+     "head_ft": 20,
+     "rod_wt": {
+      "single_hand": "4/5",
+      "switch": "3/4"
+     }
+    },
+    "210 gr": {
+     "head_gr": 210,
+     "head_ft": 21,
+     "rod_wt": {
+      "single_hand": "5/6",
+      "spey": "3",
+      "switch": "4"
+     }
+    },
+    "240 gr": {
+     "head_gr": 240,
+     "head_ft": 22,
+     "rod_wt": {
+      "single_hand": "6/7",
+      "spey": "3/4",
+      "switch": "4/5"
+     }
+    },
+    "270 gr": {
+     "head_gr": 270,
+     "head_ft": 23,
+     "rod_wt": {
+      "single_hand": "7/8",
+      "spey": "4",
+      "switch": "5"
+     }
+    },
+    "300 gr": {
+     "head_gr": 300,
+     "head_ft": 24,
+     "rod_wt": {
+      "single_hand": "8",
+      "spey": "4/5",
+      "switch": "5/6"
+     }
+    },
+    "330 gr": {
+     "head_gr": 330,
+     "head_ft": 25,
+     "rod_wt": {
+      "single_hand": "8/9",
+      "spey": "5",
+      "switch": "6"
+     }
+    },
+    "360 gr": {
+     "head_gr": 360,
+     "head_ft": 25,
+     "rod_wt": {
+      "single_hand": "8/9",
+      "spey": "5/6",
+      "switch": "6/7"
+     }
+    },
+    "390 gr": {
+     "head_gr": 390,
+     "head_ft": 27,
+     "rod_wt": {
+      "single_hand": "9",
+      "spey": "6",
+      "switch": "7"
+     }
+    },
+    "420 gr": {
+     "head_gr": 420,
+     "head_ft": 27,
+     "rod_wt": {
+      "single_hand": "9/10",
+      "spey": "6/7",
+      "switch": "7/8"
+     }
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/spey-lite-scandi-head/"
+  },
+  {
+   "name": "Spey Lite Skagit",
+   "series": "Spey Lite",
+   "kind": "Skagit head",
+   "density": "Floating",
+   "weights": "180-420 gr (head or integrated head)",
+   "rating": null,
+   "head_ft": "11-21",
+   "temp": "temperate",
+   "uses": [
+    "trout-spey",
+    "skagit",
+    "single-hand-spey",
+    "switch"
+   ],
+   "rod_action": "light two-handed, switch and single-hand rods (chart on page)",
+   "note_en": "Ultra-short light Skagit head to turn over sink tips on trout spey, switch or single-hand rods.",
+   "note_de": "Ultrakurzer, leichter Skagit-Kopf, streckt Sinkspitzen an Trout-Spey-, Switch- oder Einhandruten.",
+   "sizes": {
+    "180 gr": {
+     "head_gr": 180,
+     "head_ft": 11,
+     "rod_wt": {
+      "single_hand": "4/5",
+      "switch": "3/4"
+     }
+    },
+    "210 gr": {
+     "head_gr": 210,
+     "head_ft": 12,
+     "rod_wt": {
+      "single_hand": "5/6",
+      "spey": "3",
+      "switch": "4"
+     }
+    },
+    "240 gr": {
+     "head_gr": 240,
+     "head_ft": 13,
+     "rod_wt": {
+      "single_hand": "6/7",
+      "spey": "3/4",
+      "switch": "4/5"
+     }
+    },
+    "270 gr": {
+     "head_gr": 270,
+     "head_ft": 14,
+     "rod_wt": {
+      "single_hand": "7/8",
+      "spey": "4",
+      "switch": "5"
+     }
+    },
+    "300 gr": {
+     "head_gr": 300,
+     "head_ft": 15.5,
+     "rod_wt": {
+      "single_hand": "8",
+      "spey": "4/5",
+      "switch": "5/6"
+     }
+    },
+    "330 gr": {
+     "head_gr": 330,
+     "head_ft": 17,
+     "rod_wt": {
+      "single_hand": "8/9",
+      "spey": "5",
+      "switch": "6"
+     }
+    },
+    "360 gr": {
+     "head_gr": 360,
+     "head_ft": 18,
+     "rod_wt": {
+      "single_hand": "8/9",
+      "spey": "5/6",
+      "switch": "6/7"
+     }
+    },
+    "390 gr": {
+     "head_gr": 390,
+     "head_ft": 19.5,
+     "rod_wt": {
+      "single_hand": "9",
+      "spey": "6",
+      "switch": "7"
+     }
+    },
+    "420 gr": {
+     "head_gr": 420,
+     "head_ft": 21,
+     "rod_wt": {
+      "single_hand": "9/10",
+      "spey": "6/7",
+      "switch": "7/8"
+     }
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/skagit-lite-head/"
+  },
+  {
+   "name": "Sinking Shooting Taper",
+   "series": null,
+   "kind": "Shooting head",
+   "density": "Sink 4 or Sink 6",
+   "weights": "ST8S-ST10S (210-280 gr)",
+   "rating": null,
+   "head_ft": 30,
+   "temp": null,
+   "uses": [
+    "streamer"
+   ],
+   "rod_action": null,
+   "note_en": "Simple 30 ft sinking shooting head with braided loop, used with a separate running line.",
+   "note_de": "Einfacher 9-m-Sinkschusskopf mit geflochtener Schlaufe, wird mit separater Schussschnur gefischt.",
+   "sizes": {
+    "8": {
+     "head_gr": 210,
+     "gr_30ft": 210,
+     "head_ft": 30
+    },
+    "9": {
+     "head_gr": 240,
+     "gr_30ft": 240,
+     "head_ft": 30
+    },
+    "10": {
+     "head_gr": 280,
+     "gr_30ft": 280,
+     "head_ft": 30
+    }
+   },
+   "weight_basis": "head",
+   "url": "https://scientificanglers.com/product/sinking-shooting-taper-2/"
+  }
+ ],
+ "accessories": [
+  {
+   "name": "Skagit Tips",
+   "kind": "sink tip",
+   "note": "Tapered tips 8 ft/80 gr, 10 ft/120 gr, 12 ft/150 gr in Float, Sink 1/2, Sink 2/4, Sink 5, Sink 7 (ips = number); kits with wallet.",
+   "url": "https://scientificanglers.com/product/skagit-tips/"
+  },
+  {
+   "name": "Sonar Leaders",
+   "kind": "sinking leader",
+   "note": "7 ft/35 gr or 10 ft/50 gr polyleaders on 25 lb mono: Float, Hover 1, Int 1.5, Sink 3, Sink 6 ips; micro swivel; single- and light two-hand.",
+   "url": "https://scientificanglers.com/product/sonar-leaders-swivel/"
+  },
+  {
+   "name": "Bulk T Material",
+   "kind": "sink tip material",
+   "note": "T-9, T-12, T-15 tungsten tip material on 250 ft spools to build custom sink tips.",
+   "url": "https://scientificanglers.com/product/bulk-t-material/"
+  },
+  {
+   "name": "Euro Nymph Kit",
+   "kind": "euro nymph tip kit",
+   "note": "20 ft floating euro tip (.025 in) plus Absolute Euro Nymph leader; converts a normal single-hand line.",
+   "url": "https://scientificanglers.com/product/euro-nymph-kit/"
+  },
+  {
+   "name": "Absolute Flat Mono Shooting Line",
+   "kind": "running line",
+   "note": "Flat nylon mono running line, 25-50 lb, matched to head grain windows (150-330 gr up to 480+ gr); 30 m or 600 m.",
+   "url": "https://scientificanglers.com/product/absolute-flat-mono/"
+  },
+  {
+   "name": "Freshwater Floating Shooting Line",
+   "kind": "running line",
+   "note": "Coated floating running line on braided core, 20 lb (.031 in) or 30 lb (.038 in), 100 ft.",
+   "url": "https://scientificanglers.com/product/freshwater-floating-shooting-line/"
+  },
+  {
+   "name": "Intermediate Sinking Shooting Line",
+   "kind": "running line",
+   "note": "Intermediate (1.5 ips) coated running line on mono core, 25 lb, 100 ft, fresh and salt.",
+   "url": "https://scientificanglers.com/product/freshwater-saltwater-intermediate-sinking-shooting-line/"
+  },
+  {
+   "name": "Floating Monocore Shooting Line",
+   "kind": "running line",
+   "note": "Floating monocore running line for Skagit and Scandi heads, 25 lb, .030 in (bullets say 100 ft, chart 120 ft).",
+   "url": "https://scientificanglers.com/product/floating-monocore-shooting-line/"
+  },
+  {
+   "name": "Textured Shooting Line .032/.035",
+   "kind": "running line",
+   "note": "Textured coated running line, 20 lb (.032 in) or 25 lb (.035 in), 120 ft, large 8 in loop for head changes.",
+   "url": "https://scientificanglers.com/product/textured-shooting-line-032-035/"
+  },
+  {
+   "name": "Floating Braided Polyethylene Mono",
+   "kind": "running line",
+   "note": "Floating braided polyethylene running line, 29 lb, .032 in, 150 ft; suited to surf fishing.",
+   "url": "https://scientificanglers.com/product/floating-braided-polyethylene-mono/"
+  }
+ ],
+ "notes": "SOURCE: All facts come from scientificanglers.com. The 123 products of the 'Fly Lines' category (plus the Two-Handed/Spey Lite leaders) were read through the site's public WooCommerce store data (same text, spec tables and attributes as the product pages; spot-checked against the live Amplitude Smooth Infinity page). Every entry's url is the SA product page. No retailer pages were needed; no page failed. Absolute Leader Wallet (leader storage, no line) is left out.\n\nFIELD CONVENTIONS: rating uses SA's own wording (true to weight, 1/4, half, 3/4, one, 1.5, two sizes heavy); null = not stated. temp: taken from the climate wording on the page, otherwise from SA's 'Water Temp' attribute (Cold+Medium = temperate, Hot = tropical). EXTRA VALUE 'warm' = freshwater/inshore lines SA describes for 'moderate and hot' climates or with a warm-weather coating (Bass Bug, Panfish, Infinity Warm, Carp, Titan Sink Tip Mini, Striper lines) - not tropical saltwater. Panfish lines are tagged 'bass' because there is no panfish tag. Magnitude freshwater clear lines are 'optimized above 50 F / 10 C' (need stretching when colder).\n\nSIZES: sizes[key].head_gr = head weight from SA's chart when the chart has a HEAD WEIGHT column (weight_basis 'head'); then gr_30ft = SA's 'grain weight for the first 30 ft' (AFFTA basis) is added as well. When the chart only has the 30 ft grain weight, head_gr holds that value and weight_basis is 'first 30 ft'. For Skagit/Scandi heads and Sonar Sink 25 the listed grain weight is the head itself (weight_basis 'head'). belly_ft is given for double tapers instead of head_ft. rod_wt inside sizes is only filled where SA's chart pairs a grain size with rod classes (Musky Gen 2, Trout Express, Titan Pelagic, Integrated Switch, Spey Lite reference chart with single_hand/spey/switch). Keys: line class ('5') or grain label ('350 gr'); Scandi uses SA's line size ('6/7').\n\nDATA QUIRKS ON SA PAGES: Mastery Grand Slam headline says 'half-size heavy' but bullets say 'overweighted by .75 sizes'. Sonar Titan GT WF14 lists 450 gr (same as WF12) while its gram value (35.6 g) equals about 550 gr - probably a typo. Spey Lite Skagit text says 180-360 gr but the chart goes to 420 gr. Skagit Floating page mentions an intermediate density in one bullet although the product is floating. Sonar Grand Slam Clear Tip text names 'Mastery Grand Slam' (copy error). Scandi attribute lists 350 gr but the spec chart starts at 380 gr. Sonar Stillwater Seamless Density first version is called 'Intermediate/Sink 3' in the text and 'Sink 1/3' in the attributes. Floating Monocore Shooting Line: bullets 100 ft, chart 120 ft. Sonar Titan 3D lists sink rates for densities it does not name (Hover, Sink 4, Sink 6), so ips per version are not given here. Sonar Sink 25 Cold comes as Sink 3 or Sink 6 (attributes) but the text only gives a combined 4.0-8.0 ips.\n\nCOVERAGE / GAPS: SA's current site has no full-length integrated spey lines (only the Integrated Switch and the 'integrated head' option of the Spey Lite Scandi/Skagit), no dedicated single-hand spey line besides the Spey Lite heads, and no sinking Skagit/Scandi heads (sinking is done with Skagit Tips, Sonar Leaders or the Sinking Shooting Taper). Any older SA spey lines that are no longer in the shop were not looked up. The shop only lists products sold on scientificanglers.com; lines sold only through dealers or outside the US could be missing."
+}

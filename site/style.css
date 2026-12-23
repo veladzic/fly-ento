@@ -1068,8 +1068,11 @@ details.gl[open] .ty-thumb{visibility:hidden}
 .rd-note{font-size:13px;color:var(--soft);margin:8px 0 0}
 .rod-text{max-width:820px;margin-top:8px}
 .rod-sec ul{margin:0 0 8px;padding-left:20px;line-height:1.5}.rod-sec p{line-height:1.5}
-.rod-bw{display:grid;gap:4px 24px}@media (min-width:700px){.rod-bw{grid-template-columns:1fr 1fr}}
-.rod-bw h4{margin:4px 0 6px;font-size:15px}
+.rod-kv{width:100%;border-collapse:collapse;font-size:15px;line-height:1.5}
+.rod-kv th,.rod-kv td{padding:10px 8px;border-bottom:1px solid #EEF1EC;text-align:left;vertical-align:top}
+.rod-kv th{width:150px;font-weight:700}.rod-kv th span{display:block;font-weight:400;font-size:13px;color:var(--soft)}
+.rod-kv ul{margin:0;padding-left:18px}.rod-kv li+li{margin-top:4px}
+@media (max-width:600px){.rod-kv tr{display:block;padding:8px 0;border-bottom:1px solid #EEF1EC}.rod-kv th,.rod-kv td{display:block;width:auto;border:0;padding:2px 0}.rod-kv th span{display:inline;margin-left:6px}}
 .rod-dis{margin-top:18px;max-width:820px}
 @media (max-width:959px){.rod-out{display:contents}.rod-chart{order:1}.rod-ctl{order:2}#rdTab{order:3}.rod-chart{padding:10px 8px}}
 @media (max-width:560px){.rd-ax text{font-size:15.5px}.rd-tick{font-size:12px}}
@@ -1298,3 +1301,86 @@ body.sx-open{overflow:hidden}
 .pg-body>h3.sub:first-child,.pg-body>.spy-fig:first-child{margin-top:10px}
 .spey .pg-body>p,.spey .pg-body>ul,.spey .pg-body>ol{max-width:760px}
 @media (max-width:600px){.pg-body{padding:4px 10px 12px}.pg-fold>summary{padding-left:12px}}
+
+/* Schnur-Ratgeber und Gewichte im Ruten-Konfigurator */
+/* Ruten-Seite: Werkzeug-Klappen mit Seitenhintergrund, darin weiße Karten wie im Konfigurator */
+.pg-tool>.pg-body{background:var(--bg);border-radius:0 0 13px 13px;padding:12px}
+.rod-sec{max-width:820px}
+.rod-wline{margin:14px 0 0;font-size:13.5px;color:var(--soft)}.rod-wline b{color:var(--ink)}
+/* Schnur-Ratgeber */
+.lg-intro{margin:2px 0 12px;max-width:760px;line-height:1.5}
+.lg-grid{display:grid;gap:16px;align-items:start}
+@media (min-width:960px){.lg-grid{grid-template-columns:minmax(300px,380px) 1fr}.lg-ctl{position:sticky;top:calc(var(--pmt,0px) + 64px)}}
+.lg-ctl,.lg-list,.rod-wt{background:#fff;border:1px solid var(--border);border-radius:16px;padding:14px 16px}
+.lg-res{display:grid;gap:12px;min-width:0}
+.lg-ctl .seg button:disabled{opacity:.38;cursor:not-allowed}
+.lg-ctl .rd-note{margin-top:6px}
+.lg-rodbox{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;padding:8px 12px;border-radius:10px;background:var(--water-tint)}
+.lg-rodbox b{font-size:15px}.lg-rodbox .linkbtn{font-size:13px}
+/* Belastungsanzeige */
+.lg-wh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px;margin-bottom:4px}
+.lg-wh h4{margin:0;font-size:15px}
+.lg-big{margin:4px 0 0;font-size:15px;line-height:1.35}.lg-big b{font-size:24px;letter-spacing:-.01em}
+.lg-big span{display:block;margin-top:2px;font-size:13.5px;color:var(--soft)}
+.lg-big.na{font-size:14px;color:var(--soft)}
+.wt-bar{position:relative;height:30px;border-radius:8px;background:#EEF2EE;margin:12px 0 2px;overflow:hidden}
+.wt-bar i{position:absolute;top:0;bottom:0;left:0}
+.wt-bar .wl,.wt-leg .wl{background:#1172A6}.wt-bar .wf,.wt-leg .wf{background:#C9701E}.wt-bar .wo,.wt-leg .wo{background:#B3261E}
+.wt-bar .wr,.wt-leg .wr{background:repeating-linear-gradient(135deg,#C9701E 0 3px,#F1D9BF 3px 7px)}.wt-bar .wn{background:#CFE3EC}
+.wt-bar b{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:var(--ink)}
+.wt-bar b.bu{width:0;margin-left:-1px;border-left:2px dashed var(--ink);background:none}
+.wt-scale{position:relative;height:17px;font:600 11.5px 'IBM Plex Mono',monospace;color:var(--soft)}
+.wt-scale span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}.wt-scale span:first-child{left:0;transform:none}
+.wt-leg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--soft);margin-top:2px}
+.wt-leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.rod-wt dl{margin:12px 0 0;padding-top:10px;border-top:1px solid #EEF1EC;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px}
+.rod-wt dt{color:var(--soft)}.rod-wt dd{margin:0;font-weight:600}
+.rod-wt dd span{font-weight:400;color:var(--soft)}
+.lg-st{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:700;padding:2px 9px;border-radius:999px;white-space:nowrap}
+.lg-st i{font-style:normal}
+.st-ok{background:#E3F1E4;color:#22602A}.st-lo{background:#E6EEF5;color:#1F4E79}.st-over{background:#FBEBD9;color:#8A4A0B}
+.st-max{background:#F8E1DF;color:#8E1F17}.st-na,.st-none{background:#EEF1EC;color:var(--soft)}
+/* Treffer als Tabelle */
+.lg-lh{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin-bottom:6px}.lg-lh h4{margin:0;font-size:15px}.lg-lh span{font-size:13px;color:var(--soft)}
+.lg-tw{overflow-x:auto;margin:0 -6px}
+.lg-tab{width:100%;border-collapse:collapse;font-size:14px}
+.lg-tab th,.lg-tab td{padding:8px 6px;border-bottom:1px solid #EEF1EC;text-align:left;vertical-align:top}
+.lg-tab thead th{font-size:12.5px;font-weight:700;color:var(--soft);white-space:nowrap;border-bottom:1px solid var(--border)}
+.lg-tab small{display:block;margin-top:2px;font-size:12.5px;line-height:1.35;color:var(--soft)}
+.lg-tr{cursor:pointer}.lg-tr:hover td{background:#F5F8FA}.lg-tr.on td{background:#EAF3F8}
+.lg-nb{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--ink);text-align:left;cursor:pointer}
+.lg-tr.on .lg-nb{color:var(--water)}
+.lg-cr{white-space:nowrap}.lg-cr .lg-mini{margin:5px 0 6px}
+.lg-dr td{background:#F7FAFB;padding:0 10px 10px}
+.m-o{display:none}
+@media (max-width:700px){.lg-tab .c-o{display:none}.m-o{display:inline}.lg-cr{white-space:normal;width:84px}.lg-cr .lg-st{white-space:normal;font-size:12px;padding:2px 7px}.lg-cr .lg-mini{width:64px}}
+.lg-mini{position:relative;display:block;width:76px;height:6px;border-radius:3px;background:#EEF2EE;overflow:hidden}
+.lg-mini i{position:absolute;left:0;top:0;bottom:0;background:#1172A6}.lg-mini.m-over i,.lg-mini.m-max i{background:#B3261E}
+.lg-mini b{position:absolute;top:0;bottom:0;width:2px;background:var(--ink)}
+.lg-det{padding:4px 0 0}
+.lg-det p{margin:6px 0 0;font-size:13.5px;line-height:1.45}
+.lg-det .linkbtn{margin-top:8px}
+.lg-hw{font-weight:700}
+.lg-tags{display:flex;flex-wrap:wrap;gap:4px}
+.lg-tags span{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--water-tint)}
+.lg-tags .lg-ok{background:#E3F1E4;color:#22602A}
+/* Schnur prüfen */
+.lg-q{width:100%;min-height:44px;border:1px solid var(--border);border-radius:10px;padding:0 12px;font-size:15px;background:#fff}
+.lg-pl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}
+.lg-pb{width:100%;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:7px 10px;border:1px solid var(--border);border-radius:10px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:var(--ink)}
+.lg-pb:hover{background:#F5F8FA}.lg-pb.on{border-color:#1172A6;background:#EAF3F8}
+.lg-pb b{font-size:14px}.lg-pb small{font-size:12.5px;color:var(--soft)}
+.lg-pl .rd-note{margin:4px 2px 0}
+.lg-vk{margin:0;font-size:13px;color:var(--soft)}
+.lg-vd h4{margin:2px 0 0;font-size:18px}
+.lg-vm{margin:2px 0 0;font-size:13px;color:var(--soft)}
+.lg-vv{display:inline-flex;align-items:center;gap:8px;margin:12px 0 8px;padding:6px 14px;border-radius:999px;font-weight:700;font-size:15px}
+.lg-vv i{font-style:normal;font-size:16px}
+.lg-ckt th[scope=row]{font-weight:700;white-space:nowrap}
+.lg-ckt td:last-child{line-height:1.45}
+@media (max-width:600px){.lg-ckt thead{display:none}.lg-ckt tr{display:grid;grid-template-columns:1fr auto;gap:4px 8px;padding:9px 0;border-bottom:1px solid #EEF1EC}
+  .lg-ckt th,.lg-ckt td{border:0;padding:0}.lg-ckt td:last-child{grid-column:1/-1}.lg-ckt td[colspan]{grid-column:1/-1}}
+.lg-tip{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:var(--water-tint);font-size:14px}
+.lg-fix{margin-top:10px}
+.lg-vd .lg-det{margin-top:12px;padding-top:4px;border-top:1px solid #EEF1EC}
+.lg-more{margin-top:8px}

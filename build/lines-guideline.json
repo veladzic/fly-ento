@@ -1,0 +1,1280 @@
+{
+  "brand": "Guideline",
+  "checked": "2026-12-23",
+  "lines": [
+    {
+      "name": "Single Hand Scandi WF",
+      "series": null,
+      "kind": "Single-hand spey",
+      "density": "Floating",
+      "weights": "#4-#8 (11-19 g / 170-293 gr)",
+      "rating": null,
+      "head_ft": "28.8-34.4",
+      "temp": null,
+      "uses": [
+        "single-hand-spey",
+        "all-round",
+        "trout-dry",
+        "streamer"
+      ],
+      "rod_action": null,
+      "note_en": "Floating single-hand line with a rear-weighted head made for easy water-anchored spey casts, handling dries to streamers for trout and salmon.",
+      "note_de": "Schwimmende Einhandschnur mit hinten betontem Kopf für mühelose Spey-Würfe mit Wasseranker – von der Trockenfliege bis zum Streamer, für Forelle und Lachs.",
+      "url": "https://www.guidelineflyfish.com/en/single-hand-scandi-wf-8",
+      "weight_basis": "head",
+      "sizes": {
+        "4": {
+          "head_g": 11,
+          "head_gr": 170,
+          "head_ft": 28.8
+        },
+        "5": {
+          "head_g": 13,
+          "head_gr": 200,
+          "head_ft": 31
+        },
+        "6": {
+          "head_g": 15,
+          "head_gr": 231,
+          "head_ft": 31.5
+        },
+        "7": {
+          "head_g": 17,
+          "head_gr": 262,
+          "head_ft": 32.8
+        },
+        "8": {
+          "head_g": 19,
+          "head_gr": 293,
+          "head_ft": 34.4
+        }
+      },
+      "notes": "Full WF line with integrated running line (total 30 m in #4-#6, 32 m in #7-#8), not a separate head, so kind Single-hand spey rather than Single-hand scandi head. Each class has its own front-taper length; white head, yellow running line. Shop filters: Single Hand; Trout - Streamer, Salmon."
+    },
+    {
+      "name": "Streamer PRO WF",
+      "series": null,
+      "kind": "WF",
+      "density": "Floating; Int/S3 (to 3 ips), S3/S5, S5/S7 (to 7 ips) double-density heads, all with floating running line",
+      "weights": "#6-#9 (15-21 g / 231-324 gr)",
+      "rating": null,
+      "head_ft": 29.5,
+      "temp": "temperate",
+      "uses": [
+        "streamer",
+        "pike-musky"
+      ],
+      "rod_action": null,
+      "note_en": "Short-head streamer line with a punchy front taper that turns over big flies for pike and large trout, floating or with a two-stage sinking head.",
+      "note_de": "Kurzkopf-Streamerschnur mit kräftiger Frontverjüngung, die große Fliegen für Hecht und große Forellen streckt – schwimmend oder mit zweistufig sinkendem Kopf.",
+      "url": "https://www.guidelineflyfish.com/en/streamer-pro-wf-9-s5s7",
+      "weight_basis": "head",
+      "sizes": {
+        "6": {
+          "head_g": 15,
+          "head_gr": 231,
+          "head_ft": 29.5
+        },
+        "7": {
+          "head_g": 17,
+          "head_gr": 262,
+          "head_ft": 29.5
+        },
+        "8": {
+          "head_g": 19,
+          "head_gr": 293,
+          "head_ft": 29.5
+        },
+        "9": {
+          "head_g": 21,
+          "head_gr": 324,
+          "head_ft": 29.5
+        }
+      },
+      "notes": "New in 2026 (NEW IN badge). Head 9 m (page: 29.5 ft; chart: 29,52 ft) plus 2 m handling line, total 30 m. Tech info gives Sink 3 = 3 in/s for Int/S3 and Sink 7 = 7 in/s for S5/S7; S3/S5 has no rate given (only 'Density: Sink 5'). Same head weights for all densities. Coating 'optimized for cold to moderate' temperatures -> temp temperate. Page says it was developed to complement the LPX Streamer rods (no rod-action statement). Short text says double-density heads, long text says triple-density coating."
+    },
+    {
+      "name": "Tropical WF",
+      "series": null,
+      "kind": "WF",
+      "density": "Floating",
+      "weights": "#7-#12 (18-32 g / 280-495 gr)",
+      "rating": null,
+      "head_ft": 39.4,
+      "temp": "tropical",
+      "uses": [
+        "salt-tropical"
+      ],
+      "rod_action": null,
+      "note_en": "Floating saltwater line with a hard coating for heat, wind and big flies, aimed at bonefish, permit and tarpon.",
+      "note_de": "Schwimmende Salzwasserschnur mit harter Beschichtung für Hitze, Wind und große Fliegen, gedacht für Bonefish, Permit und Tarpun.",
+      "url": "https://www.guidelineflyfish.com/en/tropical-wf-12-f",
+      "weight_basis": "head",
+      "sizes": {
+        "7": {
+          "head_g": 18,
+          "head_gr": 280,
+          "head_ft": 39.4
+        },
+        "8": {
+          "head_g": 20,
+          "head_gr": 308,
+          "head_ft": 39.4
+        },
+        "9": {
+          "head_g": 22,
+          "head_gr": 340,
+          "head_ft": 39.4
+        },
+        "10": {
+          "head_g": 27,
+          "head_gr": 415,
+          "head_ft": 39.4
+        },
+        "11": {
+          "head_g": 30,
+          "head_gr": 462,
+          "head_ft": 39.4
+        },
+        "12": {
+          "head_g": 32,
+          "head_gr": 495,
+          "head_ft": 39.4
+        }
+      },
+      "notes": "Head 12 m, 4 m back taper, total 30 m; core 32 lb (#7-9) / 50 lb (#10-12). Size chart values used; variant tech info differs slightly (#7 277 gr, #10 416 gr, #11 463 gr, head 39,3 ft). Page says fresh- and saltwater; heavy sizes also named for big predators, but only salt-tropical given as use."
+    },
+    {
+      "name": "Coastal Classic WF",
+      "series": null,
+      "kind": "WF",
+      "density": "Slow Intermediate (0.5 ips) or Fast Intermediate (1.5 ips) head, floating running line",
+      "weights": "#5-#9 (14-22 g / 216-340 gr)",
+      "rating": null,
+      "head_ft": 37.4,
+      "temp": "cold",
+      "uses": [
+        "salt-cold",
+        "stillwater"
+      ],
+      "rod_action": null,
+      "note_en": "Intermediate coastal line in slow or fast sink for sea trout and sea bass, with an evenly sinking head and a floating running line.",
+      "note_de": "Intermediate-Küstenschnur, langsam oder schnell sinkend, für Meerforelle und Wolfsbarsch, mit gleichmäßig sinkendem Kopf und schwimmender Laufschnur.",
+      "url": "https://www.guidelineflyfish.com/en/coastal-classic-wf-6-slow-intermediate",
+      "weight_basis": "head",
+      "sizes": {
+        "5": {
+          "head_g": 14,
+          "head_gr": 216,
+          "head_ft": 37.4
+        },
+        "6": {
+          "head_g": 16,
+          "head_gr": 247,
+          "head_ft": 37.4
+        },
+        "7": {
+          "head_g": 18,
+          "head_gr": 277,
+          "head_ft": 37.4
+        },
+        "8": {
+          "head_g": 20,
+          "head_gr": 308,
+          "head_ft": 37.4
+        },
+        "9": {
+          "head_g": 22,
+          "head_gr": 340,
+          "head_ft": 37.4
+        }
+      },
+      "notes": "Successor of the original Coastal line. Head 11.4 m incl. 2 m back taper; total 30 m (#5-6) / 32 m (#7-9). Density-compensated head, 'Cold Water Fishing' icon and text about cold climates -> temp cold. Both densities share the chart weights. Page suggests a #7 line on a #6 rod for a quick-load style; that is advice, not a rating, so rating null. Shop filters: Lake & Reservoir, Saltwater, Coastal - Sea Trout."
+    },
+    {
+      "name": "Classic Trout WF",
+      "series": null,
+      "kind": "WF",
+      "density": "Floating, Intermediate (1.5 ips), Sink 3 (3 ips), Sink 5 (5 ips), Sink 7 (7 ips); single density over the whole line",
+      "weights": "#4-#8 (12-20 g / 185-308 gr); #4 floating only",
+      "rating": null,
+      "head_ft": 39.4,
+      "temp": null,
+      "uses": [
+        "all-round",
+        "stillwater",
+        "streamer",
+        "salt-cold"
+      ],
+      "rod_action": null,
+      "note_en": "All-round trout line with one easy taper, offered floating, intermediate and in three full-sinking rates for rivers, lakes and the coast.",
+      "note_de": "Allround-Forellenschnur mit einfacher Verjüngung, schwimmend, Intermediate oder in drei Sinkstufen – für Fluss, See und Küste.",
+      "url": "https://www.guidelineflyfish.com/en/classic-trout-wf8-sink-7",
+      "weight_basis": "head",
+      "sizes": {
+        "4": {
+          "head_g": 12,
+          "head_gr": 185,
+          "head_ft": 39.4
+        },
+        "5": {
+          "head_g": 14,
+          "head_gr": 216,
+          "head_ft": 39.4
+        },
+        "6": {
+          "head_g": 16,
+          "head_gr": 247,
+          "head_ft": 39.4
+        },
+        "7": {
+          "head_g": 18,
+          "head_gr": 277,
+          "head_ft": 39.4
+        },
+        "8": {
+          "head_g": 20,
+          "head_gr": 308,
+          "head_ft": 39.4
+        }
+      },
+      "notes": "Head 12 m (2 m front taper, 6 m belly, 4 m back taper), total 27.5 m. Sinking versions sink over head and running line (single density, single colour). Sink rates as listed on the page in inches per second. #4 only in Float; #5-#8 in all five densities."
+    },
+    {
+      "name": "Bullet+ WF",
+      "series": null,
+      "kind": "WF",
+      "density": "Floating",
+      "weights": "#5-#9 (12-20 g / 185-308 gr)",
+      "rating": null,
+      "head_ft": 30.34,
+      "temp": null,
+      "uses": [
+        "streamer",
+        "single-hand-spey",
+        "salt-cold"
+      ],
+      "rod_action": null,
+      "note_en": "Compact floating line that cuts wind and turns over big flies, for streamers, sea trout and salmon on single-hand rods, and good for spey casts in tight spots.",
+      "note_de": "Kompakte Schwimmschnur, die Wind und große Fliegen meistert – für Streamer, Meerforelle und Lachs mit der Einhandrute und gut für Spey-Würfe bei wenig Platz.",
+      "url": "https://www.guidelineflyfish.com/en/bullet-wf-9",
+      "weight_basis": "head",
+      "sizes": {
+        "5": {
+          "head_g": 12,
+          "head_gr": 185,
+          "head_ft": 30.34
+        },
+        "6": {
+          "head_g": 14,
+          "head_gr": 216,
+          "head_ft": 30.34
+        },
+        "7": {
+          "head_g": 16,
+          "head_gr": 247,
+          "head_ft": 30.34
+        },
+        "8": {
+          "head_g": 18,
+          "head_gr": 277,
+          "head_ft": 30.34
+        },
+        "9": {
+          "head_g": 20,
+          "head_gr": 308,
+          "head_ft": 30.34
+        }
+      },
+      "notes": "Head 9.25 m (chart 30,34 ft; text 30 ft; tech info 30,3 ft) plus 3 m level handling line, total 30 m. Page names lake and coast use where back-cast room is limited, hence salt-cold. Shop filters also list Pike & Predator (not added as a use) and ULS Switch."
+    },
+    {
+      "name": "Control 3.0",
+      "series": null,
+      "kind": "WF",
+      "density": "Floating",
+      "weights": "#4-#8 (9-17.5 g / 139-270 gr)",
+      "rating": null,
+      "head_ft": "28.7-30.3",
+      "temp": null,
+      "uses": [
+        "all-round",
+        "trout-dry",
+        "trout-nymph",
+        "streamer",
+        "stillwater"
+      ],
+      "rod_action": null,
+      "note_en": "Affordable short-head floating line that loads the rod quickly, easy for beginners and handy in tight spots on rivers and lakes.",
+      "note_de": "Günstige Schwimmschnur mit kurzem Kopf, die die Rute schnell lädt – leicht für Einsteiger und praktisch bei wenig Platz an Fluss und See.",
+      "url": "https://www.guidelineflyfish.com/en/control-30-8",
+      "weight_basis": "head",
+      "sizes": {
+        "4": {
+          "head_g": 9,
+          "head_gr": 139,
+          "head_ft": 28.7
+        },
+        "5": {
+          "head_g": 11,
+          "head_gr": 170,
+          "head_ft": 28.7
+        },
+        "6": {
+          "head_g": 13,
+          "head_gr": 200,
+          "head_ft": 28.7
+        },
+        "7": {
+          "head_g": 15.5,
+          "head_gr": 239,
+          "head_ft": 30.3
+        },
+        "8": {
+          "head_g": 17.5,
+          "head_gr": 270,
+          "head_ft": 30.3
+        }
+      },
+      "notes": "Guideline's entry-level line. 3 m handling line behind the head; total 25 m (#4) / 27.5 m (#5-8). Page says casts to about 20 m with ease and works with streamers from #6 up."
+    },
+    {
+      "name": "High Water Classic WF",
+      "series": null,
+      "kind": "WF",
+      "density": "Floating",
+      "weights": "#3-#7 (11-19 g / 170-293 gr)",
+      "rating": null,
+      "head_ft": "41-46.9",
+      "temp": null,
+      "uses": [
+        "trout-dry",
+        "stillwater"
+      ],
+      "rod_action": null,
+      "note_en": "Long-belly floating line for technical dry-fly fishing and long, controlled casts on big rivers and lakes.",
+      "note_de": "Schwimmschnur mit langem Bauch für anspruchsvolles Trockenfliegenfischen und weite, kontrollierte Würfe an großen Flüssen und Seen.",
+      "url": "https://www.guidelineflyfish.com/en/high-water-classic-wf-7",
+      "weight_basis": "head",
+      "sizes": {
+        "3": {
+          "head_g": 11,
+          "head_gr": 170,
+          "head_ft": 41
+        },
+        "4": {
+          "head_g": 13,
+          "head_gr": 200,
+          "head_ft": 42.6
+        },
+        "5": {
+          "head_g": 15,
+          "head_gr": 231,
+          "head_ft": 45.1
+        },
+        "6": {
+          "head_g": 17,
+          "head_gr": 262,
+          "head_ft": 46
+        },
+        "7": {
+          "head_g": 19,
+          "head_gr": 293,
+          "head_ft": 46.9
+        }
+      },
+      "notes": "Based on the first all-green Highwater line. Head 12.5-14.3 m; total 27.5 m (#3-5) / 30 m (#6-7). Page calls it the expert's choice."
+    },
+    {
+      "name": "Experience+ WF",
+      "series": null,
+      "kind": "WF",
+      "density": "Floating",
+      "weights": "#4-#7 (12.5-18.5 g / 193-285 gr)",
+      "rating": "Head weight is one line size heavy (Guideline: same class works on its rods; one size down for slower rods)",
+      "head_ft": "39.7-41",
+      "temp": null,
+      "uses": [
+        "trout-dry",
+        "trout-nymph",
+        "all-round",
+        "stillwater"
+      ],
+      "rod_action": "All actions: same class as the rod on medium to fast rods, one size down on slower, deep-action rods",
+      "note_en": "Long-head floating all-rounder for dries and nymphs that carries a lot of line in the air and also roll and spey casts well.",
+      "note_de": "Schwimmender Allrounder mit langem Kopf für Trockenfliege und Nymphe, der viel Schnur in der Luft hält und auch Roll- und Spey-Würfe beherrscht.",
+      "url": "https://www.guidelineflyfish.com/en/experience-wf-7",
+      "weight_basis": "head",
+      "sizes": {
+        "4": {
+          "head_g": 12.5,
+          "head_gr": 193,
+          "head_ft": 39.7
+        },
+        "5": {
+          "head_g": 14.5,
+          "head_gr": 223,
+          "head_ft": 41
+        },
+        "6": {
+          "head_g": 16.5,
+          "head_gr": 253,
+          "head_ft": 41
+        },
+        "7": {
+          "head_g": 18.5,
+          "head_gr": 285,
+          "head_ft": 41
+        }
+      },
+      "notes": "Page: 'The weight of the head is one line weight up versus what we recommend on our rods' -> rating. 1.5 m orange handling line; total 27.5 m (#4) / 30 m (#5-7). #4 head 12 m: chart says 39.7 ft, tech info 39,3 ft (chart used)."
+    },
+    {
+      "name": "Brook WF",
+      "series": null,
+      "kind": "WF",
+      "density": "Floating",
+      "weights": "#2-#5 (6.5-10 g / 100-154 gr)",
+      "rating": null,
+      "head_ft": 21.3,
+      "temp": null,
+      "uses": [
+        "small-stream",
+        "trout-dry",
+        "trout-nymph"
+      ],
+      "rod_action": null,
+      "note_en": "Very short-head floating line for small streams and overgrown banks that loads the rod with hardly any line out.",
+      "note_de": "Schwimmschnur mit sehr kurzem Kopf für kleine Bäche und zugewachsene Ufer – lädt die Rute schon mit ganz wenig Schnur.",
+      "url": "https://www.guidelineflyfish.com/en/brook-wf-5",
+      "weight_basis": "head",
+      "sizes": {
+        "2": {
+          "head_g": 6.5,
+          "head_gr": 100,
+          "head_ft": 21.3
+        },
+        "3": {
+          "head_g": 7.5,
+          "head_gr": 116,
+          "head_ft": 21.3
+        },
+        "4": {
+          "head_g": 9,
+          "head_gr": 139,
+          "head_ft": 21.3
+        },
+        "5": {
+          "head_g": 10,
+          "head_gr": 154,
+          "head_ft": 21.3
+        }
+      },
+      "notes": "Head 6.5 m with a 1.75 m tapered holding line; total 22 m (#2-3) / 25 m (#4-5). Page: works from very short range up to 15-20 m."
+    },
+    {
+      "name": "Fario CDC DT",
+      "series": "Fario",
+      "kind": "DT",
+      "density": "Floating",
+      "weights": "#2-#5 (6.5-13 g / 100-200 gr)",
+      "rating": null,
+      "head_ft": "39.3-41",
+      "temp": null,
+      "uses": [
+        "trout-dry",
+        "small-stream"
+      ],
+      "rod_action": null,
+      "note_en": "Thin, quiet floating double taper for delicate dry-fly fishing to shy trout in clear water, easy to mend and reversible.",
+      "note_de": "Dünne, leise schwimmende Doppelverjüngung für feines Trockenfliegenfischen auf scheue Forellen in klarem Wasser, gut zu menden und wendbar.",
+      "url": "https://www.guidelineflyfish.com/en/fario-cdc-dt-5",
+      "weight_basis": "head",
+      "sizes": {
+        "2": {
+          "head_g": 6.5,
+          "head_gr": 100,
+          "head_ft": 39.3
+        },
+        "3": {
+          "head_g": 8.5,
+          "head_gr": 131,
+          "head_ft": 39.3
+        },
+        "4": {
+          "head_g": 10.5,
+          "head_gr": 162,
+          "head_ft": 39.3
+        },
+        "5": {
+          "head_g": 13,
+          "head_gr": 200,
+          "head_ft": 41
+        }
+      },
+      "notes": "Chart column labelled 'Weight Class' actually holds a length (12 m / 39.3 ft, 12.5 m / 41 ft for #5); tech info reads 'Head Weight: 12 m / 39,3 ft - 6,5 g / 100 grains', so the weights are taken as weight of the first 12-12.5 m and stored as head values. Total 25 m (#2-4) / 27.5 m (#5)."
+    },
+    {
+      "name": "Fario CDC WF",
+      "series": "Fario",
+      "kind": "WF",
+      "density": "Floating",
+      "weights": "#2-#6 (6.5-14.5 g / 100-223 gr)",
+      "rating": null,
+      "head_ft": "36-41",
+      "temp": null,
+      "uses": [
+        "trout-dry",
+        "trout-nymph",
+        "small-stream"
+      ],
+      "rod_action": null,
+      "note_en": "Low-diameter floating line with tight loops for stealthy presentations of dries and nymphs to shy trout.",
+      "note_de": "Schwimmschnur mit geringem Durchmesser und engen Schlaufen für unauffällige Präsentation von Trockenfliege und Nymphe bei scheuen Forellen.",
+      "url": "https://www.guidelineflyfish.com/en/fario-cdc-wf-6",
+      "weight_basis": "head",
+      "sizes": {
+        "2": {
+          "head_g": 6.5,
+          "head_gr": 100,
+          "head_ft": 36
+        },
+        "3": {
+          "head_g": 8.5,
+          "head_gr": 131,
+          "head_ft": 39.3
+        },
+        "4": {
+          "head_g": 10.5,
+          "head_gr": 162,
+          "head_ft": 39.3
+        },
+        "5": {
+          "head_g": 12.5,
+          "head_gr": 193,
+          "head_ft": 41
+        },
+        "6": {
+          "head_g": 14.5,
+          "head_gr": 223,
+          "head_ft": 41
+        }
+      },
+      "notes": "12 lb core; total 25 m (#2-4) / 27.5 m (#5-6). Page: rivers and lakes, clear small waters."
+    },
+    {
+      "name": "Presentation+ WF",
+      "series": null,
+      "kind": "WF",
+      "density": "Floating",
+      "weights": "#2-#6 (7-13 g / 108-200 gr)",
+      "rating": null,
+      "head_ft": "28-28.7",
+      "temp": null,
+      "uses": [
+        "trout-dry",
+        "trout-nymph",
+        "all-round",
+        "small-stream"
+      ],
+      "rod_action": null,
+      "note_en": "Short-head floating line for accurate, soft presentations out to about 20 m on smaller rivers and lakes, and good for roll and spey casts.",
+      "note_de": "Schwimmschnur mit kurzem Kopf für genaue, weiche Präsentation bis etwa 20 m an kleineren Flüssen und Seen, gut für Roll- und Spey-Würfe.",
+      "url": "https://www.guidelineflyfish.com/en/presentation-wf-5",
+      "weight_basis": "head",
+      "sizes": {
+        "2": {
+          "head_g": 7,
+          "head_gr": 108,
+          "head_ft": 28
+        },
+        "3": {
+          "head_g": 8,
+          "head_gr": 123,
+          "head_ft": 28
+        },
+        "4": {
+          "head_g": 9,
+          "head_gr": 139,
+          "head_ft": 28
+        },
+        "5": {
+          "head_g": 11,
+          "head_gr": 170,
+          "head_ft": 28.7
+        },
+        "6": {
+          "head_g": 13,
+          "head_gr": 200,
+          "head_ft": 28.7
+        }
+      },
+      "notes": "Total 25 m (#2-4) / 27.5 m (#5-6). Chart #2-4 says 28 ft, tech info 27,8 ft for the 8.5 m head (chart used). Page: #5 and #6 also cast heavy nymphs and streamers."
+    },
+    {
+      "name": "4 Cast+ WF",
+      "series": null,
+      "kind": "WF",
+      "density": "Floating",
+      "weights": "#4-#8 (10-18 g / 154-277 gr)",
+      "rating": null,
+      "head_ft": "34.4-36.7",
+      "temp": null,
+      "uses": [
+        "all-round",
+        "trout-dry",
+        "trout-nymph",
+        "streamer",
+        "stillwater"
+      ],
+      "rod_action": null,
+      "note_en": "Classic floating all-rounder for rivers and lakes, from dries and nymphs in the light sizes to streamers in the heavier ones.",
+      "note_de": "Klassischer schwimmender Allrounder für Fluss und See – Trockenfliege und Nymphe in den leichten, Streamer in den schwereren Klassen.",
+      "url": "https://www.guidelineflyfish.com/en/4-cast-wf-8",
+      "weight_basis": "head",
+      "sizes": {
+        "4": {
+          "head_g": 10,
+          "head_gr": 154,
+          "head_ft": 34.4
+        },
+        "5": {
+          "head_g": 12,
+          "head_gr": 185,
+          "head_ft": 34.4
+        },
+        "6": {
+          "head_g": 14,
+          "head_gr": 216,
+          "head_ft": 36
+        },
+        "7": {
+          "head_g": 16,
+          "head_gr": 247,
+          "head_ft": 36.7
+        },
+        "8": {
+          "head_g": 18,
+          "head_gr": 277,
+          "head_ft": 36.7
+        }
+      },
+      "notes": "Guideline's all-time bestseller per the page. Total 25 m (#4) / 27.5 m (#5-6) / 30 m (#7-8). Page: dries and nymphs up to #5, reservoir rigs and streamers from #6."
+    },
+    {
+      "name": "Euro Nymph Competition",
+      "series": null,
+      "kind": "Euro nymph",
+      "density": "Floating",
+      "weights": "#2-#4 (shop filter; one 0.57 mm level line)",
+      "rating": null,
+      "head_ft": null,
+      "temp": null,
+      "uses": [
+        "euro"
+      ],
+      "rod_action": null,
+      "note_en": "Very thin floating level line (0.57 mm) for euro nymphing that keeps sag low and meets competition rules.",
+      "note_de": "Sehr dünne, schwimmende Parallelschnur (0,57 mm) fürs Euro-Nymphenfischen, die kaum durchhängt und Wettkampfregeln erfüllt.",
+      "url": "https://www.guidelineflyfish.com/en/euro-nymph-competition",
+      "weight_basis": null,
+      "sizes": null,
+      "notes": "One size only: level line, 0.57 mm, 12 lb core, 28 m, loops both ends, pale olive. Page gives no line class; '#2-#4' comes from the shop's line-weight filter on the product. FIPS-Mouche compliant per page."
+    },
+    {
+      "name": "ULS+ WF Multi Tip",
+      "series": "ULS",
+      "kind": "Single-hand spey",
+      "density": "Floating body with 10 ft / 4 g floating tip included; takes 4 g Scandi or ULS tips (Float to Sink 7)",
+      "weights": "#5/6-#8/9 (14-20 g / 216-308 gr incl. 4 g tip)",
+      "rating": null,
+      "head_ft": "23-24.6",
+      "temp": null,
+      "uses": [
+        "single-hand-spey",
+        "switch",
+        "streamer"
+      ],
+      "rod_action": null,
+      "note_en": "Light integrated multi-tip line for single-hand and light switch rods, for swinging flies and streamers at changing depths with 4 g tips.",
+      "note_de": "Leichte integrierte Multi-Tip-Schnur für Einhand- und leichte Switchruten, um Fliegen und Streamer mit 4-g-Spitzen in wechselnder Tiefe zu fischen.",
+      "url": "https://www.guidelineflyfish.com/en/uls-wf-multi-tip-89-20g",
+      "weight_basis": "head",
+      "sizes": {
+        "5/6": {
+          "head_g": 14,
+          "head_gr": 216,
+          "head_ft": 23
+        },
+        "6/7": {
+          "head_g": 16,
+          "head_gr": 247,
+          "head_ft": 23
+        },
+        "7/8": {
+          "head_g": 18,
+          "head_gr": 277,
+          "head_ft": 24.6
+        },
+        "8/9": {
+          "head_g": 20,
+          "head_gr": 308,
+          "head_ft": 24.6
+        }
+      },
+      "sizes_note": "Head values include the supplied 10 ft / 4 g tip, as published (chart: 'Head weight inc. 4g tip', 'Head Length inc. 10ft Tip'). Total line 27.5 m.",
+      "notes": "Integrated running line, so a full line rather than a separate head. Rod-type filters: Single Hand, Switch, ULS Switch; page: salmon, sea trout and trout spey plus streamer fishing. Heavier sizes also take 10-12 ft / 7 g tips."
+    },
+    {
+      "name": "ULS+ Multi-Tip Kit",
+      "series": "ULS",
+      "kind": "Single-hand scandi head",
+      "density": "Floating body with three 10 ft / 4 g tips: Float, Intermediate, Sink 3",
+      "weights": "#8/9 (20 g / 308 gr body + tip); chart also lists #5/6-#7/8 (14-18 g)",
+      "rating": null,
+      "head_ft": "22.3-23.2",
+      "temp": null,
+      "uses": [
+        "single-hand-spey",
+        "switch",
+        "streamer"
+      ],
+      "rod_action": null,
+      "note_en": "Short single-hand Scandi head with floating, intermediate and sink 3 tips in a wallet, for swinging flies on single-hand and light switch rods.",
+      "note_de": "Kurzer Einhand-Scandi-Kopf mit schwimmender, Intermediate- und Sink-3-Spitze in einer Tasche – für die geschwungene Fliege an Einhand- und leichten Switchruten.",
+      "url": "https://www.guidelineflyfish.com/en/uls-multi-tip-kit-89-20g",
+      "weight_basis": "head",
+      "sizes": {
+        "5/6": {
+          "head_g": 14,
+          "head_gr": 216,
+          "head_ft": 22.3,
+          "body_g": 10,
+          "body_gr": 154,
+          "body_ft": 12.3
+        },
+        "6/7": {
+          "head_g": 16,
+          "head_gr": 245,
+          "head_ft": 22.3,
+          "body_g": 12,
+          "body_gr": 185,
+          "body_ft": 12.3
+        },
+        "7/8": {
+          "head_g": 18,
+          "head_gr": 277,
+          "head_ft": 23.2,
+          "body_g": 14,
+          "body_gr": 216,
+          "body_ft": 13.12
+        },
+        "8/9": {
+          "head_g": 20,
+          "head_gr": 308,
+          "head_ft": 23.2,
+          "body_g": 16,
+          "body_gr": 245,
+          "body_ft": 13.12
+        }
+      },
+      "sizes_note": "head_* = body plus one 10 ft / 4 g tip (chart 'Total Weight', 'Total Length'); body-only values in body_*. Chart gives 7 m as 23.2 ft (used as published).",
+      "notes": "Shooting-head system (needs a separate running line). Only the #8/9 kit is offered for sale on 2026-12-23 although the chart lists four sizes. Page: dual-density ULS tips are being replaced by single-density 10 ft 4 g Scandi tips."
+    },
+    {
+      "name": "ULS 3D+",
+      "series": "3D+",
+      "kind": "Single-hand scandi head",
+      "density": "Triple density: Float/Hover/Int, Float/Hover/S3, Int/S2/S4 (to 4 ips), S1/S3/S5 (to 5 ips), S2/S4/S6 (to 6 ips)",
+      "weights": "#4/5-#7/8 (12-18 g / 185-278 gr); only 12 g and 16 g left",
+      "rating": null,
+      "head_ft": "19.7-21",
+      "temp": null,
+      "uses": [
+        "single-hand-spey",
+        "streamer"
+      ],
+      "rod_action": null,
+      "note_en": "Short, light triple-density heads that let single-hand and light switch rods swing big streamers at a controlled depth.",
+      "note_de": "Kurze, leichte Köpfe mit drei Dichten, mit denen Einhand- und leichte Switchruten große Streamer in kontrollierter Tiefe führen.",
+      "url": "https://www.guidelineflyfish.com/en/uls-3d14",
+      "weight_basis": "head",
+      "sizes": {
+        "4/5": {
+          "head_g": 12,
+          "head_gr": 185,
+          "head_ft": 20.3
+        },
+        "5/6": {
+          "head_g": 14,
+          "head_gr": 216,
+          "head_ft": 20.3
+        },
+        "6/7": {
+          "head_g": 16,
+          "head_gr": 247,
+          "head_ft": 20.3
+        },
+        "7/8": {
+          "head_g": 18,
+          "head_gr": 278,
+          "head_ft": 21
+        }
+      },
+      "sizes_note": "head_ft = length of Float to Float/Hover/S3 heads; Int/S2/S4 to S2/S4/S6 heads are shorter (19.7 ft for #4/5-#6/7, 20.3 ft for #7/8).",
+      "notes": "OUTLET item (Guideline 'Outlet' category): only 12 g (Float/Hover/Int, S2/S4/S6) and 16 g (all five densities) still offered. Sold by head weight; keyed by the class from the chart. Polyurethane coating. Tech info sink rate for Float/Hover/S3 says 'Slow Intermediate 0.5 in/s', which looks like a copy error, so no ips given for it."
+    },
+    {
+      "name": "Scandi WF Multi-Tip",
+      "series": null,
+      "kind": "Integrated spey",
+      "density": "Floating (floating tip included; takes Scandi Tips in other densities)",
+      "weights": "#6/7-#10/11 (25-42 g / 386-648 gr incl. tip)",
+      "rating": null,
+      "head_ft": "33.3-39.6",
+      "temp": null,
+      "uses": [
+        "scandi",
+        "switch"
+      ],
+      "rod_action": null,
+      "note_en": "Integrated Scandi line for switch and two-hand rods: casts like a shooting head but has a fixed running line and swappable tips (floating tip included).",
+      "note_de": "Integrierte Scandi-Schnur für Switch- und Zweihandruten: wirft wie ein Schusskopf, hat aber eine feste Laufschnur und wechselbare Spitzen (Schwimmspitze dabei).",
+      "url": "https://www.guidelineflyfish.com/en/scandi-wf-multi-tip-1011-42g",
+      "weight_basis": "head",
+      "sizes": {
+        "6/7": {
+          "head_g": 25,
+          "head_gr": 386,
+          "head_ft": 33.3,
+          "body_g": 18,
+          "body_gr": 278,
+          "body_ft": 21.3,
+          "tip": "12 ft, 7 g / 108 gr"
+        },
+        "7/8": {
+          "head_g": 28,
+          "head_gr": 432,
+          "head_ft": 33.3,
+          "body_g": 21,
+          "body_gr": 324,
+          "body_ft": 21.3,
+          "tip": "12 ft, 7 g / 108 gr"
+        },
+        "8/9/10": {
+          "head_g": 36,
+          "head_gr": 555,
+          "head_ft": 37.97,
+          "body_g": 27,
+          "body_gr": 417,
+          "body_ft": 22.9,
+          "tip": "15 ft, 9 g / 139 gr"
+        },
+        "8/9": {
+          "head_g": 33,
+          "head_gr": 509,
+          "head_ft": 37.97,
+          "body_g": 24,
+          "body_gr": 370,
+          "body_ft": 22.9,
+          "tip": "15 ft, 9 g / 139 gr"
+        },
+        "9/10": {
+          "head_g": 39,
+          "head_gr": 602,
+          "head_ft": 37.97,
+          "body_g": 30,
+          "body_gr": 463,
+          "body_ft": 22.9,
+          "tip": "15 ft, 9 g / 139 gr"
+        },
+        "10/11": {
+          "head_g": 42,
+          "head_gr": 648,
+          "head_ft": 39.6,
+          "body_g": 33,
+          "body_gr": 509,
+          "body_ft": 24.6,
+          "tip": "15 ft, 9 g / 139 gr"
+        }
+      },
+      "sizes_note": "head_* include the supplied tip ('Head wt, Tip Inc.', 'Tot Head Length'); body_* = body only. Feet as published (12 m is given as 39.6 ft and 11.5 m as 37.97 ft, slightly off a plain conversion). Key '8/9/10' is a triple class as labelled by Guideline; it is listed before '8/9' so that a class-keyed reader taking the first number lets '8/9' win for #8.",
+      "notes": "NEW IN badge; four of six sizes (#7/8, #8/9, #8/9/10, #10/11) marked out of stock on 2026-12-23. Rod-type filters: Double Hand, Switch; fishing filters: Salmon, Steelhead & Sea Trout. Page: range covers switch rods up to 15 ft rods; also overhead-casts well."
+    },
+    {
+      "name": "Compact Scandi Body",
+      "series": "Compact Scandi",
+      "kind": "Scandi head",
+      "density": "Floating body (tips sold separately)",
+      "weights": "18-32 g (277-493 gr) body only; #9/10 SH and #6/7-#9/10/11 DH",
+      "rating": null,
+      "head_ft": "15.42-18.37",
+      "temp": null,
+      "uses": [
+        "scandi",
+        "switch"
+      ],
+      "rod_action": null,
+      "note_en": "Short floating multi-tip Scandi body for salmon and sea trout where there is little room for the D-loop; the chosen tip sets depth and total weight.",
+      "note_de": "Kurzer, schwimmender Multi-Tip-Scandi-Körper für Lachs und Meerforelle bei wenig Platz für den D-Loop; die gewählte Spitze bestimmt Tiefe und Gesamtgewicht.",
+      "url": "https://www.guidelineflyfish.com/en/compact-scandi-body-32g-float",
+      "weight_basis": "head",
+      "sizes": {
+        "18g": {
+          "head_g": 18,
+          "head_gr": 277,
+          "head_ft": 15.42,
+          "label": "#9/10 SH & #6/7 DH",
+          "tip_rec": "10-12 ft, 4-7 g"
+        },
+        "20g": {
+          "head_g": 20,
+          "head_gr": 308,
+          "head_ft": 15.42,
+          "label": "#6/7/8 DH",
+          "tip_rec": "10-15 ft, 7-9 g"
+        },
+        "22g": {
+          "head_g": 22,
+          "head_gr": 339,
+          "head_ft": 16.4,
+          "label": "#7/8 DH",
+          "tip_rec": "10-15 ft, 7-9 g"
+        },
+        "25g": {
+          "head_g": 25,
+          "head_gr": 385,
+          "head_ft": 17.72,
+          "label": "#8/9 DH",
+          "tip_rec": "12-18 ft, 7-13 g"
+        },
+        "29g": {
+          "head_g": 29,
+          "head_gr": 447,
+          "head_ft": 17.72,
+          "label": "#9/10 DH",
+          "tip_rec": "12-18 ft, 7-13 g"
+        },
+        "32g": {
+          "head_g": 32,
+          "head_gr": 493,
+          "head_ft": 18.37,
+          "label": "#9/10/11 DH",
+          "tip_rec": "15-18 ft, 9-13 g"
+        }
+      },
+      "sizes_note": "Body only (without tip), as published; Guideline's recommended tip per size in tip_rec. Variant labels give slightly different grains for some sizes (22 g = 340 gr, 29 g = 450 gr, 32 g = 495 gr); chart values used.",
+      "notes": "Successor of the 4D Compact body. Page: from heavy single-hand to larger two-hand rods, excels with little back-cast room, and 'suits both Scandi and Skagit styles' (skagit not added as a use because it is a Scandi-type multi-tip body). PVC, phthalate-free; 6% stretch core."
+    },
+    {
+      "name": "Classic Scandi Multi Tip Body",
+      "series": "Classic Scandi",
+      "kind": "Scandi head",
+      "density": "Float or S1/S3 (45% Sink 1, 55% Sink 3; to 3 ips) body; tips sold separately",
+      "weights": "26-39 g (400-600 gr) body only; #8/9/10-#10/11/12 DH",
+      "rating": null,
+      "head_ft": "21.3-24.6",
+      "temp": null,
+      "uses": [
+        "scandi"
+      ],
+      "rod_action": null,
+      "note_en": "Floating or sink 1/3 Scandi body for two-hand salmon fishing that is combined with tips to get the right length, weight and depth.",
+      "note_de": "Scandi-Körper, schwimmend oder Sink 1/3, für das Lachsfischen mit der Zweihandrute; mit Spitzen lassen sich Länge, Gewicht und Tiefe passend zusammenstellen.",
+      "url": "https://www.guidelineflyfish.com/en/classic-scandi-body-s1-s3-32g-495gr",
+      "weight_basis": "head",
+      "sizes": {
+        "26g": {
+          "head_g": 26,
+          "head_gr": 400,
+          "head_ft": 21.3,
+          "label": "#8/9/10",
+          "tip_rec": "10-15 ft, 7-9 g"
+        },
+        "29g": {
+          "head_g": 29,
+          "head_gr": 450,
+          "head_ft": 21.3,
+          "label": "#9/10",
+          "tip_rec": "10-15 ft, 7-9 g"
+        },
+        "32g": {
+          "head_g": 32,
+          "head_gr": 495,
+          "head_ft": 22.1,
+          "label": "#9/10/11",
+          "tip_rec": "12-18 ft, 9-14 g"
+        },
+        "35g": {
+          "head_g": 35,
+          "head_gr": 540,
+          "head_ft": 23.8,
+          "label": "#10/11",
+          "tip_rec": "12-18 ft, 9-14 g"
+        },
+        "39g": {
+          "head_g": 39,
+          "head_gr": 600,
+          "head_ft": 24.6,
+          "label": "#10/11/12",
+          "tip_rec": "15-18 ft, 9-14 g"
+        }
+      },
+      "sizes_note": "Body only (without tip); head_ft = Float and S1/S3 length. Chart also lists S3/S5 lengths (19.7-22.9 ft), but no S3/S5 body is offered.",
+      "notes": "Based on the previous 4D bodies. Highlights mention three densities, but only Float and S1/S3 are offered on 2026-12-23. Takes Scandi Tips and 4D Tips."
+    },
+    {
+      "name": "3D+ Compact",
+      "series": "3D+",
+      "kind": "Scandi head",
+      "density": "Float, F/H/S1 (to 1 ips), F/S1/S3 (to 3 ips), F/S2/S4 (to 4 ips), F/S3/S5 (to 5 ips), I/S4/S6 (to 6 ips), S2/S5/S7 (to 7 ips); triple density, no tip needed",
+      "weights": "19-37 g (290-570 gr); offered in 21, 23, 26, 30 and 37 g",
+      "rating": null,
+      "head_ft": "24.9-28.5",
+      "temp": null,
+      "uses": [
+        "scandi",
+        "switch"
+      ],
+      "rod_action": null,
+      "note_en": "Compact triple-density shooting heads for single-hand, switch and shorter two-hand rods, fished without extra tips from floating to fast sinking.",
+      "note_de": "Kompakte Schussköpfe mit drei Dichten für Einhand-, Switch- und kürzere Zweihandruten, ohne Zusatzspitze zu fischen – von schwimmend bis schnell sinkend.",
+      "url": "https://www.guidelineflyfish.com/en/3d-compact34",
+      "weight_basis": "head",
+      "sizes": {
+        "19g": {
+          "head_g": 19,
+          "head_gr": 290,
+          "head_ft": 24.9,
+          "label": "SH #7/8"
+        },
+        "21g": {
+          "head_g": 21,
+          "head_gr": 324,
+          "head_ft": 24.9,
+          "label": "SH #8/9"
+        },
+        "23g": {
+          "head_g": 23,
+          "head_gr": 356,
+          "head_ft": 26.6,
+          "label": "SH #9/10"
+        },
+        "26g": {
+          "head_g": 26,
+          "head_gr": 401,
+          "head_ft": 27.3,
+          "label": "SW/DH #6/7"
+        },
+        "30g": {
+          "head_g": 30,
+          "head_gr": 463,
+          "head_ft": 27.3,
+          "label": "SW/DH #7/8"
+        },
+        "33g": {
+          "head_g": 33,
+          "head_gr": 510,
+          "head_ft": 27.9,
+          "label": "SW/DH #8/9"
+        },
+        "37g": {
+          "head_g": 37,
+          "head_gr": 570,
+          "head_ft": 28.5,
+          "label": "SW/DH #9/10"
+        }
+      },
+      "sizes_note": "head_ft = length of Float to F/S3/S5 heads, converted from the chart's feet-and-inches (24 ft 11 in = 24.9 ft etc.); I/S4/S6 and S2/S5/S7 heads are 0.3-0.6 m shorter. Variant labels give 23 g = 360 gr and 26 g = 400 gr; chart values used.",
+      "notes": "Polyurethane coating, 30 lb core; floating rear section ~40% of length. Only 21, 23, 26, 30 and 37 g are offered on 2026-12-23 and not every density exists in every weight. The sink rate in tech info is the fastest section. Kind Scandi head because most sizes are switch/two-hand and they are sold by weight; the three lightest are single-hand sizes."
+    },
+    {
+      "name": "4D Compact Body",
+      "series": "4D",
+      "kind": "Scandi head",
+      "density": "Float or Float/S3 (to 3 ips) body; tips sold separately",
+      "weights": "12-29 g (185-447 gr) body only; offered in 12, 18, 22 and 25 g",
+      "rating": null,
+      "head_ft": "16.4-17.7",
+      "temp": null,
+      "uses": [
+        "scandi",
+        "switch"
+      ],
+      "rod_action": null,
+      "note_en": "Older short multi-tip body, floating or float/sink 3, for Scandi and Skagit-style casting on single-hand, switch and shorter two-hand rods.",
+      "note_de": "Älterer kurzer Multi-Tip-Körper, schwimmend oder schwimmend/Sink 3, für Scandi- und Skagit-Würfe an Einhand-, Switch- und kürzeren Zweihandruten.",
+      "url": "https://www.guidelineflyfish.com/en/4d-compact-body-25g_-_-385_-grains",
+      "weight_basis": "head",
+      "sizes": {
+        "12g": {
+          "head_g": 12,
+          "head_gr": 185,
+          "head_ft": 16.4,
+          "label": "SH #7/8",
+          "tip_rec": "10-12 ft, 4-7 g"
+        },
+        "14g": {
+          "head_g": 14,
+          "head_gr": 214,
+          "head_ft": 16.4,
+          "label": "SH #7/8/9",
+          "tip_rec": "10-12 ft, 4-7 g"
+        },
+        "16g": {
+          "head_g": 16,
+          "head_gr": 247,
+          "head_ft": 16.4,
+          "label": "SH #8/9/10",
+          "tip_rec": "10-12 ft, 4-7 g"
+        },
+        "18g": {
+          "head_g": 18,
+          "head_gr": 278,
+          "head_ft": 17.1,
+          "label": "SH #9/10 & DH #6/7",
+          "tip_rec": "10-12 ft, 4-9 g"
+        },
+        "20g": {
+          "head_g": 20,
+          "head_gr": 310,
+          "head_ft": 17.1,
+          "label": "DH #6/7/8",
+          "tip_rec": "10-12 ft, 7-9 g"
+        },
+        "22g": {
+          "head_g": 22,
+          "head_gr": 340,
+          "head_ft": 17.7,
+          "label": "DH #7/8",
+          "tip_rec": "10-15 ft, 7-9 g (imperial column: 12-15 ft)"
+        },
+        "25g": {
+          "head_g": 25,
+          "head_gr": 385,
+          "head_ft": 17.7,
+          "label": "DH #8/9",
+          "tip_rec": "12-18 ft, 7-12 g"
+        },
+        "29g": {
+          "head_g": 29,
+          "head_gr": 447,
+          "head_ft": 17.7,
+          "label": "DH #9/10",
+          "tip_rec": "12-18 ft, 7-12 g"
+        }
+      },
+      "sizes_note": "Body only (without tip). Only 12 g (Float, Float/S3), 18 g (Float), 22 g (Float/S3) and 25 g (Float, Float/S3) are offered on 2026-12-23.",
+      "notes": "Not in the Outlet category, but the Compact Scandi page calls it 'the previous 4D Compact', so this is remaining stock of a replaced line. Polyurethane coating, 30 lb core. Page: rods 14 ft and shorter (highlights say up to 13 ft)."
+    },
+    {
+      "name": "4D Multi Tip Body",
+      "series": "4D",
+      "kind": "Scandi head",
+      "density": "Floating (double-density body family; only Float left)",
+      "weights": "#7/8 DH only (range was 20-39 g / 310-600 gr)",
+      "rating": null,
+      "head_ft": "18.7-23",
+      "temp": null,
+      "uses": [
+        "scandi"
+      ],
+      "rod_action": null,
+      "note_en": "Remaining stock of a longer double-density multi-tip body for bigger two-hand rods and large flies.",
+      "note_de": "Restbestand eines längeren Multi-Tip-Körpers mit zwei Dichten für größere Zweihandruten und große Fliegen.",
+      "url": "https://www.guidelineflyfish.com/en/4d-multi-tip-body-78-dh-float",
+      "weight_basis": null,
+      "sizes": null,
+      "notes": "OUTLET item: only '#7/8 DH Float' is offered; no size chart. Page text: seven weights 20-39 g (310-600 gr), head lengths 5.7-7.0 m (converted 18.7-23 ft with 3.281), Int/S3 from 23 g. Weight of the #7/8 body not stated."
+    },
+    {
+      "name": "3D+",
+      "series": "3D+",
+      "kind": "Scandi head",
+      "density": "Triple density; left: Float (#7/8) and Float/Hover/S2 (#8/9)",
+      "weights": "#7/8-#8/9 DH left (range was #7/8-#10/11)",
+      "rating": null,
+      "head_ft": null,
+      "temp": null,
+      "uses": [
+        "scandi"
+      ],
+      "rod_action": null,
+      "note_en": "Remaining stock of triple-density two-hand shooting heads in medium lengths for salmon fishing.",
+      "note_de": "Restbestand von Zweihand-Schussköpfen mit drei Dichten in mittlerer Länge für das Lachsfischen.",
+      "url": "https://www.guidelineflyfish.com/en/3d-78-dh-float",
+      "weight_basis": null,
+      "sizes": null,
+      "notes": "OUTLET item: only '#7/8 DH Float' and '#8/9 DH Float/Hover/S2' are offered; page gives no weights, lengths or chart (text: nine models in four line weights, 32 lb cores for 7/8-8/9, 42 lb for 9/10-10/11)."
+    }
+  ],
+  "accessories": [
+    {
+      "name": "Scandi Tips",
+      "kind": "Sink tip (multi-tip)",
+      "note": "Tips for Guideline multi-tip bodies. 10 ft / 4 g (61-62 gr): Float, Intermediate, Sink 3, Sink 5, Sink 7, single density on 20 lb mono core (for ULS bodies). 12 ft / 7 g, 15 ft / 9 g, 18 ft / 13 g: Float, Hover/Int, S1/S3, S2/S4, S3/S5, S4/S6, S5/S7 double density on 32 lb braid. Shop also lists 10 ft / 7 g in the same seven densities (all out of stock).",
+      "url": "https://www.guidelineflyfish.com/en/scandi-tip-10ft-4g-float"
+    },
+    {
+      "name": "ULS Tips",
+      "kind": "Sink tip (multi-tip)",
+      "note": "10 ft / 4 g (61 gr) dual-density tips for ULS bodies, 6% stretch core; page says five densities but only Float, S2/S3 (to 3 ips) and S6/S7 (to 7 ips) are offered; being replaced by 10 ft 4 g Scandi Tips.",
+      "url": "https://www.guidelineflyfish.com/en/uls-tips-uls-tip-10-s6s7-4g"
+    },
+    {
+      "name": "4D Tips",
+      "kind": "Sink tip (multi-tip)",
+      "note": "OUTLET: dual-density tips for 4D Compact and Classic Scandi bodies; left: 15 ft 9 g S2/S4 (4 ips) and S3/S5 (5 ips), 15 ft 11 g S1/S3 (3 ips), 18 ft 14 g Float and Hover/Int. 18 ft 12 g also in the chart.",
+      "url": "https://www.guidelineflyfish.com/en/4d-tips-18_-14g216grains"
+    },
+    {
+      "name": "TSL+",
+      "kind": "Running line (coated)",
+      "note": "Floating coated shooting line with 5 m tapered front, 30 m, 6% stretch core: 0.029 in (0.73-0.80 mm, 25 lb), 0.033 in (0.85-0.92 mm, 32 lb), 0.037 in (0.95-1.03 mm, 32 lb).",
+      "url": "https://www.guidelineflyfish.com/en/tsl-plus-shooting-line-0037"
+    },
+    {
+      "name": "ULS+ Floating Shooting Line 20lbs",
+      "kind": "Running line (coated)",
+      "note": "Floating coated running line for ULS heads on single-hand and switch rods: 0.70 mm (0.028 in), 20 lb core, 30 m (out of stock on 2026-12-23).",
+      "url": "https://www.guidelineflyfish.com/en/uls-floating-shooting-line-20lbs-uls_-_-floating_-shooting_-line_-20lbs"
+    },
+    {
+      "name": "Compline PRO 100M",
+      "kind": "Running line (mono)",
+      "note": "Oval monofilament shooting line, 100 m spools marked at 50 m: 25 lb (0.52 x 0.35 mm), 35 lb, 45 lb, 55 lb, 65 lb (0.88 x 0.57 mm); light ones for ULS/single-hand heads, heavy ones for big sinking Scandi bodies.",
+      "url": "https://www.guidelineflyfish.com/en/compline-pro-100m-65lbs-294kg"
+    },
+    {
+      "name": "Polyleader Trout 5ft",
+      "kind": "Polyleader",
+      "note": "5 ft on 17 lb (0.33 mm) mono core: Float, Intermediate (1 ips), Slow Sink (2 ips), Fast Sink (4 ips); 0.7-0.9 g (11-14 gr).",
+      "url": "https://www.guidelineflyfish.com/en/poly-leader-trout-5ft-fast-sink"
+    },
+    {
+      "name": "Polyleader Trout 8ft",
+      "kind": "Polyleader",
+      "note": "8 ft on 17 lb (0.33 mm) mono core: Float, Intermediate (1 ips), Slow Sink (2 ips), Fast Sink (4 ips); 1.1-1.3 g (17-20 gr).",
+      "url": "https://www.guidelineflyfish.com/en/poly-leader-trout-8ft-fast-sink"
+    },
+    {
+      "name": "Polyleader Salmon 8ft",
+      "kind": "Polyleader",
+      "note": "8 ft on 30 lb (0.45 mm) mono core: Intermediate (1 ips), Slow Sink (2 ips), Fast Sink (4 ips), Super Fast Sink (6 ips); 1.8-2 g (28-31 gr).",
+      "url": "https://www.guidelineflyfish.com/en/poly-leader-salmon-8ft-super-fast-sink"
+    },
+    {
+      "name": "Polyleader Salmon 10ft",
+      "kind": "Polyleader",
+      "note": "10 ft on 30 lb (0.45 mm) mono core: Intermediate (1 ips), Slow Sink (2 ips), Fast Sink (4 ips), Super Fast Sink (6 ips); 2.3-2.5 g (35-38 gr).",
+      "url": "https://www.guidelineflyfish.com/en/poly-leader-salmon-10ft-super-fast-sink"
+    },
+    {
+      "name": "Euro High Viz Monofilament",
+      "kind": "Euro nymph mono line",
+      "note": "Solid yellow mono for euro nymphing, used instead of or ahead of a fly line; 50 m spools in 3X (0.205 mm, 3.5 kg), 4X (0.185 mm, 2.8 kg), 5X (0.148 mm, 1.9 kg).",
+      "url": "https://www.guidelineflyfish.com/en/euro-hi-viz-4x-018"
+    }
+  ],
+  "notes": "SOURCES: Product list taken from Guideline's English fly line category https://www.guidelineflyfish.com/en/fly-fishing-gear/fly-lines (39 items over 2 pages) cross-checked with its sub-categories shooting-heads, multi-tip and shooting-lines-backing and with tippets-leaders/polyleaders. Every product page was downloaded once (generic client, 4 s pauses) and read from the product data embedded in the page (size guide with metric and imperial columns, per-variant Technical info, highlights, shop filters, stock flags). No page failed. No retailer pages used; all values are from guidelineflyfish.com. CATALOG GAPS: Guideline currently sells no Skagit head, no integrated long/full spey line, no indicator line and no dedicated trout-spey/switch head. Compact Scandi Body and 4D Compact Body are described as suiting both Scandi and Skagit-style casting; they got uses scandi+switch, not skagit. KINDS: Single Hand Scandi WF is a full 30-32 m WF line with integrated running line, so kind Single-hand spey (not Single-hand scandi head). ULS+ WF Multi Tip (integrated, single-hand to light switch) = Single-hand spey. The real single-hand Scandi heads are the ULS+ Multi-Tip Kit and ULS 3D+. Scandi WF Multi-Tip (integrated line with tip, for switch and two-hand rods) = Integrated spey. Multi-tip bodies (Compact Scandi, Classic Scandi, 4D Compact, 4D Multi Tip) and the 3D+ and 3D+ Compact heads = Scandi head. 3D+ Compact also has three single-hand sizes (19-23 g). Euro Nymph Competition = Euro nymph. OUTLET / REMAINING STOCK: 3D+, 4D Multi Tip Body and ULS 3D+ (lines) and 4D Tips (accessory) sit in Guideline's Outlet category with only a few variants left; kept because Guideline still sells them, flagged at the start of each entry's notes. 4D Compact Body is not in Outlet, but the Compact Scandi page calls it the previous model; kept and flagged. Leave these out if the advisor should only show current ranges. SIZES: single-hand lines and heads keyed by class ('5', '5/6'; ULS 3D+ and ULS+ Kit by the chart's double class). Two-hand heads sold by weight keyed by grams ('26g'), with Guideline's class label in an extra 'label' field. Scandi WF Multi-Tip (sold by class) keyed by class incl. the triple class '8/9/10' as Guideline labels it. Grams and grains both given on every chart and copied as published. head_ft copied from the page's feet values even where they differ from a 3.281 conversion; 3D+ Compact feet-and-inches converted to decimal feet; 4D Multi Tip Body head length converted from metres in text. BODY VS. FULL HEAD: multi-tip bodies list body-only weights and lengths (as published), so the fishing head is body plus tip; Guideline's recommended tip per size is in 'tip_rec' (not added up). Integrated multi-tip lines (Scandi WF Multi-Tip, ULS+ WF Multi Tip) and the ULS+ Kit list weights including one tip as published; body-only values in body_g/body_gr/body_ft where the chart gives them. Extra keys (label, tip_rec, tip, body_*) and line-level 'notes'/'sizes_note' are additions beyond the requested schema. CHART VS. VARIANT LABELS: where the size guide and the variant tech info disagree by a few grains or tenths of a foot (Tropical WF #7/#10/#11, Compact Scandi 22/29/32 g, 3D+ Compact 23/26 g, 4D Compact 18 g, Experience+ #4 length, Presentation+ #2-4 length), the size guide value was used. SINK RATES: Guideline states them in inches per second (cm in brackets), so no conversion was needed. For multi-density heads the tech-info rate is the fastest section; given as 'to N ips'. Streamer PRO S3/S5 has no rate on the page. ULS 3D+ Float/Hover/S3 tech info shows 'Slow Intermediate 0.5 in/s', apparently a copy error, not used. Polyleader rates given in cm/s and inches by the page; inch values used. TEMP: Coastal Classic = cold ('Cold Water Fishing' icon, cold-climate text); Tropical WF = tropical; Streamer PRO coating 'optimized for cold to moderate' temperatures, mapped to temperate (could also be read as cold). All others say nothing: null. RATING / ROD ACTION: only Experience+ states a heavier head ('one line weight up versus what we recommend on our rods', while Guideline says the same class still works on its rods) and the only rod-action statement (same class for medium to fast rods, one size down for slower deep-action rods). Coastal Classic's suggestion to put a #7 line on a #6 rod for a quick-load style is advice, not a rating: null. USES: chosen from the page text and Guideline's shop filters (fishing type, rod type). Bullet+ shop filter also says Pike & Predator (not used); Tropical WF heavy sizes mention large predators (not used); Streamer PRO got pike-musky from its text (pike, big trout) and filter (Pike & Predator). STOCK OBSERVATIONS 2026-12-23: Scandi WF Multi-Tip 4 of 6 sizes out of stock; ULS+ Multi-Tip Kit only offered in #8/9 although the chart lists #5/6-#8/9; Classic Scandi only Float and S1/S3 offered (highlights say three densities); 3D+ Compact only 21/23/26/30/37 g; ULS+ Floating Shooting Line out of stock; many 10-15 ft Scandi Tips out of stock. OTHER: Euro Nymph Competition has no line class on the page; '#2-#4' comes from the shop's line-weight filter. Euro High Viz Monofilament (sold under fly lines) put into accessories as a mono rig line. Backing (six products in Shooting Lines & Backing) and the Tapered Leaders category left out. Accessory entries use the key 'note' for the short spec, as in the RIO, Scientific Anglers and Vision files."
+}

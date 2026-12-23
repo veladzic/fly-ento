@@ -1,0 +1,4486 @@
+{
+ "brand": "RIO",
+ "checked": "2026-12-23",
+ "lines": [
+  {
+   "name": "RIO Premier Gold",
+   "series": "Premier",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "2-9 wt",
+   "rating": "standard weight",
+   "head_ft": "44-50",
+   "temp": null,
+   "uses": [
+    "trout-dry",
+    "trout-nymph",
+    "indicator",
+    "all-round"
+   ],
+   "rod_action": null,
+   "note_en": "Classic all-round floating trout line; long head for distance and mending, delicate with dries yet handles light nymph rigs.",
+   "note_de": "Klassische Allround-Schwimmschnur für Forelle; langer Kopf für Weite und Mending, fein mit Trockenfliege, trägt auch leichte Nymphen-Montagen.",
+   "url": "https://farbank.com/products/rio-premier-rio-gold",
+   "sizes": {
+    "2": {
+     "head_gr": 120,
+     "w30_gr": 86,
+     "head_ft": 44
+    },
+    "3": {
+     "head_gr": 158,
+     "w30_gr": 106,
+     "head_ft": 45
+    },
+    "4": {
+     "head_gr": 175,
+     "w30_gr": 126,
+     "head_ft": 46
+    },
+    "5": {
+     "head_gr": 208,
+     "w30_gr": 146,
+     "head_ft": 47
+    },
+    "6": {
+     "head_gr": 234,
+     "w30_gr": 168,
+     "head_ft": 48
+    },
+    "7": {
+     "head_gr": 270,
+     "w30_gr": 193,
+     "head_ft": 49
+    },
+    "8": {
+     "head_gr": 310,
+     "w30_gr": 218,
+     "head_ft": 50
+    },
+    "9": {
+     "head_gr": 345,
+     "w30_gr": 250,
+     "head_ft": 50
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Elite Gold",
+   "series": "Elite",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "4-8 wt",
+   "rating": "standard weight",
+   "head_ft": "46-50",
+   "temp": null,
+   "uses": [
+    "trout-dry",
+    "trout-nymph",
+    "indicator",
+    "all-round"
+   ],
+   "rod_action": null,
+   "note_en": "Gold taper on a low-stretch core: all-round trout floater with long head for long casts and precise mending.",
+   "note_de": "Gold-Profil auf dehnungsarmem Kern: Allround-Forellenschwimmschnur mit langem Kopf für weite Würfe und präzises Mending.",
+   "url": "https://farbank.com/products/rio-elite-rio-gold",
+   "sizes": {
+    "4": {
+     "head_gr": 175,
+     "w30_gr": 126,
+     "head_ft": 46
+    },
+    "5": {
+     "head_gr": 208,
+     "w30_gr": 146,
+     "head_ft": 47
+    },
+    "6": {
+     "head_gr": 234,
+     "w30_gr": 168,
+     "head_ft": 48
+    },
+    "7": {
+     "head_gr": 270,
+     "w30_gr": 193,
+     "head_ft": 49
+    },
+    "8": {
+     "head_gr": 310,
+     "w30_gr": 218,
+     "head_ft": 50
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Premier Gold XP",
+   "series": "Premier",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "3-8 wt",
+   "rating": "half size heavy",
+   "head_ft": "40-45",
+   "temp": null,
+   "uses": [
+    "trout-dry",
+    "trout-nymph",
+    "indicator",
+    "streamer",
+    "all-round"
+   ],
+   "rod_action": null,
+   "note_en": "Half a size heavier Gold version with mid-length head; loads quickly, very versatile for dry-dropper and light indicator rigs.",
+   "note_de": "Halbe Klasse schwerere Gold-Variante mit mittellangem Kopf; lädt schnell, sehr vielseitig für Trockenfliege mit Nymphe und leichte Bissanzeiger-Montagen.",
+   "url": "https://farbank.com/products/rio-premier-gold-xp",
+   "sizes": {
+    "3": {
+     "head_gr": 148,
+     "w30_gr": 110,
+     "head_ft": 40
+    },
+    "4": {
+     "head_gr": 173,
+     "w30_gr": 130,
+     "head_ft": 41
+    },
+    "5": {
+     "head_gr": 200,
+     "w30_gr": 150,
+     "head_ft": 42
+    },
+    "6": {
+     "head_gr": 235,
+     "w30_gr": 173,
+     "head_ft": 43
+    },
+    "7": {
+     "head_gr": 272,
+     "w30_gr": 198,
+     "head_ft": 44
+    },
+    "8": {
+     "head_gr": 304,
+     "w30_gr": 225,
+     "head_ft": 45
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Elite Gold XP",
+   "series": "Elite",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "3-8 wt",
+   "rating": "half size heavy",
+   "head_ft": "40-45",
+   "temp": null,
+   "uses": [
+    "trout-dry",
+    "trout-nymph",
+    "indicator",
+    "streamer",
+    "all-round"
+   ],
+   "rod_action": null,
+   "note_en": "Low-stretch Elite version of Gold XP: half size heavy, mid-length head, all-rounder from dries to light streamers.",
+   "note_de": "Dehnungsarme Elite-Version der Gold XP: halbe Klasse schwerer, mittellanger Kopf, Allrounder von Trockenfliege bis leichtem Streamer.",
+   "url": "https://farbank.com/products/rio-elite-gold-xp",
+   "sizes": {
+    "3": {
+     "head_gr": 148,
+     "w30_gr": 110,
+     "head_ft": 40
+    },
+    "4": {
+     "head_gr": 173,
+     "w30_gr": 130,
+     "head_ft": 41
+    },
+    "5": {
+     "head_gr": 200,
+     "w30_gr": 150,
+     "head_ft": 42
+    },
+    "6": {
+     "head_gr": 235,
+     "w30_gr": 173,
+     "head_ft": 43
+    },
+    "7": {
+     "head_gr": 272,
+     "w30_gr": 198,
+     "head_ft": 44
+    },
+    "8": {
+     "head_gr": 304,
+     "w30_gr": 225,
+     "head_ft": 45
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Premier Gold Max",
+   "series": "Premier",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "4-9 wt",
+   "rating": "one size heavy",
+   "head_ft": "36-41",
+   "temp": null,
+   "uses": [
+    "indicator",
+    "trout-dry",
+    "trout-nymph",
+    "streamer",
+    "all-round"
+   ],
+   "rod_action": null,
+   "note_en": "Full size heavy with the shortest Gold head; built to turn over heavy indicator rigs, big dries and streamers.",
+   "note_de": "Eine volle Klasse schwerer mit dem kürzesten Gold-Kopf; dreht schwere Bissanzeiger-Montagen, große Trockenfliegen und Streamer sauber um.",
+   "url": "https://farbank.com/products/rio-premier-gold-max",
+   "sizes": {
+    "4": {
+     "head_gr": 175,
+     "w30_gr": 140,
+     "head_ft": 36
+    },
+    "5": {
+     "head_gr": 205,
+     "w30_gr": 160,
+     "head_ft": 37
+    },
+    "6": {
+     "head_gr": 240,
+     "w30_gr": 185,
+     "head_ft": 38
+    },
+    "7": {
+     "head_gr": 280,
+     "w30_gr": 210,
+     "head_ft": 39
+    },
+    "8": {
+     "head_gr": 330,
+     "w30_gr": 240,
+     "head_ft": 40
+    },
+    "9": {
+     "head_gr": 390,
+     "w30_gr": 280,
+     "head_ft": 41
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Elite Gold Max",
+   "series": "Elite",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "4-9 wt",
+   "rating": "one size heavy",
+   "head_ft": "36-41",
+   "temp": null,
+   "uses": [
+    "indicator",
+    "trout-dry",
+    "trout-nymph",
+    "streamer",
+    "all-round"
+   ],
+   "rod_action": null,
+   "note_en": "Low-stretch Elite Gold Max: one size heavy, short rear-loaded head for heavy rigs, roll casts and big flies.",
+   "note_de": "Dehnungsarme Elite-Gold-Max: eine Klasse schwerer, kurzer hecklastiger Kopf für schwere Montagen, Rollwürfe und große Fliegen.",
+   "url": "https://farbank.com/products/rio-elite-gold-max",
+   "sizes": {
+    "4": {
+     "head_gr": 175,
+     "w30_gr": 140,
+     "head_ft": 36
+    },
+    "5": {
+     "head_gr": 205,
+     "w30_gr": 160,
+     "head_ft": 37
+    },
+    "6": {
+     "head_gr": 240,
+     "w30_gr": 185,
+     "head_ft": 38
+    },
+    "7": {
+     "head_gr": 280,
+     "w30_gr": 210,
+     "head_ft": 39
+    },
+    "8": {
+     "head_gr": 330,
+     "w30_gr": 240,
+     "head_ft": 40
+    },
+    "9": {
+     "head_gr": 390,
+     "w30_gr": 280,
+     "head_ft": 41
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Premier Glacial Gold",
+   "series": "Premier",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "4-8 wt",
+   "rating": null,
+   "head_ft": "46-50",
+   "temp": "cold",
+   "uses": [
+    "trout-dry",
+    "trout-nymph",
+    "indicator",
+    "all-round"
+   ],
+   "rod_action": null,
+   "note_en": "Gold taper with a cold-proof coating that stays supple and crack-resistant for winter trout below about 4 °C.",
+   "note_de": "Gold-Profil mit kältefester Beschichtung, die im Winter unter etwa 4 °C geschmeidig bleibt und nicht reißt.",
+   "url": "https://farbank.com/products/rio-premier-glacial-gold",
+   "sizes": {
+    "4": {
+     "head_gr": 175,
+     "head_ft": 46
+    },
+    "5": {
+     "head_gr": 208,
+     "head_ft": 47
+    },
+    "6": {
+     "head_gr": 234,
+     "head_ft": 48
+    },
+    "7": {
+     "head_gr": 270,
+     "head_ft": 49
+    },
+    "8": {
+     "head_gr": 310,
+     "head_ft": 50
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Premier Dog Days Gold",
+   "series": "Premier",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF4F-WF6F",
+   "rating": null,
+   "head_ft": "46-48",
+   "temp": "tropical",
+   "uses": [
+    "trout-dry",
+    "trout-nymph",
+    "indicator"
+   ],
+   "rod_action": null,
+   "note_en": "Light trout line with hard coating and stiffer core so it stays slick in summer heat; long head.",
+   "note_de": "Leichte Forellenschnur mit harter Beschichtung und steiferem Kern, bleibt bei Sommerhitze glatt; langer Kopf.",
+   "url": "https://farbank.com/products/rio-premier-dog-days-gold",
+   "sizes": {
+    "WF4F": {
+     "head_gr": 126,
+     "head_ft": 46
+    },
+    "WF5F": {
+     "head_gr": 146,
+     "head_ft": 47
+    },
+    "WF6F": {
+     "head_gr": 168,
+     "head_ft": 48
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Avid Trout Gold",
+   "series": "Avid",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF3F-WF7F",
+   "rating": null,
+   "head_ft": "45-49",
+   "temp": null,
+   "uses": [
+    "trout-dry",
+    "trout-nymph",
+    "all-round"
+   ],
+   "rod_action": null,
+   "note_en": "Budget version of the Gold taper with welded loops at both ends; best for small flies and delicate presentation.",
+   "note_de": "Günstigere Version des Gold-Profils mit Schlaufen an beiden Enden; ideal für kleine Fliegen und feine Präsentation.",
+   "url": "https://farbank.com/products/rios-avid-trout-gold",
+   "sizes": {
+    "WF3F": {
+     "head_gr": 106,
+     "head_ft": 45
+    },
+    "WF4F": {
+     "head_gr": 126,
+     "head_ft": 46
+    },
+    "WF5F": {
+     "head_gr": 146,
+     "head_ft": 47
+    },
+    "WF6F": {
+     "head_gr": 168,
+     "head_ft": 48
+    },
+    "WF7F": {
+     "head_gr": 270,
+     "w30_gr": 193,
+     "head_ft": 49
+    }
+   },
+   "weight_basis": "head",
+   "sizes_note": "Chart lists 106/126/146/168 gr for WF3F-WF6F under 'Total Head Weight' with no 30 ft value; these equal the Premier Gold 30 ft weights, so they may really be 30 ft weights. WF7F gives 193 gr (30 ft) and 270 gr (head)."
+  },
+  {
+   "name": "RIO Avid Trout Grand",
+   "series": "Avid",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF5F-WF8F",
+   "rating": null,
+   "head_ft": "37-41",
+   "temp": null,
+   "uses": [
+    "trout-dry",
+    "trout-nymph",
+    "indicator",
+    "streamer"
+   ],
+   "rod_action": null,
+   "note_en": "Budget floater with shorter, more powerful head than Avid Gold; better for bigger flies and strong turnover.",
+   "note_de": "Günstige Schwimmschnur mit kürzerem, kräftigerem Kopf als Avid Gold; besser für größere Fliegen und kraftvolles Abrollen.",
+   "url": "https://farbank.com/products/rio-avid-trout-grand",
+   "sizes": {
+    "WF5F": {
+     "head_ft": 37
+    },
+    "WF6F": {
+     "head_ft": 39
+    },
+    "WF7F": {
+     "head_ft": 40
+    },
+    "WF8F": {
+     "head_ft": 41
+    }
+   },
+   "weight_basis": null
+  },
+  {
+   "name": "RIO Mainstream Trout WF",
+   "series": "Mainstream",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "3-8 wt",
+   "rating": "slightly heavy",
+   "head_ft": "36-41",
+   "temp": null,
+   "uses": [
+    "trout-dry",
+    "indicator",
+    "streamer",
+    "all-round"
+   ],
+   "rod_action": null,
+   "note_en": "Entry-level floating trout line, slightly heavy with short front taper; easy for beginners with dries, indicators, small streamers.",
+   "note_de": "Einsteiger-Schwimmschnur für Forelle, leicht überschwer mit kurzer Frontverjüngung; einfach für Anfänger mit Trockenfliege, Bissanzeiger, kleinen Streamern.",
+   "url": "https://farbank.com/products/rio-mainstream-trout-wf",
+   "sizes": {
+    "3": {
+     "head_gr": 141,
+     "w30_gr": 120,
+     "head_ft": 36
+    },
+    "4": {
+     "head_gr": 165,
+     "w30_gr": 140,
+     "head_ft": 37
+    },
+    "5": {
+     "head_gr": 195,
+     "w30_gr": 160,
+     "head_ft": 38
+    },
+    "6": {
+     "head_gr": 230,
+     "w30_gr": 185,
+     "head_ft": 39
+    },
+    "7": {
+     "head_gr": 280,
+     "w30_gr": 210,
+     "head_ft": 40
+    },
+    "8": {
+     "head_gr": 310,
+     "w30_gr": 240,
+     "head_ft": 41
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Mainstream Trout DT",
+   "series": "Mainstream",
+   "kind": "DT",
+   "density": "Floating",
+   "weights": "3-6 wt",
+   "rating": "slightly heavy",
+   "head_ft": null,
+   "temp": null,
+   "uses": [
+    "trout-dry",
+    "small-stream"
+   ],
+   "rod_action": null,
+   "note_en": "Entry-level double-taper floater, slightly heavy, for soft presentation of small dry flies.",
+   "note_de": "Einsteiger-Doppeltaper (DT) als Schwimmschnur, leicht überschwer, für sanfte Präsentation kleiner Trockenfliegen.",
+   "url": "https://farbank.com/products/rio-mainstream-trout-dt",
+   "sizes": {
+    "3": {
+     "head_gr": 114
+    },
+    "4": {
+     "head_gr": 133
+    },
+    "5": {
+     "head_gr": 155
+    },
+    "6": {
+     "head_gr": 178
+    }
+   },
+   "weight_basis": "first 30 ft"
+  },
+  {
+   "name": "RIO Elite Technical Trout",
+   "series": "Elite",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "3-6 wt",
+   "rating": null,
+   "head_ft": "45-54",
+   "temp": null,
+   "uses": [
+    "trout-dry",
+    "trout-nymph"
+   ],
+   "rod_action": null,
+   "note_en": "Long, fine front taper and long head for delicate small-fly presentation to picky risers at distance; low-stretch core.",
+   "note_de": "Lange, feine Frontverjüngung und langer Kopf für zarte Präsentation kleiner Fliegen an wählerische Steiger auf Distanz; dehnungsarmer Kern.",
+   "url": "https://farbank.com/products/rio-elite-technical-trout",
+   "sizes": {
+    "3": {
+     "head_gr": 150,
+     "w30_gr": 102,
+     "head_ft": 45
+    },
+    "4": {
+     "head_gr": 190,
+     "w30_gr": 122,
+     "head_ft": 49
+    },
+    "5": {
+     "head_gr": 230,
+     "w30_gr": 142,
+     "head_ft": 52
+    },
+    "6": {
+     "head_gr": 265,
+     "w30_gr": 162,
+     "head_ft": 54
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Premier Technical Trout WF",
+   "series": "Premier",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "3-6 wt",
+   "rating": null,
+   "head_ft": "45-54",
+   "temp": null,
+   "uses": [
+    "trout-dry",
+    "trout-nymph"
+   ],
+   "rod_action": null,
+   "note_en": "Delicate WF taper with long fine front and long head; turns over long leaders for selective trout.",
+   "note_de": "Feines WF-Profil mit langer, dünner Spitze und langem Kopf; streckt lange Vorfächer für selektive Forellen.",
+   "url": "https://farbank.com/products/rio-premier-technical-trout-wf",
+   "sizes": {
+    "3": {
+     "head_gr": 150,
+     "w30_gr": 102,
+     "head_ft": 45
+    },
+    "4": {
+     "head_gr": 190,
+     "w30_gr": 122,
+     "head_ft": 49
+    },
+    "5": {
+     "head_gr": 230,
+     "w30_gr": 142,
+     "head_ft": 52
+    },
+    "6": {
+     "head_gr": 265,
+     "w30_gr": 162,
+     "head_ft": 54
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Premier Technical Trout DT",
+   "series": "Premier",
+   "kind": "DT",
+   "density": "Floating",
+   "weights": "3-6 wt",
+   "rating": null,
+   "head_ft": "80-90",
+   "temp": null,
+   "uses": [
+    "trout-dry"
+   ],
+   "rod_action": null,
+   "note_en": "Double-taper version of Technical Trout for the softest presentation of small flies on long leaders.",
+   "note_de": "Doppeltaper-Version der Technical Trout für die sanfteste Präsentation kleiner Fliegen an langen Vorfächern.",
+   "url": "https://farbank.com/products/rio-premier-technical-trout-dt",
+   "sizes": {
+    "3": {
+     "head_gr": 280,
+     "w30_gr": 100,
+     "head_ft": 80
+    },
+    "4": {
+     "head_gr": 330,
+     "w30_gr": 120,
+     "head_ft": 80
+    },
+    "5": {
+     "head_gr": 440,
+     "w30_gr": 140,
+     "head_ft": 90
+    },
+    "6": {
+     "head_gr": 495,
+     "w30_gr": 160,
+     "head_ft": 90
+    }
+   },
+   "weight_basis": "head",
+   "sizes_note": "Double taper: 'Total Head Weight' and 'Head Length' in the chart cover the whole taper (80-90 ft)."
+  },
+  {
+   "name": "RIO Premier Creek",
+   "series": "Premier",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "0-5 wt",
+   "rating": null,
+   "head_ft": 30,
+   "temp": null,
+   "uses": [
+    "small-stream",
+    "trout-dry",
+    "trout-nymph"
+   ],
+   "rod_action": null,
+   "note_en": "Short 30 ft head that loads on 10-15 ft casts; for tiny creeks with dries, small nymphs and soft hackles.",
+   "note_de": "Kurzer 9-m-Kopf, lädt schon bei 3–5 m Wurfweite; für kleine Bäche mit Trockenfliege, kleinen Nymphen und Soft Hackles.",
+   "url": "https://farbank.com/products/rio-premier-rio-creek",
+   "sizes": {
+    "0": {
+     "head_gr": 66,
+     "head_ft": 30
+    },
+    "1": {
+     "head_gr": 80,
+     "head_ft": 30
+    },
+    "2": {
+     "head_gr": 100,
+     "head_ft": 30
+    },
+    "3": {
+     "head_gr": 120,
+     "head_ft": 30
+    },
+    "4": {
+     "head_gr": 140,
+     "head_ft": 30
+    },
+    "5": {
+     "head_gr": 160,
+     "head_ft": 30
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Premier LightLine",
+   "series": "Premier",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "2-5 wt",
+   "rating": "true to AFFTA",
+   "head_ft": "40-42",
+   "temp": null,
+   "uses": [
+    "small-stream",
+    "trout-dry"
+   ],
+   "rod_action": "slow/classic rods: bamboo, glass, classic graphite",
+   "note_en": "True-to-standard WF floater with supple coating, made for slow bamboo, glass and classic graphite rods on creeks.",
+   "note_de": "Normgerechte WF-Schwimmschnur mit weicher Beschichtung für langsame Gespließte, Glasfaser- und klassische Kohlefaserruten am Bach.",
+   "url": "https://farbank.com/products/rio-premier-lightline",
+   "sizes": {
+    "2": {
+     "head_gr": 125,
+     "w30_gr": 80,
+     "head_ft": 40
+    },
+    "3": {
+     "head_gr": 145,
+     "w30_gr": 100,
+     "head_ft": 41
+    },
+    "4": {
+     "head_gr": 175,
+     "w30_gr": 120,
+     "head_ft": 41
+    },
+    "5": {
+     "head_gr": 205,
+     "w30_gr": 140,
+     "head_ft": 42
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Premier LightLine Double Taper",
+   "series": "Premier",
+   "kind": "DT",
+   "density": "Floating",
+   "weights": "000-5 wt",
+   "rating": "true to AFFTA",
+   "head_ft": "70-80",
+   "temp": null,
+   "uses": [
+    "small-stream",
+    "trout-dry"
+   ],
+   "rod_action": "slow/classic rods: bamboo, glass, classic graphite",
+   "note_en": "Double taper true to line standards for soft bamboo, glass and classic rods; sizes down to 000.",
+   "note_de": "Normgerechter Doppeltaper für weiche Gespließte, Glasfaser- und klassische Ruten; Schnurklassen bis hinunter zu 000.",
+   "url": "https://farbank.com/products/rio-premier-lightline-dt",
+   "sizes": {
+    "000": {
+     "head_gr": 100,
+     "w30_gr": 40,
+     "head_ft": 70
+    },
+    "00": {
+     "head_gr": 115,
+     "w30_gr": 50,
+     "head_ft": 70
+    },
+    "0": {
+     "head_gr": 150,
+     "w30_gr": 58,
+     "head_ft": 70
+    },
+    "1": {
+     "head_gr": 175,
+     "w30_gr": 66,
+     "head_ft": 70
+    },
+    "2": {
+     "head_gr": 205,
+     "w30_gr": 80,
+     "head_ft": 70
+    },
+    "3": {
+     "head_gr": 255,
+     "w30_gr": 100,
+     "head_ft": 70
+    },
+    "4": {
+     "head_gr": 350,
+     "w30_gr": 120,
+     "head_ft": 80
+    },
+    "5": {
+     "head_gr": 400,
+     "w30_gr": 140,
+     "head_ft": 80
+    }
+   },
+   "weight_basis": "head",
+   "sizes_note": "Double taper: 'Total Head Weight' and 'Head Length' cover the whole taper (70-80 ft)."
+  },
+  {
+   "name": "RIO Premier Bank Robber",
+   "series": "Premier",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "5-6 wt",
+   "rating": null,
+   "head_ft": 45,
+   "temp": null,
+   "uses": [
+    "trout-dry",
+    "trout-nymph"
+   ],
+   "rod_action": null,
+   "note_en": "Rear-loaded head with fine tip to drop hoppers, stoneflies and foam flies tight to the bank; harder summer coating.",
+   "note_de": "Hecklastiger Kopf mit feiner Spitze, um Hopper, Steinfliegen und Schaumfliegen dicht ans Ufer zu legen; härtere Sommerbeschichtung.",
+   "url": "https://farbank.com/products/rio-premier-bank-robber",
+   "sizes": {
+    "5": {
+     "head_gr": 265,
+     "w30_gr": 177,
+     "head_ft": 45
+    },
+    "6": {
+     "head_gr": 305,
+     "w30_gr": 203,
+     "head_ft": 45
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Elite Indicator",
+   "series": "Elite",
+   "kind": "Indicator",
+   "density": "Floating",
+   "weights": "4-8 wt",
+   "rating": "about two sizes heavy (30 ft weight)",
+   "head_ft": "48-56",
+   "temp": null,
+   "uses": [
+    "indicator",
+    "trout-nymph",
+    "streamer"
+   ],
+   "rod_action": null,
+   "note_en": "About two sizes heavy with a long head for casting big indicator rigs, long drifts and easy stack mending.",
+   "note_de": "Etwa zwei Klassen schwerer mit langem Kopf für große Bissanzeiger-Montagen, lange Drifts und einfaches Nachmenden.",
+   "url": "https://farbank.com/products/rio-elite-indicator",
+   "sizes": {
+    "4": {
+     "head_gr": 245,
+     "w30_gr": 160,
+     "head_ft": 48
+    },
+    "5": {
+     "head_gr": 295,
+     "w30_gr": 185,
+     "head_ft": 50
+    },
+    "6": {
+     "head_gr": 340,
+     "w30_gr": 210,
+     "head_ft": 52
+    },
+    "7": {
+     "head_gr": 400,
+     "w30_gr": 235,
+     "head_ft": 54
+    },
+    "8": {
+     "head_gr": 475,
+     "w30_gr": 270,
+     "head_ft": 56
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Elite Xtreme Indicator",
+   "series": "Elite",
+   "kind": "Indicator",
+   "density": "Floating",
+   "weights": "5-9 wt",
+   "rating": null,
+   "head_ft": 33,
+   "temp": null,
+   "uses": [
+    "indicator",
+    "trout-nymph",
+    "streamer"
+   ],
+   "rod_action": null,
+   "note_en": "Short, powerful head that throws heavy indicator nymph rigs in one cast, built for nymphing from a boat.",
+   "note_de": "Kurzer, kräftiger Kopf, der schwere Bissanzeiger-Nymphenmontagen mit einem Wurf ausbringt, gemacht fürs Nymphenfischen vom Boot.",
+   "url": "https://farbank.com/products/rio-elite-xtreme-indicator",
+   "sizes": {
+    "5": {
+     "head_gr": 203,
+     "w30_gr": 185,
+     "head_ft": 33
+    },
+    "6": {
+     "head_gr": 230,
+     "w30_gr": 215,
+     "head_ft": 33
+    },
+    "7": {
+     "head_gr": 260,
+     "w30_gr": 240,
+     "head_ft": 33
+    },
+    "8": {
+     "head_gr": 300,
+     "w30_gr": 280,
+     "head_ft": 33
+    },
+    "9": {
+     "head_gr": 355,
+     "w30_gr": 330,
+     "head_ft": 33
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Elite Switch Indicator",
+   "series": "Elite",
+   "kind": "Switch",
+   "density": "Floating",
+   "weights": "5-8 wt",
+   "rating": null,
+   "head_ft": "58-64",
+   "temp": null,
+   "uses": [
+    "switch",
+    "indicator",
+    "trout-nymph"
+   ],
+   "rod_action": "switch rods",
+   "note_en": "Long-head line for switch rods, overhead or spey cast, for big indicator rigs and long mended drifts.",
+   "note_de": "Schnur mit langem Kopf für Switchruten, über Kopf oder als Spey geworfen, für große Bissanzeiger und lange Drifts.",
+   "url": "https://farbank.com/products/rio-elite-switch-indicator",
+   "sizes": {
+    "5": {
+     "head_gr": 270,
+     "head_ft": 58
+    },
+    "6": {
+     "head_gr": 315,
+     "head_ft": 60
+    },
+    "7": {
+     "head_gr": 360,
+     "head_ft": 62
+    },
+    "8": {
+     "head_gr": 410,
+     "head_ft": 64
+    }
+   },
+   "weight_basis": "first 30 ft"
+  },
+  {
+   "name": "RIO FIPS Euro Nymph",
+   "series": null,
+   "kind": "Euro nymph",
+   "density": "Floating",
+   "weights": "one size for 2-5 wt rods",
+   "rating": null,
+   "head_ft": null,
+   "temp": null,
+   "uses": [
+    "euro",
+    "trout-nymph"
+   ],
+   "rod_action": null,
+   "note_en": "Ultra-thin one-size euro nymphing line for #2-5 rods, FIPS-approved competition legal, with highly visible tip.",
+   "note_de": "Ultradünne Euro-Nymphenschnur in einer Größe für Ruten #2–5, von der FIPS als wettkampftauglich zugelassen, mit gut sichtbarer Spitze.",
+   "url": "https://farbank.com/products/rio-fips-euro-nymph",
+   "sizes": null,
+   "weight_basis": null
+  },
+  {
+   "name": "RIO Premier Technical Euro Nymph Line",
+   "series": "Premier",
+   "kind": "Euro nymph",
+   "density": "Floating",
+   "weights": "one size for 2-5 wt rods",
+   "rating": null,
+   "head_ft": null,
+   "temp": null,
+   "uses": [
+    "euro",
+    "trout-nymph"
+   ],
+   "rod_action": null,
+   "note_en": "Stiff mono-core euro line with knotless built-in leader; level, so it can be cut and tuned to length.",
+   "note_de": "Steife Euro-Nymphenschnur mit Monokern und knotenlosem integriertem Vorfach; parallel, daher kürzbar und anpassbar.",
+   "url": "https://farbank.com/products/rio-technical-euro-nymph-line",
+   "sizes": null,
+   "weight_basis": null
+  },
+  {
+   "name": "RIO Euro Nymph Shorty",
+   "series": null,
+   "kind": "Euro nymph",
+   "density": null,
+   "weights": "one size for 2-5 wt rods",
+   "rating": null,
+   "head_ft": null,
+   "temp": null,
+   "uses": [
+    "euro",
+    "trout-nymph"
+   ],
+   "rod_action": null,
+   "note_en": "Short 20 ft ultra-thin section that turns a regular fly line into a euro nymphing setup.",
+   "note_de": "Kurzes, 6 m langes ultradünnes Stück, das eine normale Fliegenschnur in eine Euro-Nymphenschnur verwandelt.",
+   "url": "https://farbank.com/products/rio-euro-nymph-shorty",
+   "sizes": null,
+   "weight_basis": null
+  },
+  {
+   "name": "RIO Premier Technical Euro Nymph Shorty",
+   "series": "Premier",
+   "kind": "Euro nymph",
+   "density": "Floating",
+   "weights": "one size for 2-5 wt rods",
+   "rating": null,
+   "head_ft": null,
+   "temp": null,
+   "uses": [
+    "euro",
+    "trout-nymph"
+   ],
+   "rod_action": null,
+   "note_en": "Shorter version of the stiff mono-core Technical Euro Nymph line with knotless integrated leader; can be cut to length.",
+   "note_de": "Kürzere Version der steifen Technical Euro Nymph mit Monokern und knotenlosem integriertem Vorfach; kürzbar.",
+   "url": "https://farbank.com/products/rio-technical-euro-nymph-shorty",
+   "sizes": null,
+   "weight_basis": null
+  },
+  {
+   "name": "RIO Elite Stillwater Floater",
+   "series": "Elite",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF5F-WF8F",
+   "rating": null,
+   "head_ft": "49-50.5",
+   "temp": null,
+   "uses": [
+    "stillwater",
+    "indicator"
+   ],
+   "rod_action": null,
+   "note_en": "Long-head lake floater for long leaders, multi-fly rigs and indicators, with a hang marker and low-stretch core.",
+   "note_de": "Seen-Schwimmschnur mit langem Kopf für lange Vorfächer, Mehrfliegen-Montagen und Bissanzeiger, mit Hang-Markierung und dehnungsarmem Kern.",
+   "url": "https://farbank.com/products/rio-elite-stillwater-floater",
+   "sizes": {
+    "WF5F": {
+     "head_gr": 280,
+     "w30_gr": 185,
+     "head_ft": 49
+    },
+    "WF6F": {
+     "head_gr": 320,
+     "w30_gr": 210,
+     "head_ft": 49.5
+    },
+    "WF7F": {
+     "head_gr": 365,
+     "w30_gr": 240,
+     "head_ft": 50
+    },
+    "WF8F": {
+     "head_gr": 420,
+     "w30_gr": 280,
+     "head_ft": 50.5
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Elite Sub-Surface CamoLux",
+   "series": "Elite",
+   "kind": "WF",
+   "density": "Intermediate 1.5-2 ips",
+   "weights": "WF4I-WF8I",
+   "rating": null,
+   "head_ft": 30,
+   "temp": null,
+   "uses": [
+    "stillwater"
+   ],
+   "rod_action": null,
+   "note_en": "Camouflaged intermediate (1.5-2 ips) for clear lakes, fishing about 2-6 ft deep; hang marker, low-stretch core.",
+   "note_de": "Getarnte Intermediate (1,5–2 ips) für klare Seen, fischt in etwa 0,6–1,8 m Tiefe; Hang-Markierung, dehnungsarmer Kern.",
+   "url": "https://farbank.com/products/rio-elite-camolux",
+   "sizes": {
+    "WF4I": {
+     "head_gr": 160,
+     "head_ft": 30
+    },
+    "WF5I": {
+     "head_gr": 185,
+     "head_ft": 30
+    },
+    "WF6I": {
+     "head_gr": 210,
+     "head_ft": 30
+    },
+    "WF7I": {
+     "head_gr": 240,
+     "head_ft": 30
+    },
+    "WF8I": {
+     "head_gr": 280,
+     "head_ft": 30
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Elite Sub-Surface Hover",
+   "series": "Elite",
+   "kind": "WF",
+   "density": "Hover 1.0 ips",
+   "weights": "WF5S1-WF8S1",
+   "rating": null,
+   "head_ft": 30,
+   "temp": null,
+   "uses": [
+    "stillwater"
+   ],
+   "rod_action": null,
+   "note_en": "Very slow-sinking hover line (about 1 ips) for lakes that keeps flies just below the surface.",
+   "note_de": "Sehr langsam sinkende Hover-Schnur (etwa 1 ips) für Seen, hält Fliegen knapp unter der Oberfläche.",
+   "url": "https://farbank.com/products/rio-elite-subsurface-hover",
+   "sizes": {
+    "WF5S1": {
+     "head_gr": 185,
+     "head_ft": 30
+    },
+    "WF6S1": {
+     "head_gr": 210,
+     "head_ft": 30
+    },
+    "WF7S1": {
+     "head_gr": 240,
+     "head_ft": 30
+    },
+    "WF8S1": {
+     "head_gr": 280,
+     "head_ft": 30
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Premier AquaLux",
+   "series": "Premier",
+   "kind": "WF",
+   "density": "Intermediate 1.5-2 ips (clear head)",
+   "weights": "WF4I-WF8I",
+   "rating": null,
+   "head_ft": 30,
+   "temp": null,
+   "uses": [
+    "stillwater"
+   ],
+   "rod_action": null,
+   "note_en": "Clear 30 ft intermediate head (1.5-2 ips) for lakes; fishes leeches and chironomids 2-6 ft down.",
+   "note_de": "Klarer 9-m-Intermediate-Kopf (1,5–2 ips) für Seen; fischt Egel und Zuckmückenpuppen in 0,6–1,8 m Tiefe.",
+   "url": "https://farbank.com/products/rio-premier-aqualux",
+   "sizes": {
+    "WF4I": {
+     "head_gr": 160,
+     "head_ft": 30
+    },
+    "WF5I": {
+     "head_gr": 185,
+     "head_ft": 30
+    },
+    "WF6I": {
+     "head_gr": 210,
+     "head_ft": 30
+    },
+    "WF7I": {
+     "head_gr": 240,
+     "head_ft": 30
+    },
+    "WF8I": {
+     "head_gr": 280,
+     "head_ft": 30
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Premier Fathom",
+   "series": "Premier",
+   "kind": "WF",
+   "density": "Full sink 3, 5, 6 or 7 ips",
+   "weights": "5-8 wt",
+   "rating": null,
+   "head_ft": 35,
+   "temp": null,
+   "uses": [
+    "stillwater"
+   ],
+   "rod_action": null,
+   "note_en": "Full sinking lake lines in 3, 5, 6 or 7 ips with short head, hang marker and density compensation.",
+   "note_de": "Vollsinkende Seenschnüre in 3, 5, 6 oder 7 ips mit kurzem Kopf, Hang-Markierung und Dichtekompensation.",
+   "url": "https://farbank.com/products/rio-premier-fathom",
+   "sizes": {
+    "5": {
+     "head_gr": 172,
+     "head_ft": 35
+    },
+    "6": {
+     "head_gr": 198,
+     "head_ft": 35
+    },
+    "7": {
+     "head_gr": 224,
+     "head_ft": 35
+    },
+    "8": {
+     "head_gr": 260,
+     "head_ft": 35
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Premier CleanSweep",
+   "series": "Premier",
+   "kind": "WF",
+   "density": "Multi-density sinking 1.5/4/2 ips or 1.5/6/4 ips",
+   "weights": "5-8 wt",
+   "rating": null,
+   "head_ft": 35,
+   "temp": null,
+   "uses": [
+    "stillwater"
+   ],
+   "rod_action": null,
+   "note_en": "Multi-density sweep line: clear intermediate tip, faster body, slower running line, so the fly sweeps deep and back up.",
+   "note_de": "Sweep-Schnur mit mehreren Dichten: klare Intermediate-Spitze, schneller sinkender Körper, langsamere Laufschnur, die Fliege zieht tief und wieder hoch.",
+   "url": "https://farbank.com/products/rio-premier-clean-sweep",
+   "sizes": {
+    "5": {
+     "head_gr": 172,
+     "head_ft": 35
+    },
+    "6": {
+     "head_gr": 198,
+     "head_ft": 35
+    },
+    "7": {
+     "head_gr": 224,
+     "head_ft": 35
+    },
+    "8": {
+     "head_gr": 260,
+     "head_ft": 35
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Premier Midge Tip",
+   "series": "Premier",
+   "kind": "WF",
+   "density": "Float/Intermediate tip 1.5 ips",
+   "weights": "5-8 wt",
+   "rating": null,
+   "head_ft": "40-44",
+   "temp": null,
+   "uses": [
+    "stillwater",
+    "trout-nymph"
+   ],
+   "rod_action": null,
+   "note_en": "Floating line with short clear intermediate tip (1.5 ips) for chironomids and nymphs in the top foot of lakes.",
+   "note_de": "Schwimmschnur mit kurzer klarer Intermediate-Spitze (1,5 ips) für Zuckmückenpuppen und Nymphen in den obersten 30 cm von Seen.",
+   "url": "https://farbank.com/products/rio-premier-midge-tip",
+   "sizes": {
+    "5": {
+     "head_gr": 146,
+     "head_ft": 40
+    },
+    "6": {
+     "head_gr": 168,
+     "head_ft": 40
+    },
+    "7": {
+     "head_gr": 185,
+     "head_ft": 42
+    },
+    "8": {
+     "head_gr": 210,
+     "head_ft": 44
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Premier Midge Tip Hover",
+   "series": "Premier",
+   "kind": "WF",
+   "density": "Float/Hover tip 1.0 ips",
+   "weights": "5-8 wt",
+   "rating": null,
+   "head_ft": "40-44",
+   "temp": null,
+   "uses": [
+    "stillwater",
+    "trout-nymph"
+   ],
+   "rod_action": null,
+   "note_en": "Floating line with a gray hover tip sinking about 1 ips for shallow lake nymphing and chironomids.",
+   "note_de": "Schwimmschnur mit grauer Hover-Spitze (etwa 1 ips) für Nymphen und Zuckmückenpuppen im flachen See.",
+   "url": "https://farbank.com/products/rio-premier-midge-tip-hover",
+   "sizes": {
+    "5": {
+     "head_gr": 146,
+     "head_ft": 40
+    },
+    "6": {
+     "head_gr": 168,
+     "head_ft": 40
+    },
+    "7": {
+     "head_gr": 185,
+     "head_ft": 42
+    },
+    "8": {
+     "head_gr": 210,
+     "head_ft": 44
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Premier Midge Tip Long",
+   "series": "Premier",
+   "kind": "WF",
+   "density": "Float/Intermediate tip 1.5 ips (longer tip)",
+   "weights": "5-8 wt",
+   "rating": null,
+   "head_ft": "40-44",
+   "temp": null,
+   "uses": [
+    "stillwater",
+    "trout-nymph"
+   ],
+   "rod_action": null,
+   "note_en": "Midge Tip with a longer clear intermediate tip (1.5 ips) for a slow sub-surface presentation in lakes.",
+   "note_de": "Midge Tip mit längerer klarer Intermediate-Spitze (1,5 ips) für eine langsame Präsentation knapp unter der Oberfläche.",
+   "url": "https://farbank.com/products/rio-premier-midge-tip-long",
+   "sizes": {
+    "5": {
+     "head_gr": 146,
+     "head_ft": 40
+    },
+    "6": {
+     "head_gr": 168,
+     "head_ft": 40
+    },
+    "7": {
+     "head_gr": 185,
+     "head_ft": 42
+    },
+    "8": {
+     "head_gr": 210,
+     "head_ft": 44
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Premier Midge Tip Long Hover",
+   "series": "Premier",
+   "kind": "WF",
+   "density": "Float/Hover tip 1.0 ips (longer tip)",
+   "weights": "5-8 wt",
+   "rating": null,
+   "head_ft": "40-44",
+   "temp": null,
+   "uses": [
+    "stillwater",
+    "trout-nymph"
+   ],
+   "rod_action": null,
+   "note_en": "Midge Tip with a longer hover tip (about 1 ips) for slow sub-surface presentations in shallow lake water.",
+   "note_de": "Midge Tip mit längerer Hover-Spitze (etwa 1 ips) für langsame Präsentation knapp unter der Oberfläche im flachen See.",
+   "url": "https://farbank.com/products/rio-premier-midge-tip-long-hover",
+   "sizes": {
+    "5": {
+     "head_gr": 146,
+     "head_ft": 40
+    },
+    "6": {
+     "head_gr": 168,
+     "head_ft": 40
+    },
+    "7": {
+     "head_gr": 185,
+     "head_ft": 42
+    },
+    "8": {
+     "head_gr": 210,
+     "head_ft": 44
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Ambassador Series Phil Rowley Lake",
+   "series": "Ambassador Series",
+   "kind": "WF",
+   "density": "Floating, Float/Int or Hover tip, or Intermediate (by taper)",
+   "weights": "6-7 wt",
+   "rating": null,
+   "head_ft": "30-50",
+   "temp": null,
+   "uses": [
+    "stillwater",
+    "trout-nymph",
+    "indicator"
+   ],
+   "rod_action": null,
+   "note_en": "Selected RIO lake lines in 6 and 7 wt with integrated tippet ring instead of loop, for long leaders.",
+   "note_de": "Ausgewählte RIO-Seenschnüre in Klasse 6 und 7 mit integriertem Vorfachring statt Schlaufe, für lange Vorfächer.",
+   "url": "https://farbank.com/products/rio-phil-rowley-fly-line",
+   "sizes": {
+    "6 AquaLux": {
+     "head_gr": 210,
+     "w30_gr": 168,
+     "head_ft": 30
+    },
+    "6 MidgeTip": {
+     "head_gr": 220,
+     "w30_gr": 168,
+     "head_ft": 40
+    },
+    "6 Stillwater Floater": {
+     "head_gr": 320,
+     "w30_gr": 210,
+     "head_ft": 49.5
+    },
+    "7 AquaLux": {
+     "head_gr": 240,
+     "w30_gr": 185,
+     "head_ft": 30
+    },
+    "7 MidgeTip": {
+     "head_gr": 260,
+     "w30_gr": 185,
+     "head_ft": 42
+    },
+    "7 Stillwater Floater": {
+     "head_gr": 365,
+     "w30_gr": 240,
+     "head_ft": 50
+    }
+   },
+   "weight_basis": "head",
+   "sizes_note": "Chart covers the AquaLux, MidgeTip and Stillwater Floater versions; hover/long variants are offered but not separately listed in the chart."
+  },
+  {
+   "name": "RIO Ambassador Series Lake Chucker",
+   "series": "Ambassador Series",
+   "kind": "Switch",
+   "density": "Floating",
+   "weights": "WF6F-WF8F (580-680 gr head)",
+   "rating": null,
+   "head_ft": 35,
+   "temp": null,
+   "uses": [
+    "stillwater",
+    "indicator",
+    "switch"
+   ],
+   "rod_action": "switch rods",
+   "note_en": "Integrated switch-rod lake line with rear-loaded body for long roll casts with big floating indicator rigs.",
+   "note_de": "Integrierte Seenschnur für Switchruten mit hecklastigem Körper für weite Rollwürfe mit großen Bissanzeiger-Montagen.",
+   "url": "https://farbank.com/products/rio-ambassador-series-pyramid-fly-co-fly",
+   "sizes": {
+    "WF6F": {
+     "head_gr": 580,
+     "head_ft": 35
+    },
+    "WF7F": {
+     "head_gr": 630,
+     "head_ft": 35
+    },
+    "WF8F": {
+     "head_gr": 680,
+     "head_ft": 35
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Premier StreamerTip",
+   "series": "Premier",
+   "kind": "WF",
+   "density": "Float/Intermediate tip or Float/Fast-sink tip (10 ft)",
+   "weights": "5-8 wt",
+   "rating": null,
+   "head_ft": 30,
+   "temp": null,
+   "uses": [
+    "streamer"
+   ],
+   "rod_action": null,
+   "note_en": "Short heavy head with 10 ft intermediate or fast-sinking tip for quick one-shot streamer casts from a boat.",
+   "note_de": "Kurzer, schwerer Kopf mit 3 m Intermediate- oder schnell sinkender Spitze für schnelle Streamerwürfe vom Boot.",
+   "url": "https://farbank.com/products/rio-premier-streamer-tip",
+   "sizes": {
+    "5": {
+     "head_gr": 185,
+     "head_ft": 30
+    },
+    "6": {
+     "head_gr": 210,
+     "head_ft": 30
+    },
+    "7": {
+     "head_gr": 240,
+     "head_ft": 30
+    },
+    "8": {
+     "head_gr": 280,
+     "head_ft": 30
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Premier 24ft Sink Tip",
+   "series": "Premier",
+   "kind": "WF",
+   "density": "Float/24 ft sink tip (medium, fast or extra-fast)",
+   "weights": "150-400 gr (5-10 wt)",
+   "rating": null,
+   "head_ft": 24,
+   "temp": null,
+   "uses": [
+    "streamer"
+   ],
+   "rod_action": null,
+   "note_en": "Floating line with a 24 ft density-compensated sinking tip for river streamers; fatter body avoids the casting kick.",
+   "note_de": "Schwimmschnur mit 7,3 m dichtekompensierter Sinkspitze für Streamer im Fluss; dickerer Körper verhindert das Abknicken beim Wurf.",
+   "url": "https://farbank.com/products/rio-premier-24ft-sink-tip",
+   "sizes": {
+    "5": {
+     "head_gr": 150,
+     "head_ft": 24
+    },
+    "6": {
+     "head_gr": 200,
+     "head_ft": 24
+    },
+    "7": {
+     "head_gr": 250,
+     "head_ft": 24
+    },
+    "8": {
+     "head_gr": 300,
+     "head_ft": 24
+    },
+    "9": {
+     "head_gr": 350,
+     "head_ft": 24
+    },
+    "10": {
+     "head_gr": 400,
+     "head_ft": 24
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Avid 24ft Sink Tip",
+   "series": "Avid",
+   "kind": "WF",
+   "density": "Float/24 ft sink tip type 4 to type 8 (by size)",
+   "weights": "150-350 gr (5/6-9/10 wt)",
+   "rating": null,
+   "head_ft": 24,
+   "temp": null,
+   "uses": [
+    "streamer"
+   ],
+   "rod_action": null,
+   "note_en": "Budget sink-tip line with a 24 ft tip from type 4 to type 8 for getting streamers deep.",
+   "note_de": "Günstige Sinkspitzenschnur mit 7,3 m Spitze von Typ 4 bis Typ 8, um Streamer tief zu bringen.",
+   "url": "https://farbank.com/products/rio-avid-24ft-sink-tip",
+   "sizes": {
+    "5/6": {
+     "head_gr": 150,
+     "head_ft": 24
+    },
+    "6/7": {
+     "head_gr": 200,
+     "head_ft": 24
+    },
+    "7/8": {
+     "head_gr": 250,
+     "head_ft": 24
+    },
+    "8/9": {
+     "head_gr": 300,
+     "head_ft": 24
+    },
+    "9/10": {
+     "head_gr": 350,
+     "head_ft": 24
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Mainstream Trout Sink",
+   "series": "Mainstream",
+   "kind": "WF",
+   "density": "Float/Slow-sink tip, Intermediate, Medium sink or Fast sink",
+   "weights": "4-8 wt",
+   "rating": "slightly heavy",
+   "head_ft": "36-42",
+   "temp": null,
+   "uses": [
+    "streamer",
+    "stillwater"
+   ],
+   "rod_action": null,
+   "note_en": "Entry-level sinking range (sink tip, intermediate, medium and fast sink) for streamers in rivers and lakes.",
+   "note_de": "Einsteiger-Sinkschnüre (Sinkspitze, Intermediate, mittel und schnell sinkend) für Streamer in Fluss und See.",
+   "url": "https://farbank.com/products/rio-mainstream",
+   "sizes": {
+    "4 Medium Sink": {
+     "head_gr": 133,
+     "basis": "first 30 ft",
+     "head_ft": 38
+    },
+    "4 Fast Sink": {
+     "head_gr": 120,
+     "basis": "first 30 ft",
+     "head_ft": 38
+    },
+    "4 Intermediate": {
+     "head_gr": 164,
+     "w30_gr": 133,
+     "head_ft": 37
+    },
+    "4 Float/Slow Sink": {
+     "head_gr": 133,
+     "basis": "first 30 ft",
+     "head_ft": 36
+    },
+    "5 Medium Sink": {
+     "head_gr": 155,
+     "basis": "first 30 ft",
+     "head_ft": 38
+    },
+    "5 Fast Sink": {
+     "head_gr": 140,
+     "basis": "first 30 ft",
+     "head_ft": 38
+    },
+    "5 Intermediate": {
+     "head_gr": 185,
+     "w30_gr": 155,
+     "head_ft": 38
+    },
+    "5 Float/Slow Sink": {
+     "head_gr": 155,
+     "basis": "first 30 ft",
+     "head_ft": 36
+    },
+    "6 Medium Sink": {
+     "head_gr": 178,
+     "basis": "first 30 ft",
+     "head_ft": 40
+    },
+    "6 Fast Sink": {
+     "head_gr": 160,
+     "basis": "first 30 ft",
+     "head_ft": 40
+    },
+    "6 Intermediate": {
+     "head_gr": 178,
+     "w30_gr": 228,
+     "head_ft": 39
+    },
+    "6 Float/Slow Sink": {
+     "head_gr": 178,
+     "basis": "first 30 ft",
+     "head_ft": 36
+    },
+    "7 Medium Sink": {
+     "head_gr": 204,
+     "basis": "first 30 ft",
+     "head_ft": 42
+    },
+    "7 Fast Sink": {
+     "head_gr": 185,
+     "basis": "first 30 ft",
+     "head_ft": 42
+    },
+    "7 Intermediate": {
+     "head_gr": 280,
+     "w30_gr": 204,
+     "head_ft": 40
+    },
+    "7 Float/Slow Sink": {
+     "head_gr": 204,
+     "basis": "first 30 ft",
+     "head_ft": 36
+    },
+    "8 Medium Sink": {
+     "head_gr": 231,
+     "basis": "first 30 ft",
+     "head_ft": 42
+    },
+    "8 Fast Sink": {
+     "head_gr": 210,
+     "basis": "first 30 ft",
+     "head_ft": 42
+    },
+    "8 Intermediate": {
+     "head_gr": 315,
+     "w30_gr": 225,
+     "head_ft": 41
+    },
+    "8 Float/Slow Sink": {
+     "head_gr": 231,
+     "basis": "first 30 ft",
+     "head_ft": 36
+    }
+   },
+   "weight_basis": "head",
+   "sizes_note": "Chart gives only 30 ft weights for the medium and fast sink versions; for the 6 wt intermediate the listed total head weight (178 gr) is lower than its 30 ft weight (228 gr), likely a chart error."
+  },
+  {
+   "name": "RIO Elite Predator",
+   "series": "Elite",
+   "kind": "WF",
+   "density": "Floating, F/Hover/Int, F/Int/Sink3, F/Sink5/Sink7 (20 ft tips)",
+   "weights": "5-11 wt",
+   "rating": null,
+   "head_ft": "32-36",
+   "temp": null,
+   "uses": [
+    "streamer",
+    "bass",
+    "pike-musky"
+   ],
+   "rod_action": null,
+   "note_en": "Short powerful front taper for big, heavy flies for trout, bass, pike and musky; floating or 20 ft sink tips.",
+   "note_de": "Kurze, kräftige Frontverjüngung für große, schwere Fliegen auf Forelle, Schwarzbarsch, Hecht und Muskie; schwimmend oder mit 6-m-Sinkspitzen.",
+   "url": "https://farbank.com/products/rio-elite-predator",
+   "sizes": {
+    "5": {
+     "head_gr": 208,
+     "w30_gr": 173,
+     "head_ft": 36
+    },
+    "6": {
+     "head_gr": 238,
+     "w30_gr": 198,
+     "head_ft": 36
+    },
+    "7": {
+     "head_gr": 270,
+     "w30_gr": 240,
+     "head_ft": 34
+    },
+    "8": {
+     "head_gr": 316,
+     "w30_gr": 280,
+     "head_ft": 34
+    },
+    "9": {
+     "head_gr": 370,
+     "w30_gr": 330,
+     "head_ft": 34
+    },
+    "10": {
+     "head_gr": 410,
+     "w30_gr": 390,
+     "head_ft": 32
+    },
+    "11": {
+     "head_gr": 475,
+     "w30_gr": 450,
+     "head_ft": 32
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Elite Predator Deep",
+   "series": "Elite",
+   "kind": "WF",
+   "density": "Float/Sink3/Sink5/Sink7 (whole head sinks)",
+   "weights": "7-11 wt",
+   "rating": null,
+   "head_ft": "32-34",
+   "temp": null,
+   "uses": [
+    "streamer",
+    "pike-musky"
+   ],
+   "rod_action": null,
+   "note_en": "Predator taper with a fully sinking head (types 3, 5, 7) to get big flies deep and keep them there.",
+   "note_de": "Predator-Profil mit komplett sinkendem Kopf (Typ 3, 5, 7), bringt große Fliegen tief und hält sie dort.",
+   "url": "https://farbank.com/products/rio-elite-predator-deep",
+   "sizes": {
+    "7": {
+     "head_gr": 270,
+     "w30_gr": 240,
+     "head_ft": 34
+    },
+    "8": {
+     "head_gr": 316,
+     "w30_gr": 280,
+     "head_ft": 34
+    },
+    "9": {
+     "head_gr": 370,
+     "w30_gr": 330,
+     "head_ft": 34
+    },
+    "10": {
+     "head_gr": 410,
+     "w30_gr": 390,
+     "head_ft": 32
+    },
+    "11": {
+     "head_gr": 475,
+     "w30_gr": 450,
+     "head_ft": 32
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Elite Musky OutBound",
+   "series": "Elite",
+   "kind": "WF",
+   "density": "Intermediate running line / Sink 5 head",
+   "weights": "11-12 wt, 600 gr, T-27",
+   "rating": null,
+   "head_ft": "27-30",
+   "temp": null,
+   "uses": [
+    "pike-musky",
+    "streamer"
+   ],
+   "rod_action": "heavy single-hand and two-hand rods",
+   "note_en": "Short front-loaded type 5 sinking heads with intermediate running line for big musky flies; single and two-hand sizes.",
+   "note_de": "Kurze, frontlastige Sinkköpfe (Typ 5) mit Intermediate-Laufschnur für große Muskie-Fliegen; Größen für Einhand- und Zweihandruten.",
+   "url": "https://farbank.com/products/rio-elite-musky-outbound",
+   "sizes": {
+    "11": {
+     "head_gr": 465,
+     "head_ft": 27
+    },
+    "12": {
+     "head_gr": 510,
+     "head_ft": 27
+    },
+    "600gr": {
+     "head_gr": 600,
+     "head_ft": 27
+    },
+    "T-27": {
+     "head_gr": 810,
+     "w30_gr": 810,
+     "head_ft": 30
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Elite Warmwater Predator",
+   "series": "Elite",
+   "kind": "WF",
+   "density": "Floating, F/Hover/Int, F/Int/Sink3, F/Sink5/Sink7",
+   "weights": "WF6-WF10",
+   "rating": null,
+   "head_ft": "32-36",
+   "temp": "tropical",
+   "uses": [
+    "bass",
+    "streamer"
+   ],
+   "rod_action": null,
+   "note_en": "Warm-climate Predator taper with floating running line for big bass flies and jungle species like dorado.",
+   "note_de": "Predator-Profil für warmes Klima mit schwimmender Laufschnur, für große Schwarzbarsch-Fliegen und Dschungelfische wie Dorado.",
+   "url": "https://farbank.com/products/rio-elite-warmwater-predator",
+   "sizes": {
+    "WF6F": {
+     "head_gr": 238,
+     "w30_gr": 198,
+     "head_ft": 36
+    },
+    "WF7F": {
+     "head_gr": 270,
+     "w30_gr": 240,
+     "head_ft": 34
+    },
+    "WF8F": {
+     "head_gr": 316,
+     "w30_gr": 280,
+     "head_ft": 34
+    },
+    "WF9F": {
+     "head_gr": 370,
+     "w30_gr": 330,
+     "head_ft": 34
+    },
+    "WF10F": {
+     "head_gr": 410,
+     "w30_gr": 390,
+     "head_ft": 32
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Premier OutBound Short",
+   "series": "Premier",
+   "kind": "WF",
+   "density": "Floating, F/Hover/Int, Intermediate, Int/Sink3/Sink5, Int/Sink5/Sink7, Sink7",
+   "weights": "5-12 wt",
+   "rating": null,
+   "head_ft": 30,
+   "temp": null,
+   "uses": [
+    "streamer",
+    "salt-cold"
+   ],
+   "rod_action": null,
+   "note_en": "Short 30 ft front-loaded head for long casts with big flies in fresh or salt water; six densities.",
+   "note_de": "Kurzer, frontlastiger 9-m-Kopf für weite Würfe mit großen Fliegen im Süß- und Salzwasser; sechs Dichten.",
+   "url": "https://farbank.com/products/rio-premier-outbound-short",
+   "sizes": {
+    "5": {
+     "head_gr": 200,
+     "head_ft": 30
+    },
+    "6": {
+     "head_gr": 235,
+     "head_ft": 30
+    },
+    "7": {
+     "head_gr": 265,
+     "head_ft": 30
+    },
+    "8": {
+     "head_gr": 330,
+     "head_ft": 30
+    },
+    "9": {
+     "head_gr": 375,
+     "head_ft": 30
+    },
+    "10": {
+     "head_gr": 425,
+     "head_ft": 30
+    },
+    "11": {
+     "head_gr": 465,
+     "head_ft": 30
+    },
+    "12": {
+     "head_gr": 510,
+     "head_ft": 30
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Elite Tropical OutBound Short",
+   "series": "Elite",
+   "kind": "WF",
+   "density": "Floating, Float/1/2 ips, Intermediate, Int/5/7 ips",
+   "weights": "8-12 wt",
+   "rating": "heavier than standard",
+   "head_ft": 30,
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical",
+    "streamer"
+   ],
+   "rod_action": null,
+   "note_en": "Heavier-than-standard short head for very long casts with big flies in hot climates; low-stretch core.",
+   "note_de": "Überschwerer kurzer Kopf für sehr weite Würfe mit großen Fliegen in heißem Klima; dehnungsarmer Kern.",
+   "url": "https://farbank.com/products/rio-elite-tropical-outbound-short",
+   "sizes": {
+    "8": {
+     "head_gr": 330,
+     "head_ft": 30
+    },
+    "9": {
+     "head_gr": 375,
+     "head_ft": 30
+    },
+    "10": {
+     "head_gr": 425,
+     "head_ft": 30
+    },
+    "11": {
+     "head_gr": 465,
+     "head_ft": 30
+    },
+    "12": {
+     "head_gr": 510,
+     "head_ft": 30
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO OutBound Short Shooting Head",
+   "series": null,
+   "kind": "Shooting head",
+   "density": "Floating, Intermediate, Medium sink or Fast sink",
+   "weights": "7-10 wt (265-425 gr)",
+   "rating": "two sizes heavy",
+   "head_ft": 30,
+   "temp": null,
+   "uses": [
+    "streamer",
+    "salt-cold",
+    "salt-tropical"
+   ],
+   "rod_action": "modern rods",
+   "note_en": "30 ft shooting heads built two sizes heavy for distance and big flies; need a separate running line.",
+   "note_de": "9-m-Schussköpfe, zwei Klassen überschwer gebaut, für Weite und große Fliegen; brauchen eine separate Laufschnur.",
+   "url": "https://farbank.com/products/rio-outbound-short-shooting-head",
+   "sizes": {
+    "7": {
+     "head_gr": 265,
+     "head_ft": 30
+    },
+    "8": {
+     "head_gr": 330,
+     "head_ft": 30
+    },
+    "9": {
+     "head_gr": 375,
+     "head_ft": 30
+    },
+    "10": {
+     "head_gr": 425,
+     "head_ft": 30
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Premier OutBound Custom",
+   "series": "Premier",
+   "kind": "WF",
+   "density": "Intermediate running line / level fast-sinking head (T-11 or T-14)",
+   "weights": "8-10 wt, 10-12 wt",
+   "rating": null,
+   "head_ft": 35,
+   "temp": null,
+   "uses": [
+    "streamer",
+    "salt-cold",
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "35 ft level fast-sinking head (T-11 or T-14) you cut to suit your rod, for deep big-fly fishing.",
+   "note_de": "10,7 m langer, paralleler, schnell sinkender Kopf (T-11 oder T-14) zum Kürzen passend zur Rute, für große Fliegen in der Tiefe.",
+   "url": "https://farbank.com/products/rio-premier-outbound-custom",
+   "sizes": {
+    "8-10": {
+     "head_gr": 385,
+     "w30_gr": 330,
+     "head_ft": 35
+    },
+    "10-12": {
+     "head_gr": 490,
+     "w30_gr": 420,
+     "head_ft": 35
+    }
+   },
+   "weight_basis": "head",
+   "sizes_note": "Chart lists the 10-12 wt total head weight as '490gr (318gm)'; the gram value is a typo on the page."
+  },
+  {
+   "name": "RIO Elite Smallmouth Bass",
+   "series": "Elite",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF6F-WF8F",
+   "rating": null,
+   "head_ft": "35.5-38",
+   "temp": "temperate",
+   "uses": [
+    "bass"
+   ],
+   "rod_action": null,
+   "note_en": "Smallmouth line: front taper turns over Clousers and bass bugs, long handling section; coating works in summer and cooler seasons.",
+   "note_de": "Schnur für Schwarzbarsch (Smallmouth): Spitze dreht Clouser und Bass-Bugs um, lange Handhabungszone; Beschichtung für Sommer und kühlere Jahreszeiten.",
+   "url": "https://farbank.com/products/rio-elite-smallmouth-bass",
+   "sizes": {
+    "WF6F": {
+     "head_gr": 200,
+     "w30_gr": 173,
+     "head_ft": 35.5
+    },
+    "WF7F": {
+     "head_gr": 240,
+     "w30_gr": 197,
+     "head_ft": 37
+    },
+    "WF8F": {
+     "head_gr": 280,
+     "w30_gr": 225,
+     "head_ft": 38
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Mainstream Bass",
+   "series": "Mainstream",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "6-10 wt",
+   "rating": "slightly heavy",
+   "head_ft": "35-36",
+   "temp": "tropical",
+   "uses": [
+    "bass",
+    "streamer"
+   ],
+   "rod_action": null,
+   "note_en": "Entry-level, slightly heavy bass line with warm-water coating for streamers and poppers.",
+   "note_de": "Einsteiger-Schnur für Schwarzbarsch, leicht überschwer, mit Warmwasser-Beschichtung für Streamer und Popper.",
+   "url": "https://farbank.com/products/rio-mainstream-bass",
+   "sizes": {
+    "6": {
+     "head_gr": 205,
+     "w30_gr": 178,
+     "head_ft": 35
+    },
+    "7": {
+     "head_gr": 217,
+     "w30_gr": 197,
+     "head_ft": 35
+    },
+    "8": {
+     "head_gr": 250,
+     "w30_gr": 225,
+     "head_ft": 35
+    },
+    "9": {
+     "head_gr": 293,
+     "w30_gr": 260,
+     "head_ft": 35
+    },
+    "10": {
+     "head_gr": 355,
+     "w30_gr": 305,
+     "head_ft": 36
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Avid Bass",
+   "series": "Avid",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF6F-WF8F",
+   "rating": null,
+   "head_ft": 33,
+   "temp": "tropical",
+   "uses": [
+    "bass",
+    "streamer"
+   ],
+   "rod_action": null,
+   "note_en": "Budget bass line with short aggressive head and hard coating for bulky flies in warm weather.",
+   "note_de": "Günstige Schwarzbarsch-Schnur mit kurzem, aggressivem Kopf und harter Beschichtung für voluminöse Fliegen bei warmem Wetter.",
+   "url": "https://farbank.com/products/rio-avid-bass",
+   "sizes": {
+    "WF6F": {
+     "head_gr": 240,
+     "w30_gr": 230,
+     "head_ft": 33
+    },
+    "WF7F": {
+     "head_gr": 285,
+     "w30_gr": 270,
+     "head_ft": 33
+    },
+    "WF8F": {
+     "head_gr": 345,
+     "w30_gr": 330,
+     "head_ft": 33
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Elite Salmon/Steelhead",
+   "series": "Elite",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF6F-WF10F",
+   "rating": null,
+   "head_ft": 52,
+   "temp": null,
+   "uses": [
+    "single-hand-spey",
+    "streamer"
+   ],
+   "rod_action": null,
+   "note_en": "Single-hand swing line with long head for mending at distance and bullet front for big salmon and steelhead flies.",
+   "note_de": "Einhand-Schnur zum Schwingen mit langem Kopf für Mending auf Distanz und kräftiger Spitze für große Lachs- und Steelhead-Fliegen.",
+   "url": "https://farbank.com/products/rio-elite-salmon-steelhead",
+   "sizes": {
+    "WF6F": {
+     "head_gr": 275,
+     "w30_gr": 160,
+     "head_ft": 52
+    },
+    "WF7F": {
+     "head_gr": 310,
+     "w30_gr": 185,
+     "head_ft": 52
+    },
+    "WF8F": {
+     "head_gr": 355,
+     "w30_gr": 210,
+     "head_ft": 52
+    },
+    "WF9F": {
+     "head_gr": 400,
+     "w30_gr": 240,
+     "head_ft": 52
+    },
+    "WF10F": {
+     "head_gr": 450,
+     "w30_gr": 280,
+     "head_ft": 52
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Elite Single-Handed Spey",
+   "series": "Elite",
+   "kind": "Single-hand spey",
+   "density": "Floating or Float/Hover/Intermediate",
+   "weights": "3-8 wt",
+   "rating": null,
+   "head_ft": 33,
+   "temp": null,
+   "uses": [
+    "single-hand-spey",
+    "streamer",
+    "trout-dry"
+   ],
+   "rod_action": null,
+   "note_en": "Rear-weighted head for roll and single-hand spey casts with obstacles behind; floating or hover/intermediate tip.",
+   "note_de": "Hecklastiger Kopf für Roll- und Einhand-Speywürfe mit Hindernissen im Rücken; schwimmend oder mit Hover/Intermediate-Spitze.",
+   "url": "https://farbank.com/products/rio-elite-single-handed-spey",
+   "sizes": {
+    "3": {
+     "head_gr": 150,
+     "w30_gr": 137,
+     "head_ft": 33
+    },
+    "4": {
+     "head_gr": 175,
+     "w30_gr": 161,
+     "head_ft": 33
+    },
+    "5": {
+     "head_gr": 200,
+     "w30_gr": 185,
+     "head_ft": 33
+    },
+    "6": {
+     "head_gr": 230,
+     "w30_gr": 213,
+     "head_ft": 33
+    },
+    "7": {
+     "head_gr": 260,
+     "w30_gr": 241,
+     "head_ft": 33
+    },
+    "8": {
+     "head_gr": 300,
+     "w30_gr": 279,
+     "head_ft": 33
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Elite MDC VersiTip",
+   "series": "Elite",
+   "kind": "WF",
+   "density": "Floating body with interchangeable 12 ft MDC tips",
+   "weights": "5-9 wt",
+   "rating": null,
+   "head_ft": 35,
+   "temp": null,
+   "uses": [
+    "streamer",
+    "single-hand-spey"
+   ],
+   "rod_action": null,
+   "note_en": "Single-hand interchangeable-tip system with 12 ft MDC tips for depth control, easy mending and roll casting.",
+   "note_de": "Einhand-Wechselspitzensystem mit 3,7 m MDC-Spitzen für Tiefenkontrolle, einfaches Mending und Rollwürfe.",
+   "url": "https://farbank.com/products/rio-elite-mdc-versitip-fly-line",
+   "sizes": {
+    "5": {
+     "head_gr": 205,
+     "w30_gr": 185,
+     "head_ft": 35
+    },
+    "6": {
+     "head_gr": 235,
+     "w30_gr": 210,
+     "head_ft": 35
+    },
+    "7": {
+     "head_gr": 265,
+     "w30_gr": 240,
+     "head_ft": 35
+    },
+    "8": {
+     "head_gr": 310,
+     "w30_gr": 280,
+     "head_ft": 35
+    },
+    "9": {
+     "head_gr": 360,
+     "w30_gr": 330,
+     "head_ft": 35
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Elite Flats Pro",
+   "series": "Elite",
+   "kind": "WF",
+   "density": "Floating, Float/6 ft Int tip, Float/15 ft Int tip, Intermediate",
+   "weights": "6-12 wt",
+   "rating": null,
+   "head_ft": "48-50",
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Top tropical flats line for bonefish, permit and tarpon; floating, clear-tip or intermediate, low-stretch core.",
+   "note_de": "Spitzen-Flats-Schnur für die Tropen auf Bonefish, Permit und Tarpon; schwimmend, mit klarer Spitze oder Intermediate, dehnungsarmer Kern.",
+   "url": "https://farbank.com/products/rio-rio-elite-flats-pro",
+   "sizes": {
+    "6": {
+     "head_gr": 265,
+     "w30_gr": 185,
+     "head_ft": 48
+    },
+    "7": {
+     "head_gr": 305,
+     "w30_gr": 210,
+     "head_ft": 49
+    },
+    "8": {
+     "head_gr": 335,
+     "w30_gr": 240,
+     "head_ft": 49
+    },
+    "9": {
+     "head_gr": 400,
+     "w30_gr": 280,
+     "head_ft": 50
+    },
+    "10": {
+     "head_gr": 475,
+     "w30_gr": 330,
+     "head_ft": 50
+    },
+    "11": {
+     "head_gr": 545,
+     "w30_gr": 380,
+     "head_ft": 50
+    },
+    "12": {
+     "head_gr": 590,
+     "w30_gr": 430,
+     "head_ft": 50
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Premier Flats Clear Floater",
+   "series": "Premier",
+   "kind": "WF",
+   "density": "Floating (clear tip or full clear)",
+   "weights": "7-12 wt",
+   "rating": null,
+   "head_ft": "49-50",
+   "temp": null,
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Flats Pro taper as clear-tip or fully clear floater for stealthy shots at wary flats fish.",
+   "note_de": "Flats-Pro-Profil als Schwimmschnur mit klarer Spitze oder komplett klar, für unauffällige Präsentation an scheuen Flats-Fischen.",
+   "url": "https://farbank.com/products/rio-premier-flats-clear-fly-line",
+   "sizes": {
+    "7": {
+     "head_gr": 305,
+     "w30_gr": 210,
+     "head_ft": 49
+    },
+    "8": {
+     "head_gr": 335,
+     "w30_gr": 240,
+     "head_ft": 49
+    },
+    "9": {
+     "head_gr": 400,
+     "w30_gr": 280,
+     "head_ft": 50
+    },
+    "10": {
+     "head_gr": 475,
+     "w30_gr": 330,
+     "head_ft": 50
+    },
+    "11": {
+     "head_gr": 545,
+     "w30_gr": 380,
+     "head_ft": 50
+    },
+    "12": {
+     "head_gr": 590,
+     "w30_gr": 430,
+     "head_ft": 50
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Ambassador Series Flats Passport",
+   "series": "Ambassador Series",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF8F-WF10F",
+   "rating": "half size heavy",
+   "head_ft": "58-62",
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Half size heavy tropical floater with extra-long head (58 ft in 8 wt) for long leaders and long-range shots.",
+   "note_de": "Halbe Klasse schwerere Tropen-Schwimmschnur mit extralangem Kopf (17,7 m in Klasse 8) für lange Vorfächer und weite Würfe.",
+   "url": "https://farbank.com/products/rio-ambassador-series-flats-passport",
+   "sizes": {
+    "WF8F": {
+     "head_gr": 320,
+     "w30_gr": 225,
+     "head_ft": 58
+    },
+    "WF10F": {
+     "head_gr": 480,
+     "w30_gr": 305,
+     "head_ft": 62
+    },
+    "WF9F": {
+     "head_gr": 390,
+     "w30_gr": 260,
+     "head_ft": 60
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Elite Bonefish",
+   "series": "Elite",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "6-9 wt",
+   "rating": null,
+   "head_ft": "46.5-49.5",
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Long head and rear taper for soft, precise presentations to spooky bonefish; heat-stable low-stretch core.",
+   "note_de": "Langer Kopf und lange hintere Verjüngung für sanfte, präzise Präsentation an scheue Bonefish; hitzestabiler, dehnungsarmer Kern.",
+   "url": "https://farbank.com/products/rio-rio-elite-bonefish",
+   "sizes": {
+    "6": {
+     "head_gr": 245,
+     "w30_gr": 173,
+     "head_ft": 46.5
+    },
+    "7": {
+     "head_gr": 288,
+     "w30_gr": 198,
+     "head_ft": 48.5
+    },
+    "8": {
+     "head_gr": 327,
+     "w30_gr": 225,
+     "head_ft": 49.5
+    },
+    "9": {
+     "head_gr": 369,
+     "w30_gr": 260,
+     "head_ft": 49.5
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Premier Bonefish",
+   "series": "Premier",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF6F-WF9F",
+   "rating": null,
+   "head_ft": "46.5-49.5",
+   "temp": null,
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Long-head bonefish floater for experienced flats anglers; stable loops and quick second shots to cruising fish.",
+   "note_de": "Bonefish-Schwimmschnur mit langem Kopf für erfahrene Flats-Angler; stabile Schlaufen und schnelle zweite Würfe auf ziehende Fische.",
+   "url": "https://farbank.com/products/rio-premier-bonefish",
+   "sizes": {
+    "WF6F": {
+     "head_gr": 245,
+     "w30_gr": 173,
+     "head_ft": 46.5
+    },
+    "WF7F": {
+     "head_gr": 288,
+     "w30_gr": 198,
+     "head_ft": 48.5
+    },
+    "WF8F": {
+     "head_gr": 327,
+     "w30_gr": 225,
+     "head_ft": 49.5
+    },
+    "WF9F": {
+     "head_gr": 369,
+     "w30_gr": 260,
+     "head_ft": 49.5
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Premier Bonefish Quickshooter",
+   "series": "Premier",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF5F-WF9F",
+   "rating": null,
+   "head_ft": "34.5-35.5",
+   "temp": null,
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Short head that loads fast at close range; for wading flats, low light and beginner bonefish anglers.",
+   "note_de": "Kurzer Kopf, lädt schnell auf kurze Distanz; zum Waten auf Flats, bei wenig Licht und für Bonefish-Einsteiger.",
+   "url": "https://farbank.com/products/rio-premier-bonefish-quickshooter",
+   "sizes": {
+    "WF5F": {
+     "head_gr": 185,
+     "w30_gr": 175,
+     "head_ft": 34.5
+    },
+    "WF6F": {
+     "head_gr": 210,
+     "w30_gr": 200,
+     "head_ft": 34.5
+    },
+    "WF7F": {
+     "head_gr": 240,
+     "w30_gr": 215,
+     "head_ft": 35.5
+    },
+    "WF8F": {
+     "head_gr": 290,
+     "w30_gr": 260,
+     "head_ft": 35.5
+    },
+    "WF9F": {
+     "head_gr": 330,
+     "w30_gr": 300,
+     "head_ft": 35.5
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Avid Bonefish",
+   "series": "Avid",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "7-9 wt",
+   "rating": null,
+   "head_ft": "48.5-49.5",
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Budget bonefish floater with long head and heat-resistant core for soft presentation of bonefish flies.",
+   "note_de": "Günstige Bonefish-Schwimmschnur mit langem Kopf und hitzebeständigem Kern für sanfte Präsentation.",
+   "url": "https://farbank.com/products/rio-avid-bonefish",
+   "sizes": {
+    "7": {
+     "head_gr": 288,
+     "w30_gr": 198,
+     "head_ft": 48.5
+    },
+    "8": {
+     "head_gr": 327,
+     "w30_gr": 225,
+     "head_ft": 49.5
+    },
+    "9": {
+     "head_gr": 369,
+     "w30_gr": 260,
+     "head_ft": 49.5
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Elite Permit",
+   "series": "Elite",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "8-10 wt",
+   "rating": null,
+   "head_ft": "46-50",
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Permit line that presents crab flies gently, with long rear taper for quick second shots; tropical low-stretch core.",
+   "note_de": "Permit-Schnur, die Krabbenmuster sanft präsentiert, mit langer hinterer Verjüngung für schnelle zweite Würfe; tropentauglicher, dehnungsarmer Kern.",
+   "url": "https://farbank.com/products/rio-rio-elite-permit",
+   "sizes": {
+    "8": {
+     "head_gr": 333,
+     "w30_gr": 230,
+     "head_ft": 46
+    },
+    "9": {
+     "head_gr": 402,
+     "w30_gr": 270,
+     "head_ft": 48
+    },
+    "10": {
+     "head_gr": 488,
+     "w30_gr": 316,
+     "head_ft": 50
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Elite Tarpon",
+   "series": "Elite",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "8-12 wt",
+   "rating": null,
+   "head_ft": "38-40.5",
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Tarpon floater with short powerful front for big flies and long rear taper for second shots; tropical core.",
+   "note_de": "Tarpon-Schwimmschnur mit kurzer, kräftiger Spitze für große Fliegen und langer hinterer Verjüngung für zweite Würfe; tropentauglicher Kern.",
+   "url": "https://farbank.com/products/rio-rio-elite-tarpon",
+   "sizes": {
+    "8": {
+     "head_gr": 285,
+     "w30_gr": 230,
+     "head_ft": 38
+    },
+    "9": {
+     "head_gr": 330,
+     "w30_gr": 270,
+     "head_ft": 39.5
+    },
+    "10": {
+     "head_gr": 385,
+     "w30_gr": 316,
+     "head_ft": 40.5
+    },
+    "11": {
+     "head_gr": 430,
+     "w30_gr": 367,
+     "head_ft": 40.5
+    },
+    "12": {
+     "head_gr": 510,
+     "w30_gr": 428,
+     "head_ft": 40.5
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Premier Tarpon Clear Tip Floater",
+   "series": "Premier",
+   "kind": "WF",
+   "density": "Floating (10 ft clear tip)",
+   "weights": "WF10F-WF12F",
+   "rating": null,
+   "head_ft": 40.5,
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Tarpon floater with 10 ft clear floating tip for stealthy shots with shorter leaders; heat-resistant core.",
+   "note_de": "Tarpon-Schwimmschnur mit 3 m klarer schwimmender Spitze für unauffällige Würfe mit kürzeren Vorfächern; hitzebeständiger Kern.",
+   "url": "https://farbank.com/products/rio-premier-tarpon-clear-tip-floater",
+   "sizes": {
+    "WF10F": {
+     "head_gr": 385,
+     "head_ft": 40.5
+    },
+    "WF11F": {
+     "head_gr": 430,
+     "head_ft": 40.5
+    },
+    "WF12F": {
+     "head_gr": 510,
+     "head_ft": 40.5
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Premier Tarpon Quickshooter",
+   "series": "Premier",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF10F-WF12F",
+   "rating": "heavier than standard tarpon lines",
+   "head_ft": 30,
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": "modern saltwater rods",
+   "note_en": "Short, heavier-than-standard tarpon head that loads modern rods easily; good for beginners and wind.",
+   "note_de": "Kurzer, überschwerer Tarpon-Kopf, der moderne Ruten leicht lädt; gut für Einsteiger und bei Wind.",
+   "url": "https://farbank.com/products/rio-premier-tarpon-quickshooter",
+   "sizes": {
+    "WF10F": {
+     "head_gr": 375,
+     "head_ft": 30
+    },
+    "WF11F": {
+     "head_gr": 425,
+     "head_ft": 30
+    },
+    "WF12F": {
+     "head_gr": 465,
+     "head_ft": 30
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Avid Tarpon",
+   "series": "Avid",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "10-12 wt",
+   "rating": null,
+   "head_ft": 40,
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Budget tarpon floater with mid-length head and short powerful front taper; heat-resistant core.",
+   "note_de": "Günstige Tarpon-Schwimmschnur mit mittellangem Kopf und kurzer, kräftiger Spitze; hitzebeständiger Kern.",
+   "url": "https://farbank.com/products/rio-avid-tarpon",
+   "sizes": {
+    "10": {
+     "head_gr": 385,
+     "w30_gr": 316,
+     "head_ft": 40
+    },
+    "11": {
+     "head_gr": 430,
+     "w30_gr": 367,
+     "head_ft": 40
+    },
+    "12": {
+     "head_gr": 510,
+     "w30_gr": 428,
+     "head_ft": 40
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Elite GT",
+   "series": "Elite",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "10-12 wt",
+   "rating": null,
+   "head_ft": 36,
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": "powerful saltwater rods",
+   "note_en": "Giant trevally line with short heavy head for big flies and powerful rods, plus Kevlar loop against coral.",
+   "note_de": "Schnur für Giant Trevally mit kurzem, schwerem Kopf für große Fliegen und kräftige Ruten, dazu Kevlar-Schlaufe gegen Korallen.",
+   "url": "https://farbank.com/products/rio-rio-elite-gt",
+   "sizes": {
+    "10": {
+     "head_gr": 425,
+     "w30_gr": 375,
+     "head_ft": 36
+    },
+    "11": {
+     "head_gr": 465,
+     "w30_gr": 415,
+     "head_ft": 36
+    },
+    "12": {
+     "head_gr": 510,
+     "w30_gr": 455,
+     "head_ft": 36
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Elite Leviathan",
+   "series": "Elite",
+   "kind": "WF",
+   "density": "Intermediate running line / fast-sinking head (1.5/5.5 to 1.5/10 ips by size)",
+   "weights": "7/8-15+ wt (250-750 gr)",
+   "rating": null,
+   "head_ft": 26,
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": "powerful bluewater rods",
+   "note_en": "Bluewater line with 26 ft fast-sinking head on intermediate running line and tough core for the biggest tropical fish.",
+   "note_de": "Hochseeschnur mit 7,9 m schnell sinkendem Kopf an Intermediate-Laufschnur und robustem Kern für die größten Tropenfische.",
+   "url": "https://farbank.com/products/rio-elite-leviathan",
+   "sizes": {
+    "7/8": {
+     "head_gr": 250,
+     "head_ft": 26
+    },
+    "8/9": {
+     "head_gr": 300,
+     "head_ft": 26
+    },
+    "9/10": {
+     "head_gr": 350,
+     "head_ft": 26
+    },
+    "10/11": {
+     "head_gr": 400,
+     "head_ft": 26
+    },
+    "12/13": {
+     "head_gr": 500,
+     "head_ft": 26
+    },
+    "14-16": {
+     "head_gr": 600,
+     "head_ft": 26
+    },
+    "15+": {
+     "head_gr": 750,
+     "head_ft": 26
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Billfish Shooting Head",
+   "series": null,
+   "kind": "Shooting head",
+   "density": "Extra-fast sink",
+   "weights": "550 gr",
+   "rating": null,
+   "head_ft": 31,
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": "powerful saltwater rods",
+   "note_en": "31 ft extra-fast-sinking 550 gr head with 50 lb core and tropical coating for billfish and other giants.",
+   "note_de": "9,5 m langer, extra schnell sinkender 550-gr-Schusskopf mit 50-lb-Kern und Tropenbeschichtung für Speerfische und andere Großfische.",
+   "url": "https://farbank.com/products/rio-billfish-shooting-head",
+   "sizes": {
+    "550gr": {
+     "head_gr": 550,
+     "head_ft": 31
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Premier Redfish",
+   "series": "Premier",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF7F-WF9F",
+   "rating": null,
+   "head_ft": "36-37",
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Redfish taper with mid-length front for delicate crab and shrimp presentations; heat-tolerant core and hard coating.",
+   "note_de": "Redfish-Profil mit mittellanger Spitze für feine Präsentation von Krabben- und Garnelenmustern; hitzetoleranter Kern und harte Beschichtung.",
+   "url": "https://farbank.com/products/rio-premier-redfish",
+   "sizes": {
+    "WF7F": {
+     "head_gr": 240,
+     "w30_gr": 210,
+     "head_ft": 36
+    },
+    "WF8F": {
+     "head_gr": 275,
+     "w30_gr": 240,
+     "head_ft": 37
+    },
+    "WF9F": {
+     "head_gr": 330,
+     "w30_gr": 280,
+     "head_ft": 37
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Premier Redfish XP",
+   "series": "Premier",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "WF8F-WF10F",
+   "rating": null,
+   "head_ft": 35,
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Extra-power redfish taper with short front and head for big mullet and baitfish flies on bull reds.",
+   "note_de": "Kraftvolles Redfish-Profil mit kurzer Spitze und kurzem Kopf für große Meeräschen- und Köderfischmuster auf große Redfish.",
+   "url": "https://farbank.com/products/rio-premier-redfish-xp",
+   "sizes": {
+    "WF8F": {
+     "head_gr": 320,
+     "w30_gr": 280,
+     "head_ft": 35
+    },
+    "WF9F": {
+     "head_gr": 370,
+     "w30_gr": 330,
+     "head_ft": 35
+    },
+    "WF10F": {
+     "head_gr": 430,
+     "w30_gr": 380,
+     "head_ft": 35
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Premier Striper",
+   "series": "Premier",
+   "kind": "WF",
+   "density": "Floating, clear Intermediate, Int/Fast-sink head, Int/Extra-fast-sink head",
+   "weights": "8-10 wt (F, I); 250-450 gr sinking heads",
+   "rating": null,
+   "head_ft": "30-35",
+   "temp": null,
+   "uses": [
+    "salt-cold"
+   ],
+   "rod_action": null,
+   "note_en": "Striped bass series: floater, clear intermediate with glow running line, and 30 ft density-compensated sinking heads.",
+   "note_de": "Serie für Streifenbarsch: Schwimmschnur, klare Intermediate mit leuchtender Laufschnur und Sinkköpfe mit Dichtekompensation.",
+   "url": "https://farbank.com/products/rio-premier-striper",
+   "sizes": {
+    "8": {
+     "head_gr": 280,
+     "head_ft": 30
+    },
+    "9": {
+     "head_gr": 330,
+     "head_ft": 30
+    },
+    "10": {
+     "head_gr": 380,
+     "head_ft": 30
+    },
+    "250gr (7/8wt)": {
+     "head_gr": 275,
+     "w30_gr": 250,
+     "head_ft": 35
+    },
+    "300gr (8/9wt)": {
+     "head_gr": 325,
+     "w30_gr": 300,
+     "head_ft": 35
+    },
+    "350gr (9/10wt)": {
+     "head_gr": 375,
+     "w30_gr": 350,
+     "head_ft": 35
+    },
+    "400gr (10/11wt)": {
+     "head_gr": 430,
+     "w30_gr": 400,
+     "head_ft": 35
+    },
+    "450gr (11/12wt)": {
+     "head_gr": 480,
+     "w30_gr": 450,
+     "head_ft": 35
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Mainstream Striper",
+   "series": "Mainstream",
+   "kind": "WF",
+   "density": "Intermediate 1.5-2 ips (full clear)",
+   "weights": "WF6I-WF10I",
+   "rating": null,
+   "head_ft": 30,
+   "temp": "cold",
+   "uses": [
+    "salt-cold"
+   ],
+   "rod_action": null,
+   "note_en": "Entry-level fully clear intermediate (1.5-2 ips) for striped bass and cold saltwater, with quick-loading taper.",
+   "note_de": "Einsteiger-Intermediate, komplett klar (1,5–2 ips), für Streifenbarsch und kaltes Salzwasser, schnell ladendes Profil.",
+   "url": "https://farbank.com/products/rio-mainstream-striper",
+   "sizes": {
+    "WF6I": {
+     "head_gr": 210,
+     "head_ft": 30
+    },
+    "WF7I": {
+     "head_gr": 240,
+     "head_ft": 30
+    },
+    "WF8I": {
+     "head_gr": 280,
+     "head_ft": 30
+    },
+    "WF9I": {
+     "head_gr": 330,
+     "head_ft": 30
+    },
+    "WF10I": {
+     "head_gr": 380,
+     "head_ft": 30
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Premier Coastal Quickshooter XP",
+   "series": "Premier",
+   "kind": "WF",
+   "density": "Intermediate (clear head)",
+   "weights": "WF8I-WF10I",
+   "rating": null,
+   "head_ft": "32-33",
+   "temp": "cold",
+   "uses": [
+    "salt-cold"
+   ],
+   "rod_action": null,
+   "note_en": "Clear intermediate head with short powerful front for big flies along cool coasts; supple core resists tangling.",
+   "note_de": "Klarer Intermediate-Kopf mit kurzer, kräftiger Spitze für große Fliegen an kühlen Küsten; geschmeidiger Kern verheddert nicht.",
+   "url": "https://farbank.com/products/rio-premier-coastal-quickshooter-xp",
+   "sizes": {
+    "WF8I": {
+     "head_gr": 330,
+     "head_ft": 32
+    },
+    "WF9I": {
+     "head_gr": 375,
+     "head_ft": 33
+    },
+    "WF10I": {
+     "head_gr": 425,
+     "head_ft": 33
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Ambassador Series Coastal Crabber",
+   "series": "Ambassador Series",
+   "kind": "WF",
+   "density": "Int/5 ips/7 ips",
+   "weights": "8-10 wt",
+   "rating": null,
+   "head_ft": 32,
+   "temp": null,
+   "uses": [
+    "salt-cold"
+   ],
+   "rod_action": null,
+   "note_en": "Fast-sinking head to crawl crab flies along sandy beaches for striped bass; low-stretch core, harder durable coating.",
+   "note_de": "Schnell sinkender Kopf, um Krabbenmuster über Sandstrände zu ziehen, für Streifenbarsch; dehnungsarmer Kern, härtere, robuste Beschichtung.",
+   "url": "https://farbank.com/products/rio-ambassador-series-joe-webster",
+   "sizes": {
+    "8": {
+     "head_gr": 320,
+     "w30_gr": 300,
+     "head_ft": 32
+    },
+    "9": {
+     "head_gr": 370,
+     "w30_gr": 350,
+     "head_ft": 32
+    },
+    "10": {
+     "head_gr": 420,
+     "w30_gr": 400,
+     "head_ft": 32
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Ambassador Series Blitz Line",
+   "series": "Ambassador Series",
+   "kind": "WF",
+   "density": "Float/Hover/Intermediate",
+   "weights": "8-10 wt",
+   "rating": null,
+   "head_ft": 26,
+   "temp": null,
+   "uses": [
+    "salt-cold",
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Short 26 ft head for fast deliveries to blitzing fish like albies, with long handling section for second shots.",
+   "note_de": "Kurzer 7,9-m-Kopf für schnelle Würfe auf raubende Fische wie Falsche Bonitos, mit langer Handhabungszone für zweite Würfe.",
+   "url": "https://farbank.com/products/rio-ambassador-series-brian-sarah-fly-line",
+   "sizes": {
+    "8": {
+     "head_gr": 310,
+     "head_ft": 26
+    },
+    "9": {
+     "head_gr": 350,
+     "head_ft": 26
+    },
+    "10": {
+     "head_gr": 400,
+     "head_ft": 26
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Avid Saltwater",
+   "series": "Avid",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "7-10 wt",
+   "rating": "one size heavy",
+   "head_ft": "36-38",
+   "temp": "temperate",
+   "uses": [
+    "salt-cold",
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Budget all-round coastal saltwater floater, one size heavy, with temperate coating for redfish to stripers.",
+   "note_de": "Günstige Allround-Salzwasserschnur für die Küste, eine Klasse schwerer, mit Beschichtung für gemäßigtes Klima, von Redfish bis Streifenbarsch.",
+   "url": "https://farbank.com/products/rio-avid-saltwater-fly-line",
+   "sizes": {
+    "7": {
+     "head_gr": 240,
+     "w30_gr": 210,
+     "head_ft": 36
+    },
+    "8": {
+     "head_gr": 275,
+     "w30_gr": 240,
+     "head_ft": 37
+    },
+    "9": {
+     "head_gr": 330,
+     "w30_gr": 280,
+     "head_ft": 37
+    },
+    "10": {
+     "head_gr": 395,
+     "w30_gr": 320,
+     "head_ft": 38
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Mainstream Saltwater",
+   "series": "Mainstream",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "7-12 wt",
+   "rating": "slightly heavy",
+   "head_ft": "35-38",
+   "temp": null,
+   "uses": [
+    "salt-cold",
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Entry-level saltwater floater, slightly heavy with short front taper and hard coating for many species.",
+   "note_de": "Einsteiger-Salzwasserschwimmschnur, leicht überschwer mit kurzer Spitze und harter Beschichtung für viele Arten.",
+   "url": "https://farbank.com/products/rio-mainstream-saltwater",
+   "sizes": {
+    "7": {
+     "head_gr": 218,
+     "w30_gr": 197,
+     "head_ft": 35
+    },
+    "8": {
+     "head_gr": 244,
+     "w30_gr": 225,
+     "head_ft": 35
+    },
+    "9": {
+     "head_gr": 330,
+     "w30_gr": 260,
+     "head_ft": 35
+    },
+    "10": {
+     "head_gr": 354,
+     "w30_gr": 305,
+     "head_ft": 36
+    },
+    "11": {
+     "head_gr": 416,
+     "w30_gr": 355,
+     "head_ft": 37
+    },
+    "12": {
+     "head_gr": 532,
+     "w30_gr": 415,
+     "head_ft": 38
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Elite Skagit Max Launch",
+   "series": "Elite",
+   "kind": "Skagit head",
+   "density": "Floating",
+   "weights": "400-750 gr (6-11 wt)",
+   "rating": null,
+   "head_ft": "23-25",
+   "temp": null,
+   "uses": [
+    "skagit"
+   ],
+   "rod_action": null,
+   "note_en": "Smooth-casting Skagit head (23-25 ft) balanced for sink tips and big flies; low-stretch core.",
+   "note_de": "Sanft werfender Skagit-Kopf (7–7,6 m), abgestimmt auf Sinkspitzen und große Fliegen; dehnungsarmer Kern.",
+   "url": "https://farbank.com/products/rio-rio-elite-skagit-max-launch",
+   "sizes": {
+    "400gr (6wt)": {
+     "head_gr": 400,
+     "head_ft": 23
+    },
+    "425gr (6wt)": {
+     "head_gr": 425,
+     "head_ft": 23
+    },
+    "450gr (6/7wt)": {
+     "head_gr": 450,
+     "head_ft": 23
+    },
+    "475gr (7wt)": {
+     "head_gr": 475,
+     "head_ft": 23
+    },
+    "500gr (7wt)": {
+     "head_gr": 500,
+     "head_ft": 23
+    },
+    "525gr (7/8wt)": {
+     "head_gr": 525,
+     "head_ft": 23
+    },
+    "550gr (8wt)": {
+     "head_gr": 550,
+     "head_ft": 23
+    },
+    "575gr (8wt)": {
+     "head_gr": 575,
+     "head_ft": 24
+    },
+    "600gr (8/9wt)": {
+     "head_gr": 600,
+     "head_ft": 24
+    },
+    "625gr (9wt)": {
+     "head_gr": 625,
+     "head_ft": 24
+    },
+    "650gr (9wt)": {
+     "head_gr": 650,
+     "head_ft": 25
+    },
+    "675gr (9/10wt)": {
+     "head_gr": 675,
+     "head_ft": 25
+    },
+    "700gr (10wt)": {
+     "head_gr": 700,
+     "head_ft": 25
+    },
+    "725gr (10/11wt)": {
+     "head_gr": 725,
+     "head_ft": 25
+    },
+    "750gr (11wt)": {
+     "head_gr": 750,
+     "head_ft": 25
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Elite Skagit Max Power",
+   "series": "Elite",
+   "kind": "Skagit head",
+   "density": "Floating",
+   "weights": "350-650 gr (5-9 wt)",
+   "rating": null,
+   "head_ft": "19-20",
+   "temp": null,
+   "uses": [
+    "skagit"
+   ],
+   "rod_action": "shorter spey rods, little backcast room",
+   "note_en": "Short 19-20 ft Skagit head for the biggest flies and heaviest tips, ideal for short rods or tight backcast room.",
+   "note_de": "Kurzer Skagit-Kopf (5,8–6,1 m) für größte Fliegen und schwerste Spitzen, ideal für kurze Ruten oder wenig Platz hinten.",
+   "url": "https://farbank.com/products/rio-rio-elite-skagit-max-power",
+   "sizes": {
+    "350gr (5wt)": {
+     "head_gr": 350,
+     "head_ft": 19
+    },
+    "375gr (5/6wt)": {
+     "head_gr": 375,
+     "head_ft": 19
+    },
+    "400gr (6wt)": {
+     "head_gr": 400,
+     "head_ft": 20
+    },
+    "425gr (6wt)": {
+     "head_gr": 425,
+     "head_ft": 20
+    },
+    "450gr (6/7wt)": {
+     "head_gr": 450,
+     "head_ft": 20
+    },
+    "475gr (7wt)": {
+     "head_gr": 475,
+     "head_ft": 20
+    },
+    "500gr (7wt)": {
+     "head_gr": 500,
+     "head_ft": 20
+    },
+    "525gr (7/8wt)": {
+     "head_gr": 525,
+     "head_ft": 20
+    },
+    "550gr (8wt)": {
+     "head_gr": 550,
+     "head_ft": 20
+    },
+    "575gr (8wt)": {
+     "head_gr": 575,
+     "head_ft": 20
+    },
+    "600gr (8/9wt)": {
+     "head_gr": 600,
+     "head_ft": 20
+    },
+    "625gr (9wt)": {
+     "head_gr": 625,
+     "head_ft": 20
+    },
+    "650gr (9wt)": {
+     "head_gr": 650,
+     "head_ft": 20
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Elite Integrated Skagit Max Power",
+   "series": "Elite",
+   "kind": "Integrated spey",
+   "density": "Floating",
+   "weights": "5-7 wt (375-525 gr head)",
+   "rating": null,
+   "head_ft": "19-20",
+   "temp": null,
+   "uses": [
+    "skagit"
+   ],
+   "rod_action": "shorter spey rods",
+   "note_en": "Max Power Skagit taper with integrated running line for big flies and heavy tips on shorter spey rods.",
+   "note_de": "Skagit-Max-Power-Profil mit integrierter Laufschnur für große Fliegen und schwere Spitzen an kürzeren Zweihandruten.",
+   "url": "https://farbank.com/products/rio-elite-integrated-skagit-max-power",
+   "sizes": {
+    "5": {
+     "head_gr": 375,
+     "head_ft": 19
+    },
+    "6": {
+     "head_gr": 425,
+     "head_ft": 20
+    },
+    "6/7": {
+     "head_gr": 475,
+     "head_ft": 20
+    },
+    "7": {
+     "head_gr": 525,
+     "head_ft": 20
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Elite Skagit Mini Max Power Shooting Head",
+   "series": "Elite",
+   "kind": "Skagit head",
+   "density": "Floating",
+   "weights": "1/2-4 wt (200-325 gr)",
+   "rating": null,
+   "head_ft": "16-18",
+   "temp": null,
+   "uses": [
+    "skagit",
+    "trout-spey"
+   ],
+   "rod_action": "light two-handed and trout spey rods",
+   "note_en": "Short Skagit head for light two-handers and trout spey rods; casts streamers and MOW tips.",
+   "note_de": "Kurzer Skagit-Kopf für leichte Zweihand- und Trout-Spey-Ruten; wirft Streamer und MOW-Spitzen.",
+   "url": "https://farbank.com/products/rio-elite-skagit-mini-max-power-shooting-head",
+   "sizes": {
+    "1/2": {
+     "head_gr": 200,
+     "head_ft": 16
+    },
+    "2": {
+     "head_gr": 225,
+     "head_ft": 16
+    },
+    "2/3": {
+     "head_gr": 250,
+     "head_ft": 17
+    },
+    "3": {
+     "head_gr": 275,
+     "head_ft": 17
+    },
+    "3/4": {
+     "head_gr": 300,
+     "head_ft": 18
+    },
+    "4": {
+     "head_gr": 325,
+     "head_ft": 18
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Elite Integrated Skagit Mini Max Power",
+   "series": "Elite",
+   "kind": "Integrated spey",
+   "density": "Floating",
+   "weights": "2-4 wt (225-325 gr head)",
+   "rating": null,
+   "head_ft": "16-18",
+   "temp": null,
+   "uses": [
+    "trout-spey",
+    "skagit"
+   ],
+   "rod_action": "light two-handed and trout spey rods",
+   "note_en": "Integrated version of the Mini Max Power for trout spey rods, casting streamers and heavy sink tips.",
+   "note_de": "Integrierte Version der Mini Max Power für Trout-Spey-Ruten, wirft Streamer und schwere Sinkspitzen.",
+   "url": "https://farbank.com/products/rio-elite-integrated-skagit-mini-max-power",
+   "sizes": {
+    "2": {
+     "head_gr": 225,
+     "head_ft": 16
+    },
+    "3": {
+     "head_gr": 275,
+     "head_ft": 17
+    },
+    "4": {
+     "head_gr": 325,
+     "head_ft": 18
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Elite Skagit Pickpocket",
+   "series": "Elite",
+   "kind": "Skagit head",
+   "density": "Multi-density sinking F/I/S3 or S3/S5/S7",
+   "weights": "425-600 gr",
+   "rating": null,
+   "head_ft": 20,
+   "temp": null,
+   "uses": [
+    "skagit"
+   ],
+   "rod_action": null,
+   "note_en": "Sinking multi-density Skagit head (F/I/S3 or S3/S5/S7) for deep, slow swings in cold water.",
+   "note_de": "Sinkender Skagit-Kopf mit mehreren Dichten (F/I/S3 oder S3/S5/S7) für tiefes, langsames Schwingen in kaltem Wasser.",
+   "url": "https://farbank.com/products/rio-elite-skagit-pickpocket-fly-line",
+   "sizes": {
+    "425gr": {
+     "head_gr": 425,
+     "head_ft": 20
+    },
+    "450gr": {
+     "head_gr": 450,
+     "head_ft": 20
+    },
+    "475gr": {
+     "head_gr": 475,
+     "head_ft": 20
+    },
+    "500gr": {
+     "head_gr": 500,
+     "head_ft": 20
+    },
+    "525gr": {
+     "head_gr": 525,
+     "head_ft": 20
+    },
+    "550gr": {
+     "head_gr": 550,
+     "head_ft": 20
+    },
+    "575gr": {
+     "head_gr": 575,
+     "head_ft": 20
+    },
+    "600gr": {
+     "head_gr": 600,
+     "head_ft": 20
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Ambassador Series Skagit Timberline",
+   "series": "Ambassador Series",
+   "kind": "Skagit head",
+   "density": "Floating",
+   "weights": "7-8 wt (500-580 gr)",
+   "rating": null,
+   "head_ft": 18,
+   "temp": null,
+   "uses": [
+    "skagit"
+   ],
+   "rod_action": "short two-handed rods 11-13 ft",
+   "note_en": "Compact 18 ft rear-loaded Skagit head for heavy T-tips on short 11-13 ft two-handers in tight cover.",
+   "note_de": "Kompakter, hecklastiger 5,5-m-Skagit-Kopf für schwere T-Spitzen an kurzen 3,4–4-m-Zweihandruten bei wenig Platz.",
+   "url": "https://farbank.com/products/rio-ambassador-series-gray-struznik-fly-line",
+   "sizes": {
+    "7": {
+     "head_gr": 500,
+     "head_ft": 18
+    },
+    "7/8": {
+     "head_gr": 540,
+     "head_ft": 18
+    },
+    "8": {
+     "head_gr": 580,
+     "head_ft": 18
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Elite Scandi Launch",
+   "series": "Elite",
+   "kind": "Scandi head",
+   "density": "Floating",
+   "weights": "320-670 gr (5-11 wt)",
+   "rating": null,
+   "head_ft": "32-43",
+   "temp": null,
+   "uses": [
+    "scandi"
+   ],
+   "rod_action": null,
+   "note_en": "Floating Scandi head with weight in the rear for easy D-loops and delicate turnover of small flies.",
+   "note_de": "Schwimmender Scandi-Kopf mit Gewicht hinten für leichte D-Loops und feines Abrollen kleiner Fliegen.",
+   "url": "https://farbank.com/products/rio-elite-scandi-launch",
+   "sizes": {
+    "320gr (5wt)": {
+     "head_gr": 320,
+     "head_ft": 32
+    },
+    "350gr (6wt)": {
+     "head_gr": 350,
+     "head_ft": 32
+    },
+    "380gr (6wt)": {
+     "head_gr": 380,
+     "head_ft": 33
+    },
+    "410gr (6/7wt)": {
+     "head_gr": 410,
+     "head_ft": 34
+    },
+    "440gr (7wt)": {
+     "head_gr": 440,
+     "head_ft": 35
+    },
+    "470gr (7/8wt)": {
+     "head_gr": 470,
+     "head_ft": 35
+    },
+    "500gr (8wt)": {
+     "head_gr": 500,
+     "head_ft": 36
+    },
+    "520gr (8/9wt)": {
+     "head_gr": 520,
+     "head_ft": 37
+    },
+    "550gr (9wt)": {
+     "head_gr": 550,
+     "head_ft": 38
+    },
+    "580gr (9/10wt)": {
+     "head_gr": 580,
+     "head_ft": 39
+    },
+    "610gr (10wt)": {
+     "head_gr": 610,
+     "head_ft": 41
+    },
+    "640gr (10/11wt)": {
+     "head_gr": 640,
+     "head_ft": 42
+    },
+    "670gr (11wt)": {
+     "head_gr": 670,
+     "head_ft": 43
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Elite Scandi Body",
+   "series": "Elite",
+   "kind": "Scandi head",
+   "density": "Floating (body for MDC tips)",
+   "weights": "5-10+ wt (250-610 gr)",
+   "rating": null,
+   "head_ft": "20-31",
+   "temp": null,
+   "uses": [
+    "scandi",
+    "skagit"
+   ],
+   "rod_action": null,
+   "note_en": "Floating spey body (20-31 ft) mixing Skagit power and Scandi finesse; add MDC tips for different depths.",
+   "note_de": "Schwimmender Spey-Körper (6–9,4 m) zwischen Skagit-Kraft und Scandi-Feinheit; mit MDC-Spitzen für verschiedene Tiefen.",
+   "url": "https://farbank.com/products/rio-elite-scandi-body-fly-line",
+   "sizes": {
+    "5": {
+     "head_gr": 250,
+     "head_ft": 20
+    },
+    "6": {
+     "head_gr": 300,
+     "head_ft": 20
+    },
+    "6/7": {
+     "head_gr": 325,
+     "head_ft": 21
+    },
+    "7": {
+     "head_gr": 350,
+     "head_ft": 22
+    },
+    "7/8": {
+     "head_gr": 375,
+     "head_ft": 22
+    },
+    "8": {
+     "head_gr": 400,
+     "head_ft": 22
+    },
+    "8/9": {
+     "head_gr": 435,
+     "head_ft": 23.5
+    },
+    "9": {
+     "head_gr": 470,
+     "head_ft": 25
+    },
+    "10": {
+     "head_gr": 540,
+     "head_ft": 28
+    },
+    "10+": {
+     "head_gr": 610,
+     "head_ft": 31
+    },
+    "9/10": {
+     "head_gr": 500,
+     "head_ft": 26.5
+    }
+   },
+   "weight_basis": "head",
+   "sizes_note": "Chart has no 'Head Length' column; head_ft is the body's 'Total Length'."
+  },
+  {
+   "name": "RIO Elite GameChanger Body",
+   "series": "Elite",
+   "kind": "Scandi head",
+   "density": "Multi-density sinking: F/H/I, F/I/S3, F/S3/S5, I/S2/S3, S3/S5/S7",
+   "weights": "400-725 gr",
+   "rating": null,
+   "head_ft": "23-25",
+   "temp": null,
+   "uses": [
+    "scandi",
+    "skagit"
+   ],
+   "rod_action": null,
+   "note_en": "Sinking multi-density spey body for Scandi or Skagit casting; five density options to control swing depth.",
+   "note_de": "Sinkender Spey-Körper mit mehreren Dichten für Scandi- oder Skagit-Wurf; fünf Dichteoptionen zur Steuerung der Schwungtiefe.",
+   "url": "https://farbank.com/products/rio-elite-gamechanger-body-fly-line",
+   "sizes": {
+    "400gr": {
+     "head_gr": 400,
+     "head_ft": 23
+    },
+    "450gr": {
+     "head_gr": 450,
+     "head_ft": 23
+    },
+    "500gr": {
+     "head_gr": 500,
+     "head_ft": 23
+    },
+    "550gr": {
+     "head_gr": 550,
+     "head_ft": 23
+    },
+    "600gr": {
+     "head_gr": 600,
+     "head_ft": 24
+    },
+    "650gr": {
+     "head_gr": 650,
+     "head_ft": 25
+    },
+    "725gr": {
+     "head_gr": 725,
+     "head_ft": 25
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Elite Scandi MDC-Kit Short",
+   "series": "Elite",
+   "kind": "Scandi head",
+   "density": "Floating body + 12 ft MDC tips (F, H/I, I/S3, S3/S5)",
+   "weights": "5-9 wt",
+   "rating": null,
+   "head_ft": "32-37",
+   "temp": null,
+   "uses": [
+    "scandi"
+   ],
+   "rod_action": null,
+   "note_en": "Complete spey kit: Scandi body, four 12 ft MDC tips and matched SlickShooter running line.",
+   "note_de": "Komplettes Spey-Set: Scandi-Körper, vier 3,7-m-MDC-Spitzen und passende SlickShooter-Laufschnur.",
+   "url": "https://farbank.com/products/rio-elite-scandi-mdc-kit-short-fly-line",
+   "sizes": {
+    "5": {
+     "head_gr": 325,
+     "head_ft": 32
+    },
+    "6": {
+     "head_gr": 375,
+     "head_ft": 32
+    },
+    "7": {
+     "head_gr": 440,
+     "head_ft": 34
+    },
+    "8": {
+     "head_gr": 490,
+     "head_ft": 34
+    },
+    "9": {
+     "head_gr": 570,
+     "head_ft": 37
+    }
+   },
+   "weight_basis": "head",
+   "sizes_note": "Chart gives system weight and 'Total Length' (body plus tip); head_ft is that system length."
+  },
+  {
+   "name": "RIO Elite Scandi MDC-Kit Long",
+   "series": "Elite",
+   "kind": "Scandi head",
+   "density": "Floating body + 18 ft MDC tips (F, F/H/I, H/I/S3, I/S3/S5)",
+   "weights": "7-10+ wt",
+   "rating": null,
+   "head_ft": "40-49",
+   "temp": null,
+   "uses": [
+    "scandi"
+   ],
+   "rod_action": null,
+   "note_en": "Longer spey kit to match longer rods: Scandi body, four 18 ft MDC tips and matched SlickShooter running line.",
+   "note_de": "Längeres Spey-Set passend für längere Ruten: Scandi-Körper, vier 5,5-m-MDC-Spitzen und passende SlickShooter-Laufschnur.",
+   "url": "https://farbank.com/products/rio-elite-scandi-mdc-kit-long-fly-line",
+   "sizes": {
+    "7": {
+     "head_gr": 480,
+     "head_ft": 40
+    },
+    "8": {
+     "head_gr": 530,
+     "head_ft": 40
+    },
+    "9": {
+     "head_gr": 620,
+     "head_ft": 43
+    },
+    "10": {
+     "head_gr": 690,
+     "head_ft": 46
+    },
+    "10+": {
+     "head_gr": 760,
+     "head_ft": 49
+    }
+   },
+   "weight_basis": "head",
+   "sizes_note": "Chart gives system weight and 'Total Length' (body plus tip); head_ft is that system length."
+  },
+  {
+   "name": "RIO Elite Greased Line 40+",
+   "series": "Elite",
+   "kind": "Shooting head",
+   "density": "Floating",
+   "weights": "6/7-10+ wt (470-700 gr)",
+   "rating": null,
+   "head_ft": "43-47",
+   "temp": null,
+   "uses": [
+    "scandi"
+   ],
+   "rod_action": "spey rods 12.5 ft and longer",
+   "note_en": "Floating 43-47 ft spey head for classic wet-fly and skater swings on rods from 12.5 ft.",
+   "note_de": "Schwimmender Spey-Kopf (13–14,3 m) für klassisches Nassfliegen- und Skater-Schwingen an Ruten ab 3,8 m.",
+   "url": "https://farbank.com/products/rio-elite-grease-line-40-plus",
+   "sizes": {
+    "6/7": {
+     "head_gr": 470,
+     "head_ft": 43
+    },
+    "7/8": {
+     "head_gr": 520,
+     "head_ft": 44
+    },
+    "8/9": {
+     "head_gr": 580,
+     "head_ft": 45
+    },
+    "9/10": {
+     "head_gr": 640,
+     "head_ft": 46
+    },
+    "10+": {
+     "head_gr": 700,
+     "head_ft": 47
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Elite Anadromous Advantage",
+   "series": "Elite",
+   "kind": "Integrated spey",
+   "density": "Floating (12 ft MDC float tip included; other MDC tips fit)",
+   "weights": "6/7-10+ wt (500-720 gr)",
+   "rating": null,
+   "head_ft": "42-46",
+   "temp": null,
+   "uses": [
+    "scandi"
+   ],
+   "rod_action": "spey rods 12.5 ft and longer",
+   "note_en": "Integrated spey line with 40+ ft head and interchangeable 12 ft MDC tips for medium to big rivers.",
+   "note_de": "Integrierte Speyschnur mit über 12 m Kopf und wechselbaren 3,7-m-MDC-Spitzen für mittlere bis große Flüsse.",
+   "url": "https://farbank.com/products/rio-elite-anadromous-advantage",
+   "sizes": {
+    "6/7": {
+     "head_gr": 500,
+     "head_ft": 42
+    },
+    "7/8": {
+     "head_gr": 550,
+     "head_ft": 43
+    },
+    "8/9": {
+     "head_gr": 600,
+     "head_ft": 44
+    },
+    "9/10": {
+     "head_gr": 660,
+     "head_ft": 45
+    },
+    "10+": {
+     "head_gr": 720,
+     "head_ft": 46
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO InTouch Short Head Spey",
+   "series": null,
+   "kind": "Integrated spey",
+   "density": "Floating (removable 15 ft float tip)",
+   "weights": "470-730 gr (6/7-10/11 wt)",
+   "rating": null,
+   "head_ft": "42-50",
+   "temp": null,
+   "uses": [
+    "scandi"
+   ],
+   "rod_action": "shorter spey rods",
+   "note_en": "Easy traditional spey line with 42-50 ft head, integrated running line and swappable 15 ft tip.",
+   "note_de": "Einfache traditionelle Speyschnur mit 12,8–15,2 m Kopf, integrierter Laufschnur und wechselbarer 4,6-m-Spitze.",
+   "url": "https://farbank.com/products/rio-intouch-short-head-spey",
+   "sizes": {
+    "470gr (6/7wt)": {
+     "head_gr": 470,
+     "head_ft": 42
+    },
+    "520gr (7/8wt)": {
+     "head_gr": 520,
+     "head_ft": 44
+    },
+    "580gr (8/9wt)": {
+     "head_gr": 580,
+     "head_ft": 46
+    },
+    "650gr (9/10wt)": {
+     "head_gr": 650,
+     "head_ft": 48
+    },
+    "730gr (10/11wt)": {
+     "head_gr": 730,
+     "head_ft": 50
+    }
+   },
+   "weight_basis": "head",
+   "sizes_note": "Weights and head lengths taken from the head specifications in the page text (chart has none)."
+  },
+  {
+   "name": "RIO InTouch Mid Head Spey",
+   "series": null,
+   "kind": "Integrated spey",
+   "density": "Floating",
+   "weights": "540-785 gr (6/7-10/11 wt)",
+   "rating": null,
+   "head_ft": "52-60",
+   "temp": null,
+   "uses": [
+    "scandi"
+   ],
+   "rod_action": "spey rods 13-14 ft",
+   "note_en": "Mid-belly traditional spey line (52-60 ft head) for 13-14 ft rods on mid-sized rivers.",
+   "note_de": "Traditionelle Speyschnur mit mittellangem Bauch (15,8–18,3 m Kopf) für 4–4,3-m-Ruten an mittelgroßen Flüssen.",
+   "url": "https://farbank.com/products/rio-intouch-mid-head-spey",
+   "sizes": {
+    "540gr (6/7wt)": {
+     "head_gr": 540,
+     "head_ft": 52
+    },
+    "590gr (7/8wt)": {
+     "head_gr": 590,
+     "head_ft": 54
+    },
+    "650gr (8/9wt)": {
+     "head_gr": 650,
+     "head_ft": 56
+    },
+    "710gr (9/10wt)": {
+     "head_gr": 710,
+     "head_ft": 58
+    },
+    "785gr (10/11wt)": {
+     "head_gr": 785,
+     "head_ft": 60
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO InTouch Long Head Spey",
+   "series": null,
+   "kind": "Integrated spey",
+   "density": "Floating",
+   "weights": "620-840 gr (7/8-10/11 wt)",
+   "rating": null,
+   "head_ft": "64-70",
+   "temp": null,
+   "uses": [
+    "scandi"
+   ],
+   "rod_action": "spey rods 14 ft and longer",
+   "note_en": "Long-belly traditional spey line (64-70 ft head) for big rivers and rods of 14 ft and longer.",
+   "note_de": "Traditionelle Long-Belly-Speyschnur (19,5–21,3 m Kopf) für große Flüsse und Ruten ab 4,3 m.",
+   "url": "https://farbank.com/products/rio-intouch-long-head-spey",
+   "sizes": {
+    "620gr (7/8wt)": {
+     "head_gr": 620,
+     "head_ft": 64
+    },
+    "690gr (8/9wt)": {
+     "head_gr": 690,
+     "head_ft": 66
+    },
+    "765gr (9/10wt)": {
+     "head_gr": 765,
+     "head_ft": 68
+    },
+    "840gr (10/11wt)": {
+     "head_gr": 840,
+     "head_ft": 70
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Elite Integrated Trout Spey",
+   "series": "Elite",
+   "kind": "Integrated spey",
+   "density": "Floating",
+   "weights": "2-5 wt (230-350 gr head)",
+   "rating": null,
+   "head_ft": 23,
+   "temp": null,
+   "uses": [
+    "trout-spey",
+    "single-hand-spey"
+   ],
+   "rod_action": "trout spey rods and single-hand rods",
+   "note_en": "Short-head integrated line for trout spey rods (also single-handers) with soft hackles and small streamers.",
+   "note_de": "Integrierte Schnur mit kurzem Kopf für Trout-Spey-Ruten (auch Einhandruten) mit Soft Hackles und kleinen Streamern.",
+   "url": "https://farbank.com/products/rio-elite-integrated-trout-spey",
+   "sizes": {
+    "2": {
+     "head_gr": 230,
+     "head_ft": 23
+    },
+    "3": {
+     "head_gr": 265,
+     "head_ft": 23
+    },
+    "4": {
+     "head_gr": 305,
+     "head_ft": 23
+    },
+    "5": {
+     "head_gr": 350,
+     "head_ft": 23
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Elite Trout Spey Shooting Head",
+   "series": "Elite",
+   "kind": "Shooting head",
+   "density": "Floating",
+   "weights": "1-5 wt (190-350 gr)",
+   "rating": null,
+   "head_ft": 23,
+   "temp": null,
+   "uses": [
+    "trout-spey",
+    "single-hand-spey"
+   ],
+   "rod_action": "trout spey rods and single-hand rods",
+   "note_en": "23 ft trout spey shooting head for light two-handers or single-handers; add leaders, tips or VersiLeaders.",
+   "note_de": "7-m-Trout-Spey-Schusskopf für leichte Zweihand- oder Einhandruten; mit Vorfach, Spitzen oder VersiLeadern kombinierbar.",
+   "url": "https://farbank.com/products/rio-elite-trout-spey-shooting-head",
+   "sizes": {
+    "1": {
+     "head_gr": 190,
+     "head_ft": 23
+    },
+    "2": {
+     "head_gr": 230,
+     "head_ft": 23
+    },
+    "3": {
+     "head_gr": 265,
+     "head_ft": 23
+    },
+    "4": {
+     "head_gr": 305,
+     "head_ft": 23
+    },
+    "5": {
+     "head_gr": 350,
+     "head_ft": 23
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "RIO Elite Switch Chucker",
+   "series": "Elite",
+   "kind": "Switch",
+   "density": "Floating",
+   "weights": "4-9 wt (325-570 gr head)",
+   "rating": null,
+   "head_ft": 25,
+   "temp": null,
+   "uses": [
+    "switch",
+    "indicator",
+    "streamer"
+   ],
+   "rod_action": "switch rods",
+   "note_en": "Short-head integrated switch line for overhead or spey casts with big flies, sink tips and indicator rigs.",
+   "note_de": "Integrierte Switchschnur mit kurzem Kopf für Überkopf- oder Speywürfe mit großen Fliegen, Sinkspitzen und Bissanzeigern.",
+   "url": "https://farbank.com/products/rio-elite-switch-chucker",
+   "sizes": {
+    "4": {
+     "head_gr": 325,
+     "head_ft": 25
+    },
+    "5": {
+     "head_gr": 370,
+     "head_ft": 25
+    },
+    "6": {
+     "head_gr": 420,
+     "head_ft": 25
+    },
+    "7": {
+     "head_gr": 465,
+     "head_ft": 25
+    },
+    "8": {
+     "head_gr": 520,
+     "head_ft": 25
+    },
+    "9": {
+     "head_gr": 570,
+     "head_ft": 25
+    }
+   },
+   "weight_basis": "head"
+  }
+ ],
+ "accessories": [
+  {
+   "name": "RIO SlickShooter",
+   "kind": "Running line",
+   "note": "Thin, oval hard-nylon shooting line for Skagit/Scandi heads; 25-50 lb, matched by head grain weight; cheapest option.",
+   "url": "https://farbank.com/products/rio-slickshooter"
+  },
+  {
+   "name": "RIO GripShooter",
+   "kind": "Running line",
+   "note": "SlickShooter nylon with a thick coated handling section for grip in the cold and a welded front loop; 25-50 lb.",
+   "url": "https://farbank.com/products/rio-gripshooter"
+  },
+  {
+   "name": "RIO Premier Powerflex Ultra Shooting Line",
+   "kind": "Running line",
+   "note": "Tough coated, high-floating shooting line for Skagit or Scandi heads; .025-.045 in, large welded loops, 100 ft.",
+   "url": "https://farbank.com/products/rio-powerflex-ultra-shooting-line"
+  },
+  {
+   "name": "RIO Elite Metered Shooting Line",
+   "kind": "Running line",
+   "note": "Low-stretch coated shooting line with color change every 10 ft to judge distance; .026-.042 in, 100 ft.",
+   "url": "https://farbank.com/products/rio-rio-elite-metered-shooting"
+  },
+  {
+   "name": "RIO Skagit MOW Tips",
+   "kind": "Sink tip",
+   "note": "10-15 ft float/sink tips for Skagit heads in Light T-8, Medium T-11, Heavy T-14, Extra Heavy T-17; chosen by head grain weight.",
+   "url": "https://farbank.com/products/rio-skagit-mow-tips"
+  },
+  {
+   "name": "RIO Skagit iMOW Tips",
+   "kind": "Sink tip",
+   "note": "MOW-style tips with intermediate instead of floating rear section (T-8, T-11, T-14) for a smoother depth transition.",
+   "url": "https://farbank.com/products/rio-skagit-imow-tips"
+  },
+  {
+   "name": "RIO InTouch 3D MOW Tips",
+   "kind": "Sink tip",
+   "note": "10 ft multi-density tips (Int/S3/S4 or S3/S4/S5) for Skagit lines, especially multi-density bodies.",
+   "url": "https://farbank.com/products/rio-intouch-3d-mow-tips"
+  },
+  {
+   "name": "RIO InTouch Long MOW Tips",
+   "kind": "Sink tip",
+   "note": "15 ft MOW tips (T-11, T-14, T-17) for spey rods of 13 ft and up, for casters who blow anchors with short tips.",
+   "url": "https://farbank.com/products/rio-intouch-long-mow-tips"
+  },
+  {
+   "name": "RIO InTouch Level T",
+   "kind": "Sink tip (T-material)",
+   "note": "Level tungsten sink-tip material T-8 to T-20 (grains per foot), 30 ft looped packs or 500 ft spools.",
+   "url": "https://farbank.com/products/rio-intouch-level-t"
+  },
+  {
+   "name": "RIO 10ft InTouch Replacement Tips",
+   "kind": "Sink tip",
+   "note": "10 ft tapered tips (float, int, sink 3, sink 6) for VersiTip and Skagit lines, 5-9 wt, 55-95 gr.",
+   "url": "https://farbank.com/products/rio-10ft-intouch-replacement-tips",
+   "sizes": {
+    "55gr (5wt)": {
+     "head_gr": 55
+    },
+    "65gr (6wt)": {
+     "head_gr": 65
+    },
+    "75gr (7wt)": {
+     "head_gr": 75
+    },
+    "85gr (8wt)": {
+     "head_gr": 85
+    },
+    "95gr (9wt)": {
+     "head_gr": 95
+    }
+   },
+   "weight_basis": "tip"
+  },
+  {
+   "name": "RIO 15ft InTouch Replacement Tips",
+   "kind": "Sink tip",
+   "note": "15 ft tapered tips (float to sink 8) for VersiTip, Skagit and InTouch Short Head lines, 6-10 wt, 84-150 gr.",
+   "url": "https://farbank.com/products/rio-15ft-intouch-replacement-tips",
+   "sizes": {
+    "150gr (10wt)": {
+     "head_gr": 150
+    },
+    "84gr (6wt)": {
+     "head_gr": 84
+    },
+    "95gr (7wt)": {
+     "head_gr": 95
+    },
+    "109gr (8wt)": {
+     "head_gr": 109
+    },
+    "129gr (9wt)": {
+     "head_gr": 129
+    }
+   },
+   "weight_basis": "tip"
+  },
+  {
+   "name": "RIO MDC Tip 12ft",
+   "kind": "Sink tip",
+   "note": "12 ft multi-density tips (F, H/I, I/S3, S3/S5, S5/S7) for Scandi bodies in #5/6, #7/8 and #9+ sizes.",
+   "url": "https://farbank.com/products/rio-mdc-tip-12ft-fly-line",
+   "sizes": {
+    "5/6": {
+     "head_gr": 75
+    },
+    "7/8": {
+     "head_gr": 90
+    },
+    "9+": {
+     "head_gr": 100
+    }
+   },
+   "weight_basis": "tip"
+  },
+  {
+   "name": "RIO MDC Tip 18ft",
+   "kind": "Sink tip",
+   "note": "18 ft multi-density tips (F to S3/S5/S7) for Scandi bodies #7/8 and #9+ on longer rods.",
+   "url": "https://farbank.com/products/rio-mdc-tip-18ft-fly-line",
+   "sizes": {
+    "7/8": {
+     "head_gr": 130
+    },
+    "9+": {
+     "head_gr": 150
+    }
+   },
+   "weight_basis": "tip"
+  },
+  {
+   "name": "RIO Classic Sink Tip 15ft",
+   "kind": "Sink tip",
+   "note": "15 ft single-density tips (F, I, S3, S5, S7) for Scandi bodies in #5/6, #7/8 and #9+ sizes.",
+   "url": "https://farbank.com/products/rio-classic-sink-tip-15ft-fly-line",
+   "sizes": {
+    "5/6": {
+     "head_gr": 95
+    },
+    "7/8": {
+     "head_gr": 110
+    },
+    "9+": {
+     "head_gr": 125
+    }
+   },
+   "weight_basis": "tip"
+  },
+  {
+   "name": "RIO Trout VersiLeader",
+   "kind": "VersiLeader",
+   "note": "Sinking/floating leader to loop onto trout floaters and Scandi heads #4 and lighter; float, int, S4, S6.",
+   "url": "https://farbank.com/products/rio-trout-versileader"
+  },
+  {
+   "name": "RIO Medium VersiLeader",
+   "kind": "VersiLeader",
+   "note": "For traditional spey lines, Scandi heads up to #7 and single-hand lines 8 wt+; 6 or 10 ft, float to S6.",
+   "url": "https://farbank.com/products/rio-medium-versileader"
+  },
+  {
+   "name": "RIO Heavy VersiLeader",
+   "kind": "VersiLeader",
+   "note": "For traditional spey lines and Scandi heads #8 and up; 6 or 10 ft, float, int, S4, S6.",
+   "url": "https://farbank.com/products/rio-heavy-versileader"
+  },
+  {
+   "name": "RIO Fly Line Kit - Stream/Creek",
+   "kind": "Line kit",
+   "note": "Mainstream floating line (3-4 wt) with backing, leader and rigging guide for beginners.",
+   "url": "https://farbank.com/products/rio-mainstream-fly-line-kit"
+  },
+  {
+   "name": "RIO Fly Line Kit - River/Lake",
+   "kind": "Line kit",
+   "note": "Mainstream floating line (5-7 wt) with backing, leader and rigging guide for beginners.",
+   "url": "https://farbank.com/products/rio-fly-line-kit-river-lake"
+  },
+  {
+   "name": "RIO Fly Line Kit - Bass/Redfish",
+   "kind": "Line kit",
+   "note": "Mainstream 8 wt floating line with backing, leader and rigging guide for bass and redfish.",
+   "url": "https://farbank.com/products/rio-fly-line-kit-bass-redfish"
+  }
+ ],
+ "notes": "SOURCE: rioproducts.com/fly-lines/ now 301-redirects to farbank.com (Far Bank, RIO's parent company, official RIO store). All facts come from the farbank.com RIO product pages (collection 'rio-fly-lines', 107 products = 101 fly lines + 6 kits), read 2026-12-23 from the public product data and each product page's overview text and 'All Models' spec table. No retailer pages were needed. COVERAGE: every product in that collection is used: 100 entries in 'lines' (incl. Scandi MDC Kit Short/Long and MDC VersiTip, which RIO types as kits) plus the 4 running lines and 3 RIO Fly Line Kits (Mainstream line + backing + leader) in 'accessories'. Sink tips and VersiLeaders come from RIO's 'Spey Tips' and 'Leaders & Tippet' collections. RIO sells no Polyleaders (that is another brand; RIO's equivalent is the VersiLeader). Level T Welding Tubing (a tool) was left out. SIZES: head_gr = RIO's 'Total Head Weight' (whole head); w30_gr = RIO's '30ft Head Weight' (the AFFTA measuring basis) where also listed, so you can compare with the AFFTA table yourself. weight_basis 'first 30 ft' (or 'basis' on a single entry) means only the 30 ft weight is published. For Skagit/Scandi/InTouch heads whose chart has no weight column, the grain number in RIO's size name (e.g. '620gr (7/8wt)') is the head weight; InTouch Short Head lengths come from the page text. Euro nymph lines publish no weights (sizes null); Avid Trout Grand publishes head lengths only. CHART ODDITIES (kept as read, see sizes_note): Avid Trout Gold WF3-6 values look like 30 ft weights placed under total head weight; Mainstream Trout Sink 6 wt intermediate total (178 gr) is below its 30 ft weight (228 gr) and its medium/fast sink rows give only 30 ft weights; OutBound Custom 10-12 wt grams typo; Technical Trout DT and LightLine DT 'head' = whole double taper; Scandi Body and MDC kits have no head length column, so head_ft = their 'Total Length' (system length for kits). RATING: filled only where RIO says it (standard weight, half/one size heavy, about two sizes heavy for Elite Indicator by 30 ft weight, two sizes heavy for OutBound Short Shooting Head, true to standard for LightLine, 'slightly heavy' for Mainstream, 'heavier than standard' without a number for Tropical OutBound Short and Tarpon Quickshooter). TEMP (my mapping of RIO's wording, check if strict): cold = Glacial Gold (40 F and below), Mainstream Striper ('cold water saltwater'), Coastal Quickshooter XP ('cooler conditions'); temperate = Avid Saltwater (stated 'temperate' coating), Elite Smallmouth (coating for summer heat and cool spring/fall); tropical = lines described for hot/tropical conditions or with heat-resistant/hard cores, incl. Dog Days Gold (trout line for hot weather), Mainstream Bass ('warm water coating'), Avid Bass, Warmwater Predator and Premier Redfish/XP (warm climates). Trout lines that only mention a 'coldwater' core or coating (Creek, Technical Trout, Midge Tips) were left null, because RIO's Glacial Gold page says ordinary trout coatings work best between 40 and 70 F. USES: the tag list has no 'traditional spey' tag. InTouch Short/Mid/Long Head, Greased Line 40+ and Anadromous Advantage are tagged 'scandi' as the closest match (RIO lists Anadromous Advantage under Scandi and the others under Traditional Spey). The 'carp' tag is unused: RIO's current range has no carp-specific line. Salmon/steelhead single-hand swing lines carry 'single-hand-spey' + 'streamer'. OTHER: Midge Tip pages say the clear tip is 3 ft or 6 ft but not which version has which, so tip lengths are left out. The Elite Sub-Surface Hover page reuses CamoLux text; its sink rate is taken from the chart (1.0 ips; the overview says under 1 ips). Products mentioned on current pages but no longer listed (probably discontinued): the long-head RIO Switch Line (Switch Chucker page), the Skagit iFlight head (iMOW tips page) and the Skagit Max GameChanger (3D MOW tips page). No page failed to load."
+}
