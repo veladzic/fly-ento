@@ -29,7 +29,7 @@
     "insekten/emerger": [["atlas", T("Muster im Atlas", "Patterns in the atlas")]],
     "haken/anatomy": [["builder", T("Hakentypen im Baukasten", "Hook types in the fly builder")]],
     "haken/sizes": [["tip", T("Vorfach & Haken", "Leader & hook")]],
-    "technik/thread": [["rec", T("Binderezepte", "Tying recipes")]],
+    "technik/thread": [["starter", T("Binderezepte in der Starter-Box", "Tying recipes in the starter box")]],
     "anatomie/types": [["builder", T("Fliege im Baukasten bauen", "Build a fly in the fly builder")]],
     "fischen/vorfach": [["knot", T("Knoten-Anleitungen", "Knot instructions")]],
     "fischen/praesentation": [["cond", T("Bedingungen & Tipps", "Conditions & tips")]],
@@ -72,7 +72,7 @@
     <div class="wk">${res.map(n => `<article class="wk-art"><h3>${esc(n.t)}</h3>${body(n)}</article>`).join("")}
     <article class="wk-art" id="srcIndex"><h3>${T("Quellen", "Sources")}</h3><p class="src-intro">${T("Alle Nachweise der Seiten, nach Seite geordnet. Beispielvideos stehen weiter auf den Seiten selbst. Bücher und allgemeine Grundlagen ohne Link.", "All references of the pages, sorted by page. Example videos stay on the pages themselves. Books and general background without a link.")}</p><div id="srcPages"></div></article>
     <article class="wk-art" id="credits"><h3>${T("Bildnachweis", "Image credits")}</h3><section><dl class="wk-dl">
-      <div><dt>${T("Fotos", "Photos")}</dt><dd>${T("Wikimedia Commons, GBIF / iNaturalist, Umpqua, Fulling Mill (mit Genehmigung)", "Wikimedia Commons, GBIF / iNaturalist, Umpqua, Fulling Mill (used with permission)")}</dd></div>
+      <div><dt>${T("Fotos", "Photos")}</dt><dd>${T("Wikimedia Commons, GBIF / iNaturalist, Umpqua, Fulling Mill", "Wikimedia Commons, GBIF / iNaturalist, Umpqua, Fulling Mill")}</dd></div>
       <div><dt>${T("Karte", "Map")}</dt><dd>Natural Earth</dd></div>
       <div><dt>${T("Am Bild", "On the photo")}</dt><dd>${T("Bei den Arten, den Bindematerialien und der Ausrüstung steht der Nachweis direkt am Foto.", "For species, tying materials and gear the credit is shown right on the photo.")}</dd></div></dl></section></article></div>`;
   /* Quellen-Verzeichnis: was die Seiten mit addSrc gemeldet haben, je Seite zugeklappt */

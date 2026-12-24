@@ -19,13 +19,13 @@ const PATTERNS = [
   ["Klinkhamer", "Emerger", T("Emerger, Zuckmücke und Köcherfliege im Oberflächenfilm", "Emerger, midge and caddisfly in the surface film"), "#10–18", T("Schlupf, ruhige Strecken", "hatch, calm stretches"), ["baetidae", "midge_pupa", "limnephilidae"], "klinkhamer", "klinkhammer"],
   ["Barr’s Emerger", "Emerger", T("Baetis/BWO-Emerger", "Baetis/BWO emerger"), "#16–20", T("kühle, bedeckte Tage, Herbst und Frühjahr", "cool, overcast days, fall and spring"), ["baetidae"], ""],
   ["RS2", "Emerger", T("Winzige Baetis- und Zuckmücken-Emerger", "Tiny Baetis and midge emergers"), "#20–24", T("selektive Fische, klares Wasser", "selective fish, clear water"), ["baetidae", "midge_pupa"], "", "rs2"],
-  ["Sparkle Pupa", T("Puppe", "Pupa"), T("Aufsteigende Köcherfliegenpuppe mit Luftblase", "Rising caddis pupa with air bubble"), "#12–16", T("Köcherfliegenschlupf, Swing", "caddis hatch, swing"), ["limnephilidae", "hydropsychidae"], "sparkle-pupa"],
+  ["Sparkle Pupa", T("Puppe", "Pupa"), T("Aufsteigende Köcherfliegenpuppe mit Luftblase", "Rising caddis pupa with air bubble"), "#12–16", T("Köcherfliegenschlupf, Swing", "caddis hatch, swing"), ["limnephilidae", "hydropsychidae"], "sparkle-emerger"],
   ["Griffith’s Gnat", T("Trockenfliege", "Dry fly"), T("Zuckmücken im Cluster; sichtbar und dennoch klein", "Clustered midges; visible yet small"), "#18–22", T("ruhige Pools, kalte Tage", "calm pools, cold days"), ["midge_adult"], "griffiths-gnat"],
   ["Adams", T("Trockenfliege", "Dry fly"), T("Allgemeine graue Eintagsfliege", "General gray mayfly"), "#12–18", T("ganzjährig, wenn nichts Genaueres bekannt", "year-round, when nothing more specific is known"), ["baetidae", "ephemerellidae"], "adams", "adams_std"],
   ["Parachute Adams", T("Trockenfliege", "Dry fly"), T("Wie Adams, liegt tiefer im Film, gut sichtbar", "Like the Adams, sits lower in the film, easy to see"), "#12–20", T("ruhige bis mittlere Strömung", "slow to moderate current"), ["baetidae", "ephemerellidae"], "", "adams"],
   ["BWO Comparadun", T("Trockenfliege", "Dry fly"), T("Baetis-Dun, ohne Hackle, im Film", "Baetis dun, no hackle, in the film"), "#16–20", T("Herbst und Frühjahr, kühle Tage", "fall and spring, cool days"), ["baetidae"], "", "comparadun"],
-  ["CDC Spent Spinner", "Spinner", T("Spinner mit flachen Flügeln im Film", "Spinner with flat wings in the film"), "#12–18", T("Abend, Spinnerfall", "evening, spinner fall"), ["baetidae", "ephemerellidae", "heptageniidae"], "cdc-spinner"],
-  ["Rusty Spinner", "Spinner", T("Rostfarbener Spinner vieler Eintagsfliegen", "Rust-colored spinner of many mayflies"), "#14–18", T("Abend, Spinnerfall", "evening, spinner fall"), ["baetidae", "heptageniidae"], "", "rustyspinner"],
+  ["CDC Spent Spinner", "Spinner", T("Spinner mit flachen Flügeln im Film", "Spinner with flat wings in the film"), "#12–18", T("Abend, Spinnerfall", "evening, spinner fall"), ["baetidae", "ephemerellidae", "heptageniidae"], ""],
+  ["Rusty Spinner", "Spinner", T("Rostfarbener Spinner vieler Eintagsfliegen", "Rust-colored spinner of many mayflies"), "#14–18", T("Abend, Spinnerfall", "evening, spinner fall"), ["baetidae", "heptageniidae"], "rusty-spinner", "rustyspinner"],
   ["Light Cahill", T("Trockenfliege", "Dry fly"), T("Helle, cremefarbene Eintagsfliegen im Sommer", "Pale, cream-colored mayflies in summer"), "#12–16", T("Sommerabende", "summer evenings"), ["heptageniidae"], "", "cahill"],
   ["Elk Hair Caddis", T("Trockenfliege", "Dry fly"), T("Adulte Köcherfliege; schwimmt auch in rauem Wasser", "Adult caddisfly; floats even in rough water"), "#12–18", T("Sommer, Abend, mit Skitter", "summer, evening, with a skitter"), ["limnephilidae", "brachycentridae", "hydropsychidae"], "elk-hair-caddis", "caddis"],
   ["Goddard Caddis", T("Trockenfliege", "Dry fly"), T("Adulte Köcherfliege, Hirschhaar-Körper, sehr schwimmfähig", "Adult caddisfly, deer-hair body, very buoyant"), "#10–14", T("Köcherfliegenschlupf, schnelles Wasser", "caddis hatch, fast water"), ["limnephilidae"], "", "goddard"],
@@ -197,12 +197,14 @@ const PREY = [
   const ALL_L = T("Alle", "All");
   let at = "Alle", aq = "", EXTRA = [], atLim = 24;
   /* Name wie im Baukasten, der alte Atlas-Name bleibt als Suchbegriff (Spalte 8) */
-  const baseRows = () => PATTERNS.map(p => { const q = p.slice(); q[7] = p[7] || BFLY[p[0]] || ""; const f = typeof FB !== "undefined" && FB.FLIES.find(x => x.id === q[7]); if (f && f.name !== p[0]) { q[0] = f.name; q[8] = p[0]; } return q; });
+  /* Binderezept zum Baukasten-Muster (Starter-Box), falls die Zeile keins nennt */
+  const recOf = id => { if (!id || typeof RECIPES === "undefined") return ""; const r = RECIPES.find(x => x.bfly === id); return r ? r.id : ""; };
+  const baseRows = () => PATTERNS.map(p => { const q = p.slice(); q[7] = p[7] || BFLY[p[0]] || ""; q[6] = p[6] || recOf(q[7]); const f = typeof FB !== "undefined" && FB.FLIES.find(x => x.id === q[7]); if (f && f.name !== p[0]) { q[0] = f.name; q[8] = p[0]; } return q; });
   const allRows = () => baseRows().concat(EXTRA);
   function buildExtras() {
     if (typeof FB === "undefined") return;
     const used = new Set(baseRows().map(p => p[7]).filter(Boolean));
-    EXTRA = FB.FLIES.filter(f => !used.has(f.id)).map(f => { const h = f.slots.find(s => s.type === "hook"); const i = BINFO[f.id]; return i ? [f.name, i[0], i[1], i[2], i[3], i[4].filter(g => GROUP_BY_ID[g]), "", f.id] : [f.name, FTYPE[f.type] || FB.TYPES[f.type] || "", f.tag, h ? "#" + h.size : "", "", [], "", f.id]; }).sort((a, b) => a[0].localeCompare(b[0], LANG));
+    EXTRA = FB.FLIES.filter(f => !used.has(f.id)).map(f => { const h = f.slots.find(s => s.type === "hook"); const i = BINFO[f.id]; return i ? [f.name, i[0], i[1], i[2], i[3], i[4].filter(g => GROUP_BY_ID[g]), recOf(f.id), f.id] : [f.name, FTYPE[f.type] || FB.TYPES[f.type] || "", f.tag, h ? "#" + h.size : "", "", [], recOf(f.id), f.id]; }).sort((a, b) => a[0].localeCompare(b[0], LANG));
   }
   const typesOf = () => ["Alle", ...Array.from(new Set(allRows().map(p => p[1]).filter(Boolean)))];
   function drawAtlas() {
@@ -280,15 +282,17 @@ const PREY = [
     let pages = 0; try { (await caches.keys()).forEach(k => { const m = k.match(/^flyento-v(\d+)$/); if (m) pages = Math.max(pages, +m[1]); }); } catch (e) {}
     const day = t => new Date(t).toLocaleDateString(LANG === "de" ? "de-DE" : "en-GB", {day: "numeric", month: "long", year: "numeric"});
     let txt;
-    if (rec && rec.v) txt = T(`Gespeichert: Version ${rec.v} vom ${day(rec.at)}, ${rec.n} Fotos.`, `Saved: version ${rec.v} from ${day(rec.at)}, ${rec.n} photos.`);
+    const part = rec && rec.of && rec.n < rec.of;
+    if (rec && rec.v) txt = part ? T(`Gespeichert: Version ${rec.v} vom ${day(rec.at)}, nur ${rec.n} von ${rec.of} Fotos.`, `Saved: version ${rec.v} from ${day(rec.at)}, only ${rec.n} of ${rec.of} photos.`)
+      : T(`Gespeichert: Version ${rec.v} vom ${day(rec.at)}, ${rec.n} Fotos.`, `Saved: version ${rec.v} from ${day(rec.at)}, ${rec.n} photos.`);
     else if (pages) txt = T(`Seiten von Version ${pages} sind gespeichert, die Fotos noch nicht.`, `Pages of version ${pages} are saved, the photos not yet.`);
     else txt = T("Noch nichts offline gespeichert.", "Nothing saved offline yet.");
-    const old = rec && rec.v && CUR_V && +rec.v < +CUR_V;
+    const old = rec && rec.v && CUR_V && +rec.v < +CUR_V, redo = old || part;
     /* Belegter Speicher dieser Seite auf dem Gerät (Seiten, Fotos, Einstellungen), wie der Browser ihn schätzt */
     let mb = "";
     try { if (navigator.storage && navigator.storage.estimate) { const e = await navigator.storage.estimate(); if (e && e.usage != null) mb = (e.usage / 1048576).toLocaleString(LANG === "de" ? "de-DE" : "en-GB", {maximumFractionDigits: 1, minimumFractionDigits: 1}) + " MB"; } } catch (e) {}
-    el.innerHTML = `${esc(txt)}${old ? ` <b>${esc(T(`Neu ist Version ${CUR_V}: noch einmal speichern.`, `Version ${CUR_V} is new: save again.`))}</b>` : ""}${mb ? `<br><b class="cfg-mb">${esc(T("Belegt auf diesem Gerät", "Used on this device"))}: ${esc(mb)}</b>` : ""}<br><span>${esc(T("Aktuelle Version", "Current version"))}: ${esc(CUR_V)}</span>`;
-    el.classList.toggle("old", !!old);
+    el.innerHTML = `${esc(txt)}${old ? ` <b>${esc(T(`Neu ist Version ${CUR_V}: noch einmal speichern.`, `Version ${CUR_V} is new: save again.`))}</b>` : part ? ` <b>${esc(T("Noch einmal speichern, damit alle Fotos da sind.", "Save again to get all photos."))}</b>` : ""}${mb ? `<br><b class="cfg-mb">${esc(T("Belegt auf diesem Gerät", "Used on this device"))}: ${esc(mb)}</b>` : ""}<br><span>${esc(T("Aktuelle Version", "Current version"))}: ${esc(CUR_V)}</span>`;
+    el.classList.toggle("old", !!redo);
   }
   /* Einstellungen: Zahnrad rechts oben, darin die Sprache und „Offline speichern“ */
   const langBox = document.querySelector(".top-in .lang");
@@ -321,13 +325,17 @@ const PREY = [
       document.querySelectorAll("img[src]").forEach(i => names.add(i.getAttribute("src").replace(/^fotos\//, "")));
       const urls = [...names].map(photo);
       try {
-        const cache = await caches.open("flyento-photos-v1"); let n = 0;
+        /* Jedes Foto neu holen (ersetzte Fotos kommen so an); klappt das nicht, zählt eine schon gespeicherte Kopie. Gezählt wird nur, was wirklich da ist */
+        const cache = await caches.open("flyento-photos-v1"); let n = 0, ok = 0;
         for (let i = 0; i < urls.length; i += 8) {
-          await Promise.all(urls.slice(i, i + 8).map(u => cache.match(u).then(h => h || cache.add(u)).catch(() => {})));
+          const got = await Promise.all(urls.slice(i, i + 8).map(u => cache.add(u).then(() => true, () => cache.match(u).then(h => !!h, () => false))));
+          ok += got.filter(Boolean).length;
           n = Math.min(urls.length, i + 8); msg.textContent = T("Speichere … " + n + " von " + urls.length, "Saving … " + n + " of " + urls.length);
         }
-        try { localStorage.setItem(OFF_KEY, JSON.stringify({v: CUR_V, at: Date.now(), n: urls.length})); } catch (e) {}
-        msg.textContent = T(`Fertig: Version ${CUR_V} mit ${urls.length} Fotos gespeichert. Die Seite läuft jetzt auch ohne Empfang.`, `Done: version ${CUR_V} with ${urls.length} photos saved. The site now works without a signal too.`);
+        const miss = urls.length - ok;
+        try { localStorage.setItem(OFF_KEY, JSON.stringify({v: CUR_V, at: Date.now(), n: ok, of: urls.length})); } catch (e) {}
+        msg.textContent = !miss ? T(`Fertig: Version ${CUR_V} mit ${ok} Fotos gespeichert. Die Seite läuft jetzt auch ohne Empfang.`, `Done: version ${CUR_V} with ${ok} photos saved. The site now works without a signal too.`)
+          : T(`Nur ${ok} von ${urls.length} Fotos gespeichert, ${miss} ließen sich nicht laden. Mit gutem Empfang noch einmal speichern.`, `Only ${ok} of ${urls.length} photos saved, ${miss} could not be loaded. Save again with a good signal.`);
         offStatus();
       } catch (e) { msg.textContent = T("Speichern nicht möglich (Speicher voll oder gesperrt).", "Saving not possible (storage full or blocked)."); }
       btn.disabled = false;

@@ -731,16 +731,16 @@
   "id": "stopper",
   "cat": "stop",
   "name": {
-   "de": "Stoppknoten",
-   "en": "Stopper knot"
+   "de": "Sighter-Knoten",
+   "en": "Sighter knot"
   },
   "aka": {
    "de": "Bobber-Stopper, Float-Stopper",
    "en": "Bobber stopper knot, float stopper knot"
   },
   "use": {
-   "de": "Ein Knoten, der als verschiebbarer Anschlag um die Hauptschnur geknüpft wird, etwa um die Position eines Schwimmers festzulegen.",
-   "en": "A knot tied around the main line as an adjustable stop, for example to set the position of a float."
+   "de": "Auch Stoppknoten genannt. Technisch ist es ein Uni-Knoten, mit einem eigenen Schnurstück um die Hauptschnur geknüpft. Er sitzt als verschiebbarer Anschlag auf der Schnur, etwa um die Position eines Schwimmers festzulegen.",
+   "en": "Also called a stopper knot. Technically it is a uni knot, tied with a separate piece of line around the main line. It sits on the line as an adjustable stop, for example to set the position of a float."
   },
   "steps": [
    {
@@ -770,8 +770,8 @@
     "en": "Sources give different turn counts (2 to 3, 3 to 4, up to 5). Start with few and add more if it slips. Thin braided line needs more turns."
    },
    {
-    "de": "Ein Uni-Knoten ist ein sehr ähnlicher Knoten, wird aber mit einer einzigen Schnur geknüpft. Zieht man einen Uni-Knoten zu fest, geht die Verschiebbarkeit verloren.",
-    "en": "A uni knot is a very similar knot but is tied with a single line. Tying a uni-style stopper too tight loses the adjustability."
+    "de": "Sonst knüpft man den Uni-Knoten mit dem Ende derselben Schnur, hier mit einem eigenen Stück. Zieht man ihn zu fest, geht die Verschiebbarkeit verloren.",
+    "en": "A uni knot is usually tied with the end of the same line; here it is a separate piece. Tied too tight, it loses its adjustability."
    }
   ],
   "src": [

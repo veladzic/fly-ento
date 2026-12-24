@@ -393,7 +393,14 @@
   /* Für die Schnur-Prüfung: Fenster und Bereiche je Rutentyp */
   window.rodGrains = grains; window.rodTypes = TYPES;
   /* Für den Schnur-Ratgeber: Rute auf einen passenden Typ stellen, wenn eine Schnur aus der Suche nicht zur Rute passt */
-  window.rodSet = c => { A = {...A, ...c}; draw(); };
+  /* Nur Werte, die der Konfigurator kennt: Typ, Länge und Klasse in den Bereich des Typs (sonst gibt es kein grain-Fenster) */
+  window.rodSet = c => {
+    const n = {...A, ...c}; if (!TYPES[n.type]) n.type = A.type;
+    const ty = TYPES[n.type], cl = (v, r, d) => isFinite(v) ? Math.min(r[1], Math.max(r[0], v)) : d;
+    n.w = Math.round(cl(+n.w, ty.w, ty.w[2])); n.len = cl(+n.len, ty.len, ty.len[2]); n.act = Math.round(cl(+n.act, [0, 3], 2));
+    if (n.line !== "skagit" && n.line !== "scandi") n.line = "skagit";
+    A = n; draw();
+  };
   draw();
   if (typeof pageMenu === "function") pageMenu(host, () => headsOf(host));
 })();

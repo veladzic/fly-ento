@@ -1,3 +1,10 @@
+/* Schriften liegen auf der eigenen Seite (fonts/, SIL Open Font License), damit kein Besuch Daten an Google schickt und sie offline da sind */
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-tight-latin-ext-wght-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Inter Tight';font-style:normal;font-weight:100 900;font-display:swap;src:url(fonts/inter-tight-latin-wght-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-mono-latin-ext-400-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;src:url(fonts/ibm-plex-mono-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/ibm-plex-mono-latin-ext-500-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'IBM Plex Mono';font-style:normal;font-weight:500;font-display:swap;src:url(fonts/ibm-plex-mono-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{--bg:#EEF1EC;--ink:#1C2620;--muted:#4A5A50;--soft:#3B4A41;--line:#8B9A90;--card:#fff;--border:#D5DCD6;--slot:#E3E8E2;
 --water:#1E5F74;--water-tint:#E4EEF1;--land:#7A4E12;--land-tint:#F3ECE1;--other:#5B6B2E;--other-tint:#EDF0DE;
 --accent:#1E5F74;--shadow:0 6px 20px rgba(28,38,32,.12)}
@@ -207,11 +214,25 @@ table.cmp{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
 .tipc{background:#fff;border:1px solid var(--border);border-radius:14px;padding:14px 18px}
 .tipc h4{margin:0 0 6px;font-size:16px}.tipc p{margin:0;font-size:14.5px;color:var(--soft)}
 .tipc .n{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--water);color:#fff;font-size:13px;font-weight:700;margin-right:8px}
-.starter{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
-.sf{background:#fff;border:1px solid var(--border);border-radius:12px;overflow:hidden;cursor:pointer;text-align:left;padding:0}
-.sf:hover{border-color:var(--water)}
-.sf img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#fff;display:block}
-.sf div{padding:8px 10px 10px;font-size:13px}.sf b{display:block;font-size:14px}
+/* Starter-Box: Karten mit Foto, Insekt, 3D-Muster und aufklappbarem Rezept */
+.starter{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;align-items:start}
+.sb{background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden;scroll-margin-top:calc(var(--pmt, 110px) + 12px)}
+.sb .ty-photo{margin:0;max-width:none}
+.sb .ty-photo img{border:0;border-radius:0;max-height:none;aspect-ratio:3/2;object-fit:contain;background:#fff}
+.sb .ty-photo figcaption{margin:0;padding:2px 14px 0;text-align:right}
+.sb-h{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;align-items:center;padding:6px 14px 0}
+.sb-h h3{margin:0;font-size:18px}.sb-h .hint{grid-column:1/-1;margin:0}
+.sb-go{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px 12px}
+.sb-rec{border-top:1px solid var(--border)}
+.sb-rec summary{cursor:pointer;padding:10px 14px;font-weight:600;font-size:14.5px;list-style:none}
+.sb-rec summary::-webkit-details-marker{display:none}
+.sb-rec summary::after{content:"+";float:right;color:var(--muted)}.sb-rec[open] summary::after{content:"–"}
+.sb-rec[open] summary{background:var(--water-tint);border-bottom:1px solid var(--border)}
+.sb ol{margin:0;padding-left:20px;font-size:14px;color:var(--soft)}.sb ol li{margin-bottom:3px}
+.sb .tp{font-size:14px;margin:10px 0 0;background:var(--water-tint);padding:8px 12px;border-radius:10px}
+.sb.flash{outline:3px solid var(--water)}
+.sb .spy-vid{margin:10px 0 0}
+.sb-imit{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0;padding:10px 14px 0;font-size:13.5px;color:var(--muted)}
 .site-foot{text-align:center;padding:24px;color:var(--muted);font-size:13px}
 .site-foot .credit{font-size:11.5px;margin:4px 0 0;opacity:.8}
 
@@ -544,7 +565,7 @@ button,.btn,.pill,.chip-btn,.seg button,.opt,.qk,.sf{touch-action:manipulation;-
   .tiles{grid-template-columns:1fr 1fr}
   .leader{max-width:none}
   .hookvis .hk{padding:6px 5px;font-size:11.5px}
-  .starter{grid-template-columns:1fr 1fr}
+  .starter{grid-template-columns:1fr}
   .hero{padding-top:20px}
   .stats li{min-width:calc(50% - 6px)}
 }
@@ -922,17 +943,16 @@ details.gl>p{margin:0;padding:0 14px 14px;color:var(--soft);line-height:1.5}
 .knot .src{margin:12px 0 0}
 .knot-go{margin:2px 0 10px}
 /* Knoten-Zeichnungen */
-.kfig{margin:6px 0 4px;background:#fff;border:1px solid var(--border);border-radius:12px;padding:8px 8px 6px}
-.kfig svg{display:block;width:100%;height:auto}
-.kctl{display:flex;align-items:center;gap:6px;margin-top:4px}
-.kctl .kpos{flex:1;text-align:center;font:600 13px 'IBM Plex Mono',monospace;color:var(--muted)}
-.kbtn{min-width:40px;min-height:36px;border:1px solid var(--border);border-radius:9px;background:#fff;font-weight:700;cursor:pointer}
-.kbtn.kplay{padding:0 12px;min-width:auto}
+/* Spieler wie bei den Wurf-Animationen (.spy-w, Farben aus .spey) */
+.kfig{margin:6px 0 4px}
+.kfig .spy-w{padding:10px;gap:10px;border-radius:12px}
+.kfig .spy-step{font-size:15px;line-height:21px;min-height:42px}
+.kfig .spy-btn{font-size:13.5px;padding:6px 10px}
 .ksteps li{cursor:pointer;border-radius:6px;padding:1px 4px;margin-left:-4px}
 .ksteps li.on{background:#FCEBDD;color:var(--ink)}
 
 /* Spey-Würfe: Farben der Animationen und Bedienung */
-.spey{--cds-text-primary:var(--ink);--cds-text-secondary:var(--muted);--cds-surface-1:#fff;--cds-on-primary:#fff;--cds-chart-axis:var(--line);--cds-chart-grid:var(--border);--cds-chart-reference-tint:var(--water-tint);--cds-chart-categorical-1:#26407E;--cds-chart-categorical-2:#D9822B;--cds-chart-status-good:#3A8A3F;--cds-chart-status-critical:#D7332A;max-width:1000px}
+.spey,.kfig{--cds-text-primary:var(--ink);--cds-text-secondary:var(--muted);--cds-surface-1:#fff;--cds-on-primary:#fff;--cds-chart-axis:var(--line);--cds-chart-grid:var(--border);--cds-chart-reference-tint:var(--water-tint);--cds-chart-categorical-1:#26407E;--cds-chart-categorical-2:#D9822B;--cds-chart-status-good:#3A8A3F;--cds-chart-status-critical:#D7332A;max-width:1000px}
 .spey>p,.spey>ul,.spey>ol,.spey .page-head p{max-width:760px}
 .spey li{margin:0 0 6px}
 .spey .cal-wrap{margin:4px 0 10px}

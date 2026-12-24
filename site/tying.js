@@ -46,7 +46,7 @@
   const pic = k => { const x = PH[k]; if (!x) return ""; const cap = L(x.c);
     const lic = x.u ? `<a href="${esc(x.u)}" target="_blank" rel="noopener">${esc(x.l)}</a>` : esc(x.l === "Public Domain" ? T("gemeinfrei", "public domain") : x.l);
     /* Fulling Mill: Produktfoto mit Genehmigung, Link auf die Produktseite; freigestellte Fotos ganz zeigen statt beschneiden */
-    if (x.fm) return `<figure class="ty-photo fm"><img loading="lazy" src="${photo("ty_" + k + ".jpg")}" alt="${esc(cap)}"><figcaption>${esc(cap)}<span>${esc(T("Foto: ", "Photo: "))}<a href="${esc("https://www.fullingmill.co.uk/" + x.fm)}" target="_blank" rel="noopener">Fulling Mill</a>, ${esc(T("mit Genehmigung", "used with permission"))}</span></figcaption></figure>`;
+    if (x.fm) return `<figure class="ty-photo fm"><img loading="lazy" src="${photo("ty_" + k + ".jpg")}" alt="${esc(cap)}"><figcaption>${esc(cap)}<span>${esc(T("Foto: ", "Photo: "))}<a href="${esc("https://www.fullingmill.co.uk/" + x.fm)}" target="_blank" rel="noopener">Fulling Mill</a></span></figcaption></figure>`;
     return `<figure class="ty-photo"><img loading="lazy" src="${photo("ty_" + k + ".jpg")}" alt="${esc(cap)}"><figcaption>${esc(cap)}<span>${esc(T("Foto: ", "Photo: "))}<a href="${esc("https://commons.wikimedia.org/wiki/" + encodeURI(x.t.replace(/ /g, "_")))}" target="_blank" rel="noopener">${esc(x.a)}</a>, ${lic}, Wikimedia Commons</span></figcaption></figure>`; };
   function toolCard(t) {
     cite(t.src);
@@ -59,7 +59,7 @@
   }
   function matCard(m) {
     const ex = m.ex ? `<p><b>${esc(T("Beispiele:", "Examples:"))}</b> ${exLinks(L(m.ex))}</p>` : "";
-    return `<details class="gl ty-mat"><summary><span>${esc(L(m.n))}${m.alt ? `<small> · ${esc(L(m.alt))}</small>` : ""}</span><span class="chip">${esc(L(CAT[m.cat]))}</span></summary><div class="gl-b">
+    return `<details class="gl ty-mat" id="tym-${D.mats.indexOf(m)}"><summary><span>${esc(L(m.n))}${m.alt ? `<small> · ${esc(L(m.alt))}</small>` : ""}</span><span class="chip">${esc(L(CAT[m.cat]))}</span></summary><div class="gl-b">
       ${p(m.d)}
       <p class="ty-use"><b>${esc(T("Wofür:", "Used for:"))}</b> ${tags(m.parts, PART)}<span class="ty-sep"></span>${tags(m.types, TYPE)}</p>${ex}${pic(m.pic)}</div></details>`;
   }
@@ -122,6 +122,9 @@
     if (c) { F.cat = c.dataset.c; drawMats(); }
   });
   $("#tyQ").addEventListener("input", e => { F.q = e.target.value; drawMats(); });
+  /* Seitensuche: Materialien aus den Daten, nicht aus der gefilterten Liste; ein Treffer setzt alle Filter zurück und öffnet das Material */
+  (window.SX_LISTS = window.SX_LISTS || []).push({tab: "tying", skip: "#tyMats", kind: "mat", items: () => D.mats.map((m, i) => ({t: L(m.n), sub: m.alt ? L(m.alt) : "", text: L(m.d),
+    show: () => { F.q = F.cat = F.part = F.type = ""; $("#tyQ").value = $("#tyPart").value = $("#tyType").value = ""; drawMats(); return $("#tym-" + i) || $("#tyMats"); }}))});
   $("#tyPart").addEventListener("change", e => { F.part = e.target.value; drawMats(); });
   $("#tyType").addEventListener("change", e => { F.type = e.target.value; drawMats(); });
   drawMats();

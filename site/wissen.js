@@ -24,7 +24,7 @@ const TECH = [
    flow: {riffle: T("Selten die Hauptmethode, Emerger werden schnell weggespült. Soft Hackle quer-abwärts über Kanten swingen.", "Rarely the main method; emergers get washed away quickly. Swing a soft hackle down and across over the edges."),
           run: T("Ideal: Emerger als Dropper hinter der Trockenfliege, dragfrei in der Futterspur.", "Ideal: emerger as a dropper behind the dry fly, drag-free in the feeding lane."),
           pool: T("Der Film ist ruhig und Fische prüfen genau: Kleine, schlanke Muster, lange Vorfächer, präzise vor den Fisch legen.", "The film is calm and fish inspect closely: small, slim patterns, long leaders, placed precisely in front of the fish.")},
-   flies: ["klinkhamer", "partridge-orange", "sparkle-pupa"], groups: ["baetidae", "ephemerellidae", "midge_pupa"]},
+   flies: ["klinkhamer", "partridge-orange", "sparkle-emerger"], groups: ["baetidae", "ephemerellidae", "midge_pupa"]},
   {k: "dry", t: T("Trockenfliege", "Dry fly"), sub: T("Duns, adulte Eintagsfliegen, Zuckmücken", "Duns, adult mayflies, midges"),
    when: T("Bei sichtbarem Schlupf und steigenden Fischen. Hauptzeit je nach Art und Jahreszeit mittags (Baetis im Herbst/Frühling) bis abends (große Eintagsfliegen im Sommer).", "During a visible hatch with rising fish. Depending on species and season, peak time runs from midday (Baetis in fall/spring) to evening (large mayflies in summer)."),
    idea: T("Die Fliege muss exakt so treiben wie das echte Insekt: ohne Zug (dragfrei). Schon ein kleines V hinter der Fliege verrät sie. Platziere sie etwa 30–60 cm oberhalb des Fisches, damit er sie ruhig kommen sieht.", "The fly has to drift exactly like the real insect: without any pull (drag-free). Even a small V behind the fly gives it away. Place it about 30–60 cm upstream of the fish so it can watch the fly drift in calmly."),
@@ -44,7 +44,7 @@ const TECH = [
    flow: {riffle: T("Selten relevant, Spinner sammeln sich in ruhigeren Zonen.", "Rarely relevant; spinners collect in calmer zones."),
           run: T("Strömungsrinnen und Kanten absuchen, Fische stehen dort in der Futterspur.", "Work the current lanes and edges; fish hold there in the feeding lane."),
           pool: T("Hauptort: Tailout und Kehrwasser. Sehr fein, präzise, unauffällig, in der Dämmerung.", "Main spots: tailout and eddies. Very fine, precise, subtle, at dusk.")},
-   flies: ["cdc-spinner", "adams"], groups: ["baetidae", "ephemerellidae", "heptageniidae", "ephemeridae"]},
+   flies: ["rusty-spinner", "adams"], groups: ["baetidae", "ephemerellidae", "heptageniidae", "ephemeridae"]},
   {k: "caddis", t: T("Köcherfliegen & Steinfliegen (Adulte)", "Caddisflies & stoneflies (adults)"), sub: T("Skitter, Twitch, Eiablage", "Skitter, twitch, egg-laying"),
    when: T("Abends in warmen Nächten und bei Schlupf. Köcherfliegen sind aktiv, laufen über den Film und tauchen zur Eiablage; Steinfliegen legen Eier mit Tippen auf das Wasser.", "Evenings on warm nights and during hatches. Caddisflies are active, run across the film and dive to lay their eggs; stoneflies lay eggs by tapping on the water."),
    idea: T("Anders als Eintagsfliegen treiben diese Insekten nicht hilflos. Köcherfliegen schlüpfen schnell, flattern und laufen über die Oberfläche (Skitter). Biete die Fliege deshalb auch mit Bewegung an: kleine Zupfer, Anlauf, Swing am Ende der Drift.", "Unlike mayflies, these insects don’t drift helplessly. Caddisflies hatch quickly, flutter and run across the surface (skitter). So present the fly with movement too: small twitches, a lift, a swing at the end of the drift."),
@@ -54,7 +54,7 @@ const TECH = [
    flow: {riffle: T("Skitter und Swing in Wellen und über Kanten. Sehr dankbare Methode.", "Skitter and swing in the chop and over edges. A very rewarding method."),
           run: T("Zupfen oder Drift mit Anlauf am Ende. Auch Dropper (Puppe) unter der Trockenfliege.", "Twitch, or drift with a lift at the end. Also a dropper (pupa) under the dry fly."),
           pool: T("Am Ende des Pools Dämmerung nutzen, Spent-Fliegen oder Elk Hair, still schwimmend.", "At the end of the pool, make use of dusk: spent flies or Elk Hair, floating motionless.")},
-   flies: ["elk-hair-caddis", "stimulator", "sparkle-pupa"], groups: ["limnephilidae", "hydropsychidae", "brachycentridae", "perlidae"]},
+   flies: ["elk-hair-caddis", "stimulator", "sparkle-emerger"], groups: ["limnephilidae", "hydropsychidae", "brachycentridae", "perlidae"]},
   {k: "terr", t: T("Landinsekten (Terrestrials)", "Terrestrials"), sub: T("Ameisen, Käfer, Heuschrecken, Zikaden", "Ants, beetles, grasshoppers, cicadas"),
    when: T("Hoch- und Spätsommer, besonders an warmen, windigen Tagen und an bewachsenen Ufern. Fliegende Ameisen im Spätsommer.", "High and late summer, especially on warm, windy days and along vegetated banks. Flying ants in late summer."),
    idea: T("Land-Insekten fallen zufällig ins Wasser, besonders bei Wind. Fische erwarten sie unter Büschen, Gras und Bäumen. Eine Fliege mit hörbarem Aufprall (Plop) kann hier ein Vorteil sein, weil sie die Fische aufmerksam macht.", "Land insects fall into the water by accident, especially in wind. Fish expect them under bushes, grass and trees. A fly that lands with an audible splat (plop) can be an advantage here, because it gets the fish’s attention."),
@@ -292,6 +292,8 @@ const WORDS = [
   drawGloss();
   /* ☰ Inhalt: Bereich antippen filtert, Begriff antippen öffnet ihn */
   const glReset = () => { if (gc !== "Alle" || gq) { gc = "Alle"; gq = ""; $("#glQ").value = ""; drawGloss(); } };
+  /* Seitensuche: Begriffe aus den Daten, nicht aus der gefilterten Liste; ein Treffer setzt die Filter zurück */
+  (window.SX_LISTS = window.SX_LISTS || []).push({tab: "gloss", skip: "#glList", items: () => WORDS.map((x, i) => ({t: x[0], text: x[2], show: () => { glReset(); return $("#gw-" + i); }}))});
   pageMenu($("#tab-gloss"), () => cats.map(c => ({t: catLabel(c), el: () => $("#glList"), go: () => { gc = c; gq = ""; $("#glQ").value = ""; drawGloss(); },
     sub: c === "Alle" ? [] : WORDS.filter(x => x[1] === c).sort((a, b) => a[0].localeCompare(b[0], LANG)).map(x => ({t: x[0], go: glReset, el: () => $("#gw-" + WORDS.indexOf(x))}))})));
 })();

@@ -212,6 +212,22 @@
   }
   const ranges = ws => ws.reduce((a, w) => { const r = a[a.length - 1]; if (r && w === r[1] + 1) r[1] = w; else a.push([w, w]); return a; }, []).map(([a, b]) => a === b ? `#${a}` : `#${a}–#${b}`).join(", ");
   const forTxt = i => rodsFor(i).map(r => `${TYN[r.type]} ${ranges(r.ok)}`).join(" · ");
+  /* Knopf „Rute passend einstellen“: nur Einstellungen, die der Konfigurator kennt und für die die Schnur laut rodsFor passt.
+     Gleicher Rutentyp: nur die Klasse ändern (die Länge bleibt, wenn die Schnur dann noch passt), sonst Typ, Länge, Klasse und Kopf */
+  function fixFor(l) {
+    const i = D.indexOf(l), r = i < 0 || !window.rodTypes ? [] : rodsFor(i);
+    if (!r.length) return rodFor(l);
+    const pick = r.find(x => x.type === rod.type) || r.find(x => !!rodTypes[x.type].two === !!rod.two) || r[0];
+    const ws = pick.norm.length ? pick.norm : pick.ok, w = ws.reduce((a, b) => Math.abs(b - rod.w) < Math.abs(a - rod.w) ? b : a);
+    const TY = rodTypes[pick.type], sk = l.u.includes("skagit"), sc = l.u.includes("scandi"), line = sk && !sc ? "skagit" : sc && !sk ? "scandi" : rod.line || "skagit";
+    if (pick.type === rod.type) {
+      const save = rod, c = {...rod, w, line};
+      let ok = false; try { rod = {...c, gr: rodGrains(c), up: null, two: TY.two}; ok = fits(l) !== false; } catch (e) { ok = false; }
+      rod = save;
+      if (ok) return TY.two && line !== rod.line ? {w, line} : {w};
+    }
+    return {type: pick.type, len: TY.len[2], w, line};
+  }
   window.lineGuideFor = i => ({txt: forTxt(i), r: rodsFor(i)});
   /* Welche Klasse nach Norm hätte dieses Gewicht? (Einhand: AFFTA, Zweihand: Fenster des eingestellten Typs) */
   function eqClass(cw) {
@@ -239,7 +255,7 @@
     if (rod.two && lineOne) add("no", T(`${kind} für Einhandruten, deine Rute ist eine ${rodKind}.`, `${kind} for single-hand rods; yours is a ${rodKind}.`));
     else if (!rod.two && lineTwo) add("no", T(`${kind} für Zweihand- und Switch-Ruten, deine Rute ist eine ${rodKind}.`, `${kind} for two-hand and switch rods; yours is a ${rodKind}.`));
     else add("ok", T(`Schnurtyp passt zu deiner ${rodKind}.`, `Line type suits your ${rodKind}.`));
-    if (it[0].s === "no") { fix = rodFor(l); return {it, tip, fix, lvl: "no"}; }
+    if (it[0].s === "no") { fix = fixFor(l); return {it, tip, fix, lvl: "no"}; }
     K = T("Bauart", "Design");
     if (l.k === "Euro nymph" && rod.type !== "euro") add("warn", T("Für Euro-Nymphing gebaut, deine Rute ist keine Euro-Rute.", "Built for euro nymphing; your rod is not a euro rod."));
     K = T("Kopf", "Head type");
@@ -253,7 +269,7 @@
     if (f === true) add("ok", byGr ? T(`Kopfgrößen ${wTxt(l)}, deine Rute braucht ${lo}–${hi} grain.`, `Head sizes ${wTxt(l)}; your rod needs ${lo}–${hi} grains.`) : T(`Gibt es in #${rod.w} (${wTxt(l)}).`, `Made in #${rod.w} (${wTxt(l)}).`));
     else if (f === false) {
       add("no", byGr ? T(`Kopfgrößen nur ${wTxt(l)}, deine Rute braucht ${lo}–${hi} grain.`, `Head sizes only ${wTxt(l)}; your rod needs ${lo}–${hi} grains.`) : T(`Gibt es nur in ${wTxt(l)}, deine Rute ist #${rod.w}.`, `Only made in ${wTxt(l)}; your rod is #${rod.w}.`));
-      fix = byGr || !l.w ? rodFor(l) : {w: Math.min(l.w[1], Math.max(l.w[0], rod.w))};
+      fix = fixFor(l);
     } else add("unk", T("Der Hersteller nennt keine Klassen.", "The maker gives no line classes."));
     /* 3. Belastung: Keule gegen das Fenster */
     if (f !== false) {
@@ -285,7 +301,7 @@
       else if (rod.two && !l.byClass && l.hw && rod.gr) {
         const ks = Object.keys(l.hw).map(Number).filter(Boolean).sort((a, b) => a - b), below = ks.filter(k => k < rod.gr.lo).pop(), above = ks.find(k => k > rod.gr.hi);
         add("no", T(`Keine Kopfgröße im Fenster ${lo}–${hi} grain; die nächsten: ${[below, above].filter(Boolean).join(" und ")} grain.`, `No head size within ${lo}–${hi} grains; nearest: ${[below, above].filter(Boolean).join(" and ")} grains.`));
-        if (!fix) fix = rodFor(l);
+        if (!fix) fix = fixFor(l);
       } else add("unk", T("Der Hersteller nennt für diese Größe kein Gewicht.", "The maker gives no weight for this size."));
       /* Tipp: dieselbe Schnur eine Klasse leichter oder schwerer */
       if ((ld.st === "over" || ld.st === "max" || ld.st === "lo") && (!rod.two || l.byClass) && rod.gr) {

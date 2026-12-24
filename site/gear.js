@@ -238,7 +238,7 @@
   ];
 
   /* ---------- Darstellung ---------- */
-  const pic = x => x ? `<figure class="ty-photo fm"><img loading="lazy" src="${photo("gear_" + x[0] + ".jpg")}" alt="${h(L(x[2]))}"><figcaption>${h(L(x[2]))}<span>${h(T("Foto: ", "Photo: "))}<a href="${h("https://www.fullingmill.co.uk/" + x[1])}" target="_blank" rel="noopener">Fulling Mill</a>, ${h(T("mit Genehmigung", "used with permission"))}</span></figcaption></figure>` : "";
+  const pic = x => x ? `<figure class="ty-photo fm"><img loading="lazy" src="${photo("gear_" + x[0] + ".jpg")}" alt="${h(L(x[2]))}"><figcaption>${h(L(x[2]))}<span>${h(T("Foto: ", "Photo: "))}<a href="${h("https://www.fullingmill.co.uk/" + x[1])}" target="_blank" rel="noopener">Fulling Mill</a></span></figcaption></figure>` : "";
   /* Querverweise: Seiten über ihren Namen, Wiki-Artikel mit eigenem Text */
   const GOLAB = {tip: ["Vorfach berechnen", "Work out the leader"], rod: ["Ruten-Konfigurator", "Rod configurator"], "wk:fischen/euro": ["Euro-Nymphing im Detail", "Euro nymphing in detail"]};
   const links = (list, skip) => { const l = (list || []).filter(x => x !== skip); return l.length ? `<p class="pillrow gr-links">${l.map(to => xref(to, GOLAB[to] ? L(GOLAB[to]) : "")).join("")}</p>` : ""; };

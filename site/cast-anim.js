@@ -185,7 +185,7 @@ const CASTKIT = (function () {
     W.root.addEventListener("click", e => {
       const b = e.target.closest("button"); if (!b) return;
       const a = b.dataset.act;
-      if (a === "play") { W.on = !W.on; W.started = true; if (W.on) kick(); }
+      if (a === "play") { W.on = !W.on; W.started = true; if (W.onplay) W.onplay(); if (W.on) kick(); }
       else if (a === "sp") W.sp = +b.dataset.v;
       else W.act(a, b);
       W.sync();
@@ -494,5 +494,6 @@ const CASTKIT = (function () {
     Object.keys(D.widgets || {}).forEach(id => { WIDGETS[id] = el => castWidget(el, D.widgets[id]); });
     return {mount: (el, id) => WIDGETS[id] && WIDGETS[id](el)};
   }
-  return {make};
+  /* Auch für andere bewegte Bilder (Knoten): Spieler, Zeitleisten-Interpolation, Knöpfe */
+  return {make, player: base, at: num, kick, btn, playBtn, speedBtns, RM};
 })();

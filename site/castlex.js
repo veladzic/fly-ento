@@ -288,5 +288,8 @@
   pageMenu(host, () => [{t: T("Alle Einträge", "All entries"), go: reset, el: () => $("#clList")}].concat(Object.keys(G).map(k => ({
     t: G[k], go: () => { gc = k; q = ""; $("#clQ").value = ""; draw(); }, el: () => $("#clList"),
     sub: E.filter(e => e.g === k).map(e => ({t: L(e.n), go: reset, el: () => $("#cl-" + E.indexOf(e))}))}))));
+  /* Seitensuche: Einträge aus den Daten, nicht aus der gefilterten Liste; ein Treffer setzt die Filter zurück */
+  (window.SX_LISTS = window.SX_LISTS || []).push({tab: host.id.slice(4), skip: "#clList", items: () => E.map((e, i) => ({t: L(e.n), text: text(e),
+    show: () => { reset(); return $("#cl-" + i); }}))});
   draw();
 })();

@@ -41,6 +41,11 @@ def candidates(lat):
         if g and g not in c and g[0].isupper(): c.append(g)
     return c
 
+# Vorübergehender Fehler (Netz weg, gedrosselt, Serverfehler): nicht im Cache vermerken, damit der nächste Lauf es noch einmal versucht.
+# Nur "keine passende Seite" (404, unpassende Beschreibung, kein Bild) wird als None gespeichert.
+FAIL = object()
+PAUSE_API, PAUSE_IMG = 1.0, 10.0   # Wikimedia drosselt schnelle Skript-Downloads: etwa 10 s je Bild
+
 def get(url):
     for attempt in range(6):
         try:
@@ -48,30 +53,33 @@ def get(url):
         except urllib.error.HTTPError as e:
             if e.code == 404: return None
             if e.code == 429: time.sleep(8 * (attempt + 1)); continue
-            return None
+            return FAIL
         except Exception:
             time.sleep(3)
-    return None
+    return FAIL
 
 def find(title):
+    failed = False
     for lang in ('en', 'de'):
         j = get(f'https://{lang}.wikipedia.org/api/rest_v1/page/summary/' + urllib.parse.quote(title.replace(' ', '_')))
-        time.sleep(0.6)
+        time.sleep(PAUSE_API)
+        if j is FAIL: failed = True; continue
         if not j or j.get('type') == 'disambiguation': continue
         text = ((j.get('description') or '') + ' ' + (j.get('extract') or '')[:400])
         if BAD.search(text) or not GOOD.search(text): continue
         src = (j.get('thumbnail') or {}).get('source')
         if src: return src, j.get('content_urls', {}).get('desktop', {}).get('page'), j.get('title'), (j.get('description') or '')[:80]
-    return None
+    return FAIL if failed else None
 
 def slug(s): return re.sub(r'[^a-z0-9]+', '-', s.lower()).strip('-')[:60]
 
 done = 0
 for lat, de, gid in subs:
     if lat in cache: continue
-    res, cands = None, candidates(lat)
+    res, failed, cands = None, False, candidates(lat)
     for i, t in enumerate(cands):
         res = find(t)
+        if res is FAIL: failed, res = True, None; continue
         if res: break
     if res:
         src, page, title, desc = res
@@ -80,11 +88,14 @@ for lat, de, gid in subs:
             data = urllib.request.urlopen(urllib.request.Request(src, headers={'User-Agent': UA}), timeout=30).read()
             open(os.path.join(FOT, fn), 'wb').write(data)
             cache[lat] = {'f': fn, 'p': page, 't': title, 'd': desc}
-        except Exception:
-            cache[lat] = None
-        time.sleep(0.6)
+        except Exception as e:
+            print(lat, '-> Download fehlgeschlagen, nächster Lauf versucht es noch einmal:', e, flush=True)
+        time.sleep(PAUSE_IMG)
+    elif failed:
+        print(lat, '-> Abfrage fehlgeschlagen, nächster Lauf versucht es noch einmal', flush=True)
     else:
         cache[lat] = None
+    if lat not in cache: continue
     done += 1
     print(done, lat, '->', (cache[lat] or {}).get('t'), '|', (cache[lat] or {}).get('d'), flush=True)
     json.dump(cache, open(CACHE, 'w', encoding='utf8'), ensure_ascii=False)

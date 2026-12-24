@@ -28,8 +28,11 @@
   /* ---------- Zustand ---------- */
   let st = { view: "catalog", filter: "all", q: "", lim: 24, flyId: null, build: null, name: "", mode: "2d", step: 0, open: new Set(["body"]), shop: false, toast: "" };
   let saved = store.get("flyento.builds", []);
+  /* Schreiben kann scheitern (privater Modus, Speicher voll): dann nicht „Gespeichert“ melden, sondern warnen */
+  const NOSAVE = () => T("Speichern auf diesem Gerät nicht möglich (Speicher voll oder gesperrt). Nach dem Neuladen ist es weg.", "Saving on this device is not possible (storage full or blocked). It will be gone after a reload.");
   const persistSaved = () => store.set("flyento.builds", saved.slice(0, 40));
-  const persistScratch = () => { if (st.build && st.build.custom) store.set("flyento.scratch", { build: st.build, name: st.name }); };
+  let scratchWarned = false;
+  const persistScratch = () => { if (st.build && st.build.custom && !store.set("flyento.scratch", { build: st.build, name: st.name }) && !scratchWarned) { scratchWarned = true; note(NOSAVE()); } };
 
   function defaultSlot(type, flyType) {
     const d = {
@@ -202,7 +205,7 @@
     const stage = $("#bStage"); if (!stage) return;
     const hint = $("#bHint");
     if (st.mode === "2d") { if (window.FB3D && FB3D.active()) FB3D.destroy(); stage.innerHTML = FBDraw.render(st.build, { uid: "pv", q: 1 }); if (hint) hint.textContent = T("Seitenansicht mit Hakenöhr links. Die Größe der Fliege folgt der Hakengröße.", "Side view with the hook eye on the left. The fly's size follows the hook size."); }
-    else { stage.innerHTML = '<p class="hint bload">' + T("3D wird geladen …", "Loading 3D …") + '</p>'; if (hint) hint.textContent = T("Ziehen zum Drehen, Mausrad oder zwei Finger zum Zoomen.", "Drag to rotate, mouse wheel or two fingers to zoom."); load3D().then(() => { if (st.mode !== "3d" || !$("#bStage")) return; $("#bStage").innerHTML = ""; FB3D.mount($("#bStage"), st.build); }).catch(() => { const s = $("#bStage"); if (s) s.innerHTML = '<p class="hint bload">' + T("Die 3D-Ansicht konnte nicht geladen werden. Du bist vermutlich offline und hast die Seite noch nicht gespeichert.", "The 3D view could not be loaded. You are probably offline and have not saved the page yet.") + '</p>'; }); }
+    else { stage.innerHTML = '<p class="hint bload">' + T("3D wird geladen …", "Loading 3D …") + '</p>'; if (hint) hint.textContent = T("Ziehen zum Drehen, Mausrad oder zwei Finger zum Zoomen.", "Drag to rotate, mouse wheel or two fingers to zoom."); load3D().then(() => { if (st.mode !== "3d" || !$("#bStage")) return; $("#bStage").innerHTML = ""; FB3D.mount($("#bStage"), st.build); sync3D(); }).catch(() => { const s = $("#bStage"); if (s) s.innerHTML = '<p class="hint bload">' + T("Die 3D-Ansicht konnte nicht geladen werden. Du bist vermutlich offline und hast die Seite noch nicht gespeichert.", "The 3D view could not be loaded. You are probably offline and have not saved the page yet.") + '</p>'; }); }
   }
   function paintSide() {
     const w = warnings(), el = $("#bWarn");
@@ -263,7 +266,7 @@
     if ((b = t.closest("[data-fly]"))) { openFly(b.dataset.fly); host.scrollIntoView({ block: "start" }); return; }
     if (t.closest("[data-new]")) { openScratch(); host.scrollIntoView({ block: "start" }); return; }
     if ((b = t.closest("[data-oset]"))) { const s = saved.find(x => x.sid === b.dataset.oset); if (!s) return; st.flyId = s.flyId && FLY(s.flyId) ? s.flyId : null; st.build = { id: s.flyId || "scratch", custom: !!s.custom, slots: s.slots.map(x => ({ ...x })) }; st.name = s.name; st.step = 0; st.shop = false; st.view = "build"; draw(); return; }
-    if ((b = t.closest("[data-del]"))) { saved = saved.filter(x => x.sid !== b.dataset.del); persistSaved(); draw(); return; }
+    if ((b = t.closest("[data-del]"))) { saved = saved.filter(x => x.sid !== b.dataset.del); const ok = persistSaved(); draw(); if (!ok) note(NOSAVE()); return; }
     if ((b = t.closest("[data-mode]"))) { st.mode = b.dataset.mode; host.querySelectorAll("[data-mode]").forEach(x => x.classList.toggle("on", x === b)); paintPreview(); return; }
     if ((b = t.closest("[data-shell]"))) { const s = slotOf(st.build, "body"); if (!s) return; s.shell = b.dataset.shell; persistScratch(); rerenderSlot("body"); refresh(); return; }
     if ((b = t.closest("[data-color]"))) { const s = slotOf(st.build, b.dataset.t); if (!s) return; s.color = b.dataset.color; persistScratch(); rerenderSlot(b.dataset.t); refresh(); return; }
@@ -273,7 +276,7 @@
     if ((b = t.closest("[data-open-grp]"))) { if (typeof openGroup === "function") openGroup(b.dataset.openGrp); return; }
     if ((b = t.closest("[data-act]"))) {
       const a = b.dataset.act;
-      if (a === "save") { const sid = "b" + Date.now(); const fly = st.flyId && FLY(st.flyId); saved = [{ sid, flyId: st.flyId, name: st.name || T("Meine Fliege", "My fly"), type: flyType(), custom: !fly, slots: st.build.slots.map(s => ({ ...s })), t: Date.now() }, ...saved.filter(x => !(x.flyId && x.flyId === st.flyId && x.name === st.name))].slice(0, 40); persistSaved(); note(T("Gespeichert unter „Deine Builds“.", "Saved under “Your builds”.")); const seg = host.querySelector('[data-view="mine"]'); if (seg) seg.textContent = T("Deine Builds", "Your builds") + " (" + saved.length + ")"; }
+      if (a === "save") { const sid = "b" + Date.now(); const fly = st.flyId && FLY(st.flyId); saved = [{ sid, flyId: st.flyId, name: st.name || T("Meine Fliege", "My fly"), type: flyType(), custom: !fly, slots: st.build.slots.map(s => ({ ...s })), t: Date.now() }, ...saved.filter(x => !(x.flyId && x.flyId === st.flyId && x.name === st.name))].slice(0, 40); note(persistSaved() ? T("Gespeichert unter „Deine Builds“.", "Saved under “Your builds”.") : NOSAVE()); const seg = host.querySelector('[data-view="mine"]'); if (seg) seg.textContent = T("Deine Builds", "Your builds") + " (" + saved.length + ")"; }
       else if (a === "shop") { st.shop = !st.shop; paintSide(); }
       else if (a === "yaml") { download(fileBase() + ".yaml", toYaml(), "application/x-yaml"); note(T("YAML-Datei gespeichert.", "YAML file saved.")); }
       else if (a === "reset") { if (st.flyId) openFly(st.flyId); else { st.build = makeScratch(); st.name = T("Meine Fliege", "My fly"); persistScratch(); draw(); } }
@@ -307,8 +310,11 @@
   /* ---------- Einstiege von außen ---------- */
   window.openBuilder = function (id) { showTab("builder"); if (id && FLY(id)) { st.mode = st.mode; openFly(id); } else if (!host.dataset.ready) draw(); host.dataset.ready = "1"; };
   const prev = window.onTab;
-  window.onTab = tab => { if (prev) prev(tab); if (tab === "builder" && !host.dataset.ready) { host.dataset.ready = "1"; draw(); } };
-  document.addEventListener("visibilitychange", () => { if (document.hidden && window.FB3D && FB3D.active()) FB3D.pause && FB3D.pause(true); else if (window.FB3D && FB3D.active()) FB3D.pause && FB3D.pause(false); });
+  /* 3D nur rechnen, wenn man es sieht: ein anderer Reiter oder ein verstecktes Fenster pausiert die Zeichenschleife */
+  let onBuilder = location.hash === "#builder";
+  function sync3D() { if (window.FB3D && FB3D.active() && FB3D.pause) FB3D.pause(document.hidden || !onBuilder); }
+  window.onTab = tab => { if (prev) prev(tab); onBuilder = tab === "builder"; if (onBuilder && !host.dataset.ready) { host.dataset.ready = "1"; draw(); } sync3D(); };
+  document.addEventListener("visibilitychange", sync3D);
   if (location.hash === "#builder") { host.dataset.ready = "1"; draw(); }
 })();
 

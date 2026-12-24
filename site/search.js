@@ -59,17 +59,18 @@
     /* Wiki-Artikel stehen als aufklappbare Abschnitte auf ihren Themenseiten und werden unten mit erfasst */
     /* Knoten */
     if (typeof KNOTS !== "undefined") KNOTS.forEach(k => add("knot", T(k.name.de, k.name.en), "", k.use ? T(k.use.de, k.use.en) : "", () => fakeClick(document.body, "data-knot", k.id)));
-    /* Bindematerial */
-    if (typeof TYING !== "undefined" && TYING.mats) TYING.mats.forEach(m => { const n = T(m.n[0], m.n[1]);
-      add("mat", n, m.alt ? T(m.alt[0], m.alt[1]) : "", T(m.d[0], m.d[1]), () => reveal("tying", () => { const q = $("#tyQ"); if (q) { q.value = n; q.dispatchEvent(new Event("input")); }
-        return [...$$("#tyMats details")].find(d => txt(d.querySelector("summary")).startsWith(n)) || $("#tyMats"); })); });
+    /* Listen mit eigenem Filter (Bindematerial, Werf-Lexikon, Glossar, Rezepte): aus ihren Daten, damit ein gesetzter Filter keine Treffer versteckt.
+       Der Treffer setzt die Filter der Seite zurück und öffnet den Eintrag (show) */
+    const LISTS = window.SX_LISTS || [];
+    LISTS.forEach(L => { const sec = document.getElementById("tab-" + L.tab); if (!sec) return; const pn = pageName(sec);
+      L.items().forEach(it => it.t && add(L.kind || "sec", it.t, it.sub != null && it.sub !== "" ? it.sub : (L.kind ? "" : pn), it.text || "", () => reveal(L.tab, () => it.show()))); });
     /* Würfe: Auswahl der Wurfseiten */
     $$("section.panel-sec [data-pick]").forEach(sel => { const sec = sel.closest("section.panel-sec"), tab = sec.id.slice(4);
       [...sel.options].forEach(o => o.dataset.id && add("cast", txt(o), pageName(sec), "", () => reveal(tab, sel, pickCast(sec, o.dataset.id)))); });
     /* Fliegenschnüre aus dem Schnur-Ratgeber (Ruten-Konfigurator) */
     if (typeof LINE_DATA !== "undefined") LINE_DATA.lines.forEach((l, i) => add("line", l.n, LINE_DATA.brands[l.b].n + " · " + T(l.kd || l.k, l.k), [l.s, T(l.de, l.en)].filter(Boolean).join(" "), () => reveal("rod", () => window.lineGuideShow && lineGuideShow(i))));
     /* Alle übrigen Seiten: Seitentitel, Zwischenüberschriften, aufklappbare Einträge und Glossar */
-    const SKIP = "#tab-home,#tab-whub,#tab-atlas,#tyMats,#knotGrid,.pm,.spy-src,#srcIndex,#credits,.lg-ctl,.lg-res,.rod-wline,.see,svg,.sx,select,.gr-out";
+    const SKIP = ["#tab-home,#tab-whub,#tab-atlas,#knotGrid,.pm,.spy-src,#srcIndex,#credits,.lg-ctl,.lg-res,.rod-wline,.see,svg,.sx,select,.gr-out"].concat(LISTS.map(L => L.skip).filter(Boolean)).join(",");
     $$("section.panel-sec").forEach(sec => {
       if (sec.matches(SKIP)) return;
       const tab = sec.id.slice(4), pn = pageName(sec), head = sec.querySelector(".page-head");
@@ -129,8 +130,9 @@
   const move = d => { if (!hits.length) return; sel = (sel + d + hits.length) % hits.length;
     res.querySelectorAll("li").forEach((li, i) => li.setAttribute("aria-selected", i === sel)); const li = $("#sx-o" + sel); li.scrollIntoView({block: "nearest"}); inp.setAttribute("aria-activedescendant", li.id); };
   let lastFocus = null;
+  /* Index bei jedem Öffnen neu: Seiten zeichnen Inhalte neu, alte Verweise auf Elemente wären sonst tot */
   function open(q) {
-    lastFocus = document.activeElement; box.hidden = false; document.body.classList.add("sx-open");
+    lastFocus = document.activeElement; box.hidden = false; IDX = null; document.body.classList.add("sx-open");
     if (q != null) inp.value = q; run(); inp.focus(); inp.select();
   }
   function close() { box.hidden = true; document.body.classList.remove("sx-open"); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
