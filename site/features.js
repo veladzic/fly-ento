@@ -737,6 +737,62 @@ const recSrc = r => [r.vid && [T("Orvis-Bindevideo: ", "Orvis tying video: ") + 
     return `<svg viewBox="0 0 320 ${Y}" role="img" aria-label="${T("Vorfachaufbau", "Leader setup")} ${esc(sp.title)}" class="leader v">${h}</svg>`;
   }
 
+  /* ---------- Vorfach in 3D (leader3d.js) ----------
+     Ohne WebGL 2 oder ohne Netz bleibt die flache Zeichnung (svg, svgV) */
+  const V3D = (function () {
+    const host = $("#leaderSvg"), KV = (document.querySelector('script[src*="features.js"]')?.src.match(/v=(\d+)/) || [])[1] || "0"; let view = null, flat = false, job = null, sp = null;
+    const load = () => job || (job = loadThree(KV).then(() => typeof FlyModel === "undefined" ? loadScript("fly-model.js?v=" + KV) : 0).then(() => window.FlyRender ? 0 : loadScript("fly-render.js?v=" + KV)).then(() => { if (!FlyRender.supported()) throw new Error("WebGL 2 fehlt"); return window.KNOT3D ? 0 : loadScript("knot3d.js?v=" + KV); }).then(() => window.LEADER_KNOTS ? 0 : loadScript("leader-knots.js?v=" + KV)).then(() => window.LEADER3D ? 0 : loadScript("leader3d.js?v=" + KV)));
+    const KNAME = {blood: ["blood", T("Blutknoten", "Blood knot")], surgeon: ["surgeon", T("Chirurgenknoten", "Surgeon’s knot")]};
+    const pat = (id, short) => { const b = FB.FLIES.find(f => f.id === id); return short ? {id: b.id + "_s", slots: b.slots} : b; };
+    /* Teile und Verbindungen der Reihe nach */
+    function items(s, type, vert) {
+      const out = [], P = s.parts; let ring = false;
+      P.forEach((p, i) => {
+        if (p.kind === "ring") { out.push({t: "ring", p}); return; }
+        const c = p.c === "sight" && s.parts.some(q => q.c === "hv") ? {c: "sight", two: true} : {c: p.c};
+        out.push({t: "sec", ...c, p, r: p.d * 13, len: p.len, min: vert ? (p.indOn ? 128 : i === P.length - 1 ? 104 : 58) : p.indOn ? 150 : 58, wave: type === "euro" ? 2 : p.c === "tip" ? 9 : 6, ind: p.indOn ? Math.min(.94, Math.max(.06, p.indAt ?? .4)) : null});
+        const q = P[i + 1]; if (!q || q.kind === "ring") return; ring = ring || P.slice(0, i).some(x => x.kind === "ring");
+        out.push(ring ? {t: "ring", tag: p.fly === "drop"} : {t: "knot", k: p.fly === "drop" || (type !== "euro" && p.d - q.d > .0021 * 25.4) ? "surgeon" : "blood", tag: p.fly === "drop"});
+      });
+      return out;
+    }
+    const label = p => { const t = p.short || (p.n.length > 19 ? p.n.split(/[ ,]/)[0] : p.n); return /^Tippet/.test(t) ? "Tippet" : t.replace(/ [\d.,]+ mm$/, ""); };
+    const secHtml = (p, st, cls) => `<div class="ld-lb${cls}" style="${st}"><b><i style="background:var(--ld-${p.c})"></i>${esc(/^[\d.,]+ mm$/.test(label(p)) ? T("Zwischenstück", "Middle section") : label(p))}</b><span>${lenS(p)} · ${dTxt(p.d)}</span><small>${xlbP(p)}</small></div>`;
+    function labels(list) {
+      const W = host.clientWidth, vert = sp.v; let h = "";
+      list.forEach(l => {
+        if (l.it) { const p = l.it.p, ind = l.it.ind; let y = (l.s0 + l.s1) / 2; if (vert && l.it === sp.items[sp.items.length - 1]) y = l.s0 + 32; if (vert && ind != null) y = ind <= .5 ? l.s1 - 34 : l.s0 + 30; h += vert ? secHtml(p, `left:${sp.x0 + 26}px;top:${y.toFixed(0)}px`, " v") : secHtml(p, `left:${((l.s0 + l.s1) / 2).toFixed(0)}px;top:14px`, ""); }
+        else if (l.knot) { const k = l.knot, n = k.t === "ring" ? T("Tippetring", "Tippet ring") : KNAME[k.k][1]; const st = vert ? `left:${sp.x0 + 26}px;top:${l.y.toFixed(0)}px` : `left:${(l.x - (k.tag ? 58 : 0)).toFixed(0)}px;top:${sp.y0 + 40}px`; h += k.t === "ring" ? `<span class="ld-kn${vert ? " v" : ""}" style="${st}">${n}</span>` : `<button type="button" class="ld-kn${vert ? " v" : ""}" data-knot="${KNAME[k.k][0]}" style="${st}">${n}</button>`; }
+        else if (l.ind) { const t = `<b>${T("Indikator", "Indicator")}</b>${sp.s.ind ? T(`${nf(sp.s.ind, 2)} m bis ${sp.s.flies === 2 ? "Endfliege" : "Fliege"}`, `${nf(sp.s.ind, 2)} m to ${sp.s.flies === 2 ? "point fly" : "fly"}`) : ""}`; h += `<span class="ld-ind${vert ? " v" : ""}" style="${vert ? `left:${sp.x0 + 26}px;top:${l.y.toFixed(0)}px` : `left:${Math.min(W - 80, Math.max(80, l.x)).toFixed(0)}px;top:${sp.y0 + 34}px`}">${t}</span>`; }
+      });
+      host.querySelector(".ld-lbs").innerHTML = h;
+    }
+    function bars(s) {
+      if (!s.rodFt) return ""; const total = s.parts.reduce((a, p) => a + p.len, 0), rodM = s.rodFt * .3048, m = Math.max(total, rodM), row = (t, v, c) => `<div class="ld-bar"><span>${t}</span><i class="${c}" style="width:${(v / m * 100).toFixed(1)}%"></i></div>`;
+      return `<div class="ld-cmp">${row(T(`Vorfach ${nf(total, 2)} m`, `Leader ${nf(total, 2)} m`), total, "")}${row(T(`Rute ${ftS(s.rodFt)} · ${nf(rodM, 2)} m`, `Rod ${ftS(s.rodFt)} · ${nf(rodM, 2)} m`), rodM, "rod")}</div>`;
+    }
+    function scene(s, type, hook, W, vert) {
+      const it = items(s, type, vert), nk = it.filter(q => q.t !== "sec").length, size = .62 + (26 - hook) / 22 * .34, nymph = type !== "dry", v = {s, v: vert, vert, items: it, indR: vert ? 13 : 14, size, tagSize: size * .72, fly: type === "dry" ? pat("adams") : type === "ind" ? pat("ptn") : pat("perdigon"), tagFly: type === "ind" ? pat("ptn", 1) : pat("frenchie")};
+      if (vert) { v.x0 = Math.round(Math.max(it.some(q => q.tag) ? 100 : 62, W * .24)); v.top = 66; v.kw = 64; v.end = 60; v.H = v.top + nk * v.kw + v.end + it.filter(q => q.t === "sec").reduce((a, q) => a + q.min, 0) + 40; v.eye = (F, w, h) => ({p: [Math.min(w - 151 * size - 4, v.x0 + 62), -(h - v.end), 0], d: [1, 0, 0], r: Math.max(1.5, it[it.length - 1].r)}); }
+      else { v.y0 = type === "dry" ? 132 : 122; v.top = 78; v.kw = 88; v.end = 151 * size + 34; v.H = it.some(q => q.tag) ? 292 : type === "ind" ? 226 : 216; v.eye = (F, w) => ({p: [w - 151 * size - 4, -v.y0 - 4, 0], d: [1, 0, 0], r: Math.max(1.5, it[it.length - 1].r)}); }
+      return v;
+    }
+    function show(s, type, hook) {
+      const W = host.clientWidth, vert = W < 560, flatDraw = () => { host.innerHTML = innerWidth < 700 ? svgV(s) : svg(s); };
+      if (flat) { flatDraw(); return; }
+      /* Reiter noch zu: Der Beobachter unten rechnet beim ersten Anzeigen noch einmal. Musterdaten kommen erst mit builder-data.js */
+      if (!W) return; if (typeof FB === "undefined") { addEventListener("load", calc, {once: true}); return; }
+      sp = scene(s, type, hook, W, vert);
+      if (!host.querySelector(".ld3")) host.innerHTML = `<div class="ld3 load"><div class="ld-lbs"></div></div><div class="ld-more"></div>`;
+      const box = host.querySelector(".ld3"); box.style.height = sp.H + "px"; host.querySelector(".ld-more").innerHTML = bars(s);
+      const fail = () => { flat = true; view = null; flatDraw(); };
+      load().then(() => { if (!view) view = LEADER3D.view(box, {labels, onready: () => box.classList.remove("load"), onfail: fail}); view.set(sp, `${T("Vorfachaufbau", "Leader setup")} ${sp.s.title}`); }).catch(fail);
+    }
+    return {show};
+  })();
+
+  /* Umriss des Trockenfliegenhakens aus dem Baukasten (FlyModel.hookLine), Öhr oben */
+  const HOOKP = "M10 1.5a4.2 4.2 0 1 0 .01 0M10 10V98.7L10.1 113.2L11.1 119.2L13.4 124.9L16.8 130.1L21.2 134.5L26.5 138L32.4 140.6L38.7 141.9L44.3 142.2L49.5 141.2L54.2 138.9L58 135.6L61.1 130.3L62 124.4L60.6 113.6L59.1 102.1L57.9 92.5";
   function calc() {
     const h = +$("#tcHook").value, mat = $("#tcMat").value, type = $("#leaderType").value, x = xFor(h), row = X[x];
     const depth = +$("#tcDepth").value, flies = +$("#tcFlies").value || 1, euro = $("#euroKind").value, lenMode = $("#lenMode").value, rodFt = +$("#rodLen").value, wt = +$("#rodWt").value;
@@ -754,7 +810,7 @@ const recSrc = r => [r.vid && [T("Orvis-Bindevideo: ", "Orvis tying video: ") + 
     const sp = spec(type, {row, depth, flies: nflies, mat, euro, dry, lenMode, rodFt, wt, x, hook: h});
     const third = sp.t3 || (type === "dry" ? [cm(sp.tipLen) + " cm", T("Tippet-Länge", "Tippet length")] : [nf(sp.ind, 2) + " m", sp.flies === 2 ? T("Indikator bis Endfliege", "Indicator to point fly") : T("Indikator bis Fliege", "Indicator to fly")]), tipD = sp.tip || row[1];
     $("#tcTiles").innerHTML = `<div><b>${xOf(tipD)} · ${nf(tipD, 2)} mm</b><span>Tippet</span></div><div><b>${esc(third[0])}</b><span>${esc(third[1])}</span></div>`;
-    $("#leaderSvg").innerHTML = innerWidth < 700 ? svgV(sp) : svg(sp);
+    V3D.show(sp, type, h);
     const matches = ALL.filter(g => h >= Math.min(...g.hook) && h <= Math.max(...g.hook));
     /* Hinweise nach Thema; der Kasten bleibt beim Neuberechnen offen, wenn er offen war. */
     const TOPICS = [["aufbau", T("Aufbau", "Setup")], ["laenge", T("Länge und Rute", "Length and rod")], ["tippet", "Tippet"], ["knoten", T("Knoten", "Knots")], ["tiefe", T("Tiefe und Indikator", "Depth and indicator")], ["fliegen", T("Fliegen und Blei", "Flies and weight")], ["fischen", T("Beim Fischen", "While fishing")]];
@@ -764,7 +820,7 @@ const recSrc = r => [r.vid && [T("Orvis-Bindevideo: ", "Orvis tying video: ") + 
       <details class="gl lnotes"${notesOpen ? " open" : ""}><summary>${T("Hinweise zu", "Notes on")} ${esc(sp.title)}<span class="chip">${sp.notes.length}</span></summary><div class="lnotes-in">${notesHtml}</div></details>${sp.src ? srcOut("tip", sp.src) : ""}
       <p class="hint">${T("Richtwerte, die je nach Rute, Gewässer und Hersteller abweichen.", "Guide values that vary with rod, water and manufacturer.")} ${mat === "fc" ? T("Fluorocarbon sinkt und ist fast unsichtbar: ideal für Nymphen.", "Fluorocarbon sinks and is almost invisible: ideal for nymphs.") : T("Nylon schwimmt: gut für Trockenfliegen.", "Nylon floats: good for dry flies.")} ${T("Faustregel: Hakengröße ÷ 3 = X-Stärke.", "Rule of thumb: hook size ÷ 3 = X size.")}</p>
       <h4>${T(`Passt zu ${matches.length} Gruppen in #${h}`, `Matches ${matches.length} groups in #${h}`)}</h4><div class="pillrow">${matches.slice(0, 14).map(g => `<button type="button" class="pill" data-open="${g.id}">${esc(g.de)}</button>`).join("")}${matches.length > 14 ? `<span class="hint">+ ${matches.length - 14} ${T("weitere", "more")}</span>` : ""}</div>`;
-    $("#hookVis").innerHTML = Object.keys(HOOKS).map(Number).sort((a, b) => b - a).map(s => `<span class="hk${s === h ? " cur" : ""}" data-h="${s}"><svg width="${Math.max(12, 70 / (s * .45 + 1))}" viewBox="0 0 40 60" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"><path d="M10 6v34c0 11 6 16 14 16 9 0 12-7 12-14v-6"/></svg>${s}</span>`).join("");
+    $("#hookVis").innerHTML = Object.keys(HOOKS).map(Number).sort((a, b) => b - a).map(s => `<span class="hk${s === h ? " cur" : ""}" data-h="${s}"><svg height="${Math.round(15 + (26 - s) * 1.45)}" viewBox="3 -2 64 148" fill="none" stroke="currentColor" stroke-width="${(1.5 + (26 - s) * .05).toFixed(2)}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="${HOOKP}"/></svg>${s}</span>`).join("");
   }
   $("#tipCalc").addEventListener("input", calc);
   /* Neu zeichnen, wenn sich die Breite ändert, auch beim ersten Anzeigen des Reiters. */

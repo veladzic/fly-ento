@@ -355,5 +355,7 @@ window.KNOT3D = (function () {
     o = o || {}; const V = { id, yaw: o.yaw == null ? YAW : o.yaw, pit: o.pit == null ? PIT : o.pit, zoom: o.zoom || 1, spot: {}, turned: !!o.turned, fix: k, bare: o.bare, box: o.card && ((F, asp) => { const b = boxOf(id, k), g = b.eye ? { x0: Math.min(b.x0, b.eye[0] - 12), x1: Math.max(b.x1, b.eye[0] + 12), y0: Math.min(b.y0, b.eye[1] - 12), y1: Math.max(b.y1, b.eye[1] + 12) } : b; return { x: (g.x0 + g.x1) / 2, y: (g.y0 + g.y1) / 2, w: Math.max((g.x1 - g.x0) * 1.5, (g.y1 - g.y0) * 1.34 / asp, 150) }; }), live: false, pool: {}, scene(q) { return this.pool[q] || (this.pool[q] = scene(id, q)); } };
     if (o.neu) for (const q in FRAMES) delete FRAMES[q]; const cv = document.createElement("canvas"); cv.width = w; cv.height = h; draw(V, cv.getContext("2d"), w, h, o.t == null ? Infinity : o.t, 0, N, !!o.lo, o.px || w / 500); Object.values(V.pool).forEach(F => F.free()); return cv;
   }
-  return { supported: () => FR.supported(), view, shot, aspect, solve, tight };
+  /* Oberfläche der Schnur für andere Motive (leader3d.js): Netz mit position und normal */
+  const skin = (kind, hex) => [new T3.ShaderMaterial({ vertexShader: DROPVS, fragmentShader: FR.GL.COMMON + SHADE, uniforms: Object.assign({}, U, { uCol: { value: new T3.Vector3(...lin(hex)) }, uKind: { value: kind }, uHi: { value: 0 } }), side: T3.DoubleSide }), new T3.ShaderMaterial({ vertexShader: DROPVS, fragmentShader: DFS, side: T3.DoubleSide, colorWrite: false })];
+  return { supported: () => FR.supported(), view, shot, aspect, solve, tight, skin };
 })();
