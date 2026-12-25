@@ -110,8 +110,10 @@
   const FR = {0.25: "¼", 0.5: "½", 0.75: "¾", 1: "1", 1.5: "1½", 2: "2", 2.5: "2½"};
   const heavyTxt = x => x === 0 ? T("nach AFFTA-Norm", "true to AFFTA") : T(`${FR[x] || x} ${x > 1 ? "Klassen" : "Klasse"} schwerer als die Norm`, `${FR[x] || x} ${x > 1 ? "sizes" : "size"} heavier than the standard`);
   /* Belastung: Keule gegen das Fenster der Rute (Einhand die ersten 9,1 m, Zweihand der ganze Kopf) */
+  /* Reserve: das Fenster der nächsten Klasse; über der höchsten Klasse ist nur seine Obergrenze geschätzt (upEst aus rod.js) */
+  const upOf = () => rod.up || rod.upEst || null;
   function load(l) {
-    const hx = headFor(l), cw = cmpW(hx), win = rod.gr, up = rod.up;
+    const hx = headFor(l), cw = cmpW(hx), win = rod.gr, up = upOf();
     if (cw == null) return {hx, cw: null, st: hx ? "na" : "none"};
     const st = cw < win.lo ? "lo" : cw <= win.hi ? "ok" : up && cw <= up.hi ? "over" : "max";
     /* mk: der Hersteller verkauft genau diese Größe für die Klasse der Rute. Dann ist mehr oder weniger Gewicht als die Norm seine Bauweise, keine Fehlwahl */
@@ -164,7 +166,7 @@
     const ld = load(l), on = sel === i;
     let mini = "";
     if (ld.cw != null) {
-      const top = (rod.up ? rod.up.hi : rod.gr.hi) * 1.08, pc = v => (Math.min(v, top) / top * 100).toFixed(1) + "%";
+      const top = (upOf() || rod.gr).hi * 1.08, pc = v => (Math.min(v, top) / top * 100).toFixed(1) + "%";
       mini = `<span class="lg-mini m-${ld.des ? "hv" : ld.st}" aria-hidden="true"><i style="width:${pc(ld.cw)}"></i><b style="left:${pc(rod.gr.hi)}"></b></span>`;
     }
     const kind = T(l.kd || l.k, l.k);
@@ -279,6 +281,9 @@
     const TY = rodTypes[rod.type], M = [];
     for (let w = TY.w[0]; w <= TY.w[1]; w++) { const x = rodGrains({...rod, w}); M.push([w, (x.lo + x.hi) / 2]); }
     for (let i = 0; i < M.length - 1; i++) if (cw >= M[i][1] && cw < M[i + 1][1]) return M[i][0] + (cw - M[i][1]) / (M[i + 1][1] - M[i][1]);
+    /* schwerer als die Mitte der höchsten Klasse: mit dem Abstand der letzten beiden Klassen weiterrechnen */
+    const a = M[M.length - 2], b = M[M.length - 1];
+    if (a && cw >= b[1]) return b[0] + (cw - b[1]) / (b[1] - a[1]);
     return null;
   }
   /* Dieselbe Schnur eine Klasse höher: Gewicht der ersten 9,1 m und ob eine schnelle Einhandrute das noch verträgt */
@@ -343,7 +348,7 @@
       }
       else if (ld.st === "ok") add("ok", T(`Keule in der Norm: ${grG(ld.free)} frei für die Fliege.`, `Head within the norm: ${grG(ld.free)} left for the fly.`));
       else if (ld.st === "lo") add("warn", T(`Keule ${grG(rod.gr.lo - ld.cw)} leichter als die Norm deiner Rute.`, `Head ${grG(rod.gr.lo - ld.cw)} lighter than your rod's norm.`));
-      else if (ld.st === "over") add("warn", T(`Keule ${grG(-ld.free)} über der Norm, noch innerhalb einer Klasse mehr (#${w + 1}).`, `Head ${grG(-ld.free)} above the norm, still within one class up (#${w + 1}).`));
+      else if (ld.st === "over") add("warn", T(`Keule ${grG(-ld.free)} über der Norm, noch innerhalb einer Klasse mehr${rod.up ? ` (#${w + 1})` : ""}.`, `Head ${grG(-ld.free)} above the norm, still within one class up${rod.up ? ` (#${w + 1})` : ""}.`));
       else if (ld.st === "max") {
         const eq = eqClass(ld.cw), byMaker = !rod.two || byCls(l);
         add(byMaker ? "warn" : "no", byMaker ? T(`Der Hersteller baut sie für #${w}, die Keule liegt aber ${grG(-ld.free)} über der Norm${eq ? ` und wiegt so viel wie #${eq}` : ""}. Sie lädt die Rute deutlich stärker.`, `The maker builds it for #${w}, but the head is ${grG(-ld.free)} above the norm${eq ? `, as heavy as a #${eq}` : ""}. It loads the rod much harder.`)
@@ -456,8 +461,25 @@
     fixCfg = fixFor(o[0]);
     return `<p class="rd-note">${h(rod.two ? T(`${o.length} weitere sind für Einhandruten.`, `${o.length} more are for single-hand rods.`) : T(`${o.length} weitere sind für Zweihand- und Switch-Ruten.`, `${o.length} more are for two-hand and switch rods.`))} <button type="button" class="linkbtn" data-lg="fix">${h(T("Rute umstellen", "Change the rod"))}</button></p>`;
   }
-  /* Nichts gefunden: sagen, warum, und bei falscher Rutenart die Rute umstellen */
+  /* Nichts gefunden: die kleinste Lockerung (Marke, Klasse, Einsatz) suchen, die Treffer bringt, und als Knopf anbieten; hilft keine, passt die Rutenart nicht */
+  const LOOSE = ["brand", "fit", "use"];
+  function loosened() {
+    const on = {brand: brand !== "all", fit, use: use !== "any"}, ks = LOOSE.filter(k => on[k]);
+    const sets = ks.map(k => [k]).concat(ks.flatMap((a, i) => ks.slice(i + 1).map(b => [a, b])), ks.length > 2 ? [ks] : []);
+    for (const s of sets) {
+      const n = D.filter(l => has(l, s.includes("use") ? "any" : use) && okPart(l) && (!fit || s.includes("fit") || fits(l) !== false) && (brand === "all" || s.includes("brand") || l.b === brand)).length;
+      if (n) return {s, n};
+    }
+    return null;
+  }
   function emptyTxt() {
+    const lo = loosened();
+    if (lo) {
+      const NM = {brand: () => T(`die Marke ${BR[brand].n}`, `the brand ${BR[brand].n}`), fit: () => rod.two ? T("das grain-Fenster deiner Rute", "your rod's grain window") : T(`die Klasse #${rod.w}`, `weight #${rod.w}`),
+        use: () => { const t = inGrp(use) ? USES[+use.slice(1)][0] : UN[use] || use; return T(`den Einsatz „${t}“`, `the use “${t}”`); }};
+      const without = lo.s.map(k => NM[k]()).join(T(" und ", " and "));
+      return `<p class="rd-note">${h(T(`Zu dieser Auswahl gibt es keine Schnur. Ohne ${without} ${lo.n === 1 ? "ist es eine" : `sind es ${lo.n}`}.`, `No line matches this choice. Without ${without} there ${lo.n === 1 ? "is one" : `are ${lo.n}`}.`))}</p><button type="button" class="chip-btn lg-fix" data-lg="loose" data-v="${lo.s.join(",")}">${h(lo.n === 1 ? T("Diese Schnur zeigen", "Show this line") : T(`Diese ${lo.n} Schnüre zeigen`, `Show these ${lo.n} lines`))}</button>`;
+    }
     const ot = D.find(l => okPart(l) && (brand === "all" || l.b === brand)) || D.find(l => okPart(l));
     if (!ot) return `<p class="rd-note">${h(T("Diese Kombination aus Typ, System und Dichte gibt es bei keinem der Hersteller.", "None of the makers offers this combination of type, system and density."))}</p>`;
     fixCfg = fixFor(ot);
@@ -488,7 +510,7 @@
       ${ls.length ? `<div class="lg-tw"><table class="lg-tab"><thead><tr><th scope="col">${h(T("Schnur", "Line"))}</th><th scope="col" class="c-o">${h(T("Typ", "Type"))}</th><th scope="col" class="c-o">${h(T("Dichte", "Density"))}</th><th scope="col">${h(T("Passende Ruten", "Suits rods"))}</th><th scope="col" class="c-o">${h(rod.two ? T("Kopf", "Head") : T(`Keule #${rod.w}`, `Head #${rod.w}`))}</th><th scope="col">${h(T("Belastung", "Load"))}</th></tr></thead>
         <tbody>${vis.map(({l, i}) => row(l, i)).join("")}</tbody></table></div>` : `${emptyTxt()}`}
       ${ls.length > max ? `<button type="button" class="linkbtn lg-more" data-lg="more">${h(T(`Alle ${ls.length} zeigen`, `Show all ${ls.length}`))}</button>` : ""}
-      ${hidden && fit ? `<p class="rd-note">${h(T(`${hidden} weitere gibt es nicht in deiner Klasse.`, `${hidden} more are not made in your weight.`))} <button type="button" class="linkbtn" data-lg="fit" data-v="0">${h(T("Trotzdem zeigen", "Show them anyway"))}</button></p>` : ""}${ls.length ? more : ""}${sysBox}`;
+      ${hidden && fit && ls.length ? `<p class="rd-note">${h(T(`${hidden} weitere gibt es nicht in deiner Klasse.`, `${hidden} more are not made in your weight.`))} <button type="button" class="linkbtn" data-lg="fit" data-v="0">${h(T("Trotzdem zeigen", "Show them anyway"))}</button></p>` : ""}${ls.length ? more : ""}${sysBox}`;
   }
   /* ---------- Gewichte: Rute, was sie trägt, Keule der gewählten Schnur, Rest für die Fliege ---------- */
   const W = LINE_DATA.weights || {rods: [], flies: []};
@@ -502,7 +524,7 @@
   }
   /* ---------- Belastungsanzeige: Fenster der Rute, Keule, Rest für die Fliege, Reserve einer Klasse ---------- */
   function drawWt() {
-    const rw = rodWeight(), win = rod.gr, up = rod.up, l = sel != null ? D[sel] : null, ld = l ? load(l) : {st: "none", cw: null}, hx = ld.hx, cw = ld.cw;
+    const rw = rodWeight(), win = rod.gr, up = upOf(), est = !rod.up, l = sel != null ? D[sel] : null, ld = l ? load(l) : {st: "none", cw: null}, hx = ld.hx, cw = ld.cw;
     const oz = g => n1(g / 28.35, 1);
     const wl = $("#rodWline");
     if (wl) wl.innerHTML = rw ? `${h(T("Gewicht", "Weight"))} <b>${h(T(`etwa ${rw.est} g`, `about ${oz(rw.est)} oz`))}</b> <span>(${h(T(`${oz(rw.est)} oz, geschätzt aus Herstellerangaben`, `${rw.est} g, estimated from maker data`))})</span>` : "";
@@ -512,7 +534,8 @@
     /* Rutenaktion (nur Einhand): schnell = eine Klasse mehr ist nutzbar, langsam und mittel = keine Reserve über der Norm */
     const fast = rod.over === 2 && !!up, noUp = rod.over === 0, res = noUp ? null : up;
     const actTxt = noUp ? (rod.act === 0 ? T("Langsame Aktion: bei der Klasse bleiben, schwerer wirkt sie träge.", "Slow action: stay with the rod's size; heavier makes it sluggish.") : T("Mittlere Aktion: bei der Klasse bleiben, schwerer wirkt sie träge.", "Medium action: stay with the rod's size; heavier makes it sluggish.")) : "";
-    const upTxt = noUp ? actTxt : !up ? "" : fast ? T(`Schnelle Aktion: verträgt auch #${rod.w + 1}, bis ${Math.round(up.hi)} grain (${n1(up.hi / GR, 1)} g)`, `Fast action: also handles #${rod.w + 1}, up to ${Math.round(up.hi)} grains`) : T(`eine Klasse schwerer (#${rod.w + 1}): bis ${Math.round(up.hi)} grain (${n1(up.hi / GR, 1)} g)`, `one class heavier (#${rod.w + 1}): up to ${Math.round(up.hi)} grains`);
+    const upG = up ? n1(up.hi / GR, 1) : "", upTxt = noUp ? actTxt : !up ? "" : est ? (fast ? T(`Schnelle Aktion: verträgt auch etwas mehr, geschätzt bis ${Math.round(up.hi)} grain (${upG} g)`, `Fast action: also handles a little more, estimated up to ${Math.round(up.hi)} grains`)
+      : T(`eine Klasse schwerer: geschätzt bis ${Math.round(up.hi)} grain (${upG} g)`, `one class heavier: estimated up to ${Math.round(up.hi)} grains`)) : fast ? T(`Schnelle Aktion: verträgt auch #${rod.w + 1}, bis ${Math.round(up.hi)} grain (${n1(up.hi / GR, 1)} g)`, `Fast action: also handles #${rod.w + 1}, up to ${Math.round(up.hi)} grains`) : T(`eine Klasse schwerer (#${rod.w + 1}): bis ${Math.round(up.hi)} grain (${n1(up.hi / GR, 1)} g)`, `one class heavier (#${rod.w + 1}): up to ${Math.round(up.hi)} grains`);
     const big = cw == null ? `<p class="lg-big na">${h(!l ? T("Keine Schnur bei dieser Auswahl.", "No line for this choice.")
         : hx ? (rod.two ? T("Nicht vergleichbar: Der Hersteller nennt hier die ersten 9,1 m, das Fenster der Rute gilt für den ganzen Kopf.", "Not comparable: the maker gives the first 30 ft here, the rod window covers the whole head.")
           : T("Nicht vergleichbar: Der Hersteller nennt nur die ganze Keule, das Fenster der Rute gilt für die ersten 9,1 m.", "Not comparable: the maker only gives the whole head, the rod window covers the first 30 ft."))
@@ -534,7 +557,7 @@
     const fl = (W.flies || []).map(f => `${T(f.de, f.en)} ${n1(f.g, f.g < 1 ? 2 : 1)} g`).join(" · ");
     $("#lgWt").innerHTML = `<div class="lg-wh"><h4>${h(T("Belastung der Rute", "Rod load"))}</h4>${pill(ld, true)}</div>${big}
       <div class="wt-bar" role="img" aria-label="${h(T("Keule gegen das Fenster der Rute", "Head against the rod window"))}: ${h(cw == null ? "–" : grG(cw))}">${bar}</div>
-      <div class="wt-scale" aria-hidden="true"><span>0</span><span style="left:${pc((win.lo + win.hi) / 2)}">#${rod.w}</span>${res ? `<span style="left:${pc(res.hi)}">#${rod.w + 1}</span>` : ""}</div>
+      <div class="wt-scale" aria-hidden="true"><span>0</span><span style="left:${pc((win.lo + win.hi) / 2)}">#${rod.w}</span>${res ? `<span style="left:${pc(res.hi)}">${est ? "+1" : `#${rod.w + 1}`}</span>` : ""}</div>
       <div class="wt-leg"><span><i class="wl"></i>${h(T("Keule", "Head"))}</span><span><i class="wf"></i>${h(T("frei nach Norm", "free by the norm"))}</span>${fast && cw > win.hi ? `<span><i class="wt"></i>${h(T("über der Norm, verträgt die schnelle Rute", "above the norm, fine for the fast rod"))}</span>` : ""}${!fast || cw > up.hi ? `<span><i class="wo"></i>${h(fast ? T("mehr als eine Klasse darüber", "more than one class above") : T("über der Norm", "above the norm"))}</span>` : ""}${res && (cw == null || cw < res.hi) ? `<span><i class="wr"></i>${h(fast ? T("verträgt sie auch: bis eine Klasse schwerer", "also fine: up to one class heavier") : T("Reserve bis eine Klasse schwerer", "reserve up to one class heavier"))}</span>` : ""}<span>${h(unit)}</span></div>
       <dl>
         <dt>${h(T("Rutengewicht", "Rod weight"))}</dt><dd>${rw ? `${h(T(`etwa ${rw.est} g`, `about ${oz(rw.est)} oz`))} <span>(${h(T(`${oz(rw.est)} oz, meist ± ${rw.res} g`, `${rw.est} g, usually ± ${rw.res} g`))})</span>
@@ -561,6 +584,7 @@
     else if (flt[k]) { flt[k] = v; all = false; relax(k); }
     else if (k === "show") { const [f, x] = v.split(":"); mode = "find"; flt.ty = flt.sy = flt.dz = "all"; flt[f] = x; all = false; relax(f); draw(); $("#lgOut").scrollIntoView({block: "start"}); return; }
     else if (k === "brand") { brand = v; all = false; }
+    else if (k === "loose") { const s = v.split(","); if (s.includes("brand")) brand = "all"; if (s.includes("fit")) fit = false; if (s.includes("use")) use = "any"; all = false; }
     else if (k === "fit") fit = v === "1"; else if (k === "more") all = true;
     else if (k === "pick") { sel = +v; picked = true; }
     else if (k === "mode") { mode = v; if (mode === "check" && chk == null) chk = sel; if (mode === "check" && chk != null) q = D[chk].n; if (mode === "find" && chk != null) { sel = chk; picked = true; } }

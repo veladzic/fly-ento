@@ -396,7 +396,7 @@
   }
   function load3d() {
     if (r3) return; r3 = "wait";
-    loadThree(RV).then(() => window.ROD3D ? 0 : loadScript("rod3d.js?v=" + RV)).then(() => { ROD3D.mount($("#r3Stage")); r3 = "on"; draw3d(); })
+    loadThree(RV).then(() => window.ROD3D ? 0 : loadScript("rod3d.js?v=" + RV)).then(() => { ROD3D.mount($("#r3Stage")); ROD3D.view($("#rod3d").dataset.view || "side"); r3 = "on"; draw3d(); })
       .catch(err => { console.error("3D-Ansicht der Rute fehlgeschlagen", err); r3 = "off"; $("#r3Stage").innerHTML = `<p class="rd-hint">${h(T("Die 3D-Ansicht läuft auf diesem Gerät nicht. Die Maße stehen darunter.", "The 3D view does not run on this device. The measurements are below."))}</p>`; $(".r3-seg").hidden = true; });
   }
   function drawOut() {
@@ -422,7 +422,9 @@
   /* Der Schnur-Ratgeber (lineguide.js) hört mit: Rutentyp, Klasse, Aktion, Kopf und das grain-Fenster */
   /* Fenster der nächsten Klasse: so viel Reserve hat man, wenn man für große Fliegen eine Klasse schwerer wählt */
   const upGr = c => { try { return grains({...c, w: c.w + 1}); } catch (e) { return null; } };
-  const now = () => ({...A, gr: grains(A), up: upGr(A), two: TYPES[A.type].two, over: overOf(A), name: label(A)});
+  /* Über der höchsten Klasse gibt es kein Fenster mehr: Obergrenze aus dem Abstand der Klassen darunter geschätzt (der kleinere der letzten beiden Schritte) */
+  const upEst = c => { if (upGr(c)) return null; const hi = n => grains({...c, w: n}).hi, w = c.w; try { return {hi: hi(w) + Math.min(hi(w) - hi(w - 1), hi(w - 1) - hi(w - 2))}; } catch (e) { return null; } };
+  const now = () => ({...A, gr: grains(A), up: upGr(A), upEst: upEst(A), two: TYPES[A.type].two, over: overOf(A), name: label(A)});
   const tell = () => host.dispatchEvent(new CustomEvent("rod-change", {detail: now()}));
   function draw() { drawCtl(); drawOut(); tell(); }
 
@@ -446,7 +448,7 @@
   host.addEventListener("pointerover", e => { const ax = e.target.closest("#rdSvg [data-ax]"); if (ax && e.pointerType === "mouse" && focus !== +ax.dataset.ax) { focus = +ax.dataset.ax; drawOut(); } });
   host.addEventListener("input", e => {
     if (e.target.id === "rcLen") { A.len = +e.target.value; $('label[for="rcLen"]').innerHTML = `${h(T("Länge", "Length"))} <b>${ft(A.len)}</b> <span>(${m(A.len)} m)</span>`; drawOut(); tell(); }
-    if (e.target.id === "rcW") { A.w = +e.target.value; $('label[for="rcW"]').innerHTML = `${h(T("Schnurklasse", "Line weight"))} <b>#${A.w}</b>`; drawOut(); tell(); }
+    if (e.target.id === "rcW") { A.w = +e.target.value; $('label[for="rcW"]').innerHTML = `${h(T("Schnurklasse", "Line weight"))} <b>#${A.w}</b>`; const o = $("#rodCtl .rod-over"); if (o) o.textContent = overTxt(A); drawOut(); tell(); }
   });
   window.rodNow = now;
   /* Für die Schnur-Prüfung: Fenster und Bereiche je Rutentyp */

@@ -54,8 +54,9 @@
     const addPat = name => { const k = fold(name); if (name && !pats.has(k)) pats.set(k, name); };
     if (typeof ALL !== "undefined") ALL.forEach(g => (g.flies || []).forEach(addPat));
     if (typeof FB !== "undefined" && FB.FLIES) FB.FLIES.forEach(f => addPat(f.name));
-    pats.forEach(name => { const gs = typeof ALL !== "undefined" ? ALL.filter(g => (g.flies || []).some(f => fold(f) === fold(name))).map(g => T(g.de, g.en || g.de)) : [];
-      add("pat", name, gs.length ? T("imitiert ", "imitates ") + gs.slice(0, 3).join(", ") : "", gs.join(" "), () => { if (window.atlasFind) atlasFind(name); else showTab("atlas"); }); });
+    /* Kennt der Atlas den Namen nicht, führt der Treffer zum Insekt, bei dem das Muster steht */
+    pats.forEach(name => { const gr = typeof ALL !== "undefined" ? ALL.filter(g => (g.flies || []).some(f => fold(f) === fold(name))) : [], gs = gr.map(g => T(g.de, g.en || g.de));
+      add("pat", name, gs.length ? T("imitiert ", "imitates ") + gs.slice(0, 3).join(", ") : "", gs.join(" "), () => { if (gr.length && !inAtlas(name)) { showTab("tree"); openGroup(gr[0].id); } else if (window.atlasFind) atlasFind(name); else showTab("atlas"); }); });
     /* Wiki-Artikel stehen als aufklappbare Abschnitte auf ihren Themenseiten und werden unten mit erfasst */
     /* Knoten */
     if (typeof KNOTS !== "undefined") KNOTS.forEach(k => add("knot", T(k.name.de, k.name.en), "", k.use ? T(k.use.de, k.use.en) : "", () => fakeClick(document.body, "data-knot", k.id)));
@@ -133,7 +134,9 @@
   /* Index bei jedem Öffnen neu: Seiten zeichnen Inhalte neu, alte Verweise auf Elemente wären sonst tot */
   function open(q) {
     lastFocus = document.activeElement; box.hidden = false; IDX = null; document.body.classList.add("sx-open");
-    if (q != null) inp.value = q; run(); inp.focus(); inp.select();
+    if (q != null) inp.value = q; run(); inp.focus();
+    /* übernommener Text: Cursor ans Ende, damit man weitertippen kann; sonst die letzte Suche markieren, damit Tippen sie ersetzt */
+    if (q != null) inp.setSelectionRange(inp.value.length, inp.value.length); else inp.select();
   }
   function close() { box.hidden = true; document.body.classList.remove("sx-open"); if (lastFocus && lastFocus.focus) lastFocus.focus(); }
   function choose(i) { const e = hits[i]; if (!e) return; close(); try { e.act(); } catch (err) { console.error(err); } }

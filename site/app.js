@@ -325,16 +325,19 @@ function drawRecent() {
     if (g.classList.contains("wx-page")) showTab(g.dataset.go); else pick(+g.dataset.n); });
   pick(0);
 })();
+/* Zeigt der Muster-Atlas zu diesem Namen etwas? (neu.js) */
+const inAtlas = name => !!window.atlasHas && atlasHas(name);
 $("#homeMonth").textContent = MONTHS_LONG[NOW];
 (function homeActive() {
   const all = ALL.filter(g => g.season[NOW] >= 2).sort((a, b) => b.season[NOW] - a.season[NOW] || a.de.localeCompare(b.de, LANG));
   const gs = all.slice(0, 6), lv = [T("", ""), T("vereinzelt", "occasional"), T("aktiv", "active"), T("Hauptzeit", "peak")];
   $("#homeActive").innerHTML = gs.map(g => `<button type="button" class="hn-card l${g.season[NOW]}" data-open="${g.id}"><img loading="lazy" src="${photo(g.img)}" alt=""><span><b>${esc(g.de)}</b><i>${esc(lv[g.season[NOW]])} · ${T("Haken", "Hook")} ${esc(hookTxt(g))}</i><em>${esc((g.flies || []).slice(0, 2).join(", "))}</em></span></button>`).join("") +
     (all.length > 6 ? `<div class="pillrow hn-more">${all.slice(6).map(g => `<button type="button" class="pill" data-open="${g.id}">${esc(g.de)}</button>`).join("")}</div>` : "");
-  const pats = [...new Set(gs.flatMap(g => g.flies || []))].slice(0, 10);
-  $("#homePats").innerHTML = pats.length ? `<span>${T("Passende Muster:", "Matching patterns:")}</span>${pats.map(f => `<button type="button" class="pill" data-atfind="${esc(f)}">${esc(f)}</button>`).join("")}` : "";
+  const pats = new Map(); gs.forEach(g => (g.flies || []).forEach(f => pats.has(f) || pats.set(f, g)));
+  /* Muster, die der Atlas kennt, führen dorthin, die übrigen zu ihrem Insekt. Erst zeichnen, wenn Atlas und Baukasten geladen sind */
+  document.addEventListener("DOMContentLoaded", () => { $("#homePats").innerHTML = pats.size ? `<span>${T("Passende Muster:", "Matching patterns:")}</span>${[...pats].slice(0, 10).map(([f, g]) => `<button type="button" class="pill" ${inAtlas(f) ? `data-atfind="${esc(f)}" title="${T("Im Muster-Atlas zeigen", "Show in the pattern atlas")}"` : `data-open="${g.id}" title="${T("Insekt zeigen", "Show the insect")}: ${esc(g.de)}"`}>${esc(f)}</button>`).join("")}` : ""; });
 })();
-$("#homeActive").addEventListener("click", e => { const b = e.target.closest("[data-open]"); if (b) openGroup(b.dataset.open); });
+["#homeActive", "#homePats"].forEach(s => $(s).addEventListener("click", e => { const b = e.target.closest("[data-open]"); if (b) openGroup(b.dataset.open); }));
 $("#homeSearch").addEventListener("submit", e => { e.preventDefault(); const q = $("#homeQ").value; if (window.siteSearch) return siteSearch(q); showTab("tree"); $("#q").value = q; $("#q").dispatchEvent(new Event("input", {bubbles: true})); });
 
 /* ========== Organigramm ========== */
@@ -479,7 +482,7 @@ function openGroup(id) {
    <h4>${T("Hakengrößen-Bereich", "Hook size range")}</h4>${hookBar(g)}</div>
   <div><p>${esc(g.info)}</p>
    <h4>${T("Fischen mit …", "Fishing it …")}</h4><p>${esc(g.tip)}</p>
-   <h4>${T("Muster", "Patterns")}</h4><div class="pillrow">${g.flies.map(f => `<button type="button" class="pill" data-atfind="${esc(f)}">${esc(f)}</button>`).join("")}</div>
+   <h4>${T("Muster", "Patterns")}</h4><div class="pillrow">${g.flies.map(f => inAtlas(f) ? `<button type="button" class="pill" data-atfind="${esc(f)}">${esc(f)}</button>` : `<span class="pill plain">${esc(f)}</span>`).join("")}</div>
    ${g.sub.length ? `<h4>${T("Untergruppen &amp; wichtige Arten", "Subgroups &amp; key species")}</h4><ul class="subs">${g.sub.map(subLi).join("")}</ul>${["mayfly", "caddis", "stone"].includes(g.order || g.orderId) ? `<div class="pillrow"><button type="button" class="pill" data-go="${g.order || g.orderId}">${esc(g.orderDe)} ${T("im Detail: Lebenszyklus, Arten, Muster →", "in detail: life cycle, species, patterns →")}</button></div>` : ""}` : ""}
    <h4>${T("Saison (Mitteleuropa)", "Season (Central Europe)")}</h4>${seasonBar(g)}<p class="hint">${T("Hochsaison", "Peak season")}: ${esc(peakM.slice(0, 4).join(", "))}${peakM.length > 4 ? " …" : ""}</p>
    <h4>${T("Verbreitung", "Distribution")}</h4><div class="regbars">${regs}</div><p class="hint">${esc(g.geoNote)}</p>

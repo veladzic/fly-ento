@@ -33,7 +33,7 @@
     PN = {m, fb: !!fb}; return m; };
   const exLinks = str => str.split(/,\s*/).map(x => { const k = pkey(x), m = patNames(); let hit = m.get(k);
     if (!hit) for (const [pk, v] of m) if (k.startsWith(pk + " ")) { hit = v; break; }
-    return hit ? `<button type="button" class="linkbtn" data-atfind="${esc(hit)}">${esc(x)}</button>` : esc(x); }).join(", ");
+    return hit && inAtlas(hit) ? `<button type="button" class="linkbtn" data-atfind="${esc(hit)}">${esc(x)}</button>` : esc(x); }).join(", ");
   const fold1 = (title, body, chip, art) => `<details class="gl${art ? " ty-has-art" : ""}" data-t="${esc(title)}"><summary>${art ? `<span class="ty-thumb">${art}</span>` : ""}<span class="ty-st">${esc(title)}</span>${chip ? `<span class="chip">${esc(chip)}</span>` : ""}</summary><div class="gl-b">${art ? `<div class="ty-pic">${art}</div>` : ""}${body}</div></details>`;
   const big = (fn, x) => typeof TYART === "function" && TYART[fn] ? `<figure class="ty-fig">${TYART[fn]()}<figcaption>${esc(L(x))}</figcaption></figure>` : "";
 

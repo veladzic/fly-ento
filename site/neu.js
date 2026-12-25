@@ -207,16 +207,23 @@ const PREY = [
     EXTRA = FB.FLIES.filter(f => !used.has(f.id)).map(f => { const h = f.slots.find(s => s.type === "hook"); const i = BINFO[f.id]; return i ? [f.name, i[0], i[1], i[2], i[3], i[4].filter(g => GROUP_BY_ID[g]), recOf(f.id), f.id] : [f.name, FTYPE[f.type] || FB.TYPES[f.type] || "", f.tag, h ? "#" + h.size : "", "", [], recOf(f.id), f.id]; }).sort((a, b) => a[0].localeCompare(b[0], LANG));
   }
   const typesOf = () => ["Alle", ...Array.from(new Set(allRows().map(p => p[1]).filter(Boolean)))];
+  /* Suchtext einer Zeile: Name, Typ, Imitation, Haken, Einsatz, alter Name und Insektengruppen */
+  const rowText = p => fold(p.slice(0, 5).join(" ") + " " + (p[8] || "") + " " + p[5].map(g => GROUP_BY_ID[g] ? GROUP_BY_ID[g].de : "").join(" "));
   function drawAtlas() {
     buildExtras();
     $("#atTypes").innerHTML = typesOf().map(t => `<button type="button" class="chip-btn ${t === at ? "on" : ""}" data-at="${E(t)}">${E(t === "Alle" ? ALL_L : t)}</button>`).join("");
     const q = fold(aq.trim());
-    const list = allRows().filter(p => (at === "Alle" || p[1] === at) && (!q || fold(p.slice(0, 5).join(" ") + " " + (p[8] || "") + " " + p[5].map(g => GROUP_BY_ID[g] ? GROUP_BY_ID[g].de : "").join(" ")).includes(q)));
+    const list = allRows().filter(p => (at === "Alle" || p[1] === at) && (!q || rowText(p).includes(q)));
     $("#atCount").textContent = list.length + T(" Muster, alle auch im Baukasten", list.length === 1 ? " pattern, also in the fly builder" : " patterns, all also in the fly builder");
     const shown = list.slice(0, atLim);
     $("#atBody").innerHTML = shown.map(p => `<tr><td data-label="${T("Muster", "Pattern")}"><b>${E(p[0])}</b>${p[8] ? `<small class="at-alias">${E(p[8])}</small>` : ""}${p[6] ? ` <button type="button" class="pill" data-rec="${p[6]}">${T("Rezept", "Recipe")}</button>` : ""}${p[7] ? ` <button type="button" class="pill" data-bfly="${p[7]}">${T("Im Baukasten", "In the fly builder")}</button>` : ""}</td><td data-label="${T("Typ", "Type")}">${E(p[1])}</td><td data-label="${T("Imitiert", "Imitates")}">${E(p[2])}${p[5].length ? `<div class="pillrow">${p[5].map(pill).join("")}</div>` : ""}</td><td data-label="${T("Haken", "Hook")}">${E(p[3])}</td><td data-label="${T("Einsatz", "Use")}">${E(p[4])}</td></tr>`).join("") || `<tr><td colspan="5">${T("Kein Muster gefunden.", "No pattern found.")}</td></tr>`;
     const more = $("#atMore"); more.classList.toggle("hidden", list.length <= atLim); more.textContent = T("Weitere " + Math.min(24, list.length - atLim) + " Muster anzeigen (" + (list.length - atLim) + " übrig)", "Show " + Math.min(24, list.length - atLim) + (list.length - atLim === 1 ? " more pattern (" : " more patterns (") + (list.length - atLim) + " left)");
   }
+  /* Kennt der Atlas einen Musternamen? Damit nur Namen zum Knopf in den Atlas werden, zu denen er etwas zeigt. Die Suchtexte werden neu gebaut, sobald der Baukasten geladen ist */
+  let TXT = null, txtFb = false;
+  window.atlasHas = name => { const fb = typeof FB !== "undefined", q = fold(String(name || "").trim());
+    if (!TXT || txtFb !== fb) { buildExtras(); TXT = allRows().map(rowText); txtFb = fb; }
+    return !!q && TXT.some(t => t.includes(q)); };
   window.atlasRefresh = drawAtlas;
   window.atlasRowFor = id => { buildExtras(); return allRows().find(p => p[7] === id) || null; };
   window.atlasFind = name => { aq = name || ""; at = "Alle"; atLim = 24; const i = $("#atQ"); if (i) i.value = aq; drawAtlas(); showTab("atlas"); };
