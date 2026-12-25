@@ -175,7 +175,7 @@ const DATA = [
     { id:"perlidae", de:"Große Steinfliegen", en:"Golden Stones", lat:"Perlidae", hook:[6,10],
       info:"Große, gelb-braune Larven mit mehrjähriger Entwicklung – das ganze Jahr ein Happen. In Europa vertreten durch Perla, Dinocras; in Nordamerika durch Hesperoperla/Calineuria.",
       tip:"Große Nymphe (Kaufmann’s Stone, Rubber Legs) tief führen, im Sommer Stimulator oder Golden Stone Adult am Ufer.",
-      flies:["Golden Stone Nymph","Stimulator"], img:"ins_perlidae.jpg", fly:"fly_grosse-steinfliegen.jpg", flyName:"Golden Stone",
+      flies:["Golden Stone Nymph","Stimulator"], img:"sub_perla-bipunctata-grandis.jpg", fly:"fly_grosse-steinfliegen.jpg", flyName:"Golden Stone",
       season:S("5:2,6-8:3,9:1"), day:"Tag", water:"Fließgewässer",
       geo:R("NA3 MA1 SA1 EU3 NAS2 ME1 AF1 AS3"), geoNote:"Fast weltweit verbreitet (nicht in der Antarktis und in Teilen Afrikas); Zeiger für saubere, sauerstoffreiche Fließgewässer." },
     { id:"perlodidae", de:"Perlodiden", en:"Yellow Sally", lat:"Perlodidae", hook:[12,16],

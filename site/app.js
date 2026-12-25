@@ -386,9 +386,8 @@ function foldSections(root, open = [0]) {
 })();
 /* Gibt es zu diesem Namen ein Muster? (neu.js) */
 const inAtlas = name => !!window.atlasHas && atlasHas(name);
-/* ========== Organigramm ========== */
-const chev = '<svg class="chev" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
-const state = {filter: "all", month: "", only: false, q: ""};
+/* ========== Insektengruppen: Zustand ========== */
+const state = {filter: "all", month: "", q: "", open: ""};
 
 
 const abbr = t => esc(t).replace(/(BWO|PMD|Hendrickson)/g, m => `<abbr title="${esc(GLOSS[m])}">${m}</abbr>`);
@@ -401,94 +400,43 @@ function pics(g, alt = true) {
   return `<div class="pics${g.fly ? "" : " single"}"><figure><img loading="lazy" src="${photo(g.img)}" alt="${esc(g.de)} – ${T("Insekt", "insect")}"><figcaption class="mono">${T("Insekt", "Insect")}</figcaption></figure>${flyPic}</div>`;
 }
 
-/* Untergruppen-Fotos als Streifen auf der Gruppenkarte */
-const subThumbs = g => {
-  const withPic = typeof SUBPHOTO !== "undefined" ? g.sub.filter(s => SUBPHOTO[s[0]]) : [];
-  if (!withPic.length) return "";
-  return `<div class="subthumbs"><span class="stl">${T("Untergruppen", "Subgroups")}</span>${withPic.slice(0, 5).map(s => `<button type="button" class="sth" data-open="${g.id}" title="${esc(s[1])} (${esc(s[0])})"><img loading="lazy" src="${photo(SUBPHOTO[s[0]].f)}" alt="${esc(s[1])}"></button>`).join("")}${g.sub.length > withPic.slice(0, 5).length ? `<span class="more-n">+${g.sub.length - withPic.slice(0, 5).length}</span>` : ""}</div>`;
-};
-function groupCard(g) {
-  const flies = g.flies.join(", ") + (g.flyName && !g.flies.some(f => f.toLowerCase() === g.flyName.toLowerCase()) ? T(" · Foto: ", " · Photo: ") + g.flyName : "");
-  const search = [g.orderDe, g.de, g.en, g.lat, flies, g.info, g.tip, g.day, g.water, ...g.sub.map(s => s.join(" "))].join(" ").toLowerCase();
-  return `<article class="group" data-gid="${g.id}" data-search="${esc(search)}">
-  ${pics(g)}
-  ${subThumbs(g)}
-  <div class="gbody"><h3>${esc(g.de)}</h3>${nameLines(g)}
-  <p>${esc(g.info.length > 150 ? g.info.slice(0, g.info.lastIndexOf(" ", 150)) + " …" : g.info)}</p>
-  <div class="chiprow"><span class="chip mono">${T("Haken", "Hook")} ${esc(hookTxt(g))}</span><span class="chip mono act">${esc(g.water)}</span>${g.sub.length ? `<span class="chip mono">${g.sub.length} ${T("Untergruppen", "subgroups")}</span>` : ""}</div>
-  <p class="flies"><b>${T("Muster:", "Patterns:")}</b> ${esc(flies)}</p>
-  <button type="button" class="more" data-open="${g.id}">${T("Details &amp; Verbreitung →", "Details &amp; distribution →")}</button></div></article>`;
+/* Kleine Karte einer Insektengruppe (Foto, Name, eine Zeile) – im Kalender und bei den Insektengruppen */
+const SEAS = T(["nicht aktiv", "möglich", "Hauptzeit", "Hochsaison"], ["not active", "possible", "main season", "peak season"]);
+/* lange Wörter: Trennstelle vor dem Grundwort (Zuckmücken-puppe) */
+const soft = t => esc(t).replace(/[A-Za-zÄÖÜäöüß]{11,}/g, w => w.replace(/(..)(puppe|larve|fliege|haft|käfer|spanner|krebs|wanze|schrecke|mücke|läufer|schwimmer|ameise|raupe|zikade|libelle|wespe|insekt|phleb)/g, "$1&shy;$2"));
+const insCard = (g, line) => `<button type="button" class="ic" data-open="${g.id}"><img loading="lazy" decoding="async" src="${photo(g.img)}" alt=""><b>${soft(g.de)}</b><small>${esc(line)}</small></button>`;
+/* ========== Insektengruppen ==========
+   Ordnungen als Kacheln, die angetippte klappt darunter auf. Mit Suche oder Monat: gleich die passenden Gruppen. */
+const SEEK = {}; ALL.forEach(g => SEEK[g.id] = [g.orderDe, g.de, g.en, g.lat, g.flies.join(" "), g.flyName, g.info, g.tip, g.day, g.water, ...g.sub.map(x => x.join(" "))].join(" ").toLowerCase());
+const nGroups = n => `${n} ${n === 1 ? T("Gruppe", "group") : T("Gruppen", "groups")}`;
+const ordPanel = o => `<div class="op"><div class="op-h"><h4>${esc(o.de)}</h4><small><i>${esc(o.lat)}</i> · ${esc(o.en)}</small></div><p>${esc(o.blurb)}</p>
+  <div class="ig">${o.groups.map(g => insCard(g, g.lat)).join("")}</div>
+  <details class="op-d"><summary>${T("Erkennungsmerkmale und Lebensstadien", "Identifying features and life stages")}</summary><ul>${o.id_features.map(f => `<li>${esc(f)}</li>`).join("")}</ul><div class="stages">${o.stages.map((x, i) => (i ? "<i>→</i>" : "") + `<span>${esc(x)}</span>`).join("")}</div><p>${esc(o.stageTip)}</p></details>
+  ${["mayfly", "caddis", "stone"].includes(o.id) ? `<button type="button" class="btn" data-go="${o.id}">${esc(o.de)} ${T("im Detail", "in detail")}</button>` : ""}</div>`;
+function renderTree() {
+  const q = state.q.trim().toLowerCase(), m = state.month === "" ? null : +state.month, bs = DATA.filter(b => state.filter === "all" || state.filter === b.key);
+  const gs = bs.flatMap(b => b.orders.flatMap(o => o.groups)).filter(g => (!q || SEEK[g.id].includes(q)) && (m === null || g.season[m] > 0));
+  const block = (t, list, line) => list.length ? `<h4 class="cl">${esc(t)}<span>${list.length}</span></h4><div class="ig">${list.map(g => insCard(g, line(g))).join("")}</div>` : "";
+  $("#treeBox").innerHTML = m !== null ? [3, 2, 1].map(l => block(SEAS[l][0].toUpperCase() + SEAS[l].slice(1), gs.filter(g => g.season[m] === l), g => g.day)).join("")
+    : q ? bs.flatMap(b => b.orders).map(o => block(o.de, o.groups.filter(g => gs.includes(g)), g => g.lat)).join("")
+    : bs.map(b => `<h3 class="sub">${esc(b.title)}</h3><div class="ig">${b.orders.map(o => `<button type="button" class="ic${o.id === state.open ? " on" : ""}" data-ord="${o.id}" aria-expanded="${o.id === state.open}"><img loading="lazy" decoding="async" src="${photo(o.photo)}" alt=""><b>${soft(o.de)}</b><small>${nGroups(o.groups.length)}</small></button>${o.id === state.open ? ordPanel(o) : ""}`).join("")}</div>`).join("");
+  $("#treeEmpty").classList.toggle("hidden", gs.length > 0);
+  $("#treeHint").textContent = nGroups(gs.length) + (m !== null ? T(` · aktiv im ${MONTHS_LONG[m]} (Mitteleuropa)`, ` · active in ${MONTHS_LONG[m]} (Central Europe)`) : "");
 }
-function orderBlock(o, b) {
-  const open = o.id === "mayfly" && innerWidth > 700;
-  return `<div class="row" data-order="${o.id}"><div class="tick"></div><div class="order${open ? " open" : ""}">
-  <button class="ohead" type="button" aria-expanded="${open}" aria-controls="p-${o.id}">
-   <div class="thumb"><img src="${photo(o.photo)}" alt="${esc(o.de)}"></div>
-   <div class="otext"><span class="t">${esc(o.de)}</span><span class="s mono">${esc(o.en)} · <i>${esc(o.lat)}</i></span><span class="d">${esc(o.blurb)}</span></div>
-   <div class="oside"><span class="count mono">${o.groups.length} ${o.groups.length === 1 ? T("Gruppe", "group") : T("Gruppen", "groups")}</span>${chev}</div></button>
-  <div class="opanel" id="p-${o.id}">
-   <div class="oinfo"><div class="ibox"><h4>${T("Erkennungsmerkmale", "Identifying features")}</h4><ul>${o.id_features.map(f => `<li>${esc(f)}</li>`).join("")}</ul></div>
-   <div class="ibox"><h4>${T("Lebensstadien", "Life stages")}</h4><div class="stages">${o.stages.map((s, i) => (i ? "<i>→</i>" : "") + `<span>${esc(s)}</span>`).join("")}</div><p>${esc(o.stageTip)}</p></div></div>
-   <div class="grid">${o.groups.map(groupCard).join("")}</div></div></div></div>`;
-}
-function buildTree() {
-  $("#tree").innerHTML = DATA.map(b => `<section class="branch ${b.key}" data-branch="${b.key}"><div class="bar"></div>
-  <div class="bnode-wrap"><div class="vline" style="height:28px"></div><div class="bnode"><b>${esc(b.title)}</b><span class="mono">${esc(b.sub)}</span></div><div class="vline" style="height:24px"></div></div>
-  <div class="spine">${b.orders.map(o => orderBlock(o, b)).join("")}</div></section>`).join("");
-}
-buildTree();
 $("#monthSel").insertAdjacentHTML("beforeend", MONTHS_LONG.map((m, i) => `<option value="${i}">${m}</option>`).join(""));
-
-const setOpen = (o, on) => { o.classList.toggle("open", on); $(".ohead", o).setAttribute("aria-expanded", on); };
-
-function applyFilters() {
-  const q = state.q.trim().toLowerCase(), m = state.month === "" ? null : +state.month;
-  let shown = 0;
-  $$(".branch").forEach(br => {
-    const brOk = state.filter === "all" || br.dataset.branch === state.filter;
-    let any = false;
-    $$("[data-order]", br).forEach(row => {
-      let rowAny = false;
-      $$(".group", row).forEach(card => {
-        const g = ALL.find(x => x.id === card.dataset.gid);
-        const mOk = m === null || g.season[m] > 0;
-        const qOk = !q || card.dataset.search.includes(q);
-        const active = m !== null && g.season[m] >= 2;
-        card.classList.toggle("dim", m !== null && !active);
-        const vis = brOk && qOk && (!state.only || m === null || g.season[m] >= 1);
-        card.classList.toggle("hidden", !vis);
-        if (vis) { rowAny = true; shown++; }
-        let tag = $(".chip.season", card);
-        if (m !== null && vis) {
-          const txt = T(["nicht aktiv", "möglich", "Hauptzeit", "Hochsaison"], ["not active", "possible", "main season", "peak season"])[g.season[m]];
-          if (!tag) { tag = document.createElement("span"); tag.className = "chip mono season"; $(".chiprow", card).appendChild(tag); }
-          tag.textContent = MONTHS[m] + ": " + txt; tag.classList.toggle("act3", g.season[m] === 3); tag.classList.toggle("act2", g.season[m] === 2);
-        } else if (tag) tag.remove();
-      });
-      row.classList.toggle("hidden", !rowAny);
-      if (q && rowAny) setOpen($(".order", row), true);
-      if (rowAny) any = true;
-    });
-    br.classList.toggle("hidden", !brOk || !any);
-  });
-  $("#treeEmpty").classList.toggle("hidden", shown > 0);
-  $("#treeHint").textContent = T(`${shown} Gruppen`, `${shown} ${shown === 1 ? "group" : "groups"}`) + (m !== null ? T(` · Hervorgehoben: aktiv im ${MONTHS_LONG[m]} (Mitteleuropa)`, ` · Highlighted: active in ${MONTHS_LONG[m]} (Central Europe)`) : "");
-}
-$("#q").addEventListener("input", e => { state.q = e.target.value; applyFilters(); });
-$("#monthSel").addEventListener("change", e => { state.month = e.target.value; applyFilters(); });
-$("#onlyActive").addEventListener("change", e => { state.only = e.target.checked; applyFilters(); });
+$("#q").addEventListener("input", e => { state.q = e.target.value; renderTree(); });
+$("#monthSel").addEventListener("change", e => { state.month = e.target.value; renderTree(); });
 $("#branchFilter").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
-  state.filter = b.dataset.f; $$("#branchFilter button").forEach(x => x.classList.toggle("on", x === b)); applyFilters();
+  state.filter = b.dataset.f; $$("#branchFilter button").forEach(x => x.classList.toggle("on", x === b)); renderTree();
 });
-$("#all").onclick = () => $$(".order").forEach(o => setOpen(o, true));
-$("#none").onclick = () => $$(".order").forEach(o => setOpen(o, false));
-sideMenu({search: $("#q"), groups: [[T("Bereich", "Section"), $("#branchFilter")], [T("Aktiv im", "Active in"), $("#treeMonth")]], count: $("#treeHint"), extra: [$("#treeAll")], main: [$("#tab-tree .root"), $("#tree"), $("#treeEmpty")], old: $("#tab-tree .filterbar")});
-applyFilters();
-$("#tree").addEventListener("click", e => {
-  const h = e.target.closest(".ohead"); if (h) { const o = h.parentElement; setOpen(o, !o.classList.contains("open")); return; }
-  const op = e.target.closest("[data-open]"); if (op) { openGroup(op.dataset.open); return; }
-  const f = e.target.closest("figure"); if (f) lightbox(f);
+sideMenu({search: $("#q"), groups: [[T("Bereich", "Section"), $("#branchFilter")], [T("Aktiv im", "Active in"), $("#treeMonth")]], count: $("#treeHint"), main: [$("#treeBox"), $("#treeEmpty")], old: $("#tab-tree .filterbar")});
+renderTree();
+$("#treeBox").addEventListener("click", e => {
+  const op = e.target.closest("[data-open]"); if (op) return openGroup(op.dataset.open);
+  const o = e.target.closest("[data-ord]"); if (!o) return;
+  const id = o.dataset.ord, y = o.getBoundingClientRect().top; state.open = state.open === id ? "" : id; renderTree();
+  const n = $(`#treeBox [data-ord="${id}"]`); n.focus({preventScroll: true}); scrollBy({top: n.getBoundingClientRect().top - y, behavior: "instant"}); /* Kachel bleibt unter dem Finger */
 });
 
 
@@ -635,7 +583,7 @@ function renderRegion() {
   const top = ALL.map(g => [g, g.geo[r.k]]).filter(([g, v]) => v >= 2).sort((a, b) => b[1] - a[1] || a[0].de.localeCompare(b[0].de, LANG));
   const lead = top.filter(([, v]) => v === 3).length;
   $("#regionDetail").innerHTML = `<h3>${esc(r.de)}</h3><div class="sub2 mono">${esc(r.sub)}</div><p>${esc(r.tip)}</p>
-  <div class="lbl">${T(`${lead} Gruppen mit Schwerpunkt in dieser Region · ${top.length - lead} weitere häufig (Klick = Karte, Details öffnen im Organigramm)`, `${lead} groups centered in this region · ${top.length - lead} more common (click = map, details open in the group tree)`)}</div>
+  <div class="lbl">${T(`${lead} Gruppen mit Schwerpunkt in dieser Region · ${top.length - lead} weitere häufig (antippen öffnet die Einzelheiten)`, `${lead} groups centered in this region · ${top.length - lead} more common (tap for details)`)}</div>
   <div class="pillrow">${top.map(([g, v]) => `<button type="button" class="pill l${v}" data-g="${g.id}" title="${esc(g.lat)}">${esc(g.de)}</button>`).join("") || "<span class='hint'>" + T("Keine Gruppen mit hoher Relevanz hinterlegt.", "No high-relevance groups recorded.") + "</span>"}</div>`;
 }
 $("#mapSel").addEventListener("change", renderMap);
@@ -644,31 +592,38 @@ $("#mapRanks").addEventListener("click", e => { const b = e.target.closest("[dat
 $("#regionDetail").addEventListener("click", e => { const b = e.target.closest("[data-g]"); if (b) openGroup(b.dataset.g); });
 
 /* ========== Kalender ========== */
-const calState = {h: "N", f: "all", q: ""};
+const calState = {h: "N", f: "all", m: NOW, all: false};
+/* Jahresband: 12 Felder, dunkler = stärker; der gewählte Monat ist umrandet */
+const yBand = (v, cls) => `<span class="yb ${cls}">${v.map((x, i) => `<i class="s${x}${i === calState.m ? " cur" : ""}"></i>`).join("")}</span>`;
+const yText = v => { const p = Math.max(...v); return `${SEAS[p]}: ${v.map((x, i) => x === p ? MONTHS[i] : "").filter(Boolean).join(", ")}`; };
 function renderCal() {
-  const shift = calState.h === "S" ? 6 : 0, q = $("#calQ").value.trim().toLowerCase();
-  let n = 0, h = `<thead><tr><th style="text-align:left;padding-left:12px">${T("Gruppe", "Group")}</th>${MONTHS.map((m, i) => `<th class="${i === NOW ? "cur" : ""}">${m}</th>`).join("")}</tr></thead><tbody>`;
-  DATA.forEach(b => {
-    if (calState.f !== "all" && calState.f !== b.key) return;
-    b.orders.forEach(o => {
-      const gs = o.groups.filter(g => !q || (g.de + g.en + g.lat + o.de).toLowerCase().includes(q));
-      if (!gs.length) return; n += gs.length;
-      h += `<tr class="grp"><td colspan="13">${esc(o.de)} <span class="mono" style="text-transform:none;letter-spacing:0">· ${esc(o.lat)}</span></td></tr>`;
-      gs.forEach(g => {
-        const cls = {water: "w", land: "l", other: "o"}[b.key];
-        h += `<tr data-g="${g.id}"><td class="name">${esc(g.de)}<small class="mono">${esc(g.lat)} · ${esc(g.day)}</small></td>` +
-          Array.from({length: 12}, (_, i) => { const v = g.season[(i + shift) % 12]; return `<td class="m ${v ? cls + v : "z"}${i === NOW ? " cur" : ""}" title="${MONTHS_LONG[i]}: ${T(["–", "möglich", "Hauptzeit", "Hochsaison"], ["–", "possible", "main season", "peak season"])[v]}"><div></div></td>`; }).join("") + "</tr>";
-      });
-    });
-  });
-  $("#cal").innerHTML = h + "</tbody>"; $("#calN").textContent = T(`${n} Gruppen`, `${n} ${n === 1 ? "group" : "groups"}`);
+  const S = calState.h === "S", at = (g, m) => g.season[(m + (S ? 6 : 0)) % 12], year = g => MONTHS.map((_, m) => at(g, m)), m = calState.m, q = $("#calQ").value.trim().toLowerCase();
+  const br = DATA.filter(b => calState.f === "all" || calState.f === b.key).map(b => [b, b.orders.map(o => [o, o.groups.filter(g => !q || (g.de + g.en + g.lat + o.de).toLowerCase().includes(q))]).filter(x => x[1].length)]);
+  const gs = br.flatMap(([, os]) => os.flatMap(x => x[1])), n = MONTHS.map((_, k) => gs.filter(g => at(g, k) >= 2).length), top = Math.max(1, ...n);
+  /* zuerst Wasserinsekten und was in Europa (Süden: Ozeanien) wichtig ist und nur kurz Saison hat */
+  const rank = g => (g.branch === "water" ? -6 : 0) - 10 * g.geo[S ? "OC" : "EU"] + g.season.reduce((a, b) => a + b, 0) / 4, lvl = l => gs.filter(g => at(g, m) === l).sort((a, b) => rank(a) - rank(b)), L = [3, 2, 1].map(lvl), lim = innerWidth < 700 ? 9 : innerWidth < 1100 ? 10 : 14;
+  const cards = (list, k) => { const cut = calState.all || list.length <= lim + 1 ? list : list.slice(0, lim); return list.length ? `<h4 class="cl">${esc(SEAS[k][0].toUpperCase() + SEAS[k].slice(1))}<span>${list.length}</span></h4><div class="ig">${cut.map(g => insCard(g, g.day)).join("")}</div>${cut.length < list.length ? `<button type="button" class="btn cmore">${T(`Alle ${list.length} zeigen`, `Show all ${list.length}`)}</button>` : ""}` : ""; };
+  const seen = new Set(), fl = window.fliesFor ? L[0].concat(L[1]).slice(0, 14).flatMap(g => fliesFor(g).slice(0, 1)).filter(f => !seen.has(f.id) && seen.add(f.id)).slice(0, 6) : [];
+  $("#calBox").innerHTML = (q ? "" : `<div class="cm" role="group" aria-label="${T("Monat wählen", "Pick a month")}">${n.map((x, k) => `<button type="button" data-m="${k}" aria-pressed="${k === m}"${k === NOW ? ' class="now"' : ""} aria-label="${esc(MONTHS_LONG[k])}: ${T(`${x} Gruppen in der Saison`, `${x} groups in season`)}"><em>${x}</em><i style="height:${(x / top * 56 + 3).toFixed(0)}px"></i><b>${esc(MONTHS[k])}</b></button>`).join("")}</div>
+  <h3 class="sub" id="calNow">${m === NOW ? T(`Jetzt im ${MONTHS_LONG[m]}`, `Now in ${MONTHS_LONG[m]}`) : T(`Im ${MONTHS_LONG[m]}`, `In ${MONTHS_LONG[m]}`)}${S ? T(" auf der Südhalbkugel", " in the southern hemisphere") : ""}</h3>
+  ${cards(L[0], 3)}${cards(L[1], 2)}${fl.length ? `<h4 class="cl">${T("Dazu passende Fliegen", "Matching flies")}</h4><div class="fb">${fl.map(f => flyBtn(f.id)).join("")}</div>` : ""}
+  ${L[2].length ? `<h4 class="cl">${T("Möglich", "Possible")}<span>${L[2].length}</span></h4><div class="pillrow">${L[2].map(g => `<button type="button" class="pill" data-open="${g.id}">${esc(g.de)}</button>`).join("")}</div>` : ""}`) +
+  `<h3 class="sub" id="calYear">${T("Das ganze Jahr", "The whole year")}</h3><div class="yr"><div class="yh"><span></span><span class="yb">${MONTHS.map((x, i) => `<b${i === m ? ' class="cur"' : ""}>${esc(x[0])}</b>`).join("")}</span></div>
+  ${br.map(([b, os]) => os.map(([o, list]) => { const v = MONTHS.map((_, k) => Math.max(...list.map(g => at(g, k)))); return `<details class="yo"${q ? " open" : ""}><summary><span class="yn"><img loading="lazy" src="${photo(o.photo)}" alt=""><span><b>${esc(o.de)}</b><small>${list.length} ${list.length === 1 ? T("Gruppe", "group") : T("Gruppen", "groups")}</small></span></span>${yBand(v, b.key)}<span class="sr">${esc(yText(v))}</span></summary>${list.map(g => `<button type="button" class="yg" data-open="${g.id}"><span class="yn"><b>${esc(g.de)}</b></span>${yBand(year(g), b.key)}<span class="sr">${esc(yText(year(g)))}</span></button>`).join("")}</details>`; }).join("")).join("")}</div>
+  ${gs.length ? `<p class="hint">${T("Kräftige Farbe = Hochsaison, blasse = möglich. Eine Ordnung antippen zeigt ihre Gruppen, eine Gruppe antippen die Einzelheiten.", "Strong color = peak season, pale = possible. Tap an order to see its groups, tap a group for details.")}</p>` : `<p class="empty">${T("Keine Treffer – andere Suche oder Filter probieren.", "No matches – try another search or filter.")}</p>`}`;
+  $("#calN").textContent = T(`${gs.length} Gruppen`, `${gs.length} ${gs.length === 1 ? "group" : "groups"}`);
 }
 $("#calHemi").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; calState.h = b.dataset.h; $$("#calHemi button").forEach(x => x.classList.toggle("on", x === b)); renderCal(); });
 $("#calFilter").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; calState.f = b.dataset.f; $$("#calFilter button").forEach(x => x.classList.toggle("on", x === b)); renderCal(); });
 $("#calQ").addEventListener("input", renderCal);
-sideMenu({search: $("#calQ"), groups: [[T("Halbkugel", "Hemisphere"), $("#calHemi")], [T("Bereich", "Section"), $("#calFilter")]], count: $("#calN"), main: [$("#tab-cal .cal-wrap")], old: $("#tab-cal .toolbar")});
-$("#cal").addEventListener("click", e => { const r = e.target.closest("tr[data-g]"); if (r) openGroup(r.dataset.g); });
-renderCal();
+sideMenu({search: $("#calQ"), groups: [[T("Halbkugel", "Hemisphere"), $("#calHemi")], [T("Bereich", "Section"), $("#calFilter")]], count: $("#calN"), main: [$("#calBox")], old: $("#tab-cal .toolbar")});
+$("#calBox").addEventListener("click", e => {
+  const o = e.target.closest("[data-open]"); if (o) return openGroup(o.dataset.open);
+  const b = e.target.closest("[data-m]"), a = e.target.closest(".cmore"); if (!b && !a) return;
+  if (b) { calState.m = +b.dataset.m; calState.all = false; } else calState.all = true;
+  renderCal(); if (b) $(`#calBox [data-m="${b.dataset.m}"]`).focus({preventScroll: true});
+});
+renderCal(); addEventListener("load", renderCal); /* noch einmal, wenn der Baukasten mit den Fliegen da ist */
 
 /* ========== Lebenszyklen: die Bühne baut wasser.js, hier steht die Vergleichstabelle ========== */
 (function life() {
@@ -768,4 +723,3 @@ const start = location.hash.slice(1);
 showTab(start || "now");
 /* Spätere Skripte (Insekten-Details, Wiki, Baukasten) zeichnen ihre Seiten neu: danach Menüleiste der ersten Seite erneut setzen */
 addEventListener("DOMContentLoaded", () => clusterSeg(TAB_ALIAS[location.hash.slice(1)] ? location.hash.slice(1) : ""));
-applyFilters();
