@@ -337,7 +337,7 @@ const TYING = {
         ["Abbinden, Fasern nach hinten streichen und sichern.", "Tie off, stroke the fibres back and lock them."]],
       err: ["Überlappende Windungen verdrehen die Fasern. Die Spitze lieber in den Kragen stecken als abschneiden, dann bleibt das Öhr frei.", "Overlapping wraps twist the fibres. Tuck the tip into the collar rather than clipping it; that keeps the eye clear."]},
     {k: "palmer", n: ["Palmer-Hechel", "Palmered hackle"], src: ["ofg"],
-      steps: [["Feder mit etwas Web nehmen, die Fasern abstehen lassen.", "Take a feather with some web and stroke the fibres out."], ["An der Spitze hinten einbinden (Woolly Bugger) oder am Kiel vorne (Stimulator).", "Tie it in by the tip at the rear (Woolly Bugger) or by the stem at the front (Stimulator)."],
+      steps: [["Feder mit etwas Web nehmen, die Fasern abstehen lassen.", "Take a feather with some web and stroke the fibres out."], ["An der Spitze hinten einbinden, bevor der Körper gewickelt wird (Woolly Bugger), oder am Kiel vorne (Stimulator).", "Tie it in by the tip at the rear before you wind the body (Woolly Bugger), or by the stem at the front (Stimulator)."],
         ["In offener Spirale über den Körper wickeln, die Fasern dabei nach hinten streichen.", "Wind in an open spiral over the body, stroking the fibres back as you go."]],
       tip: ["Beim Stimulator wird danach Draht durch die Hechel nach vorne gewickelt, das sichert sie.", "On the Stimulator, wire is then wound forward through the hackle to secure it."]},
     {k: "para", n: ["Parachute-Hechel", "Parachute hackle"], src: ["obg", "ofg"],
