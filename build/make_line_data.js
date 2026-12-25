@@ -1,31 +1,45 @@
 /* Baut site/line-data.js aus den Rechercheergebnissen (Herstellerseiten):
-   lines-rio.json, lines-sa.json, lines-vision.json, lines-guideline.json und rod-weights.json in diesem Ordner.
+   lines-rio.json, lines-sa.json, lines-vision.json, lines-guideline.json, lines-wulff.json und rod-weights.json in diesem Ordner,
+   Taper aus tapers.txt, Einteilung (Typ, System, Dichte) aus line-classes.js, Systemteile aus line-parts.js.
    Aufruf im Ordner build: node make_line_data.js */
 "use strict";
 const fs = require("fs"), path = require("path");
 const read = f => JSON.parse(fs.readFileSync(path.join(__dirname, f), "utf8"));
 const GR = 15.432;
 
-const BRANDS = {rio: {n: "RIO"}, sa: {n: "Scientific Anglers"}, vision: {n: "Vision"}, guideline: {n: "Guideline"}};
-const FILES = {rio: "lines-rio.json", sa: "lines-sa.json", vision: "lines-vision.json", guideline: "lines-guideline.json"};
-const KIND = {"WF": "WF", "DT": "DT", "Level": "Level", "Shooting head": "Schusskopf", "Skagit head": "Skagit-Kopf", "Scandi head": "Scandi-Kopf",
+const BRANDS = {rio: {n: "RIO"}, sa: {n: "Scientific Anglers"}, vision: {n: "Vision"}, guideline: {n: "Guideline"}, wulff: {n: "Royal Wulff"}};
+const FILES = {rio: "lines-rio.json", sa: "lines-sa.json", vision: "lines-vision.json", guideline: "lines-guideline.json", wulff: "lines-wulff.json"};
+const {classify, NAMES} = require("./line-classes.js"), PARTS = require("./line-parts.js");
+const KIND = {"WF": "WF", "DT": "DT", "Triangle Taper": "Triangle Taper", "Level": "Level", "Shooting head": "Schusskopf", "Skagit head": "Skagit-Kopf", "Scandi head": "Scandi-Kopf",
   "Integrated spey": "Integrierte Spey-Schnur", "Switch": "Switch-Schnur", "Single-hand spey": "Einhand-Spey-Schnur", "Single-hand scandi head": "Einhand-Scandi-Kopf", "Euro nymph": "Euro-Nymph-Schnur", "Indicator": "Indikator-Schnur"};
 const TWO_KINDS = ["Skagit head", "Scandi head", "Integrated spey", "Switch"];
 const USES = ["trout-dry", "trout-nymph", "indicator", "euro", "small-stream", "streamer", "stillwater", "bass", "pike-musky", "carp", "salt-cold", "salt-tropical",
   "skagit", "scandi", "trout-spey", "switch", "single-hand-spey", "all-round"];
 
 const num = s => parseFloat(String(s).replace(",", "."));
-function density(d) {
+/* Sinkrate als Text aus der Herstellerangabe */
+function sinkTxt(d) {
   const s = String(d || "").toLowerCase();
   const ips = [...s.matchAll(/(\d+(?:[.,]\d+)?)(?:\s*(?:-|–|to)\s*(\d+(?:[.,]\d+)?))?\s*ips/g)].flatMap(m => [num(m[1]), m[2] ? num(m[2]) : null]).filter(v => v != null);
-  const dz = [];
-  if (/float/.test(s)) dz.push("F");
-  if (/intermediate|\binter\b|\bint\b|slomo|hover|clear/.test(s) || ips.some(v => v < 1.5)) dz.push("I");
-  if (/sink|\bs\d\b|type\s*\d/.test(s) || ips.some(v => v >= 1.5)) dz.push("S");
   const lo = Math.min(...ips), hi = Math.max(...ips), f = v => String(v).replace(".", ",");
-  const sink = ips.length ? (lo === hi ? `${f(lo)} ips` : `${f(lo)}–${f(hi)} ips`) : null;
-  return {dz, sink};
+  return ips.length ? (lo === hi ? `${f(lo)} ips` : `${f(lo)}–${f(hi)} ips`) : null;
 }
+/* Taper-Zeilen: "Marke | Name | Beispielgröße | Abschnitte von hinten nach vorn" (Format oben in tapers.txt) → tp = [{z Größe, m 1 = gemessen, s [[Kürzel, Länge in Fuß oder null, Dicke hinten, Dicke vorn, Dichte]], p Index der Schlaufe}] */
+const TAP = {};
+for (const row of fs.readFileSync(path.join(__dirname, "tapers.txt"), "utf8").split(/\r?\n/)) {
+  if (!row.trim() || row[0] === "#") continue;
+  const [b, n, z, seg] = row.split("|").map(x => x.trim()); if (!seg) { console.warn("Taper-Zeile unlesbar:", row); continue; }
+  const s = []; let p = null;
+  for (const t of seg.split(/\s+/)) {
+    if (t === "+") { p = s.length; continue; }
+    const m = t.match(/^([A-Z])(\d*\.?\d+)?(m)?(?::(\d*\.?\d+)-(\d*\.?\d+))?(?:@([ISH]))?$/); if (!m) { console.warn("Abschnitt unlesbar:", n, t); continue; }
+    const len = m[2] == null ? null : Math.round(+m[2] * (m[3] ? 3.2808 : 1) * 10) / 10, run = m[1] === "R" || m[1] === "H";
+    s.push([m[1], len, m[4] != null ? +m[4] : run ? 0.25 : 1, m[5] != null ? +m[5] : run ? 0.25 : 1].concat(m[6] ? [m[6]] : []));
+  }
+  const e = {z: z.replace(/^~/, "").trim(), s}; if (z[0] === "~") e.m = 1; if (p != null) e.p = p; if (b === "wulff") e.w = 1;
+  (TAP[b + "|" + n] = TAP[b + "|" + n] || []).push(e);
+}
+const tapUsed = new Set(), clsUsed = new Set();
 function range(str, unit) {
   const s = String(str || "");
   const re = unit === "gr" ? /(\d{3,4})\s*(?:gr|grain)?\s*(?:-|–|to)\s*(\d{3,4})\s*(?:gr|grain)/i
@@ -94,12 +108,12 @@ for (const [b, f] of Object.entries(FILES)) {
   const J = read(f); checked[b] = J.checked;
   for (const l of J.lines || []) {
     if (!l.name || !l.url) continue;
-    const {dz, sink} = density(l.density);
+    const sink = sinkTxt(l.density), {ty, sy, ds: dz} = classify(l); clsUsed.add(l.name.trim());
     const hw = sizes(l);
     /* Einhandschnüre mit gemischter Tabelle (Klassen und grain-Köpfe): nach Klasse, die grain-Zeilen fallen weg */
     const byClass = hw ? (TWO_KINDS.includes(l.kind) ? Object.keys(hw).every(k => +k <= 15) : Object.keys(hw).some(k => +k <= 15)) : !TWO_KINDS.includes(l.kind);
     if (hw && byClass) Object.keys(hw).forEach(k => { if (+k > 15 || isNaN(+k)) delete hw[k]; });
-    const e = {b, n: l.name.trim(), s: l.series || null, k: l.kind || "", kd: KIND[l.kind] || l.kind || "", dz, sink,
+    const e = {b, n: l.name.trim(), s: l.series || null, k: l.kind || "", kd: KIND[l.kind] || l.kind || "", ty, sy, dz, sink,
       u: (l.uses || []).filter(u => USES.includes(u)), wt: l.weights || "", heavy: heavy(l.rating), head: l.head_ft != null ? String(l.head_ft).replace(/\s*\(?belly\)?|\s*ft\b/gi, "").replace(/\s*-\s*/g, "–").trim() : null,
       t: ["cold", "temperate", "warm", "tropical", "all"].includes(l.temp) ? l.temp : null, a: action(l.rod_action), de: l.note_de || "", en: l.note_en || "", url: l.url};
     const w = range(l.weights, "w"), gr = range(l.weights, "gr"), g = range(l.weights, "g");
@@ -109,10 +123,17 @@ for (const [b, f] of Object.entries(FILES)) {
     /* Liegt eine Größentabelle vor, gibt sie den Bereich vor (die Texte nennen oft Doppelgrößen oder Kopfgewichte) */
     if (hw) { const ks = Object.keys(hw).map(Number); if (byClass) { e.w = [Math.min(...ks), Math.max(...ks)]; delete e.gr; delete e.g; } else { e.gr = [Math.min(...ks), Math.max(...ks)]; delete e.w; delete e.g; } }
     if (hw) { e.hw = hw; if (byClass) e.byClass = true; }
+    /* Einhand nach Klasse, Zweihand nach Kopfgewicht (Ambush): beide Bereiche */
+    if (l.two_gr && hw) { const g2 = Object.values(hw).map(x => x.gr); e.gr = [Math.min(...g2), Math.max(...g2)]; }
+    const tk = b + "|" + e.n; if (TAP[tk]) { e.tp = TAP[tk]; tapUsed.add(tk); }
     if (!e.u.length) { console.warn("ohne Einsatz:", b, e.n); continue; }
     lines.push(e);
   }
 }
+for (const k of Object.keys(TAP)) if (!tapUsed.has(k)) console.warn("Taper ohne Schnur:", k);
+for (const n of NAMES) if (!clsUsed.has(n)) console.warn("Einteilung ohne Schnur:", n);
+console.log("mit Taper-Maßen:", lines.filter(l => l.tp).length, "ohne:", lines.filter(l => !l.tp).map(l => l.n).join(", "));
+const parts = PARTS.map(([b, n, c, de, en]) => { const a = (read(FILES[b]).accessories || []).find(x => x.name === n); if (!a) console.warn("Teil fehlt:", b, n); return {b, n, c, de, en, url: a && a.url}; });
 /* Einhandköpfe länger als 9,1 m ohne Herstellerwert für die ersten 30 Fuß: aus Kopfgewicht und Kopflänge schätzen.
    Geeicht an allen Größen, für die der Hersteller beides nennt: erste 30 ft / (Kopf · 30 / Länge), Median und 10–90 %-Spanne je Längenbereich */
 const EST = [[30, 36], [36, 42], [42, 50]].map(([a, b]) => {
@@ -169,9 +190,9 @@ if (fs.existsSync(path.join(__dirname, "rod-weights.json"))) {
 }
 const months = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
 const d = new Date(), checkedTxt = `${months[d.getMonth()]} ${d.getFullYear()}`;
-const out = `/* Schnur-Ratgeber: Fliegenschnüre von RIO, Scientific Anglers und Vision nach den Herstellerseiten (${checkedTxt}).
+const out = `/* Schnur-Ratgeber: Fliegenschnüre von RIO, Scientific Anglers, Vision, Guideline und Royal Wulff nach den Herstellerseiten (${checkedTxt}).
    Gebaut von build/make_line_data.js, nicht von Hand ändern. */
-const LINE_DATA = ${JSON.stringify({checked: checkedTxt, est: EST, brands: Object.fromEntries(Object.entries(BRANDS).filter(([b]) => lines.some(l => l.b === b))), lines, weights})};
+const LINE_DATA = ${JSON.stringify({checked: checkedTxt, est: EST, brands: Object.fromEntries(Object.entries(BRANDS).filter(([b]) => lines.some(l => l.b === b))), lines, parts, weights})};
 `;
 fs.writeFileSync(path.join(__dirname, "..", "site", "line-data.js"), out);
 const by = {}; lines.forEach(l => by[l.b] = (by[l.b] || 0) + 1);

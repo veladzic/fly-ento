@@ -1,5 +1,6 @@
 "use strict";
-/* Sprache: Englisch ist Standard, Deutsch wählbar. Die Wahl steht in localStorage; Umschalten lädt die Seite neu.
+/* Sprache: Beim ersten Aufruf entscheidet die Sprache des Geräts: Deutsch auf deutschen Geräten, sonst Englisch.
+   Wer selbst umschaltet, behält seine Wahl (localStorage); Umschalten lädt die Seite neu.
    T(de, en)        – Text im Code: gibt je nach Sprache den deutschen oder englischen Text zurück.
    applyEN(root, L) – Übersetzung für Datenobjekte: L = [[Pfad, deutscher Text, englischer Text], …].
                       Übernommen wird nur, wenn der deutsche Text noch genau passt; sonst bleibt Deutsch stehen.
@@ -8,7 +9,9 @@
 const LANG = (() => {
   const q = new URLSearchParams(location.search).get("lang");
   if (q === "de" || q === "en") { try { localStorage.setItem("flyento-lang", q); } catch (e) {} return q; }
-  try { return localStorage.getItem("flyento-lang") === "de" ? "de" : "en"; } catch (e) { return "en"; }
+  try { const s = localStorage.getItem("flyento-lang"); if (s === "de" || s === "en") return s; } catch (e) {}
+  const dev = (navigator.languages && navigator.languages[0]) || navigator.language || "";
+  return /^de\b/i.test(dev) ? "de" : "en";
 })();
 const EN = LANG === "en";
 const T = (de, en) => (EN && en != null ? en : de);

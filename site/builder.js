@@ -300,10 +300,9 @@
 
   /* ---------- 3D laden (nur bei Bedarf) ---------- */
   let p3d = null;
-  function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
   function load3D() {
     if (window.FB3D && window.THREE && THREE.OrbitControls) return Promise.resolve();
-    if (!p3d) p3d = loadScript("lib/three.min.js?v=" + BV).then(() => loadScript("lib/OrbitControls.js?v=" + BV)).then(() => loadScript("builder3d.js?v=" + BV)).catch(err => { p3d = null; throw err; });
+    if (!p3d) p3d = loadThree(BV).then(() => loadScript("builder3d.js?v=" + BV)).catch(err => { p3d = null; throw err; });
     return p3d;
   }
 

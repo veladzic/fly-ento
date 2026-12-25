@@ -47,8 +47,22 @@
     flyfield: ["Fly & Field: Spey-Schnüre", "https://flyandfield.com/blogs/news/a-brief-introduction-to-modern-spey-lines"],
     bearsden: ["Bear's Den: Euro-Ruten", "https://bearsden.com/blogs/articles-by-the-experts/the-bear-s-den-2026-euro-nymphing-rod-buyers-guide"],
     troutbitten: ["Troutbitten: Vorfachschutz", "https://troutbitten.com/2024/04/01/tippet-protection-and-nymphing-rods/"],
-    sa: ["Scientific Anglers: Schnurklasse", "https://scientificanglers.com/choose-right-fly-line-weight/"]
+    sa: ["Scientific Anglers: Schnurklasse", "https://scientificanglers.com/choose-right-fly-line-weight/"],
+    feather: ["Feather-Craft: Schnur und Rute abstimmen", "https://feather-craft.com/blogs/the-guide/pairing-the-right-fly-line-to-your-rod-finding-the-perfect-match"],
+    orvisOver: ["Orvis: Schnur schwerer oder leichter wählen", "https://howtoflyfish.orvis.com/video-lessons/toms-short-tips/1729-underline-or-overline"],
+    meatOver: ["MeatEater: Rutenklasse, Aktion und Biegung", "https://themeateater.com/fish/fly/fly-fishing-rod-weight-action-and-flex-explained"],
+    mcOver: ["MidCurrent: Overlining und Underlining", "https://midcurrent.com/?p=64530"],
+    epicOver: ["Epic: Overlining und Underlining", "https://www.epicflyrods.com/blogs/news/overlining-and-underlining-a-fly-rod"],
+    guidesly: ["Guidesly: Overlining und Underlining", "https://guidesly.com/fishing/blog/fly-fishing-rods-should-you-underline-or-overline"],
+    tuHeavy: ["Trout Unlimited: Schnurgewichte", "https://www.tu.org/?p=117402"]
   };
+  /* Schnur schwerer als die Rutenklasse (Einhand): 2 = verträgt eine Klasse mehr, 1 = kommt auf die Rute an, 0 = bei der Klasse bleiben.
+     Für Zweihand- und Euro-Ruten sagen die Quellen dazu nichts, dort bleibt es beim Fenster der Rute */
+  const overOf = c => c.type === "single" ? [0, 0, 1, 2][c.act] : null;
+  const overTxt = c => { const o = overOf(c), w = c.w; if (o == null) return "";
+    return o === 2 ? (w < 12 ? T(`Schnur: #${w}, verträgt auch #${w + 1}`, `Line: #${w}, also handles #${w + 1}`) : T("Schnur: #12, verträgt auch etwas mehr", "Line: #12, also handles a little more"))
+      : o === 1 ? T(`Schnur: #${w}, eine Klasse mehr je nach Rute`, `Line: #${w}, one size up depends on the rod`)
+      : T(`Schnur: #${w}, nicht schwerer`, `Line: #${w}, not heavier`); };
   /* Alle Quellen dieser Seite stehen im Quellen-Verzeichnis (Ressourcen), nicht mehr am Abschnitt */
   const srcs = () => "";
   addSrc("rod", Object.values(U));
@@ -184,6 +198,9 @@
 
   /* ---------- Zustand ---------- */
   let A = {...REF}, B = null, focus = null;
+  /* 3D-Ansicht: "" = noch nicht geladen, wait, on, off */
+  let r3 = "";
+  const RV = ((document.currentScript && /[?&]v=([^&]+)/.exec(document.currentScript.src)) || [0, "0"])[1];
   function setType(t) {
     const ty = TYPES[t]; A.type = t;
     A.len = clamp(A.len, ty.len[0], ty.len[1]); A.w = clamp(A.w, ty.w[0], ty.w[1]);
@@ -268,6 +285,13 @@
         "Many modern lines run heavier than the standard so the rod loads properly at real fishing distances."), ["ffHeavy"]);
       add(T("Faustregel: Die Norm wiegt die ersten 9,1 m (30 ft). Je 1,5 m (5 ft) Schnur mehr vor der Rutenspitze wiegt die Schnur in der Luft etwa eine Klasse mehr, je 1,5 m weniger eine Klasse weniger. 10,7 m einer #7 wiegen also etwa so viel wie 9,1 m einer #8.",
         "Rule of thumb: the standard weighs the first 30 ft. Every 5 ft more line outside the rod tip weighs about one class more in the air, every 5 ft less about one class less. So 35 ft of a #7 weighs about as much as 30 ft of a #8."), ["ffHeavy"]);
+      const ov = overOf(c);
+      if (ov === 2) add(T("Schnelle Aktion: Die Rute verträgt eine Klasse schwerere Schnur, manche Quellen nennen höchstens zwei. Sie lädt dann mit weniger Schnur vor der Spitze. Das hilft bei kurzen Würfen, großen Fliegen und Wind und wenn du die Rute kaum laden spürst. Dafür verlierst du Weite, und die Schnur landet weniger fein. Ist die Schnur schon schwerer als die Norm gebaut, nimm nicht noch eine Klasse mehr.",
+        "Fast action: the rod handles a line one size heavier; some sources name two as the limit. It then loads with less line outside the tip. That helps with short casts, big flies and wind, and if you can hardly feel the rod load. The price is distance and a less delicate landing. If the line is already built heavier than the standard, do not go up another size."), ["feather", "meatOver", "mcOver", "epicOver", "guidesly", "tuHeavy"]);
+      else if (ov === 1) add(T("Mittel-schnelle Aktion: Bleib zuerst bei der Klasse der Rute. Eine Klasse mehr kann bei kurzen Würfen gehen, das hängt von der Rute ab; weite Würfe werden damit schwerer.",
+        "Medium-fast action: start with the rod's own size. One size up can work for short casts, depending on the rod; long casts get harder."), ["orvisOver"]);
+      else if (ov === 0) add(T(`${c.act ? "Mittlere" : "Langsame"} Aktion: Bleib bei der Klasse der Rute. Mit einer schwereren Schnur wirkt sie schwerfällig und träge.`,
+        `${ACT[c.act]} action: stay with the rod's own size. A heavier line makes it feel heavy and sluggish.`), ["feather", "guidesly"]);
       if (c.type === "euro") add(T("#4 hilft bei größeren Fliegen und Wind, #2 bringt mehr Gefühl, #3 gilt als am vielseitigsten.", "#4 helps with bigger flies and wind, #2 gives more feel, #3 counts as the most versatile."), ["bearsden", "tridentEuro"]);
     } else {
       add(c.type === "switch"
@@ -320,7 +344,15 @@
     <h3 class="sub">${h(T("Konfigurator", "Configurator"))}</h3>
     <div class="rod">
       <div class="rod-ctl" id="rodCtl"></div>
-      <div class="rod-out"><div class="rod-chart"><div class="rd-legend" id="rdLeg"></div><div id="rdSvg"></div><div id="rdInfo" aria-live="polite"></div></div><div id="rdTab"></div></div>
+      <div class="rod-out"><div class="rod-chart"><div class="rd-legend" id="rdLeg"></div><div id="rdSvg"></div><div id="rdInfo" aria-live="polite"></div></div><div id="rdTab"></div>
+        <div class="rod-3d" id="rod3d">
+          <p class="r3-h">${h(T("Rute in 3D: Länge im Vergleich", "Rod in 3D: length compared"))}</p>
+          <div class="seg rod-seg r3-seg" role="group" aria-label="${h(T("Ansicht", "View"))}">${[["side", T("Neben der Person", "Next to a person")], ["hand", T("In der Hand", "In the hand")]].map(([v, t], i) => `<button type="button" data-r3="${v}" class="${i ? "" : "on"}" aria-pressed="${!i}">${h(t)}</button>`).join("")}</div>
+          <div class="rd-legend" id="r3Leg"></div>
+          <div class="r3-stage" id="r3Stage" tabindex="0" role="img"><p class="rd-hint">${h(T("3D wird geladen …", "Loading 3D …"))}</p></div>
+          <p class="r3-t" id="r3Txt"></p>
+          <p class="rd-note">${h(T("Ziehen dreht die Ansicht. Längen sind maßstäblich; Griff, Rolle, Ringe und Dicke sind schematisch.", "Drag to turn the view. Lengths are to scale; handle, reel, guides and thickness are schematic."))}</p>
+        </div></div>
     </div>
     <h3 class="sub">${h(T("Schnur-Ratgeber", "Line advisor"))}</h3><div class="lg-wrap" id="lineGuide"></div>
     <h3 class="sub">${h(T("Wofür sie gebaut ist: Einsatz, Aktion, Länge", "What it is built for: use, action, length"))}</h3><div class="rod-sec" id="rtUse"></div>
@@ -339,12 +371,36 @@
       <input type="range" id="rcLen" min="${ty.len[0]}" max="${ty.len[1]}" step="0.5" value="${A.len}">
       <label class="rod-l" for="rcW">${h(T("Schnurklasse", "Line weight"))} <b>#${A.w}</b></label>
       <input type="range" id="rcW" min="${ty.w[0]}" max="${ty.w[1]}" step="1" value="${A.w}">
-      <p class="rod-l">${h(T("Aktion", "Action"))}</p>${seg("act", ACT.map((t, i) => [i, t]), A.act)}
+      <p class="rod-l">${h(T("Aktion", "Action"))}</p>${seg("act", ACT.map((t, i) => [i, t]), A.act)}${overTxt(A) ? `<p class="rod-over o${overOf(A)}">${h(overTxt(A))}</p>` : ""}
       ${ty.two ? `<p class="rod-l">${h(T("Schusskopf", "Shooting head"))}</p>${seg("line", [["skagit", "Skagit"], ["scandi", "Scandi"]], A.line)}` : ""}
       <p class="rod-wline" id="rodWline" aria-live="polite"></p>
       <div class="rod-cmp">${B ? `<button type="button" class="chip-btn" data-cmp="off">${h(T("Vergleich entfernen", "Remove comparison"))}</button>` : `<button type="button" class="chip-btn" data-cmp="on">${h(T("Als Vergleich merken", "Keep for comparison"))}</button>`}</div>`;
   }
+  /* ---------- 3D: Rute neben einer 1,80 m großen Person (rod3d.js, lädt erst, wenn der Kasten ins Bild kommt) ---------- */
+  const MAN = 1.8;
+  const inch = d => { const n = Math.round(Math.abs(d) * 12), f = Math.floor(n / 12); return (f ? `${f}'` : "") + (n % 12 || !f ? `${n % 12}"` : ""); };
+  const gap = d => DE ? (Math.abs(d) * 0.3048 < 1 ? `${Math.round(Math.abs(d) * 30.48)} cm` : `${m(Math.abs(d))} m`) : inch(d);
+  function draw3d() {
+    /* zum Vergleich: die gemerkte Rute, sonst der Allrounder (nicht, wenn er gleich lang ist) */
+    const C = B || (A.len !== REF.len ? REF : null), one = (c, hex, ghost) => ({len: c.len, two: TYPES[c.type].two, hex, ghost, label: `<b>${ft(c.len)}</b><span>${m(c.len)} m</span>`});
+    const x = A.len * 0.3048 / MAN, d = A.len - MAN / 0.3048;
+    $("#r3Leg").innerHTML = `<span><i style="background:${COL.a}"></i>${h(T("Deine Rute", "Your rod"))}: ${h(TYPES[A.type].t)} ${ft(A.len)}</span>` + (C ? `<span><i style="background:${B ? COL.b : COL.ref}"></i>${h(B ? T("Vergleich", "Comparison") : T("Allrounder", "All-rounder"))}: ${B ? h(TYPES[C.type].t) + " " : ""}${ft(C.len)}</span>` : "");
+    const s = (Math.abs(d) < 0.25 ? T(`Deine Rute ist mit ${m(A.len)} m etwa so lang, wie die Person groß ist (1,80 m).`, `At ${ft(A.len)} (${m(A.len)} m) your rod is about as long as the person is tall (5'11", 1.80 m).`)
+      : T(`Deine Rute ist ${m(A.len)} m lang: ${nf(x)}-mal so lang, wie die Person groß ist (1,80 m), also ${gap(d)} länger.`, `Your rod is ${ft(A.len)} (${m(A.len)} m) long: ${nf(x)} times the height of the person (5'11", 1.80 m), or ${gap(d)} longer.`))
+      + (C && C.len !== A.len ? " " + T(`Gegenüber ${B ? "der Vergleichsrute" : "dem Allrounder 9'"} ist sie ${gap(A.len - C.len)} ${A.len > C.len ? "länger" : "kürzer"}.`, `Against the ${B ? "comparison rod" : "9' all-rounder"} it is ${gap(A.len - C.len)} ${A.len > C.len ? "longer" : "shorter"}.`) : "");
+    if ($("#r3Txt").textContent !== s) $("#r3Txt").textContent = s;
+    $("#r3Stage").setAttribute("aria-label", T("3D-Zeichnung: ", "3D drawing: ") + s);
+    if (r3 !== "on") return;
+    ROD3D.update({a: one(A, COL.a), b: C && one(C, B ? COL.b : COL.ref, !B), frame: Math.max(TYPES[A.type].len[1], C ? C.len : 0), man: DE ? "1,80 m" : "5'11\"<br>1.80 m",
+      step: DE ? {m: 1, t: i => `${i} m`} : {m: 0.9144, t: i => `${i * 3} ft`}});
+  }
+  function load3d() {
+    if (r3) return; r3 = "wait";
+    loadThree(RV).then(() => window.ROD3D ? 0 : loadScript("rod3d.js?v=" + RV)).then(() => { ROD3D.mount($("#r3Stage")); r3 = "on"; draw3d(); })
+      .catch(err => { console.error("3D-Ansicht der Rute fehlgeschlagen", err); r3 = "off"; $("#r3Stage").innerHTML = `<p class="rd-hint">${h(T("Die 3D-Ansicht läuft auf diesem Gerät nicht. Die Maße stehen darunter.", "The 3D view does not run on this device. The measurements are below."))}</p>`; $(".r3-seg").hidden = true; });
+  }
   function drawOut() {
+    draw3d();
     const SA = score(A), SB = B && score(B), SR = score(REF);
     $("#rdLeg").innerHTML = `<span><i style="background:${COL.a}"></i>${h(T("Deine Rute", "Your rod"))}: ${h(label(A))}</span>` +
       (SB ? `<span><i style="background:${COL.b}"></i>${h(T("Vergleich", "Comparison"))}: ${h(label(B))}</span>` : `<span><i class="dash" style="border-color:${COL.ref}"></i>${h(T("Allrounder 9' #5 mittel-schnell", "All-rounder 9' #5 medium-fast"))}</span>`);
@@ -366,11 +422,13 @@
   /* Der Schnur-Ratgeber (lineguide.js) hört mit: Rutentyp, Klasse, Aktion, Kopf und das grain-Fenster */
   /* Fenster der nächsten Klasse: so viel Reserve hat man, wenn man für große Fliegen eine Klasse schwerer wählt */
   const upGr = c => { try { return grains({...c, w: c.w + 1}); } catch (e) { return null; } };
-  const now = () => ({...A, gr: grains(A), up: upGr(A), two: TYPES[A.type].two, name: label(A)});
+  const now = () => ({...A, gr: grains(A), up: upGr(A), two: TYPES[A.type].two, over: overOf(A), name: label(A)});
   const tell = () => host.dispatchEvent(new CustomEvent("rod-change", {detail: now()}));
   function draw() { drawCtl(); drawOut(); tell(); }
 
   host.addEventListener("click", e => {
+    const v3 = e.target.closest("[data-r3]");
+    if (v3) { $$("#rod3d [data-r3]").forEach(b => { const on = b === v3; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); }); $("#rod3d").dataset.view = v3.dataset.r3; if (r3 === "on") ROD3D.view(v3.dataset.r3); return; }
     const s = e.target.closest("[data-set]"), p = e.target.closest("[data-pre]"), c = e.target.closest("[data-cmp]"), ax = e.target.closest("[data-ax]"), go = e.target.closest("#rtUse [data-go]");
     if (go) { showTab(go.dataset.go); scrollTo(0, 0); return; }
     if (s) {
@@ -383,6 +441,7 @@
     if (c) { B = c.dataset.cmp === "on" ? {...A} : null; draw(); return; }
     if (ax) { const i = +ax.dataset.ax; focus = focus === i ? null : i; drawOut(); const el = $(`#rdSvg [data-ax="${i}"]`); if (el && document.activeElement && document.activeElement.closest("#rdSvg")) el.focus(); }
   });
+  $("#r3Stage").addEventListener("keydown", e => { const k = {ArrowLeft: [-0.15, 0], ArrowRight: [0.15, 0], ArrowUp: [0, 0.1], ArrowDown: [0, -0.1]}[e.key]; if (k && r3 === "on") { e.preventDefault(); ROD3D.turn(...k); } });
   host.addEventListener("keydown", e => { const ax = e.target.closest("[data-ax]"); if (ax && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); ax.click(); } });
   host.addEventListener("pointerover", e => { const ax = e.target.closest("#rdSvg [data-ax]"); if (ax && e.pointerType === "mouse" && focus !== +ax.dataset.ax) { focus = +ax.dataset.ax; drawOut(); } });
   host.addEventListener("input", e => {
@@ -402,5 +461,7 @@
     A = n; draw();
   };
   draw();
+  if (typeof IntersectionObserver === "undefined") load3d();
+  else { const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io.disconnect(); load3d(); } }, {rootMargin: "300px"}); io.observe($("#rod3d")); }
   if (typeof pageMenu === "function") pageMenu(host, () => headsOf(host));
 })();

@@ -1,0 +1,1688 @@
+{
+ "brand": "Royal Wulff",
+ "checked": "2026-12-25",
+ "lines": [
+  {
+   "name": "Triangle Taper Classic",
+   "series": "Classic",
+   "kind": "Triangle Taper",
+   "density": "Floating",
+   "weights": "2-9 wt",
+   "rating": null,
+   "head_ft": "36-40",
+   "temp": "cold",
+   "uses": [
+    "trout-dry",
+    "all-round"
+   ],
+   "rod_action": null,
+   "note_en": "The original Triangle Taper: the head gets thicker all the way from tip to rear, for soft presentation and roll casts in tight quarters.",
+   "note_de": "Das ursprüngliche Triangle Taper: Der Kopf wird von der Spitze bis hinten stetig dicker, für sanftes Ablegen und Rollwürfe bei wenig Platz.",
+   "url": "https://royalwulff.com/products/triangle-taper-classic-float",
+   "sizes": {
+    "2": {
+     "head_gr": 80,
+     "head_ft": 36
+    },
+    "3": {
+     "head_gr": 100,
+     "head_ft": 36
+    },
+    "4": {
+     "head_gr": 120,
+     "head_ft": 36
+    },
+    "5": {
+     "head_gr": 140,
+     "head_ft": 36
+    },
+    "6": {
+     "head_gr": 160,
+     "head_ft": 40
+    },
+    "7": {
+     "head_gr": 185,
+     "head_ft": 40
+    },
+    "8": {
+     "head_gr": 210,
+     "head_ft": 40
+    },
+    "9": {
+     "head_gr": 240,
+     "head_ft": 40
+    }
+   },
+   "weight_basis": "first 30 ft"
+  },
+  {
+   "name": "Midstream TT Floating",
+   "series": "Midstream",
+   "kind": "Triangle Taper",
+   "density": "Floating",
+   "weights": "2-9 wt",
+   "rating": null,
+   "head_ft": "36-40",
+   "temp": "cold",
+   "uses": [
+    "trout-dry",
+    "all-round"
+   ],
+   "rod_action": null,
+   "note_en": "Same taper as the Classic in the simpler Midstream series, for overhand and close-in roll casts.",
+   "note_de": "Gleiches Taper wie die Classic in der einfacheren Midstream-Serie, für Überkopf- und nahe Rollwürfe.",
+   "url": "https://royalwulff.com/products/copy-of-triangle-taper-classic-float",
+   "sizes": {
+    "2": {
+     "head_gr": 80,
+     "head_ft": 36
+    },
+    "3": {
+     "head_gr": 100,
+     "head_ft": 36
+    },
+    "4": {
+     "head_gr": 120,
+     "head_ft": 36
+    },
+    "5": {
+     "head_gr": 140,
+     "head_ft": 36
+    },
+    "6": {
+     "head_gr": 160,
+     "head_ft": 40
+    },
+    "7": {
+     "head_gr": 185,
+     "head_ft": 40
+    },
+    "8": {
+     "head_gr": 210,
+     "head_ft": 40
+    },
+    "9": {
+     "head_gr": 240,
+     "head_ft": 40
+    }
+   },
+   "weight_basis": "first 30 ft"
+  },
+  {
+   "name": "Midstream TT Intermediate",
+   "series": "Midstream",
+   "kind": "Triangle Taper",
+   "density": "Intermediate 1.5 ips",
+   "weights": "2-9 wt",
+   "rating": null,
+   "head_ft": "36-40",
+   "temp": "cold",
+   "uses": [
+    "stillwater",
+    "streamer"
+   ],
+   "rod_action": null,
+   "note_en": "Triangle Taper that sinks slowly over its whole length.",
+   "note_de": "Triangle Taper, das über die ganze Länge langsam sinkt.",
+   "url": "https://royalwulff.com/products/triangle-taper-classic-intermediate",
+   "sizes": {
+    "2": {
+     "head_gr": 80,
+     "head_ft": 36
+    },
+    "3": {
+     "head_gr": 100,
+     "head_ft": 36
+    },
+    "4": {
+     "head_gr": 120,
+     "head_ft": 36
+    },
+    "5": {
+     "head_gr": 140,
+     "head_ft": 36
+    },
+    "6": {
+     "head_gr": 160,
+     "head_ft": 40
+    },
+    "7": {
+     "head_gr": 185,
+     "head_ft": 40
+    },
+    "8": {
+     "head_gr": 210,
+     "head_ft": 40
+    },
+    "9": {
+     "head_gr": 240,
+     "head_ft": 40
+    }
+   },
+   "weight_basis": "first 30 ft"
+  },
+  {
+   "name": "Midstream TT Full Sink 3",
+   "series": "Midstream",
+   "kind": "Triangle Taper",
+   "density": "Full sink 3 ips",
+   "weights": "5-9 wt",
+   "rating": null,
+   "head_ft": "36-40",
+   "temp": "cold",
+   "uses": [
+    "stillwater",
+    "streamer"
+   ],
+   "rod_action": null,
+   "note_en": "Full sinking Triangle Taper at 3 inches per second.",
+   "note_de": "Ganz sinkendes Triangle Taper mit 3 Zoll (7,6 cm) pro Sekunde.",
+   "url": "https://royalwulff.com/products/triangle-taper-classic-full-sink"
+  },
+  {
+   "name": "Triangle Taper Classic Intermediate Mono Clear",
+   "series": "Classic",
+   "kind": "Triangle Taper",
+   "density": "Intermediate 1.5 ips (clear)",
+   "weights": "4-8 wt",
+   "rating": null,
+   "head_ft": "36-40",
+   "temp": "cold",
+   "uses": [
+    "stillwater",
+    "trout-nymph",
+    "streamer"
+   ],
+   "rod_action": null,
+   "note_en": "Clear intermediate for clear water; hangs just below the surface with emergers, nymphs and streamers.",
+   "note_de": "Klare Intermediate für klares Wasser, hält Emerger, Nymphen und Streamer knapp unter der Oberfläche.",
+   "url": "https://royalwulff.com/products/triangle-taper-classic-intermediate-mono-clear",
+   "sizes": {
+    "4": {
+     "head_gr": 120,
+     "head_ft": 36
+    },
+    "5": {
+     "head_gr": 140,
+     "head_ft": 36
+    },
+    "6": {
+     "head_gr": 160,
+     "head_ft": 40
+    },
+    "7": {
+     "head_gr": 185,
+     "head_ft": 40
+    },
+    "8": {
+     "head_gr": 210,
+     "head_ft": 40
+    }
+   },
+   "weight_basis": "first 30 ft"
+  },
+  {
+   "name": "Triangle Taper Signature",
+   "series": "Signature",
+   "kind": "Triangle Taper",
+   "density": "Floating",
+   "weights": "2-9 wt",
+   "rating": null,
+   "head_ft": "36-40",
+   "temp": "cold",
+   "uses": [
+    "all-round",
+    "trout-dry"
+   ],
+   "rod_action": null,
+   "note_en": "All-round refinement of the Triangle Taper with a short rear taper and a handling section.",
+   "note_de": "Weiterentwicklung für alles, mit kurzem Rücktaper und dickerem Handling-Teil.",
+   "url": "https://royalwulff.com/products/triangle-taper-signature",
+   "sizes": {
+    "2": {
+     "head_gr": 80,
+     "head_ft": 36
+    },
+    "3": {
+     "head_gr": 100,
+     "head_ft": 36
+    },
+    "4": {
+     "head_gr": 120,
+     "head_ft": 36
+    },
+    "5": {
+     "head_gr": 140,
+     "head_ft": 36
+    },
+    "6": {
+     "head_gr": 160,
+     "head_ft": 40
+    },
+    "7": {
+     "head_gr": 185,
+     "head_ft": 40
+    },
+    "8": {
+     "head_gr": 210,
+     "head_ft": 40
+    },
+    "9": {
+     "head_gr": 240,
+     "head_ft": 40
+    }
+   },
+   "weight_basis": "first 30 ft"
+  },
+  {
+   "name": "Triangle Taper Signature Plus",
+   "series": "Signature",
+   "kind": "Triangle Taper",
+   "density": "Floating",
+   "weights": "2-9 wt",
+   "rating": null,
+   "head_ft": "37-42",
+   "temp": "cold",
+   "uses": [
+    "all-round",
+    "trout-dry"
+   ],
+   "rod_action": "fast",
+   "note_en": "Half a size heavier than the Signature, for faster rods.",
+   "note_de": "Eine halbe Klasse schwerer als die Signature, für schnellere Ruten.",
+   "url": "https://royalwulff.com/products/triangle-taper-signature-plus",
+   "sizes": {
+    "2": {
+     "head_gr": 90,
+     "head_ft": 37
+    },
+    "3": {
+     "head_gr": 110,
+     "head_ft": 37
+    },
+    "4": {
+     "head_gr": 130,
+     "head_ft": 37
+    },
+    "5": {
+     "head_gr": 150,
+     "head_ft": 37
+    },
+    "6": {
+     "head_gr": 175,
+     "head_ft": 42
+    },
+    "7": {
+     "head_gr": 200,
+     "head_ft": 42
+    },
+    "8": {
+     "head_gr": 225,
+     "head_ft": 42
+    },
+    "9": {
+     "head_gr": 260,
+     "head_ft": 42
+    }
+   },
+   "weight_basis": "first 30 ft"
+  },
+  {
+   "name": "Triangle Taper Signature Plus Textured",
+   "series": "Signature",
+   "kind": "Triangle Taper",
+   "density": "Floating",
+   "weights": "2-9 wt",
+   "rating": null,
+   "head_ft": "37-42",
+   "temp": null,
+   "uses": [
+    "all-round",
+    "trout-dry"
+   ],
+   "rod_action": null,
+   "note_en": "Signature Plus with a textured surface that floats higher and slides through the guides with less friction.",
+   "note_de": "Signature Plus mit strukturierter Oberfläche, schwimmt höher und gleitet mit weniger Reibung durch die Ringe.",
+   "url": "https://royalwulff.com/products/triangle-taper-signature-plus-textured"
+  },
+  {
+   "name": "Triangle Taper Short",
+   "series": "Short",
+   "kind": "Triangle Taper",
+   "density": "Floating",
+   "weights": "2-10 wt",
+   "rating": null,
+   "head_ft": "27-29",
+   "temp": "cold",
+   "uses": [
+    "small-stream",
+    "streamer",
+    "single-hand-spey"
+   ],
+   "rod_action": null,
+   "note_en": "Short head that loads the rod quickly: tight spots, weighted or wind-resistant flies, roll casts and single-hand spey casts.",
+   "note_de": "Kurzer Kopf, lädt die Rute schnell: wenig Platz, beschwerte oder sperrige Fliegen, Rollwürfe und Einhand-Spey.",
+   "url": "https://royalwulff.com/products/triangle-taper-short",
+   "sizes": {
+    "2": {
+     "head_gr": 90,
+     "head_ft": 27
+    },
+    "3": {
+     "head_gr": 110,
+     "head_ft": 27
+    },
+    "4": {
+     "head_gr": 150,
+     "head_ft": 29
+    },
+    "5": {
+     "head_gr": 175,
+     "head_ft": 29
+    },
+    "6": {
+     "head_gr": 195,
+     "head_ft": 29
+    },
+    "7": {
+     "head_gr": 225,
+     "head_ft": 29
+    },
+    "8": {
+     "head_gr": 260,
+     "head_ft": 29
+    },
+    "9": {
+     "head_gr": 285,
+     "head_ft": 29
+    },
+    "10": {
+     "head_gr": 310,
+     "head_ft": 29
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "Triangle Taper Short Bass",
+   "series": "Short",
+   "kind": "Triangle Taper",
+   "density": "Floating",
+   "weights": "6-10 wt",
+   "rating": null,
+   "head_ft": "29",
+   "temp": "cold",
+   "uses": [
+    "bass",
+    "streamer"
+   ],
+   "rod_action": null,
+   "note_en": "Loads fast and drives big streamers and poppers with few false casts.",
+   "note_de": "Lädt schnell und bringt große Streamer und Popper mit wenigen Leerwürfen hinaus.",
+   "url": "https://royalwulff.com/products/triangle-taper-short-bass",
+   "sizes": {
+    "6": {
+     "head_gr": 195,
+     "head_ft": 29
+    },
+    "7": {
+     "head_gr": 225,
+     "head_ft": 29
+    },
+    "8": {
+     "head_gr": 260,
+     "head_ft": 29
+    },
+    "9": {
+     "head_gr": 285,
+     "head_ft": 29
+    },
+    "10": {
+     "head_gr": 310,
+     "head_ft": 29
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "Triangle Taper Short Nymph",
+   "series": "Short",
+   "kind": "Triangle Taper",
+   "density": "Floating",
+   "weights": "3-8 wt",
+   "rating": null,
+   "head_ft": "27-29",
+   "temp": "cold",
+   "uses": [
+    "indicator",
+    "trout-nymph"
+   ],
+   "rod_action": null,
+   "note_en": "Bright yellow line that turns over indicator rigs and roll casts and mends easily.",
+   "note_de": "Leuchtend gelb, streckt Bissanzeiger-Montagen und lässt sich leicht rollen und menden.",
+   "url": "https://royalwulff.com/products/triangle-taper-short-nymph",
+   "sizes": {
+    "3": {
+     "head_gr": 110,
+     "head_ft": 27
+    },
+    "4": {
+     "head_gr": 150,
+     "head_ft": 29
+    },
+    "5": {
+     "head_gr": 175,
+     "head_ft": 29
+    },
+    "6": {
+     "head_gr": 195,
+     "head_ft": 29
+    },
+    "7": {
+     "head_gr": 225,
+     "head_ft": 29
+    },
+    "8": {
+     "head_gr": 260,
+     "head_ft": 29
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "Triangle Taper Silk Short",
+   "series": "Silk",
+   "kind": "Triangle Taper",
+   "density": "Floating",
+   "weights": "2-5 wt",
+   "rating": null,
+   "head_ft": "29",
+   "temp": null,
+   "uses": [
+    "small-stream",
+    "trout-dry"
+   ],
+   "rod_action": "slow",
+   "note_en": "For short bamboo rods under 8 ft and small streams, with casts under 30 ft.",
+   "note_de": "Für kurze Bambusruten unter 8 Fuß und kleine Bäche, Würfe unter 9 m.",
+   "url": "https://royalwulff.com/products/triangle-taper-silk-short",
+   "sizes": {
+    "2": {
+     "head_gr": 90,
+     "head_ft": 29
+    },
+    "3": {
+     "head_gr": 110,
+     "head_ft": 29
+    },
+    "4": {
+     "head_gr": 150,
+     "head_ft": 29
+    },
+    "5": {
+     "head_gr": 175,
+     "head_ft": 29
+    }
+   },
+   "weight_basis": "first 30 ft"
+  },
+  {
+   "name": "Triangle Taper Sink Tip Sink 4",
+   "series": "Sink Tip",
+   "kind": "Triangle Taper",
+   "density": "Float / 10-12 ft sink tip 4 ips",
+   "weights": "4-8 wt",
+   "rating": null,
+   "head_ft": "36-40",
+   "temp": null,
+   "uses": [
+    "streamer"
+   ],
+   "rod_action": null,
+   "note_en": "Floating Triangle Taper with a 10-12 ft sinking tip; the unbroken taper keeps the cast from hinging.",
+   "note_de": "Schwimmendes Triangle Taper mit 10–12 Fuß (3–3,7 m) Sinkspitze; durch das durchgehende Taper klappt der Wurf nicht ein.",
+   "url": "https://royalwulff.com/products/triangle-taper-sink-tip-sink-3"
+  },
+  {
+   "name": "Triangle Taper Sink Tip Intermediate Clear",
+   "series": "Sink Tip",
+   "kind": "Triangle Taper",
+   "density": "Float / 10-12 ft intermediate tip 1.5 ips (clear)",
+   "weights": "5-8 wt",
+   "rating": null,
+   "head_ft": "36-40",
+   "temp": null,
+   "uses": [
+    "stillwater",
+    "trout-nymph"
+   ],
+   "rod_action": null,
+   "note_en": "Clear intermediate tip on a floating line for emergers, nymphs and midges in still water.",
+   "note_de": "Klare Intermediate-Spitze an schwimmender Schnur, für Emerger, Nymphen und Zuckmücken im Stillwasser.",
+   "url": "https://royalwulff.com/products/triangle-taper-sink-tip-intermediate-clear"
+  },
+  {
+   "name": "Bamboo Special Weight Forward",
+   "series": "Bamboo Special",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "2-8 wt",
+   "rating": null,
+   "head_ft": "44-56",
+   "temp": null,
+   "uses": [
+    "trout-dry"
+   ],
+   "rod_action": "bamboo",
+   "note_en": "Long belly made for bamboo rods.",
+   "note_de": "Lange Keule, gebaut für Bambusruten.",
+   "url": "https://royalwulff.com/products/long-belly-bamboo-special",
+   "sizes": {
+    "2": {
+     "head_gr": 80,
+     "head_ft": 44
+    },
+    "3": {
+     "head_gr": 100,
+     "head_ft": 46
+    },
+    "4": {
+     "head_gr": 120,
+     "head_ft": 48
+    },
+    "5": {
+     "head_gr": 140,
+     "head_ft": 50
+    },
+    "6": {
+     "head_gr": 160,
+     "head_ft": 52
+    },
+    "7": {
+     "head_gr": 180,
+     "head_ft": 54
+    },
+    "8": {
+     "head_gr": 210,
+     "head_ft": 56
+    }
+   },
+   "weight_basis": "first 30 ft"
+  },
+  {
+   "name": "Bamboo Special Double Taper",
+   "series": "Bamboo Special",
+   "kind": "DT",
+   "density": "Floating",
+   "weights": "2-8 wt",
+   "rating": null,
+   "head_ft": null,
+   "temp": null,
+   "uses": [
+    "trout-dry"
+   ],
+   "rod_action": "bamboo",
+   "note_en": "Double taper for bamboo and fiberglass: delicate dry flies, accurate short casts and roll casts.",
+   "note_de": "Doppelt verjüngt für Bambus und Glasfaser: feine Trockenfliegen, genaue kurze Würfe und Rollwürfe.",
+   "url": "https://royalwulff.com/products/bamboo-special-double-taper",
+   "sizes": {
+    "2": {
+     "head_gr": 80
+    },
+    "3": {
+     "head_gr": 100
+    },
+    "4": {
+     "head_gr": 120
+    },
+    "5": {
+     "head_gr": 140
+    },
+    "6": {
+     "head_gr": 160
+    },
+    "7": {
+     "head_gr": 180
+    },
+    "8": {
+     "head_gr": 210
+    }
+   },
+   "weight_basis": "first 30 ft"
+  },
+  {
+   "name": "Long Belly Classic",
+   "series": "Long Belly",
+   "kind": "WF",
+   "density": "Floating",
+   "weights": "3-8 wt",
+   "rating": null,
+   "head_ft": "46-56",
+   "temp": null,
+   "uses": [
+    "trout-dry",
+    "all-round"
+   ],
+   "rod_action": null,
+   "note_en": "Works like a double taper up front, with a rear taper and shooting line behind; good for roll casts and mending.",
+   "note_de": "Vorne wie eine DT, dahinter Rücktaper und Schusslinie; gut für Rollwürfe und Menden.",
+   "url": "https://royalwulff.com/products/long-belly-classic",
+   "sizes": {
+    "3": {
+     "head_gr": 100,
+     "head_ft": 46
+    },
+    "4": {
+     "head_gr": 120,
+     "head_ft": 48
+    },
+    "5": {
+     "head_gr": 140,
+     "head_ft": 50
+    },
+    "6": {
+     "head_gr": 160,
+     "head_ft": 52
+    },
+    "7": {
+     "head_gr": 180,
+     "head_ft": 54
+    },
+    "8": {
+     "head_gr": 210,
+     "head_ft": 56
+    }
+   },
+   "weight_basis": "first 30 ft"
+  },
+  {
+   "name": "Bermuda Triangle Taper",
+   "series": "Bermuda",
+   "kind": "Triangle Taper",
+   "density": "Floating",
+   "weights": "5-13 wt",
+   "rating": null,
+   "head_ft": "32",
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Triangle Taper for tropical flats, with a harder coating for heat.",
+   "note_de": "Triangle Taper für tropische Flats, mit härterer Beschichtung gegen Hitze.",
+   "url": "https://royalwulff.com/products/bermuda-triangle-taper-floating",
+   "sizes": {
+    "5": {
+     "head_gr": 175,
+     "head_ft": 32
+    },
+    "6": {
+     "head_gr": 200,
+     "head_ft": 32
+    },
+    "7": {
+     "head_gr": 225,
+     "head_ft": 32
+    },
+    "8": {
+     "head_gr": 245,
+     "head_ft": 32
+    },
+    "9": {
+     "head_gr": 289,
+     "head_ft": 32
+    },
+    "10": {
+     "head_gr": 310,
+     "head_ft": 32
+    },
+    "11": {
+     "head_gr": 415,
+     "head_ft": 32
+    },
+    "12": {
+     "head_gr": 465,
+     "head_ft": 32
+    },
+    "13": {
+     "head_gr": 525,
+     "head_ft": 32
+    }
+   },
+   "weight_basis": "first 30 ft"
+  },
+  {
+   "name": "Bermuda Triangle Taper Textured",
+   "series": "Bermuda",
+   "kind": "Triangle Taper",
+   "density": "Floating",
+   "weights": "6-12 wt",
+   "rating": null,
+   "head_ft": "32",
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Bermuda taper with a textured surface: less friction in the guides, floats higher.",
+   "note_de": "Bermuda-Taper mit strukturierter Oberfläche: weniger Reibung in den Ringen, schwimmt höher.",
+   "url": "https://royalwulff.com/products/bermuda-triangle-taper-textured",
+   "sizes": {
+    "6": {
+     "head_gr": 200,
+     "head_ft": 32
+    },
+    "7": {
+     "head_gr": 225,
+     "head_ft": 32
+    },
+    "8": {
+     "head_gr": 245,
+     "head_ft": 32
+    },
+    "9": {
+     "head_gr": 290,
+     "head_ft": 32
+    },
+    "10": {
+     "head_gr": 310,
+     "head_ft": 32
+    },
+    "11": {
+     "head_gr": 415,
+     "head_ft": 32
+    },
+    "12": {
+     "head_gr": 465,
+     "head_ft": 32
+    }
+   },
+   "weight_basis": "first 30 ft"
+  },
+  {
+   "name": "Bermuda Triangle Taper Intermediate",
+   "series": "Bermuda",
+   "kind": "Triangle Taper",
+   "density": "Intermediate 1.75 ips (clear)",
+   "weights": "6-12 wt",
+   "rating": null,
+   "head_ft": "32",
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Clear tropical intermediate that is hard to see under water.",
+   "note_de": "Klare Tropen-Intermediate, unter Wasser kaum zu sehen.",
+   "url": "https://royalwulff.com/products/bermuda-triangle-taper-intermediate",
+   "sizes": {
+    "6": {
+     "head_gr": 200,
+     "head_ft": 32
+    },
+    "7": {
+     "head_gr": 225,
+     "head_ft": 32
+    },
+    "8": {
+     "head_gr": 245,
+     "head_ft": 32
+    },
+    "9": {
+     "head_gr": 290,
+     "head_ft": 32
+    },
+    "10": {
+     "head_gr": 310,
+     "head_ft": 32
+    },
+    "11": {
+     "head_gr": 415,
+     "head_ft": 32
+    },
+    "12": {
+     "head_gr": 465,
+     "head_ft": 32
+    }
+   },
+   "weight_basis": "first 30 ft"
+  },
+  {
+   "name": "Bermuda Triangle Taper Lost Tip",
+   "series": "Bermuda",
+   "kind": "Triangle Taper",
+   "density": "Float / intermediate tip 1.75 ips (clear)",
+   "weights": "6-12 wt",
+   "rating": null,
+   "head_ft": "32",
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Floating tropical line with a clear intermediate tip for spooky fish.",
+   "note_de": "Schwimmende Tropenschnur mit klarer Intermediate-Spitze für scheue Fische.",
+   "url": "https://royalwulff.com/products/bermuda-triangle-taper-lost-tip",
+   "sizes": {
+    "6": {
+     "head_gr": 200,
+     "head_ft": 32
+    },
+    "7": {
+     "head_gr": 225,
+     "head_ft": 32
+    },
+    "8": {
+     "head_gr": 245,
+     "head_ft": 32
+    },
+    "9": {
+     "head_gr": 290,
+     "head_ft": 32
+    },
+    "10": {
+     "head_gr": 310,
+     "head_ft": 32
+    },
+    "11": {
+     "head_gr": 415,
+     "head_ft": 32
+    },
+    "12": {
+     "head_gr": 465,
+     "head_ft": 32
+    }
+   },
+   "weight_basis": "first 30 ft"
+  },
+  {
+   "name": "Bermuda Triangle Taper Shorts",
+   "series": "Bermuda",
+   "kind": "Triangle Taper",
+   "density": "Floating",
+   "weights": "5-12 wt",
+   "rating": null,
+   "head_ft": "20-27",
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Short, aggressive head for windy days and quick casts.",
+   "note_de": "Kurzer, kräftiger Kopf für Wind und schnelle Würfe.",
+   "url": "https://royalwulff.com/products/bermuda-triangle-taper-shorts-floating",
+   "sizes": {
+    "5": {
+     "head_gr": 150,
+     "head_ft": 20
+    },
+    "6": {
+     "head_gr": 173,
+     "head_ft": 21
+    },
+    "7": {
+     "head_gr": 198,
+     "head_ft": 22
+    },
+    "8": {
+     "head_gr": 224,
+     "head_ft": 23
+    },
+    "9": {
+     "head_gr": 261,
+     "head_ft": 24
+    },
+    "10": {
+     "head_gr": 306,
+     "head_ft": 25
+    },
+    "11": {
+     "head_gr": 355,
+     "head_ft": 26
+    },
+    "12": {
+     "head_gr": 410,
+     "head_ft": 27
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "Bermuda Triangle Taper Giants",
+   "series": "Bermuda",
+   "kind": "Triangle Taper",
+   "density": "Floating",
+   "weights": "13-15 wt",
+   "rating": null,
+   "head_ft": "30-33",
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "For the biggest fish and big flies, with an extra strong core.",
+   "note_de": "Für die größten Fische und große Fliegen, mit besonders starkem Kern.",
+   "url": "https://royalwulff.com/products/bermuda-triangle-taper-giants-floating",
+   "sizes": {
+    "13": {
+     "head_gr": 475,
+     "head_ft": 30
+    },
+    "14": {
+     "head_gr": 565,
+     "head_ft": 33
+    },
+    "15": {
+     "head_gr": 650,
+     "head_ft": 32
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "Midstream Bermuda Blue",
+   "series": "Midstream",
+   "kind": "Triangle Taper",
+   "density": "Floating",
+   "weights": "5-12 wt",
+   "rating": null,
+   "head_ft": "32",
+   "temp": "tropical",
+   "uses": [
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Bermuda taper in the simpler Midstream series.",
+   "note_de": "Bermuda-Taper in der einfacheren Midstream-Serie.",
+   "url": "https://royalwulff.com/products/midstream-bermuda-blue-floating",
+   "sizes": {
+    "5": {
+     "head_gr": 175,
+     "head_ft": 32
+    },
+    "6": {
+     "head_gr": 200,
+     "head_ft": 32
+    },
+    "7": {
+     "head_gr": 225,
+     "head_ft": 32
+    },
+    "8": {
+     "head_gr": 245,
+     "head_ft": 32
+    },
+    "9": {
+     "head_gr": 289,
+     "head_ft": 32
+    },
+    "10": {
+     "head_gr": 310,
+     "head_ft": 32
+    },
+    "11": {
+     "head_gr": 415,
+     "head_ft": 32
+    },
+    "12": {
+     "head_gr": 465,
+     "head_ft": 32
+    }
+   },
+   "weight_basis": "first 30 ft"
+  },
+  {
+   "name": "Sea Wulff Triangle Taper",
+   "series": "Sea Wulff",
+   "kind": "Triangle Taper",
+   "density": "Floating",
+   "weights": "7-12 wt",
+   "rating": null,
+   "head_ft": "30",
+   "temp": "cold",
+   "uses": [
+    "salt-cold"
+   ],
+   "rod_action": null,
+   "note_en": "Saltwater Triangle Taper with a 30 ft head.",
+   "note_de": "Triangle Taper für Salzwasser mit 30 Fuß (9,1 m) Kopf.",
+   "url": "https://royalwulff.com/products/sea-wulff-triangle-taper-float",
+   "sizes": {
+    "7": {
+     "head_gr": 225,
+     "head_ft": 30
+    },
+    "8": {
+     "head_gr": 245,
+     "head_ft": 30
+    },
+    "9": {
+     "head_gr": 285,
+     "head_ft": 30
+    },
+    "10": {
+     "head_gr": 310,
+     "head_ft": 30
+    },
+    "11": {
+     "head_gr": 415,
+     "head_ft": 30
+    },
+    "12": {
+     "head_gr": 465,
+     "head_ft": 30
+    }
+   },
+   "weight_basis": "first 30 ft"
+  },
+  {
+   "name": "Sea Wulff Triangle Taper Intermediate",
+   "series": "Sea Wulff",
+   "kind": "Triangle Taper",
+   "density": "Intermediate 1.75 ips",
+   "weights": "7-12 wt",
+   "rating": null,
+   "head_ft": "30",
+   "temp": "cold",
+   "uses": [
+    "salt-cold"
+   ],
+   "rod_action": null,
+   "note_en": "The Sea Wulff taper as an intermediate.",
+   "note_de": "Das Sea-Wulff-Taper als Intermediate.",
+   "url": "https://royalwulff.com/products/sea-wulff-triangle-taper-intermediate",
+   "sizes": {
+    "7": {
+     "head_gr": 225,
+     "head_ft": 30
+    },
+    "8": {
+     "head_gr": 245,
+     "head_ft": 30
+    },
+    "9": {
+     "head_gr": 285,
+     "head_ft": 30
+    },
+    "10": {
+     "head_gr": 310,
+     "head_ft": 30
+    },
+    "11": {
+     "head_gr": 415,
+     "head_ft": 30
+    },
+    "12": {
+     "head_gr": 465,
+     "head_ft": 30
+    }
+   },
+   "weight_basis": "first 30 ft"
+  },
+  {
+   "name": "Sea Wulff Triangle Taper Monoclear",
+   "series": "Sea Wulff",
+   "kind": "Triangle Taper",
+   "density": "Intermediate 1.75 ips (clear)",
+   "weights": "7-12 wt",
+   "rating": null,
+   "head_ft": "30",
+   "temp": "cold",
+   "uses": [
+    "salt-cold",
+    "salt-tropical"
+   ],
+   "rod_action": null,
+   "note_en": "Clear intermediate, first made for bonefish and tarpon, also used for striped bass; carries crab, shrimp and baitfish flies.",
+   "note_de": "Klare Intermediate, zuerst für Bonefish und Tarpon gemacht, auch auf Streifenbarsch; für Krabben-, Garnelen- und Fischchenmuster.",
+   "url": "https://royalwulff.com/products/sea-wulff-triangle-taper-intermediate-monoclear",
+   "sizes": {
+    "7": {
+     "head_gr": 225,
+     "head_ft": 30
+    },
+    "8": {
+     "head_gr": 245,
+     "head_ft": 30
+    },
+    "9": {
+     "head_gr": 285,
+     "head_ft": 30
+    },
+    "10": {
+     "head_gr": 310,
+     "head_ft": 30
+    },
+    "11": {
+     "head_gr": 415,
+     "head_ft": 30
+    },
+    "12": {
+     "head_gr": 465,
+     "head_ft": 30
+    }
+   },
+   "weight_basis": "first 30 ft"
+  },
+  {
+   "name": "Sea Wulff Triangle Taper Full Sink 4",
+   "series": "Sea Wulff",
+   "kind": "Triangle Taper",
+   "density": "Full sink 4 ips",
+   "weights": "7-9 wt",
+   "rating": null,
+   "head_ft": "30",
+   "temp": "cold",
+   "uses": [
+    "salt-cold"
+   ],
+   "rod_action": null,
+   "note_en": "Full sinking saltwater Triangle Taper at 4 inches per second.",
+   "note_de": "Ganz sinkendes Triangle Taper für Salzwasser mit 4 Zoll (10 cm) pro Sekunde.",
+   "url": "https://royalwulff.com/products/sea-wulff-triangle-taper-full-sink-4",
+   "sizes": {
+    "7": {
+     "head_gr": 225,
+     "head_ft": 30
+    },
+    "8": {
+     "head_gr": 245,
+     "head_ft": 30
+    },
+    "9": {
+     "head_gr": 285,
+     "head_ft": 30
+    }
+   },
+   "weight_basis": "first 30 ft"
+  },
+  {
+   "name": "Sea Wulff Triangle Taper Striper Fast Sink",
+   "series": "Sea Wulff",
+   "kind": "Triangle Taper",
+   "density": "Intermediate running line / sink head 6 ips",
+   "weights": "6-10 wt",
+   "rating": null,
+   "head_ft": "30",
+   "temp": null,
+   "uses": [
+    "salt-cold"
+   ],
+   "rod_action": null,
+   "note_en": "Fast sinking head on an intermediate running line, for fish below bait schools or close to structure.",
+   "note_de": "Schnell sinkender Kopf an einer Intermediate-Runningline, für Fische unter Futterschwärmen oder dicht am Grund.",
+   "url": "https://royalwulff.com/products/sea-wulff-triangle-taper-striper-fast-sink",
+   "sizes": {
+    "6": {
+     "head_gr": 200,
+     "head_ft": 30
+    },
+    "7": {
+     "head_gr": 250,
+     "head_ft": 30
+    },
+    "8": {
+     "head_gr": 300,
+     "head_ft": 30
+    },
+    "9": {
+     "head_gr": 350,
+     "head_ft": 30
+    },
+    "10": {
+     "head_gr": 400,
+     "head_ft": 30
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "Ambush Triangle Taper",
+   "series": "Ambush",
+   "kind": "Triangle Taper",
+   "density": "Floating",
+   "weights": "3-15 wt single-hand (175-650 gr)",
+   "rating": null,
+   "head_ft": "18-31",
+   "temp": null,
+   "uses": [
+    "single-hand-spey",
+    "switch",
+    "streamer",
+    "indicator"
+   ],
+   "rod_action": null,
+   "note_en": "Short, heavy head for roll and spey casts with very little room behind you; turns over beadheads, indicators and sink tips on single-hand, switch and short two-hand rods.",
+   "note_de": "Kurzer, schwerer Kopf für Roll- und Spey-Würfe bei sehr wenig Platz; streckt Goldkopfnymphen, Bissanzeiger und Sinkspitzen an Einhand-, Switch- und kurzen Zweihandruten.",
+   "url": "https://royalwulff.com/products/ambush-triangle-taper-floating",
+   "sizes": {
+    "3": {
+     "head_gr": 175,
+     "head_ft": 18
+    },
+    "4": {
+     "head_gr": 195,
+     "head_ft": 18
+    },
+    "5": {
+     "head_gr": 215,
+     "head_ft": 18
+    },
+    "6": {
+     "head_gr": 235,
+     "head_ft": 18
+    },
+    "7": {
+     "head_gr": 265,
+     "head_ft": 20
+    },
+    "8": {
+     "head_gr": 290,
+     "head_ft": 20
+    },
+    "9": {
+     "head_gr": 350,
+     "head_ft": 24
+    },
+    "10": {
+     "head_gr": 400,
+     "head_ft": 24
+    },
+    "11": {
+     "head_gr": 450,
+     "head_ft": 24
+    },
+    "12": {
+     "head_gr": 500,
+     "head_ft": 25
+    },
+    "13": {
+     "head_gr": 550,
+     "head_ft": 28.5
+    },
+    "14": {
+     "head_gr": 600,
+     "head_ft": 29
+    },
+    "15": {
+     "head_gr": 650,
+     "head_ft": 30
+    }
+   },
+   "weight_basis": "head",
+   "two_gr": true
+  },
+  {
+   "name": "Ambush Triangle Taper Head",
+   "series": "Ambush",
+   "kind": "Triangle Taper",
+   "density": "Floating",
+   "weights": "5-14 wt single-hand (215-600 gr)",
+   "rating": null,
+   "head_ft": "18-29",
+   "temp": null,
+   "uses": [
+    "single-hand-spey",
+    "switch",
+    "streamer",
+    "indicator"
+   ],
+   "rod_action": null,
+   "note_en": "The Ambush as a separate head to loop onto your own running line.",
+   "note_de": "Die Ambush als einzelner Kopf zum Einschlaufen an die eigene Runningline.",
+   "url": "https://royalwulff.com/products/ambush-triangle-taper-head-floating",
+   "sizes": {
+    "5": {
+     "head_gr": 215,
+     "head_ft": 18
+    },
+    "6": {
+     "head_gr": 235,
+     "head_ft": 18
+    },
+    "7": {
+     "head_gr": 265,
+     "head_ft": 20
+    },
+    "8": {
+     "head_gr": 290,
+     "head_ft": 20
+    },
+    "9": {
+     "head_gr": 350,
+     "head_ft": 24
+    },
+    "10": {
+     "head_gr": 400,
+     "head_ft": 24
+    },
+    "11": {
+     "head_gr": 450,
+     "head_ft": 24
+    },
+    "12": {
+     "head_gr": 500,
+     "head_ft": 25
+    },
+    "13": {
+     "head_gr": 550,
+     "head_ft": 28.5
+    },
+    "14": {
+     "head_gr": 600,
+     "head_ft": 29
+    }
+   },
+   "weight_basis": "head",
+   "two_gr": true
+  },
+  {
+   "name": "Ambush Short Triangle Taper",
+   "series": "Ambush",
+   "kind": "Triangle Taper",
+   "density": "Floating",
+   "weights": "3-10 wt single-hand (150-325 gr)",
+   "rating": null,
+   "head_ft": "14-16.3",
+   "temp": null,
+   "uses": [
+    "single-hand-spey",
+    "switch",
+    "streamer",
+    "indicator"
+   ],
+   "rod_action": null,
+   "note_en": "Even shorter Ambush head for tighter spots and a smaller D-loop.",
+   "note_de": "Noch kürzerer Ambush-Kopf für engere Stellen und einen kleineren D-Loop.",
+   "url": "https://royalwulff.com/products/ambush-short-triangle-taper-floating",
+   "sizes": {
+    "3": {
+     "head_gr": 150,
+     "head_ft": 14
+    },
+    "4": {
+     "head_gr": 175,
+     "head_ft": 14
+    },
+    "5": {
+     "head_gr": 200,
+     "head_ft": 14.2
+    },
+    "6": {
+     "head_gr": 225,
+     "head_ft": 14.6
+    },
+    "7": {
+     "head_gr": 250,
+     "head_ft": 15
+    },
+    "8": {
+     "head_gr": 275,
+     "head_ft": 15.4
+    },
+    "9": {
+     "head_gr": 300,
+     "head_ft": 15.8
+    },
+    "10": {
+     "head_gr": 325,
+     "head_ft": 16.3
+    }
+   },
+   "weight_basis": "head",
+   "two_gr": true
+  },
+  {
+   "name": "Ambush Triangle Taper Hover",
+   "series": "Ambush",
+   "kind": "Triangle Taper",
+   "density": "Hover head 1 ips, floating running line",
+   "weights": "4-12 wt single-hand (195-500 gr)",
+   "rating": null,
+   "head_ft": "18-25",
+   "temp": null,
+   "uses": [
+    "single-hand-spey",
+    "switch",
+    "trout-nymph"
+   ],
+   "rod_action": null,
+   "note_en": "Slowly sinking Ambush head for emergers, wet flies, soft hackles and nymphs just below the surface.",
+   "note_de": "Langsam sinkender Ambush-Kopf für Emerger, Nassfliegen, Soft Hackles und Nymphen knapp unter der Oberfläche.",
+   "url": "https://royalwulff.com/products/ambush-triangle-taper-hover",
+   "sizes": {
+    "4": {
+     "head_gr": 195,
+     "head_ft": 18
+    },
+    "5": {
+     "head_gr": 215,
+     "head_ft": 18
+    },
+    "6": {
+     "head_gr": 235,
+     "head_ft": 18
+    },
+    "7": {
+     "head_gr": 265,
+     "head_ft": 20
+    },
+    "8": {
+     "head_gr": 290,
+     "head_ft": 20
+    },
+    "9": {
+     "head_gr": 350,
+     "head_ft": 24
+    },
+    "10": {
+     "head_gr": 400,
+     "head_ft": 24
+    },
+    "11": {
+     "head_gr": 450,
+     "head_ft": 24
+    },
+    "12": {
+     "head_gr": 500,
+     "head_ft": 25
+    }
+   },
+   "weight_basis": "head",
+   "two_gr": true
+  },
+  {
+   "name": "Ambush Triangle Taper Intermediate",
+   "series": "Ambush",
+   "kind": "Triangle Taper",
+   "density": "Intermediate head 1.5 ips (clear), floating running line",
+   "weights": "4-12 wt single-hand (195-500 gr)",
+   "rating": null,
+   "head_ft": "18-25",
+   "temp": null,
+   "uses": [
+    "single-hand-spey",
+    "switch",
+    "streamer"
+   ],
+   "rod_action": null,
+   "note_en": "Ambush with a clear intermediate head.",
+   "note_de": "Ambush mit klarem Intermediate-Kopf.",
+   "url": "https://royalwulff.com/products/ambush-triangle-taper-intermediate",
+   "sizes": {
+    "4": {
+     "head_gr": 195,
+     "head_ft": 18
+    },
+    "5": {
+     "head_gr": 215,
+     "head_ft": 18
+    },
+    "6": {
+     "head_gr": 235,
+     "head_ft": 18
+    },
+    "7": {
+     "head_gr": 265,
+     "head_ft": 20
+    },
+    "8": {
+     "head_gr": 290,
+     "head_ft": 20
+    },
+    "9": {
+     "head_gr": 350,
+     "head_ft": 24
+    },
+    "10": {
+     "head_gr": 400,
+     "head_ft": 24
+    },
+    "11": {
+     "head_gr": 450,
+     "head_ft": 24
+    },
+    "12": {
+     "head_gr": 500,
+     "head_ft": 25
+    }
+   },
+   "weight_basis": "head",
+   "two_gr": true
+  },
+  {
+   "name": "Super Spey Triangle Taper",
+   "series": "Spey",
+   "kind": "Integrated spey",
+   "density": "Floating",
+   "weights": "475-785 gr (5/6-10/11 wt)",
+   "rating": null,
+   "head_ft": "49-66.5",
+   "temp": null,
+   "uses": [
+    "scandi"
+   ],
+   "rod_action": null,
+   "note_en": "Shorter spey taper for modern two-hand rods; turns over long leaders and poly leaders.",
+   "note_de": "Kürzeres Spey-Taper für moderne Zweihandruten, streckt lange Vorfächer und Polyleader.",
+   "url": "https://royalwulff.com/products/super-spey-triangle-taper-floating",
+   "sizes": {
+    "475 gr": {
+     "head_gr": 475,
+     "head_ft": 49
+    },
+    "525 gr": {
+     "head_gr": 525,
+     "head_ft": 54
+    },
+    "540 gr": {
+     "head_gr": 540,
+     "head_ft": 57
+    },
+    "560 gr": {
+     "head_gr": 560,
+     "head_ft": 60.5
+    },
+    "650 gr": {
+     "head_gr": 650,
+     "head_ft": 63
+    },
+    "785 gr": {
+     "head_gr": 785,
+     "head_ft": 66.5
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "Long Spey Triangle Taper",
+   "series": "Spey",
+   "kind": "Integrated spey",
+   "density": "Floating",
+   "weights": "600-1050 gr (7-12 wt)",
+   "rating": null,
+   "head_ft": "70-80",
+   "temp": null,
+   "uses": [
+    "scandi"
+   ],
+   "rod_action": null,
+   "note_en": "Long spey head for roll casts, delicate presentation and distance.",
+   "note_de": "Langer Spey-Kopf für Rollwürfe, feines Ablegen und Weite.",
+   "url": "https://royalwulff.com/products/long-spey-triangle-taper-floating",
+   "sizes": {
+    "600 gr": {
+     "head_gr": 600,
+     "head_ft": 71
+    },
+    "710 gr": {
+     "head_gr": 710,
+     "head_ft": 71
+    },
+    "735 gr": {
+     "head_gr": 735,
+     "head_ft": 70
+    },
+    "745 gr": {
+     "head_gr": 745,
+     "head_ft": 80
+    },
+    "780 gr": {
+     "head_gr": 780,
+     "head_ft": 74
+    },
+    "860 gr": {
+     "head_gr": 860,
+     "head_ft": 74
+    },
+    "950 gr": {
+     "head_gr": 950,
+     "head_ft": 79
+    },
+    "1050 gr": {
+     "head_gr": 1050,
+     "head_ft": 79
+    }
+   },
+   "weight_basis": "head"
+  },
+  {
+   "name": "Long Spey Triangle Taper Intermediate",
+   "series": "Spey",
+   "kind": "Integrated spey",
+   "density": "Intermediate 1.5 ips",
+   "weights": "8-11 wt",
+   "rating": null,
+   "head_ft": "65-80",
+   "temp": null,
+   "uses": [
+    "scandi"
+   ],
+   "rod_action": null,
+   "note_en": "The long spey taper as an intermediate.",
+   "note_de": "Das lange Spey-Taper als Intermediate.",
+   "url": "https://royalwulff.com/products/long-spey-triangle-taper-intermediate"
+  },
+  {
+   "name": "Multi Tip Spey Triangle Taper",
+   "series": "Spey",
+   "kind": "Integrated spey",
+   "density": "Floating body with four interchangeable tips (float, intermediate, sink 4, sink 6)",
+   "weights": "8-10 wt",
+   "rating": null,
+   "head_ft": null,
+   "temp": null,
+   "uses": [
+    "scandi",
+    "skagit",
+    "switch"
+   ],
+   "rod_action": null,
+   "note_en": "Spey line with 36 or 50 ft body and four loop-on tips of 15-20 ft, for spey, Skagit and switch rods.",
+   "note_de": "Spey-Schnur mit 36 oder 50 Fuß (11 oder 15 m) Körper und vier einschlaufbaren Spitzen von 15–20 Fuß, für Spey-, Skagit- und Switch-Ruten.",
+   "url": "https://royalwulff.com/products/multi-tip-spey-triangle-taper"
+  }
+ ],
+ "accessories": [],
+ "notes": "All facts from royalwulff.com product pages (public product data), read 2026-12-25. Sold-out-only items left out (Sea Wulff Shooting Head Sink 4, Long Spey Sink Tip mostly sold out). Grains at 27 ft (Short) and 30 ft as given by the maker."
+}

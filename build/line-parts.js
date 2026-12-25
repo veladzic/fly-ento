@@ -1,0 +1,48 @@
+/* Systemteile (Runninglines, Wechselspitzen, Versi-/Polyleader) mit kurzen Texten; Namen und Links wie in accessories der lines-*.json.
+   [Marke, Name, Art (run/tip/lead), Text deutsch, Text englisch] */
+"use strict";
+module.exports = [
+  ["rio", "RIO SlickShooter", "run", "Dünne, ovale Runningline aus hartem Nylon für Skagit- und Scandi-Köpfe, 25–50 lb nach Kopfgewicht.", "Thin, oval hard-nylon running line for Skagit and Scandi heads, 25–50 lb by head weight."],
+  ["rio", "RIO GripShooter", "run", "SlickShooter-Nylon mit dickem, beschichtetem Handling-Teil für besseren Griff bei Kälte, 25–50 lb.", "SlickShooter nylon with a thick coated handling section for grip in the cold, 25–50 lb."],
+  ["rio", "RIO Premier Powerflex Ultra Shooting Line", "run", "Beschichtete, hoch schwimmende Runningline für Skagit- und Scandi-Köpfe, große Schlaufen, 100 Fuß (30 m).", "Coated, high-floating running line for Skagit and Scandi heads, large loops, 100 ft."],
+  ["rio", "RIO Elite Metered Shooting Line", "run", "Dehnungsarme, beschichtete Runningline, wechselt alle 10 Fuß (3 m) die Farbe.", "Low-stretch coated running line that changes color every 10 ft."],
+  ["sa", "Absolute Flat Mono Shooting Line", "run", "Flache Mono-Runningline, 25–50 lb nach Kopfgewicht.", "Flat mono running line, 25–50 lb by head weight."],
+  ["sa", "Freshwater Floating Shooting Line", "run", "Beschichtete, schwimmende Runningline, 20 oder 30 lb, 100 Fuß (30 m).", "Coated floating running line, 20 or 30 lb, 100 ft."],
+  ["sa", "Intermediate Sinking Shooting Line", "run", "Runningline, die mit 1,5 ips sinkt, 25 lb, 100 Fuß (30 m), Süß- und Salzwasser.", "Running line that sinks at 1.5 ips, 25 lb, 100 ft, fresh and salt water."],
+  ["sa", "Floating Monocore Shooting Line", "run", "Schwimmende Runningline mit Mono-Kern für Skagit- und Scandi-Köpfe, 25 lb.", "Floating mono-core running line for Skagit and Scandi heads, 25 lb."],
+  ["sa", "Textured Shooting Line .032/.035", "run", "Strukturierte Runningline, 20 oder 25 lb, 120 Fuß (37 m), große Schlaufe zum Wechseln der Köpfe.", "Textured running line, 20 or 25 lb, 120 ft, large loop for changing heads."],
+  ["sa", "Floating Braided Polyethylene Mono", "run", "Schwimmende, geflochtene Runningline, 29 lb, 150 Fuß (46 m), für die Brandung.", "Floating braided running line, 29 lb, 150 ft, for the surf."],
+  ["vision", "Fast Cast Flat Running Line", "run", "Flaches, dehnungsarmes Mono, 35 oder 50 lb, 60 m, für breite Flüsse und weite Würfe.", "Flat, low-stretch mono, 35 or 50 lb, 60 m, for wide rivers and long casts."],
+  ["vision", "Rannari Running Line", "run", "Sehr dünne, beschichtete Runningline mit großer Schlaufe für Schussköpfe an der Küste, 30 m.", "Very thin coated running line with a large loop for coastal shooting heads, 30 m."],
+  ["vision", "Control Running Line", "run", "Beschichtete Runningline mit Mono-Kern und Marken alle 5 m, 20 oder 30 lb, 30 m.", "Coated mono-core running line with marks every 5 m, 20 or 30 lb, 30 m."],
+  ["guideline", "TSL+", "run", "Schwimmende, beschichtete Runningline mit 5 m verjüngtem Anfang, 25–32 lb, 30 m.", "Floating coated running line with a 5 m tapered front, 25–32 lb, 30 m."],
+  ["guideline", "ULS+ Floating Shooting Line 20lbs", "run", "Dünne, schwimmende Runningline für ULS-Köpfe an Einhand- und Switch-Ruten, 20 lb, 30 m.", "Thin floating running line for ULS heads on single-hand and switch rods, 20 lb, 30 m."],
+  ["guideline", "Compline PRO 100M", "run", "Ovales Mono, 25–65 lb: leichte Stärken für Einhandköpfe, schwere für große, sinkende Scandi-Körper.", "Oval mono, 25–65 lb: light ones for single-hand heads, heavy ones for big sinking Scandi bodies."],
+
+  ["rio", "RIO Skagit MOW Tips", "tip", "Für Skagit-Köpfe: 10–15 Fuß (3–4,6 m), hinten schwimmend, vorn sinkend, T-8 bis T-17 nach Kopfgewicht.", "For Skagit heads: 10–15 ft, floating rear, sinking front, T-8 to T-17 by head weight."],
+  ["rio", "RIO Skagit iMOW Tips", "tip", "Wie MOW, hinten aber intermediate statt schwimmend, dadurch ein weicherer Übergang in die Tiefe.", "Like MOW but with an intermediate instead of a floating rear, for a smoother change in depth."],
+  ["rio", "RIO InTouch 3D MOW Tips", "tip", "10 Fuß (3 m) mit drei Dichten für Skagit-Köpfe, vor allem für sinkende Körper.", "10 ft with three densities for Skagit heads, mainly for sinking bodies."],
+  ["rio", "RIO InTouch Long MOW Tips", "tip", "15 Fuß (4,6 m), T-11 bis T-17, für Spey-Ruten ab 13 Fuß.", "15 ft, T-11 to T-17, for spey rods from 13 ft."],
+  ["rio", "RIO InTouch Level T", "tip", "Tungsten-Material ohne Taper zum Selberschneiden, T-8 bis T-20 (grain pro Fuß).", "Level tungsten material to cut to length, T-8 to T-20 (grains per foot)."],
+  ["rio", "RIO 10ft InTouch Replacement Tips", "tip", "10 Fuß (3 m), schwimmend bis Sink 6, für VersiTip- und Skagit-Schnüre #5–#9.", "10 ft, floating to sink 6, for VersiTip and Skagit lines #5–#9."],
+  ["rio", "RIO 15ft InTouch Replacement Tips", "tip", "15 Fuß (4,6 m), schwimmend bis Sink 8, für VersiTip-, Skagit- und Short-Head-Schnüre #6–#10.", "15 ft, floating to sink 8, for VersiTip, Skagit and Short Head lines #6–#10."],
+  ["rio", "RIO MDC Tip 12ft", "tip", "12 Fuß (3,7 m) mit gemischter Dichte (F bis S5/S7) für Scandi-Körper ab #5/6.", "12 ft multi-density tips (F to S5/S7) for Scandi bodies from #5/6."],
+  ["rio", "RIO MDC Tip 18ft", "tip", "18 Fuß (5,5 m) mit gemischter Dichte für Scandi-Körper ab #7/8 an längeren Ruten.", "18 ft multi-density tips for Scandi bodies from #7/8 on longer rods."],
+  ["rio", "RIO Classic Sink Tip 15ft", "tip", "15 Fuß (4,6 m) mit einer Dichte (F, I, S3, S5, S7) für Scandi-Körper.", "15 ft single-density tips (F, I, S3, S5, S7) for Scandi bodies."],
+  ["sa", "Skagit Tips", "tip", "8, 10 oder 12 Fuß (2,4–3,7 m) mit 80–150 grain, schwimmend bis Sink 7.", "8, 10 or 12 ft with 80–150 grains, floating to sink 7."],
+  ["sa", "Bulk T Material", "tip", "Tungsten-Material von der Spule für eigene Sinkspitzen, T-9, T-12, T-15.", "Tungsten material off the spool for your own sink tips, T-9, T-12, T-15."],
+  ["vision", "Hybrid Tip", "tip", "7,5–20 Fuß (2,3–6 m), im Gewicht auf die Hybrid-Köpfe abgestimmt, schwimmend bis S7–S8.", "7.5–20 ft, weight-matched to the Hybrid heads, floating to S7–S8."],
+  ["vision", "Ace T-Tip", "tip", "Schnell sinkend: T10, T14, T17 (8–10 ips) in 10–15 Fuß (3–4,6 m) für Skagit- und Hybrid-Köpfe.", "Fast sinking: T10, T14, T17 (8–10 ips) in 10–15 ft for Skagit and Hybrid heads."],
+  ["guideline", "Scandi Tips", "tip", "10–18 Fuß (3–5,5 m), 4–13 g, schwimmend bis S5/S7, für die Multi-Tip-Körper von Guideline.", "10–18 ft, 4–13 g, floating to S5/S7, for Guideline's multi-tip bodies."],
+  ["guideline", "ULS Tips", "tip", "10 Fuß (3 m), 4 g, für ULS-Körper an Einhandruten.", "10 ft, 4 g, for ULS bodies on single-hand rods."],
+  ["guideline", "4D Tips", "tip", "15 und 18 Fuß (4,6 und 5,5 m) mit zwei Dichten für 4D- und Classic-Scandi-Körper, Restbestand.", "15 and 18 ft double-density tips for 4D and Classic Scandi bodies, remaining stock."],
+
+  ["rio", "RIO Trout VersiLeader", "lead", "Für schwimmende Forellenschnüre und Scandi-Köpfe bis #4: schwimmend, intermediate, S4, S6.", "For trout floaters and Scandi heads up to #4: floating, intermediate, S4, S6."],
+  ["rio", "RIO Medium VersiLeader", "lead", "6 oder 10 Fuß (1,8 oder 3 m) für Spey-Schnüre, Scandi-Köpfe bis #7 und Einhandschnüre ab #8, schwimmend bis S6.", "6 or 10 ft for spey lines, Scandi heads up to #7 and single-hand lines from #8, floating to S6."],
+  ["rio", "RIO Heavy VersiLeader", "lead", "6 oder 10 Fuß (1,8 oder 3 m) für Spey-Schnüre und Scandi-Köpfe ab #8, schwimmend bis S6.", "6 or 10 ft for spey lines and Scandi heads from #8, floating to S6."],
+  ["sa", "Sonar Leaders", "lead", "Polyleader mit 7 oder 10 Fuß (2,1 oder 3 m) für Einhand- und leichte Zweihandschnüre, schwimmend bis 6 ips.", "Polyleaders of 7 or 10 ft for single-hand and light two-hand lines, floating to 6 ips."],
+  ["guideline", "Polyleader Trout 5ft", "lead", "5 Fuß (1,5 m), schwimmend bis 4 ips.", "5 ft, floating to 4 ips."],
+  ["guideline", "Polyleader Trout 8ft", "lead", "8 Fuß (2,4 m), schwimmend bis 4 ips.", "8 ft, floating to 4 ips."],
+  ["guideline", "Polyleader Salmon 8ft", "lead", "8 Fuß (2,4 m) mit 30-lb-Kern, intermediate bis 6 ips.", "8 ft on a 30 lb core, intermediate to 6 ips."],
+  ["guideline", "Polyleader Salmon 10ft", "lead", "10 Fuß (3 m) mit 30-lb-Kern, intermediate bis 6 ips.", "10 ft on a 30 lb core, intermediate to 6 ips."]
+];

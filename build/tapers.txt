@@ -1,0 +1,280 @@
+# Taper-Maße aus den Zeichnungen der Hersteller (abgelesen am 25.12.2026, nur Zahlen und Verlauf, keine Bilder).
+# Marke | Schnur | Beispielgröße | Abschnitte von hinten (Runningline) nach vorn (Spitze)
+# Abschnitt: Kürzel + Länge in Fuß : Dicke hinten - Dicke vorn (1 = dickste Stelle, nur Verlauf, Hersteller zeichnen die Dicke überhöht)
+# R Runningline, H Handling-Teil, B Rücktaper, K hintere Keule, M Keule, Y Keulentaper, F vordere Keule, V Fronttaper, T Spitze, S Sinkteil, L parallel
+# @I / @S / @H = Dichte des Abschnitts (intermediate, sinkend, hover), sonst schwimmend oder wie die ganze Schnur; + = Schlaufe (Spitze austauschbar)
+rio | RIO Premier Gold | WF5F | R43 B19:.2-.85 M22.5:.85-1 V5.5:1-.2
+rio | RIO Elite Gold | WF5F | R43 B19:.2-.85 M22.5:.85-1 V5.5:1-.2
+rio | RIO Premier Gold XP | WF5F | R48 B15:.2-.8 M21.5:.8-1 V5.5:1-.2
+rio | RIO Elite Gold XP | WF5F | R48 B15:.2-.8 M21.5:.8-1 V5.5:1-.2
+rio | RIO Premier Gold Max | WF5F | R53 B4.5:.35-1 M28.5:1-.5 V4:.5-.2
+rio | RIO Elite Gold Max | WF5F | R53 B4.5:.35-1 M28.5:1-.5 V4:.5-.2
+rio | RIO Premier Glacial Gold | WF5F | R43 B12:.2-.6 Y7:.6-.8 M23:.8-1 V5:1-.2
+rio | RIO Premier Dog Days Gold | WF5F | R43 B12:.2-.6 Y7:.6-1 M22:1-1 V6:1-.2
+rio | RIO Avid Trout Gold | WF5F | R33 B12:.2-.75 Y6:.75-1 M24:1-1 V5:1-.2
+rio | RIO Avid Trout Grand | WF6F | R41 B7:.2-.75 K18:.75-.75 M7:1-1 V7:1-.2
+rio | RIO Elite Technical Trout | WF5F | R38 B12:.15-.6 B13:.6-.75 M17:.75-1 V10:1-.15
+rio | RIO Premier Technical Trout WF | WF5F | R38 B12:.15-.5 B13:.5-.7 M17:.7-1 V10:1-.15
+rio | RIO Premier Technical Trout DT | DT5F | V9:.2-1 M72:1-1 V9:1-.2
+rio | RIO Premier Creek | WF3F | R37 H8 B14:.25-.55 Y5:.55-1 M5:1-1 V6:1-.2
+rio | RIO Premier LightLine | WF5F | R37 B7:.2-1 M23:1-1 Y8:1-.8 V5:.8-.2
+rio | RIO Premier LightLine Double Taper | DT5F | V5:.2-.7 Y8:.7-1 M54:1-1 Y8:1-.7 V5:.7-.2
+rio | RIO Premier Bank Robber | WF5F | R45 B10:.2-1 K10:1-1 Y4:1-.9 F6:.9-.9 V15:.9-.4
+rio | RIO Elite Indicator | WF6F | R38 B16:.2-1 K13:1-1 M17:.6-.6 V6:.6-.15
+rio | RIO Elite Xtreme Indicator | WF6F | R51 B16:.25-.3 M24:.3-1 Y4:1-.85 F2:.85-.85 V3:.85-.2
+rio | RIO Elite Switch Indicator | #6 | R40 B18:.2-1 K16:1-1 M20:.55-.55 V6:.55-.15
+rio | RIO FIPS Euro Nymph | #2–5 | T6:.4-.4 V15:.4-1 L49:1-1 V15:1-.4 T6:.4-.4
+rio | RIO Premier Technical Euro Nymph Line | #2–5 | L80:1-1
+rio | RIO Euro Nymph Shorty | #2–5 | B7.5:.5-1 L5:1-1 V7.5:1-.4
+rio | RIO Premier Technical Euro Nymph Shorty | #2–5 | L20:1-1
+rio | RIO Elite Stillwater Floater | WF6F | R40 B20:.2-1 K20:1-1 M6:.65-.65 V4:.65-.2
+rio | RIO Elite Sub-Surface CamoLux | WF6I | R70 B2:.3-1@I M22:1-1@I V6:.7-.2@I
+rio | RIO Elite Sub-Surface Hover | WF6S1 | R70 B2:.3-1@H M22:1-1@H V6:.7-.2@H
+rio | RIO Premier AquaLux | WF6I | R70 B2:.3-1@I M22:1-1@I V6:.7-.2@I
+rio | RIO Premier Fathom | WF7S6 | R70 B8:.2-1@S M21:1-1@S V6:.65-.2@S
+rio | RIO Premier CleanSweep | WF7S4/S6/I | R70 B7:.2-1@S M21:1-1@S V7:1-.2@I
+rio | RIO Premier Midge Tip | WF6F/I | R50 B5:.3-1 M28:1-1 V4:1-.2 T3:.2-.2@I
+rio | RIO Premier Midge Tip Hover | WF6F/H | R50 B5:.3-1 M28:1-1 V4:1-.2 T3:.2-.2@H
+rio | RIO Premier Midge Tip Long | WF6F/I | R50 B5:.3-1 M29:1-1 V3:1-.2@I T3:.2-.2@I
+rio | RIO Premier Midge Tip Long Hover | WF6F/H | R50 B5:.3-1 M29:1-1 V3:1-.2@H T3:.2-.2@H
+rio | RIO Ambassador Series Phil Rowley Lake | WF6F | R40 B20:.2-1 K20:1-1 M6:.65-.65 V4:.65-.2
+rio | RIO Ambassador Series Phil Rowley Lake | WF6F/I | R50 B5:.3-1 M28:1-1 V4:1-.2 T3:.2-.2@I
+rio | RIO Ambassador Series Phil Rowley Lake | WF6I | R70 B2:.3-1@I M22:1-1@I V6:.7-.2@I
+rio | RIO Ambassador Series Lake Chucker | #7 | R63 H2 B1:.5-1 M32:1-.6 V2:.6-.2
+rio | RIO Premier StreamerTip | WF7F/I | R70 B5:.3-.65 K12:.65-.65 M4:1-1 M4:1-1@I V6:1-.15@I
+rio | RIO Premier 24ft Sink Tip | 150 gr | R66 B4:.2-.8 M6:.8-1 S24:.7-.7@S
+rio | RIO Avid 24ft Sink Tip | 200 gr | R39 H8 B4:.2-1 M5:1-1 S20:.7-.7@S V4:.7-.2@S
+rio | RIO Elite Predator | WF8F | R58 H8 B3:.3-1 M15:1-1 Y13:1-.45 V3:.45-.2
+rio | RIO Elite Predator | WF8F/H/I | R58 H8 B3:.3-1 M11:1-1 M4:.85-.85@H Y6:.85-.7@H V7:.6-.4@I V3:.4-.2@I
+rio | RIO Elite Predator Deep | WF8F | R58 H8 B3:.3-1 M15:1-1 Y13:1-.45 V3:.45-.2
+rio | RIO Elite Musky OutBound | WF11I/S5 | R63@I H10:.25-.5@I B4:.5-.65@S M13:.65-1@S M4:1-1@S V6:1-.2@S
+rio | RIO Elite Warmwater Predator | WF8F/H/I | R60 H6:.2-.5 B3:.5-1 M11:1-1 Y10:.95-.75@H V10:.7-.2@I
+rio | RIO Premier OutBound Short | WF8F | R70 B5:.3-.6 K12.2:.7-.7 M6.8:1-1 V6:1-.2
+rio | RIO Elite Tropical OutBound Short | WF8F | R70 B5:.3-.5 K12:.75-.75 M7:1-1 V6:1-.2
+rio | RIO Premier OutBound Custom | T-11 | R63@I B2:.3-1@I L35:1-1@S
+rio | RIO Elite Smallmouth Bass | WF8F | R34 H28 B7:.3-.9 M24:.9-1 V7:1-.2
+rio | RIO Avid Bass | WF8F | R47 B18:.2-1 M10:1-1 V5:1-.2
+rio | RIO Elite Salmon/Steelhead | WF8F | R48 B13.5:.2-1 K8:1-1 M24:.7-.7 V6.5:.7-.2
+rio | RIO Elite Single-Handed Spey | WF5F | R48 H8 B4:.5-1 M5:1-1 Y3:1-.65 F4:.65-.65 V18:.65-.2
+rio | RIO Elite Single-Handed Spey | WF5F/H/I | R48 H8 B4:.5-1 M5:1-1 Y3:1-.65 F4:.65-.65 V9:.65-.45@H V9:.45-.2@I
+rio | RIO Elite MDC VersiTip | WF8F | R65 B6:.2-1 M13:1-1 Y4:1-.6 + F6:.6-.6@S V6:.5-.2@I
+rio | RIO Elite Flats Pro | WF10F | R50 B24:.2-1 M14:1-1 F6:.8-.8 V6:.8-.2
+rio | RIO Elite Flats Pro | WF10F/I, 15 ft | R50 B24:.2-1 M11:1-1 M3:1-1@I F6:.8-.8@I V6:.8-.2@I
+rio | RIO Premier Flats Clear Floater | WF10F | R50 B24:.2-.95 M14:1-1 F6:1-1 V6:1-.2
+rio | RIO Ambassador Series Flats Passport | WF8F | R42 B13:.2-.45 B25:.45-1 M15:1-1 V5:1-.2
+rio | RIO Elite Bonefish | WF8F | R50.5 B12:.2-.85 M31:.85-1 V6.5:1-.2
+rio | RIO Premier Bonefish | WF8F | R50 B12:.2-.8 M32:.8-1 V6:1-.2
+rio | RIO Premier Bonefish Quickshooter | WF8F | R65 B7:.2-1 M14:1-1 F9:.6-.6 V5:.6-.2
+rio | RIO Avid Bonefish | WF8F | R30.5 B12:.2-.45 Y6.5:.45-.8 M24:.8-1 V7:1-.2
+rio | RIO Elite Permit | WF9F | R52 B13:.2-1 M20:1-1 F9:.8-.7 V6:.7-.2
+rio | RIO Elite Tarpon | WF10F | R60 B12:.2-1 K13.5:1-1 M8.5:.8-.8 V6:.8-.2
+rio | RIO Premier Tarpon Clear Tip Floater | WF11F | R59.5 B12:.2-1 M22.5:1-1 V6:1-.2
+rio | RIO Premier Tarpon Quickshooter | WF12F | R60 H10:.15-.7 B1:.7-1 K10:1-1 Y7:1-.65 F5:.65-.65 V7:.65-.2
+rio | RIO Avid Tarpon | WF11F | R40 B12:.3-1 M22:1-1 V6:1-.2
+rio | RIO Elite GT | WF12F | R64 B6:.2-.75 K14:.75-.75 Y3:.75-1 M10:1-1 V3:1-.35
+rio | RIO Elite Leviathan | 500 gr | R66@I B3:.2-1@I M5:1-.7@I S22:.6-.6@S V4:.6-.2@S
+rio | RIO Billfish Shooting Head | 550 gr | L27.5:1-1@S V2.5:1-.2@S
+rio | RIO Premier Redfish | WF8F | R63 B7:.3-1 M15:1-1 F9:.6-.6 V6:.6-.2
+rio | RIO Premier Redfish XP | WF8F | R53 H12 B8:.2-1 M11:1-1 F13:1-.75 V3:.75-.2
+rio | RIO Premier Striper | WF9F, WF9I | R58 H12 B3:.4-1 M11:1-1 Y13:1-.75 V3:.75-.2
+rio | RIO Mainstream Striper | WF9 | R38@I H12@I B3:.5-1@I M11:1-1@I Y13:1-.8@I V3:.8-.2@I
+rio | RIO Premier Coastal Quickshooter XP | WF9I | R58@I H10@I B3:.2-1@I M13:1-1@I F13:1-.65@I V3:.65-.2@I
+rio | RIO Ambassador Series Coastal Crabber | WF10I/S5/S7 | R78@I M20:1-.9@S V12:.5-.2@S
+rio | RIO Ambassador Series Blitz Line | WF8F/H/I | R62 H12:.15-.7 B2:.7-1 M18:1-1@H V6:1-.2@I
+rio | RIO Avid Saltwater | WF8F | R44 B7:.25-1 K14:1-1 F9:.85-.85 V6:.85-.2
+rio | RIO Elite Skagit Max Launch | 525 gr | B2:.1-1 K6:1-.9 M10:.9-.55 V5:.55-.15
+rio | RIO Elite Skagit Max Power | 450 gr | B2:.2-1 K5:1-1 M8:1-.65 V5:.65-.25
+rio | RIO Elite Integrated Skagit Max Power | 425 gr | R80 B2:.4-1 K6:1-1 M8:1-.75 V5:.75-.25
+rio | RIO Elite Skagit Mini Max Power Shooting Head | 275 gr | B2:.35-1 K4:1-1 M7:1-.85 V4:.85-.35
+rio | RIO Elite Integrated Skagit Mini Max Power | 275 gr | R83 B1:.4-1 K5:1-1 M7:1-.85 V4:.85-.35
+rio | RIO Elite Skagit Pickpocket | 525 gr | B2:.2-1 K5:1-1 M6:1-.7@I V7:.7-.3@S
+rio | RIO Ambassador Series Skagit Timberline | 580 gr | B1.5:.2-1 M12:1-.9 V4.5:.9-.5
+rio | RIO Elite Scandi Launch | 470 gr | B2:.2-1 K11:1-.8 M10:.8-.45 V12:.45-.25
+rio | RIO Elite Scandi Body | 350 gr | B2:.2-1 M5:1-1 V15:1-.35
+rio | RIO Elite GameChanger Body | 500 gr | B1.5:.2-1 K5.5:1-1 M8:.7-.55 V8:.4-.15
+rio | RIO Elite Scandi MDC-Kit Short | 350 gr | B2:.2-1 M5:1-1 Y15:1-.35 + F6:.5-.5@H V6:.45-.15@I
+rio | RIO Elite Scandi MDC-Kit Long | 350 gr | B2:.2-1 M5:1-1 Y15:1-.35 + F6:.55-.55 F6:.55-.45@H V6:.4-.15@I
+rio | RIO Elite Greased Line 40+ | 520 gr | B.5:.2-1 K14.5:1-.8 M12.5:.8-.5 V16.5:.5-.2
+rio | RIO Elite Anadromous Advantage | 550 gr | R61 B2:.2-1 M13:1-1 Y16:1-.55 + F7:.5-.5 V5:.5-.15
+rio | RIO InTouch Short Head Spey | 520 gr | R66 B4:.2-1 M6:1-1 Y19:1-.65 + F10:.7-.55 V5:.55-.2
+rio | RIO InTouch Mid Head Spey | 8/9 | R H10 B10:.3-1 M31:1-.7 Y9:.7-.35 V6:.35-.2
+rio | RIO InTouch Long Head Spey | 8/9 | R49 H5 B13:.3-.9 M10:1-1 Y34:1-.4 V9:.4-.2
+rio | RIO Elite Integrated Trout Spey | 265 gr | R74 B2:.4-1 M6:1-1 V15:1-.35
+rio | RIO Elite Trout Spey Shooting Head | 265 gr | B2:.35-1 M6:1-1 V15:1-.35
+rio | RIO Elite Switch Chucker | #7 | R61 H14:.6-.6 B1:.6-1 K6:1-1 M14:1-.75 V4:.75-.2
+# Vision: Länge mit m = Meter; ~ vor der Größe = Abschnitte aus den Marken der Zeichnung gemessen, nicht beschriftet
+vision | XO 85 Fly Line | alle Klassen | R19.5m H2m:.3-.3 B1.5m:.3-1 M2.5m:1-1 V4.5m:1-.15
+vision | XO 110 Fly Line | alle Klassen | R16m H3m:.3-.3 B2m:.3-.75 K3.5m:.75-.75 Y2.5m:.75-1 V3m:1-.15
+vision | XO 150 Fly Line | alle Klassen | R13m H2m:.3-.3 B2.5m:.3-.75 K7m:.75-.9 F2.5m:.9-1 V3m:1-.15
+vision | XO Seatrout Fly Line | alle Klassen | R21.7m H2.5m:.25-.25 B1.5m:.25-1 M2.8m:1-1 V4.5m:1-.15
+vision | Grand Daddy+ Fly Line | alle Klassen | R B3.5m:.15-1 M3m:1-1 V2m:1-.15
+vision | Tactical Dry Fly Line | ~alle Klassen | R H:.3-.3 B1.5m:.3-1 M3m:1-1 V2.6m:1-.4 T2m:.4-.4 T.9m:.15-.15
+vision | Seatrout Shooting Head | ~alle Klassen | B2.6m:.15-1@I M3.9m:1-1@I V3.5m:1-.15@I
+vision | Hero 95 Fly Line | ~alle Klassen | R H:.3-.3 B2.1m:.3-1 M4.1m:1-1 V3.3m:1-.15
+vision | Hero Coast 95 Fly Line | ~alle Klassen | R H:.3-.3 B2.1m:.3-1@I M4.1m:1-1@I V3.3m:1-.15@I
+vision | Hero Still 120 Fly Line | ~alle Klassen | R H:.3-.3 B3.5m:.3-1 M4.2m:1-1 V4.3m:1-.15
+vision | Vibe 85+ Fly Line | ~alle Klassen | R B1.5m:.2-1 M2.5m:1-1 V4.5m:1-.15
+vision | Attack Fly Line (WF) | ~alle Klassen | R B1.5m:.2-1 M3.3m:1-1 V5.3m:1-.2
+# Guideline: Spannen über die Klassen als Mitte der Spanne (~)
+guideline | Single Hand Scandi WF | ~#4–#8 | R19.6m H2m:.4-.2 B1m:.4-1 V9m:1-.15
+guideline | Streamer PRO WF | alle Klassen | R19m H2m:.4-.4 B5.75m:.4-1 M1.25m:1-1 V2m:1-.35
+guideline | Tropical WF | alle Klassen | R18m B4m:.2-1 M6m:1-1 V2m:1-.2
+guideline | Coastal Classic WF | alle Klassen | R20.6m B2m:.2-1@I M4.7m:1-1@I V4.5m:1-.15@I
+guideline | Classic Trout WF | alle Klassen | R15.5m B4m:.2-1 M6m:1-1 V2m:1-.15
+guideline | Bullet+ WF | alle Klassen | R17.75m H3m:.35-.35 B1.8m:.4-1 M2.35m:1-1 V5m:1-.15
+guideline | Control 3.0 | alle Klassen | R17.25m H3m:.4-.4 B1.8m:.4-1 M2m:1-1 V5.1m:1-.15
+guideline | High Water Classic WF | ~#3–#7 | R15.6m B2m:.25-1 M7.2m:1-1 V4.2m:1-.15
+guideline | Experience+ WF | ~#4–#7 | R15m H1.5m:.35-.2 B1.5m:.35-1 M6.8m:1-1 V3.9m:1-.15
+guideline | Brook WF | ~#2–#5 | R17m H1.75m:.4-.2 B1m:.4-1 V5.5m:1-.15
+guideline | Fario CDC DT | ~#2–#5 | V2.25m:.2-1 M21.75m:1-1 V2.25m:1-.2
+guideline | Fario CDC WF | ~#2–#6 | R14m B4m:.25-1 M5.5m:1-1 V2.25m:1-.15
+guideline | Presentation+ WF | ~#2–#6 | R14.9m H3m:.4-.4 B1.65m:.4-1 M2m:1-1 V4.6m:1-.15
+guideline | 4 Cast+ WF | ~#4–#8 | R14.4m H3m:.4-.4 B1.9m:.4-1 M6.75m:1-1 V2.2m:1-.2
+guideline | ULS+ WF Multi Tip | ~#5/6–#8/9 | R23.3m H3m:.4-.4 B.9m:.4-1 M2.2m:1-1 Y1.1m:1-.4 + V3.05m:.35-.15
+guideline | ULS+ Multi-Tip Kit | ~#8/9 | B.25m:.35-1 M2.6m:1-1 Y1m:1-.35 + V3.05m:.35-.15
+guideline | ULS 3D+ | ~F/H/I | B.7m:.4-1 M1.8m:1-1 M.5m:1-1@H V.7m:1-.6@H V2.5m:.6-.15@I
+guideline | Scandi WF Multi-Tip | ~#6/7–#10/11 | R23m H1.5m:.4-.2 B1.3m:.4-1 Y5.7m:1-.35 + V4.1m:.3-.15
+# Scientific Anglers: Abschnittsmarken der Zeichnungen gegen deren Fuß-Skala gemessen (~); die Zeichnung nennt keine Klasse. = Name(n): gleiche Zeichnung
+sa | Magnitude Smooth Infinity Clear Float | ~ | R41 B10:.35-.6 B9:.6-.85 M24:.85-1 V6:1-.35
+sa | Magnitude Textured Infinity Clear Float | ~ | R41 B10:.35-.6 B9:.6-.85 M24:.85-1 V6:1-.35
+sa | Amplitude Smooth Infinity | ~ | R41 B10:.35-.6 B9:.6-.85 M24:.85-1 V6:1-.35
+sa | Amplitude Smooth Infinity Plus | ~ | R41 B10:.35-.6 B9:.6-.85 M24:.85-1 V6:1-.35
+sa | Amplitude Smooth Infinity Warm | ~ | R41 B10:.35-.6 B9:.6-.85 M24:.85-1 V6:1-.35
+sa | Amplitude Textured Infinity | ~ | R41 B10:.35-.6 B9:.6-.85 M24:.85-1 V6:1-.35
+sa | Mastery Infinity | ~ | R41 B10:.35-.6 B9:.6-.85 M24:.85-1 V6:1-.35
+sa | Magnitude Smooth Trout Expert Clear Tip Float | ~ | R21 B25:.3-.6 M13:.6-.8 M18:.8-1 Y6.5:1-.7 V6:.7-.3
+sa | Magnitude Textured Trout Expert Clear Tip Float | ~ | R21 B25:.3-.6 M13:.6-.8 M18:.8-1 Y6.5:1-.7 V6:.7-.3
+sa | Amplitude Smooth Trout Expert | ~ | R21 B25:.3-.6 M13:.6-.8 M18:.8-1 Y6.5:1-.7 V6:.7-.3
+sa | Amplitude Textured Trout Expert | ~ | R21 B25:.3-.6 M13:.6-.8 M18:.8-1 Y6.5:1-.7 V6:.7-.3
+sa | Magnitude Smooth Balance Clear Float | ~ | R41 H15:.3-.3 B14:.3-.9 M15:.95-1 M8:1-.9 V7:.9-.3
+sa | Magnitude Textured Balance Clear Float | ~ | R41 H15:.3-.3 B14:.3-.9 M15:.95-1 M8:1-.9 V7:.9-.3
+sa | Magnitude Smooth Infinity Salt Clear Float | ~ | R51 B10:.3-.8 B9:.8-.85 M26:.85-1 V4:1-.35
+sa | Magnitude Textured Infinity Salt Clear Float | ~ | R51 B10:.3-.8 B9:.8-.85 M26:.85-1 V4:1-.35
+sa | Amplitude Smooth Infinity Salt | ~ | R51 B10:.3-.8 B9:.8-.85 M26:.85-1 V4:1-.35
+sa | Amplitude Textured Infinity Salt | ~ | R51 B10:.3-.8 B9:.8-.85 M26:.85-1 V4:1-.35
+sa | Magnitude Smooth Grand Slam Clear Float | ~ | R60 B19.5:.25-1 M18.5:1-.95 V2.5:.95-.35
+sa | Magnitude Textured Grand Slam Clear Float | ~ | R60 B19.5:.25-1 M18.5:1-.95 V2.5:.95-.35
+sa | Amplitude Smooth Grand Slam | ~ | R60 B19.5:.25-1 M18.5:1-.95 V2.5:.95-.35
+sa | Amplitude Textured Grand Slam | ~ | R60 B19.5:.25-1 M18.5:1-.95 V2.5:.95-.35
+sa | Mastery Grand Slam | ~ | R60 B19.5:.25-1 M18.5:1-.95 V2.5:.95-.35
+sa | Mastery Grand Slam Cold | ~ | R60 B19.5:.25-1 M18.5:1-.95 V2.5:.95-.35
+sa | Magnitude Smooth Bonefish Plus Clear Float | ~ | R49 B15:.25-.65 B14:.65-.95 M19:.95-1 V3:1-.35
+sa | Magnitude Textured Bonefish Plus Clear Float | ~ | R49 B15:.25-.65 B14:.65-.95 M19:.95-1 V3:1-.35
+sa | Amplitude Smooth Bonefish Plus | ~ | R49 B15:.25-.65 B14:.65-.95 M19:.95-1 V3:1-.35
+sa | Amplitude Textured Bonefish Plus | ~ | R49 B15:.25-.65 B14:.65-.95 M19:.95-1 V3:1-.35
+sa | Magnitude Smooth Tarpon Clear Float | ~ | R64 B7:.35-.75 K10:.75-.8 Y4:.8-1 M8:1-1 Y1.5:1-.9 V5.5:.9-.3
+sa | Magnitude Textured Tarpon Clear Float | ~ | R64 B7:.35-.75 K10:.75-.8 Y4:.8-1 M8:1-1 Y1.5:1-.9 V5.5:.9-.3
+sa | Amplitude Smooth Tarpon | ~ | R64 B7:.35-.75 K10:.75-.8 Y4:.8-1 M8:1-1 Y1.5:1-.9 V5.5:.9-.3
+sa | Amplitude Textured Tarpon | ~ | R64 B7:.35-.75 K10:.75-.8 Y4:.8-1 M8:1-1 Y1.5:1-.9 V5.5:.9-.3
+sa | Amplitude Smooth MPX | ~ | R54 B5:.4-.75 M10:.75-.85 M15:.85-1 V6.5:1-.35
+sa | Amplitude Textured MPX | ~ | R54 B5:.4-.75 M10:.75-.85 M15:.85-1 V6.5:1-.35
+sa | Mastery MPX | ~ | R54 B5:.4-.75 M10:.75-.85 M15:.85-1 V6.5:1-.35
+sa | Frequency MPX | ~ | R54 B5:.4-.75 M10:.75-.85 M15:.85-1 V6.5:1-.35
+sa | Amplitude Smooth Trout GP | ~ | R40 B12.5:.35-.65 B10:.65-.85 M22:.85-1 V5.5:1-.35
+sa | Amplitude Textured Trout GP | ~ | R40 B12.5:.35-.65 B10:.65-.85 M22:.85-1 V5.5:1-.35
+sa | Mastery Trout GP | ~ | R40 B12.5:.35-.65 B10:.65-.85 M22:.85-1 V5.5:1-.35
+sa | Frequency Trout GP | ~ | R40 B12.5:.35-.65 B10:.65-.85 M22:.85-1 V5.5:1-.35
+sa | Amplitude Smooth Double Taper | ~ | V6:.3-1 M72.5:1-1 V6.5:1-.3
+sa | Amplitude Textured Double Taper | ~ | V6:.3-1 M72.5:1-1 V6.5:1-.3
+sa | Amplitude Smooth Creek Trout | ~ | R60 H6:.6-.6 B3.5:.6-1 M9.5:1-.75 V11.5:.75-.35
+sa | Amplitude Smooth Panfish | ~ | R32 B26:.35-.8 M26:.8-1 Y3.7:1-.85 V2.3:.85-.35
+sa | Mastery Panfish | ~ | R32 B26:.35-.8 M26:.8-1 Y3.7:1-.85 V2.3:.85-.35
+sa | Amplitude Smooth Carp | ~ | R44 B15:.3-.95 M23.5:1-1 V7:1-.3
+sa | Amplitude Smooth Titan Long | ~ | R47 B10:.35-.7 M21:.7-.75 M7.5:1-1 V5.5:1-.35
+sa | Mastery Titan Long | ~ | R47 B10:.35-.7 M21:.7-.75 M7.5:1-1 V5.5:1-.35
+sa | Amplitude Textured Bass Bug | ~ | R47 B10:.35-.7 M21:.7-.75 M7.5:1-1 V5.5:1-.35
+sa | Mastery Bass Bug | ~ | R47 B10:.35-.7 M21:.7-.75 M7.5:1-1 V5.5:1-.35
+sa | Amplitude Smooth Tropical/Jungle Titan | ~ | R57 B10:.35-.7 M21:.7-.75 M7.5:1-1 V5.5:1-.35
+sa | Amplitude Textured Tropical Jungle Titan | ~ | R57 B10:.35-.7 M21:.7-.75 M7.5:1-1 V5.5:1-.35
+sa | Amplitude Smooth Anadro Indicator | ~ | R39 B27.5:.35-.95 M26:1-1 F5:1-.95 V2.5:.95-.4
+sa | Amplitude Textured Anadro Indicator | ~ | R39 B27.5:.35-.95 M26:1-1 F5:1-.95 V2.5:.95-.4
+sa | Mastery Anadro Indicator | ~ | R39 B27.5:.35-.95 M26:1-1 F5:1-.95 V2.5:.95-.4
+sa | Amplitude Smooth Striper | ~ | R70 B3:.35-.75 K12:.75-.75 Y3:.75-1 M7.5:1-1 V5:1-.35
+sa | Amplitude Smooth Titan GT | ~ | R58 B3.7:.3-.8 K9:.8-.95 M14.5:1-.95 V5.5:.95-.4
+sa | Amplitude Smooth Bonefish | ~ | R60 B4:.35-.7 K13:.7-.75 Y5:.75-1 M10.5:1-1 Y2:1-.9 V5.5:.9-.35
+sa | Amplitude Textured Bonefish | ~ | R60 B4:.35-.7 K13:.7-.75 Y5:.75-1 M10.5:1-1 Y2:1-.9 V5.5:.9-.35
+sa | Amplitude Smooth Redfish Warm | ~ | R69 B5.5:.35-1 M21:1-1 V4.5:1-.35
+sa | Amplitude Smooth Redfish Cold | ~ | R69 B5.5:.35-1 M21:1-1 V4.5:1-.35
+sa | Mastery Expert Distance | ~ | R48 B24.5:.4-.55 K15.5:.55-.75 M17:.75-1 V15:1-.3
+sa | Mastery Double Taper | ~ | V4.3:.35-1 M82:1-1 V4.5:1-.35
+sa | Frequency Double Taper | ~ | V4:.35-1 M76.5:1-1 V4.5:1-.35
+sa | Mastery Euro Tactical Nymph Mono | ~ | L80:1-1
+sa | Mastery Euro Tactical Nymph Braided Core | ~ | L80:1-1
+sa | Mastery Saltwater | ~ | R62 B10:.45-1 M23:1-1 V4.5:1-.35
+sa | Mastery Tropical/Jungle Titan | ~ | R57 B1:.4-.75 M21:.75-.8 M7.5:1-1 V5.5:1-.3
+sa | Frequency Boost | ~ | R49 B5:.45-.9 M25:1-.95 V6:.95-.35
+sa | Frequency Magnum | ~ | R47 B5.5:.4-.7 M15:.7-.85 M12.5:.85-1 V5.5:1-.35
+sa | Frequency Magnum Glow | ~ | R47 B5.5:.4-.7 M15:.7-.85 M12.5:.85-1 V5.5:1-.35
+sa | Frequency Saltwater | ~ | R50 B4.5:.45-.75 M18.5:.75-.95 M11:1-1 V6.5:1-.35
+sa | Frequency Intermediate | ~ | R46@I B2.5:.4-1@I M33.5:1-1@I V4:1-.35@I
+sa | Frequency Full Sink | ~ | R46@S B2.5:.4-1@S M33.5:1-1@S V4:1-.35@S
+sa | Frequency Sink Tip | ~ | R40 B4:.4-1 M30:1-1 S11.5:1-.35@S
+sa | Sonar Stillwater Float | ~ | R55 B10:.3-1 M12.5:1-1 Y11.5:1-.8 Y7:.8-.6 V4:.6-.3
+sa | Sonar Stillwater Hover | ~ | R55@H B10:.3-1@H M12.5:1-1@H Y11.5:1-.8@H Y7:.8-.6@H V4:.6-.3@H
+sa | Sonar Stillwater Intermediate | ~ | R55@I B10:.3-1@I M12.5:1-1@I Y11.5:1-.8@I Y7:.8-.6@I V4:.6-.3@I
+sa | Sonar Stillwater Clear Camo Intermediate | ~ | R55@I B10:.3-1@I M12.5:1-1@I Y11.5:1-.8@I Y7:.8-.6@I V4:.6-.3@I
+sa | Sonar Stillwater Emerger Tip | ~ | R55 B10:.3-1 M12.5:1-1 Y11.5:1-.8 Y5.5:.8-.65 Y1.5:.65-.6@S V4:.6-.3@S
+sa | Sonar Stillwater Seamless Density | ~ | R55@S B10:.3-1@S M12.5:1-1@S Y11.5:1-.8@S Y7:.8-.6@S V4:.6-.3@S
+sa | Sonar Stillwater Seamless Density Parabolic | ~ | R55@S B10:.3-1@S M12.5:1-1@S Y11.5:1-.8@S Y7:.8-.6@S V4:.6-.3@S
+sa | Sonar Titan Full Intermediate | ~ | R71@I B4:.4-.7@I M17:.7-.75@I M7.5:1-1@I V5.5:1-.3@I
+sa | Sonar Titan Sink Tip | ~ | R61 B10:.35-.75 M21:.75-.8 M7.5:1-1@S V5.5:1-.3@S
+sa | Sonar Titan Sink Tip Mini | ~ | R62 B10:.35-.65 M18:.65-.7 Y3.5:.7-1 M6.5:1-1 V5.5:1-.3@S
+sa | Sonar Titan 3D Triple Density | ~ | R51@I H19:.4-.4@I B1:.4-.65@S M20.5:.65-.7@S M7.5:1-1@S V5.5:1-.35@S
+sa | Sonar Sink 25 Cold | ~ | R59 H20:.7-.7 Y1:.7-1 S24:1-1@S V1:1-.5@S
+sa | Sonar Trout Express | ~ | R55 H20:.5-.5 B7.5:.5-1 M3.5:1-.95@I Y3.5:.95-.8@I V5:.8-.5@S T11:.5-.5@S
+sa | Sonar Musky Gen 2 | ~ | R66@I H14:.6-.6@I S24.5:1-1@S V.5:1-.5@S
+sa | Sonar Musky Custom Cut | ~ | R66@I H14:.6-.6@I S24.5:1-1@S V.5:1-.5@S
+sa | Sonar Striper Intermediate | ~ | R70@I B3:.35-.75@I K12:.75-.75@I Y3:.75-1@I M7.5:1-1@I V5:1-.35@I
+sa | Sonar Striper I/5/7 | ~ | R70@I B3:.35-.75@S K12:.75-.75@S Y3:.75-1@S M7.5:1-1@S V5:1-.35@S
+sa | Sonar Saltwater Intermediate | ~ | R68@I B10:.35-1@I M23:1-.95@I V4.7:.95-.35@I
+sa | Sonar Grand Slam Clear Tip | ~ | R60 B19.5:.25-1 M12.5:1-1 M5.5:1-.95@I V2.5:.95-.35@I
+sa | Sonar Titan Tropical/Jungle Clear Tip | ~ | R70 B1:.4-.7 M18.5:.7-.75 M2.5:.75-.8@I M7.5:1-1@I V5.5:1-.3@I
+sa | Sonar Tropical/Jungle Custom Tip | ~ | R70@I B2:.4-1@S L33.5:1-1@S
+sa | Sonar Titan GT | ~ | R58 B3.7:.3-.8@I K9:.8-.95@I M14.5:1-.95@I V5.5:.95-.4@I
+sa | Sonar Titan Pelagic | ~ | R67@I B4.7:.4-1@S M15:1-1@S V3.2:1-.5@S
+sa | Sonar Deep Water Express Shooting Head | ~ | B5:.5-1@S M20:1-1@S V5:1-.6@S
+sa | Air Cel WF | ~ | R40 B3:.4-1 M32:1-1 V5:1-.35
+sa | Air Cel Trout | ~ | R40 B3.5:.4-1 M31.7:1-1 V4.8:1-.35
+sa | Air Cel Kit | ~ | R40 B3.5:.4-1 M31.7:1-1 V4.8:1-.35
+sa | Air Cel Level | ~ | L72:1-1
+sa | Wet Cel Full Sink | ~ | R40@S B3.5:.4-1@S M31.7:1-1@S V4.8:1-.35@S
+sa | Wet Cel Sink Tip | ~ | R40 B3.5:.4-1 M24.5:1-1 S7:1-1@S V5:1-.35@S
+sa | Wet Cel Full Sink Trolling Line | ~ | L140:1-1@S
+sa | Integrated Switch | ~ | R53 H9.5:.45-.45 B4:.5-1 M9.5:1-1 Y12:1-.75 Y4:.75-.65 V8:.65-.5
+sa | Skagit Short | ~ | B3.7:.4-1 M11.2:1-.9 V4.5:.9-.4
+sa | Skagit Floating | ~ | B.8:.4-1 M16.7:1-.9 V5.2:.9-.4
+sa | Scandi | ~ | B4.7:.15-1 M12.3:1-.85 V16:.85-.35
+sa | Spey Lite Scandi | ~ | B3.3:.2-1 M9:1-.85 V10:.85-.35
+sa | Spey Lite Skagit | ~ | B1:.3-1 M9:1-1 Y2.3:1-.8 V.8:.8-.4
+# Parallele Schnüre ohne Zeichnung: Länge aus den technischen Daten, überall gleich dick
+vision | Hero Nymph Fly Line | alle | L27m:1-1
+vision | Ultra Light Nymph Fly Line | alle | L28m:1-1
+guideline | Euro Nymph Competition | alle | L28m:1-1
+# Royal Wulff: Maße aus den Tabellen der Produktseiten (keine Zeichnung), Verlauf laut Beschreibung: stetig dicker von der Spitze bis zum Rücktaper
+wulff | Triangle Taper Classic | WF5 | R54 V36:1-.15
+wulff | Midstream TT Floating | WF5 | R54 V36:1-.15
+wulff | Midstream TT Intermediate | WF5 | R54@I V36:1-.15@I
+wulff | Midstream TT Full Sink 3 | WF5 | R54@S V36:1-.15@S
+wulff | Triangle Taper Classic Intermediate Mono Clear | WF5 | R54@I V36:1-.15@I
+wulff | Triangle Taper Signature | WF5 | R46 H8:.4-.4 B4:.4-1 V32:1-.15
+wulff | Triangle Taper Signature Plus | WF5 | R43 H10:.4-.4 B7:.4-1 V30:1-.15
+wulff | Triangle Taper Signature Plus Textured | WF5 | R43 H10:.4-.4 B7:.4-1 V30:1-.15
+wulff | Triangle Taper Short | WF5 | R49 H12:.4-.4 B2:.4-1 V27:1-.15
+wulff | Triangle Taper Short Bass | WF8 | R49 H12:.4-.4 B2:.4-1 V27:1-.15
+wulff | Triangle Taper Short Nymph | WF5 | R49 H12:.4-.4 B2:.4-1 V27:1-.15
+wulff | Triangle Taper Sink Tip Sink 4 | WF5 | R54 V25:1-.4 S11:.4-.15@S
+wulff | Triangle Taper Sink Tip Intermediate Clear | WF5 | R54 V25:1-.4 V11:.4-.15@I
+wulff | Bamboo Special Weight Forward | WF5 | R50 B5:.25-1 M38:1-1 V7:1-.2
+wulff | Bamboo Special Double Taper | DT5 | V7:.2-1 M76:1-1 V7:1-.2
+wulff | Long Belly Classic | WF5 | R50 B5:.25-1 M38:1-1 V7:1-.2
+wulff | Bermuda Triangle Taper | WF8 | R63 H10:.4-.4 B2:.4-1 V30:1-.15
+wulff | Bermuda Triangle Taper Textured | WF8 | R63 H10:.4-.4 B2:.4-1 V30:1-.15
+wulff | Bermuda Triangle Taper Intermediate | WF8 | R63@I H10:.4-.4@I B2:.4-1@I V30:1-.15@I
+wulff | Bermuda Triangle Taper Lost Tip | WF8 | R63 H10:.4-.4 B2:.4-1 V30:1-.15
+wulff | Bermuda Triangle Taper Shorts | WF8 | R66.5 H10:.4-.4 B2:.4-1 V21.5:1-.15
+wulff | Midstream Bermuda Blue | WF8 | R63 H10:.4-.4 B2:.4-1 V30:1-.15
+wulff | Sea Wulff Triangle Taper | WF8 | R65 H10:.4-.4 V30:1-.15
+wulff | Sea Wulff Triangle Taper Intermediate | WF8 | R65@I H10:.4-.4@I V30:1-.15@I
+wulff | Sea Wulff Triangle Taper Monoclear | WF8 | R65@I H10:.4-.4@I V30:1-.15@I
+wulff | Sea Wulff Triangle Taper Full Sink 4 | WF8 | R65@S H10:.4-.4@S V30:1-.15@S
+wulff | Super Spey Triangle Taper | #7/8, 540 gr | R63 B6:.3-1 V51:1-.15
