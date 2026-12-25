@@ -1,6 +1,6 @@
 /* Faktencheck der Baukasten-Muster (Dezember 2026): Korrekturen nach Originalrezepten.
    Wird von make_builder_data.js nach fly_overrides.js angewendet.
-   Wo der Baukasten ein Originalmaterial nicht kennt, sagt der Kurztext das offen ("im Baukasten …").
+   Wo der Baukasten ein Originalmaterial nicht kennt, sagt der Kurztext das offen ("Im Original …"). Weitere Bauteile und Materialien: fly_parts.js.
    Hauptquellen: Orvis Fly-Tying-Videos, Charlie's Fly Box (Charlie Craven), Global FlyFisher,
    Fly Fisherman, Wikipedia, first-nature.com, flyfishfood.com. */
 const set = (f, type, patch) => {
@@ -28,11 +28,11 @@ const C = {
     tag(f, "Schlanke Nymphe aus Fasanenfasern (Frank Sawyer, 1958); hier die Variante mit Pfauen-Thorax (Al Troth), ohne Perle.");
     steps(f, [[["hook", "thread", "tail"], "Faden anlegen, Fasanenfasern als Schwanz einbinden."],
       [["body", "rib"], "Fasern zum Körper wickeln, Kupferdraht gegenwickeln."],
-      [["thorax"], "Fasanenfasern für die Flügeldecke einbinden, Pfauengras-Thorax wickeln."],
-      [["head"], "Fasern als Flügeldecke nach vorn legen, abbinden, Spitzen als Beine zurücklegen."]]);
+      [["thorax"], "Fasanenfasern für die Flügelscheide einbinden, Pfauengras-Thorax wickeln."],
+      [["head"], "Fasern als Flügelscheide nach vorn legen, abbinden, Spitzen als Beine zurücklegen."]]);
   },
   hares: f => tag(f, "Impressionistische Nymphe aus Hasenohr."),
-  wulff: f => tag(f, "Haarflügel-Trockenfliege von Lee Wulff. Im Original ist der Schwanz aus Moose-Haar, im Baukasten aus Hechelfasern."),
+  wulff: f => tag(f, "Haarflügel-Trockenfliege von Lee Wulff mit Schwanz aus Moose-Haar."),
   clouser: f => {
     tag(f, "Streamer von Bob Clouser, läuft mit der Hakenspitze nach oben. Im Original ohne Körper, mit Bauch aus weißem Bucktail.");
     steps(f, [[["weight", "hook", "thread"], "Bleiaugen oben auf den Schenkel binden."],
@@ -41,26 +41,26 @@ const C = {
       [["head"], "Kopf formen und lackieren."]]);
   },
   griffith: f => tag(f, "Kleine Zuckmücken-Trockenfliege: einzelne Mücke oder Paarungsknäuel."),
-  zebra: f => tag(f, "Einfache Zuckmückenpuppe aus Faden, Silberdraht und Perle. Im Original ist der Körper aus Bindefaden."),
+  zebra: f => tag(f, "Einfache Zuckmückenpuppe aus Faden, Silberdraht und Perle."),
   prince: f => {
     set(f, "tail", { material: "hacklefib", color: "brown" }); set(f, "wing", { style: "tent" });
-    tag(f, "Vor allem Attraktor; groß gebunden auch Steinfliegennymphe. Im Original Schwanz aus braunen, Flügel aus weißen Biots.");
+    tag(f, "Vor allem Attraktor; groß gebunden auch Steinfliegennymphe. Schwanz aus braunen, Flügel aus weißen Biots.");
   },
   adams_std: f => { set(f, "wing", { color: "grizzly" }); tag(f, "Klassische graue Trockenfliege, ursprünglich als Köcherfliege gedacht."); catskill(f); },
   bwo: f => { set(f, "tail", { color: "gray" }); tag(f, "Kleine olivfarbene Eintagsfliege mit grauem Flügel."); catskill(f); },
   pmd: f => { set(f, "hackle", { color: "gray" }); set(f, "wing", { color: "gray" }); tag(f, "Hellgelbe Eintagsfliegen-Imitation."); catskill(f); },
-  cahill: f => { tag(f, "Helle, cremefarbene Catskill-Trockenfliege. Im Original ist der Flügel aus Wood-Duck-Federn."); catskill(f); },
+  cahill: f => { tag(f, "Helle, cremefarbene Catskill-Trockenfliege mit Flügel aus Wood-Duck-Federn."); catskill(f); },
   coachman: f => catskill(f, "Pfau – rotes Mittelband – Pfau als Körper wickeln."),
   stimulator: f => {
     set(f, "thorax", { material: "dubbing_syn", color: "orange" });
-    tag(f, "Schwimmt Steinfliegen und Hopper. Im Original mit Elkhaar-Schwanz und zweiter Hechel (Grizzly) über dem Thorax.");
+    tag(f, "Schwimmt als Steinfliege oder Hopper, mit Elkhaar-Schwanz und zweiter Hechel (Grizzly) über dem Thorax.");
     steps(f, [[["hook", "thread"], "Haken einspannen, Faden anlegen."], [["tail"], "Schwanz einbinden."],
       [["body", "rib", "hackle"], "Körper dubben, Hechel palmern, mit Draht sichern."], [["wing"], "Elkhaar-Flügel einbinden."],
       [["thorax", "head"], "Thorax in Orange dubben, Thoraxhechel darüber wickeln, Kopf abbinden."]]);
   },
   humpy: f => {
     set(f, "wing", { material: "elk", color: "tan", style: "upright" });
-    tag(f, "Schwimmstarke Trockenfliege mit Buckel aus Elkhaar. Im Original ist der Schwanz aus Moose-Haar.");
+    tag(f, "Schwimmstarke Trockenfliege mit Buckel aus Elkhaar und Schwanz aus Moose-Haar.");
     steps(f, [[["hook", "thread"], "Haken einspannen, Faden anlegen."], [["tail"], "Schwanz einbinden."],
       [["body"], "Elkhaar mit den Spitzen nach hinten einbinden, Unterkörper wickeln."],
       [["hackle", "wing", "head"], "Haar als Buckel nach vorn legen, Spitzen aufrichten und teilen, Hechel wickeln, Kopf abbinden."]]);
@@ -72,7 +72,7 @@ const C = {
   },
   sparkledun: f => {
     set(f, "tail", { material: "krystal", color: "brown" });
-    tag(f, "Comparadun mit Glitzer-Schuck statt Schwanz (Craig Mathews). Im Original ist der Schuck aus Zelon.");
+    tag(f, "Comparadun mit Schuck aus Zelon statt Schwanz (Craig Mathews).");
     steps(f, [[["hook", "thread", "wing"], "Faden anlegen, Haarflügel einbinden und fächerförmig aufrichten."], [["tail"], "Schuck einbinden."],
       [["body"], "Körper dubben."], [["head"], "Vor dem Flügel weiterdubben, Kopf abbinden."]]);
   },
@@ -84,25 +84,25 @@ const C = {
   },
   goddard: f => {
     off(f, "wing");
-    tag(f, "Köcherfliege mit Körper aus gesponnenem, geschnittenem Rehhaar; im Baukasten als Dubbing dargestellt.");
+    tag(f, "Köcherfliege mit Körper aus gesponnenem, geschnittenem Rehhaar.");
     steps(f, [[["hook", "thread"], "Haken einspannen, Faden anlegen."], [["body"], "Rehhaar spinnen, Körper keilförmig schneiden."],
       [["hackle", "head"], "Hechel wickeln, Kopf abbinden."]]);
   },
-  marchbrown: f => { off(f, "rib"); tag(f, "Catskill-Trockenfliege für die March Brown. Im Original Flügel aus Wood Duck, Hechel braun und Grizzly gemischt."); catskill(f); },
+  marchbrown: f => { off(f, "rib"); tag(f, "Catskill-Trockenfliege für die March Brown. Flügel aus Wood Duck, Hechel braun und Grizzly gemischt."); catskill(f); },
   quillgordon: f => {
     set(f, "hackle", { color: "gray" });
-    tag(f, "Catskill-Klassiker von Theodore Gordon. Im Original Körper aus gestripptem Pfauenkiel, Flügel aus Wood Duck."); catskill(f);
+    tag(f, "Catskill-Klassiker von Theodore Gordon. Körper aus gestripptem Pfauenkiel, Flügel aus Wood Duck."); catskill(f);
   },
   hendrickson: f => { set(f, "hackle", { color: "gray" }); tag(f, "Catskill-Trockenfliege für die Hendrickson-Eintagsfliege."); catskill(f); },
   greywulff: f => {
     set(f, "hackle", { color: "gray" }); set(f, "wing", { material: "bucktail", color: "brown", style: "upright" });
-    tag(f, "Hochschwimmende Haarflügel-Trockenfliege von Lee Wulff. Im Original ist der Schwanz aus Haar."); catskill(f);
+    tag(f, "Hochschwimmende Trockenfliege von Lee Wulff mit Flügeln und Schwanz aus Haar."); catskill(f);
   },
   irresistible: f => {
     set(f, "wing", { material: "hackletip", color: "grizzly" });
-    tag(f, "Trockenfliege von Joe Messinger mit gesponnenem Rehhaar-Körper; im Baukasten als Dubbing dargestellt."); catskill(f);
+    tag(f, "Trockenfliege von Joe Messinger mit gesponnenem Rehhaar-Körper."); catskill(f);
   },
-  renegade: f => tag(f, "Attraktor mit zwei Hecheln, hinten braun, vorn weiß. Im Baukasten nur die hintere Hechel."),
+  renegade: f => tag(f, "Attraktor mit zwei Hecheln, hinten braun, vorn weiß."),
   blackgnat: f => catskill(f),
   mosquito: f => {
     set(f, "body", { material: "floss", color: "black" }); set(f, "rib", { material: "floss", color: "white" }); set(f, "wing", { color: "grizzly" });
@@ -116,7 +116,7 @@ const C = {
   },
   daveshopper: f => {
     off(f, "rib"); set(f, "hook", { material: "streamer", size: 8 });
-    tag(f, "Grashüpfer-Imitation von Dave Whitlock. Im Original ist der Flügel aus Truthahnfeder.");
+    tag(f, "Grashüpfer-Imitation von Dave Whitlock mit Flügel aus Truthahnfeder.");
     steps(f, [[["hook", "thread"], "Langen Haken einspannen, Faden anlegen."], [["tail"], "Schwanz einbinden."], [["body"], "Körper wickeln."],
       [["hackle", "wing", "head"], "Beine und Flügel einbinden, Rehhaar spinnen und den Kopf schneiden."]]);
   },
@@ -130,14 +130,14 @@ const C = {
   yellowsally: f => { off(f, "tail"); f.stepParts = f.stepParts.filter(p => !(p.length === 1 && p[0] === "tail")); f.steps = f.steps.filter(s => s.de !== "Schwanz einbinden."); },
   copperjohn: f => {
     set(f, "weight", { material: "lead" }); set(f, "hackle", { material: "hen", color: "brown", style: "legs", hackLen: "short", hackSweep: 30 });
-    tag(f, "Schwere Glanznymphe mit Kupferkörper. Im Original Schwanz aus Biots, Flügeldecke mit Flash unter Epoxid.");
+    tag(f, "Schwere Glanznymphe mit Kupferkörper, Schwanz aus Biots und Flügelscheide mit Flash unter Epoxid.");
     steps(f, [[["bead", "hook", "thread", "weight"], "Perle aufziehen, Haken einspannen, Bleidraht wickeln."], [["tail"], "Schwanz einbinden."],
       [["body"], "Körper aus Kupferdraht wickeln."],
-      [["thorax", "hackle", "head"], "Flügeldecke einbinden, Pfauengras-Thorax wickeln, Beine einbinden, Flügeldecke vorlegen und mit Epoxid überziehen."]]);
+      [["thorax", "hackle", "head"], "Flügelscheide einbinden, Pfauengras-Thorax wickeln, Beine einbinden, Flügelscheide vorlegen und mit Epoxid überziehen."]]);
   },
   flashpt: f => {
-    tag(f, "Pheasant Tail mit Flügeldecke aus Flash.");
-    f.steps[3] = { de: "Flash für die Flügeldecke einbinden, Pfauengras-Thorax wickeln, Flash nach vorn legen, abbinden." };
+    tag(f, "Pheasant Tail mit Flügelscheide aus Flash.");
+    f.steps[3] = { de: "Flash für die Flügelscheide einbinden, Pfauengras-Thorax wickeln, Flash nach vorn legen, abbinden." };
   },
   frenchie: f => {
     set(f, "thorax", { color: "pink" }); set(f, "thread", { color: "red" }); set(f, "head", { color: "red" });
@@ -152,14 +152,14 @@ const C = {
   },
   rainbowwarrior: f => {
     set(f, "tail", { material: "pheasant", color: "brown" }); set(f, "hook", { material: "scud" });
-    tag(f, "Glitzernde Attraktor-Nymphe von Lance Egan. Im Original Körper aus Perlmutt-Tinsel, Thorax aus Regenbogen-Dubbing.");
+    tag(f, "Glitzernde Attraktor-Nymphe von Lance Egan mit Körper aus Perlmutt-Tinsel. Im Original ist der Thorax aus Regenbogen-Dubbing.");
     steps(f, [[["bead", "hook", "thread"], "Perle aufziehen, Haken einspannen, Faden anlegen."], [["tail"], "Fasanenfasern als Schwanz einbinden."],
       [["body"], "Körper aus Tinsel wickeln."], [["thorax", "head"], "Thorax dubben, Kopf abbinden."]]);
   },
   wd40: f => {
     set(f, "body", { color: "olive" });
     tag(f, "Kleine Nymphe für Baetis und Zuckmücken.");
-    f.steps[3] = { de: "Schwanzfasern als Flügeldecke nach vorn legen, Thorax dubben, Kopf abbinden." };
+    f.steps[3] = { de: "Schwanzfasern als Flügelscheide nach vorn legen, Thorax dubben, Kopf abbinden." };
   },
   rs2: f => {
     set(f, "wing", { material: "cdc", color: "gray", style: "tent" });
@@ -176,15 +176,15 @@ const C = {
   },
   kaufmannstone: f => {
     off(f, "bead", "hackle"); set(f, "rib", { material: "mono", color: "black" });
-    tag(f, "Große, schwere Steinfliegen-Nymphe (Randall Kaufmann). Im Original Flügelscheiden aus Truthahnfeder.");
+    tag(f, "Große, schwere Steinfliegen-Nymphe mit Flügelscheiden aus Truthahnfeder (Randall Kaufmann).");
     steps(f, [[["hook", "thread", "weight"], "Haken einspannen, Faden anlegen, Bleidraht wickeln."], [["tail"], "Schwanz einbinden."],
       [["body", "rib"], "Körper dubben, Rippung gegenwickeln."],
       [["thorax", "head"], "Flügelscheiden einbinden, Thorax dubben, Dubbing als Beine auszupfen, Kopf abbinden."]]);
   },
   goldenstone: f => tag(f, "Beschwerte, goldbraune Steinfliegenlarve."),
   flashhares: f => {
-    tag(f, "Hare's Ear mit Flügeldecke aus Flash.");
-    f.steps[3] = { de: "Flash für die Flügeldecke einbinden, Thorax dubben, Flash nach vorn legen, abbinden." };
+    tag(f, "Hare's Ear mit Flügelscheide aus Flash.");
+    f.steps[3] = { de: "Flash für die Flügelscheide einbinden, Thorax dubben, Flash nach vorn legen, abbinden." };
   },
   scud: f => { tag(f, "Bachflohkrebs-Imitation für Bäche, Flüsse und Seen."); f.steps[1] = { de: "Rückenschild einbinden, Körper dubben, Rückenschild vorlegen, Rippung gegenwickeln." }; },
   damsel: f => {
@@ -207,10 +207,10 @@ const C = {
   },
   squirmy: f => { tag(f, "Silikonwurm, Variante des San Juan Worm."); f.steps[1] = { de: "Silikonstreifen oben auf den Schenkel binden, Enden überstehen lassen." }; },
   sanjuan: f => { tag(f, "Wurm aus Ultra Chenille, bewährt bei Hochwasser und trübem Wasser."); f.steps[1] = { de: "Chenille oben auf den Schenkel legen, an zwei Stellen festbinden, Enden überstehen lassen." }; },
-  globug: f => { tag(f, "Leuchtendes Ei für die Laichzeit. Im Original aus Glo-Bug-Garn."); f.steps[1] = { de: "Garnbündel einbinden, hochziehen, abschneiden, zur Kugel formen." }; },
+  globug: f => { tag(f, "Leuchtendes Ei aus Glo-Bug-Garn für die Laichzeit."); f.steps[1] = { de: "Garnbündel einbinden, hochziehen, abschneiden, zur Kugel formen." }; },
   partridgeorange: f => {
     off(f, "thorax");
-    tag(f, "North-Country-Soft-Hackle aus Nordengland. Im Original ist die Hechel vom Rebhuhn.");
+    tag(f, "North-Country-Soft-Hackle aus Nordengland mit Rebhuhn-Hechel.");
     steps(f, [[["hook", "thread"], "Haken einspannen, Faden anlegen."], [["body"], "Körper aus orangem Floss wickeln."],
       [["hackle", "head"], "Rebhuhnfeder als Kragen wickeln, Kopf abbinden."]]);
   },
@@ -229,7 +229,7 @@ const C = {
     set(f, "thread", { color: "brown" }); set(f, "head", { color: "brown" });
     set(f, "body", { material: "floss", color: "brown" }); set(f, "rib", { material: "floss", color: "black" });
     set(f, "thorax", { material: "dubbing_syn", color: "brown" });
-    tag(f, "Schlanke, schwere Nymphe von Charlie Craven. Im Original zwei Tungstenperlen und Fadenkörper.");
+    tag(f, "Schlanke, schwere Nymphe von Charlie Craven mit Fadenkörper und zwei Tungstenperlen.");
     steps(f, [[["bead", "hook", "thread"], "Zwei Perlen aufziehen, Haken einspannen, Faden anlegen."], [["tail"], "Schwanz einbinden."],
       [["body", "rib"], "Schlanken Fadenkörper wickeln, schwarze Rippung gegenwickeln."], [["thorax", "head"], "Thorax zwischen den Perlen dubben, Beine einbinden, abbinden."]]);
   },
@@ -240,7 +240,7 @@ const C = {
     steps(f, [[["bead", "hook", "thread"], "Perle aufziehen, Haken einspannen, Faden anlegen."], [["tail"], "Schwanz einbinden."],
       [["body", "rib"], "Körper dubben, roten Draht gegenwickeln."], [["hackle", "head"], "CDC-Kragen wickeln, abbinden."]]);
   },
-  birdsnest: f => tag(f, "Zerzauste Allround-Nymphe (Cal Bird, 1959). Im Original Schwanz aus Wood Duck."),
+  birdsnest: f => tag(f, "Zerzauste Allround-Nymphe (Cal Bird, 1959) mit Schwanz aus Wood Duck."),
   serendipity: f => {
     off(f, "wing", "bead"); set(f, "head", { material: "deerhair", color: "tan" });
     tag(f, "Zuckmücken- und Köcherfliegenpuppe mit kurz geschnittenem Rehhaar-Kopf.");
@@ -261,7 +261,7 @@ const C = {
   },
   sexywalts: f => {
     set(f, "rib", { material: "silverw", color: "silver" });
-    tag(f, "Walt's Worm mit Glitzerrippe und fluoreszierendem Hotspot (Loren Williams). Im Original ist die Rippe aus Perlmutt-Garn.");
+    tag(f, "Walt's Worm mit Perlmutt-Rippe und fluoreszierendem Hotspot (Loren Williams).");
   },
   muddler: f => {
     set(f, "wing", { material: "bucktail", color: "tan", style: "streamer" });
@@ -271,7 +271,7 @@ const C = {
   },
   zonker: f => {
     off(f, "tail");
-    tag(f, "Kaninchenstreifen-Streamer (Dan Byford). Im Baukasten Bucktail statt Kaninchenstreifen.");
+    tag(f, "Kaninchenstreifen-Streamer (Dan Byford).");
     steps(f, [[["hook", "thread", "weight"], "Haken einspannen, Faden anlegen, Beschwerungsdraht wickeln."], [["body"], "Tinsel-Körper wickeln."],
       [["wing", "head"], "Kaninchenstreifen als Flügel aufbinden, Kopf formen und abbinden."]]);
   },
@@ -282,7 +282,7 @@ const C = {
   woolyworm: f => { f.name = "Woolly Worm"; tag(f, "Gepalmerter Vorfahr des Woolly Buggers."); },
   mickeyfinn: f => {
     set(f, "thread", { color: "black" }); set(f, "head", { color: "black" }); set(f, "rib", { material: "silverw", color: "silver" });
-    tag(f, "Rot-gelber Bucktail-Klassiker. Im Original Flügel gelb und rot geschichtet.");
+    tag(f, "Rot-gelber Bucktail-Klassiker mit gelb und rot geschichtetem Flügel.");
     steps(f, [[["hook", "thread"], "Haken einspannen, Faden anlegen."], [["body", "rib"], "Tinsel-Körper wickeln, Silberdraht gegenwickeln."],
       [["wing", "head"], "Bucktail gelb, rot, gelb aufbinden, Kopf formen und abbinden."]]);
   },
@@ -291,7 +291,7 @@ const C = {
   eggleech: f => { set(f, "head", { material: "thread", color: "black" }); },
   bunnyleech: f => {
     off(f, "wing");
-    tag(f, "Pulsierender Kaninchenstreifen-Egel. Im Baukasten Marabou und Chenille statt Kaninchenstreifen.");
+    tag(f, "Pulsierender Egel aus Kaninchenstreifen.");
     steps(f, [[["hook", "thread", "weight"], "Haken einspannen, Faden anlegen, Beschwerungsdraht wickeln."], [["tail"], "Kaninchenstreifen als Schwanz einbinden."],
       [["body"], "Kaninchenstreifen nach vorn wickeln."], [["head"], "Kopf formen und abbinden."]]);
   },
@@ -326,7 +326,7 @@ const C = {
   },
   slumpbuster: f => {
     off(f, "tail"); set(f, "rib", { material: "copperw", color: "copper" });
-    tag(f, "Conehead-Streamer von John Barr. Im Baukasten Bucktail statt Pine-Squirrel-Streifen.");
+    tag(f, "Conehead-Streamer von John Barr mit Pine-Squirrel-Streifen.");
     steps(f, [[["bead", "hook", "thread", "weight"], "Perle aufziehen, Haken einspannen, Faden anlegen, Beschwerungsdraht wickeln."],
       [["body", "rib"], "Körper wickeln, Kupferdraht gegenwickeln."], [["wing", "head"], "Pine-Squirrel-Streifen als Flügel aufbinden, Kragen wickeln, abbinden."]]);
   },
@@ -366,7 +366,7 @@ const C = {
       [["body", "rib"], "Körper wickeln, Kupferdraht gegenwickeln."], [["hackle", "head"], "Hechel palmern, Kopf abbinden."]]);
   },
   maraboumuddler: f => {
-    tag(f, "Muddler mit Marabou-Flügel; im Baukasten als Bucktail dargestellt.");
+    tag(f, "Muddler mit Marabou-Flügel.");
     f.steps[3] = { de: "Marabou-Flügel einbinden, Rehhaar spinnen und den Kopf trimmen." };
   },
   minidungeon: f => {
@@ -382,9 +382,9 @@ const C = {
   },
   barrsemerger: f => {
     off(f, "wing");
-    tag(f, "Emerger von John Barr mit Flügeldecke aus Hechelfasern.");
+    tag(f, "Emerger von John Barr mit Flügelscheide aus Hechelfasern.");
     steps(f, [[["hook", "thread"], "Haken einspannen, Faden anlegen."], [["tail"], "Schwanzfasern einbinden."], [["body"], "Schlanken Körper dubben."],
-      [["thorax", "head"], "Dunkelgraue Hechelfasern einbinden, Thorax grau dubben, Fasern als Flügeldecke vorlegen, Spitzen als Beine."]]);
+      [["thorax", "head"], "Dunkelgraue Hechelfasern einbinden, Thorax grau dubben, Fasern als Flügelscheide vorlegen, Spitzen als Beine."]]);
   },
   cdcspent: f => tag(f, "Flach liegender Spinner mit CDC-Flügeln für den Spinnerfall."),
   stimiduo: f => { f.steps = f.steps.map(s => ({ de: s.de.replace("Elchhaar", "Elkhaar") })); },

@@ -658,7 +658,9 @@ svg.river .hz.on rect:first-child,svg.river .hz.on ellipse{stroke:#C2410C;stroke
 .bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
 .bcard{display:flex;flex-direction:column;gap:6px;text-align:left;background:#fff;border:1px solid var(--border);border-radius:14px;padding:10px;cursor:pointer;font:inherit;color:inherit}
 button.bcard:hover{border-color:var(--water);box-shadow:var(--shadow)}
-.bthumb{display:block;aspect-ratio:560/300;border-radius:10px;background:linear-gradient(#FBF8F1,#EEE8DA);overflow:hidden}
+.bthumb{display:block;position:relative;aspect-ratio:560/300;border-radius:10px;background:#2B2521;overflow:hidden}
+.bthumb.old{background:linear-gradient(#FBF8F1,#EEE8DA)}
+.bthumb>img,.bthumb>canvas,.bstage>img,.bstage>canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .bthumb svg{display:block;width:100%;height:100%}
 .bname{font-weight:700;font-size:15px}
 .bmeta{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
@@ -675,9 +677,13 @@ button.bcard:hover{border-color:var(--water);box-shadow:var(--shadow)}
 .bprevbar{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
 .bprevbar .seg{min-width:200px}
 .bsize{font-size:13px;color:var(--muted)}
-.bstage{aspect-ratio:560/300;border-radius:12px;background:radial-gradient(ellipse at 40% 30%,#FFFDF8,#F1EBDD 70%,#E6DFCD);overflow:hidden;position:relative}
+.bstage{aspect-ratio:560/300;border-radius:12px;background:radial-gradient(ellipse at 45% 30%,#3D342F,#2B2521 75%);overflow:hidden;position:relative}
+.bstage.old{background:radial-gradient(ellipse at 40% 30%,#FFFDF8,#F1EBDD 70%,#E6DFCD)}
+.bstage canvas.spin{cursor:grab}.bstage canvas.spin:active{cursor:grabbing}.bstage canvas.spin:focus-visible{outline:3px solid #E9C98B;outline-offset:-3px}
+.bstage:not(.old) .bload{color:#EADFCB}
 .bstage svg{display:block;width:100%;height:100%}
 .bstage canvas{display:block;width:100%!important;height:100%!important;touch-action:none}
+.bstage canvas.still{touch-action:auto}
 .bload{padding:40px 16px;text-align:center;margin:0}
 .bwarn{margin:6px 0 0;padding:10px 14px 10px 30px;background:#FFF4E0;border:1px solid #E8C98A;border-radius:10px;color:#6B4A0E;font-size:14px}
 .bok{margin:6px 0 0;font-size:14px;color:#2F6B3A}
@@ -701,6 +707,7 @@ button.bcard:hover{border-color:var(--water);box-shadow:var(--shadow)}
 .bsws{display:flex;flex-wrap:wrap;gap:8px}
 .bsq{width:36px;height:36px;border-radius:9px;border:2px solid #fff;box-shadow:0 0 0 1px var(--border);cursor:pointer;padding:0}
 .bsq.on{box-shadow:0 0 0 3px var(--water)}
+.bsq.none{background:linear-gradient(135deg,transparent 46%,#c0392b 46% 54%,transparent 54%),#fff}
 .bstepview{display:grid;gap:10px;background:#fff;border:1px solid var(--border);border-radius:14px;padding:10px}
 .bsno{margin:0;font-size:12.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
 .bstxt{margin:2px 0 6px;font-size:16px;font-weight:600}
@@ -825,7 +832,7 @@ details.gl>p{margin:0;padding:0 14px 14px;color:var(--soft);line-height:1.5}
   .bprev .hint{display:none}
   .bprevbar{margin-bottom:6px;flex-wrap:nowrap}
   .bprevbar .seg button{min-height:36px}
-  .bprev .bstage{aspect-ratio:auto;height:150px}
+  .bprev .bstage{aspect-ratio:auto;height:164px}
   .bprev .bstage svg,.bprev .bstage canvas{max-height:100%}
 }
 /* Dialog mobil: Block statt Flex (iOS-Safari scrollt Flex-Container mit overflow unzuverlässig) */

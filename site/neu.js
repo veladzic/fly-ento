@@ -290,15 +290,15 @@ const PREY = [
     const day = t => new Date(t).toLocaleDateString(LANG === "de" ? "de-DE" : "en-GB", {day: "numeric", month: "long", year: "numeric"});
     let txt;
     const part = rec && rec.of && rec.n < rec.of;
-    if (rec && rec.v) txt = part ? T(`Gespeichert: Version ${rec.v} vom ${day(rec.at)}, nur ${rec.n} von ${rec.of} Fotos.`, `Saved: version ${rec.v} from ${day(rec.at)}, only ${rec.n} of ${rec.of} photos.`)
-      : T(`Gespeichert: Version ${rec.v} vom ${day(rec.at)}, ${rec.n} Fotos.`, `Saved: version ${rec.v} from ${day(rec.at)}, ${rec.n} photos.`);
-    else if (pages) txt = T(`Seiten von Version ${pages} sind gespeichert, die Fotos noch nicht.`, `Pages of version ${pages} are saved, the photos not yet.`);
+    if (rec && rec.v) txt = part ? T(`Gespeichert: Version ${rec.v} vom ${day(rec.at)}, nur ${rec.n} von ${rec.of} Bildern.`, `Saved: version ${rec.v} from ${day(rec.at)}, only ${rec.n} of ${rec.of} pictures.`)
+      : T(`Gespeichert: Version ${rec.v} vom ${day(rec.at)}, ${rec.n} Bilder.`, `Saved: version ${rec.v} from ${day(rec.at)}, ${rec.n} pictures.`);
+    else if (pages) txt = T(`Seiten von Version ${pages} sind gespeichert, die Bilder noch nicht.`, `Pages of version ${pages} are saved, the pictures not yet.`);
     else txt = T("Noch nichts offline gespeichert.", "Nothing saved offline yet.");
     const old = rec && rec.v && CUR_V && +rec.v < +CUR_V, redo = old || part;
     /* Belegter Speicher dieser Seite auf dem Gerät (Seiten, Fotos, Einstellungen), wie der Browser ihn schätzt */
     let mb = "";
     try { if (navigator.storage && navigator.storage.estimate) { const e = await navigator.storage.estimate(); if (e && e.usage != null) mb = (e.usage / 1048576).toLocaleString(LANG === "de" ? "de-DE" : "en-GB", {maximumFractionDigits: 1, minimumFractionDigits: 1}) + " MB"; } } catch (e) {}
-    el.innerHTML = `${esc(txt)}${old ? ` <b>${esc(T(`Neu ist Version ${CUR_V}: noch einmal speichern.`, `Version ${CUR_V} is new: save again.`))}</b>` : part ? ` <b>${esc(T("Noch einmal speichern, damit alle Fotos da sind.", "Save again to get all photos."))}</b>` : ""}${mb ? `<br><b class="cfg-mb">${esc(T("Belegt auf diesem Gerät", "Used on this device"))}: ${esc(mb)}</b>` : ""}<br><span>${esc(T("Aktuelle Version", "Current version"))}: ${esc(CUR_V)}</span>`;
+    el.innerHTML = `${esc(txt)}${old ? ` <b>${esc(T(`Neu ist Version ${CUR_V}: noch einmal speichern.`, `Version ${CUR_V} is new: save again.`))}</b>` : part ? ` <b>${esc(T("Noch einmal speichern, damit alle Bilder da sind.", "Save again to get all pictures."))}</b>` : ""}${mb ? `<br><b class="cfg-mb">${esc(T("Belegt auf diesem Gerät", "Used on this device"))}: ${esc(mb)}</b>` : ""}<br><span>${esc(T("Aktuelle Version", "Current version"))}: ${esc(CUR_V)}</span>`;
     el.classList.toggle("old", !!redo);
   }
   /* Einstellungen: Zahnrad rechts oben, darin die Sprache und „Offline speichern“ */
@@ -311,7 +311,7 @@ const PREY = [
       <div class="cfg-pop" role="dialog" aria-label="${esc(cfgL)}" hidden><h3>${esc(cfgL)}</h3>
         <div class="cfg-row"><span class="cfg-l">Sprache / Language</span><span class="cfg-lang"></span></div>
         <div class="cfg-row"><span class="cfg-l">Info</span><button type="button" class="linkbtn" data-go="wiki">${T("Ressourcen und Bildnachweis", "Resources and image credits")} →</button></div>
-        ${canOffline ? `<div class="cfg-row cfg-off"><span class="cfg-l">${T("Offline", "Offline")}</span><div class="offline"><button type="button" class="btn" id="offBtn">${T("Offline speichern", "Save offline")}</button><span class="hint" id="offMsg">${T("Lädt alle Seiten und Fotos auf dieses Gerät, damit die Seite auch ohne Empfang läuft.", "Downloads all pages and photos to this device so the site also works without a signal.")}</span><p class="cfg-ver" id="offVer" aria-live="polite"></p></div></div>` : ""}</div>`;
+        ${canOffline ? `<div class="cfg-row cfg-off"><span class="cfg-l">${T("Offline", "Offline")}</span><div class="offline"><button type="button" class="btn" id="offBtn">${T("Offline speichern", "Save offline")}</button><span class="hint" id="offMsg">${T("Lädt alle Seiten und Bilder auf dieses Gerät, damit die Seite auch ohne Empfang läuft.", "Downloads all pages and pictures to this device so the site also works without a signal.")}</span><p class="cfg-ver" id="offVer" aria-live="polite"></p></div></div>` : ""}</div>`;
     langBox.after(wrap);
     /* Der vorhandene Sprachschalter zieht ins Popup um und behält seine Klick-Funktion */
     wrap.querySelector(".cfg-lang").append(langBox);
@@ -329,8 +329,8 @@ const PREY = [
       const names = new Set();
       ALL.forEach(g => g.img && names.add(g.img));
       Object.values(SUBPHOTO).forEach(v => names.add(v.f));
-      document.querySelectorAll("img[src]").forEach(i => names.add(i.getAttribute("src").replace(/^fotos\//, "")));
-      const urls = [...names].map(photo);
+      document.querySelectorAll('img[src^="fotos/"]').forEach(i => names.add(i.getAttribute("src").replace(/^fotos\//, "")));
+      const urls = [...names].map(photo).concat(FB.FLIES.flatMap(f => ["fliegen/" + f.id + ".webp", "fliegen/" + f.id + "_s.webp"]));
       try {
         /* Jedes Foto neu holen (ersetzte Fotos kommen so an); klappt das nicht, zählt eine schon gespeicherte Kopie. Gezählt wird nur, was wirklich da ist */
         const cache = await caches.open("flyento-photos-v1"); let n = 0, ok = 0;
@@ -341,8 +341,8 @@ const PREY = [
         }
         const miss = urls.length - ok;
         try { localStorage.setItem(OFF_KEY, JSON.stringify({v: CUR_V, at: Date.now(), n: ok, of: urls.length})); } catch (e) {}
-        msg.textContent = !miss ? T(`Fertig: Version ${CUR_V} mit ${ok} Fotos gespeichert. Die Seite läuft jetzt auch ohne Empfang.`, `Done: version ${CUR_V} with ${ok} photos saved. The site now works without a signal too.`)
-          : T(`Nur ${ok} von ${urls.length} Fotos gespeichert, ${miss} ließen sich nicht laden. Mit gutem Empfang noch einmal speichern.`, `Only ${ok} of ${urls.length} photos saved, ${miss} could not be loaded. Save again with a good signal.`);
+        msg.textContent = !miss ? T(`Fertig: Version ${CUR_V} mit ${ok} Bildern gespeichert. Die Seite läuft jetzt auch ohne Empfang.`, `Done: version ${CUR_V} with ${ok} pictures saved. The site now works without a signal too.`)
+          : T(`Nur ${ok} von ${urls.length} Bildern gespeichert, ${miss} ließen sich nicht laden. Mit gutem Empfang noch einmal speichern.`, `Only ${ok} of ${urls.length} pictures saved, ${miss} could not be loaded. Save again with a good signal.`);
         offStatus();
       } catch (e) { msg.textContent = T("Speichern nicht möglich (Speicher voll oder gesperrt).", "Saving not possible (storage full or blocked)."); }
       btn.disabled = false;

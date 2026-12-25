@@ -1,7 +1,7 @@
 """Baut die ganze Seite in eine einzelne HTML-Datei (../Entomologie_Fliegenfischer.html).
 
 Skripte und ihre Reihenfolge kommen aus site/index.html, neue Dateien sind also von selbst dabei.
-Fotos, Schriften und die nachgeladenen 3D-Skripte werden eingebettet; bricht ab, wenn etwas davon fehlt."""
+Fotos, Fliegenbilder, Schriften und die nachgeladenen 3D-Skripte werden eingebettet; bricht ab, wenn etwas davon fehlt."""
 import base64, json, os, re, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -38,6 +38,10 @@ html = text('index.html')
 
 # Fotos: alle aus site/fotos, viele Namen (st_, ty_, gear_) entstehen erst im Code
 img = {f: data_uri('fotos/' + f, 'image/jpeg') for f in sorted(os.listdir(os.path.join(S, 'fotos'))) if f.endswith('.jpg')}
+# Fliegenbilder des Baukastens
+fly = {f: data_uri('fliegen/' + f, 'image/webp') for f in sorted(os.listdir(os.path.join(S, 'fliegen'))) if f.endswith('.webp')}
+if not fly:
+    sys.exit('site/fliegen ist leer')
 
 # Skripte, die die Seite erst bei Bedarf nachlädt
 scripts = re.findall(r'<script src="([^"?]+)(?:\?v=\d+)?"></script>', html)
@@ -56,13 +60,15 @@ def script(m):
         code = swap(code, 'function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement("script");',
                     'function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement("script"), own = __LIB[src.split("?")[0]];'
                     ' if (own) { s.textContent = own; document.head.appendChild(s); return res(); }', f)
+    if f == 'builder.js':
+        code = swap(code, 'const flyPic = f => "fliegen/" + f;', 'const flyPic = f => __FLY[f] || "";', f)
     return '<script>\n' + in_script(code) + '\n</script>'
 
 
 # Jede Datei bleibt ein eigener Block: in einem gemeinsamen würden Abfragen wie typeof KNOTS vor der Zeile mit const abbrechen
 body = re.sub(r'<script src="([^"?]+)(?:\?v=\d+)?"></script>', script, html)
 first = body.index('<script>')
-pre = '<script>\nconst __IMG=' + js_json(img) + ';\nconst __LIB=' + js_json(lib) + ';\n</script>\n'
+pre = '<script>\nconst __IMG=' + js_json(img) + ';\nconst __FLY=' + js_json(fly) + ';\nconst __LIB=' + js_json(lib) + ';\n</script>\n'
 body = body[:first] + pre + body[first:]
 
 css = re.sub(r'url\((fonts/[^)]+\.woff2)\)', lambda m: 'url(' + data_uri(m.group(1), 'font/woff2') + ')', text('style.css'))
@@ -77,4 +83,4 @@ if rest:
     sys.exit('Noch externe Verweise: ' + ', '.join(rest))
 
 open(OUT, 'w', encoding='utf8', newline='\n').write(body)
-print(len(scripts), 'Skripte,', len(lazy), 'nachgeladene,', len(img), 'Fotos,', os.path.getsize(OUT) // 1024, 'KB')
+print(len(scripts), 'Skripte,', len(lazy), 'nachgeladene,', len(img), 'Fotos,', len(fly), 'Fliegenbilder,', os.path.getsize(OUT) // 1024, 'KB')

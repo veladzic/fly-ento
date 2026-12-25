@@ -62,7 +62,7 @@ const FB3D = (function () {
     const P = (u, r, ph) => { const f = frame(u); return f.o.clone().add(f.up.clone().multiplyScalar(r * Math.cos(ph))).add(f.z.clone().multiplyScalar(r * Math.sin(ph))); };
     const add = m => { if (m) grp.add(m); return m; };
     const mat = (hex, o) => { o = o || {}; return new T.MeshStandardMaterial(Object.assign({ color: C(hex), roughness: 0.7, metalness: 0.05 }, o)); };
-    const fin = { blacknickel: ["#2b2f34", 0.88, 0.3], bronze: ["#a8772f", 0.85, 0.32], nickel: ["#c9ced3", 1, 0.18] }[L.hookS.style] || ["#2b2f34", 0.88, 0.3];
+    const fin = { blacknickel: ["#2b2f34", 0.88, 0.3], bronze: ["#a8772f", 0.85, 0.32], nickel: ["#c9ced3", 1, 0.18] }[L.hookS.style || (/^(scud|jig)$/.test(L.hookS.material) ? "blacknickel" : "bronze")] || ["#2b2f34", 0.88, 0.3];
     const hookMat = mat(fin[0], { metalness: fin[1], roughness: fin[2] });
     const lathe = (uA, uB, radFn, o) => { o = o || {}; const N = o.n || 56, M = o.m || 32, ph0 = o.ph0 == null ? 0 : o.ph0, ph1 = o.ph1 == null ? PI * 2 : o.ph1, pos = [], uv = [], idx = [], rn = seed(3);
       for (let i = 0; i <= N; i++) { const t = i / N, f = frame(uA + (uB - uA) * t), r = Math.max(0.3, radFn(t) * (o.scale || 1) + (o.add || 0));

@@ -47,7 +47,7 @@ const FBDraw = (function () {
     bronze: { g: ["#e8b878", "#9a6a34", "#4f3216"], glint: "#fff0cc", gOp: 0.55, tip: "#b98446", barb: "#8a5c2c" },
     nickel: { g: ["#d6dade", "#9aa1a8", "#6b7279"], glint: "#fbfcfd", gOp: 0.85, tip: "#b7bcc1", barb: "#a9afb5" },
   };
-  const finishOf = id => FINISH[id] || FINISH.blacknickel;
+  const finishOf = (id, type) => FINISH[id] || (type && type !== "scud" && type !== "jig" ? FINISH.bronze : FINISH.blacknickel);
   /* Hakengeometrie (Pixel, y nach unten): Schenkel + Bogen als Linienzug, Spitze, Öhr. Gemeinsam für 2D und 3D. */
   function hookGeom(hk) {
     const { H, at } = hk, w = H.w;
@@ -305,7 +305,7 @@ const FBDraw = (function () {
     const topAt = u => { const p = at(u); return { x: p.x, y: p.y - p.ny * Math.max(bodyR(u), uTh && u >= uTh[0] && u <= uTh[1] ? thRad * 0.8 : 0) }; };
 
     // ---- Zeichnen ----
-    const fin = finishOf(hookS.style);
+    const fin = finishOf(hookS.style, hookS.material);
     o.push(defsSvg(uid, fin));
     // Schatten
     o.push(`<ellipse cx="${f1(H.L * 0.45)}" cy="${f1(H.R * 2.15 + 8)}" rx="${f1(H.L * 0.62)}" ry="7" fill="#1c2620" opacity=".16" filter="url(#bl${uid})"/>`);
