@@ -127,19 +127,15 @@
   };
   const same = s => [s, s];
 
-  host.innerHTML = `<div class="spey">
-  <div class="page-head"><h2>${T("Spey-Würfe mit der Einhandrute", "Single-hand spey casts")}</h2>
-  ${p("Alle Spey-Würfe enden gleich: D-Loop aufbauen, kurz verankern, nach vorne werfen. Sie unterscheiden sich nur darin, wie die Schnur vorher in Position kommt.",
-    "All spey casts end the same way: build a D-loop, anchor briefly, cast forward. They only differ in how the line gets into position beforehand.")}</div>
-  ${p("**Ausgangsposition:** Du stehst immer am eigenen Ufer und schaust über den Fluss zum Ziel.", "**Starting position:** You always stand on your own bank and look across the river to the target.")}
-
-  ${h("Animation: alle Würfe in Bewegung", "Animation: all casts in motion")}
-  ${p("Wurf antippen, dann läuft er in Zeitlupe. Mit dem Regler oder „Schritt vor“ hältst du jede Phase an. Unter dem Bild steht die Anleitung zum gewählten Wurf.",
-    "Tap a cast and it plays in slow motion. Use the slider or “Step forward” to stop at any phase. The guide to the selected cast appears below the picture.")}
-  ${fig("player", "Animation · 8 Würfe zum Abspielen", "Animation · 8 casts to play")}
-  ${p("Orange ist der Weg der Rutenspitze, Blau die Schnur mit der Fliege, Grün der Anker. Der graue Schatten im Bild von hinten zeigt, wo die Schnur über dem Wasser ist. Die Wellen fließen in Strömungsrichtung und nehmen die Schnur nach dem Wurf stromab mit. Die Abläufe sind schematisch und gelten für Rechtshänder. Bei Snake Roll, Snap-T, Circle-C und Perry Poke wechselst du mit „Linkes Ufer“ und „Rechtes Ufer“ die Seite: Die Rute bleibt in der rechten Hand, am anderen Ufer geht sie über die linke Schulter.",
-    "Orange is the path of the rod tip, blue the line with the fly, green the anchor. The grey shadow in the view from behind shows where the line is above the water. The ripples flow with the current and carry the line downstream after the cast. The sequences are schematic and apply to right-handers. For the Snake Roll, Snap-T, Circle-C and Perry Poke, “Left bank” and “Right bank” switch sides: the rod stays in your right hand and goes over your left shoulder on the other bank.")}
-  ${hold()}<div class="spy-details">
+  host.innerHTML = `<div class="spey cs-host">
+  <div class="page-head"><h2>${T("Spey-Würfe", "Spey casts")}</h2>
+  ${p("Für die Einhandrute. Alle enden gleich: D-Loop aufbauen, kurz verankern, nach vorne werfen. Sie unterscheiden sich nur darin, wie die Schnur vorher in Position kommt.",
+    "For the single-hand rod. They all end the same way: build a D-loop, anchor briefly, cast forward. They only differ in how the line gets into position beforehand.")}</div>
+  <div class="cs-page"><div class="cs-left"><div data-w="player"></div>${CASTKIT.legend(true)}
+  <details class="cs-note"><summary>${T("Zum Bild", "About the picture")}</summary>
+  ${p("Du stehst immer am eigenen Ufer und schaust über den Fluss zum Ziel. Ziehen dreht das Bild, das kleine Bild tauscht beim Antippen mit dem großen. Der dunkle Schatten zeigt, wo die Schnur über dem Wasser ist. Das Wasser fließt in Pfeilrichtung und nimmt die Schnur nach dem Wurf stromab mit. Die Abläufe sind schematisch und gelten für Rechtshänder. Bei Snake Roll, Snap-T, Circle-C und Perry Poke wechselst du mit „Linkes Ufer“ und „Rechtes Ufer“ die Seite: Die Rute bleibt in der rechten Hand, am anderen Ufer geht sie über die linke Schulter.",
+    "You always stand on your own bank and look across the river to the target. Drag to turn the picture, tap the small picture to swap it with the large one. The dark shadow shows where the line is above the water. The water flows in the direction of the arrows and carries the line downstream after the cast. The sequences are schematic and apply to right-handers. For the Snake Roll, Snap-T, Circle-C and Perry Poke, “Left bank” and “Right bank” switch sides: the rod stays in your right hand and goes over your left shoulder on the other bank.")}</details></div>
+  ${hold()}<div class="spy-details cs-card">
   <section class="spy-detail" data-casts="roll switch" hidden>
   ${h("Rollwurf und Switch Cast", "Roll cast and switch cast")}
   <p class="spy-fam">${md(T("Familie: Der Rollwurf hat einen **liegenden Anker (Sustained)**, der Switch Cast einen **kurzen Anker (Touch-and-Go)**.", "Family: the roll cast has a **sustained anchor**, the switch cast a **touch-and-go anchor**."))}</p>
@@ -250,7 +246,7 @@
     "**Typical mistake:** pushing the line too far forward instead of laying it down close in front of you. ([Fly Fishing Traditions](fft), [letsflyfish.com](lfp))")}
   ${srcs()}
   </section>
-  </div>
+  </div></div>
 
 
   ${h("Grundlagen", "Basics")}
@@ -306,8 +302,8 @@
 
   ${h("Spickzettel: So läuft die Rutenspitze", "Cheat sheet: how the rod tip travels")}
   ${fig("cheat", "Spickzettel · Bahn der Rutenspitze bei 6 Würfen", "Cheat sheet · rod tip path for 6 casts")}
-  ${p("Blau gepunktet bringst du die Schnur in Position, orange ist der Schwung zur Schulter. Die Formen lassen sich gut trocken üben: Rutenspitze in die Luft „malen“, erst langsam, dann im Fluss. Vom anderen Ufer oder als Linkshänder wird alles gespiegelt.",
-    "Blue dotted is where you bring the line into position, orange is the swing to the shoulder. The shapes are easy to practise dry: “draw” them in the air with the rod tip, slowly at first, then in the river. From the other bank or as a left-hander everything is mirrored.")}
+  ${p("Gelb gepunktet bringst du die Schnur in Position, orange ist der Schwung zur Schulter. Die Formen lassen sich gut trocken üben: Rutenspitze in die Luft „malen“, erst langsam, dann im Fluss. Vom anderen Ufer oder als Linkshänder wird alles gespiegelt.",
+    "Yellow dotted is where you bring the line into position, orange is the swing to the shoulder. The shapes are easy to practise dry: “draw” them in the air with the rod tip, slowly at first, then in the river. From the other bank or as a left-hander everything is mirrored.")}
 
   ${h("Varianten", "Variants")}
   ${p("Alle weiteren Würfe sind Abwandlungen der Grundformen. Der Schwung zum D-Loop und der Vorschwung bleiben gleich.",
@@ -337,7 +333,8 @@
   const details = $$(".spy-detail", host), showCast = id => details.forEach(d => { d.hidden = !d.dataset.casts.split(" ").includes(id); });
   showCast(SPEY_DATA.geo.pdefault);
   host.addEventListener("spy-cast", e => showCast(e.detail.id));
-  /* Abschnitte als Klappen, nur die Animation startet offen */
-  foldSections(host.firstElementChild);
+  /* Anleitung neben dem Bild, die übrigen Abschnitte als Klappen darunter */
+  details.forEach(CASTKIT.guide);
+  foldSections(host.firstElementChild, []);
   pageMenu(host, () => castHeads(host));
 })();

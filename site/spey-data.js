@@ -118,7 +118,7 @@ const SPEY_DATA = (function () {
 
   return {
     /* Bildmaße: Seitenansicht (Breite, Höhe, x bei y = 0, Maßstab, Boden, Uferkante), von hinten (Mitte, Perspektive, Horizont, Ufer), von oben */
-    geo: {target: [0.3, 8.2], side: {w: 360, h: 226, x: 120, k: 27, gy: 182, bank: 106}, back: {cx: 180, f: 336, d: 12, hy: 42, bg: [98, 107, 177]},
+    geo: {water: 0.5, target: [0.3, 8.2], side: {w: 360, h: 226, x: 120, k: 27, gy: 182, bank: 106}, back: {cx: 180, f: 336, d: 12, hy: 42, bg: [98, 107, 177]},
       top: {k: 28, y: 250, bank: 236}, pviews: ["hinten", "seite"], pdefault: "double"},
     aria: T("Animierter Spey-Wurf", "Animated spey cast"),
     casts, basics, land,

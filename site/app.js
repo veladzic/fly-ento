@@ -305,7 +305,7 @@ const headsOf = (host, sel = "h3.sub") => [...host.querySelectorAll(sel)].map(h 
 const castHeads = host => headsOf(host).map(s => {
   const d = s.el.closest(".spy-detail"); if (!d) return s;
   const id = d.dataset.casts.split(" ")[0];
-  return {...s, go: () => { const sel = host.querySelector("[data-pick]"), o = sel && sel.querySelector(`option[data-id="${id}"]`);
+  return {...s, el: host.querySelector(".cs-nav") || s.el, go: () => { const sel = host.querySelector("[data-pick]"), o = sel && sel.querySelector(`option[data-id="${id}"]`);
     if (o && sel.value !== o.value) { sel.value = o.value; sel.dispatchEvent(new Event("change")); } }};
 });
 /* Lange Seiten aufräumen: jeder Abschnitt (Zwischenüberschrift direkt im Container bis zur nächsten) wird zur Klappe.

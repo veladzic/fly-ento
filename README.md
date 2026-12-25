@@ -11,6 +11,7 @@ Sprache: Englisch (Standard) und Deutsch, umschaltbar oben im Menü und in der F
   - `*-en.js` – englische Texte für die Datendateien (`data.js`, `data_extra.js`, `builder-data.js`)
   - `knots.js` + `knot-art.js` – Knoten-Seite mit eigenen, animierten Schritt-Zeichnungen (SVG, eine Zeichnung pro Textschritt); `knot3d.js` macht daraus die 3D-Ansicht, `knot-tight.js` enthält das gerechnete Festziehen, `knoten/` die Vorschaubilder
   - `fly-model.js` + `fly-render.js` – Fliegen am Bindestock im Baukasten (WebGL 2)
+  - `cast3d.js` – Wurf-Szene in 3D (three.js): Angler, Rute, Schnur und Fluss für Einhand- und Spey-Würfe; Bewegung aus `cast-anim.js`, Oberflächen in `fotos/ufer_*.webp`
   - `river.js` – Fluss von oben in „Gewässer lesen“ (WebGL 2): Wasser, Schaum, Fische, treibendes Futter und der Angler je Stelle; Gelände und Strömung liegen vorgerechnet in `fotos/fluss*.webp`
   - `fliegen/` – fertige Bilder der Muster, nach Änderungen an Modell oder Mustern neu erzeugen
   - `fotos/` – Insekten-, Untergruppen- und Musterfotos, `lib/` – three.js für die 3D-Ansicht
@@ -20,6 +21,7 @@ Sprache: Englisch (Standard) und Deutsch, umschaltbar oben im Menü und in der F
   - `make_builder_data.js`: `builder-data.json` + `fly_overrides.js`, `extra_flies.js`, `fly_factcheck.js`, `fly_parts.js` (weitere Bauteile und Materialien), `cdc_flies.js` (CDC-Muster und Jig-Streamer), `streamer_flies.js` (Streamer mit zwei Haken, neuere Muster, Liste der entfernten Muster), `fly_era.js` (modern, traditionell, zeitlos) → `site/builder-data.js`; danach `make_builder_en.js` für das Englische
   - `fetch_subs.py`, `fetch_gbif.py`, `subfilter.py`, `gen_subphotos.py`: Untergruppen-Fotos → `site/subphotos.js` (`sheets.py` zeigt sie zur Kontrolle als Bildbogen)
   - `fliegen_bilder.html` mit `fliegen_speichern.js`: Bilder der Muster → `site/fliegen/`
+  - `ufer.html` mit `fliegen_speichern.js`: Kies, Wiese, Bäume und Berge der Wurf-Szene → `site/fotos/ufer_*.webp`
   - `fluss.html` mit `fliegen_speichern.js`: Gelände und Strömung des Flusses → `site/fotos/fluss*.webp`
   - `knoten_ziehen.js` mit `knoten_plan.js`: rechnet das Festziehen der Knoten → `site/knot-tight.js`; `knoten_bilder.html`: Vorschaubilder → `site/knoten/`
   - `make_icons.py`: App-Symbole, `standalone.py`: alles in eine einzelne HTML-Datei

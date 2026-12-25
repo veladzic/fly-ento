@@ -2,7 +2,7 @@
 /* 3D-Ansicht im Ruten-Konfigurator (three.js, erst bei Bedarf geladen): Rute und eine 1,80 m große Person im selben Maßstab.
    Einheit Meter, x nach vorn (Blickrichtung der Person), y nach oben, z zum Betrachter.
    Maßstäblich sind nur die Längen; Griff, Rolle, Ringe und Dicke sind schematisch.
-   ROD3D.mount(host) · update({a, b, frame}) · view("side" | "hand") · turn(dx, dy) */
+   person("none") = Körper ohne Arme für die Wurf-Szene (cast3d.js) · ROD3D.mount(host) · update({a, b, frame}) · view("side" | "hand") · turn(dx, dy) */
 window.ROD3D = (function () {
   const X = window.THREE, PI = Math.PI, FT = 0.3048, HUMAN = 1.8;
   const V = (x, y, z) => new X.Vector3(x, y, z || 0);
@@ -24,6 +24,7 @@ window.ROD3D = (function () {
   }});
   /* Arme je Haltung: Schulter ist fest, Ellbogen und Hand wandern; + z ist die Seite zum Betrachter (rechts) */
   const ARMS = {
+    none: [],
     stand: [[[-0.03, 1.16, 0.235], [0.03, 0.88, 0.235]], [[-0.03, 1.16, -0.235], [0.03, 0.88, -0.235]]],
     one: [[[0.0, 1.17, 0.235], [0.27, 1.105, 0.205]], [[0.0, 1.16, -0.235], [0.24, 1.06, -0.12]]],
     two: [[[0.17, 1.2, 0.225], [0.415, 1.2, 0.075]], [[-0.02, 1.16, -0.23], [0.145, 0.985, -0.03]]]
@@ -197,5 +198,5 @@ window.ROD3D = (function () {
   }
   function update(s) { if (!ctx) return; const old = ctx.state, key = q => [q.a.two, q.frame].join(); ctx.state = s; build(); if (!old || key(old) !== key(s)) home(!old); else render(); }
   function view(m) { if (!ctx) return; ctx.mode = m; if (ctx.state) { build(); home(); } }
-  return {mount, update, view, turn, home: () => ctx && home(), active: () => !!ctx};
+  return {person, mount, update, view, turn, home: () => ctx && home(), active: () => !!ctx};
 })();

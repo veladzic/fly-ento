@@ -6,11 +6,13 @@
    Schnur: 15 Zahlen (5 Punkte je x, y, z), 5 Punkte [[x, y, z], …] oder eine Form {l: "W" | "S" | "F" | "B", …},
    die aus der Lage der Rutenspitze berechnet wird (siehe shape). Handversatz [dx, dy, dz] ist optional. */
 const CASTKIT = (function () {
+  const SRC = document.currentScript?.src || "";
   const RM = matchMedia("(prefers-reduced-motion: reduce)");
-  const C = {ink: "var(--cds-text-primary)", quiet: "var(--cds-text-secondary)", grid: "var(--cds-chart-grid)", tint: "var(--cds-chart-reference-tint)",
-    col: "var(--cds-chart-categorical-1)", tipc: "var(--cds-chart-categorical-2)", good: "var(--cds-chart-status-good)", bad: "var(--cds-chart-status-critical)", surf: "var(--cds-surface-1)"};
+  /* Farben der flachen Bilder, passend zur 3D-Szene */
+  const C = {ink: "#16211E", rod: "#1B2623", sky: "#CFE2EA", hill: "#A6C1B4", wood: "#7D9F87", water: "#2F6E6F", foam: "#A9D2CB", grass: "#93A95A", stone: "#B4AB97", rock: "#8D897E", line: "#FFE13A", lead: "#FFFFFF", fly: "#FF6B35", tipc: "#FF8A2A",
+    good: "#46D07F", bad: "#FF6A55", wader: "#7E846F", shirt: "#3F6F7A", skin: "#C29A7C", cap: "#4B5140", quiet: "#4F6660", dark: "#0F2B2B", leaf: "#5E8A3E", bark: "#6B5642"};
   const N = {du: T("Du", "You"), ziel: T("Ziel", "Target"), str: T("Strömung", "Current"), anker: T("Anker", "Anchor"), dl: T("D-Loop", "D-loop")};
-  const VIEW = {hinten: T("Von hinten", "From behind"), seite: T("Von der Seite", "From the side"), oben: T("Von oben", "From above"), stromab: T("Blick stromab", "Looking downstream")};
+  const VIEW = {hinten: T("Von hinten", "From behind"), seite: T("Von der Seite", "From the side"), oben: T("Von oben", "From above")};
   const f1 = v => v.toFixed(1);
   const Z0 = [0, 0, 0];
 
@@ -113,16 +115,18 @@ const CASTKIT = (function () {
   const swapLR = x => x.replace(/\b(gegen den Uhrzeigersinn|im Uhrzeigersinn|counter-clockwise|clockwise|[Rr]echt(?:s|e[nrs]?)|[Ll]ink(?:s|e[nrs]?)|[Rr]ight|[Ll]eft)\b/g, w => LR[w] || w);
 
   /* ---------- Zeichnen ---------- */
-  const smooth = q => q.slice(1).reduce((s, p, i) => {
+  const segs = q => q.slice(1).map((p, i) => {
     const a = q[Math.max(i - 1, 0)], b = q[i], n = q[Math.min(i + 2, q.length - 1)];
-    return `${s}C${f1(b[0] + (p[0] - a[0]) / 6)} ${f1(b[1] + (p[1] - a[1]) / 6)} ${f1(p[0] - (n[0] - b[0]) / 6)} ${f1(p[1] - (n[1] - b[1]) / 6)} ${f1(p[0])} ${f1(p[1])}`;
-  }, `M${f1(q[0][0])} ${f1(q[0][1])}`);
+    return `C${f1(b[0] + (p[0] - a[0]) / 6)} ${f1(b[1] + (p[1] - a[1]) / 6)} ${f1(p[0] - (n[0] - b[0]) / 6)} ${f1(p[1] - (n[1] - b[1]) / 6)} ${f1(p[0])} ${f1(p[1])}`;
+  });
+  const smooth = q => `M${f1(q[0][0])} ${f1(q[0][1])}` + segs(q).join("");
   const poly = q => q.map((p, i) => `${i ? "L" : "M"}${f1(p[0])} ${f1(p[1])}`).join("");
   const path = (d, stroke, sw, more = "") => `<path d="${d}" fill="none" stroke="${stroke}" stroke-width="${sw}" stroke-linecap="round"${more}/>`;
   const seg = (a, b, sw, c = C.ink) => `<line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}" stroke="${c}" stroke-width="${sw}" stroke-linecap="round"/>`;
-  const word = (x, y, s, anchor, fs, bold, fill = C.ink) => `<text x="${f1(x)}" y="${f1(y)}" text-anchor="${anchor}" font-size="${fs}" font-weight="${bold ? 600 : 400}" fill="${fill}">${esc(s)}</text>`;
+  const word = (x, y, s, anchor, fs, bold, fill = "#fff") => `<text x="${f1(x)}" y="${f1(y)}" text-anchor="${anchor}" font-size="${fs}" font-weight="${bold ? 700 : 600}" fill="${fill}" stroke="${C.dark}" stroke-opacity="0.72" stroke-width="3" stroke-linejoin="round" paint-order="stroke">${esc(s)}</text>`;
   const svg = (w, h, label, body) => `<svg viewBox="0 0 ${w} ${h}" ${label ? `role="img" aria-label="${esc(label)}"` : `aria-hidden="true"`}>${body}</svg>`;
-  const frame = (w, h, r = 6) => `<rect x="0.5" y="0.5" width="${w - 1}" height="${h - 1}" rx="${r}" fill="none" stroke="${C.grid}"/>`;
+  /* Himmel mit Hügeln und Waldrand bis zur Höhe y */
+  const land = (w, y) => `<rect width="${w}" height="${y}" fill="${C.sky}"/><path d="M0 ${y}V${f1(y * 0.62)}Q${f1(w * 0.18)} ${f1(y * 0.42)} ${f1(w * 0.36)} ${f1(y * 0.60)}T${f1(w * 0.70)} ${f1(y * 0.56)}T${w} ${f1(y * 0.64)}V${y}Z" fill="${C.hill}"/><path d="M0 ${y}V${f1(y * 0.84)}${Array.from({length: 24}, (_, i) => `L${f1((i + 0.5) * w / 24)} ${f1(y * (0.70 + 0.09 * ((i * 0.618) % 1)))}L${f1((i + 1) * w / 24)} ${f1(y * 0.86)}`).join("")}V${y}Z" fill="${C.wood}"/>`;
   const trail = (K, a, b, P, n = 44) => poly(Array.from({length: n}, (_, i) => P(rodAt(K, a + i / (n - 1) * (b - a)).tip)));
   /* Wellen, die mit der Strömung ziehen */
   function ripples(P, cx, s, w, weit, sw, wide) {
@@ -131,24 +135,25 @@ const CASTKIT = (function () {
     for (let i = 0; i < n; i++) {
       const y = 0.9 + ((i * 0.618) % 1) * (weit ? 12.4 : 7.8), len = 0.5 + (i % 3) * 0.35;
       const x = cx - R / 2 + ((((i * 0.7548) % 1) * R + s * w * 2.2) % R + R) % R, a = P([x, y, 0]), b = P([x + len, y, 0]), m = 2 * Math.sin(w * 3 + i);
-      o += path(`M${f1(a[0])} ${f1(a[1])}Q${f1((a[0] + b[0]) / 2)} ${f1((a[1] + b[1]) / 2 + m)} ${f1(b[0])} ${f1(b[1])}`, C.col, sw, ` stroke-opacity="0.38"`);
+      o += path(`M${f1(a[0])} ${f1(a[1])}Q${f1((a[0] + b[0]) / 2)} ${f1((a[1] + b[1]) / 2 + m)} ${f1(b[0])} ${f1(b[1])}`, C.foam, sw, ` stroke-opacity="0.5"`);
     }
     return o;
   }
-  const wave = (x0, y0, n, dx, amp, k, w, sw) => path(poly(Array.from({length: n}, (_, i) => [x0 + i * dx, y0 + amp * Math.sin(i * k + w * 4)])), C.col, sw, ` stroke-opacity="0.5"`);
+  const wave = (x0, y0, n, dx, amp, k, w, sw) => path(poly(Array.from({length: n}, (_, i) => [x0 + i * dx, y0 + amp * Math.sin(i * k + w * 4)])), C.foam, sw, ` stroke-opacity="0.8"`);
   /* Du, als Figur in drei Ansichten (lh = Schnurhand) */
   function person(v, x0, h, m = 1, lh = null) {
-    if (v === "oben") return `<ellipse cx="${f1(x0)}" cy="252" rx="${13 * m}" ry="${6 * m}" fill="${C.quiet}"/>${lh ? seg([x0 - 7, 251], lh, 4) : ""}${seg([x0 + 10, 251], h, 4)}<path d="M${f1(x0 - 6)} 250C${f1(x0 - 6)} 239 ${f1(x0 + 6)} 239 ${f1(x0 + 6)} 250Z" fill="${C.ink}"/><circle cx="${f1(x0)}" cy="251" r="${5.5 * m}" fill="${C.surf}" stroke="${C.ink}" stroke-width="2.5"/>`;
-    if (v === "seite") return `${path("M118 160L115 183M122 160L125 183", C.ink, 4.5)}<rect x="114" y="142" width="12" height="21" rx="5" fill="${C.quiet}"/>${lh ? seg([119, 147], lh, 4) : ""}${seg([121, 146], h, 4)}<circle cx="120" cy="136" r="6" fill="${C.ink}"/><path d="M120 130H131V134H120Z" fill="${C.ink}"/>`;
-    return `${path(`M${f1(x0 - 3)} 160L${f1(x0 - 4)} 182M${f1(x0 + 3)} 160L${f1(x0 + 4)} 182`, C.ink, 4.5)}<rect x="${f1(x0 - 8)}" y="141" width="16" height="21" rx="5" fill="${C.quiet}"/>${path(`M${f1(x0 - 7)} 144L${lh ? `${f1(lh[0])} ${f1(lh[1])}` : `${f1(x0 - 11)} 157`}M${f1(x0 + 7)} 144L${f1(h[0])} ${f1(h[1])}`, C.ink, 4)}<circle cx="${f1(x0)}" cy="134" r="6.5" fill="${C.ink}"/>`;
+    if (v === "oben") return `<ellipse cx="${f1(x0)}" cy="252" rx="${13 * m}" ry="${6 * m}" fill="${C.shirt}"/>${lh ? seg([x0 - 7, 251], lh, 4, C.shirt) : ""}${seg([x0 + 10, 251], h, 4, C.shirt)}<path d="M${f1(x0 - 6)} 250C${f1(x0 - 6)} 239 ${f1(x0 + 6)} 239 ${f1(x0 + 6)} 250Z" fill="${C.cap}"/><circle cx="${f1(x0)}" cy="251" r="${5.5 * m}" fill="${C.cap}"/>`;
+    if (v === "seite") return `${path("M118 160L115 183M122 160L125 183", C.wader, 5)}<rect x="114" y="142" width="12" height="13" rx="5" fill="${C.shirt}"/><rect x="114" y="151" width="12" height="12" rx="3" fill="${C.wader}"/>${lh ? seg([119, 147], lh, 4, C.shirt) : ""}${seg([121, 146], h, 4, C.shirt)}<circle cx="120" cy="136" r="6" fill="${C.skin}"/><path d="M114 136A6 6 0 0 1 126 134.5H131V136.5Z" fill="${C.cap}"/>`;
+    return `${path(`M${f1(x0 - 3.5)} 160L${f1(x0 - 4)} 182M${f1(x0 + 3.5)} 160L${f1(x0 + 4)} 182`, C.wader, 5.5)}<rect x="${f1(x0 - 8)}" y="141" width="16" height="13" rx="5" fill="${C.shirt}"/><rect x="${f1(x0 - 8)}" y="150" width="16" height="12" rx="3" fill="${C.wader}"/>${path(`M${f1(x0 - 7)} 144L${lh ? `${f1(lh[0])} ${f1(lh[1])}` : `${f1(x0 - 11)} 157`}M${f1(x0 + 7)} 144L${f1(h[0])} ${f1(h[1])}`, C.shirt, 4)}<circle cx="${f1(x0)}" cy="134" r="6.5" fill="${C.skin}"/><path d="M${f1(x0 - 6.5)} 135.5A6.5 6.5 0 0 1 ${f1(x0 + 6.5)} 135.5Z" fill="${C.cap}"/>`;
   }
   /* Figur verschieben und skalieren: Punkt a landet auf b; unput rechnet Bildpunkte in die Figur zurück */
   const put = (body, a, b, s) => a[0] === b[0] && a[1] === b[1] && s === 1 ? body : `<g transform="translate(${f1(b[0])} ${f1(b[1])}) scale(${s.toFixed(3)}) translate(${f1(-a[0])} ${f1(-a[1])})">${body}</g>`;
   const unput = (p, a, b, s) => p && [(p[0] - b[0]) / s + a[0], (p[1] - b[1]) / s + a[1]];
-  /* Schnur mit Fliege und Rute */
+  /* Schnur gelb mit dunklem Rand, das letzte Stück ist das Vorfach, orange die Fliege */
+  const lineArt = (Q, sw, r) => { const d = smooth(Q); return path(d, C.dark, sw + 2, ` stroke-opacity="0.45"`) + path(d, C.line, sw) + path(`M${f1(Q[4][0])} ${f1(Q[4][1])}` + segs(Q)[4], C.lead, sw * 0.9) + `<circle cx="${f1(Q[5][0])}" cy="${f1(Q[5][1])}" r="${r}" fill="${C.fly}" stroke="${C.dark}" stroke-opacity="0.5"/>`; };
   /* Rute von der Hand h über den Kontrollpunkt c zur Spitze e, gebogen während eines Schlags */
-  const rod = (h, c, e, sw) => path(`M${f1(h[0])} ${f1(h[1])}Q${f1(c[0])} ${f1(c[1])} ${f1(e[0])} ${f1(e[1])}`, C.ink, sw);
-  const rodLine = (Q, h, c, m, sw) => path(smooth(Q), C.col, sw[0] * m) + `<circle cx="${f1(Q[5][0])}" cy="${f1(Q[5][1])}" r="${sw[1] * m}" fill="${C.col}"/>` + rod(h, c, Q[0], sw[2] * m);
+  const rod = (h, c, e, sw) => path(`M${f1(h[0])} ${f1(h[1])}Q${f1(c[0])} ${f1(c[1])} ${f1(e[0])} ${f1(e[1])}`, C.rod, sw);
+  const rodLine = (Q, h, c, m, sw) => lineArt(Q, sw[0] * m, sw[1] * m) + rod(h, c, Q[0], sw[2] * m);
 
   /* ---------- Abspielen ---------- */
   const live = [];
@@ -158,7 +163,9 @@ const CASTKIT = (function () {
     const dt = last ? Math.min(0.1, (now - last) / 1000) : 0; last = now; acc += dt;
     const run = live.filter(W => W.vis && W.on);
     run.forEach(W => W.adv(dt));
-    if (acc >= 1 / 30) { acc = 0; run.forEach(W => W.draw()); }
+    /* SVG-Bilder mit 30 Bildern je Sekunde, 3D (W.fast) so flüssig, wie das Gerät kann */
+    const due = acc >= 1 / 30; if (due) acc = 0;
+    run.forEach(W => { if (W.fast || due) W.draw(); });
     if (run.length) raf = requestAnimationFrame(loop); else last = 0;
   }
   const kick = () => { if (!raf) { last = 0; raf = requestAnimationFrame(loop); } };
@@ -167,6 +174,9 @@ const CASTKIT = (function () {
     if (W.vis) { if (!W.ready) { W.ready = true; W.init(); } kick(); }
   }), {rootMargin: "80px"});
 
+  const ico = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+  const ICO = {play: ico(`<path d="M8 5.2v13.6c0 .8.9 1.3 1.6.8l10-6.8c.6-.4.6-1.2 0-1.6l-10-6.8C8.9 3.9 8 4.4 8 5.2Z"/>`), pause: ico(`<rect x="6" y="4.500" width="4.200" height="15" rx="1.200"/><rect x="13.800" y="4.500" width="4.200" height="15" rx="1.200"/>`),
+    prev: ico(`<path d="M17 5.600v12.800c0 .8-.9 1.300-1.600.8L7.500 13v5.500h-2.500v-13h2.500V11l7.900-6.200c.7-.5 1.600 0 1.600.8Z"/>`), next: ico(`<path d="M7 5.600v12.800c0 .8.9 1.300 1.600.8L16.500 13v5.500H19v-13h-2.500V11L8.600 4.800C7.900 4.300 7 4.800 7 5.600Z"/>`)};
   const badge = () => `<span class="spy-badge">${esc(T("Fortgeschritten", "Advanced"))}</span>`;
   const btn = (label, act, extra = "") => `<button type="button" class="spy-btn" data-act="${act}"${extra}>${esc(label)}</button>`;
   const playBtn = () => btn(T("Pause", "Pause"), "play", ` data-pri="1"`);
@@ -178,7 +188,7 @@ const CASTKIT = (function () {
     el.innerHTML = `<div class="spy-w">${html}</div>`;
     const W = Object.assign({root: el.firstChild, vis: false, ready: false, on: !RM.matches, sp: 0.5, t: 0, w: 0, dur: 1, act() {}, adv(dt) { this.t += dt * this.sp; if (this.t > this.dur) this.t = 0; this.w += dt * this.sp; }}, o);
     W.sync = function () {
-      const p = W.root.querySelector('[data-act="play"]'); if (p) p.textContent = W.on ? T("Pause", "Pause") : T("Abspielen", "Play");
+      const p = W.root.querySelector('[data-act="play"]'); if (p) { const x = W.on ? T("Pause", "Pause") : T("Abspielen", "Play"); if ("ico" in p.dataset) { p.innerHTML = W.on ? ICO.pause : ICO.play; p.setAttribute("aria-label", x); p.title = x; } else p.textContent = x; }
       W.root.querySelectorAll('[data-act="sp"]').forEach(b => b.setAttribute("aria-pressed", +b.dataset.v === W.sp));
       if (W.ready) W.draw();
     };
@@ -228,19 +238,18 @@ const CASTKIT = (function () {
     /* Spickzettel: Spey nur Rutenwinkel bis zum D-Loop, danach Vorschwung; sonst der ganze Wurf bis f */
     function cheatCast(id) {
       const c = D.casts[id];
-      if (c.k) { const b = cast(id); return {name: c.name, bank: c.bank, s: b.s, sb: false, cv: c.cv || "hinten", sweep: c.sweep || 0, pre: c.f, end: c.f, dur: c.f + 1.2, k: b.k}; }
+      if (c.k) { const b = cast(id); return {name: c.name, bank: c.bank, s: b.s, cv: c.cv || "hinten", sweep: c.sweep || 0, pre: c.f, end: c.f, dur: c.f + 1.2, k: b.k}; }
       const ks = c.ks.map(k => k.slice(0, 3)).concat([[c.d, 165, 62], [c.d + 0.4, 3, 60], [c.d + 1.4, 3, 60]]);
       return {name: c.name, bank: c.bank, s: c.s, sb: !!c.sb, cv: "hinten", sweep: c.sweep, pre: c.d, end: c.d + 0.4, dur: c.d + 1.4, k: prep(ks, G, [[c.d, c.d + 0.4]])};
     }
 
-    /* Blickwinkel: oben (Draufsicht), seite (Ziel rechts), hinten (Perspektive hinter dir), stromab (Perspektive flussab) */
-    function proj(v, cx, mir, sy = G.side.gy, hy = G.back.hy) {
+    /* Blickwinkel: oben (Draufsicht), seite (Ziel rechts), hinten (Perspektive hinter dir) */
+    function proj(v, cx, sy = G.side.gy, hy = G.back.hy) {
       const S = G.side, B = G.back, TP = G.top;
       return p => {
         const x = p[0], y = p[1], z = p[2];
         if (v === "oben") return [180 + (x - cx) * TP.k, TP.y - y * TP.k];
         if (v === "seite") return [S.x + y * S.k, sy - z * S.k];
-        if (v === "stromab") { const k = 336 / ((mir ? -x : x) + 12); return [180 + (mir ? 1 : -1) * (y - 2.3) * k, hy + (5 - z) * k]; }
         const k = B.f / (y + B.d);
         return [B.cx + (x - cx) * k, hy + ((B.ch || 5) - z) * k];
       };
@@ -249,63 +258,60 @@ const CASTKIT = (function () {
     /* Standardbild für Player und Wurf-Animationen. o.small = Phasenbild, o.from = Start der Spur */
     function scene(c, t, view, w, o = {}) {
       const S = G.side, B = G.back, TP = G.top;
-      const small = !!o.small, m = small ? 2.2 : 1, ob = view === "oben", se = view === "seite", sb = view === "stromab", hi = view === "hinten";
-      const cx = c.cx, mi = !!c.mir, P = proj(view, cx, mi), r = rodAt(c.k, t), q = [r.tip].concat(lineAt(c.k, t, c.deep)), Q = q.map(P);
-      const W = ob || sb ? 360 : S.w, H = ob ? 340 : sb ? 226 : S.h;
-      const h = P(r.hand), fly = Q[5], zi = P([c.target[0], c.target[1], 0]), x0 = sb ? (mi ? 116 : 244) : P(Z0)[0];
-      const back = sb ? (mi ? r.tip[0] > 0 : r.tip[0] < 0) : r.tip[1] < 0, a0 = o.from ?? c.tr ?? 0, b0 = Math.max(a0, Math.min(t, c.f));
+      const small = !!o.small, m = small ? 2.2 : 1, ob = view === "oben", se = view === "seite", hi = !ob && !se;
+      const cx = c.cx, P = proj(view, cx), r = rodAt(c.k, t), q = [r.tip].concat(lineAt(c.k, t, c.deep)), Q = q.map(P);
+      const W = ob ? 360 : S.w, H = ob ? 340 : S.h;
+      const h = P(r.hand), fly = Q[5], zi = P([c.target[0], c.target[1], 0]), x0 = P(Z0)[0];
+      const back = r.tip[1] < 0, a0 = o.from ?? c.tr ?? 0, b0 = Math.max(a0, Math.min(t, c.f));
       const an = t >= c.a && t <= c.f, dl = t > c.d - 0.15 && t < c.d + 0.3, d2 = Q[2], rute = rodLine(Q, h, P(r.c), m, [2.5, 4, 3]);
-      let s = ob ? `<rect width="360" height="${TP.bank}" fill="${C.tint}"/><rect width="360" height="${TP.bank}" fill="${C.col}" fill-opacity="0.08"/><rect y="${TP.bank}" width="360" height="${340 - TP.bank}" fill="${C.grid}"/>`
-        : se ? `<rect y="${S.gy}" width="${S.bank}" height="${H - S.gy}" fill="${C.grid}"/><rect x="${S.bank}" y="${S.gy}" width="${W - S.bank}" height="${H - S.gy}" fill="${C.col}" fill-opacity="0.14"/>`
-        : sb ? `<g${mi ? ` transform="matrix(-1 0 0 1 360 0)"` : ""}><path d="M0 107H203L247 226H0Z" fill="${C.tint}"/><path d="M0 107H203L247 226H0Z" fill="${C.col}" fill-opacity="0.08"/><path d="M203 107H360V226H247Z" fill="${C.grid}"/></g>`
-        : `<rect y="${B.bg[0]}" width="${W}" height="${B.bg[1] - B.bg[0]}" fill="${C.grid}"/><rect y="${B.bg[1]}" width="${W}" height="${B.bg[2] - B.bg[1]}" fill="${C.tint}"/><rect y="${B.bg[1]}" width="${W}" height="${B.bg[2] - B.bg[1]}" fill="${C.col}" fill-opacity="0.08"/><rect y="${B.bg[2]}" width="${W}" height="${H - B.bg[2]}" fill="${C.grid}"/>`;
-      s += frame(W, H);
+      let s = ob ? `<rect width="360" height="${TP.bank}" fill="${C.water}"/><rect y="${TP.bank}" width="360" height="${340 - TP.bank}" fill="${C.grass}"/><rect y="${TP.bank}" width="360" height="${f1(TP.k * 0.9)}" fill="${C.stone}"/>`
+        : se ? land(W, S.gy) + `<rect y="${S.gy}" width="${S.bank}" height="${H - S.gy}" fill="${C.grass}"/><rect x="${f1(S.bank - S.k)}" y="${S.gy}" width="${f1(S.k)}" height="${H - S.gy}" fill="${C.stone}"/><rect x="${S.bank}" y="${S.gy}" width="${W - S.bank}" height="${H - S.gy}" fill="${C.water}"/>`
+        : land(W, B.bg[0]) + `<rect y="${B.bg[0]}" width="${W}" height="${B.bg[1] - B.bg[0]}" fill="${C.stone}"/><rect y="${B.bg[1]}" width="${W}" height="${B.bg[2] - B.bg[1]}" fill="${C.water}"/><rect y="${B.bg[2]}" width="${W}" height="${H - B.bg[2]}" fill="${C.grass}"/><rect y="${B.bg[2]}" width="${W}" height="${f1((H - B.bg[2]) * 0.4)}" fill="${C.stone}"/>`;
       if (!small) s += se ? wave(S.bank, S.gy + 1, 26, (W - S.bank + 10) / 26, 1.4, 0.8, w, 1.25) : ripples(P, cx, c.s, w, hi, 1.25, [46, 28]);
       /* Hindernisse: Baum hinter dir (tree = [y, Kronenbreite, Höhe]), Ast über dem Wasser (branch = [y von, y bis, Höhe]) */
       if (c.tree && (se || ob)) {
-        const [ty, tw, th] = c.tree, p = P([0, ty, 0]), k = se ? S.k : TP.k, r = tw * k / 2, trunk = C.quiet;
+        const [ty, tw, th] = c.tree, p = P([0, ty, 0]), k = se ? S.k : TP.k, r = tw * k / 2, trunk = C.bark;
         if (se) {
           const cy = p[1] - (th - tw / 2) * k;
-          s += `<path d="M${f1(p[0] - 0.22 * k)} ${f1(p[1])}L${f1(p[0] - 0.12 * k)} ${f1(cy)}H${f1(p[0] + 0.12 * k)}L${f1(p[0] + 0.22 * k)} ${f1(p[1])}Z" fill="${trunk}" fill-opacity="0.7"/>` +
-            `<g fill="${C.good}" opacity="0.35">${[[0, -0.3, 0.75], [-0.42, 0.12, 0.68], [0.42, 0.12, 0.68], [0, 0.3, 0.7]].map(([dx, dy, f]) => `<circle cx="${f1(p[0] + dx * r)}" cy="${f1(cy + dy * r)}" r="${f1(f * r)}"/>`).join("")}</g>`;
-        } else s += `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(r)}" fill="${C.good}" opacity="0.35"/><circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(0.22 * k)}" fill="${trunk}" fill-opacity="0.7"/>`;
+          s += `<path d="M${f1(p[0] - 0.22 * k)} ${f1(p[1])}L${f1(p[0] - 0.12 * k)} ${f1(cy)}H${f1(p[0] + 0.12 * k)}L${f1(p[0] + 0.22 * k)} ${f1(p[1])}Z" fill="${trunk}"/>` +
+            `<g fill="${C.leaf}">${[[0, -0.3, 0.75], [-0.42, 0.12, 0.68], [0.42, 0.12, 0.68], [0, 0.3, 0.7]].map(([dx, dy, f]) => `<circle cx="${f1(p[0] + dx * r)}" cy="${f1(cy + dy * r)}" r="${f1(f * r)}"/>`).join("")}</g>`;
+        } else s += `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(r)}" fill="${C.leaf}"/><circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(0.22 * k)}" fill="${trunk}"/>`;
       }
       /* Stein im Wasser (rock = [x, y, Radius]), in allen Ansichten */
-      if (c.rock && !sb) {
+      if (c.rock) {
         const [rx0, ry0, rr] = c.rock, p = P([rx0, ry0, 0]), rx = se ? rr * S.k : Math.abs(P([rx0 + rr, ry0, 0])[0] - p[0]), ry = ob ? rx : Math.abs(p[1] - P([rx0, ry0, 0.3])[1]);
-        s += ob ? `<ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="${f1(rx)}" ry="${f1(ry * 0.8)}" fill="${C.quiet}" fill-opacity="0.55"/>`
-          : `<path d="M${f1(p[0] - rx)} ${f1(p[1])}A${f1(rx)} ${f1(ry)} 0 0 1 ${f1(p[0] + rx)} ${f1(p[1])}Z" fill="${C.quiet}" fill-opacity="0.55"/>`;
+        s += ob ? `<ellipse cx="${f1(p[0])}" cy="${f1(p[1])}" rx="${f1(rx)}" ry="${f1(ry * 0.8)}" fill="${C.rock}"/>`
+          : `<path d="M${f1(p[0] - rx)} ${f1(p[1])}A${f1(rx)} ${f1(ry)} 0 0 1 ${f1(p[0] + rx)} ${f1(p[1])}Z" fill="${C.rock}"/>`;
       }
       if (c.branch && se) {
         const [y0, y1, z] = c.branch, a = P([0, y1 + 1.5, z + 2.6]), b = P([0, y0, z]);
-        s += path(`M${f1(a[0])} ${f1(a[1])}Q${f1(a[0] - 12)} ${f1(b[1])} ${f1(b[0])} ${f1(b[1])}`, C.quiet, 5 * m, ` stroke-opacity="0.6"`);
+        s += path(`M${f1(a[0])} ${f1(a[1])}Q${f1(a[0] - 12)} ${f1(b[1])} ${f1(b[0])} ${f1(b[1])}`, C.bark, 5 * m) + `<g fill="${C.leaf}">${Array.from({length: 13}, (_, i) => `<ellipse cx="${f1(b[0] + (a[0] - b[0]) * i / 13 * 0.7 + 5 * Math.sin(i * 5))}" cy="${f1(b[1] - i * i * 0.35 + 5 * Math.cos(i * 7))}" rx="${5.5 * m}" ry="${3.2 * m}" transform="rotate(${i * 47 % 180} ${f1(b[0] + (a[0] - b[0]) * i / 13 * 0.7)} ${f1(b[1] - i * i * 0.35)})"/>`).join("")}</g>`;
       }
-      s += `<ellipse cx="${f1(zi[0])}" cy="${f1(zi[1])}" rx="10" ry="${ob ? 10 : 4}" fill="none" stroke="${C.ink}" stroke-width="${1.5 * m}"/>`;
-      s += path(trail(c.k, a0, b0, P), C.tipc, 2 * m, ` stroke-opacity="${t > c.e ? 0.15 : 0.8}"${small ? "" : ` stroke-dasharray="5 4"`}`);
-      if (hi) s += path(smooth(q.map(p => P([p[0], p[1], 0]))), C.quiet, 2, ` stroke-opacity="0.2"`);
-      if (an) s += path(poly(Q.slice(4)), C.good, 11, ` stroke-opacity="0.4"`);
+      s += `<ellipse cx="${f1(zi[0])}" cy="${f1(zi[1])}" rx="10" ry="${ob ? 10 : 4}" fill="none" stroke="${C.fly}" stroke-width="${2 * m}"/>`;
+      s += path(trail(c.k, a0, b0, P), C.tipc, 2 * m, ` stroke-opacity="${t > c.e ? 0.2 : 0.95}"`);
+      if (hi) s += path(smooth(q.map(p => P([p[0], p[1], 0]))), C.dark, 2, ` stroke-opacity="0.3"`);
+      if (an) s += path(poly(Q.slice(4)), C.good, 11, ` stroke-opacity="0.65"`);
       /* Schnurhand beim Doppelzug: hl = [[Zeit, 0 an der Rutenhand bis 1 an der Hüfte], …] */
       let lh = null;
       if (c.hl) {
         lh = P(lerp([r.hand[0] - 0.3, r.hand[1] + 0.1, r.hand[2] - 0.25], [0.05, 0.7, 0.55], num(c.hl, t, 1)));
-        s += seg(P(lerp(r.hand, r.tip, 0.22)), lh, 1.5 * m, C.col);
+        s += seg(P(lerp(r.hand, r.tip, 0.22)), lh, 1.5 * m, C.line);
       }
       if (!back) s += rute;
       let pa = [0, 0], pb = [0, 0], sc = 1;
       if (se) { pa = [120, 182]; pb = [S.x, S.gy]; sc = S.k / 27; }
       else if (ob) { pa = [x0, 252]; pb = [x0, TP.y + 2]; sc = TP.k / 28; }
       else if (hi) { pa = [x0, 182]; pb = [x0, B.hy + (B.ch || 5) * 28]; }
-      s += put(person(sb ? "hinten" : view, x0, unput(h, pa, pb, sc), m, unput(lh, pa, pb, sc)), pa, pb, sc);
+      s += put(person(view, x0, unput(h, pa, pb, sc), m, unput(lh, pa, pb, sc)), pa, pb, sc);
       if (back) s += rute;
       if (!small) {
         const fs = 12.5;
-        s += ob ? word(x0 - 24 * sc, TP.y + 26 * sc, N.du, "middle", fs, 1) : word(se ? S.x : x0, se ? S.gy + 20 : sb ? 200 : B.hy + (B.ch || 5) * 28 + 18, N.du, "middle", fs, 1);
+        s += ob ? word(x0 - 24 * sc, TP.y + 26 * sc, N.du, "middle", fs, 1) : word(se ? S.x : x0, se ? S.gy + 20 : B.hy + (B.ch || 5) * 28 + 18, N.du, "middle", fs, 1);
         s += ob ? word(zi[0] + 15, zi[1] + 4, N.ziel, "start", fs) : word(zi[0], se ? S.gy + 20 : zi[1] - 9, N.ziel, "middle", fs);
-        if (c.s && ob) s += `<rect x="${c.s < 0 ? 280 : 8}" y="20" width="72" height="36" rx="5" fill="${C.surf}" fill-opacity="0.8"/>` + word(c.s < 0 ? 344 : 16, 49, N.str, c.s < 0 ? "end" : "start", fs);
-        if (sb) s += mi ? path("M336 216V186l-5 6M336 186l5 6", C.quiet, 1.5) + word(324, 206, N.str, "end", fs) : path("M24 216V186l-5 6M24 186l5 6", C.quiet, 1.5) + word(36, 206, N.str, "start", fs);
-        else if (c.s && !se) s += path(c.s < 0 ? `M${W - 16} 0H${W - 56}l6 -4M${W - 56} 0l6 4` : "M16 0H56l-6 -4M56 0l-6 4", C.quiet, 1.5, ` transform="translate(0 ${ob ? 30 : B.bg[2] - 13})"`);
+        if (c.s && ob) s += word(c.s < 0 ? 344 : 16, 49, N.str, c.s < 0 ? "end" : "start", fs);
+        if (c.s && !se) s += path(c.s < 0 ? `M${W - 16} 0H${W - 56}l6 -4M${W - 56} 0l6 4` : "M16 0H56l-6 -4M56 0l-6 4", "#fff", 2.5, ` transform="translate(0 ${ob ? 30 : B.bg[2] - 13})"`);
         /* Anker-Beschriftung auf der Seite der Fliege, die vom Körper weg zeigt */
-        const sl = sb ? !mi : fly[0] < x0;
+        const sl = fly[0] < x0;
         if (an) s += word(fly[0] + (se ? 0 : sl ? -10 : 10), se ? S.gy + 20 : fly[1] - 4, N.anker, se ? "middle" : sl ? "end" : "start", fs);
         if (dl) s += word(d2[0] + (se ? -8 : 10), d2[1] + 4, N.dl, se ? "end" : "start", fs);
         /* Beschriftungen aus den Daten: lab = [{t: [von, bis], i: Punkt (0 = Rutenspitze, 5 = Fliege), txt, v: nur in dieser Ansicht, dx, dy, a}] */
@@ -321,14 +327,13 @@ const CASTKIT = (function () {
     function basicsSide(K, t, w) {
       const P = p => [250 + p[1] * 46, 250 - p[2] * 46], r = rodAt(K, t), Q = [r.tip].concat(lineAt(K, t)).map(P), h = P(r.hand), tp = Q[0], fly = Q[5];
       const an = t >= 0.55 && t <= 2, back = t > 0.45 && t < 1.7, d2 = Q[2], fs = 13;
-      let s = `<rect y="250" width="226" height="50" fill="${C.grid}"/><rect x="226" y="250" width="486" height="50" fill="${C.col}" fill-opacity="0.14"/>` + wave(226, 251, 50, 9.92, 1.8, 0.7, w, 1.5) + frame(712, 300, 8);
-      s += `<ellipse cx="627" cy="250" rx="13" ry="5" fill="none" stroke="${C.ink}" stroke-width="1.5"/>`;
-      s += `<rect x="250" y="247" width="${f1(1.5 * 2.7 * 46)}" height="6" rx="3" fill="${C.good}" fill-opacity="0.35"/>`;
-      s += path(trail(K, 0.6, Math.max(0.6, Math.min(t, 2)), P, 40), C.tipc, 2.5, ` stroke-dasharray="7 4"`);
-      if (an) s += path(poly(Q.slice(4)), C.good, 13, ` stroke-opacity="0.4"`);
-      s += path(smooth(Q), C.col, 3) + `<circle cx="${f1(fly[0])}" cy="${f1(fly[1])}" r="5" fill="${C.col}"/>`;
-      s += path("M247 212L242 250M253 212L258 250", C.ink, 7) + `<rect x="240" y="180" width="20" height="36" rx="8" fill="${C.quiet}"/>` + rod(h, P(r.c), tp, 4) + seg([251, 188], h, 6) +
-        `<circle cx="250" cy="170" r="10" fill="${C.ink}"/><path d="M250 160H268V166H250Z" fill="${C.ink}"/>`;
+      let s = land(712, 250) + `<rect y="250" width="196" height="50" fill="${C.grass}"/><rect x="196" y="250" width="30" height="50" fill="${C.stone}"/><rect x="226" y="250" width="486" height="50" fill="${C.water}"/>` + wave(226, 251, 50, 9.92, 1.8, 0.7, w, 1.5);
+      s += `<ellipse cx="627" cy="250" rx="13" ry="5" fill="none" stroke="${C.fly}" stroke-width="2.5"/>`;
+      s += `<rect x="250" y="247" width="${f1(1.5 * 2.7 * 46)}" height="6" rx="3" fill="${C.good}" fill-opacity="0.45"/>`;
+      s += path(trail(K, 0.6, Math.max(0.6, Math.min(t, 2)), P, 40), C.tipc, 3);
+      if (an) s += path(poly(Q.slice(4)), C.good, 13, ` stroke-opacity="0.65"`);
+      s += lineArt(Q, 3.2, 5.5);
+      s += rod(h, P(r.c), tp, 4) + put(person("seite", 0, unput(h, [120, 182], [250, 250], 1.72)), [120, 182], [250, 250], 1.72);
       s += word(250, 272, N.du, "middle", fs, 1) + word(627, 272, N.ziel, "middle", fs);
       if (an) s += word((Q[4][0] + fly[0]) / 2 + 14, 272, N.anker, "middle", fs, 1);
       if (back) s += word(d2[0] + 14, d2[1], N.dl, "start", fs, 1) + word(tp[0] - 8, tp[1] - 10, T("hinten: etwa 1 Uhr", "back: about 1 o'clock"), "end", fs);
@@ -339,18 +344,17 @@ const CASTKIT = (function () {
     function basicsTop(b, ok, t, w) {
       const K = b.k, P = p => [163 + p[0] * 28, 250 - p[1] * 28], r = rodAt(K, t), Q = [r.tip].concat(lineAt(K, t)).map(P), h = P(r.hand), tp = Q[0], fly = Q[5];
       const an = t >= 0.55 && t <= 2, fs = 13;
-      let s = `<rect width="360" height="236" fill="${C.tint}"/><rect width="360" height="236" fill="${C.col}" fill-opacity="0.08"/><rect y="236" width="360" height="94" fill="${C.grid}"/>`;
-      for (let i = 0; i < 26; i++) { const x = ((i * 0.7548) % 1) * 370 - 10, y = 8 + ((i * 0.618) % 1) * 218; s += path(`M${f1(x)} ${f1(y)}q10 ${f1(2.6 * Math.sin(w * 3 + i))} 20 0`, C.col, 1.25, ` stroke-opacity="0.38"`); }
-      s += frame(360, 330) + `<circle cx="171" cy="20" r="10" fill="none" stroke="${C.ink}" stroke-width="1.5"/>`;
+      let s = `<rect width="360" height="236" fill="${C.water}"/><rect y="236" width="360" height="94" fill="${C.grass}"/><rect y="236" width="360" height="30" fill="${C.stone}"/>`;
+      for (let i = 0; i < 26; i++) { const x = ((i * 0.7548) % 1) * 370 - 10, y = 8 + ((i * 0.618) % 1) * 218; s += path(`M${f1(x)} ${f1(y)}q10 ${f1(2.6 * Math.sin(w * 3 + i))} 20 0`, C.foam, 1.25, ` stroke-opacity="0.5"`); }
+      s += `<circle cx="171" cy="20" r="10" fill="none" stroke="${C.fly}" stroke-width="2.5"/>`;
       /* Anker-Box: auf der Wurfseite, 0,5 bis 1,5 Rutenlängen neben der Linie zum Ziel, von deiner Querlinie bis 1,5 Rutenlängen nach vorne */
       { const RL = 2.7, [x1, y1] = P([0.5 * RL, 1.5 * RL]), [x2] = P([1.5 * RL, 0]), y2 = 236;
-        s += `<rect x="${f1(x1)}" y="${f1(y1)}" width="${f1(x2 - x1)}" height="${f1(y2 - y1)}" rx="4" fill="${C.good}" fill-opacity="0.1" stroke="${C.good}" stroke-width="1.5" stroke-dasharray="6 4"/>` +
+        s += `<rect x="${f1(x1)}" y="${f1(y1)}" width="${f1(x2 - x1)}" height="${f1(y2 - y1)}" rx="4" fill="${C.good}" fill-opacity="0.16" stroke="${C.good}" stroke-width="1.5" stroke-dasharray="6 4"/>` +
           word((x1 + x2) / 2, y1 + 16, T("Anker-Box", "Anchor box"), "middle", 12); }
-      if (an) s += path(poly(Q.slice(b.ab)), ok ? C.good : C.bad, 11, ` stroke-opacity="0.35" stroke-linejoin="round"`);
-      s += path(an ? poly(Q.slice(2)) : smooth(Q), C.col, 2.5, ` stroke-linejoin="round"`);
-      if (an) s += path(smooth(Q.slice(0, 3)), C.col, 2.5);
-      s += `<circle cx="${f1(fly[0])}" cy="${f1(fly[1])}" r="4.5" fill="${C.col}"/>`;
-      s += `<ellipse cx="163" cy="252" rx="14" ry="6.5" fill="${C.quiet}"/>${seg([173, 251], h, 4.5)}<path d="M157 250C157 239 169 239 169 250Z" fill="${C.ink}"/><circle cx="163" cy="251" r="5.5" fill="${C.surf}" stroke="${C.ink}" stroke-width="2.5"/>` + rod(h, P(r.c), tp, 3.5);
+      if (an) s += path(poly(Q.slice(b.ab)), ok ? C.good : C.bad, 11, ` stroke-opacity="0.75" stroke-linejoin="round"`);
+      if (an) { const d = smooth(Q.slice(0, 3)) + poly(Q.slice(2)).replace("M", "L"); s += path(d, C.dark, 4.5, ` stroke-opacity="0.45" stroke-linejoin="round"`) + path(d, C.line, 2.6, ` stroke-linejoin="round"`) + path(poly(Q.slice(4)), C.lead, 2.4) + `<circle cx="${f1(fly[0])}" cy="${f1(fly[1])}" r="4.5" fill="${C.fly}"/>`; }
+      else s += lineArt(Q, 2.6, 4.5);
+      s += person("oben", 163, h) + rod(h, P(r.c), tp, 3.5);
       s += word(138, 278, N.du, "middle", fs, 1) + word(187, 25, N.ziel, "start", fs);
       if (an) s += word(fly[0] + 10, fly[1] + 5, N.anker, "start", fs);
       return svg(360, 330, T("Anker von oben", "Anchor from above"), s);
@@ -359,88 +363,100 @@ const CASTKIT = (function () {
     function cheatTile(c, t, w) {
       const sv = c.cv === "seite", A = [120, 182], B = [150, 216], sc = 40 / 27;
       const P = sv ? p => [150 + p[1] * 40, 216 - p[2] * 40] : p => { const k = 560 / ((c.sb ? p[0] : p[1]) + 12); return [c.sb ? 190 - p[1] * k : 180 + p[0] * k, 78 + (3 - p[2]) * k]; };
-      const r = rodAt(c.k, t), h = P(r.hand), tp = P(r.tip), back = c.sb ? false : r.tip[1] < 0, x0 = c.sb ? 190 : 180, st = P(rodAt(c.k, 0).tip), bis = Math.min(t, c.end);
+      const r = rodAt(c.k, t), h = P(r.hand), tp = P(r.tip), back = !c.sb && r.tip[1] < 0, st = P(rodAt(c.k, 0).tip), bis = Math.min(t, c.end);
       const spur = (a, b) => b <= a ? "M0 0" : trail(c.k, a, b, P, 80);
       const rute = rod(h, P(r.c), tp, 4) + `<circle cx="${f1(tp[0])}" cy="${f1(tp[1])}" r="5" fill="${C.tipc}"/>`;
-      let s = sv ? `<rect y="216" width="186" height="34" fill="${C.grid}"/><rect x="186" y="216" width="174" height="34" fill="${C.col}" fill-opacity="0.13"/>` + wave(186, 217, 18, 10, 1.4, 0.8, w, 1.5)
-        : c.sb ? `<path d="M0 158H176L214 250H0Z" fill="${C.col}" fill-opacity="0.13"/><path d="M176 158H360V250H214Z" fill="${C.grid}"/>`
-        : `<path d="M0 158H360V212H0Z" fill="${C.col}" fill-opacity="0.13"/><path d="M0 212H360V250H0Z" fill="${C.grid}"/>`;
+      let s = sv ? land(360, 216) + `<rect y="216" width="160" height="34" fill="${C.grass}"/><rect x="160" y="216" width="26" height="34" fill="${C.stone}"/><rect x="186" y="216" width="174" height="34" fill="${C.water}"/>` + wave(186, 217, 18, 10, 1.4, 0.8, w, 1.5)
+        /* sb = Blick stromab: links der Fluss, rechts das eigene Ufer */
+        : c.sb ? land(360, 158) + `<rect y="158" width="360" height="92" fill="${C.grass}"/><path d="M0 158H176L214 250H0Z" fill="${C.water}"/><path d="M176 158H188L238 250H214Z" fill="${C.stone}"/>`
+        : land(360, 152) + `<rect y="152" width="360" height="6" fill="${C.stone}"/><rect y="158" width="360" height="54" fill="${C.water}"/><rect y="212" width="360" height="38" fill="${C.grass}"/><rect y="212" width="360" height="12" fill="${C.stone}"/>`;
       if (!sv) for (let i = 0; i < 9; i++) {
         const y = 164 + i * 5.2, x = (((i * 131 + c.s * w * 46) % 400) + 400) % 400 - 30;
-        s += c.sb ? path(`M${f1(20 + i * 16)} ${f1(240 - ((i * 37 + w * 24) % 76))}l3 -9`, C.col, 1.5, ` stroke-opacity="0.4"`)
-          : path(`M${f1(x)} ${f1(y)}q13 ${f1(2.5 * Math.sin(w * 3 + i))} 26 0`, C.col, 1.5, ` stroke-opacity="0.4"`);
+        s += c.sb ? path(`M${f1(20 + i * 16)} ${f1(240 - ((i * 37 + w * 24) % 76))}l3 -9`, C.foam, 1.5, ` stroke-opacity="0.55"`)
+          : path(`M${f1(x)} ${f1(y)}q13 ${f1(2.5 * Math.sin(w * 3 + i))} 26 0`, C.foam, 1.5, ` stroke-opacity="0.55"`);
       }
-      s += frame(360, 250) + path(spur(0, c.pre), C.quiet, 2, ` stroke-opacity="0.25" stroke-dasharray="4 5"`) + `<circle cx="${f1(st[0])}" cy="${f1(st[1])}" r="5" fill="${C.ink}"/>`;
+      s += path(spur(0, c.pre), "#fff", 2, ` stroke-opacity="0.75" stroke-dasharray="4 5"`) + `<circle cx="${f1(st[0])}" cy="${f1(st[1])}" r="5" fill="${C.ink}"/>`;
       if (!back) s += rute;
-      s += sv ? put(person("seite", 0, unput(h, A, B, sc)), A, B, sc)
-        : path(`M${x0 - 5} 178L${x0 - 7} 216M${x0 + 5} 178L${x0 + 7} 216`, C.ink, 8) + `<rect x="${x0 - 14}" y="146" width="28" height="38" rx="8" fill="${C.quiet}"/>` +
-          path(`M${x0 - 12} 151L${x0 - 20} 174M${x0 + 12} 151L${f1(h[0])} ${f1(h[1])}`, C.ink, 6.5) + `<circle cx="${x0}" cy="133" r="11" fill="${C.ink}"/>`;
-      s += path(spur(0, Math.min(bis, c.sweep)), C.col, 3.5, ` stroke-dasharray="2 7"`) + path(spur(c.sweep, bis), C.tipc, 4);
+      const F = sv ? [A, B, sc] : [[180, 182], [c.sb ? 190 : 180, 216], 1.65];
+      s += put(person(sv ? "seite" : "hinten", 180, unput(h, ...F)), ...F);
+      const vor = spur(0, Math.min(bis, c.sweep));
+      s += path(vor, C.dark, 6.5, ` stroke-opacity="0.6" stroke-dasharray="2 7"`) + path(vor, C.line, 3.5, ` stroke-dasharray="2 7"`) + path(spur(c.sweep, bis), C.tipc, 4);
       if (back) s += rute;
       return svg(360, 250, T("Bahn der Rutenspitze", "Path of the rod tip") + " · " + c.name, s);
     }
 
-    /* Player und Wurf-Animationen: Wurf wählen, Ansicht, Phasen, Regler */
-    function castWidget(el, ids, player) {
-      const list = ids.map(id => cast(id)), many = list.length > 1, pv = G.pviews;
-      /* adv = fortgeschrittener Wurf: eigene Reihe mit Badge */
-      const cb = adv => list.map((c, j) => !!c.src.adv === adv ? btn(c.name, "cast", ` data-i="${j}" aria-pressed="false"`) : "").join("");
-      /* Ab fünf Würfen immer ein Dropdown, bei wenigen nur am Handy (CSS blendet um); fortgeschrittene Würfe in eigener Gruppe */
+    /* Player: Wurf wählen, große Szene in 3D (cast3d.js, ohne WebGL das flache Bild), kleines Zweitbild, Zeitleiste mit Schritten.
+       Meldet jeden Wechsel als „spy-cast“ (detail.id), die Seite zeigt dazu die passende Anleitung */
+    function castWidget(el, ids) {
+      const list = ids.map(id => cast(id)), views = G.pviews.concat("oben"), first = c => views.includes(c.vs[0]) ? c.vs[0] : views[0];
       const hasAdv = list.some(c => c.src.adv), opts = adv => list.map((c, j) => !!c.src.adv === adv ? `<option value="${j}" data-id="${ids[j]}">${esc(c.name)}</option>` : "").join("");
-      const big = list.length > 4, pick = `<label class="spy-pick${big ? " on" : ""}"><span class="spy-pick-l">${esc(T("Wurf", "Cast"))}</span><select data-pick>${hasAdv
-        ? `<optgroup label="${esc(T("Grundwürfe", "Basic casts"))}">${opts(false)}</optgroup><optgroup label="${esc(T("Fortgeschritten", "Advanced"))}">${opts(true)}</optgroup>` : opts(false)}</select>${hasAdv ? badge() : ""}</label>`;
-      const html = (many ? pick + (big ? "" : `<div class="spy-row spy-casts">${cb(false)}</div>`) + (hasAdv && !big ? `<div class="spy-row spy-casts spy-adv">${badge()}${cb(true)}</div>` : "") : "") +
-        `<div class="spy-row spy-banks" hidden></div><div class="spy-step"><b></b> <span></span></div>
-        <div class="spy-cols"><div class="spy-col"><div class="spy-row spy-views"></div><div class="spy-scene" data-s="a"></div></div>
-        <div class="spy-col"><div class="spy-lbl">${esc(VIEW.oben)}</div><div class="spy-scene" data-s="b"></div></div></div>` +
-        (player ? "" : `<div class="spy-thumbs"></div>`) +
-        (player ? `<input type="range" class="spy-range" min="0" step="0.01" aria-label="${T("Zeitleiste", "Timeline")}">` : "") +
-        `<div class="spy-row">${player ? playBtn() + btn(T("Schritt zurück", "Step back"), "prev") + btn(T("Schritt vor", "Step forward"), "next") + speedBtns() : speeds()}</div>` +
-        (player ? "" : `<input type="range" class="spy-range" min="0" step="0.01" aria-label="${T("Zeitleiste", "Timeline")}">`);
-      const views = c => player ? pv : c.vs, first = c => player ? (pv.includes(c.vs[0]) ? c.vs[0] : pv[0]) : c.vs[0];
-      const n0 = player ? Math.max(0, ids.indexOf(G.pdefault)) : 0;
-      const W = base(el, html, {n: n0, view: first(list[n0])});
-      const R = W.root, $r = s => R.querySelector(s), rng = $r(".spy-range"), thumbs = $r(".spy-thumbs");
+      const ib = (act, i, t, x = "") => `<button type="button" class="cs-ib" data-act="${act}" title="${esc(t)}" aria-label="${esc(t)}"${x}>${i}</button>`;
+      const html = `<div class="cs-nav"><button type="button" data-act="step" data-d="-1" aria-label="${T("Vorheriger Wurf", "Previous cast")}">‹</button><select data-pick aria-label="${T("Wurf wählen", "Choose a cast")}">${hasAdv
+        ? `<optgroup label="${esc(T("Grundwürfe", "Basic casts"))}">${opts(false)}</optgroup><optgroup label="${esc(T("Fortgeschritten", "Advanced"))}">${opts(true)}</optgroup>` : opts(false)}</select><button type="button" data-act="step" data-d="1" aria-label="${T("Nächster Wurf", "Next cast")}">›</button></div>
+        <div class="cs-stage load"><div class="cs-box" role="img"></div>
+          <div class="cs-views" role="group" aria-label="${T("Ansicht", "View")}"></div>
+          <button type="button" class="cs-re" data-act="home" hidden>${T("Zurücksetzen", "Reset")}</button>
+          <button type="button" class="cs-in" data-act="swap"><span></span></button></div>
+        <div class="cs-bar">${ib("play", ICO.play, T("Abspielen", "Play"), ` data-ico`)}
+          <div class="cs-time"><div class="cs-ticks" aria-hidden="true"></div><input type="range" class="spy-range" min="0" step="0.01" aria-label="${T("Zeitleiste", "Timeline")}"></div>
+          <select class="cs-sp" aria-label="${T("Tempo", "Speed")}"><option value="0.25">${T("0,25", "0.25")}×</option><option value="0.5" selected>${T("0,5", "0.5")}×</option><option value="1">1×</option></select></div>
+        <div class="cs-step">${ib("prev", ICO.prev, T("Schritt zurück", "Step back"))}<p><b></b> <span></span></p>${ib("next", ICO.next, T("Schritt vor", "Step forward"))}</div>
+        <div class="cs-banks" hidden></div>`;
+      const n0 = Math.max(0, ids.indexOf(G.pdefault)), W = base(el, html, {n: n0, view: first(list[n0])});
+      W.root.classList.add("cs");
+      const R = W.root, $r = s => R.querySelector(s), rng = $r(".spy-range"), box = $r(".cs-box"), stage = $r(".cs-stage"), inset = $r(".cs-in"), sel = $r("[data-pick]");
+      let V3 = null, flat = false, si = -1;
       /* Ufer-Schalter (flip): W.mir = anderes Ufer als in den Daten */
       const src = () => D.casts[ids[W.n]], cur = () => cast(ids[W.n], 0, W.mir && !!src().flip), stepI = () => { const st = cur().st; let i = 0; st.forEach((s, j) => { if (s[0] <= W.t + 0.001) i = j; }); return i; };
+      const second = v => v === "oben" ? first(cur()) : "oben";
       function setup() {
-        const c = cur(); W.dur = c.dur; rng.max = c.dur;
-        if (player) el.dispatchEvent(new CustomEvent("spy-cast", {bubbles: true, detail: {id: ids[W.n]}}));
-        R.querySelectorAll('[data-act="cast"]').forEach(b => b.setAttribute("aria-pressed", +b.dataset.i === W.n));
-        const sel = $r("[data-pick]"), pb = $r(".spy-pick .spy-badge");
-        if (sel) sel.value = W.n;
-        if (pb) pb.hidden = !src().adv;
-        const bk = $r(".spy-banks"), fl = !!src().flip, side = fl && (W.mir ? -src().s : src().s);
-        bk.hidden = !fl;
-        bk.innerHTML = fl ? [-1, 1].map(b => btn(b < 0 ? T("Linkes Ufer", "Left bank") : T("Rechtes Ufer", "Right bank"), "bank", ` data-b="${b}" aria-pressed="${b === side}"`)).join("") +
-          `<span class="spy-hint">${esc(W.mir ? T("Rechte Hand, Rute über die linke Schulter", "Right hand, rod over your left shoulder") : T("Rechte Hand, Rute über die rechte Schulter", "Right hand, rod over your right shoulder"))}</span>` : "";
-        $r(".spy-views").innerHTML = views(c).map(v => btn(VIEW[v], "view", ` data-v="${v}" aria-pressed="${v === W.view}"`)).join("");
-        if (thumbs) {
-          const tv = c.tv || (c.vs[0] === "seite" ? "seite" : "oben"), end = G.lastThumb === "dur" || c.s;
-          thumbs.classList.toggle("wide", tv === "seite");
-          thumbs.innerHTML = c.st.map((s, j) => `<button type="button" class="spy-th" data-act="th" data-j="${j}" aria-label="${esc((j + 1) + ". " + s[1])}"><span>${j + 1}</span>${scene(c, j < c.st.length - 1 ? c.st[j + 1][0] : end ? c.dur : s[0] + 0.35, tv, 0, {small: true, from: s[0]})}</button>`).join("");
-        }
+        const c = cur(); W.dur = c.dur; rng.max = c.dur; si = -1; sel.value = W.n;
+        el.dispatchEvent(new CustomEvent("spy-cast", {bubbles: true, detail: {id: ids[W.n]}}));
+        box.setAttribute("aria-label", D.aria + ": " + c.name);
+        $r(".cs-ticks").innerHTML = c.st.map(s => `<i style="--p:${(s[0] / c.dur).toFixed(4)}"></i>`).join("");
+        const bk = $r(".cs-banks"), fl = !!src().flip, side = fl && (W.mir ? -src().s : src().s); bk.hidden = !fl;
+        bk.innerHTML = fl ? `<div class="cs-seg">${[-1, 1].map(b => `<button type="button" data-act="bank" data-b="${b}" aria-pressed="${b === side}">${b < 0 ? T("Linkes Ufer", "Left bank") : T("Rechtes Ufer", "Right bank")}</button>`).join("")}</div><span>${esc(W.mir ? T("Rechte Hand, Rute über die linke Schulter", "Right hand, rod over your left shoulder") : T("Rechte Hand, Rute über die rechte Schulter", "Right hand, rod over your right shoulder"))}</span>` : "";
+        if (V3) { V3.cast(c); V3.go(W.view, true); } drawViews();
       }
-      W.init = () => { setup(); W.draw(); };
+      function drawViews() {
+        $r(".cs-views").innerHTML = views.map(v => `<button type="button" data-act="view" data-v="${v}" aria-pressed="${v === W.view}">${esc(VIEW[v])}</button>`).join("");
+        const s = VIEW[second(W.view)]; $r(".cs-in span").textContent = s; inset.setAttribute("aria-label", s + ": " + T("groß zeigen", "show large"));
+      }
+      /* 3D erst laden, wenn der Player ins Bild kommt; klappt es nicht, bleibt das flache Bild */
+      function load3() {
+        const v = SRC.split("?v=")[1] || "1", need = (n, f) => window[n] ? Promise.resolve() : f();
+        const st = {src: f => photo("ufer_" + f + ".webp"), rod: (c, t) => rodAt(c.k, t), line: (c, t) => lineAt(c.k, t, c.deep), num, names: N, bank: G.water, second, inset: () => inset, bar: w => w < 560 ? 40 : 0, onturn: x => { $r(".cs-re").hidden = !x; }};
+        return loadThree(v).then(() => need("ROD3D", () => loadScript("rod3d.js?v=" + v))).then(() => need("CAST3D", () => loadScript("cast3d.js?v=" + v))).then(() => { if (!CAST3D.supported()) throw new Error("WebGL2 fehlt"); const x = CAST3D.view(box, st); x.cast(cur()); x.go(W.view, true); return x.ready().then(() => { V3 = x; W.fast = true; x.cast(cur()); x.go(W.view, true); }); });
+      }
+      const show = () => { stage.classList.remove("load"); W.draw(); if (W.on) kick(); };
+      W.init = () => { setup(); W.draw(); load3().then(show, () => { flat = true; stage.classList.add("flat"); show(); }); if (window.ResizeObserver) new ResizeObserver(() => { if (V3) { V3.size(); W.draw(); } }).observe(box); };
+      let more = 0;
       W.draw = () => {
         const c = cur(), i = stepI();
-        $r(".spy-step b").textContent = `${i + 1}/${c.st.length}`; $r(".spy-step span").textContent = c.st[i][1];
-        $r('[data-s="a"]').innerHTML = scene(c, W.t, W.view, W.w);
-        $r('[data-s="b"]').innerHTML = scene(c, W.t, "oben", W.w);
-        if (document.activeElement !== rng) rng.value = W.t;
-        if (thumbs) thumbs.querySelectorAll(".spy-th").forEach((b, j) => b.classList.toggle("on", j === i));
+        if (i !== si) { si = i; $r(".cs-step b").textContent = `${i + 1}/${c.st.length}`; $r(".cs-step p span").textContent = c.st[i][1]; $r(".cs-ticks").querySelectorAll("i").forEach((x, j) => x.classList.toggle("on", j <= i)); }
+        rng.value = W.t; rng.style.setProperty("--p", (W.t / c.dur).toFixed(4));
+        if (V3) { V3.draw(W.t, W.w); if (V3.moving() && !W.on) { cancelAnimationFrame(more); more = requestAnimationFrame(W.draw); } }
+        else if (flat) { box.innerHTML = scene(c, W.t, W.view, W.w); inset.firstChild.nextSibling?.remove(); inset.insertAdjacentHTML("beforeend", scene(c, W.t, second(W.view), W.w, {small: true})); }
       };
+      const setView = v => { W.view = v; drawViews(); if (V3) V3.go(v); };
       W.act = (a, b) => {
         const c = cur();
         if (a === "cast") { W.n = +b.dataset.i; W.t = 0; W.mir = false; W.view = first(cur()); if (!RM.matches) W.on = true; setup(); kick(); }
+        else if (a === "step") { const o = [...sel.options], j = o.findIndex(x => +x.value === W.n); W.act("cast", {dataset: {i: o[(j + +b.dataset.d + o.length) % o.length].value}}); }
         else if (a === "bank") { W.mir = +b.dataset.b !== src().s; setup(); }
-        else if (a === "view") { W.view = b.dataset.v; R.querySelectorAll('[data-act="view"]').forEach(x => x.setAttribute("aria-pressed", x === b)); }
+        else if (a === "view") setView(b.dataset.v);
+        else if (a === "swap") setView(second(W.view));
+        else if (a === "home") { if (V3) V3.go(W.view); }
         else if (a === "prev" || a === "next") { W.on = false; const j = Math.max(0, Math.min(c.st.length - 1, stepI() + (a === "next" ? 1 : -1))); W.t = c.st[j][0]; }
-        else if (a === "th") { W.t = c.st[+b.dataset.j][0]; if (!RM.matches) { W.on = true; kick(); } }
       };
       rng.addEventListener("input", () => { W.on = false; W.t = +rng.value; W.sync(); });
-      const sel = $r("[data-pick]");
-      if (sel) sel.addEventListener("change", () => { W.act("cast", {dataset: {i: sel.value}}); W.sync(); });
+      sel.addEventListener("change", () => { W.act("cast", {dataset: {i: sel.value}}); W.sync(); });
+      $r(".cs-sp").addEventListener("change", e => { W.sp = +e.target.value; });
+      /* Ziehen dreht die Szene; senkrechtes Wischen am Handy scrollt weiter die Seite (touch-action: pan-y) */
+      let last = null;
+      box.addEventListener("pointerdown", e => { if (!V3) return; last = [e.clientX, e.clientY]; try { box.setPointerCapture(e.pointerId); } catch (x) {} });
+      box.addEventListener("pointermove", e => { if (!last || !V3) return; V3.turn(-(e.clientX - last[0]) * 0.35, e.pointerType === "touch" ? 0 : (e.clientY - last[1]) * 0.25); last = [e.clientX, e.clientY]; if (!W.on) W.draw(); });
+      ["pointerup", "pointercancel", "lostpointercapture"].forEach(t => box.addEventListener(t, () => { last = null; }));
       return W;
     }
 
@@ -490,10 +506,25 @@ const CASTKIT = (function () {
       return W;
     }
 
-    const WIDGETS = {basics: D.basics.main ? loopsWidget : basicsWidget, cheat: cheatWidget, player: el => castWidget(el, D.player, true)};
-    Object.keys(D.widgets || {}).forEach(id => { WIDGETS[id] = el => castWidget(el, D.widgets[id]); });
+    const WIDGETS = {basics: D.basics.main ? loopsWidget : basicsWidget, cheat: cheatWidget, player: el => castWidget(el, D.player)};
     return {mount: (el, id) => WIDGETS[id] && WIDGETS[id](el)};
   }
+  /* Farben im Bild; am = mit Anker (Spey) */
+  const legend = am => `<div class="rv-leg cs-leg">${[["#ff8a2a", T("Weg der Rutenspitze", "Path of the rod tip")], ["#f3cf1f", T("Schnur", "Line")], ["#fff", T("Vorfach", "Leader")], ["#ff6b35", T("Fliege", "Fly")]].concat(am ? [["#3fd07a", T("Anker", "Anchor")]] : [])
+    .map(([c, t]) => `<span><i style="background:${c}"></i>${esc(t)}</span>`).join("")}</div>`;
+  /* Anleitung eines Wurfs als Karte: Titel, Video, Kurztext und Schritte zuerst, danach Zeilen mit Überschrift; „Rute und Schnur“ klappt auf */
+  function guide(sec) {
+    const kids = [...sec.children], h = sec.querySelector("h3"), vid = sec.querySelector(".spy-vid"), late = kids.filter(x => x.matches(".spy-fly"));
+    kids.filter(x => x.tagName === "P" && !x.matches(".spy-vid,.spy-fam")).forEach(x => {
+      const b = x.firstChild; if (!b || b.nodeName !== "B" || !/:$/.test(b.textContent)) return;
+      const t = b.textContent.slice(0, -1); b.textContent = t; x.classList.add("cs-row"); if (/Fehler|mistake/i.test(t)) x.classList.add("err");
+    });
+    if (vid) h.after(vid);
+    late.forEach((x, i) => {
+      if (!i) { x.classList.add("best"); sec.append(x); return; }
+      const d = document.createElement("details"), s = document.createElement("summary"), b = x.firstChild; d.className = "cs-more"; s.textContent = b.textContent; b.remove(); x.classList.remove("cs-row"); d.append(s, x); sec.append(d);
+    });
+  }
   /* Auch für andere bewegte Bilder (Knoten): Spieler, Zeitleisten-Interpolation, Knöpfe */
-  return {make, player: base, at: num, kick, btn, playBtn, speedBtns, RM};
+  return {make, legend, guide, player: base, at: num, kick, btn, playBtn, speedBtns, RM};
 })();
