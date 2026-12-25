@@ -11,7 +11,7 @@ const CASTKIT = (function () {
   /* Farben der flachen Bilder, passend zur 3D-Szene */
   const C = {ink: "#16211E", rod: "#1B2623", sky: "#CFE2EA", hill: "#A6C1B4", wood: "#7D9F87", water: "#2F6E6F", foam: "#A9D2CB", grass: "#93A95A", stone: "#B4AB97", rock: "#8D897E", line: "#FFE13A", lead: "#FFFFFF", fly: "#FF6B35", tipc: "#FF8A2A",
     good: "#46D07F", bad: "#FF6A55", wader: "#7E846F", shirt: "#3F6F7A", skin: "#C29A7C", cap: "#4B5140", quiet: "#4F6660", dark: "#0F2B2B", leaf: "#5E8A3E", bark: "#6B5642"};
-  const N = {du: T("Du", "You"), ziel: T("Ziel", "Target"), str: T("Strömung", "Current"), anker: T("Anker", "Anchor"), dl: T("D-Loop", "D-loop")};
+  const N = {du: T("Du", "You"), ziel: T("Ziel", "Target"), str: T("Strömung", "Current"), anker: T("Anker", "Anchor"), dl: T("D-Loop", "D-loop"), box: T("Anker-Box", "Anchor box")};
   const VIEW = {hinten: T("Von hinten", "From behind"), seite: T("Von der Seite", "From the side"), oben: T("Von oben", "From above")};
   const f1 = v => v.toFixed(1);
   const Z0 = [0, 0, 0];
@@ -168,14 +168,24 @@ const CASTKIT = (function () {
     run.forEach(W => W.adv(dt));
     /* SVG-Bilder mit 30 Bildern je Sekunde, 3D (W.fast) so flüssig, wie das Gerät kann */
     const due = acc >= 1 / 30; if (due) acc = 0;
-    run.forEach(W => { if (W.fast || due) W.draw(); });
+    run.forEach(W => { if (W.on && (W.fast || due)) W.draw(); });
     if (run.length) raf = requestAnimationFrame(loop); else last = 0;
   }
   const kick = () => { if (!raf) { last = 0; raf = requestAnimationFrame(loop); } };
-  const io = new IntersectionObserver(es => es.forEach(e => {
-    const W = e.target._sp; W.vis = e.isIntersecting;
+  /* Es gibt nur eine 3D-Bühne. Wer zeichnet, bekommt sie; das andere Bild bleibt als Standbild stehen (held).
+     Beim Scrollen läuft das Bild, von dem am meisten zu sehen ist; was jemand selbst gestartet hat (pri), behält den Vorrang, solange es zu sehen ist */
+  let stageW = null;
+  const hold = W => { if (W.on) { W.on = false; W.held = true; W.btns(); } };
+  const take = W => { const o = stageW; if (o === W) return; stageW = W; if (o && o.freeze) { o.freeze(); hold(o); } };
+  function settle() {
+    const c = live.filter(W => W.freeze && W.vis && (W.on || W.held)); if (!c.length) return;
+    const rank = W => W.pri ? 1e6 : W.area * (W === stageW ? 1.2 : 1), best = c.reduce((a, b) => rank(b) > rank(a) ? b : a);
+    c.forEach(W => { if (W !== best) hold(W); }); if (best.held) { best.held = false; best.on = true; best.btns(); kick(); }
+  }
+  const io = new IntersectionObserver(es => { es.forEach(e => {
+    const W = e.target._sp; W.vis = e.isIntersecting; W.area = e.intersectionRect.height; if (!W.vis) W.pri = false;
     if (W.vis) { if (!W.ready) { W.ready = true; W.init(); } kick(); }
-  }), {rootMargin: "80px"});
+  }); settle(); }, {rootMargin: "0px 0px 80px", threshold: [0, 0.2, 0.4, 0.6, 0.8, 1]});
 
   const ico = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
   const ICO = {play: ico(`<path d="M8 5.2v13.6c0 .8.9 1.3 1.6.8l10-6.8c.6-.4.6-1.2 0-1.6l-10-6.8C8.9 3.9 8 4.4 8 5.2Z"/>`), pause: ico(`<rect x="6" y="4.500" width="4.200" height="15" rx="1.200"/><rect x="13.800" y="4.500" width="4.200" height="15" rx="1.200"/>`),
@@ -185,20 +195,19 @@ const CASTKIT = (function () {
   const playBtn = () => btn(T("Pause", "Pause"), "play", ` data-pri="1"`);
   const speedBtns = () => [[0.25, T("Superzeitlupe", "Super slow-mo")], [0.5, T("Zeitlupe", "Slow-mo")], [1, T("Normal", "Normal")]]
     .map(([v, l]) => btn(l, "sp", ` data-v="${v}" aria-pressed="false"`)).join("");
-  const speeds = () => playBtn() + speedBtns();
   /* Grundgerüst: Zustand, Tempo, Pause/Abspielen, Sichtbarkeit */
   function base(el, html, o) {
     el.innerHTML = `<div class="spy-w">${html}</div>`;
     const W = Object.assign({root: el.firstChild, vis: false, ready: false, on: !RM.matches, sp: 0.5, t: 0, w: 0, dur: 1, act() {}, adv(dt) { this.t += dt * this.sp; if (this.t > this.dur) this.t = 0; this.w += dt * this.sp; }}, o);
-    W.sync = function () {
+    W.btns = function () {
       const p = W.root.querySelector('[data-act="play"]'); if (p) { const x = W.on ? T("Pause", "Pause") : T("Abspielen", "Play"); if ("ico" in p.dataset) { p.innerHTML = W.on ? ICO.pause : ICO.play; p.setAttribute("aria-label", x); p.title = x; } else p.textContent = x; }
       W.root.querySelectorAll('[data-act="sp"]').forEach(b => b.setAttribute("aria-pressed", +b.dataset.v === W.sp));
-      if (W.ready) W.draw();
     };
+    W.sync = () => { W.btns(); if (W.ready) W.draw(); };
     W.root.addEventListener("click", e => {
       const b = e.target.closest("button"); if (!b) return;
       const a = b.dataset.act;
-      if (a === "play") { W.on = !W.on; W.started = true; if (W.onplay) W.onplay(); if (W.on) kick(); }
+      W.held = false; live.forEach(x => { x.pri = x === W; }); if (a === "play") { W.on = !W.on; W.started = true; if (W.onplay) W.onplay(); if (W.on) kick(); }
       else if (a === "sp") W.sp = +b.dataset.v;
       else W.act(a, b);
       W.sync();
@@ -319,7 +328,7 @@ const CASTKIT = (function () {
         if (dl) s += word(d2[0] + (se ? -8 : 10), d2[1] + 4, N.dl, se ? "end" : "start", fs);
         /* Beschriftungen aus den Daten: lab = [{t: [von, bis], i: Punkt (0 = Rutenspitze, 5 = Fliege, auch dazwischen) oder at: hand | lh, o: Versatz, txt, v: nur in dieser Ansicht, dx, dy, a}] */
         (c.lab || []).forEach(L => {
-          if (t < L.t[0] || t > L.t[1] || (L.v && L.v !== view)) return;
+          if (t < L.t[0] || t > L.t[1] || ((L.v || L.only) && (L.v || L.only) !== view)) return;
           const i = L.i || 0, j = Math.floor(i), q = L.o, p = L.at === "hand" ? h : L.at === "lh" ? lh || h : L.at ? Q[0] : lerp(Q[j], Q[Math.min(5, j + 1)], i - j);
           s += word(p[0] + (L.dx ?? (q ? q[0] : 10)), p[1] + (L.dy ?? (q ? q[1] : -8)), L.txt, L.a || (q ? "middle" : "start"), fs, 1);
         });
@@ -327,42 +336,6 @@ const CASTKIT = (function () {
       return svg(W, H, small ? "" : D.aria + " · " + VIEW[view], s);
     }
 
-    /* Grundlagen Spey: von der Seite (D-Loop hinten, Anker vorne) */
-    function basicsSide(K, t, w) {
-      const P = p => [250 + p[1] * 46, 250 - p[2] * 46], r = rodAt(K, t), Q = [r.tip].concat(lineAt(K, t)).map(P), h = P(r.hand), tp = Q[0], fly = Q[5];
-      const an = t >= 0.55 && t <= 2, back = t > 0.45 && t < 1.7, d2 = Q[2], fs = 13;
-      let s = land(712, 250) + `<rect y="250" width="196" height="50" fill="${C.grass}"/><rect x="196" y="250" width="30" height="50" fill="${C.stone}"/><rect x="226" y="250" width="486" height="50" fill="${C.water}"/>` + wave(226, 251, 50, 9.92, 1.8, 0.7, w, 1.5);
-      s += `<ellipse cx="627" cy="250" rx="13" ry="5" fill="none" stroke="${C.fly}" stroke-width="2.5"/>`;
-      s += `<rect x="250" y="247" width="${f1(1.5 * 2.7 * 46)}" height="6" rx="3" fill="${C.good}" fill-opacity="0.45"/>`;
-      s += path(trail(K, 0.6, Math.max(0.6, Math.min(t, 2)), P, 40), C.tipc, 3);
-      if (an) s += path(poly(Q.slice(4)), C.good, 13, ` stroke-opacity="0.65"`);
-      s += lineArt(Q, 3.2, 5.5);
-      s += rod(h, P(r.c), tp, 4) + put(person("seite", 0, unput(h, [120, 182], [250, 250], 1.72)), [120, 182], [250, 250], 1.72);
-      s += word(250, 272, N.du, "middle", fs, 1) + word(627, 272, N.ziel, "middle", fs);
-      if (an) s += word((Q[4][0] + fly[0]) / 2 + 14, 272, N.anker, "middle", fs, 1);
-      if (back) s += word(d2[0] + 14, d2[1], N.dl, "start", fs, 1) + word(tp[0] - 8, tp[1] - 10, T("hinten: etwa 1 Uhr", "back: about 1 o'clock"), "end", fs);
-      if (t > 1.9 && t < 2.7) s += word(tp[0] + 12, tp[1] - 34, T("Stopp: 10 bis 11 Uhr", "stop: 10 to 11 o'clock"), "start", fs);
-      return svg(712, 300, T("Von der Seite: D-Loop hinten, Anker vorne", "From the side: D-loop behind, anchor in front"), s);
-    }
-    /* Grundlagen Spey: Anker von oben, richtig (grün) oder falsch (rot) */
-    function basicsTop(b, ok, t, w) {
-      const K = b.k, P = p => [163 + p[0] * 28, 250 - p[1] * 28], r = rodAt(K, t), Q = [r.tip].concat(lineAt(K, t)).map(P), h = P(r.hand), tp = Q[0], fly = Q[5];
-      const an = t >= 0.55 && t <= 2, fs = 13;
-      let s = `<rect width="360" height="236" fill="${C.water}"/><rect y="236" width="360" height="94" fill="${C.grass}"/><rect y="236" width="360" height="30" fill="${C.stone}"/>`;
-      for (let i = 0; i < 26; i++) { const x = ((i * 0.7548) % 1) * 370 - 10, y = 8 + ((i * 0.618) % 1) * 218; s += path(`M${f1(x)} ${f1(y)}q10 ${f1(2.6 * Math.sin(w * 3 + i))} 20 0`, C.foam, 1.25, ` stroke-opacity="0.5"`); }
-      s += `<circle cx="171" cy="20" r="10" fill="none" stroke="${C.fly}" stroke-width="2.5"/>`;
-      /* Anker-Box: auf der Wurfseite, 0,5 bis 1,5 Rutenlängen neben der Linie zum Ziel, von deiner Querlinie bis 1,5 Rutenlängen nach vorne */
-      { const RL = 2.7, [x1, y1] = P([0.5 * RL, 1.5 * RL]), [x2] = P([1.5 * RL, 0]), y2 = 236;
-        s += `<rect x="${f1(x1)}" y="${f1(y1)}" width="${f1(x2 - x1)}" height="${f1(y2 - y1)}" rx="4" fill="${C.good}" fill-opacity="0.16" stroke="${C.good}" stroke-width="1.5" stroke-dasharray="6 4"/>` +
-          word((x1 + x2) / 2, y1 + 16, T("Anker-Box", "Anchor box"), "middle", 12); }
-      if (an) s += path(poly(Q.slice(b.ab)), ok ? C.good : C.bad, 11, ` stroke-opacity="0.75" stroke-linejoin="round"`);
-      if (an) { const d = smooth(Q.slice(0, 3)) + poly(Q.slice(2)).replace("M", "L"); s += path(d, C.dark, 4.5, ` stroke-opacity="0.45" stroke-linejoin="round"`) + path(d, C.line, 2.6, ` stroke-linejoin="round"`) + path(poly(Q.slice(4)), C.lead, 2.4) + `<circle cx="${f1(fly[0])}" cy="${f1(fly[1])}" r="4.5" fill="${C.fly}"/>`; }
-      else s += lineArt(Q, 2.6, 4.5);
-      s += person("oben", 163, h) + rod(h, P(r.c), tp, 3.5);
-      s += word(138, 278, N.du, "middle", fs, 1) + word(187, 25, N.ziel, "start", fs);
-      if (an) s += word(fly[0] + 10, fly[1] + 5, N.anker, "start", fs);
-      return svg(360, 330, T("Anker von oben", "Anchor from above"), s);
-    }
     /* Spickzettel: Bahn der Rutenspitze, von hinten (cv = "hinten") oder von der Seite (cv = "seite") */
     function cheatTile(c, t, w) {
       const sv = c.cv === "seite", A = [120, 182], B = [150, 216], sc = 40 / 27;
@@ -389,14 +362,22 @@ const CASTKIT = (function () {
       return svg(360, 250, T("Bahn der Rutenspitze", "Path of the rod tip") + " · " + c.name, s);
     }
 
+    /* 3D erst laden, wenn ein Bild gebraucht wird; klappt es nicht, bleibt das flache Bild */
+    function scripts3() {
+      const v = SRC.split("?v=")[1] || "1", need = (n, f) => window[n] ? Promise.resolve() : f();
+      return loadThree(v).then(() => need("ROD3D", () => loadScript("rod3d.js?v=" + v))).then(() => need("CAST3D", () => loadScript("cast3d.js?v=" + v))).then(() => { if (!CAST3D.supported()) throw new Error("WebGL2 fehlt"); });
+    }
+    const view3 = o => Object.assign({src: f => photo("ufer_" + f + ".webp"), rod: (c, t) => rodAt(c.k, t), line: (c, t) => lineAt(c.k, t, c.deep), num, names: N, bank: G.water}, o);
+
     /* Player: Wurf wählen, große Szene in 3D (cast3d.js, ohne WebGL das flache Bild), kleines Zweitbild, Zeitleiste mit Schritten.
        Meldet jeden Wechsel als „spy-cast“ (detail.id), die Seite zeigt dazu die passende Anleitung */
-    function castWidget(el, ids) {
+    /* title = ein einzelnes Bild (Grundlagen): kein Auswahlfeld, stattdessen eine Überschrift */
+    function castWidget(el, ids, title) {
       const list = ids.map(id => cast(id)), views = G.pviews.concat("oben"), first = c => views.includes(c.vs[0]) ? c.vs[0] : views[0];
       const groups = D.groups ? D.groups.map(([t, l]) => `<optgroup label="${esc(t)}">${l.map(id => { const j = ids.indexOf(id); return `<option value="${j}" data-id="${id}">${esc(list[j].name)}</option>`; }).join("")}</optgroup>`).join("") : "", PT = D.pick || [T("Wurf wählen", "Choose a cast"), T("Vorheriger Wurf", "Previous cast"), T("Nächster Wurf", "Next cast")];
       const hasAdv = list.some(c => c.src.adv), opts = adv => list.map((c, j) => !!c.src.adv === adv ? `<option value="${j}" data-id="${ids[j]}">${esc(c.name)}</option>` : "").join("");
       const ib = (act, i, t, x = "") => `<button type="button" class="cs-ib" data-act="${act}" title="${esc(t)}" aria-label="${esc(t)}"${x}>${i}</button>`;
-      const html = `<div class="cs-nav"><button type="button" data-act="step" data-d="-1" aria-label="${esc(PT[1])}">‹</button><select data-pick aria-label="${esc(PT[0])}">${groups || (hasAdv
+      const html = `${title ? `<div class="cs-title">${esc(title)}</div>` : ""}<div class="cs-nav"${title ? " hidden" : ""}><button type="button" data-act="step" data-d="-1" aria-label="${esc(PT[1])}">‹</button><select data-pick aria-label="${esc(PT[0])}">${groups || (hasAdv
         ? `<optgroup label="${esc(T("Grundwürfe", "Basic casts"))}">${opts(false)}</optgroup><optgroup label="${esc(T("Fortgeschritten", "Advanced"))}">${opts(true)}</optgroup>` : opts(false))}</select><button type="button" data-act="step" data-d="1" aria-label="${esc(PT[2])}">›</button></div>
         <div class="cs-stage load"><div class="cs-box" role="img"></div>
           <div class="cs-views" role="group" aria-label="${T("Ansicht", "View")}"></div>
@@ -416,7 +397,7 @@ const CASTKIT = (function () {
       const second = v => v !== "oben" ? "oben" : first(cur()) === "oben" ? views[0] : first(cur());
       function setup() {
         const c = cur(); W.dur = c.dur; rng.max = c.dur; si = -1; sel.value = W.n;
-        el.dispatchEvent(new CustomEvent("spy-cast", {bubbles: true, detail: {id: ids[W.n]}}));
+        if (!title) el.dispatchEvent(new CustomEvent("spy-cast", {bubbles: true, detail: {id: ids[W.n]}}));
         box.setAttribute("aria-label", D.aria + ": " + src().name);
         $r(".cs-ticks").innerHTML = c.st.map(s => `<i style="--p:${(s[0] / c.dur).toFixed(4)}"></i>`).join("");
         const bk = $r(".cs-banks"), fl = !!src().flip, side = fl && (W.mir ? -src().s : src().s), cs = cases(); bk.hidden = !fl && !cs;
@@ -424,26 +405,22 @@ const CASTKIT = (function () {
         if (bk.classList.toggle("cs-var", !!cs) !== (bk.nextElementSibling === stage)) cs ? stage.before(bk) : stage.parentElement.append(bk);
         if (cs) bk.innerHTML = `<div class="cs-seg" role="group" aria-label="${T("Varianten", "Variants")}">${cs.map(([, t], j) => `<button type="button" data-act="case" data-i="${j}" aria-pressed="${j === W.k}">${esc(t)}</button>`).join("")}</div>`; else
         bk.innerHTML = fl ? `<div class="cs-seg">${[-1, 1].map(b => `<button type="button" data-act="bank" data-b="${b}" aria-pressed="${b === side}">${b < 0 ? T("Linkes Ufer", "Left bank") : T("Rechtes Ufer", "Right bank")}</button>`).join("")}</div><span>${esc(W.mir ? T("Rechte Hand, Rute über die linke Schulter", "Right hand, rod over your left shoulder") : T("Rechte Hand, Rute über die rechte Schulter", "Right hand, rod over your right shoulder"))}</span>` : "";
-        if (V3) { V3.cast(c); V3.go(W.view, true); } drawViews();
+        if (V3) { take(W); V3.cast(c); V3.go(W.view, true); } drawViews();
       }
       function drawViews() {
         $r(".cs-views").innerHTML = views.map(v => `<button type="button" data-act="view" data-v="${v}" aria-pressed="${v === W.view}">${esc(VIEW[v])}</button>`).join("");
         const s = VIEW[second(W.view)]; $r(".cs-in span").textContent = s; inset.setAttribute("aria-label", s + ": " + T("groß zeigen", "show large"));
       }
-      /* 3D erst laden, wenn der Player ins Bild kommt; klappt es nicht, bleibt das flache Bild */
-      function load3() {
-        const v = SRC.split("?v=")[1] || "1", need = (n, f) => window[n] ? Promise.resolve() : f();
-        const st = {src: f => photo("ufer_" + f + ".webp"), rod: (c, t) => rodAt(c.k, t), line: (c, t) => lineAt(c.k, t, c.deep), num, names: N, bank: G.water, second, inset: () => inset, bar: w => w < 560 ? 40 : 0, onturn: x => { $r(".cs-re").hidden = !x; }};
-        return loadThree(v).then(() => need("ROD3D", () => loadScript("rod3d.js?v=" + v))).then(() => need("CAST3D", () => loadScript("cast3d.js?v=" + v))).then(() => { if (!CAST3D.supported()) throw new Error("WebGL2 fehlt"); const x = CAST3D.view(box, st); x.cast(cur()); x.go(W.view, true); return x.ready().then(() => { V3 = x; W.fast = true; x.cast(cur()); x.go(W.view, true); }); });
-      }
+      const load3 = () => scripts3().then(() => { take(W); const x = CAST3D.view(box, view3({second, inset: () => inset, bar: w => w < 560 ? 40 : 0, onturn: x => { $r(".cs-re").hidden = !x; }})); x.cast(cur()); x.go(W.view, true); return x.ready().then(() => { V3 = x; W.fast = true; x.cast(cur()); x.go(W.view, true); }); });
+      W.freeze = () => { if (V3) V3.still(); };
       const show = () => { stage.classList.remove("load"); W.draw(); if (W.on) kick(); };
-      W.init = () => { setup(); W.draw(); load3().then(show, () => { flat = true; stage.classList.add("flat"); show(); }); if (window.ResizeObserver) new ResizeObserver(() => { if (V3) { V3.size(); W.draw(); } }).observe(box); };
+      W.init = () => { setup(); W.draw(); load3().then(show, () => { flat = true; stage.classList.add("flat"); show(); }); if (window.ResizeObserver) new ResizeObserver(() => { if (V3 && stageW === W) { V3.size(); W.draw(); } }).observe(box); };
       let more = 0;
       W.draw = () => {
         const c = cur(), i = stepI();
         if (i !== si) { si = i; $r(".cs-step b").textContent = `${i + 1}/${c.st.length}`; $r(".cs-step p span").textContent = c.st[i][1]; $r(".cs-ticks").querySelectorAll("i").forEach((x, j) => x.classList.toggle("on", j <= i)); }
         rng.value = W.t; rng.style.setProperty("--p", (W.t / c.dur).toFixed(4));
-        if (V3) { V3.draw(W.t, W.w); if (V3.moving() && !W.on) { cancelAnimationFrame(more); more = requestAnimationFrame(W.draw); } }
+        if (V3) { take(W); V3.draw(W.t, W.w); if (V3.moving() && !W.on) { cancelAnimationFrame(more); more = requestAnimationFrame(W.draw); } }
         else if (flat) { box.innerHTML = scene(c, W.t, W.view, W.w); inset.firstChild.nextSibling?.remove(); inset.insertAdjacentHTML("beforeend", scene(c, W.t, second(W.view), W.w, {small: true})); }
       };
       const setView = v => { W.view = v; drawViews(); if (V3) V3.go(v); };
@@ -469,53 +446,32 @@ const CASTKIT = (function () {
       return W;
     }
 
-    /* Grundlagen Spey: D-Loop von der Seite, Anker von oben richtig und falsch */
-    function basicsWidget(el) {
-      const b = D.basics, Gd = {k: prep(b.good.k, G), ab: b.good.ab}, F = {k: prep(b.bad.k, G), ab: b.bad.ab};
-      const html = `<div class="spy-title">${esc(b.title)}</div>
-        <div class="spy-scene" data-s="side"></div>
-        <div class="spy-cols"><div class="spy-col"><div class="spy-h">${esc(b.goodT)}</div><div class="spy-scene" data-s="g"></div></div>
-        <div class="spy-col"><div class="spy-h">${esc(b.badT)}</div><div class="spy-scene" data-s="f"></div></div></div>
-        <div class="spy-row">${speeds()}</div>`;
-      const W = base(el, html, {t: RM.matches ? b.still : 0, dur: 4.4});
-      const $r = s => W.root.querySelector(s);
-      W.init = W.draw = () => {
-        $r('[data-s="side"]').innerHTML = basicsSide(Gd.k, W.t, W.w);
-        $r('[data-s="g"]').innerHTML = basicsTop(Gd, true, W.t, W.w);
-        $r('[data-s="f"]').innerHTML = basicsTop(F, false, W.t, W.w);
-      };
-      return W;
-    }
-    /* Grundlagen Überkopfwurf: ganzer Wurf von der Seite, darunter enge und weite Schlaufe */
-    function loopsWidget(el) {
-      const b = D.basics, M = cast(b.main), Gd = cast(b.good), F = cast(b.bad);
-      const html = `<div class="spy-title">${esc(b.title)}</div>
-        <div class="spy-scene spy-main" data-s="m"></div>
-        <div class="spy-cols"><div class="spy-col"><div class="spy-h">${esc(b.goodT)}</div><div class="spy-scene" data-s="g"></div></div>
-        <div class="spy-col"><div class="spy-h">${esc(b.badT)}</div><div class="spy-scene" data-s="f"></div></div></div>
-        <div class="spy-row">${speeds()}</div>`;
-      const W = base(el, html, {t: RM.matches ? b.still : 0, dur: M.dur});
-      const $r = s => W.root.querySelector(s);
-      W.init = W.draw = () => {
-        const tl = W.t % Gd.dur;
-        $r('[data-s="m"]').innerHTML = scene(M, W.t, "seite", W.w);
-        $r('[data-s="g"]').innerHTML = scene(Gd, tl, "seite", W.w);
-        $r('[data-s="f"]').innerHTML = scene(F, tl, "seite", W.w);
-      };
-      return W;
-    }
-
+    /* Spickzettel: ein Bild je Wurf mit dem ganzen Weg der Rutenspitze. Es bewegt sich immer nur eines, reihum;
+       Antippen spielt einen Wurf ab und bleibt bei ihm. Ohne WebGL bewegen sich die flachen Bilder gemeinsam */
     function cheatWidget(el) {
-      const list = D.cheat.map(cheatCast);
-      const html = `<div class="spy-cols spy-tiles">${list.map((c, j) => `<div class="spy-col"><div class="spy-h">${esc(c.name)}</div><div class="spy-sub">${esc(c.bank)}</div><div class="spy-scene" data-j="${j}"></div></div>`).join("")}</div>
-        <div class="spy-row">${speeds()}</div>`;
-      const W = base(el, html, {adv(dt) { this.w += dt * this.sp; }});
-      /* Ohne Bewegung: jede Bahn vollständig, bis jemand abspielt */
-      W.init = W.draw = () => W.root.querySelectorAll("[data-j]").forEach(d => { const c = list[+d.dataset.j]; d.innerHTML = cheatTile(c, RM.matches && !W.started ? c.end : W.w % c.dur, W.w); });
+      const list = D.cheat.map(cheatCast), full = D.cheat.map((id, j) => Object.assign({}, cast(id), {bare: 1, sweep: list[j].sweep, f: list[j].end, dur: list[j].dur, tree: null, rock: null, branch: null, lab: null, hl: null}));
+      const html = `<div class="cs-tiles" style="--n:${list.length % 4 ? 3 : 4}">${list.map((c, j) => `<button type="button" class="cs-tile" data-act="tile" data-j="${j}" aria-pressed="false"><span class="cs-tb"><span class="cs-box"></span></span><b>${esc(c.name)}</b><small>${esc(c.bank)}</small></button>`).join("")}</div>
+        <div class="cs-bar"><button type="button" class="cs-ib" data-act="play" data-ico></button><select class="cs-sp" aria-label="${T("Tempo", "Speed")}"><option value="0.25">${T("0,25", "0.25")}×</option><option value="0.5" selected>${T("0,5", "0.5")}×</option><option value="1">1×</option></select><span class="cs-hint">${T("Antippen spielt einen Wurf ab", "Tap a picture to play that cast")}</span></div>`;
+      const W = base(el, html, {j: 0, auto: true, adv(dt) { this.w += dt * this.sp; this.t += dt * this.sp; if (flat || this.t <= list[this.j].dur) return; if (this.auto) pick((this.j + 1) % list.length); this.t = 0; }});
+      const tiles = [...el.querySelectorAll(".cs-tile")], box = j => tiles[j].querySelector(".cs-box"); let V = null, flat = false;
+      const mark = () => tiles.forEach((b, j) => b.setAttribute("aria-pressed", j === W.j && !flat));
+      const end = j => { V[j].draw(list[j].end, W.w); V[j].still(); };
+      function pick(j) { if (V && j !== W.j) end(W.j); W.j = j; W.t = 0; mark(); }
+      W.freeze = () => { if (V) V[W.j].still(); };
+      W.draw = () => {
+        if (V) { take(W); V[W.j].draw(RM.matches && !W.started ? list[W.j].end : W.t, W.w); }
+        else if (flat) tiles.forEach((b, j) => { const c = list[j]; box(j).innerHTML = cheatTile(c, RM.matches && !W.started ? c.end : W.w % c.dur, W.w); });
+      };
+      const all = () => { take(W); full.forEach((c, j) => { V[j].size(); if (j !== W.j) end(j); }); W.draw(); };
+      W.init = () => scripts3().then(() => { take(W); const v = full.map((c, j) => { const x = CAST3D.view(box(j), view3({})); x.cast(c); x.go(list[j].sb ? "stromab" : list[j].cv, true); return x; }); return v[0].ready().then(() => { V = v; W.fast = true; mark(); all(); if (W.on) kick(); }); })
+        .catch(() => { V = null; flat = true; W.fast = false; el.querySelector(".cs-hint").remove(); W.draw(); if (W.on) kick(); });
+      W.act = (a, b) => { if (a !== "tile") return; W.auto = false; pick(+b.dataset.j); W.on = W.started = true; kick(); };
+      el.querySelector(".cs-sp").addEventListener("change", e => { W.sp = +e.target.value; });
+      let wide = 0, later = 0; if (window.ResizeObserver) new ResizeObserver(() => { const w = box(0).clientWidth; if (!V || !w || w === wide) return; wide = w; clearTimeout(later); later = setTimeout(() => { if (W.vis) all(); }, 200); }).observe(el);
       return W;
     }
 
-    const WIDGETS = {basics: D.basics && D.basics.main ? loopsWidget : basicsWidget, cheat: cheatWidget, player: el => castWidget(el, D.player)};
+    const WIDGETS = {basics: el => castWidget(el, ["basics"], D.basics.title), cheat: cheatWidget, player: el => castWidget(el, D.player)};
     return {mount: (el, id) => WIDGETS[id] && WIDGETS[id](el)};
   }
   /* Farben im Bild; am = mit Anker (Spey) */

@@ -103,18 +103,21 @@ const SPEY_DATA = (function () {
   const good = [165, 62, 1.05, -2.2, 3.1, 1.35, -2.5, 1.9, 1.5, -1.5, 0.7, 1.57, 0.2, 0.03, 1.6, 1.9, 0];
   const cross = [165, 62, 1.05, -2.2, 3.1, 1.35, -2.5, 1.9, 1.5, -1.5, 0.7, 1.65, 0.9, 0.02, 3.5, 1.2, 0];
   const heap = [0, 8, 0.5, 3.8, 0.3, 1.2, 4.3, 0, 1.9, 3.9, 0, 1.4, 3.4, 0, 2.1, 3.6, 0];
-  const basics = {
-    title: T("Jeder Spey-Wurf endet gleich: D-Loop hinten, Anker vorne, eine Linie zum Ziel", "Every spey cast ends the same way: D-loop behind, anchor in front, one line to the target"),
-    goodT: T("Richtig: Anker zeigt zum Ziel", "Right: the anchor points at the target"),
-    badT: T("Falsch: Anker liegt quer, der Wurf verpufft", "Wrong: the anchor lies crosswise, the cast fizzles out"),
-    still: 1.2,
-    good: {ab: 4, k: [start, k(0.6, good), k(1.6, good), sk([2, 3, 60, 0.7, 0.5, 3.5, 1.1, -0.9, 2.8, 1.4, -1, 1.5, 1.55, 0.3, 0.35, 1.6, 1.9, 0], 1.6, 2),
-      [2.3, 2, 58, 0.4, 3.2, 3.95, 0.5, 4.8, 4, 0.7, 5.2, 3.5, 0.9, 4, 3.1, 1.1, 2.6, 2.8],
-      [2.75, 2, 52, 0.3, 3.2, 3.4, 0.3, 4.6, 3.2, 0.3, 5.9, 3, 0.3, 7.1, 2.8, 0.3, 8.2, 2.6], k(3.5, land), k(4.4, land)]},
-    bad: {ab: 3, k: [start, k(0.6, cross), k(1.6, cross), sk([2, 3, 60, 0.7, 0.5, 3.5, 1.1, -0.9, 2.8, 1.4, -1, 1.5, 1.6, 0.6, 0.3, 3.3, 1.2, 0], 1.6, 2),
-      [2.3, 2, 58, 0.5, 2.8, 3.4, 1, 3.6, 2.8, 1.7, 3.2, 2, 2.3, 2.4, 1.2, 2.8, 1.7, 0.6],
-      [2.75, 2, 52, 0.5, 3.3, 2, 1, 4.2, 1.2, 1.7, 3.9, 0.6, 1.5, 3.2, 0.3, 2.2, 3.5, 0.1], k(3.5, heap), k(4.4, heap)]}
-  };
+  /* Anker-Box: auf der Wurfseite, 0,5 bis 1,5 Rutenlängen neben der Linie zum Ziel, bis 1,5 Rutenlängen nach vorne; ab = der Anker beginnt bei diesem Schnurpunkt */
+  const BX = {s: 0, a: 0.55, d: 0.7, f: 2, vs: ["hinten", "seite"], abox: [1.35, 0.55, 4.05, 4.05]};
+  const clock = [{t: [0.55, 1.6], i: 0, o: [92, 30], only: "seite", txt: T("hinten: etwa 13 Uhr", "back: about 1 o'clock")}, {t: [1.95, 2.7], i: 0, o: [0, -26], only: "seite", txt: T("Stopp: 10 bis 11 Uhr", "stop: 10 to 11 o'clock")}];
+  casts.good = Object.assign({name: T("Anker richtig", "Anchor right"), ab: 4, lab: clock, k: [start, k(0.6, good), k(1.6, good), sk([2, 3, 60, 0.7, 0.5, 3.5, 1.1, -0.9, 2.8, 1.4, -1, 1.5, 1.55, 0.3, 0.35, 1.6, 1.9, 0], 1.6, 2),
+    [2.3, 2, 58, 0.4, 3.2, 3.95, 0.5, 4.8, 4, 0.7, 5.2, 3.5, 0.9, 4, 3.1, 1.1, 2.6, 2.8],
+    [2.75, 2, 52, 0.3, 3.2, 3.4, 0.3, 4.6, 3.2, 0.3, 5.9, 3, 0.3, 7.1, 2.8, 0.3, 8.2, 2.6], k(3.5, land), k(4.4, land)],
+    st: st([[0, "Schwung: Die Schnur geht nach hinten, der Anker setzt in der Anker-Box auf", "Swing: the line goes back, the anchor lands in the anchor box"], [0.6, "Der D-Loop steht hinten, der Anker zeigt zum Ziel", "The D-loop stands behind you, the anchor points at the target"],
+      [1.6, "Vorschwung entlang des Ankers, hoher Stopp", "Forward stroke along the anchor, high stop"], [2.3, "Die Schnur rollt zum Ziel", "The line rolls out to the target"], [3.3, "Sie liegt gestreckt auf der Linie zum Ziel", "It lies straight on the line to the target"]])}, BX);
+  casts.cross = Object.assign({name: T("Anker quer", "Anchor crosswise"), ab: 3, bad: 1, lab: clock, k: [start, k(0.6, cross), k(1.6, cross), sk([2, 3, 60, 0.7, 0.5, 3.5, 1.1, -0.9, 2.8, 1.4, -1, 1.5, 1.6, 0.6, 0.3, 3.3, 1.2, 0], 1.6, 2),
+    [2.3, 2, 58, 0.5, 2.8, 3.4, 1, 3.6, 2.8, 1.7, 3.2, 2, 2.3, 2.4, 1.2, 2.8, 1.7, 0.6],
+    [2.75, 2, 52, 0.5, 3.3, 2, 1, 4.2, 1.2, 1.7, 3.9, 0.6, 1.5, 3.2, 0.3, 2.2, 3.5, 0.1], k(3.5, heap), k(4.4, heap)],
+    st: st([[0, "Schwung: Die Schnur geht nach hinten", "Swing: the line goes back"], [0.6, "Der Anker liegt quer zur Linie zum Ziel", "The anchor lies across the line to the target"],
+      [1.6, "Vorschwung quer über den Anker", "Forward stroke across the anchor"], [2.3, "Der Wurf verpufft", "The cast fizzles out"], [3.3, "Die Schnur landet als Haufen", "The line lands in a heap"]])}, BX);
+  casts.basics = Object.assign({}, casts.good, {name: T("Grundlagen", "Basics"), cases: [["good", T("Richtig: Anker zum Ziel", "Right: anchor to target")], ["cross", T("Falsch: Anker quer", "Wrong: anchor crosswise")]]});
+  const basics = {title: T("Jeder Spey-Wurf endet gleich: D-Loop hinten, Anker vorne, eine Linie zum Ziel", "Every spey cast ends the same way: D-loop behind, anchor in front, one line to the target")};
 
   return {
     /* Bildmaße: Seitenansicht (Breite, Höhe, x bei y = 0, Maßstab, Boden, Uferkante), von hinten (Mitte, Perspektive, Horizont, Ufer), von oben */

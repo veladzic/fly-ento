@@ -159,11 +159,12 @@ const HOOKS = [
   HK("midge", "Midge-Haken (klein, gebogen)", "Midge hook (small, curved)", "Für winzige Zuckmücken, trocken und nass. Üblich sind #18 bis #26.", "For tiny midges, dry and wet. #18 to #26 are usual."),
   HK("allround", "Allround-Haken (mittlerer Draht)", "All-round hook (medium wire)", "Für leichte Nymphen, Nassfliegen und Trockenfliegen.", "For light nymphs, wet flies and dry flies."),
   HK("heavy", "Kräftiger Wettkampfhaken", "Heavy competition hook", "Dicker Draht für Nymphen und Reizfliegen, vor allem am See.", "Heavy wire for nymphs and lures, above all on lakes."),
-  HK("shorty", "Kurzschenkelhaken (weiter Bogen)", "Short-shank hook (wide gape)", "Für kompakte Fliegen wie Käfer, Humpies und Eier.", "For compact flies such as beetles, Humpies and eggs."),
+  HK("shorty", "Kurzschenkelhaken (weiter Bogen)", "Short-shank hook (wide gape)", "Für Euro-Nymphen ohne Jig-Haken und für kompakte Fliegen wie Käfer, Humpies und Eier.", "For euro nymphs without a jig hook and for compact flies such as beetles, Humpies and eggs."),
   HK("czech", "Larvenhaken (gebogen)", "Larva hook (curved)", "Für tschechische Nymphen, Köcherfliegenpuppen und Emerger.", "For Czech nymphs, caddis pupae and emergers."),
   HK("bigbug", "Großer Bogenhaken (extralang)", "Big bug hook (extra-long, curved)", "Für große Steinfliegennymphen und Landinsekten aus Schaumstoff.", "For big stonefly nymphs and foam terrestrials."),
-  HK("jigshort", "Jig-Haken, kurz und weit", "Jig hook, short and wide", "Für kompakte Euro-Nymphen: kurzer Schenkel, sehr weiter Bogen.", "For compact euro nymphs: short shank, very wide gape."),
+  HK("jigshort", "Jig-Haken, kurz und weit", "Jig hook, short and wide", "Der übliche Haken für moderne Euro-Nymphen: kurzer Schenkel, sehr weiter Bogen.", "The usual hook for modern euro nymphs: short shank, very wide gape."),
   HK("jiglong", "Jig-Haken, langer Schenkel", "Jig hook, long shank", "Für Jig-Streamer und lange Nymphen, mit starkem Draht.", "For jig streamers and long nymphs, with strong wire."),
+  HK("emshort", "Emerger-Haken, kurz und rund", "Emerger hook, short and round", "Für Bubble Emerger und andere kompakte Emerger: kurzer, gebogener Schenkel und weiter Bogen.", "For bubble emergers and other compact emergers: short, curved shank and wide gape."),
 ];
 /* Dritte Umstellung: welche Muster auf eine der neuen Formen wechseln */
 const HOOK_OF = {
@@ -206,6 +207,16 @@ function apply(d) {
     f.slots.forEach(s => { if (s.enabled === false) return; if (!d.MATERIALS[s.type].some(m => m.id === s.material)) throw new Error(`Material fehlt: ${f.id} ${s.type} ${s.material}`); });
   });
 }
+/* Vierte Umstellung: moderne Euro-Nymphen sitzen auf kurzen Haken (Jig und gerade), Bubble Emerger auf einem kurzen, runden.
+   OLD5 = Haken davor, damit gespeicherte Fliegen beim Laden mitziehen */
+const HOOK5 = {
+  jigshort: ["frenchie", "squirmy", "duracell", "blowtorch", "sexywalts", "brightbutt"],
+  shorty: ["hotspotpt", "mopfly", "cdcnatur", "biotnymph"],
+  emshort: ["cdcbubble", "cdcbubblemidge", "cdcbubblecaddis", "bubbleback"],
+};
+function hooks5(d) {
+  d.OLD5 = {}; Object.entries(HOOK5).forEach(([h, ids]) => ids.forEach(id => { const f = d.FLIES.find(x => x.id === id); if (!f) throw new Error("Muster fehlt: " + id); const s = f.slots.find(x => x.type === "hook"); d.OLD5[id] = s.material; s.material = h; }));
+}
 /* Muster, die neu gebunden wurden: ganz ersetzen; OLD4 = letzter Stand, damit unveränderte gespeicherte Fliegen mitziehen */
 function redo(d, list) {
   d.OLD4 = {}; list.forEach(({ nameEn, ...f }) => { const i = d.FLIES.findIndex(x => x.id === f.id); if (i < 0) throw new Error("Muster fehlt: " + f.id); d.OLD4[f.id] = d.FLIES[i].slots; d.FLIES[i] = f; });
@@ -218,4 +229,4 @@ function check(d) {
     if (f.steps.length !== f.stepParts.length) throw new Error("Schritte passen nicht: " + f.id);
   });
 }
-module.exports = { apply, redo, check, PARTS, MATS, COLORS, HOOKS };
+module.exports = { apply, redo, hooks5, check, PARTS, MATS, COLORS, HOOKS };

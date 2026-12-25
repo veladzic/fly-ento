@@ -255,7 +255,9 @@ const PREY = [
     [T("Fulling Mill: Jig-Haken, kurz und weit", "Fulling Mill: jig hook, short and wide"), "https://www.fullingmill.com/Jig-Force-Short-Black-Nickel-Barbless-US"],
     [T("Fulling Mill: Jig-Haken, langer Schenkel", "Fulling Mill: jig hook, long shank"), "https://www.fullingmill.com/Jig-Force-Long-Black-Nickel-Barbless-US"],
     [T("Fulling Mill: Großer Bogenhaken", "Fulling Mill: big bug hook"), "https://www.fullingmill.com/Tactical-Big-Bug-Non-Reflective-Black-Barbless-US"],
-    [T("Fulling Mill: Kurzschenkelhaken für Käfer und Humpies", "Fulling Mill: short-shank hook for beetles and Humpies"), "https://www.fullingmill.com/Tactical-Shorty-Non-Reflective-Black-Barbless-US"]
+    [T("Fulling Mill: Kurzschenkelhaken für Käfer und Humpies", "Fulling Mill: short-shank hook for beetles and Humpies"), "https://www.fullingmill.com/Tactical-Shorty-Non-Reflective-Black-Barbless-US"],
+    [T("J. Stockard: kurzer Jig-Haken für Euro-Nymphen", "J. Stockard: short jig hook for Euro nymphs"), "https://www.jsflyfishing.com/products/fm5125-jig-force-short-barbless-black-nickel-fly-hooks"],
+    [T("DIY Fly Fishing: CDC Bubble Midge, kurzer runder Haken", "DIY Fly Fishing: CDC bubble midge, short curved hook"), "https://diyflyfishing.com/video-cdc-bubble-midge-by-davie-mcphail/"]
   ]);
   /* Vorlagen der CDC-Muster und Jig-Streamer aus build/cdc_flies.js */
   addSrc("builder", [

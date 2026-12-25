@@ -33,6 +33,7 @@
     ffibel: "https://www.flyfishersinternational.org/Learn/Learning-Center-Resources/Fly-Casting/Casting-Videos/The-Belgian-Cast",
     ffidef: "https://www.flyfishersinternational.org/Fly-Casting-Education/FFI-Fly-Casting-Definitions",
     ggbel: "https://www.ginkandgasoline.com/fly-fishing/the-belgian-cast/",
+    ffclock: "https://www.flyfisherman.com/editorial/simple-steps-to-deliver-your-fly-to-the-fish/367456", tbclock: "https://troutbitten.com/2018/11/25/quick-tips-put-more-juice-in-the-cast/",
     ffjaw: "https://www.flyfisherman.com/editorial/jaworowski-fly-casting-rotation/510869",
     owets: "https://howtoflyfish.orvis.com/video-lessons/fly-casting/322-casts-for-wets-and-nymphs",
     mchvy: "https://midcurrent.com/techniques/how-to-cast-heavy-flies-without-getting-hurt-or-humbled",
@@ -120,9 +121,9 @@
   ${list("ol", [
     ["**Start:** Spitze tief, keine lose Schnur. Der Zeigefinger der Wurfhand klemmt die Schnur an den Griff.", "**Start:** Tip low, no slack. The forefinger of your casting hand pinches the line against the handle."],
     ["**Abheben:** Die Schnur langsam und ohne anzuhalten vom Wasser schälen, bis die Rute bei 10:30 steht. Das Heben gehört noch nicht zum eigentlichen Wurf.", "**Lift:** Peel the line off the water slowly and without stopping until the rod is at 10:30. The lift is not yet part of the actual cast."],
-    ["**Rückwurf:** Nach oben und hinten beschleunigen und bei 12 Uhr knackig stoppen.", "**Back cast:** Accelerate up and back and stop crisply at 12 o'clock."],
+    ["**Rückwurf:** Nach oben und hinten beschleunigen und bei 13 Uhr knackig stoppen.", "**Back cast:** Accelerate up and back and stop crisply at 1 o'clock."],
     ["**Pause:** Kurz warten, bis sich die Schnur hinten streckt. Ist das Vorfach fast gestreckt, geht es nach vorne.", "**Pause:** Wait briefly until the line straightens behind you. When the leader is almost straight, go forward."],
-    ["**Vorwurf:** Nach vorne beschleunigen, bei etwa 10:30 stoppen. Hat sich die Schlaufe gebildet, die Spitze mit der Schnur senken.", "**Forward cast:** Accelerate forward, stop at about 10:30. Once the loop has formed, lower the tip with the line."]])}
+    ["**Vorwurf:** Nach vorne beschleunigen, bei 11 Uhr stoppen. Hat sich die Schlaufe gebildet, die Spitze mit der Schnur senken.", "**Forward cast:** Accelerate forward, stop at 11 o'clock. Once the loop has formed, lower the tip with the line."]])}
   ${cite(["fpuld", "FFI"], ["sxpuld", "Sexyloops"], ["opause", "Orvis"])}
   ${p("**Leerwurf:** Vorwurf und Rückwurf, ohne dass die Schnur das Wasser berührt. Damit trocknest du die Trockenfliege, änderst die Richtung oder schätzt die Entfernung ab. Den nächsten Rückwurf beginnst du, kurz bevor die Schnur vorne gestreckt ist oder zu fallen beginnt. Nicht übertreiben, oft werden es zu viele Leerwürfe. ([Orvis](ofalse), [FFI-Definitionen](ffi))",
     "**False cast:** A forward cast and a back cast without the line touching the water. Use it to dry a dry fly, change direction or judge distance. Start the next back cast just before the line straightens in front or starts to fall. Don't overdo it; false casting is often overused. ([Orvis](ofalse), [FFI definitions](ffi))")}
@@ -349,8 +350,8 @@
       "**Little running line outside:** With a shooting head or a short-head line, only a short piece of the thin running line sits outside the tip ring before the final false cast, usually about 60 cm to just under 2 m. The thin running line can't turn over the heavy head: with too much overhang the loop no longer straightens, and you wave the rod about while the head barely moves. With no overhang, the connection runs into the tip ring when you double haul. With long heads and WF lines you can false cast with more running line out, but then with a tight, fast loop and a haul at the stop. With a shooting head: straighten the head, pick it up, hardly any false casts, shoot ([Manic](manicsh), [Sexyloops](sxsh), [Sexyloops](sxover), [Salt Water Sportsman](swsover), [Fishing Megastore](fmssh))."],
     ["**Keine lose Schnur:** Vor dem Abheben die Spitze tief halten und lose Schnur einholen. ([FFI](fpuld), [Sexyloops](sxess))",
       "**No slack:** Keep the tip low and take in slack before you lift. ([FFI](fpuld), [Sexyloops](sxess))"]])}
-  ${p("Die Uhrzeiten beschreiben die Rute von der Seite gesehen: 12 Uhr ist senkrecht, 10:30 steht schräg nach vorne. ([FFI](fpuld))",
-    "The clock positions describe the rod seen from the side: 12 o'clock is vertical, 10:30 points diagonally forward. ([FFI](fpuld))")}
+  ${p("Die Uhrzeiten beschreiben die Rute von der Seite gesehen: 12 Uhr ist senkrecht, 11 Uhr steht 30 Grad nach vorne, 13 Uhr 30 Grad nach hinten. Normale Würfe laufen zwischen 13 und 11 Uhr, weite Würfe mit mehr Schnur etwa zwischen 14 und 10 Uhr. Nur beim Steeple Cast stoppst du hinten schon bei 12 Uhr. ([FFI](fpuld), [Fly Fisherman](ffclock), [Troutbitten](tbclock))",
+    "The clock positions describe the rod seen from the side: 12 o'clock is vertical, 11 o'clock leans 30 degrees forward, 1 o'clock 30 degrees back. Normal casts travel between 1 and 11 o'clock, long casts with more line roughly between 2 and 10 o'clock. Only the steeple cast stops at 12 o'clock behind you. ([FFI](fpuld), [Fly Fisherman](ffclock), [Troutbitten](tbclock))")}
 
   ${h("Welcher Wurf wann", "Which cast when")}
   ${table([["Wurf", "Cast"], ["Wozu", "What for"], ["Platz hinten", "Room behind"], ["Die Schnur landet", "The line lands"]], [
@@ -378,8 +379,8 @@
 
   ${h("Spickzettel: So läuft die Rutenspitze", "Cheat sheet: how the rod tip travels")}
   ${fig("cheat", "Spickzettel · Bahn der Rutenspitze bei 8 Würfen", "Cheat sheet · rod tip path for 8 casts")}
-  ${p("Orange ist die Bahn der Rutenspitze, der schwarze Punkt zeigt, wo sie beginnt. Überkopfwurf, Steeple und Tuck siehst du von der Seite, Leerwurf, Seitwurf, Ovalwurf, Reach Cast und Schlangenwurf von hinten. Von hinten siehst du den Unterschied: Beim Leerwurf läuft die Spitze auf einer leicht schrägen Linie hin und zurück, beim Ovalwurf auf einem Oval. Als Linkshänder wird alles gespiegelt.",
-    "Orange is the path of the rod tip, the black dot shows where it starts. The overhead cast, steeple and tuck are seen from the side, the false cast, side cast, oval cast, reach cast and S-cast from behind. From behind you can see the difference: in the false cast the tip travels back and forth on a slightly slanted line, in the oval cast on an oval. For left-handers everything is mirrored.")}
+  ${p("Orange ist die Bahn der Rutenspitze, der weiße Punkt zeigt, wo sie beginnt. Überkopfwurf, Steeple und Tuck siehst du von der Seite, Leerwurf, Seitwurf, Ovalwurf, Reach Cast und Schlangenwurf von hinten. Von hinten siehst du den Unterschied: Beim Leerwurf läuft die Spitze auf einer leicht schrägen Linie hin und zurück, beim Ovalwurf auf einem Oval. Als Linkshänder wird alles gespiegelt.",
+    "Orange is the path of the rod tip, the white dot shows where it starts. The overhead cast, steeple and tuck are seen from the side, the false cast, side cast, oval cast, reach cast and S-cast from behind. From behind you can see the difference: in the false cast the tip travels back and forth on a slightly slanted line, in the oval cast on an oval. For left-handers everything is mirrored.")}
 
   ${h("Varianten", "Variants")}
   ${table([["Variante", "Variant"], ["So geht's", "How it works"]], [

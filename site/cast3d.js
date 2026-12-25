@@ -4,7 +4,9 @@
    Wurfdaten: x quer (+ rechts), y zum Ziel, z Höhe, 1 Einheit = etwa 1 m; three.js: (x, z, -y).
    Bilder: fotos/ufer_*.webp (build/ufer.html). Person: ROD3D.person("none").
    Es gibt eine einzige Bühne; sie wandert in den Rahmen, der gerade gezeichnet wird.
-   CAST3D.view(box, o) → {cast(c), draw(t, w), go(Ansicht, sofort), turn(dx, dy), home(), size()} */
+   CAST3D.view(box, o) → {cast(c), draw(t, w), go(Ansicht, sofort), turn(dx, dy), home(), size(), still()}
+   still() lässt das letzte Bild als Standbild im Rahmen stehen, bevor die Bühne weiterwandert.
+   c.bare = nur Angler, Rute und Weg der Spitze (Spickzettel): c.sweep = bis hier gelb gepunktet, danach orange */
 window.CAST3D = (function () {
   const X = window.THREE, PI = Math.PI, RAD = PI / 180, YF = 25, YT = 28;
   const P = p => new X.Vector3(p[0], p[2], -p[1]), mix = (a, b, u) => a + (b - a) * u, ease = u => u * u * (3 - 2 * u);
@@ -130,6 +132,9 @@ window.CAST3D = (function () {
     const htrail = tube(24, 6, flat("#ffffff", 0.95)), coils = [0, 1].map(() => tube(22, 6, line.material)); [htrail].concat(coils).forEach(o => { o.renderOrder = 6; scene.add(o); });
     const dots = new X.InstancedMesh(new X.SphereGeometry(1, 12, 8), flat("#ffffff", 0.96), 14); dots.frustumCulled = false; dots.renderOrder = 11; scene.add(dots);
     const wind = new X.Group(); { const g = arrow.children[0].geometry, m = flat("#ffffff", 0.85, {side: X.DoubleSide}); for (let i = 0; i < 6; i++) { const o = new X.Group(), a = new X.Mesh(g, m), b = new X.Mesh(g, m); b.rotation.x = -PI / 2; o.add(a, b); wind.add(o); } } wind.renderOrder = 4; scene.add(wind);
+    /* Spickzettel: ganzer Weg blass, Anfang als weißer Punkt, gelbe Punkte bis zum Schwung. Spey-Grundlagen: Anker-Box auf dem Wasser */
+    const ghost = tube(110, 5, flat("#ffffff", 0.42)), start = add(new X.SphereGeometry(1, 16, 12), flat("#ffffff", 1)), pdots = new X.InstancedMesh(new X.SphereGeometry(1, 10, 8), flat("#ffe13a", 1), 90); pdots.frustumCulled = false; [ghost, start, pdots].forEach((o, i) => { o.renderOrder = 4 + i; scene.add(o); });
+    const abox = new X.Group(); { const f = new X.Mesh(new X.PlaneGeometry(1, 1), flat("#46d07f", 0.20)); f.rotation.x = -PI / 2; const e = flat("#5df095", 0.9); abox.add(f); for (let i = 0; i < 4; i++) abox.add(new X.Mesh(new X.BoxGeometry(1, 0.012, 1), e)); abox.renderOrder = 3; } scene.add(abox);
     const marks = [0, 1, 2, 3].map(() => { const o = add(hoop.geometry, std("#ffffff", {emissive: new X.Color("#8a8f86"), emissiveIntensity: 0.5})); o.rotation.x = PI / 2; return o; });
     const tape = new X.Group(); { const b = new X.Mesh(new X.BoxGeometry(1, 0.012, 0.05), std("#fff3b0", {emissive: new X.Color("#6a5f20"), emissiveIntensity: 0.5})), k = [0, 1].map(() => new X.Mesh(new X.ConeGeometry(0.14, 0.34, 20), std("#ff7a2c"))); tape.add(b, ...k); } scene.add(tape);
     /* Hindernisse je Wurf: Baum hinten, Ast über dem Wasser, Stein */
@@ -137,7 +142,7 @@ window.CAST3D = (function () {
     S.ready = Promise.all([load("kies", 1), load("gras", 1), load("baum"), load("berge")]).then(q => { ["kies", "gras", "baum", "berge"].forEach((k, i) => { U[k].value = q[i]; }); });
     /* über 12 = Wiese: ebener Boden, kein Wasser, keine Ufersteine */
     const setBank = y => { if (y === yb) return; const a = land.attributes.position, wi = y > 12; for (let i = 0; i < ys.length * 25; i++) { const d = ys[Math.floor(i / 25)], Y = d + y; a.setZ(i, -Y); a.setY(i, wi && d < 0 ? 0.03 + Math.max(0, -Y - 9) * 0.035 : d < 0 && d > -0.9 ? 0.035 * Math.min(1, -d / 0.35) : zs(d)); } a.needsUpdate = true; water.visible = bank.visible = !wi; yb = y; U.yb.value = y; bank.position.z = -y; };
-    return Object.assign(S, {ren, scene, cam, cam2, cv, U, body, arms, hands, blank, grip, reel, line, lead, run, deep, trail, anchor, shade, fly, hoop, arrow, fan, htrail, coils, dots, wind, marks, tape, tree, stone, bough, setBank, dome, r});
+    return Object.assign(S, {ren, scene, cam, cam2, cv, U, body, arms, hands, blank, grip, reel, line, lead, run, deep, trail, anchor, shade, fly, hoop, arrow, fan, htrail, coils, dots, wind, marks, tape, ghost, start, pdots, abox, tree, stone, bough, setBank, dome, r});
   }
   const S = {owner: null, ready: null};
 
@@ -155,12 +160,12 @@ window.CAST3D = (function () {
   const VIEWS = {seite: [84, 6], hinten: [7, 14], oben: [0, 84], stromab: [-90, 8]};
   function view(box, o) {
     const lab = document.createElement("div"), labels = {}; lab.className = "c3-labs"; lab.setAttribute("aria-hidden", "true");
-    let c = null, vn = "seite", W = 1, H = 1, q = 1, off = [0, 0], from = null, cur = null, ct = 1, ct0 = 0, pts = [], lands = [], sub = null, sg = null, cnt = 0, sum = 0, ref = 0, fix = false, stamp = 0;
+    let c = null, vn = "seite", W = 1, H = 1, q = 1, off = [0, 0], from = null, cur = null, ct = 1, ct0 = 0, pts = [], lands = [], sub = null, sg = null, cnt = 0, sum = 0, ref = 0, fix = false, stamp = 0, lt = 0, lw = 0;
     const me = {}, bank = () => c && c.src && c.src.shore != null ? c.src.shore : o.bank;
     const label = (k, txt, p, dx, dy, cls) => { let e = labels[k]; if (!e) { e = labels[k] = document.createElement("span"); lab.appendChild(e); e._w = 0; } if (e._t !== txt || e._c !== cls) { e._t = txt; e.textContent = txt; e._c = cls; e.className = cls || ""; e._w = e.offsetWidth; e._h = e.offsetHeight; } e._on = true; const v = p.clone().project(S.cam), x = (v.x + 1) / 2 * W + dx, y = (1 - v.y) / 2 * H + dy; e._x = Math.max(4, Math.min(W - e._w - 4, x - e._w / 2)); e._y = Math.max(4, Math.min(H - e._h - 4, y - e._h / 2)); e.style.transform = `translate(${e._x.toFixed(1)}px,${e._y.toFixed(1)}px)`; e.style.opacity = v.z < 1 ? 1 : 0; };
     const size = () => { const w = box.clientWidth, h = box.clientHeight; if (w < 2 || h < 2) return; W = w; H = h; if (S.owner !== me || !S.ren) return; S.ren.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2) * q); S.ren.setSize(w, h, false); S.cam.aspect = w / h; S.cam.updateProjectionMatrix(); cur = sg = null; if (c) layout(); };
     function own() {
-      if (S.owner === me) return; if (!S.ren) build(o.src); S.owner = me; box.prepend(S.cv); box.appendChild(lab); setup(); size();
+      if (S.owner === me) return; if (!S.ren) build(o.src); S.owner = me; const k = box.querySelector(".c3-still"); if (k) k.remove(); box.prepend(S.cv); box.appendChild(lab); setup(); size();
     }
     /* Ausschnitt: alle Lagen von Spitze und Schnur dazu Angler und Ziel passen ins Bild */
     function goal(vn, off, cam, W, H) {
@@ -206,7 +211,8 @@ window.CAST3D = (function () {
     }
     /* feste Zeichen je Wurf */
     function extras() {
-      const e = c.src || {}, ms = e.marks || [], tp = e.tape; S.hoop.visible = e.hoop !== false;
+      const e = c.bare ? {} : c.src || {}, ms = e.marks || [], tp = e.tape, bx = e.abox; S.hoop.visible = e.hoop !== false && !c.bare;
+      S.abox.visible = !!bx; if (bx) { const [x1, y1, x2, y2] = bx, w = x2 - x1, l = y2 - y1, k = S.abox.children, q = 0.035; S.abox.position.set((x1 + x2) / 2, 0.022, -(y1 + y2) / 2); k[0].scale.set(w, l, 1); [[0, l / 2, w, q], [0, -l / 2, w, q], [w / 2, 0, q, l], [-w / 2, 0, q, l]].forEach(([x, z, a, b], i) => { k[i + 1].position.set(x, 0, z); k[i + 1].scale.set(a, 1, b); }); }
       S.marks.forEach((m, i) => { m.visible = !!ms[i]; if (ms[i]) m.position.set(ms[i][0], 0.03 + (ms[i][1] < bank() ? 0.07 : 0), -ms[i][1]); });
       S.tape.visible = !!tp; if (tp) { const [a, b] = tp, l = Math.hypot(b[0] - a[0], b[1] - a[1]), T = S.tape.children; T[0].scale.x = l; T[0].position.set((a[0] + b[0]) / 2, 0.11, -(a[1] + b[1]) / 2); T[0].rotation.y = Math.atan2(b[1] - a[1], b[0] - a[0]); [a, b].forEach((p, i) => T[i + 1].position.set(p[0], 0.24, -p[1])); }
       S.wind.visible = !!e.wind; if (e.wind) S.wind.rotation.y = Math.atan2(e.wind.d[1], e.wind.d[0]);
@@ -224,13 +230,24 @@ window.CAST3D = (function () {
       return at;
     }
     me.cast = k => {
-      if (c === k) return; c = k; pts = [[-0.35, -0.2, 0], [0.45, 0.4, 0], [0, 0, 1.95], [c.target[0], c.target[1] + 0.35, 0], [c.target[0] + (c.s || 0) * 0.6, c.target[1], 0]]; { const e = c.src || {}; (e.marks || []).forEach(m => pts.push([m[0], m[1] + 0.35, 0])); if (e.wind) [-1, 1].forEach(d => pts.push([e.wind.p[0] + d * 1.4 * Math.abs(e.wind.d[0]), e.wind.p[1] + d * 1.4 * Math.abs(e.wind.d[1]), e.wind.p[2] + 0.5])); } lands = []; const end = Math.min(c.dur, c.e < 90 ? c.e + 0.9 : c.dur); let was = 1;
+      if (c === k) return; c = k;
+      if (c.bare) { pts = [[-0.35, -0.2, 0], [0.45, 0.4, 0], [0, 0, 1.95]]; lands = []; for (let t = 0; t <= c.f + 0.01; t += 0.03) pts.push(o.rod(c, t).tip); if (S.owner === me) setup(); cur = null; return; }
+      pts = [[-0.35, -0.2, 0], [0.45, 0.4, 0], [0, 0, 1.95], [c.target[0], c.target[1] + 0.35, 0], [c.target[0] + (c.s || 0) * 0.6, c.target[1], 0]]; { const e = c.src || {}; (e.marks || []).forEach(m => pts.push([m[0], m[1] + 0.35, 0])); if (e.wind) [-1, 1].forEach(d => pts.push([e.wind.p[0] + d * 1.4 * Math.abs(e.wind.d[0]), e.wind.p[1] + d * 1.4 * Math.abs(e.wind.d[1]), e.wind.p[2] + 0.5])); } lands = []; const end = Math.min(c.dur, c.e < 90 ? c.e + 0.9 : c.dur); let was = 1;
       for (let t = 0; t <= c.dur; t += 0.05) { const L = o.line(c, t), r = o.rod(c, t); if (t <= end) { pts.push(r.tip); L.forEach(p => pts.push(p)); } const z = L[4][2]; if (was > 0.12 && z <= 0.12) { let u = t; while (u < c.dur && o.line(c, u)[4][2] > 0.02) u += 0.02; lands.push(u); } was = z; }
       if (S.owner === me) setup(); cur = null;
     };
     const IK = (sh, hd, a, b, pole) => { const v = hd.clone().sub(sh), l = Math.min(v.length(), a + b - 0.004); v.normalize(); const x = (a * a - b * b + l * l) / (2 * l), h = Math.sqrt(Math.max(0, a * a - x * x)), n = pole.clone().addScaledVector(v, -pole.dot(v)).normalize(); return [sh.clone().addScaledVector(v, x).addScaledVector(n, h), sh.clone().addScaledVector(v, l)]; };
+    /* Weg der Spitze ohne Schnur: ganzer Weg blass, bis sweep gelb gepunktet, danach orange */
+    function way(t, un) {
+      [S.run, S.deep, S.anchor, S.fan, S.htrail, S.dots].concat(S.coils).forEach(x => { x.visible = false; }); S.U.ring.value.forEach(v => v.set(0, 0, 0, 0));
+      const at = u => P(o.rod(c, u).tip), sw = c.sweep || 0, b = Math.min(t, c.f); S.ghost.set(Array.from({length: 110}, (_, i) => at(c.f * i / 109)), () => un * 1.1);
+      S.start.position.copy(at(0)); S.start.scale.setScalar(un * 4.2);
+      const D = []; if (sw) { let d = 0, q = at(0); for (let u = 0; u <= sw && D.length < 90; u += 0.012) { const p = at(u); d += p.distanceTo(q); q = p; if (d > un * 10) { d = 0; D.push([p, u]); } } }
+      const m4 = new X.Matrix4(); for (let i = 0; i < 90; i++) { const z = D[i] && D[i][1] <= t ? un * 2.6 : 0; m4.makeScale(z, z, z); if (D[i]) m4.setPosition(D[i][0]); S.pdots.setMatrixAt(i, m4); } S.pdots.instanceMatrix.needsUpdate = true;
+      S.trail.visible = b > sw + 0.02; if (S.trail.visible) { S.trail.set(Array.from({length: 60}, (_, i) => at(mix(sw, b, i / 59))), i => un * mix(1.1, 1.8, i / 59)); S.trail.material.opacity = 0.95; }
+    }
     function pose(t, w, cam, H, text) {
-      const r = o.rod(c, t), L = o.line(c, t), hand = P(r.hand), tip = P(r.tip), ctl = P(r.c), dir = ctl.clone().sub(hand).normalize(), px = p => { return cam.position.distanceTo(p) * 2 * Math.tan(cam.fov * RAD / 2) / H; }, un = px(P([0, 2, 1]));
+      const r = o.rod(c, t), bare = !!c.bare, L = bare ? null : o.line(c, t), hand = P(r.hand), tip = P(r.tip), ctl = P(r.c), dir = ctl.clone().sub(hand).normalize(), px = p => { return cam.position.distanceTo(p) * 2 * Math.tan(cam.fov * RAD / 2) / H; }, un = px(P([0, 2, 1]));
       /* Körper lehnt sich etwas mit */
       const lean = Math.max(-0.06, Math.min(0.10, (r.hand[1] - 0.12) * 0.22)); S.body.rotation.x = -lean; S.body.position.y = 0.035;
       const sh = s => { const p = P([s * 0.195, -0.005 + 1.4 * Math.sin(lean), 1.455]); return p; };
@@ -241,6 +258,8 @@ window.CAST3D = (function () {
       /* Rute: Griff, Rolle, Blank mit Mindestbreite auf dem Bildschirm */
       const bz = new X.QuadraticBezierCurve3(hR, ctl.clone().add(hR).sub(hand), tip), B = Array.from({length: 34}, (_, i) => bz.getPoint(i / 33)); S.blank.set(B, (i, p) => Math.max(mix(0.0105, 0.0035, i / 33), un * mix(1.7, 0.85, i / 33)));
       S.grip.set([-0.13, -0.1, -0.03, 0.05, 0.12, 0.15].map(k => hR.clone().addScaledVector(dir, k)), i => Math.max([0.014, 0.019, 0.0175, 0.0185, 0.016, 0.010][i], un * 1.9)); const side = new X.Vector3().crossVectors(dir, new X.Vector3(0, 0, -1)); const dn = Math.abs(dir.y) > 0.97 ? new X.Vector3(0, 0, -1) : new X.Vector3(0, -1, 0).addScaledVector(dir, dir.y).normalize(); if (r.d[1] < 0) dn.set(0, 0, -1).addScaledVector(dir, dir.z).normalize(); S.reel.position.copy(hR).addScaledVector(dir, -0.10).addScaledVector(dn, 0.072); side.crossVectors(dir, dn); S.reel.quaternion.setFromRotationMatrix(new X.Matrix4().makeBasis(dn, dir, side.negate()));
+      [S.line, S.lead, S.fly, S.shade].forEach(x => { x.visible = !bare; }); [S.ghost, S.start, S.pdots].forEach(x => { x.visible = bare; });
+      if (bare) { way(t, un); return; }
       S.run.visible = !!c.hl; if (c.hl) S.run.set(curve([lh, lh.clone().lerp(B[7], 0.5), B[7]], 12), () => un * 0.8);
       /* Schnur: ab der Spitze glatt durch die Stützpunkte, das letzte Stück ist das Vorfach */
       const TR = track([tip].concat(L.map(p => P([p[0], p[1], c.deep ? p[2] : Math.max(p[2], 0.018)])))), Q = TR.getSpacedPoints(122), at = i => TR.getPoint(i / 5); if (!c.deep) Q.forEach(p => { const f = Math.max(0.018, un * 1.3) + 0.05 * Math.max(0, Math.min(1, (bank() + 0.05 + p.z) / 0.3)); if (p.y < f) p.y = f; });
@@ -249,13 +268,14 @@ window.CAST3D = (function () {
       const gz = p => -p.z > bank() ? 0.012 : 0.075; S.shade.set(Array.from({length: 60}, (_, i) => { const p = Q[Math.round(i / 59 * 122)]; return new X.Vector3(p.x, gz(p), p.z); }), () => un * 1.1);
       /* Spur der Spitze und Anker */
       const a0 = c.tr || 0, b0 = Math.max(a0 + 0.02, Math.min(t, c.f)); S.trail.visible = t > a0 + 0.03; if (S.trail.visible) { S.trail.set(Array.from({length: 60}, (_, i) => P(o.rod(c, mix(a0, b0, i / 59)).tip)), i => un * mix(0.6, 1.25, i / 59)); S.trail.material.opacity = t > c.e ? 0.18 : 0.88; }
-      const an = t >= c.a && t <= c.f; S.anchor.visible = an; if (an) { S.anchor.set(Array.from({length: 16}, (_, i) => at(4 + i / 15).setY(0.02)), () => Math.max(0.05, un * 4.2)); }
+      const an = t >= c.a && t <= c.f; S.anchor.visible = an; if (an) { const a1 = c.src?.ab || 4; S.anchor.material.color.set(c.src?.bad ? "#ff5a45" : "#3fd07a"); S.anchor.set(Array.from({length: 16}, (_, i) => at(a1 + (5 - a1) * i / 15).setY(0.03)), () => Math.max(0.05, un * 4.2)); }
       /* Ringe, wo die Fliege aufsetzt */
       let k = 0; S.U.ring.value.forEach(v => v.set(0, 0, 0, 0)); lands.forEach(u => { const g = t - u; if (g > 0 && g < 1.6 && k < 3) { const p = o.line(c, u)[4]; if (p[1] > bank()) S.U.ring.value[k++].set(p[0], p[1], 0.05 + g, Math.pow(1 - g / 1.6, 1.5)); } });
       const spot = signs(t, w, un, hR, lh);
       if (!text) return;
       /* Beschriftung */
-      for (const e in labels) labels[e]._on = false; const N = o.names, d2 = at(2); if (S.hoop.visible) label("ziel", N.ziel, S.hoop.position, 0, vn === "oben" ? -22 : -18, "c3-t"); if (c.s) label("str", N.str, S.arrow.position.clone().add(new X.Vector3(c.s < 0 ? -1.5 : 1.5, 0, 0)), 0, 17, "c3-t"); if (an) label("anker", N.anker, fp, 0, 20, "c3-g"); if (c.d && t > c.d - 0.15 && t < c.d + 0.3) label("dl", N.dl, d2, 34, 0, "c3-y"); (c.lab || []).forEach((l, i) => { if (t < l.t[0] || t > l.t[1]) return; const p = l.at ? spot[l.at] : l.i ? at(l.i) : tip, q = l.o || [l.i || l.at ? 0 : 30, l.i || l.at ? 20 : -20]; if (p) label("l" + i, l.txt, p, q[0], q[1], "c3-y"); });
+      for (const e in labels) labels[e]._on = false; const N = o.names, d2 = at(2); if (S.hoop.visible) label("ziel", N.ziel, S.hoop.position, 0, vn === "oben" ? -22 : -18, "c3-t"); if (c.s) label("str", N.str, S.arrow.position.clone().add(new X.Vector3(c.s < 0 ? -1.5 : 1.5, 0, 0)), 0, 17, "c3-t"); if (an) label("anker", N.anker, fp, 0, 20, c.src?.bad ? "c3-r" : "c3-g"); if (c.d && t > c.d - 0.15 && t < c.d + 0.3) label("dl", N.dl, d2, 34, 0, "c3-y"); (c.lab || []).forEach((l, i) => { if (t < l.t[0] || t > l.t[1] || (l.only && l.only !== vn)) return; const p = l.at ? spot[l.at] : l.i ? at(l.i) : tip, q = l.o || [l.i || l.at ? 0 : 30, l.i || l.at ? 20 : -20]; if (p) label("l" + i, l.txt, p, q[0], q[1], "c3-y"); });
+      if (c.src?.abox) label("abox", N.box, P([(c.src.abox[0] + c.src.abox[2]) / 2, c.src.abox[3], 0.02]), 0, vn === "oben" ? -14 : -16, "c3-t");
       if (c.src) { (c.src.marks || []).forEach((m, i) => { if (m[2]) label("m" + i, m[2], S.marks[i].position, 0, -18, "c3-t"); }); if (c.src.wind) label("wind", T("Wind", "Wind"), S.wind.position, 0, c.src.wind.dy || -34, "c3-t"); }
       const vis = Object.values(labels).filter(e => e._on);
       /* „Strömung“ und „Ziel“ weichen, wenn sie eine andere Beschriftung verdecken würden */
@@ -264,7 +284,7 @@ window.CAST3D = (function () {
     }
     /* t = Zeit im Wurf, w = Zeit fürs Wasser */
     me.draw = (t, w) => {
-      if (!c) return; own(); const now = performance.now();
+      if (!c) return; own(); lt = t; lw = w; const now = performance.now();
       if (stamp && now - stamp < 200 && !fix) { sum += now - stamp; if (++cnt === 40) { const m = sum / cnt; if (ref && m > ref * 0.85) { q /= 0.75; size(); fix = true; } else if (m > 30 && q > 0.5) { ref = m; q *= 0.75; size(); } else ref = 0; cnt = sum = 0; } } stamp = now;
       const R = S.ren; R.setScissorTest(false); R.setViewport(0, 0, W, H); R.shadowMap.autoUpdate = true;
       camera(now); S.U.t.value = w; pose(t, w, S.cam, H, true); R.render(S.scene, S.cam);
@@ -274,6 +294,7 @@ window.CAST3D = (function () {
       if (sub !== k || !sg) { sub = k; S.cam2.aspect = iw / ih; S.cam2.updateProjectionMatrix(); sg = goal(v2, [0, 0], S.cam2, iw, ih); }
       aim(S.cam2, sg); pose(t, w, S.cam2, ih * 1.25, false); R.setScissorTest(true); R.setScissor(x, H - y - ih, iw, ih); R.setViewport(x, H - y - ih, iw, ih); R.shadowMap.autoUpdate = false; R.render(S.scene, S.cam2); R.setScissorTest(false);
     };
+    me.still = () => { if (S.owner !== me || !S.ren || !c) return; me.draw(lt, lw); const k = document.createElement("canvas"); k.width = S.cv.width; k.height = S.cv.height; k.className = "c3-gl c3-still"; k.getContext("2d").drawImage(S.cv, 0, 0); const a = box.querySelector(".c3-still"); if (a) a.remove(); box.insertBefore(k, lab); };
     Object.assign(me, {go, turn, size, home: () => go(vn), moving: () => ct < 1, ready: () => { own(); return S.ready; }, get cv() { return S.cv; }});
     return me;
   }

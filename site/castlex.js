@@ -128,7 +128,7 @@
     {g: "line", n: ["Schnur abheben", "Line pick-up"],
       d: ["Der Anfang jedes Überkopfwurfs, und die häufigste Fehlerquelle.", "The start of every overhead cast, and the most common source of faults."],
       how: [["Rutenspitze unten, Schnur gestreckt.", "Rod tip low, line straight."], ["Gleichmäßig anheben, bis der Knoten zwischen Schnur und Vorfach das Wasser verlässt.", "Lift smoothly until the line-to-leader knot leaves the water."],
-        ["Dann zum Stopp beschleunigen, etwa auf 12 bis 1 Uhr.", "Then accelerate to the stop, at about 12 to 1 o'clock."]],
+        ["Dann zum Stopp beschleunigen, etwa auf 13 Uhr.", "Then accelerate to the stop, at about 1 o'clock."]],
       fix: ["Liegt lose Schnur auf dem Wasser, nicht dagegen ankämpfen: mit einem Rollwurf strecken und neu anfangen.", "If there's slack on the water, don't fight it: straighten it with a roll cast and start again."],
       v: ["aqe9h_Szh44", 158], src: ["ffipu", "ogrip"]},
     {g: "line", n: ["Abheben mit dem Rollwurf", "Roll-cast pick-up"],

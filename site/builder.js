@@ -117,14 +117,16 @@
   }
   /* unverändert gespeicherte Muster, die inzwischen neu gebunden sind (zwei Haken): auf die neue Fassung heben */
   const upRedo = (flyId, slots) => { const o = flyId && FB.OLD4[flyId]; return o && plain([...slots].sort(bySlot)) === plain([...o].sort(bySlot)) ? FLY(flyId).slots.map(s => ({ ...s })) : slots; };
-  /* auf den heutigen Stand (v = 4) bringen */
-  const current = (flyId, slots, v) => v >= 4 ? slots : upRedo(flyId, v >= 3 ? upHook(flyId, slots) : upgrade(flyId, slots, v));
-  let saved = store.get("flyento.builds", []).map(b => b && Array.isArray(b.slots) && !(b.v >= 4) ? { ...b, v: 4, slots: current(b.flyId, b.slots, b.v) } : b);
+  /* vor v = 5: Euro-Nymphen saßen auf längeren Haken, Bubble Emerger auf dem Klinkhamer-Haken */
+  const upShort = (flyId, slots) => { const f = flyId && FLY(flyId), o = f && FB.OLD5[flyId]; return o ? slots.map(s => s.type === "hook" && s.material === o ? { ...s, material: f.slots.find(x => x.type === "hook").material } : s) : slots; };
+  /* auf den heutigen Stand (v = 5) bringen */
+  const VER = 5, current = (flyId, slots, v) => v >= VER ? slots : upShort(flyId, v >= 4 ? slots : upRedo(flyId, v >= 3 ? upHook(flyId, slots) : upgrade(flyId, slots, v)));
+  let saved = store.get("flyento.builds", []).map(b => b && Array.isArray(b.slots) && !(b.v >= VER) ? { ...b, v: VER, slots: current(b.flyId, b.slots, b.v) } : b);
   /* Schreiben kann scheitern (privater Modus, Speicher voll): dann nicht „Gespeichert“ melden, sondern warnen */
   const NOSAVE = () => T("Speichern auf diesem Gerät nicht möglich (Speicher voll oder gesperrt). Nach dem Neuladen ist es weg.", "Saving on this device is not possible (storage full or blocked). It will be gone after a reload.");
   const persistSaved = () => store.set("flyento.builds", saved.slice(0, 40));
   let scratchWarned = false;
-  const persistScratch = () => { if (st.build && st.build.custom && !store.set("flyento.scratch", { v: 4, build: st.build, name: st.name }) && !scratchWarned) { scratchWarned = true; note(NOSAVE()); } };
+  const persistScratch = () => { if (st.build && st.build.custom && !store.set("flyento.scratch", { v: VER, build: st.build, name: st.name }) && !scratchWarned) { scratchWarned = true; note(NOSAVE()); } };
 
   function defaultSlot(type, flyType) {
     const d = {
@@ -316,7 +318,7 @@
   const selHtml = (t, f, label, opts, val) => `<label class="wi-f"><span class="wi-l">${label}</span><select data-f="${f}" data-t="${t}">${opts.map(([k, n]) => `<option value="${k}" ${String(k) === String(val) ? "selected" : ""}>${E(n)}</option>`).join("")}</select></label>`;
   /* Hakenauswahl: Umriss und Name, nach Art gruppiert; die kurze Hilfe steht beim gewählten Haken */
   const HOOK_SETS = [
-    [T("Trocken", "Dry"), [["dry", "Standard"], ["drywide", T("Weiter Bogen", "Wide gape")], ["drylong", T("Lang", "Long")], ["emerger", "Klinkhamer"]]],
+    [T("Trocken", "Dry"), [["dry", "Standard"], ["drywide", T("Weiter Bogen", "Wide gape")], ["drylong", T("Lang", "Long")], ["emerger", "Klinkhamer"], ["emshort", T("Emerger kurz", "Short emerger")]]],
     [T("Gebogen", "Curved"), [["midge", "Midge"], ["scud", "Scud"], ["czech", T("Larve", "Larva")], ["bigbug", T("Extralang", "Extra-long")]]],
     [T("Nymphe und Allround", "Nymph and all-round"), [["nymph", T("Nymphe", "Nymph")], ["allround", T("Allround", "All-round")], ["heavy", T("Kräftig", "Heavy")], ["shorty", T("Kurz", "Short")]]],
     [T("Jig und Streamer", "Jig and streamer"), [["jig", "Jig"], ["jigshort", T("Jig kurz", "Short jig")], ["jiglong", T("Jig lang", "Long jig")], ["streamer", "Streamer"]]]];
@@ -622,7 +624,7 @@
     if ((b = t.closest("[data-open]"))) { openGroup(b.dataset.open); return; }
     if ((b = t.closest("[data-act]"))) {
       const a = b.dataset.act; if (b.closest(".wb-menu") && a !== "load") b.closest(".wb-menu").open = false;
-      if (a === "save") { const sid = "b" + Date.now(); const fly = st.flyId && FLY(st.flyId); saved = [{ sid, v: 4, flyId: st.flyId, name: st.name || T("Meine Fliege", "My fly"), type: flyType(), custom: !fly, slots: st.build.slots.map(s => ({ ...s })), t: Date.now() }, ...saved.filter(x => !(x.flyId && x.flyId === st.flyId && x.name === st.name))].slice(0, 40); note(persistSaved() ? T("Gespeichert unter „Deine Builds“.", "Saved under “Your builds”.") : NOSAVE()); const seg = host.querySelector('[data-view="mine"]'); if (seg) seg.textContent = T("Deine Builds", "Your builds") + " (" + saved.length + ")"; }
+      if (a === "save") { const sid = "b" + Date.now(); const fly = st.flyId && FLY(st.flyId); saved = [{ sid, v: VER, flyId: st.flyId, name: st.name || T("Meine Fliege", "My fly"), type: flyType(), custom: !fly, slots: st.build.slots.map(s => ({ ...s })), t: Date.now() }, ...saved.filter(x => !(x.flyId && x.flyId === st.flyId && x.name === st.name))].slice(0, 40); note(persistSaved() ? T("Gespeichert unter „Deine Builds“.", "Saved under “Your builds”.") : NOSAVE()); const seg = host.querySelector('[data-view="mine"]'); if (seg) seg.textContent = T("Deine Builds", "Your builds") + " (" + saved.length + ")"; }
       else if (a === "retry") { noGL = false; if (window.FlyRender) FlyRender.revive(); pFly = null; const s = $("#bStage"); if (s) s.innerHTML = ""; paintPreview(); paintStep(); }
       else if (a === "undo") travel(st.undo, st.redo);
       else if (a === "redo") travel(st.redo, st.undo);
