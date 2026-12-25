@@ -1700,3 +1700,24 @@ button.ld-kn::before{content:"";position:absolute;inset:-8px -4px}
 .ld-cmp{display:grid;gap:6px;margin:10px 0 2px}
 .ld-bar{display:grid;grid-template-columns:minmax(120px,max-content) 1fr;gap:10px;align-items:center;font-size:13px;color:var(--soft)}
 .ld-bar i{height:6px;border-radius:9px;background:var(--water)}.ld-bar i.rod{background:var(--muted)}
+
+/* ---------- Probe & Wasserqualität ---------- */
+#pbStg{aspect-ratio:1.3}#pbStg.flat{display:none}
+h3.sub.pb-h{margin-top:2px}#pbCard h3{font-size:20px}#pbStg+.hint{margin:6px 0 0}.kst details.on>summary{background:var(--water-tint);border-radius:10px}.kst details p{margin:0;padding:2px 12px 12px 46px;font-size:14.5px}
+.tray{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;padding:12px 10px;border-radius:26px;border:9px solid #f7f8f6;background:radial-gradient(60% 44% at 26% 18%,rgba(255,255,255,.75),transparent 70%),radial-gradient(50% 40% at 78% 74%,rgba(255,255,255,.45),transparent 70%),linear-gradient(160deg,#eef3f1,#d3dfdb);box-shadow:0 0 0 1px rgba(20,40,34,.16),0 8px 22px rgba(10,30,24,.20),inset 0 5px 16px rgba(20,48,40,.32),inset 0 -2px 6px rgba(255,255,255,.7)}
+.tray button{display:grid;grid-template-rows:minmax(56px,auto) auto;justify-items:center;align-items:center;gap:4px;min-width:0;padding:8px 2px 6px;border:0;border-radius:16px;background:none;color:#1c2b26;cursor:pointer;touch-action:manipulation}
+.tray img{width:92%;height:auto;filter:drop-shadow(3px 5px 3px rgba(20,48,40,.34));transition:transform .2s}
+.tray button:nth-child(3n+2) img{transform:rotate(-9deg)}.tray button:nth-child(4n+1) img{transform:rotate(7deg)}.tray button:nth-child(5n) img{transform:rotate(-14deg)}
+.tray span{font-size:12.5px;font-weight:700;line-height:1.2;text-align:center}
+.tray button[aria-selected=true]{background:rgba(255,255,255,.82);box-shadow:0 0 0 2.5px #1d6474}.tray button:focus-visible{outline:3px solid #1d6474;outline-offset:2px}
+.pb-f{flex:none;width:132px;height:104px;border-radius:14px;overflow:hidden;background:#DDE9E2}.pb-f img{width:100%;height:100%;object-fit:cover;display:block}.pb-f .z{transform:scale(2.5);transform-origin:38% 54%}
+.tol{display:inline-flex;align-items:center;gap:7px;margin-top:6px;font-weight:700}.tol::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--am)}
+.a0{--am:#2f9e62}.a1{--am:#d9a02b}.a2{--am:#cf4a3a}
+.amp{display:grid;gap:10px;margin:10px 0}.amp article{padding:12px 14px;border:1px solid var(--border);border-left:7px solid var(--am);border-radius:14px;background:var(--card)}
+.amp h4{margin:0 0 6px;font-size:16px}.amp h4 span{margin-left:8px;font-size:14px;font-weight:500;color:var(--muted)}.amp p{margin:6px 0 0;font-size:14px;color:var(--soft)}
+.amp div{display:flex;flex-wrap:wrap;gap:6px}.amp button{display:grid;grid-template-rows:42px auto;justify-items:center;align-items:center;gap:2px;width:calc(25% - 5px);max-width:96px;padding:6px 2px;border:0;border-radius:12px;background:#e3ebe7;color:#1c2b26;cursor:pointer}.amp button img{max-width:66px;max-height:40px}.amp button span{font-size:11.5px;font-weight:700;line-height:1.15;text-align:center;overflow-wrap:anywhere}
+.sap{display:grid;gap:4px;margin:8px 0;padding:0;list-style:none}.sap>li{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 12px;align-items:center;padding:0 12px 0 0;border:1px solid var(--border);border-radius:12px;background:var(--card);overflow:hidden}
+.sap>li>b{grid-row:1/span 2;align-self:stretch;display:grid;place-items:center;min-height:46px;font-size:15px;color:#14201b;background:var(--sp)}.sap>li>div{padding:7px 0;display:flex;flex-wrap:wrap;gap:0 10px;align-items:baseline;font-size:14.5px}.sap>li>div span{font-size:13.5px;color:var(--muted)}
+.sap ul{grid-column:2;margin:-4px 0 0;padding:0 0 8px;list-style:none;display:grid;gap:3px;font-size:13.5px;color:var(--soft)}.sap ul li{display:flex;align-items:center;gap:8px}.sap ul img{width:46px;padding:3px 4px;border-radius:8px;background:#e3ebe7;flex:none}
+.sap .s0{--sp:#2456a6}.sap .s1{--sp:#86b7e6}.sap .s2{--sp:#2f7d50}.sap .s3{--sp:#a9d271}.sap .s4{--sp:#f3d84a}.sap .s5{--sp:#ef9d3f}.sap .s6{--sp:#c23429}.sap .s0>b,.sap .s2>b,.sap .s6>b{color:#fff}
+@media(min-width:900px){.tray{padding:20px 18px;gap:8px}.tray button{grid-template-rows:minmax(92px,auto) auto}.tray span{font-size:14px}.amp{grid-template-columns:repeat(3,minmax(0,1fr))}.sap>li{grid-template-columns:76px minmax(0,1fr) minmax(0,1fr)}.sap>li>b{grid-row:1}.sap ul{grid-column:3;margin:0;padding:6px 0}}

@@ -1,12 +1,12 @@
 "use strict";
-/* Drei Seiten mit der Unterwasser-Bühne (uw.js): Beute der Fische, Lebenszyklen (auch auf den Seiten der drei großen Ordnungen),
+/* Vier Seiten mit der Unterwasser-Bühne (uw.js): Beute der Fische, Probe & Wasserqualität, Lebenszyklen (auch auf den Seiten der drei großen Ordnungen),
    Technik nach Stadium. Hier stehen Ablauf, Bildpunkte und Karten; die Texte kommen aus neu.js (PREY), deep.js (DEEP), wissen.js (TECH, RISES)
    und data.js. uw.js und three.js laden erst, wenn eine Bühne ins Bild kommt; ohne WebGL 2 bleiben Bildpunkte und Texte. */
 (function waterPages() {
   const E = esc, VER = ((document.querySelector('script[src*="app.js"]') || {getAttribute: () => ""}).getAttribute("src").match(/v=(\d+)/) || [])[1] || "1";
   const load = () => loadThree(VER).then(() => window.UW || loadScript("uw.js?v=" + VER)).then(() => { if (!UW.supported()) throw new Error("WebGL2 fehlt"); });
   const cut = id => flySrc(`uw_${id}.webp`);
-  window.uwPics = "adams adams_std beetle bwo caddis caddislarva caddispupa cdcemerger cdcspent czech daveshopper f_barbel f_chub f_grayling f_minnow f_rainbow f_trout foamant frenchie gammarusbead griffith hares kaufmannstone klinkhammer muddler peepingcaddis perdigon prince ptn rustyspinner sanjuan scud shuttlecock stimulator zebra".split(" "); /* zum Speichern für unterwegs (neu.js) */
+  window.uwPics = "adams adams_std beetle bwo caddis caddislarva caddispupa cdcemerger cdcspent czech daveshopper f_barbel f_chub f_grayling f_minnow f_rainbow f_trout foamant frenchie gammarusbead griffith hares kaufmannstone klinkhammer muddler peepingcaddis perdigon prince ptn rustyspinner sanjuan scud shuttlecock stimulator zebra t_baetis t_klammer t_kriecher t_koecher t_rhyaco t_stein t_gamm t_mueck t_assel k_netzb k_netzv k_bein".split(" "); /* zum Speichern für unterwegs (neu.js) */
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, u) => a + (b - a) * u, ease = u => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); };
   /* Freigestellte Fliegen: Öhr (x, y) und Wasserlinie, je als Anteil von Breite und Höhe */
   const ANCH = {ptn: [.015, .28, .4], hares: [.025, .39, .4], frenchie: [.02, .375, .4], perdigon: [.02, .38, .4], klinkhammer: [.21, .77, .60], cdcemerger: [.02, .62, .55], bwo: [.02, .615, .72], adams: [.10, .60, .60], adams_std: [.015, .555, .72], rustyspinner: [.025, .755, .62], cdcspent: [.12, .68, .62], caddis: [.025, .545, .62], griffith: [.02, .53, .62], foamant: [.02, .37, .42], daveshopper: [.015, .36, .5], stimulator: [.02, .42, .60], beetle: [.02, .35, .45], shuttlecock: [.36, .78, .50]};
@@ -172,6 +172,55 @@
     g.addEventListener("click", e => { const b = e.target.closest("[data-lo]"); if (b) { k = b.dataset.lo; draw(); } }); draw();
   })();
   ["mayfly", "caddis", "stone"].forEach(k => { const n = document.getElementById("stage-" + k); if (n) life(n, k); });
+
+  /* ========== Probe & Wasserqualität ========== */
+  (function probe() {
+    const host = $("#tab-probe"); if (!host || typeof KICK_MAP === "undefined") return; let sel = 0, ph = -1, S = null;
+    const tier = k => cut("t_" + k), CAP = [T("Netz auf den Grund, Öffnung gegen die Strömung", "Net on the bottom, opening into the current"), T("1 m oberhalb kicken, 20–30 Sekunden", "Kick 1 m upstream, 20–30 seconds"), T("Netz heben und in die Schale kippen", "Lift the net, empty it into the tray"), T("Alle Tiere sofort zurücksetzen", "Put all animals back right away")], STEP = [1, 2, 3, 5];
+    host.innerHTML = `<div class="page-head"><h2>${T("Probe &amp; Wasserqualität", "Sampling &amp; water quality")}</h2><p>${T("Mit einem Netz in wenigen Minuten sehen, was im Wasser lebt, und daraus Fliege und Gewässerzustand ableiten.", "Use a net to see in a few minutes what lives in the water, and work out the fly and the condition of the stream from it.")}</p></div>
+      <div class="uw-g"><div><div class="uw" id="pbStg"><div class="uw-cap" aria-hidden="true"></div>${PAUSE}</div><p class="hint">${T("Tiere im Bild vergrößert.", "Animals in the picture are enlarged.")}</p></div>
+        <div><h3 class="sub pb-h">${T("Kick-Sampling in 6 Schritten", "Kick sampling in 6 steps")}</h3><div class="tri-l kst">${KICK_STEPS.map((s, i) => `<details name="kick"${i ? "" : " open"}><summary><b>${i + 1}</b>${E(s[0])}</summary><p>${E(s[1])}</p></details>`).join("")}</div>
+        <div class="flowhl">${T("<b>Nicht in Laichgruben kicken:</b> Forellen laichen im Herbst und Winter, Äschen im Frühjahr im Kies. Aufgewühlte Kiesflächen ohne Algenbewuchs und flache Gruben sind meist Laichplätze: Lass sie in Ruhe.", "<b>Don't kick in redds:</b> trout spawn in the gravel in fall and winter, grayling in spring. Disturbed gravel patches without algae growth and shallow pits are usually spawning sites: leave them alone.")}</div></div></div>
+      <h3 class="sub">${T("Was ist in deiner Schale?", "What is in your tray?")}</h3><p class="hint">${T("Tier antippen: Du siehst, was es ist und welche Fliege passt.", "Tap an animal: you see what it is and which fly matches.")}</p>
+      <div class="uw-g pb-g"><div><div class="tray" role="tablist" aria-label="${T("Tiere in der Schale", "Animals in the tray")}">${KICK_MAP.map((k, i) => `<button type="button" role="tab" data-pt="${i}"><img src="${tier(k[0])}" alt="" loading="lazy"><span>${E(k[1])}</span></button>`).join("")}</div></div><div id="pbCard" aria-live="polite"></div></div>
+      <p class="hint">${T("Nimm die Tiere, die am häufigsten sind und in der Größe passen. Der Fisch frisst, was massenhaft da ist.", "Go by the animals that are most common and match them in size. Fish eat what is there in large numbers.")}</p>
+      <h3 class="sub">${T("Was die Probe über das Wasser sagt", "What the sample tells you about the water")}</h3>
+      <p>${T("Eintags-, Stein- und Köcherfliegen (EPT) reagieren empfindlich auf Verschmutzung. Viele verschiedene EPT-Tiere deuten auf gute Wasserqualität hin. Überwiegen rote Zuckmückenlarven und Wasserasseln, ist die Strecke belastet oder schlammig.", "Mayflies, stoneflies and caddisflies (EPT) are sensitive to pollution. Many different EPT animals point to good water quality. If red midge larvae and aquatic sowbugs dominate, the stretch is polluted or silty.")}</p>
+      <div class="amp">${AMPEL.map((a, n) => `<article class="a${n}"><h4>${E(a[0])}<span>${E(a[1])}</span></h4><div>${KICK_MAP.map((k, i) => k[9] === n ? `<button type="button" data-pt="${i}" data-up="1"><img src="${tier(k[0])}" alt="" loading="lazy"><span>${E(k[1])}</span></button>` : "").join("")}</div><p>${E(a[2])}</p></article>`).join("")}</div>
+      <p class="hint">${T("Grobe Faustregel. Die Toleranz schwankt auch innerhalb der Gruppen; genauere Werte gibt es auf Familienebene.", "Rough rule of thumb. Tolerance also varies within the groups; more precise values exist at family level.")}</p>
+      <h3 class="sub">${T("Beispiel: Saprobien-System", "Example: saprobic system")}</h3><p class="hint">${T("Gewässergüte nach Zeigerarten: Jede Art hat einen Wert. Aus den Werten der gefundenen Arten wird der Index berechnet.", "Water quality by indicator species: every species has a value. The index is calculated from the values of the species found.")}</p>
+      <ol class="sap">${SAPRO.map((s, n) => `<li class="s${n}"><b>${s[0]}</b><div><strong>${E(s[1])}</strong><span>${T("Index", "Index")} ${E(s[2])}</span></div>${s[3].length ? `<ul>${s[3].map(x => `<li>${x[0] ? `<img src="${tier(x[0])}" alt="" loading="lazy">` : ""}${E(x[1])}</li>`).join("")}</ul>` : ""}</li>`).join("")}</ol>
+      <p class="hint">${T("Angaben nach dem Hessen-Verfahren (HLNUG). Die Grenzen sind gewässertypspezifisch und gelten nicht in allen Ländern gleich.", "Values follow the Hessen method (HLNUG). The limits are specific to each water type and are not the same in all countries.")}</p>`;
+    const box = $("#pbStg"), cap = box.querySelector(".uw-cap"), steps = [...host.querySelectorAll(".kst details")];
+    function card() {
+      const k = KICK_MAP[sel], a = AMPEL[k[9]], fl = k[5].map(flyBtn).join(""); host.querySelectorAll(".tray [data-pt]").forEach(b => b.setAttribute("aria-selected", +b.dataset.pt === sel));
+      $("#pbCard").innerHTML = `<article class="lc"><div class="lc-h pb-p"><span class="pb-f">${k[7] ? `<img src="${photo(k[7])}" alt=""${k[8] === "z" ? ' class="z"' : k[8] ? ` style="object-position:${k[8]}"` : ""}>` : `<img class="ct" src="${tier(k[0])}" alt="">`}</span><div><h3>${E(k[3])}</h3><span class="tol a${k[9]}">${E(a[0])}</span></div></div>
+        <h4>${T("Das siehst du", "What you see")}</h4><p>${E(k[2])}</p><h4>${T("Das bietest du an", "What you fish")}</h4><p>${E(k[4])}</p>${fl ? `<div class="fb">${fl}</div>` : ""}
+        ${GROUP_BY_ID[k[6]] ? `<div class="nb-act"><button type="button" class="btn" data-open="${k[6]}">${T("Insekt ansehen", "View the insect")}</button></div>` : ""}</article>`;
+    }
+    /* Ablauf: Netz setzen, kicken, Netz heben, Tiere zurücksetzen (Sekunden) */
+    const P = 16, A = 2.7, B = 9.9, C = 12.4, D = .62, IN = [["baetis", .15], ["stein", .19], ["gamm", .11], ["klammer", .15], ["rhyaco", .14], ["koecher", .13], ["kriecher", .14], ["mueck", .10]], N = 12;
+    const PUFF = (() => { const c = document.createElement("canvas"); c.width = c.height = 128; const g = c.getContext("2d"); let s = 7; const r = () => (s = (s * 16807) % 2147483647) / 2147483647; for (let i = 0; i < 34; i++) { const a = r() * 6.283, q = 30 * Math.sqrt(r()), x = 64 + q * Math.cos(a), y = 64 + q * Math.sin(a), R = 14 + 18 * r(), d = g.createRadialGradient(x, y, 0, x, y, R), k = Math.round(118 + 34 * r()); d.addColorStop(0, `rgba(${k},${Math.round(k * .86)},${Math.round(k * .64)},.27)`); d.addColorStop(1, `rgba(${k},${Math.round(k * .86)},${Math.round(k * .64)},0)`); g.fillStyle = d; g.fillRect(0, 0, 128, 128); } return c.toDataURL(); })();
+    const frame = (v, t, dt) => {
+      const tau = t % P, W = v.W, fx = -W * .29, nx = W * .11, s = v.spr, n = tau < A ? 0 : tau < B ? 1 : tau < C ? 2 : 3; if (n !== ph) { ph = n; cap.textContent = CAP[n]; steps.forEach((d, i) => d.classList.toggle("on", i === STEP[n])); }
+      const up = 1.22 * (1 - ease(tau / 1.9)) + 1.30 * ease((tau - B - .2) / 1.9), kick = ease((tau - A) / .5) * (1 - ease((tau - B + .6) / .6)), sway = .012 * Math.sin(t * 2.1) + .008 * Math.sin(t * 5.3);
+      ["k_netzb", "k_netzv"].forEach(k => { const q = s[k]; if (!q) return; q.on = up < 1.2; q.x = nx + .13 + up * .10; q.y = -D + .54 + up; q.rot = sway * (1 - up * .5) - up * .10; });
+      [["bein", 0, -.30, 0], ["bein2", -.12, -.20, 2.6]].forEach(([k, dx, z, o]) => { const q = s[k]; if (!q) return; const a = t * 6.4 + o, r = kick * .085 * Math.sin(a); q.on = true; q.rot = .02 + r; q.x = fx + dx + Math.sin(r) * .58; q.y = -D + .615 + kick * .030 * Math.max(0, Math.cos(a)) + (1 - Math.cos(r)) * .5; });
+      for (let i = 0; i < N; i++) { const q = s["p" + i]; if (!q) continue; const a = (tau - A - .15 - i * .56) / 3.4; q.on = a > 0 && a < 1; if (!q.on) continue; q.x = fx + .08 + a * (nx - fx + .34); q.y = -D + .07 + (.10 + .05 * Math.sin(i * 2.1)) * Math.sqrt(a) + .02 * Math.sin(t + i); q.w = .17 + .42 * a; q.rot = i * 1.3 + a * 1.2; q.a = .95 * Math.pow(Math.sin(Math.PI * Math.min(1, a * 1.02)), .6); }
+      IN.forEach(([k], i) => { const q = s["t_" + k]; if (!q) return; const T0 = A + .5 + i * .72, a = clamp((tau - T0) / 2.2, 0, 1), e = ease(a), j = (i * .618) % 1, ex = nx + .20 + .11 * j - .03 * (i % 2), ey = -D + .085 + .030 * (i % 3) + .035 * j; q.on = tau > T0;
+        if (tau < C) { const L = tau > B ? up : 0; q.a = Math.min(1, a * 9); q.x = mix(fx + .10, ex, a) + L * .10; q.y = mix(-D + .035, ey, e) + (.07 + .06 * j) * Math.sin(a * Math.PI) + L + .004 * Math.sin(t * 7 + i); q.rot = (i % 2 ? 1 : -1) * (1 - e) * (1.6 + j) + (j - .5) * .7 + .05 * Math.sin(t * 6 + i * 2) * (a < 1 ? 1 : .5); q.on = q.on && L < 1.25; }
+        else { const b = tau - C - .15 - i * .10, f = clamp(b / 2.1, 0, 1), x = mix(-W * .06, W * .30, ((i * 5) % 8) / 7); q.on = b > 0; q.a = Math.min(1, b * 4) * (1 - ease((tau - P + .45) / .4)); q.x = x + .10 * f; q.y = mix(.26, -D + .035, 1 - Math.pow(1 - f, 1.7)); q.rot = .5 * Math.sin(b * 3 + i) * (1 - f) + .06 * (j - .5); if (b > 0 && f > .16 && q.wet < .16) v.ring(x, .008); q.wet = b > 0 ? f : 0; } });
+      if (dt > 0) { const w = -D + .33 + up; if ((w > 0) !== (v.nw > 0) && v.nw != null) v.ring(nx + .1, .026); v.nw = w; }
+    };
+    const opts = {D, air: .44, flow: .62, rough: .030, murk: .16, weed: 0, seed: 27, t0: A + 3.4, stones: [[-.96, -.62, .11], [-.10, -.95, .13], [.92, -.5, .13], [-.52, -1.5, .20], [.46, -1.5, .17]],
+      sprites: [{id: "k_netzb", src: cut("k_netzb"), w: .60, z: -.20, order: 5}, {id: "bein", src: cut("k_bein"), w: .60, z: -.30, order: 5}, {id: "bein2", src: cut("k_bein"), w: .60, z: -.20, order: 6}].concat(IN.map(([k, w]) => ({id: "t_" + k, src: tier(k), w, z: -.16, order: 7, on: false})), [{id: "k_netzv", src: cut("k_netzv"), w: .60, z: -.12, order: 8}], Array.from({length: N}, (_, i) => ({id: "p" + i, src: PUFF, w: .2, z: -.10, order: 9, on: false}))),
+      label: T("Kick-Sampling im Fluss: Netz setzen, kicken, heben, zurücksetzen", "Kick sampling in the river: set the net, kick, lift, put back"), frame};
+    S = stage(box, opts); box._s = S; cap.textContent = CAP[1]; card();
+    host.addEventListener("click", e => {
+      const b = e.target.closest("[data-pt]"); if (b) { sel = +b.dataset.pt; card(); if (b.dataset.up) $(".tray").scrollIntoView({block: "center", behavior: "smooth"}); return; }
+      const o = e.target.closest("[data-open]"); if (o) openGroup(o.dataset.open);
+    });
+  })();
 
   /* ========== Technik nach Stadium ========== */
   (function tech() {

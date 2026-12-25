@@ -41,38 +41,41 @@ const PATTERNS = [
 ];
 
 /* ============ PROBE & WASSERQUALITÄT ============ */
+/* Kick-Sampling: [Kurztitel, Text]; Szene und Seite baut wasser.js */
 const KICK_STEPS = [
-  T("Prüfe vorher die Regeln: Das Entnehmen von Tieren aus dem Wasser kann eingeschränkt sein. In Bayern z. B. erstreckt sich das Fischereirecht auch auf Fischnährtiere, in Schottland ist das Stören von Laichbetten verboten. Frage den Bewirtschafter.", "Check the rules first: taking animals out of the water may be restricted. In Bavaria, for example, fishing rights also cover fish-food organisms, and in Scotland disturbing spawning beds is prohibited. Ask the fishery manager."),
-  T("Wähle eine Stelle mit Kies oder Steinen in Strömung. Stelle das Netz flussabwärts von dir senkrecht auf den Grund, die Öffnung gegen die Strömung. Du stehst direkt oberhalb des Netzes.", "Pick a spot with gravel or stones in the current. Set the net upright on the bottom downstream of you, with the opening facing into the current. You stand directly upstream of the net."),
-  T("Wirble mit den Füßen den Boden etwa einen Meter oberhalb des Netzes auf (kicken), etwa 20 bis 30 Sekunden. Die Tiere treiben ins Netz.", "Stir up the bottom with your feet about one meter upstream of the net (kicking) for about 20 to 30 seconds. The animals drift into the net."),
-  T("Kippe den Inhalt in eine helle Schale mit sauberem Wasser. So erkennst du Größe, Form und Farbe.", "Empty the contents into a light-colored tray with clean water. That way you can see size, shape and color."),
-  T("Vergleiche die häufigsten Tiere mit den Fliegen in deiner Box. Du brauchst keinen Artnamen, nur Größe, Form und Farbe.", "Compare the most common animals with the flies in your box. You don't need a species name, just size, shape and color."),
-  T("Setze alle Tiere sofort zurück ins Wasser, geschützte Arten (Krebse, Muscheln) sofort.", "Put all animals back in the water right away, protected species (crayfish, mussels) immediately.")
+  [T("Regeln prüfen", "Check the rules"), T("Prüfe vorher die Regeln: Das Entnehmen von Tieren aus dem Wasser kann eingeschränkt sein. In Bayern z. B. erstreckt sich das Fischereirecht auch auf Fischnährtiere, in Schottland ist das Stören von Laichbetten verboten. Frage den Bewirtschafter.", "Check the rules first: taking animals out of the water may be restricted. In Bavaria, for example, fishing rights also cover fish-food organisms, and in Scotland disturbing spawning beds is prohibited. Ask the fishery manager.")],
+  [T("Netz stellen", "Set the net"), T("Wähle eine Stelle mit Kies oder Steinen in Strömung. Stelle das Netz flussabwärts von dir senkrecht auf den Grund, die Öffnung gegen die Strömung. Du stehst direkt oberhalb des Netzes.", "Pick a spot with gravel or stones in the current. Set the net upright on the bottom downstream of you, with the opening facing into the current. You stand directly upstream of the net.")],
+  [T("Kicken", "Kick"), T("Wirble mit den Füßen den Boden etwa einen Meter oberhalb des Netzes auf (kicken), etwa 20 bis 30 Sekunden. Die Tiere treiben ins Netz.", "Stir up the bottom with your feet about one meter upstream of the net (kicking) for about 20 to 30 seconds. The animals drift into the net.")],
+  [T("In die Schale kippen", "Empty into a tray"), T("Kippe den Inhalt in eine helle Schale mit sauberem Wasser. So erkennst du Größe, Form und Farbe.", "Empty the contents into a light-colored tray with clean water. That way you can see size, shape and color.")],
+  [T("Vergleichen", "Compare"), T("Vergleiche die häufigsten Tiere mit den Fliegen in deiner Box. Du brauchst keinen Artnamen, nur Größe, Form und Farbe.", "Compare the most common animals with the flies in your box. You don't need a species name, just size, shape and color.")],
+  [T("Zurücksetzen", "Put everything back"), T("Setze alle Tiere sofort zurück ins Wasser, geschützte Arten (Krebse, Muscheln) sofort.", "Put all animals back in the water right away, protected species (crayfish, mussels) immediately.")]
 ];
+/* Fund aus dem Netz: [gerechnetes Bild uw_t_<id>, Kurzname, Merkmal, Gruppe, Angebot, Muster im Baukasten, Insektengruppe, Foto, Ausschnitt, Toleranz (0 empfindlich, 1 mittel, 2 tolerant)] */
 const KICK_MAP = [
-  [T("Schlanke Nymphe, 3 Schwanzfäden, schwimmt flink", "Slender nymph, 3 tails, swims quickly"), T("Eintagsfliege (z. B. Baetis)", "Mayfly (e.g. Baetis)"), "Pheasant Tail #16–20"],
-  [T("Flache, breite Nymphe unter Steinen, 2–3 Schwanzfäden", "Flat, wide nymph under stones, 2–3 tails"), T("Klammerer (Heptageniidae)", "Clinger (Heptageniidae)"), T("Hare’s Ear oder flache Nymphe #10–14", "Hare’s Ear or flat nymph #10–14")],
-  [T("Robuste Nymphe, ruppiges Aussehen, zwischen Steinen", "Sturdy nymph, rough-looking, between stones"), T("Kriecher (Ephemerellidae)", "Crawler (Ephemerellidae)"), "Hare’s Ear #12–16"],
-  [T("Larve im Köcher aus Sand oder Steinchen", "Larva in a case of sand or small stones"), T("Köcherfliege (z. B. Limnephilidae)", "Caddisfly (e.g. Limnephilidae)"), T("Köcherlarven-Imitation #10–14", "Cased caddis imitation #10–14")],
-  [T("Grüne oder gelbliche Larve ohne Köcher", "Green or yellowish larva without a case"), T("Freilebende Köcherfliege (Rhyacophila)", "Free-living caddisfly (Rhyacophila)"), "Czech Nymph, Green Rock Worm #10–14"],
-  [T("Große, kräftige Nymphe mit 2 Schwanzfäden", "Large, robust nymph with 2 tails"), T("Steinfliege", "Stonefly"), "Stonefly Nymph #6–10"],
-  [T("Seitlich gedrückt, krümmt sich, hüpft", "Flattened sideways, curls up, hops"), T("Flohkrebs (Gammarus)", "Scud (Gammarus)"), "Scud #12–16"],
-  [T("Rote oder helle Würmchen", "Red or pale little worms"), T("Zuckmückenlarven", "Midge larvae"), "Zebra Midge #16–20"],
-  [T("Flach, grau, viele Beine", "Flat, gray, many legs"), T("Wasserassel", "Aquatic sowbug"), T("Isopod / Scud in grau", "Isopod / scud in gray")]
+  ["baetis", T("Schwimmer", "Swimmer"), T("Schlanke Nymphe, 3 Schwanzfäden, schwimmt flink", "Slender nymph, 3 tails, swims quickly"), T("Eintagsfliege (z. B. Baetis)", "Mayfly (e.g. Baetis)"), "Pheasant Tail #16–20", ["ptn"], "baetidae", "sub_g-nigrobaetis-niger.jpg", "62% 50%", 1],
+  ["klammer", T("Klammerer", "Clinger"), T("Flache, breite Nymphe unter Steinen, 2–3 Schwanzfäden", "Flat, wide nymph under stones, 2–3 tails"), T("Eintagsfliege, Klammerer (Heptageniidae)", "Mayfly, clinger (Heptageniidae)"), T("Hare’s Ear oder flache Nymphe #10–14", "Hare’s Ear or flat nymph #10–14"), ["hares"], "heptageniidae", "sub_epeorus-pleuralis.jpg", "50% 60%", 0],
+  ["kriecher", T("Kriecher", "Crawler"), T("Robuste Nymphe, ruppiges Aussehen, zwischen Steinen", "Sturdy nymph, rough-looking, between stones"), T("Eintagsfliege, Kriecher (Ephemerellidae)", "Mayfly, crawler (Ephemerellidae)"), "Hare’s Ear #12–16", ["hares"], "ephemerellidae", "sub_g-ephemerella-notata.jpg", "", 0],
+  ["koecher", T("Mit Köcher", "Cased larva"), T("Larve im Köcher aus Sand oder Steinchen", "Larva in a case of sand or small stones"), T("Köcherfliege (z. B. Limnephilidae)", "Caddisfly (e.g. Limnephilidae)"), T("Köcherlarven-Imitation #10–14", "Cased caddis imitation #10–14"), ["peepingcaddis"], "limnephilidae", "sub_g-agapetus.jpg", "z", 1],
+  ["rhyaco", T("Ohne Köcher", "Caseless larva"), T("Grüne oder gelbliche Larve ohne Köcher", "Green or yellowish larva without a case"), T("Freilebende Köcherfliege (Rhyacophila)", "Free-living caddisfly (Rhyacophila)"), "Czech Nymph, Green Rock Worm #10–14", ["czech", "caddislarva"], "rhyacophilidae", "", "", 0],
+  ["stein", T("Steinfliege", "Stonefly"), T("Große, kräftige Nymphe mit 2 Schwanzfäden", "Large, robust nymph with 2 tails"), T("Steinfliege", "Stonefly"), "Stonefly Nymph #6–10", ["goldenstone", "kaufmannstone"], "perlidae", "sub_perla-bipunctata-grandis.jpg", "", 0],
+  ["gamm", T("Flohkrebs", "Scud"), T("Seitlich gedrückt, krümmt sich, hüpft", "Flattened sideways, curls up, hops"), T("Flohkrebs (Gammarus)", "Scud (Gammarus)"), "Scud #12–16", ["scud", "gammarusbead"], "gammarus", "ins_gammarus.jpg", "", 1],
+  ["mueck", T("Zuckmücke", "Midge larva"), T("Rote oder helle Würmchen", "Red or pale little worms"), T("Zuckmückenlarven", "Midge larvae"), "Zebra Midge #16–20", ["zebra"], "midge_larva", "ins_bloodworm.jpg", "", 2],
+  ["assel", T("Wasserassel", "Sowbug"), T("Flach, grau, viele Beine", "Flat, gray, many legs"), T("Wasserassel", "Aquatic sowbug"), T("Isopod / Scud in grau", "Isopod / scud in gray"), ["sowbug"], "asellus", "ins_asellus.jpg", "", 2]
 ];
 const AMPEL = [
-  [T("Empfindlich (gute Wasserqualität)", "Sensitive (good water quality)"), T("Steinfliegen allgemein, Klammerer (Heptageniidae), Kriecher (Ephemerellidae), viele Köcherfliegen (z. B. Rhyacophilidae, Brachycentridae)", "Stoneflies in general, clingers (Heptageniidae), crawlers (Ephemerellidae), many caddisflies (e.g. Rhyacophilidae, Brachycentridae)")],
-  [T("Mittel (breite Toleranz)", "Moderate (broad tolerance)"), T("Schwimmer (Baetidae), Netzbauer (Hydropsychidae), Köcherbauer (Limnephilidae, mittel bis empfindlich), Flohkrebse", "Swimmers (Baetidae), net-spinners (Hydropsychidae), case builders (Limnephilidae, moderate to sensitive), scuds")],
-  [T("Tolerant (belastete oder schlammige Strecken)", "Tolerant (polluted or silty stretches)"), T("Rote Zuckmückenlarven (Chironomus), Wasserasseln, Egel, Schlammröhrenwürmer", "Red midge larvae (Chironomus), aquatic sowbugs, leeches, sludge worms")]
+  [T("Empfindlich", "Sensitive"), T("gute Wasserqualität", "good water quality"), T("Steinfliegen allgemein, Klammerer (Heptageniidae), Kriecher (Ephemerellidae), viele Köcherfliegen (z. B. Rhyacophilidae, Brachycentridae)", "Stoneflies in general, clingers (Heptageniidae), crawlers (Ephemerellidae), many caddisflies (e.g. Rhyacophilidae, Brachycentridae)")],
+  [T("Mittel", "Moderate"), T("breite Toleranz", "broad tolerance"), T("Schwimmer (Baetidae), Netzbauer (Hydropsychidae), Köcherbauer (Limnephilidae, mittel bis empfindlich), Flohkrebse", "Swimmers (Baetidae), net-spinners (Hydropsychidae), case builders (Limnephilidae, moderate to sensitive), scuds")],
+  [T("Tolerant", "Tolerant"), T("belastete oder schlammige Strecken", "polluted or silty stretches"), T("Rote Zuckmückenlarven (Chironomus), Wasserasseln, Egel, Schlammröhrenwürmer", "Red midge larvae (Chironomus), aquatic sowbugs, leeches, sludge worms")]
 ];
+/* Güteklasse, Zustand, Index, Beispiele [gerechnetes Bild oder "", Text] */
 const SAPRO = [
-  ["I", T("unbelastet bis sehr gering belastet", "unpolluted to very slightly polluted"), T("unter 1,5", "below 1.5"), T("Perla marginata (Steinfliege, 1,2); Epeorus assimilis (Eintagsfliege, 1,3)", "Perla marginata (stonefly, 1.2); Epeorus assimilis (mayfly, 1.3)")],
-  ["I–II", T("gering belastet", "slightly polluted"), T("1,5–1,8", "1.5–1.8"), "–"],
-  ["II", T("mäßig belastet", "moderately polluted"), T("1,8–2,3", "1.8–2.3"), T("Brachycentrus subnubilus (Köcherfliege, 2,0); Gammarus roeseli (Flohkrebs, 2,2)", "Brachycentrus subnubilus (caddisfly, 2.0); Gammarus roeseli (scud, 2.2)")],
-  ["II–III", T("kritisch belastet", "critically polluted"), T("2,3–2,7", "2.3–2.7"), "–"],
-  ["III", T("stark verschmutzt", "heavily polluted"), T("2,7–3,2", "2.7–3.2"), T("Wasserassel Asellus aquaticus (2,8); Eintags-, Stein- und Köcherfliegen fehlen meist", "Aquatic sowbug Asellus aquaticus (2.8); mayflies, stoneflies and caddisflies are usually absent")],
-  ["III–IV", T("sehr stark verschmutzt", "very heavily polluted"), T("3,2–3,5", "3.2–3.5"), T("Rote Zuckmückenlarve Chironomus plumosus (3,4)", "Red midge larva Chironomus plumosus (3.4)")],
-  ["IV", T("übermäßig verschmutzt", "excessively polluted"), T("3,5–4,0", "3.5–4.0"), "–"]
+  ["I", T("unbelastet bis sehr gering belastet", "unpolluted to very slightly polluted"), T("unter 1,5", "below 1.5"), [["stein", T("Steinfliege Perla marginata 1,2", "Stonefly Perla marginata 1.2")], ["klammer", T("Eintagsfliege Epeorus assimilis 1,3", "Mayfly Epeorus assimilis 1.3")]]],
+  ["I–II", T("gering belastet", "slightly polluted"), T("1,5–1,8", "1.5–1.8"), []],
+  ["II", T("mäßig belastet", "moderately polluted"), T("1,8–2,3", "1.8–2.3"), [["", T("Köcherfliege Brachycentrus subnubilus 2,0", "Caddisfly Brachycentrus subnubilus 2.0")], ["gamm", T("Flohkrebs Gammarus roeseli 2,2", "Scud Gammarus roeseli 2.2")]]],
+  ["II–III", T("kritisch belastet", "critically polluted"), T("2,3–2,7", "2.3–2.7"), []],
+  ["III", T("stark verschmutzt", "heavily polluted"), T("2,7–3,2", "2.7–3.2"), [["assel", T("Wasserassel Asellus aquaticus 2,8", "Aquatic sowbug Asellus aquaticus 2.8")], ["", T("Eintags-, Stein- und Köcherfliegen fehlen meist", "Mayflies, stoneflies and caddisflies are usually absent")]]],
+  ["III–IV", T("sehr stark verschmutzt", "very heavily polluted"), T("3,2–3,5", "3.2–3.5"), [["mueck", T("Rote Zuckmückenlarve Chironomus plumosus 3,4", "Red midge larva Chironomus plumosus 3.4")]]],
+  ["IV", T("übermäßig verschmutzt", "excessively polluted"), T("3,5–4,0", "3.5–4.0"), []]
 ];
 
 /* ============ BEUTE DER FISCHE ============ */
@@ -362,24 +365,7 @@ const PREY = [
   window.atlasRowFor = id => { buildExtras(); return allRows().find(p => p[7] === id) || null; };
   window.atlasText = p => rowText(p);
 
-  /* ---------- Probe & Wasserqualität ---------- */
-  const tb = cmpTbl;
-  $("#tab-probe").innerHTML = `<div class="page-head"><h2>${T("Probe &amp; Wasserqualität", "Sampling &amp; water quality")}</h2><p>${T("Mit einem Netz in wenigen Minuten sehen, was im Wasser lebt, und daraus Fliege und Gewässerzustand ableiten.", "Use a net to see in a few minutes what lives in the water, and work out the fly and the condition of the stream from it.")}</p></div>
-    <h3 class="sub">${T("Kick-Sampling in 6 Schritten", "Kick sampling in 6 steps")}</h3>
-    <ol class="steps">${KICK_STEPS.map(s => `<li>${E(s)}</li>`).join("")}</ol>
-    <div class="flowhl">${T("<b>Nicht in Laichgruben kicken:</b> Forellen laichen im Herbst und Winter, Äschen im Frühjahr im Kies. Aufgewühlte Kiesflächen ohne Algenbewuchs und flache Gruben sind meist Laichplätze: Lass sie in Ruhe.", "<b>Don't kick in redds:</b> trout spawn in the gravel in fall and winter, grayling in spring. Disturbed gravel patches without algae growth and shallow pits are usually spawning sites: leave them alone.")}</div>
-    <h3 class="sub">${T("Was du findest und was du anbietest", "What you find and what you fish")}</h3>
-    ${tb([T("Das siehst du", "What you see"), T("Das ist es", "What it is"), T("Das bietest du an", "What you fish")], KICK_MAP)}
-    <p class="hint">${T("Nimm die Tiere, die am häufigsten sind und in der Größe passen. Der Fisch frisst, was massenhaft da ist.", "Go by the animals that are most common and match them in size. Fish eat what is there in large numbers.")}</p>
-    <h3 class="sub">${T("Was die Probe über das Wasser sagt", "What the sample tells you about the water")}</h3>
-    <p>${T("Eintags-, Stein- und Köcherfliegen (EPT) reagieren empfindlich auf Verschmutzung. Viele verschiedene EPT-Tiere deuten auf gute Wasserqualität hin. Überwiegen rote Zuckmückenlarven und Wasserasseln, ist die Strecke belastet oder schlammig.", "Mayflies, stoneflies and caddisflies (EPT) are sensitive to pollution. Many different EPT animals point to good water quality. If red midge larvae and aquatic sowbugs dominate, the stretch is polluted or silty.")}</p>
-    ${tb([T("Toleranz", "Tolerance"), T("Gruppen", "Groups")], AMPEL)}
-    <p class="hint">${T("Grobe Faustregel. Die Toleranz schwankt auch innerhalb der Gruppen; genauere Werte gibt es auf Familienebene.", "Rough rule of thumb. Tolerance also varies within the groups; more precise values exist at family level.")}</p>
-    <h3 class="sub">${T("Beispiel: Saprobien-System (Gewässergüte nach Indikatorarten)", "Example: saprobic system (water quality by indicator species)")}</h3>
-    ${tb([T("Güteklasse", "Quality class"), T("Zustand", "Condition"), T("Saprobienindex", "Saprobic index"), T("Beispiele", "Examples")], SAPRO)}
-    <p class="hint">${T("Angaben nach dem Hessen-Verfahren (HLNUG). Die Grenzen sind gewässertypspezifisch und gelten nicht in allen Ländern gleich.", "Values follow the Hessen method (HLNUG). The limits are specific to each water type and are not the same in all countries.")}</p>`;
-
-  /* ---------- Beute: die Seite selbst baut wasser.js ---------- */
+  /* ---------- Beute und Probe: die Seiten selbst baut wasser.js ---------- */
   /* Nachweise im Quellen-Verzeichnis (Ressourcen): je Fisch die Grundlage, dazu die verlinkten Arbeiten */
   addSrc("prey", PREY.map(x => [E(x.t) + ": " + E(x.src).replace(/^(Quellen?|Sources?):\s*/, "")]).concat([
     [T("Nature Scientific Reports: Äschenernährung", "Nature Scientific Reports: grayling diet"), "https://www.nature.com/articles/s41598-019-55000-5"],

@@ -378,10 +378,11 @@ window.FlyRender = (function () {
     if (o.flat != null) { F.vise.forEach(m => F.scene.add(m)); F.flat0 = null; }
     return ren.domElement;
   }
-  /* Bühne für andere Motive (knot3d.js, tie3d.js): F = {scene, meshes, vise, bg, c, r} zeichnen, count Teilbilder ab Nummer n; immer vor dem Bindetisch */
+  /* Bühne für andere Motive (knot3d.js, tie3d.js): F = {scene, meshes, vise, bg, c, r} zeichnen, count Teilbilder ab Nummer n; immer vor dem Bindetisch.
+     F.flat0 = eigener Hintergrund, F.raw = Ausgabe ohne Bildanpassung (zum Freistellen, build/bilder3d.js) */
   function stage(F, cam, w, h, n, count, lo) {
     const s = sceneId; sceneId = "bench"; cur = null;
-    try { init(); size(w, h); for (let i = 0; i < count; i++) pass(F, cam, ++n, lo); show(lo ? 0 : SHARP); } finally { sceneId = s; }
+    try { init(); size(w, h); for (let i = 0; i < count; i++) pass(F, cam, ++n, lo); show(F.raw ? -1 : lo ? 0 : SHARP); } finally { sceneId = s; }
     return ren.domElement;
   }
   const backdrop = () => { const b = new T3.Mesh(new T3.PlaneGeometry(2, 2), bgMat()); b.frustumCulled = false; b.renderOrder = -10; return b; };
