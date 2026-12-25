@@ -96,12 +96,7 @@ const netz=front=>K=>{const inn=a=>front?cs(a)>-.02:cs(a)<.02,W=K.f("post"),c=he
   /* Saum am Rahmen */for(let i=0;i<=120;i+=1){const a=(front?-.5:.5)*PI+i/120*PI,p=bag(a,.0),q=bag(a,.05);K.f("chen").add([p,q],1.0,hex("#5f6a58",1.1),1,.5);}
   if(front){K.s(tube([[0,32,0],[0,40,0]],1.7,16),"metal",B3.hex("#6d7479"),{big:1});K.s(tube([[0,38,0],[0,112,0]],1.35,18),"quill",hex("#a8743c",1.25));}};
 /* Watbein: Schuh und Wathose, Zehen nach rechts; Sohle bei y = 0 */
-const bein=K=>{const w1="#6f6b55",R=rng(9);
-  K.s(loft(t=>{const x=-10.5+29.5*t,e=Math.pow(egg(clamp(.05+t*.92,0,1)),.35);return{x,y:1.2,w:(4.7+1.1*sn(t*PI*1.05-.2))*e,h:1.5,b:1.3,e:4};},30,40),"rubber",hex("#1d1c1b"));for(let k=0;k<9;k++)for(const z of [-3,0,3])K.s(B3.put(loft(t=>({x:t*1.6-.8,w:1.1,h:.7,e:4}),3,12),[[-8.4+k*3,.1,z],[1,0,0],[0,1,0],[0,0,1]]),"rubber",hex("#161615"));
-  const top=t=>t<.36?mix(15.5,14.2,t/.36):mix(14.2,5.2,ss(.36,.88,t))*(t>.88?1-.45*Math.pow((t-.88)/.12,2):1);
-  K.s(loft(t=>{const x=-10+28*t,e=Math.pow(egg(clamp(.04+t*.93,0,1)),.42);return{x,y:2.4,w:(4.4+.9*sn(t*PI*1.1-.3))*e*(t<.4?.94:1),h:Math.max(.6,(top(t)-2.4)*Math.pow(e,.5)),b:.8,e:2.7};},46,44),"skin",hex("#6b5138"));
-  K.s(loft(t=>{const x=9.6+8.6*t,e=Math.pow(egg(clamp(.30+t*.67,0,1)),.5);return{x,y:2.3,w:5.35*e,h:4.0*e,b:.9,e:2.5};},16,40),"rubber",hex("#2b2622"));K.s(loft(t=>{const x=-10.6+6.6*t,e=Math.pow(egg(clamp(.04+t*.62,0,1)),.45);return{x,y:2.3,w:4.75*e,h:5.2*e,b:.9,e:2.6};},14,40),"rubber",hex("#2b2622"));
-  /* Schnürung */for(let k=0;k<5;k++){const t=.42+k*.075,x=-10+28*t,y=top(t)+.5;K.s(tube(cat([[x-.6,y-1.6,3.3],[x,y+.25,1.4],[x+.6,y+.4,0],[x,y+.25,-1.4]],6),.3,8),"thread",hex("#cfc3a0",1.2));for(const z of [3.2,-3.2])K.s(ell([x-.4,y-1.6,z],.5,.5,.3),"metal",B3.hex("#9aa0a4"));}
+const bein=K=>{const w1="#6f6b55";B3.boot(K,null,{k:.62});
   /* Kiesgamasche und Hosenbein mit Falten */
   const px=y=>-3.4+1.6*Math.pow(clamp((y-14)/90,0,1),1.2)*4;K.s(loft(t=>{const y=11.5+7.5*t;return{x:px(y)-.4,y,w:6.0+.5*sn(t*PI),h:6.8+.5*sn(t*PI),b:6.6};},16,44),"skin",hex("#3d3c34"));
   const env=y=>.22+.85*Math.exp(-Math.pow((y-22)/8,2))+.62*Math.exp(-Math.pow((y-66)/11,2)),fold=(y,a)=>env(y)*(.5*sn(y*.55+2.6*sn(a+y*.05))+.34*sn(y*.93+3.4*cs(a+y*.07)))+.34*sn(a*2+y*.09)+.16*sn(a*5+y*.13);

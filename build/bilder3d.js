@@ -29,6 +29,28 @@ window.B3 = (function () {
     [[0, 1], [R.length - 1, -1]].forEach(([k, s]) => { const b = p.length / 3, o = R[k]; P.forEach((q, j) => { p.push(...[0, 1, 2].map(a => f[0][a] + (q[0] + nor[j][0] * o[0]) * f[1][a] + (q[1] + nor[j][1] * o[0]) * f[2][a] + o[1] * f[3][a])); u.push((q[0] % 100) / 100, (q[1] % 100) / 100); }); tri.forEach(t => cap.push(...(s > 0 ? [b + t[0], b + t[1], b + t[2]] : [b + t[0], b + t[2], b + t[1]]))); });
     return {p, u, i: ix.concat(cap)};
   }
+  /* Band entlang eines Wegs mit fester Querachse B: Breite w längs B, Dicke d; Querschnitt kantig (e) */
+  function ribbon(P, B, w, d, e, sides) {
+    const p = [], u = [], ix = [], n = P.length; sides = sides || 20; e = 2 / (e || 6);
+    P.forEach((q, k) => { const t = k / (n - 1), b = typeof B === "function" ? norm(B(t)) : B, a = P[Math.max(0, k - 1)], c = P[Math.min(n - 1, k + 1)], g = norm(k === 0 && len(sub(P[0], P[n - 1])) < 1e-3 ? sub(P[1], P[n - 2]) : k === n - 1 && len(sub(P[0], P[n - 1])) < 1e-3 ? sub(P[1], P[n - 2]) : sub(c, a)), m = norm(cross(b, g)), W = (typeof w === "function" ? w(t) : w) / 2, D = (typeof d === "function" ? d(t) : d) / 2;
+      for (let j = 0; j <= sides; j++) { const h = j / sides * TAU, x = Math.cos(h), y = Math.sin(h), A = Math.sign(x) * Math.pow(Math.abs(x), e) * D, C = Math.sign(y) * Math.pow(Math.abs(y), e) * W; for (let i = 0; i < 3; i++) p.push(q[i] + m[i] * A + b[i] * C); u.push(t, j / sides); } });
+    for (let k = 0; k < n - 1; k++) for (let j = 0; j < sides; j++) { const a = k * (sides + 1) + j, b = a + sides + 1; ix.push(a, b, a + 1, b, b + 1, a + 1); }
+    for (const [k, s] of [[0, 1], [n - 1, -1]]) { const b = p.length / 3; p.push(...P[k]); u.push(0, 0); for (let j = 0; j <= sides; j++) { const o = (k * (sides + 1) + j) * 3; p.push(p[o], p[o + 1], p[o + 2]); u.push(0, 0); } for (let j = 0; j < sides; j++) s > 0 ? ix.push(b, b + 1 + j, b + 2 + j) : ix.push(b, b + 2 + j, b + 1 + j); }
+    return {p, u, i: ix};
+  }
+  /* Stoff: Netz aus loft mit Falten f(t, Winkel) entlang der Richtung von der Achse weg */
+  const cloth = (st, seg, sides, f) => { const G = loft(st, seg, sides); seg = seg || 40; sides = sides || 36; for (let k = 0; k <= seg; k++) { const q = st(k / seg), c = [q.x, q.y || 0, q.z || 0]; for (let j = 0; j <= sides; j++) { const o = (k * (sides + 1) + j) * 3, d = [0, 1, 2].map(i => G.p[o + i] - c[i]), l = len(d) || 1, h = f(k / seg, j / sides * TAU); for (let i = 0; i < 3; i++) G.p[o + i] += d[i] / l * h; } } return G; };
+  /* Watschuh: Ferse −x, Zehen +x, Sohle bei y = 0; put = Lage */
+  function boot(K, f, o) {
+    o = o || {}; const sn = Math.sin, S = (G, m, c, k) => K.s(f ? put(G, f) : G, m, hex(c, k)), g = o.k || 1;
+    S(loft(t => { const x = -10.5 + 29.5 * t, e = Math.pow(egg(clamp(.05 + t * .92, 0, 1)), .35); return {x, y: 1.2, w: (4.7 + 1.1 * sn(t * PI * 1.05 - .2)) * e, h: 1.5, b: 1.3, e: 4}; }, 30, 40), "rubber", o.sole || "#1d1c1b", g);
+    for (let k = 0; k < 9; k++) for (const z of [-3, 0, 3]) S(put(loft(t => ({x: t * 1.6 - .8, w: 1.1, h: .7, e: 4}), 3, 12), [[-8.4 + k * 3, .1, z], X, Y, Z]), "rubber", "#161615", g);
+    const top = t => t < .36 ? mix(15.5, 14.2, t / .36) : mix(14.2, 5.2, ss(.36, .88, t)) * (t > .88 ? 1 - .45 * Math.pow((t - .88) / .12, 2) : 1);
+    S(loft(t => { const x = -10 + 28 * t, e = Math.pow(egg(clamp(.04 + t * .93, 0, 1)), .42); return {x, y: 2.4, w: (4.4 + .9 * sn(t * PI * 1.1 - .3)) * e * (t < .4 ? .94 : 1), h: Math.max(.6, (top(t) - 2.4) * Math.pow(e, .5)), b: .8, e: 2.7}; }, 46, 44), "skin", o.col || "#6b5138", g);
+    S(loft(t => { const x = 9.6 + 8.6 * t, e = Math.pow(egg(clamp(.30 + t * .67, 0, 1)), .5); return {x, y: 2.3, w: 5.35 * e, h: 4.0 * e, b: .9, e: 2.5}; }, 16, 40), "rubber", "#2b2622", g); S(loft(t => { const x = -10.6 + 6.6 * t, e = Math.pow(egg(clamp(.04 + t * .62, 0, 1)), .45); return {x, y: 2.3, w: 4.75 * e, h: 5.2 * e, b: .9, e: 2.6}; }, 14, 40), "rubber", "#2b2622", g);
+    for (let k = 0; k < 5; k++) { const t = .42 + k * .075, x = -10 + 28 * t, y = top(t) + .5; S(FM.sweep(cat([[x - .6, y - 1.6, 3.3], [x, y + .25, 1.4], [x + .6, y + .4, 0], [x, y + .25, -1.4]], 6), .3, 8), "thread", "#cfc3a0", g * 1.2); for (const z of [3.2, -3.2]) S(ell([x - .4, y - 1.6, z], .5, .5, .3), "metal", "#9aa0a4"); }
+    if (o.shaft) { /* Schaft mit Polsterrand und Öffnung */ S(loft(t => { const y = 11 + 8 * t; return {x: -3.6, y, w: 5.2 + .5 * sn(t * PI), h: 6.4 + .3 * sn(t * PI), b: 6.2}; }, 16, 44), "skin", o.shaftCol || "#4b4637", g); const R = Array.from({length: 49}, (_, k) => { const a = k / 48 * TAU; return [-3.5 + 6.2 * Math.cos(a), 19.2 + .5 * Math.cos(a), 5.1 * sn(a)]; }); S(FM.sweep(R, 1.15, 14), "fur", "#26251f", g); S(ell([-3.5, 18.6, 0], 5.4, .5, 4.4), "fur", "#0f0e0c", g); S(FM.sweep(cat([[-9.6, 16, 0], [-11.6, 20, 0], [-10.6, 23.4, 0], [-9, 19.6, 0]], 6), .55, 10), "thread", "#cf7a2c", g); }
+  }
   const rrect = (w, h, r, n) => { const o = []; n = n || 8; [[w / 2 - r, h / 2 - r, 0], [-w / 2 + r, h / 2 - r, 1], [-w / 2 + r, -h / 2 + r, 2], [w / 2 - r, -h / 2 + r, 3]].forEach(([x, y, q]) => { for (let k = 0; k <= n; k++) { const a = (q + k / n) * PI / 2; o.push([x + r * Math.cos(a), y + r * Math.sin(a)]); } }); return o; };
   const oval = (a, b, n) => Array.from({length: n || 40}, (_, k) => [a * Math.cos(k / (n || 40) * TAU), b * Math.sin(k / (n || 40) * TAU)]);
 
@@ -54,5 +76,5 @@ window.B3 = (function () {
   }
   const fit = (r, w, h, pad) => { const s = Math.min(w / r.w, h ? h / r.h : 9) * (1 - (pad || 0)), c = document.createElement("canvas"); c.width = h && pad != null ? w : Math.round(r.w * s); c.height = h && pad != null ? h : Math.round(r.h * s); const x = c.getContext("2d"); x.imageSmoothingQuality = "high"; const a = Math.round(r.w * s), b = Math.round(r.h * s); x.drawImage(r.k, r.x0, r.y0, r.w, r.h, (c.width - a) / 2, (c.height - b) / 2, a, b); return c; };
   async function save(c, name, q) { const b = await new Promise(r => c.toBlob(r, "image/webp", q || .82)); await fetch("http://127.0.0.1:8791/" + name + ".webp", {method: "POST", body: new Blob([await b.arrayBuffer()])}); return name + " " + c.width + "x" + c.height + " " + (b.size / 1024).toFixed(1) + " KB"; }
-  return {T3, FM, turn, cat, mix, clamp, add, sub, mul, len, norm, cross, X, Y, Z, PI, TAU, rng, ss, hex, lin, loft, egg, put, ell, slab, rrect, oval, tube: (p, r, n) => FM.sweep(p, r, n || 10), build, cut, fit, save};
+  return {T3, FM, turn, cat, mix, clamp, add, sub, mul, len, norm, cross, X, Y, Z, PI, TAU, rng, ss, hex, lin, loft, egg, put, ell, slab, ribbon, cloth, boot, rrect, oval, tube: (p, r, n) => FM.sweep(p, r, n || 10), build, cut, fit, save};
 })();
