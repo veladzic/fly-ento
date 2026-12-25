@@ -1,7 +1,7 @@
 "use strict";
-/* Muster-Atlas, Probe & Wasserqualität, Beute der Fische, Offline-Modus */
+/* Angaben zu den Mustern (Baukasten), Probe & Wasserqualität, Beute der Fische, Offline-Modus */
 
-/* ============ MUSTER-ATLAS ============ */
+/* ============ MUSTER: Vorbild, Haken, Einsatz (gezeigt in „Fliegen bauen“) ============ */
 const PATTERNS = [
   ["Pheasant Tail", T("Nymphe", "Nymph"), T("Schlanke Eintagsfliegen-Nymphen (Baetis, Sumpfeintagsfliegen)", "Slender mayfly nymphs (Baetis, prong-gilled mayflies)"), "#12–18", T("ganzjährig, Standardnymphe", "year-round, standard nymph"), ["baetidae", "leptophlebiidae"], "pheasant-tail", "ptn"],
   ["Gold Ribbed Hare’s Ear", T("Nymphe", "Nymph"), T("Kriecher, Klammerer und Köcherfliegenlarven: ein Allrounder", "Crawlers, clingers and caddis larvae: an all-rounder"), "#10–16", T("ganzjährig", "year-round"), ["ephemerellidae", "heptageniidae", "limnephilidae"], "hares-ear"],
@@ -112,7 +112,6 @@ const PREY = [
 (function neuPages() {
   const E = esc;
   const pill = id => GROUP_BY_ID[id] ? `<button type="button" class="pill" data-open="${id}">${E(GROUP_BY_ID[id].de)}</button>` : "";
-  const openDelegate = el => el.addEventListener("click", e => { const b = e.target.closest("[data-open]"); if (b) openGroup(b.dataset.open); });
   const fold = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 
   /* ---------- Atlas ---------- */
@@ -158,13 +157,9 @@ const PREY = [
     gammarusbead: [T("Nymphe", "Nymph"), T("Flohkrebs", "Scud"), "#16", T("krautreiche Strecken, ganzjährig", "weedy stretches, year-round"), ["gammarus"]],
     biotnymph: [T("Nymphe", "Nymph"), T("Flache Steinklammerer-Nymphen", "Flat clinger nymphs"), "#14", T("steiniger Grund, schnelles Wasser", "stony bottom, fast water"), ["heptageniidae"]],
     cdcjigstreamer: ["Streamer", T("Kleine Fischchen, viel Bewegung durch CDC", "Small fish, plenty of movement from CDC"), "#10", T("kleine Streamer an der leichten Rute", "small streamers on a light rod"), []],
-    jigzonker: ["Streamer", T("Kleinfische, läuft mit der Hakenspitze nach oben", "Baitfish, rides hook point up"), "#8", T("dicht über dem Grund", "close to the bottom"), []],
     gulpsculp: ["Streamer", T("Kleine Koppe oder Flusskrebs", "Small sculpin or crayfish"), "#10–12", T("dicht über dem Grund", "close to the bottom"), []],
-    polarjig: ["Streamer", T("Kleinfische, sinkt schnell", "Baitfish, sinks fast"), "#8", T("tiefe Rinnen, kurze Züge", "deep runs, short strips"), []],
     jigpin: ["Streamer", T("Koppe am Grund", "Sculpin on the bottom"), "#6", T("tiefe Gumpen", "deep pools"), []],
-    bellyflop: ["Streamer", T("Koppe am Grund", "Sculpin on the bottom"), "#6", T("schnelles, tiefes Wasser", "fast, deep water"), []],
     jiggyfat: ["Streamer", T("Kleinfisch mit dunklem Rücken", "Baitfish with a dark back"), "#6", T("Kleinfische am Ufer", "baitfish along the banks"), []],
-    silverfish: ["Streamer", T("Heller, glänzender Kleinfisch", "Pale, shiny baitfish"), "#10", T("Taschenwasser, kurze Züge", "pocket water, short strips"), []],
     crayjig: ["Streamer", T("Kleiner Flusskrebs", "Small crayfish"), "#12", T("steiniger Grund, Forelle und Barsch", "stony bottom, trout and perch"), []],
     flashgrab: ["Streamer", T("Blinkender Kleinfisch", "Flashing baitfish"), "#4", T("trübes Wasser", "murky water"), []],
     cdcdun: [T("Trockenfliege", "Dry fly"), T("Eintagsfliegen-Dun mit CDC-Flügel, sehr natürlich im Film", "Mayfly dun with CDC wing, very natural in the film"), "#14–20", T("ruhiges Wasser, selektive Fische", "calm water, selective fish"), ["baetidae", "ephemerellidae"]],
@@ -213,31 +208,45 @@ const PREY = [
     squirmy: [T("Nymphe", "Nymph"), T("Wurm, sehr beweglich", "Worm, very lively"), "#10–14", T("nach Regen, Hochwasser", "after rain, high water"), []],
     clouser: ["Streamer", T("Kleinfische und Brut, läuft mit der Hakenspitze nach oben", "Baitfish and fry, rides hook point up"), "#2–8", T("Seen, tiefe Rinnen, Barsch und Hecht", "lakes, deep runs, perch and pike"), []],
     zonker: ["Streamer", T("Kleinfische; der Kaninchenstreifen bewegt sich lebendig", "Baitfish; the rabbit strip moves in a lifelike way"), "#2–8", T("Hochwasser, große Forellen", "high water, big trout"), []],
-    sculpin: ["Streamer", T("Koppe (Groppe) am Grund", "Sculpin on the bottom"), "#2–6", T("Dämmerung, große Bachforellen", "dusk, big brown trout"), []],
     mickeyfinn: ["Streamer", T("Klassischer Bucktail in Gelb und Rot: Kleinfische", "Classic bucktail in yellow and red: baitfish"), "#6–10", T("trübes Wasser, Bachforelle", "murky water, brown trout"), []],
     blackghost: ["Streamer", T("Klassischer Federstreamer: Kleinfische", "Classic feather-wing streamer: baitfish"), "#4–10", T("Seen, Dämmerung", "lakes, dusk"), []],
     grayghost: ["Streamer", T("Klassischer Federstreamer: Stint (Smelt) und andere schlanke Kleinfische", "Classic feather-wing streamer: smelt and other slender baitfish"), "#2–8", T("Seen, Frühjahr", "lakes, spring"), []],
     eggleech: ["Streamer", T("Egel mit Ei-Kopf", "Leech with an egg head"), "#4–10", T("Herbst und Winter, zur Laichzeit", "fall and winter, during spawning"), ["leech"]],
     bunnyleech: ["Streamer", T("Egel aus Kaninchenstreifen", "Rabbit-strip leech"), "#4–10", T("Seen, trübes Wasser", "lakes, murky water"), ["leech"]],
     sexdungeon: ["Streamer", T("Großer Gelenkstreamer (Kelly Galloup): Koppe, Krebs, Kleinfisch", "Large articulated streamer (Kelly Galloup): sculpin, crayfish, baitfish"), T("#1/0 vorn, #2 hinten", "#1/0 front, #2 rear"), T("Hochwasser, große Bachforellen, Herbst", "high water, big brown trout, fall"), []],
-    minidungeon: ["Streamer", T("Kleiner Gelenkstreamer", "Small articulated streamer"), "#4–6", T("Herbst, Bachforellen", "fall, brown trout"), []],
-    homeinvader: ["Streamer", T("Einhaken-Streamer (Doug McKnight): Kleinfische, kleine Forellen, Koppen", "Single-hook streamer (Doug McKnight): baitfish, small trout, sculpins"), "#2–6", T("Herbst, große Forellen", "fall, big trout"), []],
-    circuspeanut: ["Streamer", T("Gelenkstreamer (Russ Maddin): Koppe", "Articulated streamer (Russ Maddin): sculpin"), T("#6–8 (Original), größere Varianten üblich", "#6–8 (original), larger variants common"), T("Herbst, trübes Wasser", "fall, murky water"), []],
+    circuspeanut: ["Streamer", T("Gelenkstreamer (Russ Maddin): Koppe", "Articulated streamer (Russ Maddin): sculpin"), T("#6 vorn, #8 hinten, größere Varianten üblich", "#6 front, #8 rear, larger variants common"), T("Herbst, trübes Wasser", "fall, murky water"), []],
     sparkleminnow: ["Streamer", T("Glitzernder Kleinfisch", "Flashy baitfish"), "#4–8", T("klares Wasser, sonnige Tage", "clear water, sunny days"), []],
     kreelex: ["Streamer", T("Blinkender Kleinfisch aus Flash", "Flashing baitfish made of flash"), "#2–6", T("trübes Wasser, Barsch und Forelle", "murky water, perch and trout"), []],
     dahlberg: ["Streamer", T("Hirschhaar-Diver: Maus, Frosch oder Kleinfisch an der Oberfläche", "Deer-hair diver: mouse, frog or baitfish at the surface"), "#2–6", T("Hecht und Barsch, Abenddämmerung", "pike and perch, at dusk"), []],
     deceiver: ["Streamer", T("Beutefisch, im Süß- und Salzwasser", "Baitfish, in fresh and salt water"), "#2–6", T("Hecht, Meer", "pike, sea"), []],
-    coneheadmuddler: ["Streamer", T("Koppe und Heuschrecke, Kegelkopf sinkt", "Sculpin and grasshopper, cone head sinks"), "#4–10", T("Dämmerung, trübes Wasser", "dusk, murky water"), ["caelifera"]],
     maraboumuddler: ["Streamer", T("Muddler mit Marabou-Schwanz: Koppe", "Muddler with marabou tail: sculpin"), "#4–10", T("Dämmerung", "dusk"), []],
-    slumpbuster: ["Streamer", T("Kleinfische; Flügel und Kragen aus Eichhörnchen-Zonkerstreifen (Pine Squirrel)", "Baitfish; wing and collar of squirrel zonker strip (pine squirrel)"), "#4–10", T("ganzjährig, Hochwasser", "year-round, high water"), []],
-    meatwhistle: ["Streamer", T("Jig-Streamer: Krebs und Koppe", "Jig streamer: crayfish and sculpin"), "#1/0–2", T("Barsch, große Forellen", "perch, big trout"), []],
-    jjspecial: ["Streamer", T("Bugger mit Gummibeinen: Kleinfische und Krebse", "Bugger with rubber legs: baitfish and crayfish"), "#4–8", T("Hochwasser, trübes Wasser", "high water, murky water"), []],
-    autumnsplendor: ["Streamer", T("Braun-oranger Bugger mit Gummibeinen", "Brown-orange bugger with rubber legs"), "#4–8", T("Herbst, Bachforellen", "fall, brown trout"), []],
-    complextwist: ["Streamer", T("Bugger-artiger Streamer: Chenille und zwei Schlappen-Federn zusammen verdrillt", "Bugger-style streamer: chenille and two schlappen feathers twisted together"), "#2–4", T("Hochwasser", "high water"), []],
-    thinmint: ["Streamer", T("Woolly-Bugger-Variante: Koppe und andere Kleinfische", "Woolly Bugger variant: sculpin and other baitfish"), "#6–10", T("Seen und Bäche", "lakes and streams"), []],
-    crystalbugger: ["Streamer", T("Woolly Bugger mit Glitzerkörper", "Woolly Bugger with a flashy body"), "#6–10", T("ganzjährig", "year-round"), ["leech", "anisoptera"]],
-    beadbugger: ["Streamer", T("Woolly Bugger mit Kugelkopf", "Woolly Bugger with a bead head"), "#6–10", T("ganzjährig", "year-round"), ["leech", "anisoptera"]]
+    hacklestacker: ["Emerger", T("Schlüpfende und frisch geschlüpfte Eintagsfliege, hier Baetis; auch als Spinner", "Hatching and freshly hatched mayfly, here Baetis; also as a spinner"), "#16–22", T("Schlupf, im Film ohne Zug treiben lassen; Baetis auch im Winter", "hatch, drift it drag-free in the film; Baetis in winter too"), ["baetidae"]],
+    stackeradams: ["Emerger", T("Eintagsfliegen allgemein, tief im Film", "Mayflies in general, low in the film"), "#10–24", T("Schlupf, im Film ohne Zug treiben lassen", "hatch, drift it drag-free in the film"), ["baetidae", "heptageniidae"]],
+    drunkdisorderly: ["Streamer", T("Gelenkstreamer mit Keilkopf: Kleinfisch, der seitlich ausbricht", "Articulated streamer with a wedge head: baitfish darting sideways"), T("#3/0 vorn, #1/0 hinten", "#3/0 front, #1/0 rear"), T("große Forellen, Hecht", "big trout, pike"), []],
+    huchenaesche: ["Streamer", T("Huchenstreamer: Äsche", "Huchen streamer: grayling"), T("#5/0 vorn, #3/0 hinten, 15–25 cm lang", "#5/0 front, #3/0 rear, 15–25 cm long"), T("Huchen: Herbst und Winter, tiefe Gumpen und Strömungskanten, langsam am Grund", "huchen: fall and winter, deep pools and current seams, slowly along the bottom"), []],
+    huchennase: ["Streamer", T("Huchenstreamer: Nase, Döbel und andere Weißfische", "Huchen streamer: nase, chub and other coarse fish"), T("#5/0 vorn, #3/0 hinten, 15–25 cm lang", "#5/0 front, #3/0 rear, 15–25 cm long"), T("Huchen: langsamere, wärmere Strecken, Herbst und Winter", "huchen: slower, warmer stretches, fall and winter"), []],
+    huchenforelle: ["Streamer", T("Huchenstreamer: Regenbogenforelle", "Huchen streamer: rainbow trout"), T("#5/0 vorn, #3/0 hinten, 15–25 cm lang", "#5/0 front, #3/0 rear, 15–25 cm long"), T("Huchen: kalte, schnelle Strecken, Herbst und Winter", "huchen: cold, fast stretches, fall and winter"), []],
+    huchenkanin: ["Streamer", T("Huchenstreamer, dunkel und schwer: Koppe und andere Bodenfische", "Huchen streamer, dark and heavy: sculpin and other bottom fish"), T("#5/0 vorn, #3/0 hinten, rund 20 cm lang", "#5/0 front, #3/0 rear, about 20 cm long"), T("Huchen: tiefe Gumpen, langsam am Grund", "huchen: deep pools, slowly along the bottom"), []],
+    huchenschwarzgelb: ["Streamer", T("Huchenstreamer in Kontrastfarben, kein bestimmtes Vorbild", "Huchen streamer in contrasting colors, no specific model"), T("#4/0 vorn, #2/0 hinten, rund 17 cm lang", "#4/0 front, #2/0 rear, about 17 cm long"), T("Huchen: trübes Wasser, Morgen- und Abenddämmerung", "huchen: murky water, dawn and dusk"), []]
   };
+  /* Vorlagen der Hakenformen (Maße in fly-model.js) */
+  addSrc("builder", [
+    [T("Fulling Mill: Haken ohne Widerhaken", "Fulling Mill: barbless hooks"), "https://www.fullingmill.com/products-us/Fly-Tying-Materials-US/Hooks-US/Barbless-Hooks-US"],
+    [T("Fulling Mill: Trockenhaken", "Fulling Mill: dry-fly hook"), "https://www.fullingmill.com/Complete-Dry-Black-Nickel-Barbless-US"],
+    [T("Fulling Mill: Trockenhaken, weiter Bogen", "Fulling Mill: dry-fly hook, wide gape"), "https://www.fullingmill.com/Ultimate-Dry-Fly-Black-Nickel-Barbless-US"],
+    [T("Fulling Mill: Trockenhaken, langer Schenkel", "Fulling Mill: dry-fly hook, long shank"), "https://www.fullingmill.com/Complete-Dry-Long-Shank-Black-Nickel-Barbless-US"],
+    [T("Fulling Mill: Midge-Haken", "Fulling Mill: midge hook"), "https://www.fullingmill.com/Tactical-Midge-Black-Nickel-Barbless-US"],
+    [T("Fulling Mill: Nymphenhaken", "Fulling Mill: nymph hook"), "https://www.fullingmill.com/Nymph-Black-Nickel-Barbless-US"],
+    [T("Fulling Mill: Allround-Haken", "Fulling Mill: all-round hook"), "https://www.fullingmill.com/Ideal-Trout-Black-Nickel-Barbless-US"],
+    [T("Fulling Mill: Wettkampfhaken", "Fulling Mill: competition hook"), "https://www.fullingmill.com/Comp-Heavyweight-Black-Nickel-Barbless-US"],
+    [T("Fulling Mill: Kurzschenkelhaken", "Fulling Mill: short-shank hook"), "https://www.fullingmill.com/Grab-Gape-Black-Nickel-Barbless-US"],
+    [T("Fulling Mill: Larvenhaken", "Fulling Mill: larva hook"), "https://www.fullingmill.com/Czech-Nymph-Black-Nickel-Barbless-US"],
+    [T("Fulling Mill: Jig-Haken", "Fulling Mill: jig hook"), "https://www.fullingmill.com/Jig-Force-Black-Nickel-Barbless-US"],
+    [T("Fulling Mill: Jig-Haken, kurz und weit", "Fulling Mill: jig hook, short and wide"), "https://www.fullingmill.com/Jig-Force-Short-Black-Nickel-Barbless-US"],
+    [T("Fulling Mill: Jig-Haken, langer Schenkel", "Fulling Mill: jig hook, long shank"), "https://www.fullingmill.com/Jig-Force-Long-Black-Nickel-Barbless-US"],
+    [T("Fulling Mill: Großer Bogenhaken", "Fulling Mill: big bug hook"), "https://www.fullingmill.com/Tactical-Big-Bug-Non-Reflective-Black-Barbless-US"],
+    [T("Fulling Mill: Kurzschenkelhaken für Käfer und Humpies", "Fulling Mill: short-shank hook for beetles and Humpies"), "https://www.fullingmill.com/Tactical-Shorty-Non-Reflective-Black-Barbless-US"]
+  ]);
   /* Vorlagen der CDC-Muster und Jig-Streamer aus build/cdc_flies.js */
   addSrc("builder", [
     ["California Fly Fisher: CDC Emerger", "https://calflyfisher.com/tips-and-techniques/cdc-emerger/"],
@@ -277,13 +286,27 @@ const PREY = [
     ["North 40: Flash N’ Grab", "https://north40.com/blog/fly-tying-learning-to-tie-the-flash-n-grab-streamer-pattern"],
     ["MidCurrent: Mini Jig Crayfish", "https://midcurrent.com/v2/how-to-tie-the-mini-jig-crayfish/"],
     ["Big Y Fly Co: Mini Gulp Sculp", "https://bigyflyco.com/products/keslars-mini-gulp-sculp-byfullingmill"],
-    ["Fin & Fire: UV Polar Jig", "https://www.finandfire.com/products/fulling-mill-daniels-uv-polar-jig-white-3-pack"],
-    ["Angling Trade: Belly Flop Sculpin", "https://www.anglingtrade.com/?p=30113"]]);
+    ["California Fly Fisher: Hackle Stacker BWO", "https://calflyfisher.com/tips-and-techniques/hackle-stacker-bwo/"],
+    ["Fly Fishing the Sierra: Hackle Stacker", "https://flyfishingthesierra.com/hackle-stacker/"],
+    ["Northern Illinois Fly Tyers: Hackle Stacker Adams", "https://northernillinoisflytyers.blogspot.com/2014/12/hackle-stacker-adams.html"],
+    ["Orvis: Hackle Stacker Hendrickson", "https://howtoflyfish.orvis.com/fly-tying-videos/dry-flies/874-hackle_stacker_hendrickson"]]);
+  /* Vorlagen der Gelenk- und Huchenstreamer aus build/streamer_flies.js */
+  addSrc("builder", [
+    ["Fly Fishing the Sierra: Circus Peanut", "https://flyfishingthesierra.com/circus-peanut/"],
+    ["Fly Fisherman: Circus Peanut", "https://www.flyfisherman.com/editorial/circus-peanut-great-lakes-steelhead/548434"],
+    ["Trident Fly Fishing: Galloup’s Dungeon", "https://www.tridentflyfishing.com/blogs/all/how-to-tie-galloups-dungeon"],
+    ["Charlie’s Fly Box: Drunk & Disorderly", "https://charliesflybox.com/blogs/step-by-step-tutorials/drunk-disorderly"],
+    ["Fly Fisherman: How to Make Jointed Flies", "https://www.flyfisherman.com/editorial/how-to-make-jointed-flies/152940"],
+    [T("Huchen mit der Fliege: Fly Fishing Online", "Huchen on the fly: Fly Fishing Online"), "https://flyfishing.online/en/fly-fishing-for-hucho-hucho.html"],
+    [T("Huchen in Slowenien: Fly Fishing Odec", "Huchen in Slovenia: Fly Fishing Odec"), "https://flyfishingodec.com/en/huchen-fly-fishing-slovenia/"],
+    [T("Huchen im Winter: Fly Fishing Alpe Adria", "Huchen in winter: Fly Fishing Alpe Adria"), "https://flyfishingalpeadria.com/winter-sunsets-with-the-thousand-cast-fish/"],
+    [T("Huchenstreamer: Hucho Fishing", "Huchen flies: Hucho Fishing"), "https://huchofishing.com/huchen-flies/"],
+    [T("Huchenstreamer: Websta", "Huchen streamers: Websta"), "https://www.websta.at/fliegenfischen/fliegen/huchenstreamer/"],
+    [T("Huchenstreamer: Rudi Heger", "Huchen streamers: Rudi Heger"), "https://www.rudiheger.eu/fliegen/streamer/huchen.html"],
+    ["Streamer Fishing: Hucho hucho", "https://streamerfishing.com/hucho-hucho-europes-ultimate-streamer-fish/"]]);
   /* Typ-Namen wie in PATTERNS/BINFO (gleiche Sprache, damit der Typ-Filter passt); FB.TYPES nur als Rückfall */
   const FTYPE = {dry: T("Trockenfliege", "Dry fly"), nymph: T("Nymphe", "Nymph"), streamer: "Streamer"};
-  /* "Alle" ist der interne Filterwert, angezeigt wird ALL_L */
-  const ALL_L = T("Alle", "All");
-  let at = "Alle", aq = "", EXTRA = [], atLim = 24;
+  let EXTRA = [];
   /* Name wie im Baukasten, der alte Atlas-Name bleibt als Suchbegriff (Spalte 8) */
   /* Binderezept zum Baukasten-Muster (Starter-Box), falls die Zeile keins nennt */
   const recOf = id => { if (!id || typeof RECIPES === "undefined") return ""; const r = RECIPES.find(x => x.bfly === id); return r ? r.id : ""; };
@@ -294,38 +317,16 @@ const PREY = [
     const used = new Set(baseRows().map(p => p[7]).filter(Boolean));
     EXTRA = FB.FLIES.filter(f => !used.has(f.id)).map(f => { const h = f.slots.find(s => s.type === "hook"); const i = BINFO[f.id]; return i ? [f.name, i[0], i[1], i[2], i[3], i[4].filter(g => GROUP_BY_ID[g]), recOf(f.id), f.id] : [f.name, FTYPE[f.type] || FB.TYPES[f.type] || "", f.tag, h ? "#" + h.size : "", "", [], recOf(f.id), f.id]; }).sort((a, b) => a[0].localeCompare(b[0], LANG));
   }
-  const typesOf = () => ["Alle", ...Array.from(new Set(allRows().map(p => p[1]).filter(Boolean)))];
   /* Suchtext einer Zeile: Name, Typ, Imitation, Haken, Einsatz, alter Name und Insektengruppen */
   const rowText = p => fold(p.slice(0, 5).join(" ") + " " + (p[8] || "") + " " + p[5].map(g => GROUP_BY_ID[g] ? GROUP_BY_ID[g].de : "").join(" "));
-  function drawAtlas() {
-    buildExtras();
-    $("#atTypes").innerHTML = typesOf().map(t => `<button type="button" class="chip-btn ${t === at ? "on" : ""}" data-at="${E(t)}">${E(t === "Alle" ? ALL_L : t)}</button>`).join("");
-    const q = fold(aq.trim());
-    const list = allRows().filter(p => (at === "Alle" || p[1] === at) && (!q || rowText(p).includes(q)));
-    $("#atCount").textContent = list.length + T(" Muster, alle auch im Baukasten", list.length === 1 ? " pattern, also in the fly builder" : " patterns, all also in the fly builder");
-    const shown = list.slice(0, atLim);
-    $("#atBody").innerHTML = shown.map(p => `<tr><td data-label="${T("Muster", "Pattern")}"><b>${E(p[0])}</b>${p[8] ? `<small class="at-alias">${E(p[8])}</small>` : ""}${p[6] ? ` <button type="button" class="pill" data-rec="${p[6]}">${T("Rezept", "Recipe")}</button>` : ""}${p[7] ? ` <button type="button" class="pill" data-bfly="${p[7]}">${T("Im Baukasten", "In the fly builder")}</button>` : ""}</td><td data-label="${T("Typ", "Type")}">${E(p[1])}</td><td data-label="${T("Imitiert", "Imitates")}">${E(p[2])}${p[5].length ? `<div class="pillrow">${p[5].map(pill).join("")}</div>` : ""}</td><td data-label="${T("Haken", "Hook")}">${E(p[3])}</td><td data-label="${T("Einsatz", "Use")}">${E(p[4])}</td></tr>`).join("") || `<tr><td colspan="5">${T("Kein Muster gefunden.", "No pattern found.")}</td></tr>`;
-    const more = $("#atMore"); more.classList.toggle("hidden", list.length <= atLim); more.textContent = T("Weitere " + Math.min(24, list.length - atLim) + " Muster anzeigen (" + (list.length - atLim) + " übrig)", "Show " + Math.min(24, list.length - atLim) + (list.length - atLim === 1 ? " more pattern (" : " more patterns (") + (list.length - atLim) + " left)");
-  }
   /* Kennt der Atlas einen Musternamen? Damit nur Namen zum Knopf in den Atlas werden, zu denen er etwas zeigt. Die Suchtexte werden neu gebaut, sobald der Baukasten geladen ist */
   let TXT = null, txtFb = false;
   window.atlasHas = name => { const fb = typeof FB !== "undefined", q = fold(String(name || "").trim());
     if (!TXT || txtFb !== fb) { buildExtras(); TXT = allRows().map(rowText); txtFb = fb; }
     return !!q && TXT.some(t => t.includes(q)); };
-  window.atlasRefresh = drawAtlas;
+  /* Angaben zu einem Baukasten-Muster: [Name, Typ, Imitiert, Haken, Einsatz, Gruppen, Rezept der Starter-Box, Muster-ID, alter Name], dazu der Suchtext */
   window.atlasRowFor = id => { buildExtras(); return allRows().find(p => p[7] === id) || null; };
-  window.atlasFind = name => { aq = name || ""; at = "Alle"; atLim = 24; const i = $("#atQ"); if (i) i.value = aq; drawAtlas(); showTab("atlas"); };
-  $("#tab-atlas").innerHTML = `<div class="page-head"><h2>${T("Muster-Atlas", "Pattern atlas")}</h2><p>${T("Bewährte Muster mit Typ, Imitation, Hakengröße und Einsatzzeit. Jedes Muster lässt sich im Baukasten nachbauen, bei vielen gibt es ein Binderezept.", "Proven patterns with type, what they imitate, hook size and when to fish them. Every pattern can be rebuilt in the fly builder, and many have a tying recipe.")}</p></div>
-    <div class="filterbar"><div class="fb-row"><label class="sr" for="atQ">${T("Muster suchen", "Search patterns")}</label><input type="search" id="atQ" placeholder="${T("Muster, Insekt oder Einsatz suchen …", "Search pattern, insect or use …")}"></div><div class="fb-row pillrow" id="atTypes"></div></div>
-    <p class="hint" id="atCount"></p>
-    <div class="cal-wrap"><table class="cmp stack"><thead><tr><th>${T("Muster", "Pattern")}</th><th>${T("Typ", "Type")}</th><th>${T("Imitiert", "Imitates")}</th><th>${T("Haken", "Hook")}</th><th>${T("Einsatz", "Use")}</th></tr></thead><tbody id="atBody"></tbody></table></div>
-    <button type="button" class="btn more-btn hidden" id="atMore"></button>
-    <p class="hint">${T("Hakengrößen sind Richtwerte. Als Orientierung: Größe und Silhouette zuerst, Farbe danach.", "Hook sizes are guidelines. As a rule of thumb: size and silhouette first, color second.")}</p>`;
-  $("#atQ").addEventListener("input", e => { aq = e.target.value; atLim = 24; drawAtlas(); });
-  $("#atTypes").addEventListener("click", e => { const b = e.target.closest("[data-at]"); if (b) { at = b.dataset.at; atLim = 24; drawAtlas(); } });
-  $("#atMore").addEventListener("click", () => { atLim += 24; drawAtlas(); });
-  openDelegate($("#tab-atlas")); drawAtlas();
-  $("#tab-atlas").addEventListener("click", e => { const b = e.target.closest("[data-bfly]"); if (b) openBuilder(b.dataset.bfly); });
+  window.atlasText = p => rowText(p);
 
   /* ---------- Probe & Wasserqualität ---------- */
   const tb = (cols, rows) => `<div class="cal-wrap"><table class="cmp"><thead><tr>${cols.map(c => `<th>${E(c)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${E(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;

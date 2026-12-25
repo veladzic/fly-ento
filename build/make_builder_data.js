@@ -16,11 +16,18 @@ d.MATERIALS.hook.push({ id: "jig", de: "Jig-Haken (Öhr 60–90° abgewinkelt)",
 d.MATERIALS.tail.push({ id: "hackletip", de: "Hechelspitzen", en: "Hackle tips" });
 d.MATERIALS.wing.find(m => m.id === "elk").de = "Elkhaar (Wapiti)";
 d.SLOT_DEFS.body.hasStyle = true;
-d.SLOT_DEFS.hook.hasStyle = true;
 d.FLIES.forEach(f => { if (O[f.id]) O[f.id](f); });
 Object.keys(C).forEach(id => { const f = d.FLIES.find(x => x.id === id); if (!f) throw new Error("Faktencheck: Muster fehlt " + id); C[id](f); if (f.steps.length !== f.stepParts.length) throw new Error("Schritte passen nicht: " + id); });
 CDC.forEach(({ nameEn, ...f }) => { if (d.FLIES.some(x => x.id === f.id)) throw new Error("Muster doppelt: " + f.id); d.FLIES.push(f); });
-parts.apply(d);
+const { REDO, NEW, DROP } = require("./streamer_flies.js");
+parts.apply(d); parts.redo(d, REDO);
+NEW.forEach(({ nameEn, ...f }) => { if (d.FLIES.some(x => x.id === f.id)) throw new Error("Muster doppelt: " + f.id); d.FLIES.push(f); });
+parts.check(d);
+DROP.forEach(id => { if (!d.FLIES.some(f => f.id === id)) throw new Error("Muster fehlt: " + id); ["OLD", "OLD2", "OLD3", "OLD4"].forEach(k => delete d[k][id]); }); d.FLIES = d.FLIES.filter(f => !DROP.includes(f.id));
+/* Umriss je Haken aus dem 3D-Modell, damit Auswahl und Bild dieselbe Form zeigen */
+const vm = require("vm"), box = vm.createContext({ Math }); vm.runInContext(fs.readFileSync(path.join(root, "site/fly-model.js"), "utf8") + ";globalThis.FM=FlyModel", box);
+const hookPath = id => { const l = box.FM.hookLine(id), p = (a, step) => a.filter((_, i) => i % step === 0 || i === a.length - 1).map(v => v[0].toFixed(1) + " " + (-v[1]).toFixed(1)).join("L"); return { d: "M" + p(l.wire, 3) + "M" + p(l.eye, 4) + "Z", w: l.w }; };
+if (parts.HOOKS.length !== box.FM.HOOKS.length) throw new Error("Haken in fly_parts.js und fly-model.js passen nicht zusammen");
 const out = {
   SIZES: d.SIZES,
   COLORS: d.COLORS.map(c => ({ id: c.id, n: c.de, hex: c.hex, metal: !!c.metal, barred: !!c.barred })),
@@ -29,6 +36,9 @@ const out = {
   SLOT_ORDER: d.SLOT_ORDER,
   OLD: d.OLD,
   OLD2: d.OLD2,
+  OLD3: d.OLD3,
+  OLD4: d.OLD4,
+  HOOKS: Object.fromEntries(parts.HOOKS.map(h => [h.id, { use: h.use.de, ...hookPath(h.id) }])),
   TYPES: { dry: "Trockenfliege", nymph: "Nymphe", streamer: "Streamer" },
   DIFF: { 1: "Einfach", 2: "Mittel", 3: "Fortgeschritten" },
   FLIES: d.FLIES.map(f => ({

@@ -176,18 +176,19 @@
       ${on ? `<tr class="lg-dr"><td colspan="6">${det(l, ld, i)}</td></tr>` : ""}`;
   }
 
-  box.innerHTML = `<div class="lg-grid"><div class="lg-ctl" id="lgCtl"></div><div class="lg-res"><div class="rod-wt lg-wt" id="lgWt" aria-live="polite"></div><div class="lg-list" id="lgOut"></div></div></div>
+  box.innerHTML = `<div id="lgMode"></div><div class="lg-grid"><div class="lg-ctl" id="lgCtl"></div><div class="lg-res"><div class="rod-wt lg-wt" id="lgWt" aria-live="polite"></div><div class="lg-list" id="lgOut"></div></div></div>
     <p class="rd-note">${h(T(`Stand: Herstellerseiten, ${LINE_DATA.checked}. Sortimente und Klassen ändern sich, vor dem Kauf beim Hersteller nachsehen. „Schwerer als die Norm“ heißt: mehr grain auf den ersten 9 m als die AFFTA-Tabelle für die Klasse vorsieht. ips = Zoll pro Sekunde, 1 ips sind etwa 2,5 cm pro Sekunde.`,
       `As of: makers' websites, ${LINE_DATA.checked}. Ranges and weights change, check with the maker before buying. "Heavier than the standard" means more grains in the first 30 ft than the AFFTA table gives for the class. ips = inches per second.`))}</p>`;
 
-  const segB = (k, opts, cur, label) => `<div class="seg rod-seg seg-${k}" role="group" aria-label="${h(label)}">${opts.map(([v, t, dis, none]) => `<button type="button" data-lg="${k}" data-v="${v}" class="${String(v) === String(cur) ? "on" : ""}${none ? " none" : ""}" aria-pressed="${String(v) === String(cur)}"${dis ? " disabled" : ""}>${h(t)}</button>`).join("")}</div>`;
+  /* ab fünf Möglichkeiten ein Dropdown; unpassende Einträge sind gesperrt, leere mit „keine Schnur“ gekennzeichnet */
+  const segB = (k, opts, cur, label) => opts.length > 4 ? `<select class="dd" data-lgs="${k}" aria-label="${h(label)}">${opts.map(([v, t, dis, none]) => `<option value="${v}"${String(v) === String(cur) ? " selected" : ""}${dis ? " disabled" : ""}>${h(t)}${none ? T(" (keine Schnur)", " (no line)") : dis ? T(" (nicht für diese Rute)", " (not for this rod)") : ""}</option>`).join("")}</select>` : `<div class="seg rod-seg seg-${k}" role="group" aria-label="${h(label)}">${opts.map(([v, t, dis, none]) => `<button type="button" data-lg="${k}" data-v="${v}" class="${String(v) === String(cur) ? "on" : ""}${none ? " none" : ""}" aria-pressed="${String(v) === String(cur)}"${dis ? " disabled" : ""}>${h(t)}</button>`).join("")}</div>`;
   function drawCtl() {
     pickUse();
     const g = grpOf(use);
     const L = [T("Wo fischst du?", "Where do you fish?"), T("Was fischst du?", "What do you fish?"), T("Taper, System und Dichte", "Taper, system and density"), T("Marke", "Brand"), T("Klasse", "Weight")];
     const LM = T("Was willst du?", "What do you want?");
-    const head = `<p class="rod-l">${h(LM)}</p>${segB("mode", [["find", T("Schnur finden", "Find a line")], ["check", T("Schnur prüfen", "Check a line")], ["taper", T("Taper erklärt", "Tapers explained")]], mode, LM)}
-      <p class="rod-l">${h(T("Deine Rute", "Your rod"))}</p>
+    $("#lgMode").innerHTML = segB("mode", [["find", T("Schnur finden", "Find a line")], ["check", T("Schnur prüfen", "Check a line")], ["taper", T("Taper erklärt", "Tapers explained")]], mode, LM);
+    const head = `<p class="rod-l">${h(T("Deine Rute", "Your rod"))}</p>
       <div class="lg-rodbox"><b>${h(rod.name)}</b><button type="button" class="linkbtn" data-lg="torod">${h(T("im Konfigurator ändern ↑", "change in the configurator ↑"))}</button></div>`;
     if (mode === "taper") { $("#lgCtl").innerHTML = head + `<p class="rd-note">${h(T("Rechts steht zu jedem Typ, System und jeder Dichte eine Zeichnung und wofür sie taugt. „Schnüre zeigen“ setzt den Filter und führt zurück zur Liste.", "On the right each type, system and density has a drawing and what it is good for. “Show lines” sets the filter and takes you back to the list."))}</p>`; return; }
     const brandSeg = `<p class="rod-l">${h(L[3])}</p>${segB("brand", [["all", T("Alle", "All")]].concat(Object.keys(BR).map(b => [b, BR[b].n])), brand, L[3])}`;
@@ -573,9 +574,10 @@
   function unzero() { if (count()) return; const ks = ["ty", "sy", "dz"].filter(k => flt[k] !== "all"); if (!ks.length) return; ks.forEach(k => { flt[k] = "all"; }); note = T(`Mit den übrigen Filtern gab es keine Schnur. Auf „Alle“ gestellt: ${ks.map(k => PART[k][0]).join(", ")}.`, `The other filters left no line. Set to “All”: ${ks.map(k => PART[k][0]).join(", ")}.`); }
   const draw = () => { drawCtl(); if (mode === "check") { sel = chk; drawCheck(); } else if (mode === "taper") drawTaper(); else drawOut(); drawWt(); $("#lgWt").classList.toggle("hidden", mode === "taper"); };
 
-  box.addEventListener("click", e => {
-    const b = e.target.closest("[data-lg]"); if (!b || b.disabled) return;
-    const k = b.dataset.lg, v = b.dataset.v;
+  box.addEventListener("change", e => { const s = e.target.closest("[data-lgs]"); if (!s) return; const k = s.dataset.lgs; choose(k, s.value); const n = box.querySelector(`[data-lgs="${k}"]`); if (n) n.focus({preventScroll: true}); });
+  box.addEventListener("click", e => { const b = e.target.closest("[data-lg]"); if (b && !b.disabled) choose(b.dataset.lg, b.dataset.v); });
+  function choose(k, v) {
+    if (k === "torod" && window.rodMenu && smNarrow()) { rodMenu.open(true, true); return; }
     if (k === "torod") { const c = $("#rodCtl"); for (let d = c.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true; c.scrollIntoView({behavior: "smooth", block: "start"}); return; }
     if (k !== "pick" && k !== "more" && k !== "mode") note = "";
     /* neuer Ort: erst alles dort zeigen („Egal“), dann eingrenzen */
@@ -592,10 +594,12 @@
     else if (k === "chk") { chk = +v; q = D[chk].n; }
     else if (k === "fix") { if (fixCfg && window.rodSet) rodSet(fixCfg); return; }
     draw();
-  });
+  }
   box.addEventListener("input", e => { if (e.target.id === "lgQ") { q = e.target.value; drawPick(); } });
   host.addEventListener("rod-change", e => { rod = e.detail; draw(); });
   draw();
+  sideMenu({name: T("Auswahl", "Selection"), panel: $("#lgCtl"), closeOn: "[data-lg=torod],[data-lg=chk],[data-lg=mode]", tags: () => [rod.name].concat(mode === "check" ? [chk != null && D[chk] ? D[chk].n : ""] : mode === "taper" ? [] :
+    [...$("#lgCtl").querySelectorAll(".seg .on")].filter(b => b.dataset.lg !== "fit" && !/^(all|any|-1|g-?\d+)$/.test(b.dataset.v)).map(b => b.textContent))});
   /* Suche: die Schnur für die eingestellte Rute prüfen (die Rute bleibt, der Ratgeber sagt, ob und warum nicht) */
   window.lineGuideShow = i => {
     const l = D[i]; if (!l) return null;

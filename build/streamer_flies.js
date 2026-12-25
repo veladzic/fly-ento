@@ -1,0 +1,112 @@
+/* Streamer mit zwei Haken (Gelenk) und Huchenstreamer, Deutsch und Englisch nebeneinander, Aufbau wie in cdc_flies.js.
+   REDO ersetzt Muster, die früher nur einen Haken hatten; NEW kommt ans Ende der Liste. Quellen nennt site/neu.js im Ressourcen-Verzeichnis.
+   In den Schritten meint "r.tail" den Schwanz am hinteren Haken und "rear" die Verbindung der beiden Haken. Hakengröße -1 = 1/0, -5 = 5/0. */
+const X = (id, type, diff, name, tag, slots, steps) => ({
+  id, type, diff, name: Array.isArray(name) ? name[0] : name, nameEn: Array.isArray(name) ? name[1] : null, tagline: { de: tag[0], en: tag[1] },
+  slots: Object.entries(slots).map(([t, v]) => { const [material, b, o] = v; return Object.assign({ type: t, material }, t === "hook" ? { size: b } : t === "weight" ? { weight: b } : b ? { color: b } : {}, o || {}); }),
+  stepParts: steps.map(s => s[0]), steps: steps.map(s => ({ de: s[1], en: s[2] })),
+});
+const palmer = { style: "palmered", hackLen: "long", hackSweep: 45 }, collar = (hackLen, hackSweep, o) => ({ style: "collar", hackLen, hackSweep, ...o }), over = o => ({ style: "streamer", ...o }), side = (hackLen, o) => ({ style: "sides", hackLen, dens: "low", ...o });
+const REAR1 = [["r.hook", "r.thread"], "Zuerst den hinteren Haken einspannen und den Faden bis zum Bogen wickeln.", "Clamp the rear hook in the vise first and wrap the thread to the bend."];
+const JOIN = (de, en) => [["rear"], "Drahtschlaufe auf dem Schenkel festbinden, " + de + " und den hinteren Haken einhängen. Er soll dicht sitzen, sich aber frei bewegen.", "Tie a wire loop onto the shank, " + en + " and hook on the rear hook. It should sit close but move freely."];
+const REDO = [
+  X("circuspeanut", "streamer", 3, "Circus Peanut", ["Gegliederter Streamer von Russ Maddin mit zwei Haken: hinten und vorn dieselbe Bindeweise, das Gelenk lässt ihn schlängeln.", "Articulated streamer by Russ Maddin with two hooks: tied the same way front and rear, the joint makes it snake."],
+    { hook: ["streamer", 6], rear: ["glass", "black", { size: 8, style: "full" }], thread: ["6/0", "black"], weight: ["dumbbell", "med", { color: "red" }], tail: ["marabou", "black"], body: ["crystal", "black"], legs: ["rubber", "grizzly", { style: "legs", hackLen: "long" }], hackle: ["synthetic", "black", collar("med", 40)], flash: ["flashabou", "red", { style: "tail", hackLen: "short", dens: "low" }], head: ["dubbing", "black"] },
+    [REAR1, [["r.tail", "r.flash"], "Marabou in Schenkellänge als Schwanz einbinden, an jeder Seite ein paar rote Folienfäden.", "Tie in marabou as long as the shank for the tail, with a few red foil strands on each side."],
+      [["r.body", "r.legs", "r.hackle"], "Crystal-Chenille nach vorn wickeln, auf jeder Seite drei Gummibeine einbinden, davor zwei Windungen lange Glitzer-Chenille. Abbinden.", "Wrap crystal chenille forward, tie in three rubber legs on each side, then two turns of long flash chenille in front. Tie off."],
+      [["hook", "thread", "weight"], "Den vorderen Haken einspannen, er ist eine Nummer größer. Hantelaugen mit etwas Abstand zum Öhr festbinden.", "Clamp the front hook in the vise, it is one size larger. Tie on dumbbell eyes with a little space behind the hook eye."],
+      JOIN("eine Glasperle auffädeln", "slide on a glass bead"),
+      [["body", "legs", "hackle"], "Marabou über das Gelenk binden, dann Körper, Beine und Kragen wie hinten.", "Tie marabou over the joint, then body, legs and collar as on the rear hook."],
+      [["head"], "Mit Chenille in Achten um die Augen wickeln und vor den Augen abbinden.", "Wrap chenille in figure eights around the eyes and tie off in front of them."]]),
+  X("sexdungeon", "streamer", 3, "Sex Dungeon", ["Großer gegliederter Streamer von Kelly Galloup: zwei Haken, viel Marabou und ein getrimmter Rehhaarkopf.", "Large articulated streamer by Kelly Galloup: two hooks, plenty of marabou and a trimmed deer hair head."],
+    { hook: ["streamer", -1], rear: ["glass", "red", { size: 2, style: "full" }], thread: ["140d", "white"], weight: ["dumbbell", "med", { color: "orange" }], tail: ["marabou", "olive"], body: ["icedub", "olive"], rib: ["copperw", "copper"], legs: ["rubber", "olive", { style: "legs", hackLen: "long" }], hackle: ["rooster", "black", palmer], wing: ["marabou", "olive", over()], flash: ["flashabou", "silver", { style: "tail", dens: "low" }], head: ["deerhair", "olive"] },
+    [REAR1, [["r.tail", "r.flash"], "Zwei Marabou-Federn in Schenkellänge als Schwanz einbinden, seitlich etwas Folie.", "Tie in two marabou plumes as long as the shank for the tail, with some foil on the sides."],
+      [["r.body", "r.rib", "r.hackle"], "Glitzer-Dubbing wickeln, Hechel palmern und mit Kupferdraht gegenwickeln.", "Wrap flash dubbing, palmer the hackle and counter-wrap with copper wire."],
+      [["r.legs", "r.wing"], "Auf jeder Seite zwei Gummibeine, darüber eine Marabou-Feder, etwas kürzer als der Schwanz. Abbinden.", "Two rubber legs on each side, a marabou plume on top, slightly shorter than the tail. Tie off."],
+      [["hook", "thread", "weight"], "Vorderen Haken einspannen, Hantelaugen im vorderen Drittel unter den Schenkel binden.", "Clamp the front hook in the vise, tie dumbbell eyes under the shank in the front third."],
+      JOIN("rote Glasperlen auffädeln", "slide on red glass beads"),
+      [["body", "rib", "hackle"], "Marabou über und unter die Perlen binden, dann Körper und Hechel wie hinten.", "Tie marabou over and under the beads, then body and hackle as on the rear hook."],
+      [["legs", "wing"], "Gummibeine an die Seiten, Marabou über den Rücken bis etwa zur Mitte des hinteren Flügels.", "Rubber legs on the sides, marabou over the back to about the middle of the rear wing."],
+      [["head"], "Rehhaar in Büscheln stapeln, unten flach und seitlich schmal zum Fischkopf schneiden.", "Stack deer hair in clumps, trim it flat below and narrow at the sides into a fish head."]]),
+  X("minidungeon", "streamer", 3, "Mini Dungeon", ["Die kleine Ausgabe des Sex Dungeon (Kelly Galloup): zwei Haken, rund 6 cm lang, so groß wie eine Groppe.", "The small version of the Sex Dungeon (Kelly Galloup): two hooks, about 6 cm long, the size of a sculpin."],
+    { hook: ["streamer", 4], rear: ["wire", null, { size: 6, style: "nolegs" }], thread: ["140d", "white"], weight: ["dumbbell", "med", { color: "yellow" }], tail: ["marabou", "cream", { color2: "tan" }], body: ["icedub", "tan"], rib: ["copperw", "gold"], legs: ["rubber", "olive", { style: "legs", hackLen: "long" }], hackle: ["rooster", "grizzly", palmer], wing: ["marabou", "tan", over({ color2: "brown" })], head: ["deerhair", "dun"] },
+    [REAR1, [["r.tail"], "Cremefarbenes Marabou als Schwanz einbinden, gebändertes Marabou flach darüber.", "Tie in cream marabou for the tail, barred marabou flat on top."],
+      [["r.body", "r.rib", "r.hackle"], "Glitzer-Dubbing in der Schlaufe wickeln, Hechel nach hinten palmern und mit Golddraht festlegen.", "Wrap flash dubbing in a loop, palmer the hackle back and lock it with gold wire."],
+      [["r.wing"], "Gebändertes Marabou flach auflegen, bis ins vordere Drittel des Schwanzes. Abbinden.", "Lay barred marabou flat on top, reaching into the first third of the tail. Tie off."],
+      [["hook", "thread", "weight"], "Den größeren vorderen Haken einspannen, Hantelaugen eine Öhrlänge hinter dem Öhr festbinden.", "Clamp the larger front hook in the vise, tie on dumbbell eyes one eye length behind the hook eye."],
+      [["rear"], "Draht durch das hintere Öhr ziehen, mittig knicken und beide Enden oben auf dem Schenkel festbinden. Der hintere Haken soll sich frei bewegen.", "Pass wire through the rear eye, fold it in the middle and tie both ends onto the top of the shank. The rear hook should move freely."],
+      [["body", "rib", "hackle", "wing"], "Gelenk mit Marabou abdecken, dann Körper, Hechel und Flügel wie hinten.", "Cover the joint with marabou, then body, hackle and wing as on the rear hook."],
+      [["legs", "head"], "Gummibeine hinter den Augen einbinden, Rehhaar spinnen, unten flach schneiden und den Kopf formen.", "Tie in rubber legs behind the eyes, spin deer hair, trim it flat below and shape the head."]]),
+];
+const NEW = [
+  X("peanutenvy", "streamer", 3, "Peanut Envy", ["Schlanker gegliederter Streamer, aus dem Circus Peanut entstanden: Konuskopf und Marabou hinter beiden Köpfen.", "Slim articulated streamer, developed from the Circus Peanut: cone head and marabou behind both heads."],
+    { bead: ["brass", "silver", { style: "cone" }], hook: ["streamer", 1], rear: ["glass", "brown", { size: 4, style: "full" }], thread: ["140d", "white"], tail: ["marabou", "olive"], body: ["icedub", "olive"], rib: ["copperw", "copper"], legs: ["rubber", "yellow", { style: "legs", hackLen: "long" }], hackle: ["rooster", "olive", palmer], wing: ["marabou", "olive", over()], flash: ["flashabou", "copper", { style: "tail", dens: "low" }], head: ["dubbing", "olive"] },
+    [REAR1, [["r.tail", "r.flash"], "Marabou als Schwanz einbinden, dazu etwas kupferne Folie.", "Tie in marabou for the tail, plus a little copper foil."],
+      [["r.body", "r.rib", "r.hackle"], "Glitzer-Dubbing wickeln, weiche Hechel palmern, mit Kupferdraht gegenwickeln.", "Wrap flash dubbing, palmer a soft hackle, counter-wrap with copper wire."],
+      [["r.legs", "r.wing"], "Gummibeine an die Seiten, Marabou über den Rücken. Abbinden.", "Rubber legs on the sides, marabou over the back. Tie off."],
+      [["bead", "hook", "thread"], "Konus auf den größeren vorderen Haken schieben, einspannen, Faden anlegen.", "Slide the cone onto the larger front hook, clamp it in the vise, start the thread."],
+      JOIN("eine Glasperle auffädeln, die den Bogen gerade berührt,", "slide on a glass bead that just touches the bend"),
+      [["body", "rib", "hackle"], "Die Perle mit weichen Federfasern abdecken, dann Körper und Hechel wie hinten.", "Cover the bead with soft feather fibers, then body and hackle as on the rear hook."],
+      [["legs", "wing", "head"], "Gummibeine und Marabou einbinden, einen Kragen aus Dubbing wickeln und hinter dem Konus abbinden.", "Tie in rubber legs and marabou, wrap a dubbing collar and tie off behind the cone."]]),
+  X("drunkdisorderly", "streamer", 3, "Drunk & Disorderly", ["Gegliederter Streamer: Der keilförmige Rehhaarkopf lässt ihn beim Strippen zur Seite ausbrechen.", "Articulated streamer: the wedge-shaped deer hair head makes it dart sideways on the strip."],
+    { hook: ["jiglong", -3], rear: ["plastic", "black", { size: -1, style: "nolegs" }], thread: ["140d", "tan"], eyes: ["stick", "yellow"], tail: ["flashabou", "gold", { hackLen: "short" }], body: ["crystal", "gold"], hackle: ["fur", "tan", collar("long", 45, { dens: "high" })], wing: ["mallard", "ginger", over({ dens: "high" })], head: ["deerhair", "brown"] },
+    [REAR1, [["r.tail"], "Goldene Folienfäden als Schwanz einbinden.", "Tie in gold foil strands for the tail."],
+      [["r.body", "r.hackle", "r.wing"], "Lange Glitzer-Chenille wickeln, Kragen aus Kaninchenfell, an jede Seite eine gefärbte Entenfeder. Abbinden.", "Wrap long flash chenille, add a rabbit fur collar and a dyed duck flank feather on each side. Tie off."],
+      [["hook", "thread"], "Vorderen Jig-Haken einspannen, Faden anlegen.", "Clamp the front jig hook in the vise, start the thread."],
+      JOIN("zwei Kunststoffperlen auffädeln", "slide on two plastic beads"),
+      [["body", "hackle", "wing"], "Gelenk mit weichem Material abdecken, dann Körper, Fellkragen und Federn wie hinten.", "Cover the joint with soft material, then body, fur collar and feathers as on the rear hook."],
+      [["eyes", "head"], "Rehhaar dicht spinnen und mit der Klinge keilförmig schneiden, Augen einkleben.", "Spin deer hair tightly and cut it into a wedge with a blade, glue in the eyes."]]),
+  X("huchenaesche", "streamer", 3, ["Huchenstreamer Äsche", "Huchen Streamer, Grayling"], ["Grau-weißer Gelenkstreamer für den Huchen. Die Äsche gehört zu seiner Beute, vor allem in kaltem, sauerstoffreichem Wasser.", "Gray and white articulated streamer for huchen. Grayling are among its prey, above all in cold, oxygen-rich water."],
+    { hook: ["streamer", -5], rear: ["plastic", "white", { size: -3, style: "full" }], thread: ["140d", "white"], eyes: ["stick", "yellow"], tail: ["craftfur", "gray", { color2: "white", hackLen: "long" }], body: ["brush", "silver"], hackle2: ["synthetic", "white", { style: "beard", hackLen: "xlong", hackSweep: 78, dens: "high" }], wing: ["craftfur", "gray", over({ dens: "high" })], flash: ["krystal", "silver", side("long")], head: ["wool", "gray"] },
+    [REAR1, [["r.tail"], "Langes graues und weißes Kunsthaar als Schwanz einbinden.", "Tie in long gray and white synthetic hair for the tail."],
+      [["r.body", "r.wing", "r.flash"], "Körper aus Glitzer-Dubbing, darüber graues Kunsthaar und einige Glitzerfäden. Abbinden.", "Body of flash dubbing, gray synthetic hair on top and a few flash strands. Tie off."],
+      [["hook", "thread"], "Vorderen Haken einspannen, Faden anlegen.", "Clamp the front hook in the vise, start the thread."],
+      JOIN("zwei Kunststoffperlen auffädeln", "slide on two plastic beads"),
+      [["body", "hackle2"], "Gelenk mit Kunsthaar abdecken, Körper wickeln, weißes Haar an den Bauch binden.", "Cover the joint with synthetic hair, wrap the body, tie white hair to the belly."],
+      [["wing", "flash"], "Graues Kunsthaar über den Rücken, Glitzerfäden an die Seiten.", "Gray synthetic hair over the back, flash strands on the sides."],
+      [["head", "eyes"], "Kopf ausbürsten und in Form schneiden, große Augen aufkleben.", "Brush out the head and trim it to shape, glue on large eyes."]]),
+  X("huchennase", "streamer", 3, ["Huchenstreamer Nase", "Huchen Streamer, Nase"], ["Olivgrüner Rücken, heller Bauch: ein Weißfisch wie Nase oder Döbel, die Beute in langsameren, wärmeren Strecken.", "Olive back, pale belly: a coarse fish such as nase or chub, the prey in slower, warmer stretches."],
+    { hook: ["streamer", -5], rear: ["plastic", "olive", { size: -3, style: "full" }], thread: ["140d", "olive"], eyes: ["stick", "gold"], tail: ["bucktail", "olive", { color2: "white", hackLen: "long" }], body: ["brush", "silver"], hackle2: ["synthetic", "white", { style: "beard", hackLen: "xlong", hackSweep: 78, dens: "high" }], wing: ["bucktail", "olive", over({ dens: "high" })], flash: ["flashabou", "silver", side("long")], head: ["wool", "olive"] },
+    [REAR1, [["r.tail"], "Oliven und weißen Bucktail als Schwanz einbinden.", "Tie in olive and white bucktail for the tail."],
+      [["r.body", "r.wing", "r.flash"], "Körper aus Glitzer-Dubbing, darüber oliver Bucktail und etwas Folie. Abbinden.", "Body of flash dubbing, olive bucktail on top and a little foil. Tie off."],
+      [["hook", "thread"], "Vorderen Haken einspannen, Faden anlegen.", "Clamp the front hook in the vise, start the thread."],
+      JOIN("zwei Kunststoffperlen auffädeln", "slide on two plastic beads"),
+      [["body", "hackle2"], "Gelenk mit Bucktail abdecken, Körper wickeln, weißes Haar an den Bauch binden.", "Cover the joint with bucktail, wrap the body, tie white hair to the belly."],
+      [["wing", "flash"], "Oliven Bucktail über den Rücken, Folie an die Seiten.", "Olive bucktail over the back, foil on the sides."],
+      [["head", "eyes"], "Kopf ausbürsten und in Form schneiden, große Augen aufkleben.", "Brush out the head and trim it to shape, glue on large eyes."]]),
+  X("huchenforelle", "streamer", 3, ["Huchenstreamer Forelle", "Huchen Streamer, Trout"], ["Regenbogenforelle für den Huchen: oliver Rücken, rosa Seitenstreifen, heller Bauch.", "Rainbow trout for huchen: olive back, pink side stripe, pale belly."],
+    { hook: ["streamer", -5], rear: ["plastic", "olive", { size: -3, style: "full" }], thread: ["140d", "olive"], eyes: ["stick", "yellow"], tail: ["craftfur", "olive", { color2: "pink", hackLen: "long" }], body: ["brush", "white"], hackle2: ["synthetic", "cream", { style: "beard", hackLen: "xlong", hackSweep: 78, dens: "high" }], wing: ["craftfur", "olive", over({ dens: "high" })], flash: ["flashabou", "pink", side("long", { dens: "high" })], head: ["wool", "olive"] },
+    [REAR1, [["r.tail"], "Olives und rosa Kunsthaar als Schwanz einbinden.", "Tie in olive and pink synthetic hair for the tail."],
+      [["r.body", "r.wing", "r.flash"], "Körper aus hellem Glitzer-Dubbing, darüber olives Kunsthaar, an die Seiten rosa Folie. Abbinden.", "Body of pale flash dubbing, olive synthetic hair on top, pink foil on the sides. Tie off."],
+      [["hook", "thread"], "Vorderen Haken einspannen, Faden anlegen.", "Clamp the front hook in the vise, start the thread."],
+      JOIN("zwei Kunststoffperlen auffädeln", "slide on two plastic beads"),
+      [["body", "hackle2"], "Gelenk mit Kunsthaar abdecken, Körper wickeln, helles Haar an den Bauch binden.", "Cover the joint with synthetic hair, wrap the body, tie pale hair to the belly."],
+      [["wing", "flash"], "Olives Kunsthaar über den Rücken, rosa Folie als Streifen an die Seiten.", "Olive synthetic hair over the back, pink foil as a stripe on the sides."],
+      [["head", "eyes"], "Kopf ausbürsten und in Form schneiden, große Augen aufkleben.", "Brush out the head and trim it to shape, glue on large eyes."]]),
+  X("huchenkanin", "streamer", 2, ["Huchenstreamer Kaninchen", "Huchen Streamer, Rabbit"], ["Dunkler, schwerer Huchenstreamer aus Kaninchenstreifen und Marabou. Pulsiert schon bei langsamer Führung am Grund.", "Dark, heavy huchen streamer made of rabbit strip and marabou. Pulses even when fished slowly along the bottom."],
+    { hook: ["streamer", -5], rear: ["wire", null, { size: -3, style: "full" }], thread: ["140d", "brown"], weight: ["dumbbell", "heavy", { color: "gold" }], tail: ["rabbit", "brown", { hackLen: "long" }], body: ["rabbit", "brown"], hackle: ["marabou", "brown", collar("long", 45, { color2: "black", dens: "high" })], flash: ["flashabou", "copper", side("med")], head: ["thread", "brown"] },
+    [REAR1, [["r.tail"], "Langen Kaninchenstreifen als Schwanz einbinden.", "Tie in a long rabbit strip for the tail."],
+      [["r.body", "r.hackle", "r.flash"], "Kaninchenstreifen nach vorn wickeln, davor einen Kragen aus Marabou und etwas Folie. Abbinden.", "Wrap rabbit strip forward, then a marabou collar and a little foil in front. Tie off."],
+      [["hook", "thread", "weight"], "Vorderen Haken einspannen, schwere Hantelaugen festbinden.", "Clamp the front hook in the vise, tie on heavy dumbbell eyes."],
+      [["rear"], "Starken Draht durch das hintere Öhr ziehen und beide Enden auf dem Schenkel festbinden und verkleben.", "Pass strong wire through the rear eye, tie both ends onto the shank and glue them."],
+      [["body"], "Gelenk mit Marabou abdecken, Kaninchenstreifen nach vorn wickeln.", "Cover the joint with marabou, wrap rabbit strip forward."],
+      [["hackle", "flash", "head"], "Dichten Marabou-Kragen und Folie einbinden, vor den Augen abbinden.", "Tie in a dense marabou collar and foil, tie off in front of the eyes."]]),
+  X("huchenschwarzgelb", "streamer", 2, ["Huchenstreamer Schwarz-Gelb", "Huchen Streamer, Black and Yellow"], ["Starker Kontrast für trübes Wasser und Dämmerung, aus Bucktail und weicher Hechel.", "Strong contrast for murky water and low light, made of bucktail and soft hackle."],
+    { hook: ["streamer", -4], rear: ["glass", "yellow", { size: -2, style: "full" }], thread: ["140d", "black"], eyes: ["stick", "yellow"], tail: ["bucktail", "yellow", { color2: "black", hackLen: "long" }], body: ["chenille", "yellow"], hackle: ["rooster", "black", palmer], wing: ["bucktail", "black", over({ dens: "high" })], flash: ["flashabou", "gold", side("long")], head: ["wool", "black"] },
+    [REAR1, [["r.tail"], "Gelben und schwarzen Bucktail als Schwanz einbinden.", "Tie in yellow and black bucktail for the tail."],
+      [["r.body", "r.hackle", "r.wing", "r.flash"], "Gelbe Chenille wickeln, schwarze Hechel palmern, schwarzen Bucktail und Folie auf den Rücken. Abbinden.", "Wrap yellow chenille, palmer black hackle, tie black bucktail and foil over the back. Tie off."],
+      [["hook", "thread"], "Vorderen Haken einspannen, Faden anlegen.", "Clamp the front hook in the vise, start the thread."],
+      JOIN("eine Glasperle auffädeln", "slide on a glass bead"),
+      [["body", "hackle"], "Gelenk mit Bucktail abdecken, dann Körper und Hechel wie hinten.", "Cover the joint with bucktail, then body and hackle as on the rear hook."],
+      [["wing", "flash"], "Schwarzen Bucktail über den Rücken, Folie an die Seiten.", "Black bucktail over the back, foil on the sides."],
+      [["head", "eyes"], "Kopf ausbürsten und in Form schneiden, große Augen aufkleben.", "Brush out the head and trim it to shape, glue on large eyes."]]),
+];
+/* Muster, die anderen zu ähnlich sehen und deshalb nicht mehr in der Liste stehen; ihre Materialien und Bauteile bleiben im Baukasten */
+const DROP = [
+  "thinmint", "jjspecial", "crystalbugger", "autumnsplendor", "beadbugger", "complextwist", "meatwhistle", "homeinvader", /* wie Woolly Bugger */
+  "slumpbuster", "jigzonker", "bellyflop", /* wie Zonker und Jig Pin */
+  "coneheadmuddler", "sculpin", /* wie Muddler Minnow */
+  "minidungeon", "peanutenvy", /* wie Sex Dungeon */
+  "polarjig", "silverfish", /* wie CDC Jig Streamer und Mini Gulp Sculp */
+];
+module.exports = { REDO, NEW, DROP };

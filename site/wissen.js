@@ -278,22 +278,20 @@ const WORDS = [
   const catLabel = c => GCAT[c] || c;
   const fold = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
   function drawGloss() {
-    $("#glCats").innerHTML = cats.map(c => `<button type="button" class="chip-btn ${c === gc ? "on" : ""}" data-gc="${E(c)}">${E(catLabel(c))}</button>`).join("");
+    $$("#glCats [data-gc]").forEach(b => b.classList.toggle("on", b.dataset.gc === gc));
     const q = fold(gq.trim());
     const list = WORDS.filter(x => (gc === "Alle" || x[1] === gc) && (!q || fold(x[0] + " " + x[2]).includes(q))).sort((a, b) => a[0].localeCompare(b[0], LANG));
     $("#glCount").textContent = T(list.length + " Begriffe", list.length + (list.length === 1 ? " term" : " terms"));
     $("#glList").innerHTML = list.map(x => `<details class="gl" id="gw-${WORDS.indexOf(x)}"${q && list.length <= 8 ? " open" : ""}><summary>${E(x[0])}<span class="chip">${E(catLabel(x[1]))}</span></summary><p>${E(x[2])}</p></details>`).join("") || `<p class="empty">${T("Kein Begriff gefunden.", "No term found.")}</p>`;
   }
   $("#tab-gloss").innerHTML = `<div class="page-head"><h2>${T("Glossar", "Glossary")}</h2><p>${T("Die wichtigsten Begriffe aus Entomologie, Fliegenbinden, Technik und Gewässerkunde, durchsuchbar.", "The key terms from entomology, fly tying, technique and water types, searchable.")}</p></div>
-    <div class="filterbar"><div class="fb-row"><label class="sr" for="glQ">${T("Begriff suchen", "Search terms")}</label><input type="search" id="glQ" placeholder="${T("Begriff suchen …", "Search terms …")}"></div><div class="fb-row pillrow" id="glCats"></div></div>
+    <div class="filterbar"><div class="fb-row"><label class="sr" for="glQ">${T("Begriff suchen", "Search terms")}</label><input type="search" id="glQ" placeholder="${T("Begriff suchen …", "Search terms …")}"></div><div class="fb-row pillrow" id="glCats">${cats.map(c => `<button type="button" class="chip-btn ${c === gc ? "on" : ""}" data-gc="${E(c)}">${E(catLabel(c))}</button>`).join("")}</div></div>
     <p class="hint" id="glCount"></p><div class="glossary" id="glList"></div>`;
   $("#glQ").addEventListener("input", e => { gq = e.target.value; drawGloss(); });
   $("#glCats").addEventListener("click", e => { const b = e.target.closest("[data-gc]"); if (b) { gc = b.dataset.gc; drawGloss(); } });
   drawGloss();
-  /* ☰ Inhalt: Bereich antippen filtert, Begriff antippen öffnet ihn */
+  sideMenu({search: $("#glQ"), groups: [[T("Bereich", "Section"), $("#glCats")]], count: $("#glCount"), main: [$("#glList")], old: $("#tab-gloss .filterbar")});
   const glReset = () => { if (gc !== "Alle" || gq) { gc = "Alle"; gq = ""; $("#glQ").value = ""; drawGloss(); } };
   /* Seitensuche: Begriffe aus den Daten, nicht aus der gefilterten Liste; ein Treffer setzt die Filter zurück */
   (window.SX_LISTS = window.SX_LISTS || []).push({tab: "gloss", skip: "#glList", items: () => WORDS.map((x, i) => ({t: x[0], text: x[2], show: () => { glReset(); return $("#gw-" + i); }}))});
-  pageMenu($("#tab-gloss"), () => cats.map(c => ({t: catLabel(c), el: () => $("#glList"), go: () => { gc = c; gq = ""; $("#glQ").value = ""; drawGloss(); },
-    sub: c === "Alle" ? [] : WORDS.filter(x => x[1] === c).sort((a, b) => a[0].localeCompare(b[0], LANG)).map(x => ({t: x[0], go: glReset, el: () => $("#gw-" + WORDS.indexOf(x))}))})));
 })();

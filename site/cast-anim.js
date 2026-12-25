@@ -385,11 +385,11 @@ const CASTKIT = (function () {
       const list = ids.map(id => cast(id)), many = list.length > 1, pv = G.pviews;
       /* adv = fortgeschrittener Wurf: eigene Reihe mit Badge */
       const cb = adv => list.map((c, j) => !!c.src.adv === adv ? btn(c.name, "cast", ` data-i="${j}" aria-pressed="false"`) : "").join("");
-      /* Am Handy statt der Knopfreihen ein Auswahlmenü (CSS blendet um), fortgeschrittene Würfe in eigener Gruppe */
+      /* Ab fünf Würfen immer ein Dropdown, bei wenigen nur am Handy (CSS blendet um); fortgeschrittene Würfe in eigener Gruppe */
       const hasAdv = list.some(c => c.src.adv), opts = adv => list.map((c, j) => !!c.src.adv === adv ? `<option value="${j}" data-id="${ids[j]}">${esc(c.name)}</option>` : "").join("");
-      const pick = `<label class="spy-pick"><span class="spy-pick-l">${esc(T("Wurf", "Cast"))}</span><select data-pick>${hasAdv
+      const big = list.length > 4, pick = `<label class="spy-pick${big ? " on" : ""}"><span class="spy-pick-l">${esc(T("Wurf", "Cast"))}</span><select data-pick>${hasAdv
         ? `<optgroup label="${esc(T("Grundwürfe", "Basic casts"))}">${opts(false)}</optgroup><optgroup label="${esc(T("Fortgeschritten", "Advanced"))}">${opts(true)}</optgroup>` : opts(false)}</select>${hasAdv ? badge() : ""}</label>`;
-      const html = (many ? pick + `<div class="spy-row spy-casts">${cb(false)}</div>` + (hasAdv ? `<div class="spy-row spy-casts spy-adv">${badge()}${cb(true)}</div>` : "") : "") +
+      const html = (many ? pick + (big ? "" : `<div class="spy-row spy-casts">${cb(false)}</div>`) + (hasAdv && !big ? `<div class="spy-row spy-casts spy-adv">${badge()}${cb(true)}</div>` : "") : "") +
         `<div class="spy-row spy-banks" hidden></div><div class="spy-step"><b></b> <span></span></div>
         <div class="spy-cols"><div class="spy-col"><div class="spy-row spy-views"></div><div class="spy-scene" data-s="a"></div></div>
         <div class="spy-col"><div class="spy-lbl">${esc(VIEW.oben)}</div><div class="spy-scene" data-s="b"></div></div></div>` +

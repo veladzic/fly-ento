@@ -5,6 +5,23 @@
    c: "a" Vorfach / Schnur, "b" zweite Schnur, "f" Fliegenschnur, "d" doppelt gelegte Schnur, "h" Haken, "t" Röhrchen, "x" roter Hinweispfeil
    Schritt: {show: [Stücke], add: [Stücke, werden eingefädelt], drop: true = anfeuchten} */
 const KNOT_ART = {};
+/* Dazu je Knoten für die räumliche Ansicht (knot3d.js): names = Name der Schnüre am Bildrand, tips = Schild an der Spitze je Schritt (null = keins),
+   pull = {Schritt: [von, bis, {l: Länge der freien Enden}]}: Anteil des gerechneten Zuziehens (knot-tight.js) */
+const KNOT_INFO = {
+  clinch: {names: {a: ["Hauptschnur", "standing line"]}, pull: {4: [0, 1], 5: [1, 1, {l: 8}]}},
+  palomar: {names: {a: ["Hauptschnur", "standing line"]}, tips: {0: ["Schlaufe", "loop"], 1: ["Schlaufe", "loop"], 2: ["Schlaufe über die Fliege", "loop over the fly"]}, pull: {3: [0, .45], 4: [.45, 1], 5: [1, 1, {l: 9}]}},
+  uni: {names: {a: ["Hauptschnur", "standing line"]}, pull: {4: [0, 1], 5: [1, 1, {l: 8}]}},
+  eugene: {names: {a: ["Hauptschnur", "standing line"]}, pull: {3: [0, .55], 4: [.55, 1], 5: [1, 1, {l: 8}]}},
+  nonslip: {names: {a: ["Hauptschnur", "standing line"]}, pull: {5: [0, .5], 6: [.5, 1]}},
+  perfection: {names: {a: ["Hauptschnur", "standing line"]}, pull: {3: [0, .5], 4: [.5, 1], 5: [1, 1, {l: 9}]}},
+  dropper: {names: {a: ["Vorfach", "leader"]}, tips: {0: null, 1: null, 2: ["Schlaufe", "loop"], 3: null}, pull: {3: [0, .6], 4: [.6, 1]}},
+  blood: {names: {a: ["Hauptschnur 1", "standing line 1"], b: ["Hauptschnur 2", "standing line 2"]}, pull: {4: [0, 1], 5: [1, 1, {l: 8}]}},
+  surgeon: {names: {a: ["Vorfach", "leader"], b: ["Tippet", "tippet"]}, tips: {1: ["beide zusammen", "both together"], 2: [["beide freien Enden", "both ends"], ["beide freien Enden", "both ends"]]}, pull: {3: [0, 1], 4: [1, 1, {l: 9}]}},
+  doubleuni: {names: {a: ["Schnur 1", "line 1"], b: ["Schnur 2", "line 2"]}, pull: {3: [0, .76], 4: [.76, 1], 5: [1, 1, {l: 8}]}, use: {2: {a: ["doubleuni1", 1]}}, thru: {2: {b: ["doubleuni1", 1, 212, 85]}}},
+  nail: {names: {f: ["Fliegenschnur", "fly line"], a: ["Vorfach", "leader"], t: ["Röhrchen", "tube"]}, pull: {6: [0, 1], 7: [1, 1, {l: 7}]}},
+  albright: {names: {f: ["dicke Schnur", "thicker line"], a: ["dünne Schnur", "thinner line"]}, pull: {4: [0, 1], 5: [1, 1, {l: 9, f: 1}]}},
+  stopper: {names: {a: ["Hauptschnur", "main line"]}, pull: {3: [0, 1], 4: [1, 1, {l: 9}]}}
+};
 (function () {
   const Y = 80, PI = Math.PI;
   const pc = (d, z = 10, c = "a") => ({ d, z, c });
@@ -12,25 +29,39 @@ const KNOT_ART = {};
   const P = pts => "M" + pts.map(p => r1(p[0]) + " " + r1(p[1])).join(" L");
   const x = (d, z = 40) => pc(d, z, "x");
 
-  /* Haken waagrecht: Öhr bei (e, y), Schenkel nach links (dir = 1) oder nach rechts (dir = -1), Bogen unten, Spitze nach oben.
+  /* Hakenform: der Kurzschenkelhaken aus „Fliegen bauen“ (HOOK.shorty in fly-model.js), auf 60 % verkleinert.
+     u läuft vom Öhr den Schenkel entlang, v zur Hakenspitze hin; at(u, v) legt den Punkt in die Zeichnung */
+  function shorty(at) {
+    const s = .6, bx = 46, by = 41, lx = 22, ly = 23, tip = .16, claw = .28, pl = 37, L = [[0, 0], [100, 0]], c2 = 100 + bx - lx, d = Math.atan(lx / ly * Math.tan(tip));
+    for (let k = 1; k <= 24; k++) { const u = PI / 2 * k / 24; L.push([100 + bx * Math.sin(u), by - by * Math.cos(u)]); }
+    for (let k = 1; k <= 24; k++) { const u = PI / 2 + (PI / 2 + d) * k / 24; L.push([c2 + lx * Math.sin(u), by - ly * Math.cos(u)]); }
+    for (let k = 1; k <= 12; k++) { const a = tip + claw * k / 12, e = L[L.length - 1], h = pl / 12; L.push([e[0] - Math.cos(a) * h, e[1] - Math.sin(a) * h]); }
+    return P(L.map(q => at(q[0] * s, q[1] * s)));
+  }
+  /* Haken waagrecht: Öhr bei (e, y), Schenkel nach links (dir = 1) oder nach rechts (dir = -1), Bogen unten, Spitze zum Öhr hin.
      Was durchs Öhr läuft, liegt zwischen hinterer (z 1) und vorderer Hälfte (z 30). */
   function hook(e, y = Y, dir = 1) {
     const X = v => r1(e - dir * v);
     return [
-      pc(`M${X(6)} ${y} L${X(58)} ${y} C${X(90)} ${y} ${X(92)} ${y + 42} ${X(60)} ${y + 44} C${X(43)} ${y + 45} ${X(37)} ${y + 33} ${X(36)} ${y + 17}`, 0, "h"),
-      pc(`M${X(36.4)} ${y + 27} L${X(42)} ${y + 21}`, 0, "h"),
-      pc(`M${e} ${y - 9} A5.5 9 0 0 ${dir > 0 ? 0 : 1} ${e} ${y + 9}`, 1, "h"),
-      pc(`M${e} ${y - 9} A5.5 9 0 0 ${dir > 0 ? 1 : 0} ${e} ${y + 9}`, 30, "h")
+      pc(shorty((u, v) => [X(6 + u), y + v]), 0, "h"),
+      { ...pc(`M${e} ${y - 9} A5.5 9 0 0 ${dir > 0 ? 0 : 1} ${e} ${y + 9}`, 1, "h"), eye: [e, y, 5.5, 9] },
+      { ...pc(`M${e} ${y - 9} A5.5 9 0 0 ${dir > 0 ? 1 : 0} ${e} ${y + 9}`, 30, "h"), eye: [e, y, 5.5, 9] }
     ];
   }
   /* Haken hängend: Öhr oben bei (e, y), Schenkel nach unten, Spitze links oben */
   function hookV(e, y) {
     return [
-      pc(`M${e} ${y + 11} L${e} ${y + 70} C${e} ${y + 102} ${e - 42} ${y + 104} ${e - 43} ${y + 72} L${e - 43} ${y + 58}`, 0, "h"),
-      pc(`M${e - 43} ${y + 68} L${e - 36} ${y + 61}`, 0, "h"),
-      pc(`M${e} ${y - 11} A6.5 11 0 0 0 ${e} ${y + 11}`, 1, "h"),
-      pc(`M${e} ${y - 11} A6.5 11 0 0 1 ${e} ${y + 11}`, 30, "h")
+      pc(shorty((u, v) => [e - v, y + 11 + u]), 0, "h"),
+      { ...pc(`M${e} ${y - 11} A6.5 11 0 0 0 ${e} ${y + 11}`, 1, "h"), eye: [e, y, 6.5, 11] },
+      { ...pc(`M${e} ${y - 11} A6.5 11 0 0 1 ${e} ${y + 11}`, 30, "h"), eye: [e, y, 6.5, 11] }
     ];
+  }
+  /* Halbe Windung für die räumliche Ansicht: bow = Höhe des Bogens über (+) oder unter (-) der Achse; turn = [Nummer, x, y oben, y unten],
+     wenn hier eine ganze Windung fertig ist */
+  function turn(p, r, half, x0, yc, rr) {
+    p.bow = (p.z > 9 ? 1 : -1) * r * .85;
+    if (rr > 10 && Math.abs(half % 2) < 1e-6) p.turn = [half / 2, x0, yc - rr, yc + rr];
+    return p;
   }
   /* Windungen um eine waagrechte Achse (yc) von xs nach xe, n Umdrehungen, Radius r.
      t0 = 0: Start oben, t0 = PI: Start unten. Vorderseite (z zf) liegt über der Achse, Rückseite (z zb) darunter. */
@@ -42,7 +73,7 @@ const KNOT_ART = {};
     while (a < t0 + T - 1e-6) {
       const b = Math.min(t0 + T, (Math.floor(a / PI + 1e-6) + 1) * PI), pts = [];
       for (let i = 0; i <= 12; i++) pts.push(pt(a + (b - a) * i / 12));
-      pieces.push(pc(P(pts), Math.sin((a + b) / 2) > 0 ? zf : zb, c));
+      pieces.push(turn(pc(P(pts), Math.sin((a + b) / 2) > 0 ? zf : zb, c), r, (b - t0) / PI, pt((a + b) / 2)[0], yc, r));
       a = b;
     }
     return { pieces, start: pt(t0), end: pt(t0 + T) };
@@ -108,7 +139,7 @@ const KNOT_ART = {};
     while (a < t0 + T - 1e-6) {
       const b = Math.min(t0 + T, (Math.floor(a / PI + 1e-6) + 1) * PI), pts = [];
       for (let i = 0; i <= 14; i++) pts.push(pt(a + (b - a) * i / 14));
-      pieces.push(pc(P(pts), Math.sin((a + b) / 2) > 0 ? zf : zb, c));
+      pieces.push(turn(pc(P(pts), Math.sin((a + b) / 2) > 0 ? zf : zb, c), R((a + b) / 2), (b - t0) / PI, pt((a + b) / 2)[0], yc, r));
       a = b;
     }
     const e = pt(t0 + T);
@@ -144,9 +175,9 @@ const KNOT_ART = {};
     const e = 112, H = hook(e), base = [...H, pc(`M400 ${Y} L${e + 14} ${Y}`)];
     const s1 = [pc(`M${e + 14} ${Y} L${e - 10} ${Y} C${e - 30} ${Y} ${e - 30} ${Y - 17} ${e - 10} ${Y - 17} L${e + 36} ${Y - 17}`, 12)];
     const w = helix(e + 36, e + 156, Y, 17, 5);
-    const s3 = [pc(`M${r1(w.end[0])} ${Y - 17} C${e + 184} ${Y - 17} ${e + 190} ${Y - 60} ${e + 152} ${Y - 60} L${e + 34} ${Y - 60} C${e + 22} ${Y - 60} ${e + 21} ${Y - 46} ${e + 21} ${Y - 30}`, 24),
+    const s3 = [pc(`M${r1(w.end[0])} ${Y - 17} C${e + 206} ${Y - 18} ${e + 204} ${Y - 58} ${e + 142} ${Y - 68} C${e + 104} ${Y - 74} ${e + 66} ${Y - 72} ${e + 44} ${Y - 62} C${e + 25} ${Y - 53} ${e + 21} ${Y - 46} ${e + 21} ${Y - 30}`, 24),
       pc(`M${e + 21} ${Y - 30} L${e + 21} ${Y - 6}`, 24), pc(`M${e + 21} ${Y - 6} L${e + 21} ${Y + 28}`, 3)];
-    const s4 = [pc(`M${e + 21} ${Y + 28} C${e + 23} ${Y + 52} ${e + 96} ${Y + 54} ${e + 100} ${Y + 28}`, 22), pc(`M${e + 100} ${Y + 28} L${e + 102} ${Y - 26}`, 26),
+    const s4 = [pc(`M${e + 21} ${Y + 28} C${e + 21} ${Y + 60} ${e + 97} ${Y + 62} ${e + 100} ${Y + 28}`, 22), pc(`M${e + 100} ${Y + 28} L${e + 102} ${Y - 26}`, 26),
       pc(`M${e + 102} ${Y - 26} L${e + 103} ${Y - 46}`, 26), pc(`M${e + 103} ${Y - 46} L${e + 104} ${Y - 80}`, 3)];
     const c = coil(e + 10, e + 52, Y, 5);
     const fin = tag => [...H, pc(`M400 ${Y} L${e} ${Y}`), ...c.pieces, tag];
@@ -185,8 +216,8 @@ const KNOT_ART = {};
       { show: H, add: [...ends, ...s1.pieces] },
       { show: [...H, ...ends], add: [...kn.pieces, ...tip.pieces] },
       { show: [...H, ...ends, ...kn.pieces], add: [...over, x(`M34 130 L34 236`)] },
-      { show: H, add: [...up, x(`M${e - 70} ${q + 96} L${e - 70} ${q + 24}`)] },
-      { show: [...H, ...tight, pc(`M${e + 34} ${q + 7} C${e + 52} ${q + 16} ${e + 62} ${q + 30} ${e + 70} ${q + 44}`, 22)], add: [x(`M${e + 120} ${q - 30} L${e + 180} ${q - 30}`), x(`M${e + 92} ${q + 50} L${e + 112} ${q + 78}`)], drop: true },
+      { show: [...H, ...up], add: [x(`M${e - 70} ${q + 96} L${e - 70} ${q + 24}`)] },
+      { show: [...H, ...tight, pc(`M${e + 34} ${q + 7} C${e + 52} ${q + 16} ${e + 62} ${q + 30} ${e + 70} ${q + 44}`, 22)], add: [x(`M322 104 L374 70`), x(`M64 176 L64 236`)], drop: true },
       { show: [...H, ...tight, pc(`M${e + 34} ${q + 7} L${e + 39} ${q + 12}`, 22)], add: [] }
     ]);
   })();
@@ -196,13 +227,13 @@ const KNOT_ART = {};
     const e = 112, H = hook(e), base = [...H, pc(`M400 ${Y} L${e + 14} ${Y}`)];
     const yp = Y + 13, yc = Y + 6.5, r = 18;
     const s1 = [pc(`M${e + 14} ${Y} L${e - 10} ${Y} C${e - 32} ${Y} ${e - 32} ${yp} ${e - 10} ${yp} L${e + 200} ${yp}`, 12)];
-    const s2 = [pc(`M${e + 200} ${yp} C${e + 236} ${yp} ${e + 240} ${Y + 70} ${e + 200} ${Y + 70} L${e + 40} ${Y + 70} C${e + 14} ${Y + 70} ${e + 12} ${yc + r} ${e + 36} ${yc + r}`, 12)];
+    const s2 = [pc(`M${e + 200} ${yp} C${e + 248} ${yp} ${e + 250} ${Y + 58} ${e + 190} ${Y + 68} C${e + 146} ${Y + 75} ${e + 92} ${Y + 75} ${e + 52} ${Y + 68} C${e + 2} ${Y + 58} ${e + 4} ${yc + r} ${e + 36} ${yc + r}`, 12)];
     const w = helix(e + 36, e + 156, yc, r, 5, { t0: PI });
     const s3 = [...w.pieces, pc(`M${r1(w.end[0])} ${yc + r} C${e + 170} ${yc + r} ${e + 176} ${Y + 34} ${e + 186} ${Y + 44}`, 22)];
     const pair = (x2) => [...H, pc(`M400 ${Y} L${e} ${Y}`), pc(`M${e} ${Y} L${e - 10} ${Y} C${e - 26} ${Y} ${e - 26} ${Y + 8} ${e - 10} ${Y + 8} L${x2} ${Y + 8}`, 12)];
     const mid = coil(e + 120, e + 170, Y + 4, 5, "a", 9, { t0: PI, k: -.2 });
     const end = coil(e + 10, e + 60, Y + 4, 5, "a", 9, { t0: PI, k: -.2 });
-    A("uni", 40, 122, prog(base, [s1, s2, s3, "drop",
+    A("uni", 38, 126, prog(base, [s1, s2, s3, "drop",
       { view: [...pair(e + 120), ...mid.pieces, pc(`M${e + 170} ${Y + 13} C${e + 180} ${Y + 16} ${e + 188} ${Y + 24} ${e + 196} ${Y + 36}`, 22)], add: [x(`M${e + 160} ${Y - 26} L${e + 70} ${Y - 26}`)] },
       { view: [...pair(e + 10), ...end.pieces, pc(`M${e + 60} ${Y + 13} L${e + 65} ${Y + 18}`, 22)] }]));
   })();
@@ -215,7 +246,7 @@ const KNOT_ART = {};
     const s1 = [pc(`M${e + 14} ${Y} L${e - 10} ${Y} C${e - 32} ${Y} ${e - 32} ${yp} ${e - 10} ${yp} L${e + 196} ${yp} C${e + 232} ${yp} ${e + 236} ${Y + 66} ${e + 206} ${Y + 66} C${e + 180} ${Y + 66} ${e + 176} ${Y + 44} ${e + 186} ${Y + 28}`, 12),
       pc(`M${e + 186} ${Y + 28} C${e + 190} ${Y + 18} ${e + 192} ${Y} ${e + 192} ${Y - 6}`, 3), pc(`M${e + 192} ${Y - 6} C${e + 192} ${yc - r} ${e + 188} ${yc - r} ${e + 180} ${yc - r}`, 12)];
     const w = helix(e + 180, e + 84, yc, r, 4);
-    const s3 = [pc(`M${r1(w.end[0])} ${yc - r} C${e + 64} ${yc - r} ${e + 62} ${Y - 46} ${e + 96} ${Y - 46} L${e + 196} ${Y - 46} C${e + 206} ${Y - 46} ${e + 208} ${Y - 36} ${e + 208} ${Y - 22}`, 24),
+    const s3 = [pc(`M${r1(w.end[0])} ${yc - r} C${e + 48} ${yc - r} ${e + 48} ${Y - 42} ${e + 100} ${Y - 50} C${e + 130} ${Y - 55} ${e + 160} ${Y - 55} ${e + 184} ${Y - 49} C${e + 203} ${Y - 44} ${e + 208} ${Y - 36} ${e + 208} ${Y - 22}`, 24),
       pc(`M${e + 208} ${Y - 22} L${e + 208} ${Y + 54}`, 24), pc(`M${e + 208} ${Y + 54} L${e + 208} ${Y + 90}`, 3)];
     const pair = x2 => [...H, pc(`M400 ${Y} L${e} ${Y}`), pc(`M${e} ${Y} L${e - 10} ${Y} C${e - 26} ${Y} ${e - 26} ${Y + 8} ${e - 10} ${Y + 8} L${x2} ${Y + 8}`, 12)];
     const loose = [...pair(e + 116), ...coil(e + 160, e + 116, Y + 4, 4, "a", 9).pieces, pc(`M${e + 160} ${Y - 5} C${e + 170} ${Y + 4} ${e + 176} ${Y + 20} ${e + 180} ${Y + 36}`, 22)];
@@ -234,13 +265,13 @@ const KNOT_ART = {};
       pc(`M${c - R} ${cy} C${c - R} ${cy + 16} ${c - 16} ${Y - 4} ${c - 6} ${Y + 10}`, 16),
       pc(`M${c - 6} ${Y + 10} C${c + 2} ${Y + 18} ${c + 14} ${Y + 12} ${c + 13} ${Y - 2}`, 14), pc(`M${c + 13} ${Y - 2} L${c + 12} ${Y - 14}`, 6),
       pc(`M${c + 12} ${Y - 14} C${c + 14} ${Y - 32} ${c + 22} ${Y - 50} ${c + 34} ${Y - 60}`, 16),
-      pc(`M${c + 34} ${Y - 60} C${c + 50} ${Y - 74} ${c + 88} ${Y - 58} ${c + 106} ${Y - 30} C${c + 118} ${Y - 12} ${e - 60} ${Y} ${e - 30} ${Y}`, 16)];
+      pc(`M${c + 34} ${Y - 60} C${c + 50} ${Y - 74} ${c + 78} ${Y - 62} ${c + 90} ${Y - 40} C${c + 100} ${Y - 20} ${c + 104} ${Y} ${e - 30} ${Y}`, 16)];
     const s2 = [pc(`M${e - 30} ${Y} L${e + 10} ${Y} C${e + 30} ${Y} ${e + 30} ${Y + 14} ${e + 10} ${Y + 14} L${e - 50} ${Y + 14}`, 12)];
     /* zurück durch den Knoten, auf derselben Seite hinein, auf der das Ende herauskam */
-    const s3 = [pc(`M${e - 50} ${Y + 14} C${e - 100} ${Y + 14} ${c + 64} ${Y - 74} ${c + 2} ${Y - 74}`, 18), pc(`M${c + 2} ${Y - 74} L${c + 3} ${Y - 46}`, 18),
+    const s3 = [pc(`M${e - 50} ${Y + 14} C${e - 104} ${Y + 14} ${c + 74} ${Y - 84} ${c + 24} ${Y - 82} C${c + 6} ${Y - 81} ${c + 2} ${Y - 68} ${c + 3} ${Y - 46}`, 18),
       pc(`M${c + 3} ${Y - 46} L${c + 5} ${Y - 8}`, 18), pc(`M${c + 5} ${Y - 8} L${c + 6} ${Y + 22}`, 3), pc(`M${c + 6} ${Y + 22} C${c + 6} ${Y + 34} ${c - 20} ${Y + 15} ${c - 40} ${Y + 15}`, 22)];
     const w = helix(c - 40, c - 112, Y, 15, 4, { t0: PI });
-    const s5 = [pc(`M${r1(w.end[0])} ${Y + 15} C${c - 132} ${Y + 15} ${c - 134} ${Y + 46} ${c - 102} ${Y + 46} L${c - 22} ${Y + 46} C${c - 8} ${Y + 46} ${c - 4} ${Y + 34} ${c - 3} ${Y + 22}`, 22),
+    const s5 = [pc(`M${r1(w.end[0])} ${Y + 15} C${c - 146} ${Y + 16} ${c - 144} ${Y + 46} ${c - 98} ${Y + 52} C${c - 70} ${Y + 56} ${c - 46} ${Y + 55} ${c - 28} ${Y + 49} C${c - 10} ${Y + 43} ${c - 4} ${Y + 36} ${c - 3} ${Y + 22}`, 22),
       pc(`M${c - 3} ${Y + 22} L${c - 2} ${Y - 8}`, 3), pc(`M${c - 2} ${Y - 8} L${c - 1} ${Y - 46}`, 18), pc(`M${c - 1} ${Y - 46} L${c} ${Y - 84}`, 18)];
     const all = [...H, ...oh, ...s2, ...s3, ...w.pieces, ...s5];
     const fin = tag => [...H, pc(`M0 ${Y} L176 ${Y}`), ...coil(176, 214, Y, 4).pieces,
@@ -256,9 +287,9 @@ const KNOT_ART = {};
     const base = [pc(`M200 270 L200 188`)];
     const s1 = [pc(`M200 188 C200 166 256 160 256 108 C256 44 144 44 144 108 C144 150 178 170 193 178`, 12), pc(`M193 178 L209 185`, 3), pc(`M209 185 L268 194`, 12)];
     /* zweite Schlaufe: rechts hoch, vorne über die erste Schlaufe nach links, hinter ihr zurück nach rechts */
-    const s2 = [pc(`M268 194 C300 196 304 120 266 120`, 14), pc(`M266 120 L132 120 C104 120 100 166 132 166`, 22), pc(`M132 166 L256 166`, 4)];
+    const s2 = [pc(`M268 194 C308 197 310 122 264 118`, 14), pc(`M264 118 C222 115 178 115 138 118 C96 122 94 164 134 168`, 22), pc(`M134 168 C176 171 216 171 256 168`, 4)];
     /* freies Ende zwischen den beiden Schlaufen nach links */
-    const s3 = [pc(`M256 166 C274 166 274 143 256 143 L134 143`, 16)];
+    const s3 = [pc(`M256 168 C278 166 278 144 254 142 C212 140 172 141 134 143`, 16)];
     const X = 200, fin = tag => [pc(`M${X} 270 L${X} 178`), pc(`M${X - 4} 140 C${X - 32} 100 ${X - 28} 46 ${X} 46 C${X + 28} 46 ${X + 32} 100 ${X + 4} 140 L${X + 2} 178`, 12),
       pc(`M${X - 4} 140 L${X - 2} 178`, 12), pc(`M${X - 13} 172 L${X + 13} 166`, 20), pc(`M${X - 13} 160 L${X + 13} 154`, 20), pc(`M${X - 13} 148 L${X + 13} 142`, 20), tag];
     A("perfection", 30, 250, prog(base, [s1, s2, s3,
@@ -363,26 +394,26 @@ const KNOT_ART = {};
      Zwischenstand (die Schlaufe zieht sich zusammen), dann fest. */
   (function () {
     const off = 3.6;
-    const sB = pc(`M384 ${Y + off} L100 ${Y + off}`, 10, "b"), sA = pc(`M0 ${Y - off} L300 ${Y - off}`, 10, "a"), aL = pc(`M0 ${Y - off} L100 ${Y - off}`, 10, "a");
-    const loop = duo([[100, Y, 140, Y, 232, Y, 272, Y, 10], [272, Y, 298, Y, 306, Y - 34, 282, Y - 56, 12], [282, Y - 56, 256, Y - 76, 178, Y - 78, 154, Y - 56, 12],
-      [154, Y - 56, 140, Y - 42, 138, Y - 16, 145, Y + 2, 22], [145, Y + 2, 149, Y + 14, 152, Y + 22, 156, Y + 30, 22]], off);
+    const sB = pc(`M400 ${Y + off} L100 ${Y + off}`, 10, "b"), sA = pc(`M0 ${Y - off} L300 ${Y - off}`, 10, "a"), aL = pc(`M0 ${Y - off} L100 ${Y - off}`, 10, "a");
+    const both = duo([[100, Y, 140, Y, 232, Y, 272, Y, 10], [272, Y, 298, Y, 306, Y - 34, 282, Y - 56, 12], [282, Y - 56, 256, Y - 76, 178, Y - 78, 154, Y - 56, 12],
+      [154, Y - 56, 140, Y - 42, 138, Y - 16, 145, Y + 2, 22], [145, Y + 2, 149, Y + 14, 152, Y + 22, 156, Y + 30, 22],
     /* zweimal durch: hinter der unteren Kante hoch, in der Schlaufe ein Bogen, vorne über die Kante hinunter */
-    const pass = duo([[156, Y + 30, 160, Y + 44, 180, Y + 44, 182, Y + 17, 14], [182, Y + 17, 183, Y + 6, 184, Y - 6, 185, Y - 17, 4],
+      [156, Y + 30, 160, Y + 44, 180, Y + 44, 182, Y + 17, 14], [182, Y + 17, 183, Y + 6, 184, Y - 6, 185, Y - 17, 4],
       [185, Y - 17, 188, Y - 42, 207, Y - 44, 209, Y - 17, 14], [209, Y - 17, 210, Y - 6, 210, Y + 6, 211, Y + 17, 24],
       [211, Y + 17, 213, Y + 44, 238, Y + 44, 240, Y + 17, 14], [240, Y + 17, 241, Y + 6, 241, Y - 6, 242, Y - 17, 4],
       [242, Y - 17, 245, Y - 42, 263, Y - 44, 265, Y - 17, 14], [265, Y - 17, 266, Y - 6, 266, Y + 6, 267, Y + 17, 24],
-      [267, Y + 17, 269, Y + 32, 288, Y + 36, 312, Y + 31, 14]], off);
+      [267, Y + 17, 269, Y + 32, 288, Y + 36, 312, Y + 31, 14]], off), loop = { ...both, pieces: both.pieces.slice(0, 10) }, pass = { ...both, pieces: both.pieces.slice(10) };
     const [ax, ay] = pass.a1, [bx, by] = pass.b1;
-    const ends = [pc(`M${ax} ${ay} C${ax + 10} ${ay - 2} ${ax + 18} ${ay - 4} ${ax + 26} ${ay - 6}`, 14, "a"), pc(`M${bx} ${by} C${bx + 30} ${by - 6} 350 ${Y + 20} 384 ${Y + 18}`, 14, "b")];
+    const ends = [pc(`M${ax} ${ay} C${ax + 10} ${ay - 2} ${ax + 18} ${ay - 4} ${ax + 26} ${ay - 6}`, 14, "a"), pc(`M${bx} ${by} C${bx + 30} ${by - 6} 350 ${Y + 20} 400 ${Y + 18}`, 14, "b")];
     /* Zwischenstand: Schlaufe und Durchgänge um (210, Y - 8) auf 55 % zusammengezogen */
     const s = .55, cx = 210, cy = Y - 8, Q = q => [r1(cx + (q[0] - cx) * s), r1(cy + (q[1] - cy) * s)];
     const sq = ps => ps.map(p => ({ ...p, d: p.d.replace(/(-?\d+(?:\.\d+)?)[ ,]+(-?\d+(?:\.\d+)?)/g, (m, a, b) => Q([+a, +b]).join(" ")) }));
     const [la, lay] = Q(loop.a0), [lb, lby] = Q(loop.b0), [ea, eay] = Q(pass.a1), [eb, eby] = Q(pass.b1);
     const half = [pc(`M0 ${Y - off} L100 ${Y - off} C130 ${Y - off} ${la - 20} ${lay} ${la} ${lay}`, 10, "a"), pc(`M${lb} ${lby} C${lb - 10} ${lby} ${lb - 22} ${lby + 4} ${lb - 34} ${lby + 10}`, 10, "b"),
       ...sq([...loop.pieces, ...pass.pieces]),
-      pc(`M${ea} ${eay} C${ea + 10} ${eay} ${ea + 20} ${eay + 6} ${ea + 30} ${eay + 14}`, 14, "a"), pc(`M${eb} ${eby} C${eb + 30} ${eby} 330 ${Y + 3} 384 ${Y + 3}`, 14, "b")];
+      pc(`M${ea} ${eay} C${ea + 10} ${eay} ${ea + 20} ${eay + 6} ${ea + 30} ${eay + 14}`, 14, "a"), pc(`M${eb} ${eby} C${eb + 30} ${eby} 330 ${Y + 3} 400 ${Y + 3}`, 14, "b")];
     /* fest: kurzer, gedrehter Wulst; links blaue Hauptschnur und oranges Ende, rechts orange Schnur und blaues Ende */
-    const body = [pc(`M0 ${Y - 2.5} L200 ${Y - 2.5}`, 10, "a"), pc(`M384 ${Y + 2.5} L200 ${Y + 2.5}`, 10, "b"),
+    const body = [pc(`M0 ${Y - 2.5} L200 ${Y - 2.5}`, 10, "a"), pc(`M400 ${Y + 2.5} L200 ${Y + 2.5}`, 10, "b"),
       ...wrap(181, 219, Y, 7.5, 2, { c: "a", k: .25, taper: -1 }).pieces, ...wrap(188, 226, Y, 7.5, 2, { c: "b", k: .25, taper: -1 }).pieces];
     A("surgeon", -10, 140, [
       { show: [], add: [sB, sA] },
@@ -398,10 +429,10 @@ const KNOT_ART = {};
     const ya = Y - 5, yb = Y + 5;
     const s1 = [pc(`M0 ${ya} L300 ${ya}`, 10, "a"), pc(`M400 ${yb} L100 ${yb}`, 10, "b")];
     const wa = helix(200, 272, Y, 17, 4);
-    const s2 = [pc(`M300 ${ya} C338 ${ya} 340 ${Y - 56} 300 ${Y - 56} L200 ${Y - 56} C174 ${Y - 56} 174 ${Y - 17} 200 ${Y - 17}`, 12, "a"), ...wa.pieces,
+    const s2 = [pc(`M300 ${ya} C350 ${ya} 350 ${Y - 46} 292 ${Y - 56} C262 ${Y - 61} 238 ${Y - 61} 210 ${Y - 56} C164 ${Y - 47} 166 ${Y - 17} 200 ${Y - 17}`, 12, "a"), ...wa.pieces,
       pc(`M${r1(wa.end[0])} ${Y - 17} C284 ${Y - 17} 290 ${Y - 26} 298 ${Y - 38}`, 22, "a")];
     const wb = helix(200, 128, Y, 17, 4, { t0: PI, c: "b" });
-    const s3 = [pc(`M100 ${yb} C62 ${yb} 60 ${Y + 56} 100 ${Y + 56} L200 ${Y + 56} C226 ${Y + 56} 226 ${Y + 17} 200 ${Y + 17}`, 12, "b"), ...wb.pieces,
+    const s3 = [pc(`M100 ${yb} C50 ${yb} 50 ${Y + 46} 108 ${Y + 56} C138 ${Y + 61} 162 ${Y + 61} 190 ${Y + 56} C236 ${Y + 47} 234 ${Y + 17} 200 ${Y + 17}`, 12, "b"), ...wb.pieces,
       pc(`M${r1(wb.end[0])} ${Y + 17} C116 ${Y + 17} 110 ${Y + 26} 102 ${Y + 38}`, 22, "b")];
     const uniA = (g, long = true) => [...coil(200 + g, 246 + g, Y, 5, "a", 9).pieces, pc(`M${246 + g} ${Y - 9} L${(long ? 258 : 250) + g} ${Y - (long ? 22 : 14)}`, 22, "a")];
     const uniB = (g, long = true) => [...coil(200 - g, 154 - g, Y, 5, "b", 9, { t0: PI, k: -.18 }).pieces, pc(`M${154 - g} ${Y + 9} L${(long ? 142 : 150) - g} ${Y + (long ? 22 : 14)}`, 22, "b")];
@@ -411,7 +442,7 @@ const KNOT_ART = {};
       { show: s1, add: s2 },
       { show: [pc(`M0 ${ya} L246 ${ya}`, 10, "a"), pc(`M100 ${yb} L400 ${yb}`, 10, "b"), ...uniA(0)], add: s3 },
       { show: [...lines(20), ...uniA(20), ...uniB(20)], add: [], drop: true },
-      { show: [...lines(20), ...uniA(20), ...uniB(20)], add: [x(`M100 ${Y + 40} L30 ${Y + 40}`), x(`M300 ${Y + 40} L370 ${Y + 40}`)] },
+      { show: [...lines(20), ...uniA(20), ...uniB(20)], add: [x(`M84 ${Y + 40} L14 ${Y + 40}`), x(`M300 ${Y + 40} L370 ${Y + 40}`)] },
       { show: [...lines(1), ...uniA(1, false), ...uniB(1, false)], add: [] }
     ]);
   })();
@@ -423,7 +454,7 @@ const KNOT_ART = {};
     const bend = pc(`M120 ${Y + 9} C92 ${Y + 9} 92 ${Y + 22} 116 ${Y + 22} L148 ${Y + 22}`, 21, "a");
     const w = helix(148, 248, Y, 22, 5, { t0: PI });
     const first = w.pieces.slice(0, 4), rest = w.pieces.slice(4);
-    const thru = [pc(`M${r1(w.end[0])} ${Y + 22} C276 ${Y + 22} 334 ${Y + 14} 326 ${Y - 11}`, 22, "a"), pc(`M326 ${Y - 11} L316 ${Y - 11}`, 22, "a"), pc(`M316 ${Y - 11} L104 ${Y - 11}`, 6, "a"), pc(`M104 ${Y - 11} L70 ${Y - 30}`, 22, "a")];
+    const thru = [pc(`M${r1(w.end[0])} ${Y + 22} C276 ${Y + 22} 334 ${Y + 14} 326 ${Y - 11}`, 22, "a"), pc(`M326 ${Y - 11} L316 ${Y - 11}`, 22, "a"), { ...pc(`M316 ${Y - 11} L104 ${Y - 11}`, 6, "a"), inside: true }, pc(`M104 ${Y - 11} L70 ${Y - 30}`, 22, "a")];
     const noTube = [fl, lead, bend, ...w.pieces, pc(`M${r1(w.end[0])} ${Y + 22} C276 ${Y + 22} 300 ${Y + 10} 296 ${Y - 8}`, 22, "a"), pc(`M296 ${Y - 8} L110 ${Y - 8}`, 6, "a"), pc(`M110 ${Y - 8} L76 ${Y - 28}`, 22, "a")];
     const body = [pc(`M0 ${Y} L234 ${Y}`, 10, "f"), pc(`M400 ${Y + 2} L170 ${Y + 2}`, 11, "a"), ...coil(160, 220, Y, 6, "a", 9).pieces];
     A("nail", 28, 104, [
@@ -461,7 +492,7 @@ const KNOT_ART = {};
   (function () {
     const main = pc(`M0 ${Y} L400 ${Y}`, 10, "a");
     const s1 = [pc(`M130 ${Y + 10} L296 ${Y + 10}`, 11, "b")];
-    const s2 = [pc(`M296 ${Y + 10} C334 ${Y + 10} 336 ${Y - 52} 296 ${Y - 52} L176 ${Y - 52} C150 ${Y - 52} 150 ${Y - 13} 176 ${Y - 13}`, 12, "b")];
+    const s2 = [pc(`M296 ${Y + 10} C346 ${Y + 10} 346 ${Y - 42} 282 ${Y - 51} C250 ${Y - 56} 222 ${Y - 56} 192 ${Y - 51} C142 ${Y - 42} 144 ${Y - 13} 176 ${Y - 13}`, 12, "b")];
     const w = helix(176, 256, Y + 4, 17, 4, { c: "b" });
     const s3 = [...w.pieces, pc(`M${r1(w.end[0])} ${Y - 13} C268 ${Y - 13} 274 ${Y - 22} 282 ${Y - 34}`, 22, "b")];
     const body = [main, ...coil(180, 222, Y, 4, "b", 7.5).pieces];
@@ -574,7 +605,7 @@ const KNOTKIT = (function () {
     /* Nachbar am Ende e (0 Anfang, 1 Ende): nur wenn genau zwei Enden zusammentreffen */
     const nb = (x, e) => { const L = at.get(e ? x.k1 : x.k0); if (!L || L.length !== 2) return null; const o = L[0][0] === x && L[0][1] === e ? L[1] : L[0]; return stiff(o[0]) || stiff(x) ? null : o; };
     rope.forEach(it => { const a = nb(it, 0), b = nb(it, 1); it.n0 = a && a[0]; it.n1 = b && b[0]; });
-    const done = new Set();
+    const done = new Set(), chains = [];
     rope.forEach(it => {
       if (done.has(it) || stiff(it)) return;
       /* rückwärts zum Anfang des Strangs; [Stück, umgedreht] */
@@ -600,8 +631,9 @@ const KNOTKIT = (function () {
         const at2 = i => ring || (i >= 0 && i < P.length) ? get(i) : null, pre = [at2(a - 1), at2(a - 2)], post = [at2(b + 1), at2(b + 2)];
         x.sm = rv ? q.reverse() : q; x.e0 = rv ? post : pre; x.e1 = rv ? pre : post;
       });
+      chains.push({c: it.p.c, ring, seg, pts: ring ? Q.concat([Q[0]]) : Q});
     });
-    return (all[k] = {items, rope, st});
+    return (all[k] = {items, rope, st, chains});
   }
 
   /* ---------- Zeitleiste ---------- */
@@ -629,9 +661,12 @@ const KNOTKIT = (function () {
         else r.K = [[a, 0], [b, L]];
         r.s = tt => at ? at(r.K, tt, 1) : L * clamp((tt - a) / (b - a));
       });
+      /* Zuziehen in der räumlichen Ansicht braucht Zeit */
+      const q = typeof KNOT_INFO !== "undefined" && KNOT_INFO[id] && KNOT_INFO[id].pull && KNOT_INFO[id].pull[k], pull = q && q[1] > q[0] ? [t0 + 0.35, t0 + 0.35 + 1 + 1.8 * (q[1] - q[0])] : null;
+      if (pull) t = Math.max(t, pull[1]);
       const tg = t;
       t += (k === steps.length - 1 ? LAST : HOLD) + (st.drop ? DROP : 0);
-      return {t0, fade, runs, tg, t1: t, drop: !!st.drop};
+      return {t0, fade, runs, tg, t1: t, pull, drop: !!st.drop};
     });
     return (TLS[id] = {steps: tl, dur: t});
   }
@@ -736,5 +771,5 @@ const KNOTKIT = (function () {
     if (plain) { $$("[data-ah], [data-drop]", L.g).forEach(el => el.remove()); L.m.items.forEach(it => { if (it.p.c === "x") L.ref[it.i].el.remove(); }); }
     [...L.g.children].forEach(el => svg.insertBefore(el, L.g)); L.g.remove();
   }
-  return {timeline, view, still, LOOK};
+  return {timeline, view, still, model, raw, LOOK};
 })();

@@ -24,17 +24,99 @@ const WIKI_MAP = [
   {t: T("Bestimmen", "Identify"), hub: true, items: [["key", T("Tier bestimmen", "Identify a specimen"), T("Schritt für Schritt zur Gruppe", "Step by step to the group")], ["prey", T("Beute der Fische", "Fish prey"), T("Was Forelle, Äsche, Barbe und Döbel fressen", "What trout, grayling, barbel and chub eat")], ["probe", T("Probe & Wasserqualität", "Sampling & water quality"), T("Kescherprobe und Zeigertiere", "Kick-net sample and indicator species")]]},
   {t: T("Techniken", "Techniques"), items: [["read", T("Gewässer lesen", "Reading water"), T("Flussschema mit allen Standplätzen", "River diagram with all holding lies")], ["tech", T("Technik nach Stadium", "Technique by stage"), T("Wie du Nymphe, Emerger und Trockenfliege anbietest", "How to present nymph, emerger and dry fly")]]},
   {t: T("Würfe", "Casts"), items: [["overhead", T("Einhandwürfe", "Single-hand casts"), T("13 Würfe vom Überkopfwurf bis zur umgedrehten Schlaufe, mit Animationen", "13 casts from the overhead cast to the inverted loop, animated")], ["spey", T("Spey-Würfe", "Spey casts"), T("Rollwurf bis Perry Poke, mit Animationen", "Roll cast to Perry Poke, animated")], ["castlex", T("Werf-Lexikon", "Casting lexicon"), T("Griff, Timing, Schnurhand, Fehler und mehr zum Nachschlagen", "Grip, timing, line hand, faults and more to look up")]]},
-  {t: T("Fliegen", "Flies"), items: [["atlas", T("Muster-Atlas", "Pattern atlas"), T("Alle 152 Muster mit Einsatz", "All 152 patterns and how to use them")], ["starter", T("Starter-Box", "Starter box"), T("Die wichtigsten Muster mit Foto und Binderezept", "The key patterns with photo and tying recipe")], ["tying", T("Fliegen binden", "Fly tying"), T("Werkzeug, Material und Techniken, und wofür was taugt", "Tools, materials and techniques, and what each is for")], ["builder", T("Fliegen bauen", "Fly builder"), T("Baukasten mit 2D- und 3D-Vorschau", "Builder with 2D and 3D preview")]]},
+  {t: T("Fliegen", "Flies"), items: [["builder", T("Fliegen bauen", "Build flies"), T("Alle Muster mit Einsatz und Binderezept, in 3D zum Umbauen", "All patterns with use and tying recipe, customizable in 3D")], ["starter", T("Starter-Box", "Starter box"), T("Die wichtigsten Muster mit Foto und Binderezept", "The key patterns with photo and tying recipe")], ["tying", T("Fliegen binden", "Fly tying"), T("Werkzeug, Material und Techniken, und wofür was taugt", "Tools, materials and techniques, and what each is for")]]},
   {t: T("Ausrüstung", "Gear"), items: [["gear", T("Ausrüstung nach Technik", "Gear by technique"), T("Technik wählen und sehen, was du dafür brauchst", "Pick a technique and see what you need for it")], ["rod", T("Ruten-Konfigurator", "Rod configurator"), T("Länge, Klasse und Aktion wählen und im Netzdiagramm sehen, was die Rute kann", "Pick length, line weight and action and see in a radar chart what the rod does")]]},
   {t: T("Nachschlagen", "Reference"), hub: true, items: [["wiki", T("Ressourcen", "Resources"), T("Eigene PDFs und Unterlagen zum Nachlesen", "Your own PDFs and material to read")], ["gloss", T("Glossar", "Glossary"), T("Fachbegriffe kurz erklärt", "Technical terms in brief")]]}
 ];
+/* ========== ☰ Menüs an der Seite: überall derselbe Knopf und dieselbe Schublade ==========
+   sideMenu: Filter einer Liste (o.groups, o.main) oder Einstellungen eines Werkzeugs (o.panel).
+   openSide: kurze Auswahl als Schublade über der Seite (Inhalt langer Seiten, Seitenwahl am Handy). */
+const smIco = d => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const ICO_MENU = smIco("M4 6h16M4 12h16M4 18h16"), ICO_X = smIco("M6 6l12 12M18 6L6 18");
+const smNarrow = () => matchMedia("(max-width:900px)").matches;
+const SM_CLOSE = []; /* beim Seitenwechsel: offene Schubladen zu */
+const smEl = (tag, cls, html = "") => { const e = document.createElement(tag); e.className = cls; e.innerHTML = html; return e; };
+/* Tastatur in einer offenen Schublade: Escape schließt, Tab bleibt darin */
+function smKeys(pan, modal, close) {
+  pan.addEventListener("keydown", e => {
+    if (e.key === "Escape") { e.stopPropagation(); close(); return; }
+    if (e.key !== "Tab" || !modal()) return;
+    const l = [...pan.querySelectorAll("button,select,input,a[href],summary")].filter(x => !x.disabled && x.offsetParent), a = l[0], z = l[l.length - 1];
+    if (e.shiftKey ? e.target === a : e.target === z) { e.preventDefault(); (e.shiftKey ? z : a).focus(); }
+  });
+}
+/* o: name (Knopf), search (Suchfeld), groups [[Titel, Element], …], main [Elemente der Liste], count (Element mit der Trefferzahl), extra [Knöpfe rechts daneben], old (leere Hülle, kommt weg)
+   oder: name, panel (Einstellungen, am Desktop bleiben sie als Spalte stehen), tags() → Texte neben dem Knopf */
+/* Auswahl aus fünf oder mehr Möglichkeiten steht überall als Dropdown: die Knöpfe bleiben verborgen und schalten weiter */
+function dropList(el, label) {
+  const bs = () => [...el.querySelectorAll("button")]; if (bs().length < 5 || el.classList.contains("dd-src")) return;
+  const s = smEl("select", "dd"), paint = () => { const l = bs(), html = l.map(b => `<option>${esc(b.textContent.trim())}</option>`).join(""); if (s._h !== html) s.innerHTML = s._h = html; s.selectedIndex = l.findIndex(b => b.classList.contains("on")); };
+  s.setAttribute("aria-label", label); el.classList.add("dd-src"); el.after(s); paint();
+  s.addEventListener("change", () => { const b = bs()[s.selectedIndex]; if (b) b.click(); });
+  new MutationObserver(paint).observe(el, {subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ["class"]});
+}
+function sideMenu(o) {
+  const tool = !!o.panel, id = "sm-" + (SM_CLOSE.length + 1), name = o.name || "Filter";
+  const box = tool ? o.panel.parentNode : smEl("div", "bcat"), bg = smEl("div", "bf-bg");
+  const bar = smEl("div", "bbar" + (tool ? " fm-bar" : ""), `<button type="button" class="bf-btn" aria-expanded="false" aria-controls="${id}">${ICO_MENU}<span>${esc(name)}</span><i></i></button>`), btn = bar.firstElementChild;
+  const pan = smEl("aside", "bfil" + (tool ? " fm-tool" : ""), `<div class="bf-h"><b>${esc(name)}</b><button type="button" class="bf-x" aria-label="${T("Menü schließen", "Close menu")}">${ICO_X}</button></div><div class="bf-b"></div>
+    <div class="bf-e">${tool ? "" : `<button type="button" class="btn bf-r">${T("Zurücksetzen", "Reset")}</button>`}<button type="button" class="btn pri">${T("Ergebnis zeigen", "Show results")}</button></div>`), body = pan.children[1];
+  pan.id = id; pan.setAttribute("aria-label", name);
+  const act = tool ? smEl("div", "bf-tags") : smEl("div", "bf-act", `<span class="bf-tags"></span>`), tagBox = tool ? act : act.firstElementChild;
+  if (tool) { bar.append(act); box.before(bar); o.panel.before(bg, pan); body.append(o.panel); box.classList.add("fm-grid"); o.panel.querySelectorAll(".seg[data-input]").forEach(g => { const l = g.closest(".fld") && g.closest(".fld").querySelector(".fl,label"); dropList(g, l ? l.textContent.trim() : name); }); }
+  else {
+    o.main[0].before(box);
+    if (o.search) { const l = document.querySelector(`label.sr[for="${o.search.id}"]`); if (l) bar.append(l); bar.append(o.search); }
+    o.groups.forEach(([t, el]) => { const g = smEl("div", "bf-g", `<span class="bf-l">${esc(t)}</span>`); g.setAttribute("role", "group"); g.setAttribute("aria-label", t); g.append(el); body.append(g); dropList(el, t); });
+    const main = smEl("div", "fm-main"); main.append(act, ...o.main); if (o.count) act.prepend(o.count); if (o.extra) act.append(...o.extra);
+    box.append(bar, bg, pan, main); if (o.old) o.old.remove();
+  }
+  const open = (on, focus) => { box.classList.toggle("open", on); btn.setAttribute("aria-expanded", on);
+    if (smNarrow()) { pan.setAttribute("role", "dialog"); pan.setAttribute("aria-modal", "true"); } else { pan.removeAttribute("role"); pan.removeAttribute("aria-modal"); }
+    if (focus) (on ? pan.querySelector(".bf-x") : btn).focus({preventScroll: true}); };
+  /* aktive Filter: gewählter Knopf außer dem ersten („Alle“), Auswahlliste mit Wert, gesetzter Haken */
+  const set = (el, v) => { if (el.type === "checkbox") el.checked = v; else el.value = v; el.dispatchEvent(new Event(el.type === "search" ? "input" : "change", {bubbles: true})); };
+  const active = () => o.groups.flatMap(([, g]) => { const ch = [...g.querySelectorAll(".chip-btn")], on = ch.findIndex(b => b.classList.contains("on"));
+    return (on > 0 ? [[ch[on].textContent, () => ch[0].click()]] : []).concat([...g.querySelectorAll("select")].concat(g.matches("select") ? g : []).filter(s => s.value).map(s => [s.selectedOptions[0].textContent, () => set(s, "")]),
+      [...g.querySelectorAll("input[type=checkbox]")].filter(c => c.checked).map(c => [c.closest("label").textContent.trim(), () => set(c, false)])); });
+  let clear = [];
+  const paint = () => { const l = tool ? o.tags().filter(Boolean).map(t => [t]) : active(), all = !tool && (l.length || o.search && o.search.value); clear = l.map(x => x[1]);
+    const html = l.map(([t], i) => tool ? `<button type="button" class="bf-tag" data-smo>${esc(t)}</button>` : `<button type="button" class="bf-tag" data-smx="${i}" aria-label="${esc(T(`Filter ${t} entfernen`, `Remove filter ${t}`))}">${esc(t)}${ICO_X}</button>`).join("") + (all ? `<button type="button" class="linkbtn bf-r">${T("Alle zeigen", "Show all")}</button>` : "");
+    if (tagBox._h !== html) tagBox.innerHTML = tagBox._h = html;
+    if (!tool) { btn.classList.toggle("has", !!l.length); btn.querySelector("i").textContent = l.length || ""; body.querySelectorAll(".chip-btn").forEach(b => b.setAttribute("aria-pressed", b.classList.contains("on"))); } };
+  let due = 0; const later = () => { if (!due) due = setTimeout(() => { due = 0; paint(); }, 0); };
+  const reset = () => { for (let i = 0, l = active(); l.length && i < 20; i++, l = active()) l[0][1](); if (o.search && o.search.value) set(o.search, ""); paint(); };
+  btn.addEventListener("click", () => open(!box.classList.contains("open"), true));
+  bg.addEventListener("click", () => open(false, true));
+  pan.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return;
+    if (b.classList.contains("bf-r")) reset(); else if (b.matches(".bf-x,.bf-e .pri")) open(false, true); else if (smNarrow() && b.matches(o.closeOn || "[data-go]")) open(false); });
+  act.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.smx != null) { clear[+b.dataset.smx](); paint(); btn.focus({preventScroll: true}); } else if (b.classList.contains("bf-r")) reset(); else if (b.dataset.smo != null) open(true, true); });
+  smKeys(pan, smNarrow, () => open(false, true));
+  ["input", "change"].forEach(t => { pan.addEventListener(t, later); if (o.search) o.search.addEventListener(t, later); });
+  const mo = new MutationObserver(later); mo.observe(body, {subtree: true, childList: true, attributes: true, attributeFilter: ["class"]}); if (o.count) mo.observe(o.count, {childList: true, characterData: true, subtree: true});
+  SM_CLOSE.push(() => { if (smNarrow() && box.classList.contains("open")) open(false); });
+  paint(); return {open, paint, reset};
+}
+/* Schublade über der Seite; html = Einträge, pick(Knopf) = Wahl */
+let SIDE = null;
+function openSide(title, html, pick, from) {
+  if (!SIDE) {
+    SIDE = smEl("div", "sidew hidden", `<div class="bf-bg"></div><nav class="bfil"><div class="bf-h"><b></b><button type="button" class="bf-x" aria-label="${T("Menü schließen", "Close menu")}">${ICO_X}</button></div><div class="bf-b"></div></nav>`);
+    document.body.append(SIDE);
+    SIDE.shut = focus => { if (SIDE.classList.contains("hidden")) return; SIDE.classList.add("hidden"); if (SIDE.from) { SIDE.from.setAttribute("aria-expanded", "false"); if (focus) SIDE.from.focus({preventScroll: true}); } };
+    SIDE.addEventListener("click", e => { if (e.target.closest(".bf-bg,.bf-x")) return SIDE.shut(true); const b = e.target.closest(".bf-b button"); if (b) { SIDE.shut(); SIDE.pick(b); } });
+    smKeys(SIDE.children[1], () => true, () => SIDE.shut(true)); SM_CLOSE.push(() => SIDE.shut());
+  }
+  const nav = SIDE.children[1]; nav.setAttribute("aria-label", title); nav.querySelector(".bf-h b").textContent = title; const b = nav.querySelector(".bf-b"); b.innerHTML = html; b.scrollTop = 0;
+  SIDE.pick = pick; SIDE.from = from; if (from) from.setAttribute("aria-expanded", "true"); SIDE.classList.remove("hidden"); nav.querySelector(".bf-x").focus({preventScroll: true});
+}
 /* Reiter mit mehreren Seiten aus einem Abschnitt der Wiki-Übersicht: [erste Seite, Abschnittsname, [[Seite, Name], …]] */
 function CL(id) { const s = WIKI_MAP.find(x => x.items.some(i => i[0] === id)); return [s.items[0][0], s.t, s.items.map(([k, t]) => [k, t])]; }
 const GROUPS = [
   {k: "water", t: T("Am Wasser", "On the water"), short: T("Am Wasser", "On the water"), d: T("Schnelle Antworten beim Fischen: welche Fliege jetzt, wie die Bedingungen sind, welches Vorfach und welcher Knoten.", "Quick answers while fishing: which fly to use now, what the conditions are like, which leader to rig and which knot to tie."),
    tabs: [["now", T("Fliegenwahl", "Fly choice")], ["cond", T("Bedingungen", "Conditions")], ["tip", T("Vorfach", "Leader")], ["knot", T("Knoten", "Knots")]]},
   {k: "tie", t: "Wiki", short: "Wiki", d: T("Alles zum Nachschlagen, nach Wichtigkeit: Insekten und Bestimmen, Techniken und Würfe, Fliegen und Binden, Ausrüstung, Glossar und Ressourcen.", "Everything to look up, by importance: insects and identification, techniques and casts, flies and tying, gear, glossary and resources."),
-   tabs: [["whub", T("Übersicht", "Overview")], CL("tree"), CL("read"), CL("overhead"), CL("atlas"), CL("gear")]}
+   tabs: [["whub", T("Übersicht", "Overview")], CL("tree"), CL("read"), CL("overhead"), CL("builder"), CL("gear")]}
 ];
 /* Ein Reiter kann mehrere Seiten bündeln (Eintrag mit Liste); innen wählt eine Umschaltleiste die Seite. */
 const TAB_GROUP = {}, TAB_ALIAS = {}, CLUSTER = {}, BACK = {};
@@ -47,10 +129,16 @@ function clusterSeg(id) {
     const p = document.getElementById("tab-" + i); if (!p) return;
     let bar = p.querySelector(":scope > .segbar");
     if (!bar) { bar = document.createElement("div"); bar.className = "segbar"; p.insertBefore(bar, p.firstChild); }
+    /* viele Seiten: am Handy ein Menüknopf statt mehrerer Zeilen */
+    const big = c.length > 3 || (c.length > 2 && c.map(x => x[1]).join("").length > 40), sec = BACK[i] || (GROUPS.flatMap(g => g.tabs).find(t => t[0] === TAB_ALIAS[i]) || [])[1];
+    bar.classList.toggle("big", big);
     bar.innerHTML = (BACK[i] ? `<div class="crumb"><button type="button" class="backlink" data-go="whub">${T("‹ Wiki-Übersicht", "‹ Wiki overview")}</button><span>${esc(BACK[i])}</span></div>` : "") +
+      (big ? `<button type="button" class="bf-btn seg-m" aria-expanded="false" data-segm="${i}">${ICO_MENU}<span>${esc(sec)}</span><small>${T(`${c.length} Seiten`, `${c.length} pages`)}</small></button>` : "") +
       `<div class="seg">${c.map(([k, t]) => `<button type="button" data-go="${k}" class="${k === id ? "on" : ""}">${esc(t)}</button>`).join("")}</div>`;
   });
 }
+document.addEventListener("click", e => { const b = e.target.closest("[data-segm]"); if (!b) return; const id = b.dataset.segm, c = CLUSTER[id], d = Object.fromEntries(WIKI_MAP.flatMap(s => s.items.map(x => [x[0], x[2]])));
+  openSide(b.querySelector("span").textContent, c.map(([k, t]) => `<button type="button" class="sd-r${k === id ? " on" : ""}"${k === id ? ' aria-current="page"' : ""} data-k="${k}"><b>${esc(t)}</b><span>${esc(d[k] || "")}</span></button>`).join(""), x => { if (x.dataset.k === "builder" && window.showCatalog) showCatalog(); showTab(x.dataset.k); }, b); });
 const lastTab = {};
 /* ========== Querverweise ========== */
 /* Ziel: Seiten-ID, "wk:<Artikel>" (Wiki-Artikel auf seiner Themenseite) oder "gear#<Technik>" (Ausrüstung mit gewählter Technik) */
@@ -68,11 +156,11 @@ document.addEventListener("click", e => {
 const SEE = (() => {
   const ins = [["life", T("Stadien im Vergleich", "Stages compared")], ["tech", T("Nymphe, Emerger und Trockenfliege anbieten", "Presenting nymph, emerger and dry fly")], ["cal", T("Wann sie schlüpfen", "When they hatch")], ["key", T("Ein Tier bestimmen", "Identify a specimen")]];
   return {
-    now: [["cond", T("Wetter, Wasser und Tageszeit genauer", "Weather, water and time of day in detail")], ["tech", T("So bietest du die Fliege an", "How to present the fly")], ["atlas", T("Alle Muster nachschlagen", "Look up every pattern")], ["cal", T("Was wann im Jahr schlüpft", "What hatches when")]],
+    now: [["cond", T("Wetter, Wasser und Tageszeit genauer", "Weather, water and time of day in detail")], ["tech", T("So bietest du die Fliege an", "How to present the fly")], ["builder", T("Alle Muster mit Binderezept", "Every pattern with its tying recipe")], ["cal", T("Was wann im Jahr schlüpft", "What hatches when")]],
     cond: [["now", T("Die passende Fliege dazu", "The matching fly")], ["read", T("Wo der Fisch jetzt steht", "Where the fish holds now")], ["cal", T("Schlupfzeiten im Jahr", "Hatch times through the year")], ["gear", T("Thermometer, Kleidung, Polbrille", "Thermometer, clothing, polarised glasses")]],
     tip: [["knot", T("Die Knoten zum Verbinden", "The knots to join it")], ["gear", T("Tippet, Ringe, Schwimm- und Sinkmittel", "Tippet, rings, floatant and sinkant")], ["rod", T("Schnurklasse und Rute", "Line weight and rod")], ["tech", T("Präsentation nach Stadium", "Presentation by stage")]],
     knot: [["tip", T("Welches Vorfach, welcher Tippet", "Which leader, which tippet")], ["gear", T("Knipser und Tippet-Ringe", "Nippers and tippet rings")]],
-    tree: [["key", T("Ein Tier Schritt für Schritt bestimmen", "Identify a specimen step by step")], ["life", T("Stadien vom Ei bis zum Spinner", "Stages from egg to spinner")], ["cal", T("Wann jede Gruppe schlüpft", "When each group hatches")], ["atlas", T("Muster zu jeder Gruppe", "Patterns for every group")]],
+    tree: [["key", T("Ein Tier Schritt für Schritt bestimmen", "Identify a specimen step by step")], ["life", T("Stadien vom Ei bis zum Spinner", "Stages from egg to spinner")], ["cal", T("Wann jede Gruppe schlüpft", "When each group hatches")], ["builder", T("Muster zu jeder Gruppe", "Patterns for every group")]],
     mayfly: ins, caddis: ins, stone: ins,
     life: [["tech", T("Die Technik zu jedem Stadium", "The technique for each stage")], ["mayfly", T("Lebenszyklus im Detail", "Life cycle in detail")], ["caddis", T("Lebenszyklus im Detail", "Life cycle in detail")], ["stone", T("Lebenszyklus im Detail", "Life cycle in detail")]],
     key: [["tree", T("Alle Gruppen im Überblick", "All groups at a glance")], ["prey", T("Was Fische fressen", "What fish eat")], ["probe", T("Proben am Wasser nehmen", "Taking samples at the water")], ["now", T("Die passende Fliege wählen", "Choose the matching fly")]],
@@ -83,10 +171,9 @@ const SEE = (() => {
     tech: [["read", T("Wo der Fisch steht", "Where the fish holds")], ["gear", T("Ausrüstung je Technik", "Gear for each technique")], ["tip", T("Das Vorfach berechnen", "Work out the leader")], ["life", T("Die Stadien der Insekten", "The insect stages")]],
     spey: [["rod", T("Zweihandrute, Skagit oder Scandi", "Two-hander, Skagit or Scandi")], ["gear#spey", T("Köpfe, Sinkspitzen, Schusslinie", "Heads, sink tips, running line"), T("Ausrüstung für Spey", "Gear for spey")], ["overhead", T("Würfe mit Rückraum", "Casts with back room")], ["castlex", T("Begriffe nachschlagen", "Look up terms")]],
     castlex: [["overhead", T("Die Würfe mit Animation", "The casts, animated")], ["spey", T("Würfe ohne Rückraum", "Casts without back room")], ["rod", T("Rute und Aktion", "Rod and action")]],
-    atlas: [["starter", T("Die erste Fliegendose, Schritt für Schritt gebunden", "The first fly box, tied step by step")], ["now", T("Welches Muster jetzt passt", "Which pattern fits now")], ["builder", T("Ein Muster nachbauen", "Rebuild a pattern")]],
-    starter: [["atlas", T("Alle Muster mit Einsatz", "All patterns and their use")], ["now", T("Welche Fliege jetzt", "Which fly now")], ["builder", T("Die Muster in 3D bauen", "Build the patterns in 3D")]],
-    tying: [["starter", T("Rezepte zum Nachbinden", "Recipes to tie")], ["atlas", T("Welche Muster es gibt", "Which patterns there are")], ["builder", T("Eine Fliege am Bildschirm bauen", "Build a fly on screen")]],
-    builder: [["atlas", T("Alle Muster mit Einsatz", "All patterns and their use")], ["starter", T("Schritt für Schritt binden", "Tie it step by step")], ["tying", T("Material und Techniken", "Materials and techniques")]],
+    starter: [["builder", T("Alle Muster mit Rezept, in 3D zum Umbauen", "All patterns with recipe, customizable in 3D")], ["now", T("Welche Fliege jetzt", "Which fly now")], ["tying", T("Material und Techniken", "Materials and techniques")]],
+    tying: [["starter", T("Rezepte zum Nachbinden", "Recipes to tie")], ["builder", T("Alle Muster, am Bildschirm zum Umbauen", "All patterns, customizable on screen")]],
+    builder: [["starter", T("Die erste Fliegendose, mit Fotos", "The first fly box, with photos")], ["now", T("Welches Muster jetzt passt", "Which pattern fits now")], ["tying", T("Material und Techniken", "Materials and techniques")]],
     gear: [["rod", T("Die Rute konfigurieren", "Configure the rod")], ["tip", T("Das Vorfach berechnen", "Work out the leader")], ["knot", T("Die Knoten binden", "Tie the knots")], ["tech", T("Die Techniken im Detail", "The techniques in detail")]],
     rod: [["gear", T("Ausrüstung je Technik", "Gear for each technique")], ["overhead", T("Würfe mit der Einhandrute", "Casts with a single-hander")], ["spey", T("Würfe ohne Rückraum", "Casts without back room")], ["tip", T("Das passende Vorfach", "The matching leader")]],
     cal: [["now", T("Die Fliege für heute", "The fly for today")], ["tree", T("Alle Gruppen im Überblick", "All groups at a glance")], ["map", T("Wo sie vorkommen", "Where they occur")], ["cond", T("Bedingungen am Wasser", "Conditions at the water")]],
@@ -145,7 +232,9 @@ $("#tabs").innerHTML = `<button role="tab" data-group="home" class="mob-only" ar
 function showTab(id) {
   if (id === "spot") id = "read"; /* „Wasserarten“ ist in „Gewässer lesen“ aufgegangen */
   if (id === "rec") id = "starter"; /* die Binderezepte stehen jetzt in der Starter-Box */
+  if (id === "atlas") { id = "builder"; if (window.showCatalog) showCatalog(); } /* der Muster-Atlas steckt jetzt in „Fliegen bauen“ */
   if (!document.getElementById("tab-" + id)) id = "home";
+  SM_CLOSE.forEach(f => f());
   /* Seitenwechsel (z. B. aus der Suche) bei offenem Insekten-Dialog: Dialog schließen, sonst deckt er die neue Seite zu und der Körper bleibt fixiert */
   const dlg = document.getElementById("dlg"); if (dlg && !dlg.classList.contains("hidden")) { dlg.classList.add("hidden"); unlockBody(); }
   const g = TAB_GROUP[id];
@@ -164,8 +253,8 @@ function showTab(id) {
   window.scrollTo({top: 0});
 }
 $("#tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { if (b.dataset.group === "home") return showTab("home"); const g = GROUPS.find(x => x.k === b.dataset.group), here = b.getAttribute("aria-selected") === "true"; showTab(here ? g.tabs[0][0] : lastTab[g.k] || g.tabs[0][0]); } });
-$("#subnav").addEventListener("click", e => { const b = e.target.closest("button"); if (b) showTab(b.dataset.tab); });
-document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) showTab(b.dataset.go); });
+$("#subnav").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; /* noch einmal auf den offenen Reiter: zurück zur Musterliste */ if (b.dataset.tab === "builder" && b.getAttribute("aria-selected") === "true" && window.showCatalog) showCatalog(); showTab(b.dataset.tab); });
+document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (!b) return; if (b.dataset.go === "builder" && window.showCatalog) showCatalog(); showTab(b.dataset.go); });
 $(".brand").addEventListener("click", e => { e.preventDefault(); showTab("home"); });
 (function stickyOffset() { const set = () => document.documentElement.style.setProperty("--hh", $(".top").offsetHeight + "px"); set(); addEventListener("resize", set); })();
 /* Höhe der Unterleiste, damit das Inhaltsmenü darunter kleben bleibt */
@@ -179,22 +268,20 @@ const navBottom = () => { const sn = $("#subnav"); return sn.offsetHeight ? (par
 function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
 let threeJob = null;
 function loadThree(v) {
-  if (window.THREE && THREE.OrbitControls) return Promise.resolve();
-  if (!threeJob) threeJob = loadScript("lib/three.min.js?v=" + v).then(() => loadScript("lib/OrbitControls.js?v=" + v)).catch(err => { threeJob = null; throw err; });
+  if (window.THREE) return Promise.resolve();
+  if (!threeJob) threeJob = loadScript("lib/three.min.js?v=" + v).catch(err => { threeJob = null; throw err; });
   return threeJob;
 }
 function pageMenu(host, items) {
   host.querySelector(".pm")?.remove();
   const lab = T("Inhalt", "Contents"), box = document.createElement("div");
   box.className = "pm";
-  box.innerHTML = `<button type="button" class="pm-btn" aria-expanded="false"><span class="pm-ico" aria-hidden="true"><i></i><i></i><i></i></span>${esc(lab)}</button><nav class="pm-panel" hidden aria-label="${esc(lab)}"></nav>`;
+  box.innerHTML = `<button type="button" class="bf-btn pm-btn" aria-expanded="false">${ICO_MENU}<span>${esc(lab)}</span></button>`;
   const head = host.querySelector(".page-head");
   if (head) head.after(box); else host.prepend(box);
-  const btn = box.firstElementChild, panel = box.lastElementChild;
+  const btn = box.firstElementChild;
   let flat = [];
-  const close = () => { panel.hidden = true; btn.setAttribute("aria-expanded", "false"); };
   const jump = it => {
-    close();
     if (it.go) it.go();
     const el = typeof it.el === "function" ? it.el() : it.el; if (!el) return;
     for (let d = el.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
@@ -203,16 +290,11 @@ function pageMenu(host, items) {
     go(); setTimeout(go, 250); setTimeout(go, 700);
   };
   btn.addEventListener("click", () => {
-    if (!panel.hidden) return close();
     flat = [];
     const add = x => { flat.push(x); return flat.length - 1; };
-    panel.innerHTML = (typeof items === "function" ? items() : items).map(s => `<div class="pm-sec"><button type="button" class="pm-h" data-pm="${add(s)}">${esc(s.t)}</button>${
-      s.sub && s.sub.length ? `<div class="pm-sub">${s.sub.map(x => `<button type="button" data-pm="${add(x)}">${esc(x.t)}</button>`).join("")}</div>` : ""}</div>`).join("");
-    panel.hidden = false; btn.setAttribute("aria-expanded", "true");
+    openSide(lab, (typeof items === "function" ? items() : items).map(s => `<div class="pm-sec"><button type="button" class="pm-h" data-pm="${add(s)}">${esc(s.t)}</button>${
+      s.sub && s.sub.length ? `<div class="pm-sub">${s.sub.map(x => `<button type="button" data-pm="${add(x)}">${esc(x.t)}</button>`).join("")}</div>` : ""}</div>`).join(""), b => jump(flat[+b.dataset.pm]), btn);
   });
-  panel.addEventListener("click", e => { const b = e.target.closest("[data-pm]"); if (b) jump(flat[+b.dataset.pm]); });
-  document.addEventListener("click", e => { if (!panel.hidden && !box.contains(e.target)) close(); });
-  document.addEventListener("keydown", e => { if (e.key === "Escape" && !panel.hidden) { close(); btn.focus(); } });
 }
 /* Abschnitte einer Seite aus ihren Zwischenüberschriften */
 const headsOf = (host, sel = "h3.sub") => [...host.querySelectorAll(sel)].map(h => {
@@ -281,7 +363,7 @@ function drawRecent() {
 (function wikiCross() {
   const S = id => WIKI_MAP.findIndex(x => x.items.some(i => i[0] === id));
   const AREAS = [{i: S("tree"), a0: -90, a1: 0}, {i: S("key"), a0: 0, a1: 90},
-    {i: S("read"), a0: 90, a1: 135}, {i: S("overhead"), a0: 135, a1: 180}, {i: S("atlas"), a0: 180, a1: 240}, {i: S("gear"), a0: 240, a1: 270}, {i: S("wiki"), mid: true}];
+    {i: S("read"), a0: 90, a1: 135}, {i: S("overhead"), a0: 135, a1: 180}, {i: S("builder"), a0: 180, a1: 240}, {i: S("gear"), a0: 240, a1: 270}, {i: S("wiki"), mid: true}];
   /* Winkel: 0 Grad = oben, im Uhrzeigersinn; -90..0 ist oben links */
   const C = 200, R0 = 54, R1 = 148, R2 = 186, f = v => v.toFixed(1);
   const pt = (r, a) => { const t = (a - 90) * Math.PI / 180; return [C + r * Math.cos(t), C + r * Math.sin(t)]; };
@@ -325,7 +407,7 @@ function drawRecent() {
     if (g.classList.contains("wx-page")) showTab(g.dataset.go); else pick(+g.dataset.n); });
   pick(0);
 })();
-/* Zeigt der Muster-Atlas zu diesem Namen etwas? (neu.js) */
+/* Gibt es zu diesem Namen ein Muster? (neu.js) */
 const inAtlas = name => !!window.atlasHas && atlasHas(name);
 $("#homeMonth").textContent = MONTHS_LONG[NOW];
 (function homeActive() {
@@ -334,8 +416,8 @@ $("#homeMonth").textContent = MONTHS_LONG[NOW];
   $("#homeActive").innerHTML = gs.map(g => `<button type="button" class="hn-card l${g.season[NOW]}" data-open="${g.id}"><img loading="lazy" src="${photo(g.img)}" alt=""><span><b>${esc(g.de)}</b><i>${esc(lv[g.season[NOW]])} · ${T("Haken", "Hook")} ${esc(hookTxt(g))}</i><em>${esc((g.flies || []).slice(0, 2).join(", "))}</em></span></button>`).join("") +
     (all.length > 6 ? `<div class="pillrow hn-more">${all.slice(6).map(g => `<button type="button" class="pill" data-open="${g.id}">${esc(g.de)}</button>`).join("")}</div>` : "");
   const pats = new Map(); gs.forEach(g => (g.flies || []).forEach(f => pats.has(f) || pats.set(f, g)));
-  /* Muster, die der Atlas kennt, führen dorthin, die übrigen zu ihrem Insekt. Erst zeichnen, wenn Atlas und Baukasten geladen sind */
-  document.addEventListener("DOMContentLoaded", () => { $("#homePats").innerHTML = pats.size ? `<span>${T("Passende Muster:", "Matching patterns:")}</span>${[...pats].slice(0, 10).map(([f, g]) => `<button type="button" class="pill" ${inAtlas(f) ? `data-atfind="${esc(f)}" title="${T("Im Muster-Atlas zeigen", "Show in the pattern atlas")}"` : `data-open="${g.id}" title="${T("Insekt zeigen", "Show the insect")}: ${esc(g.de)}"`}>${esc(f)}</button>`).join("")}` : ""; });
+  /* Muster, die es im Baukasten gibt, führen dorthin, die übrigen zu ihrem Insekt. Erst zeichnen, wenn der Baukasten geladen ist */
+  document.addEventListener("DOMContentLoaded", () => { $("#homePats").innerHTML = pats.size ? `<span>${T("Passende Muster:", "Matching patterns:")}</span>${[...pats].slice(0, 10).map(([f, g]) => `<button type="button" class="pill" ${inAtlas(f) ? `data-atfind="${esc(f)}" title="${T("Muster und Binderezept zeigen", "Show pattern and tying recipe")}"` : `data-open="${g.id}" title="${T("Insekt zeigen", "Show the insect")}: ${esc(g.de)}"`}>${esc(f)}</button>`).join("")}` : ""; });
 })();
 ["#homeActive", "#homePats"].forEach(s => $(s).addEventListener("click", e => { const b = e.target.closest("[data-open]"); if (b) openGroup(b.dataset.open); }));
 $("#homeSearch").addEventListener("submit", e => { e.preventDefault(); const q = $("#homeQ").value; if (window.siteSearch) return siteSearch(q); showTab("tree"); $("#q").value = q; $("#q").dispatchEvent(new Event("input", {bubbles: true})); });
@@ -426,7 +508,7 @@ function applyFilters() {
     br.classList.toggle("hidden", !brOk || !any);
   });
   $("#treeEmpty").classList.toggle("hidden", shown > 0);
-  $("#treeHint").textContent = (q || m !== null || state.filter !== "all") ? T(`${shown} Gruppen`, `${shown} groups`) + (m !== null ? T(` · Hervorgehoben: aktiv im ${MONTHS_LONG[m]} (Mitteleuropa)`, ` · Highlighted: active in ${MONTHS_LONG[m]} (Central Europe)`) : "") : "";
+  $("#treeHint").textContent = T(`${shown} Gruppen`, `${shown} ${shown === 1 ? "group" : "groups"}`) + (m !== null ? T(` · Hervorgehoben: aktiv im ${MONTHS_LONG[m]} (Mitteleuropa)`, ` · Highlighted: active in ${MONTHS_LONG[m]} (Central Europe)`) : "");
 }
 $("#q").addEventListener("input", e => { state.q = e.target.value; applyFilters(); });
 $("#monthSel").addEventListener("change", e => { state.month = e.target.value; applyFilters(); });
@@ -437,6 +519,8 @@ $("#branchFilter").addEventListener("click", e => {
 });
 $("#all").onclick = () => $$(".order").forEach(o => setOpen(o, true));
 $("#none").onclick = () => $$(".order").forEach(o => setOpen(o, false));
+sideMenu({search: $("#q"), groups: [[T("Bereich", "Section"), $("#branchFilter")], [T("Aktiv im", "Active in"), $("#treeMonth")]], count: $("#treeHint"), extra: [$("#treeAll")], main: [$("#tab-tree .root"), $("#tree"), $("#treeEmpty")], old: $("#tab-tree .filterbar")});
+applyFilters();
 $("#tree").addEventListener("click", e => {
   const h = e.target.closest(".ohead"); if (h) { const o = h.parentElement; setOpen(o, !o.classList.contains("open")); return; }
   const op = e.target.closest("[data-open]"); if (op) { openGroup(op.dataset.open); return; }
@@ -513,7 +597,8 @@ $("#dlg").addEventListener("click", e => {
   const gt = e.target.closest("[data-go],[data-atfind]"); if (gt) { closeDlg(); return; }
   const m = e.target.closest("[data-map]"); if (m) { closeDlg(); $("#mapSel").value = "g:" + m.dataset.map; showTab("map"); return; }
   const c = e.target.closest("[data-cal]"); if (c) { closeDlg(); showTab("cal"); $("#calQ").value = ALL.find(x => x.id === c.dataset.cal).de; renderCal(); return; }
-  const f = e.target.closest("figure"); if (f) lightbox(f);
+  const o = e.target.closest("[data-open]"); if (o) { openGroup(o.dataset.open); return; }
+  const f = e.target.closest("figure"); if (f && !e.target.closest("a")) lightbox(f);
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape") { $("#lb").classList.remove("on"); if (!$("#dlg").classList.contains("hidden")) closeDlg(); } });
 
@@ -597,12 +682,12 @@ $("#regionDetail").addEventListener("click", e => { const b = e.target.closest("
 const calState = {h: "N", f: "all", q: ""};
 function renderCal() {
   const shift = calState.h === "S" ? 6 : 0, q = $("#calQ").value.trim().toLowerCase();
-  let h = `<thead><tr><th style="text-align:left;padding-left:12px">${T("Gruppe", "Group")}</th>${MONTHS.map((m, i) => `<th class="${i === NOW ? "cur" : ""}">${m}</th>`).join("")}</tr></thead><tbody>`;
+  let n = 0, h = `<thead><tr><th style="text-align:left;padding-left:12px">${T("Gruppe", "Group")}</th>${MONTHS.map((m, i) => `<th class="${i === NOW ? "cur" : ""}">${m}</th>`).join("")}</tr></thead><tbody>`;
   DATA.forEach(b => {
     if (calState.f !== "all" && calState.f !== b.key) return;
     b.orders.forEach(o => {
       const gs = o.groups.filter(g => !q || (g.de + g.en + g.lat + o.de).toLowerCase().includes(q));
-      if (!gs.length) return;
+      if (!gs.length) return; n += gs.length;
       h += `<tr class="grp"><td colspan="13">${esc(o.de)} <span class="mono" style="text-transform:none;letter-spacing:0">· ${esc(o.lat)}</span></td></tr>`;
       gs.forEach(g => {
         const cls = {water: "w", land: "l", other: "o"}[b.key];
@@ -611,11 +696,12 @@ function renderCal() {
       });
     });
   });
-  $("#cal").innerHTML = h + "</tbody>";
+  $("#cal").innerHTML = h + "</tbody>"; $("#calN").textContent = T(`${n} Gruppen`, `${n} ${n === 1 ? "group" : "groups"}`);
 }
 $("#calHemi").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; calState.h = b.dataset.h; $$("#calHemi button").forEach(x => x.classList.toggle("on", x === b)); renderCal(); });
 $("#calFilter").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; calState.f = b.dataset.f; $$("#calFilter button").forEach(x => x.classList.toggle("on", x === b)); renderCal(); });
 $("#calQ").addEventListener("input", renderCal);
+sideMenu({search: $("#calQ"), groups: [[T("Halbkugel", "Hemisphere"), $("#calHemi")], [T("Bereich", "Section"), $("#calFilter")]], count: $("#calN"), main: [$("#tab-cal .cal-wrap")], old: $("#tab-cal .toolbar")});
 $("#cal").addEventListener("click", e => { const r = e.target.closest("tr[data-g]"); if (r) openGroup(r.dataset.g); });
 renderCal();
 

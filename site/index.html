@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1E5F74">
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=118">
+<link rel="stylesheet" href="style.css?v=119">
 </head>
 <body>
 <a class="skip" href="#main" data-en="Skip to content">Zum Inhalt</a>
@@ -58,7 +58,6 @@
 <section class="panel-sec hidden" id="tab-rod" role="tabpanel"></section>
 <section class="panel-sec hidden" id="tab-probe" role="tabpanel"></section>
 <section class="panel-sec hidden" id="tab-prey" role="tabpanel"></section>
-<section class="panel-sec hidden" id="tab-atlas" role="tabpanel"></section>
 <section class="panel-sec hidden" id="tab-whub" role="tabpanel"></section>
 <section class="panel-sec hidden" id="tab-wiki" role="tabpanel"></section>
 <section class="panel-sec hidden" id="tab-builder" role="tabpanel"></section>
@@ -73,16 +72,15 @@
   <div class="filterbar">
     <div class="fb-row"><label class="sr" for="q" data-en="Search">Suche</label>
       <input id="q" type="search" placeholder="Suchen: Baetidae, Hopper, Caddis, Salmonfly …" data-en-placeholder="Search: Baetidae, Hopper, Caddis, Salmonfly …" autocomplete="off">
-      <label class="sel"><span data-en="Active in">Aktiv im</span><select id="monthSel"><option value="" data-en="all months">alle Monate</option></select></label>
-      <label class="chk"><input type="checkbox" id="onlyActive"> <span data-en="active only">nur aktive</span></label></div>
+      <div id="treeMonth"><select id="monthSel" aria-label="Aktiv im Monat" data-en-aria-label="Active in month"><option value="" data-en="all months">alle Monate</option></select>
+      <label class="chk"><input type="checkbox" id="onlyActive"> <span data-en="active only">nur aktive</span></label></div></div>
     <div class="fb-row"><div class="chips" id="branchFilter" role="group" aria-label="Bereich filtern" data-en-aria-label="Filter by section">
       <button class="chip-btn on" data-f="all" data-en="All">Alle</button>
       <button class="chip-btn" data-f="water" data-en="Aquatic insects">Wasserinsekten</button>
       <button class="chip-btn" data-f="land" data-en="Terrestrial insects">Landinsekten</button>
       <button class="chip-btn" data-f="other" data-en="Other prey">Weitere Beute</button></div>
-      <span class="grow"></span>
-      <button class="btn sm2" type="button" id="all" data-en="Expand all">Alle aufklappen</button>
-      <button class="btn sm2" type="button" id="none" data-en="Collapse all">Alle zuklappen</button></div>
+      <span id="treeAll"><button class="linkbtn" type="button" id="all" data-en="Expand all">Alle aufklappen</button>
+      <button class="linkbtn" type="button" id="none" data-en="Collapse all">Alle zuklappen</button></span></div>
   </div>
   <p class="hint" id="treeHint" aria-live="polite"></p>
   <div class="root"><div class="root-node"><b data-en="Insects &amp; prey">Insekten &amp; Beutetiere</b><i class="mono">Insecta · Crustacea · Mollusca</i></div><div class="vline" style="height:32px"></div></div>
@@ -129,7 +127,6 @@
         <label class="fld"><span class="fl" data-en="Month">Monat</span><select id="fMonth"></select></label>
         <label class="fld"><span class="fl" data-en="Hemisphere">Halbkugel</span><select id="fHemi"><option value="N" data-en="North (Europe, North America)">Nord (Europa, Nordamerika)</option><option value="S" data-en="South (New Zealand, Patagonia …)">Süd (Neuseeland, Patagonien …)</option></select></label>
         <label class="fld"><span class="fl" data-en="Region">Region</span><select id="fRegion"></select></label></details>
-      <button type="button" class="btn pri jump" data-scroll="nowSum" data-en="Show recommendation ↓">Empfehlung anzeigen ↓</button>
     </form>
     <div class="result" aria-live="polite"><div id="nowSum"></div><div id="nowGrid"></div></div>
   </div>
@@ -150,8 +147,9 @@
       <button class="chip-btn" data-f="land" data-en="Land">Land</button>
       <button class="chip-btn" data-f="other" data-en="Other">Sonstige</button>
     </div>
-    <label class="sel"><span data-en="Search">Suche</span><input id="calQ" type="search" placeholder="Gruppe …" data-en-placeholder="Group …"></label>
+    <label class="sr" for="calQ" data-en="Search">Suche</label><input id="calQ" type="search" placeholder="Gruppe suchen …" data-en-placeholder="Search group …">
   </div>
+  <p class="hint" id="calN" aria-live="polite"></p>
   <div class="cal-wrap"><table class="cal" id="cal"></table></div>
   <p class="hint" data-en="Darker = more intense. Click a row for details. The current month column is highlighted.">Dunkler = intensiver. Zeile anklicken für Details. Die aktuelle Monatsspalte ist markiert.</p>
 </section>
@@ -228,7 +226,6 @@
         <div class="seg" data-input="cdColor"><button type="button" data-v="klar" class="on" data-en="clear">klar</button><button type="button" data-v="leicht" data-en="stained">getrübt</button><button type="button" data-v="trueb" data-en="high water">Hochwasser</button></div><input type="hidden" id="cdColor" value="klar"></div>
       <div class="fld"><span class="fl" data-en="Weather">Wetter</span>
         <div class="seg wrap" data-input="cdWx"><button type="button" data-v="" class="on" data-en="any">egal</button><button type="button" data-v="sonne" data-en="Sun">Sonne</button><button type="button" data-v="bedeckt" data-en="Overcast">Bedeckt</button><button type="button" data-v="regen" data-en="Rain">Regen</button><button type="button" data-v="wind" data-en="Wind">Wind</button></div><input type="hidden" id="cdWx" value=""></div>
-      <button type="button" class="btn pri jump" data-scroll="cdOut" data-en="Show result ↓">Ergebnis anzeigen ↓</button>
     </div>
     <div class="result" id="cdOut" aria-live="polite"></div>
   </div>
@@ -256,42 +253,41 @@
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Bildansicht" data-en-aria-label="Image view"><img alt=""><p></p></div>
 
-<script src="i18n.js?v=118"></script>
-<script src="data.js?v=118"></script>
-<script src="data_extra.js?v=118"></script>
-<script src="data-en.js?v=118"></script>
-<script src="data_extra-en.js?v=118"></script>
-<script src="subphotos.js?v=118"></script>
-<script src="mapdata.js?v=118"></script>
-<script src="key-art.js?v=118"></script>
-<script src="app.js?v=118"></script>
-<script src="features.js?v=118"></script>
-<script src="deep.js?v=118"></script>
-<script src="wissen.js?v=118"></script>
-<script src="neu.js?v=118"></script>
-<script src="wiki-data.js?v=118"></script>
-<script src="wiki.js?v=118"></script>
-<script src="knots-data.js?v=118"></script>
-<script src="cast-anim.js?v=118"></script>
-<script src="knot-art.js?v=118"></script>
-<script src="knots.js?v=118"></script>
-<script src="overhead-data.js?v=118"></script>
-<script src="overhead.js?v=118"></script>
-<script src="spey-data.js?v=118"></script>
-<script src="spey.js?v=118"></script>
-<script src="castlex.js?v=118"></script>
-<script src="tying-data.js?v=118"></script>
-<script src="tying-art.js?v=118"></script>
-<script src="tying.js?v=118"></script>
-<script src="rod.js?v=118"></script>
-<script src="line-data.js?v=118"></script>
-<script src="taper.js?v=118"></script>
-<script src="lineguide.js?v=118"></script>
-<script src="gear.js?v=118"></script>
-<script src="builder-data.js?v=118"></script>
-<script src="builder-data-en.js?v=118"></script>
-<script src="builder2d.js?v=118"></script>
-<script src="builder.js?v=118"></script>
-<script src="search.js?v=118"></script>
+<script src="i18n.js?v=119"></script>
+<script src="data.js?v=119"></script>
+<script src="data_extra.js?v=119"></script>
+<script src="data-en.js?v=119"></script>
+<script src="data_extra-en.js?v=119"></script>
+<script src="subphotos.js?v=119"></script>
+<script src="mapdata.js?v=119"></script>
+<script src="key-art.js?v=119"></script>
+<script src="app.js?v=119"></script>
+<script src="features.js?v=119"></script>
+<script src="deep.js?v=119"></script>
+<script src="wissen.js?v=119"></script>
+<script src="neu.js?v=119"></script>
+<script src="wiki-data.js?v=119"></script>
+<script src="wiki.js?v=119"></script>
+<script src="knots-data.js?v=119"></script>
+<script src="cast-anim.js?v=119"></script>
+<script src="knot-art.js?v=119"></script>
+<script src="knots.js?v=119"></script>
+<script src="overhead-data.js?v=119"></script>
+<script src="overhead.js?v=119"></script>
+<script src="spey-data.js?v=119"></script>
+<script src="spey.js?v=119"></script>
+<script src="castlex.js?v=119"></script>
+<script src="tying-data.js?v=119"></script>
+<script src="tying-art.js?v=119"></script>
+<script src="tying.js?v=119"></script>
+<script src="rod.js?v=119"></script>
+<script src="line-data.js?v=119"></script>
+<script src="taper.js?v=119"></script>
+<script src="lineguide.js?v=119"></script>
+<script src="gear.js?v=119"></script>
+<script src="builder-data.js?v=119"></script>
+<script src="builder-data-en.js?v=119"></script>
+<script src="builder.js?v=119"></script>
+<script src="search.js?v=119"></script>
 </body>
 </html>

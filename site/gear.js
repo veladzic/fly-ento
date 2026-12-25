@@ -298,6 +298,7 @@
   });
   host.addEventListener("change", e => { if (e.target.id === "grWade") { wade = e.target.checked; drawPick(); host.querySelector(".gr-base").open = true; } });
   drawPick();
+  dropList(host.querySelector(".gr-tech"), T("Technik", "Technique"));
   /* Von anderen Seiten: Ausrüstung mit gewählter Technik zeigen */
   window.gearPick = id => { if (!TECH.some(t => t.id === id)) return; cur = id; drawPick();
     const go = () => { const y = $("#grPickH").getBoundingClientRect().top - (typeof navBottom === "function" ? navBottom() : 0) - 70; if (Math.abs(y) > 3) scrollTo(0, scrollY + y); };

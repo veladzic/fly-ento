@@ -6,23 +6,23 @@ const PARTRIDGE = M("partridge", "Rebhuhn (gesprenkelt)", "Partridge (speckled)"
 const MALLARD = M("mallard", "Stockente (gesprenkelte Flankenfeder)", "Mallard (speckled flank)"), CDC = M("cdc", "CDC", "CDC"), FLASHABOU = M("flashabou", "Flashabou (glatte Folie)", "Flashabou (flat foil)"), KRYSTAL = M("krystal", "Krystal Flash (gedreht)", "Krystal Flash (twisted)"), MARABOU = M("marabou", "Marabou", "Marabou"), DEER = M("deer", "Rehhaar", "Deer hair"), ZELON = M("zelon", "Zelon / Antron", "Z-Lon / Antron"), CRAFTFUR = M("craftfur", "Craft Fur (Kunstfell)", "Craft fur"), FOX = M("fox", "Fuchshaar", "Fox fur"), CALFTAIL = M("calftail", "Kälberhaar", "Calf tail"), OSTRICH = M("ostrich", "Straußenfasern", "Ostrich herl");
 /* Körpermaterialien, die mit den neuen Einstellungen dazukamen; der Brustkorb kann seither alles, was der Körper kann */
 const ICEDUB = M("icedub", "Glitzer-Dubbing (Ice Dub)", "Flash dubbing (Ice Dub)"), SEALFUR = M("sealfur", "Seal’s Fur (grob, glänzend)", "Seal’s fur (coarse, shiny)"), BODYBIOT = M("biot", "Biot (gewickelt)", "Biot (wrapped)"), VINYL = M("vinyl", "Vinyl-Rib (durchscheinend)", "Vinyl rib (translucent)"), BODYCDC = M("cdc", "CDC (gewickelt oder gedubbt)", "CDC (wrapped or dubbed)");
+const EP = M("ep", "EP-Fiber (feine Kunstfaser)", "EP fiber (fine synthetic)"), NAYAT = M("nayat", "Nayat (langes, weiches Haar)", "Nayat (long, soft hair)"), BUCKTAIL = M("bucktail", "Bucktail", "Bucktail");
 const FUR = M("fur", "Fellhaare in der Dubbingschlaufe", "Fur in a dubbing loop");
 
 /* neue Materialien, immer am Ende der Liste: builder-data-en.js zählt nach Position */
 const MATS = {
   tail: [M("biot", "Biots (gegabelt)", "Biots (forked)"), M("moose", "Moose-Haar", "Moose hair"), M("elk", "Elkhaar (Wapiti)", "Elk hair"), M("bucktail", "Bucktail", "Bucktail"), WOODDUCK, M("microfib", "Microfibetts (gespreizt)", "Microfibetts (split)"), M("rabbit", "Kaninchenstreifen", "Rabbit strip"), RUBBER, M("zelon", "Zelon (Schuck)", "Zelon (shuck)"),
-    M("cdl", "Coq de León (gesprenkelt)", "Coq de León (speckled)"), M("tippet", "Goldfasan-Tippets", "Golden pheasant tippets"), M("yarn", "Wolle / Garn", "Wool / yarn"), PARTRIDGE, CDC, MALLARD, CALFTAIL, CRAFTFUR, FOX, DEER, FLASHABOU],
+    M("cdl", "Coq de León (gesprenkelt)", "Coq de León (speckled)"), M("tippet", "Goldfasan-Tippets", "Golden pheasant tippets"), M("yarn", "Wolle / Garn", "Wool / yarn"), PARTRIDGE, CDC, MALLARD, CALFTAIL, CRAFTFUR, FOX, DEER, FLASHABOU, EP, NAYAT],
   body: [M("thread", "Bindefaden", "Tying thread"), M("wire", "Draht", "Wire"), M("quill", "Gestreifter Pfauenkiel", "Stripped peacock quill"), M("deerhair", "Rehhaar (gesponnen, geschnitten)", "Deer hair (spun, trimmed)"), M("crystal", "Crystal-Chenille", "Crystal chenille"), M("brush", "Glitzer-Dubbing (Schlaufe)", "Flash dubbing (loop)"), M("rabbit", "Kaninchenstreifen (gewickelt)", "Rabbit strip (wrapped)"), M("mop", "Mopp-Chenille", "Mop chenille"), M("yarn", "Eigarn (Glo-Bug-Garn)", "Egg yarn (Glo Bug yarn)"), M("pearl", "Perlmutt-Tinsel", "Pearl tinsel"), BODYBIOT, ICEDUB, SEALFUR, OSTRICH, BODYCDC, VINYL],
   rib: [M("pearl", "Perlmutt-Tinsel", "Pearl tinsel"), M("krystal", "Krystal Flash", "Krystal Flash"), M("thread", "Bindefaden", "Tying thread")],
   thorax: [ICEDUB, SEALFUR, OSTRICH, BODYCDC, PHEASANT, M("chenille", "Chenille", "Chenille"), M("crystal", "Crystal-Chenille", "Crystal chenille"), M("brush", "Glitzer-Dubbing (Schlaufe)", "Flash dubbing (loop)"), M("rabbit", "Kaninchenstreifen (gewickelt)", "Rabbit strip (wrapped)"), BODYBIOT, M("thread", "Bindefaden", "Tying thread"), M("wire", "Draht", "Wire"), VINYL, M("pearl", "Perlmutt-Tinsel", "Pearl tinsel"), M("yarn", "Wolle / Garn", "Wool / yarn"), M("foam", "Schaumstoff", "Foam")],
-  hook: [M("emerger", "Emergerhaken (leicht, gebogen)", "Emerger hook (light, curved)")],
   hackle: [PARTRIDGE, MALLARD, FUR, MARABOU],
-  head: [M("wool", "Gebürsteter Kopf (Wolle, Dubbing)", "Brushed head (wool, dubbing)"), M("resin", "Harzkopf (UV-Harz, Epoxid)", "Resin head (UV resin, epoxy)"), M("foam", "Schaumstoffkopf (Popper)", "Foam head (popper)")],
+  head: [M("wool", "Gebürsteter Kopf (Wolle, Dubbing)", "Brushed head (wool, dubbing)"), M("resin", "Harzkopf (UV-Harz, Epoxid)", "Resin head (UV resin, epoxy)"), M("foam", "Schaumstoffkopf (Popper)", "Foam head (popper)"), M("brush", "Kopf aus der Dubbingschlaufe (ausgebürstet)", "Dubbing-loop head (brushed out)"), M("reversed", "Rückwärts gebundenes Haar, lackiert (Thunder Creek)", "Reversed hair, varnished (Thunder Creek)")],
   wing: [M("marabou", "Marabou", "Marabou"), M("rabbit", "Kaninchenstreifen (Zonker)", "Rabbit strip (zonker)"), M("squirrel", "Pine-Squirrel-Streifen", "Pine squirrel strip"), BIOT, WOODDUCK, TURKEY, M("poly", "Polygarn", "Poly yarn"),
-    M("snowshoe", "Schneeschuhhase", "Snowshoe rabbit"), DEER, ZELON, MALLARD, PARTRIDGE, M("foam", "Schaumstoff", "Foam"), FOX, CRAFTFUR, FLASHABOU],
+    M("snowshoe", "Schneeschuhhase", "Snowshoe rabbit"), DEER, ZELON, MALLARD, PARTRIDGE, M("foam", "Schaumstoff", "Foam"), FOX, CRAFTFUR, FLASHABOU, EP, NAYAT],
   case: [PHEASANT, HACKLEFIB, TURKEY, M("flash", "Flash", "Flash"), M("epoxy", "Flash unter Epoxid", "Flash under epoxy"), M("foam", "Schaumstoff", "Foam"), CDC, M("skin", "Scud-Folie / Latex", "Scud film / latex")],
   legs: [PHEASANT, HACKLEFIB, RUBBER, CDC, PARTRIDGE],
-  hackle2: [M("rooster", "Hahnenhechel (Premium)", "Rooster hackle (premium)"), M("hen", "Hennenhechel (weich)", "Hen hackle (soft)"), M("cdc", "CDC", "CDC"), M("synthetic", "Synthetisch", "Synthetic"), PARTRIDGE, MALLARD, FUR, MARABOU],
+  hackle2: [M("rooster", "Hahnenhechel (Premium)", "Rooster hackle (premium)"), M("hen", "Hennenhechel (weich)", "Hen hackle (soft)"), M("cdc", "CDC", "CDC"), M("synthetic", "Synthetisch", "Synthetic"), PARTRIDGE, MALLARD, FUR, MARABOU, BUCKTAIL, EP, NAYAT],
   coat: [M("uv", "UV-Harz", "UV resin"), M("epoxy", "Epoxid", "Epoxy")],
   hotspot: [M("thread", "Leuchtfaden", "Fluorescent thread"), M("dubbing", "Dubbing", "Dubbing")],
   antennae: [RUBBER, M("pheasant", "Fasanenfasern", "Pheasant tail fibers"), BIOT, WOODDUCK, MALLARD],
@@ -30,9 +30,11 @@ const MATS = {
   shuck: [ZELON, CDC, MARABOU, WOODDUCK, MALLARD],
   gills: [OSTRICH, ZELON, CDC, MARABOU],
   flash: [KRYSTAL, FLASHABOU],
+  rear: [M("glass", "Draht mit Glasperle", "Wire with a glass bead"), M("plastic", "Draht mit zwei großen Perlen", "Wire with two large beads"), M("wire", "Nur Draht", "Wire only")],
 };
 /* neue Bauteile */
 const PARTS = {
+  rear: { de: "Zweiter Haken (Gelenk)", en: "Second hook (joint)", optional: true, hasColor: true, hasStyle: true, hasSize: true },
   coat: { de: "Überzug", en: "Coating", optional: true },
   case: { de: "Flügelscheide (Wing Case)", en: "Wing case", optional: true, hasColor: true, hasStyle: true },
   legs: { de: "Beine", en: "Legs", optional: true, hasColor: true, hasStyle: true, hasLength: true },
@@ -46,10 +48,10 @@ const PARTS = {
 };
 /* zusätzliche Einstellungen der Bauteile: Stil, Länge, zweite Farbe und Dichte (beim Körper Dicke, bei der Rippung Abstand, bei der Perle Größe) */
 const FLAGS = {
-  hasStyle: ["bead", "thorax", "head", "tail"], hasLength: ["tail", "wing"], hasColor2: ["tail", "hackle", "hackle2", "wing", "body", "thorax"], hasSweep: ["hackle2"], hasColor: ["weight"],
+  hasStyle: ["bead", "thorax", "head", "tail"], hasLength: ["tail", "wing"], hasColor2: ["tail", "hackle", "hackle2", "wing", "body", "thorax", "head"], hasSweep: ["hackle2"], hasColor: ["weight"],
   hasDens: ["bead", "tail", "shuck", "body", "rib", "thorax", "hackle", "hackle2", "wing", "gills", "flash"],
 };
-const ORDER = ["bead", "hook", "thread", "weight", "eyes", "tail", "shuck", "body", "rib", "coat", "gills", "thorax", "case", "legs", "hackle", "hackle2", "wing", "flash", "hotspot", "antennae", "head"];
+const ORDER = ["bead", "hook", "rear", "thread", "weight", "eyes", "tail", "shuck", "body", "rib", "coat", "gills", "thorax", "case", "legs", "hackle", "hackle2", "wing", "flash", "hotspot", "antennae", "head"];
 
 /* neue Farben, am Ende der Liste */
 const COLORS = [{ id: "dun", de: "Khaki-Grau (natürliches CDC)", en: "Khaki gray (natural CDC)", hex: "#978974" }, { id: "ginger", de: "Hellbraun (Ginger)", en: "Ginger", hex: "#bb8145" }, { id: "purple", de: "Violett", en: "Purple", hex: "#5c3d8e" }, { id: "blue", de: "Blau", en: "Blue", hex: "#2f629f" }];
@@ -142,10 +144,47 @@ const moveLegs = f => {
   f.slots.splice(i, 1, l); f.stepParts = f.stepParts.map(p => p.map(t => t === "hackle" ? "legs" : t));
 };
 
+/* Haken: Formen nach den gängigen Haken von Fulling Mill, dazu Klinkhamer-, Scud- und Streamerhaken; alle ohne Widerhaken und dunkel. Die Maße stehen in site/fly-model.js (HOOK),
+   make_builder_data.js rechnet daraus die Umrisse für die Auswahl. use = kurze Hilfe unter der Auswahl */
+const HK = (id, de, en, uDe, uEn) => ({ id, de, en, use: { de: uDe, en: uEn } });
+const HOOKS = [
+  HK("dry", "Trockenhaken", "Dry-fly hook", "Der Standard für Parachutes, CDC-Fliegen und Köcherfliegen. Die Spitze steht leicht nach oben.", "The standard for parachutes, CDC flies and caddis. The point angles slightly upwards."),
+  HK("nymph", "Nymphenhaken (langer Schenkel)", "Nymph hook (long shank)", "Für Steinfliegen, Köcherfliegen und Prince Nymph: langer Schenkel, enger Bogen, lange Spitze.", "For stoneflies, caddis and the Prince Nymph: long shank, narrow gape, long point."),
+  HK("streamer", "Streamerhaken (sehr langer Schenkel)", "Streamer hook (extra-long shank)", "Für Streamer: Der lange, gerade Schenkel gibt Platz für Körper und Flügel.", "For streamers: the long, straight shank leaves room for body and wing."),
+  HK("scud", "Scud-Haken (rund gebogen)", "Scud hook (round, curved)", "Für Flohkrebse und Larven, die sich krümmen.", "For scuds and larvae with a curved body."),
+  HK("jig", "Jig-Haken", "Jig hook", "Dreht die Fliege mit der Spitze nach oben und hängt deshalb seltener am Grund. Dazu passen geschlitzte Perlen.", "Turns the fly point up, so it snags the bottom less often. Goes with slotted beads."),
+  HK("emerger", "Klinkhamer-Haken (Emerger)", "Klinkhamer hook (emerger)", "Für Klinkhamer und andere Emerger: Der Hinterleib hängt schräg ins Wasser.", "For Klinkhamers and other emergers: the abdomen hangs down into the water."),
+  HK("drywide", "Trockenhaken, weiter Bogen", "Dry-fly hook, wide gape", "Für Trockenfliegen am Fluss und kleine Nymphen: Der weite Bogen lässt neben buschigem Material genug Platz.", "For river dry flies and small nymphs: the wide gape leaves enough room next to bushy material."),
+  HK("drylong", "Trockenhaken, langer Schenkel", "Dry-fly hook, long shank", "Für große Trockenfliegen: Maifliegen und Landinsekten.", "For large dry flies: mayflies and terrestrials."),
+  HK("midge", "Midge-Haken (klein, gebogen)", "Midge hook (small, curved)", "Für winzige Zuckmücken, trocken und nass. Üblich sind #18 bis #26.", "For tiny midges, dry and wet. #18 to #26 are usual."),
+  HK("allround", "Allround-Haken (mittlerer Draht)", "All-round hook (medium wire)", "Für leichte Nymphen, Nassfliegen und Trockenfliegen.", "For light nymphs, wet flies and dry flies."),
+  HK("heavy", "Kräftiger Wettkampfhaken", "Heavy competition hook", "Dicker Draht für Nymphen und Reizfliegen, vor allem am See.", "Heavy wire for nymphs and lures, above all on lakes."),
+  HK("shorty", "Kurzschenkelhaken (weiter Bogen)", "Short-shank hook (wide gape)", "Für kompakte Fliegen wie Käfer, Humpies und Eier.", "For compact flies such as beetles, Humpies and eggs."),
+  HK("czech", "Larvenhaken (gebogen)", "Larva hook (curved)", "Für tschechische Nymphen, Köcherfliegenpuppen und Emerger.", "For Czech nymphs, caddis pupae and emergers."),
+  HK("bigbug", "Großer Bogenhaken (extralang)", "Big bug hook (extra-long, curved)", "Für große Steinfliegennymphen und Landinsekten aus Schaumstoff.", "For big stonefly nymphs and foam terrestrials."),
+  HK("jigshort", "Jig-Haken, kurz und weit", "Jig hook, short and wide", "Für kompakte Euro-Nymphen: kurzer Schenkel, sehr weiter Bogen.", "For compact euro nymphs: short shank, very wide gape."),
+  HK("jiglong", "Jig-Haken, langer Schenkel", "Jig hook, long shank", "Für Jig-Streamer und lange Nymphen, mit starkem Draht.", "For jig streamers and long nymphs, with strong wire."),
+];
+/* Dritte Umstellung: welche Muster auf eine der neuen Formen wechseln */
+const HOOK_OF = {
+  drywide: ["caddis", "goddard", "cdcelk", "wulff", "greywulff", "irresistible"],
+  drylong: ["greendrake", "stimulator", "stimiduo", "daveshopper", "chernobyl", "cdcdrakeem", "cdcstone"],
+  midge: ["zebra", "wd40", "brassie", "serendipity", "discomidge"],
+  allround: ["partridgeorange", "ptsofthackle", "birdsnest"],
+  heavy: ["mopfly", "twobit", "waltsworm"],
+  shorty: ["beetle", "humpy", "iobohumpy", "globug"],
+  czech: ["czech", "caddislarva", "caddispupa"],
+  bigbug: ["rubberlegs", "kaufmannstone", "goldenstone"],
+  jigshort: ["perdigon", "jignymph", "cdcpinktail"],
+  jiglong: ["meatwhistle", "cdcjigstreamer", "jigzonker", "gulpsculp", "polarjig", "jigpin", "bellyflop", "jiggyfat", "silverfish", "crayjig", "flashgrab"],
+};
+
 function apply(d) {
+  HOOKS.forEach(h => { const o = d.MATERIALS.hook.find(m => m.id === h.id); if (o) Object.assign(o, h); else d.MATERIALS.hook.push({ ...h }); });
+  d.SLOT_DEFS.hook.hasStyle = false;
   Object.entries(MATS).forEach(([t, l]) => { d.MATERIALS[t] = (d.MATERIALS[t] || []).concat(l); });
   d.MATERIALS.wing.find(m => m.id === "hackletip").de = "Hechelspitzen";
-  d.COLORS = d.COLORS.concat(COLORS); d.SIZES = [2, ...d.SIZES, 24];
+  d.COLORS = d.COLORS.concat(COLORS); d.SIZES = [-6, -5, -4, -3, -2, -1, 1, 2, ...d.SIZES, 24]; /* -1 = 1/0 bis -6 = 6/0 */
   Object.assign(d.SLOT_DEFS, PARTS); Object.entries(FLAGS).forEach(([k, l]) => l.forEach(t => { d.SLOT_DEFS[t][k] = true; }));
   d.SLOT_DEFS.body.optional = true; d.SLOT_ORDER = ORDER;
   d.FLIES.forEach(f => { f.stepParts = f.stepParts.map(p => p.slice()); moveLegs(f); });
@@ -160,9 +199,23 @@ function apply(d) {
   };
   d.OLD = migrate(PATCH, ["material", "color", "color2", "style"]);
   d.OLD2 = migrate(PATCH2, ["material", "color", "color2", "style", "hackLen"]);
+  /* OLD3: Haken, den ein Muster vor den neuen Hakenformen hatte */
+  d.OLD3 = {}; Object.entries(HOOK_OF).forEach(([h, ids]) => ids.forEach(id => { const f = d.FLIES.find(x => x.id === id); if (!f) throw new Error("Muster fehlt: " + id); const s = f.slots.find(x => x.type === "hook"); d.OLD3[id] = s.material; s.material = h; }));
   d.FLIES.forEach(f => {
     f.slots.sort((a, b) => ORDER.indexOf(a.type) - ORDER.indexOf(b.type));
     f.slots.forEach(s => { if (s.enabled === false) return; if (!d.MATERIALS[s.type].some(m => m.id === s.material)) throw new Error(`Material fehlt: ${f.id} ${s.type} ${s.material}`); });
   });
 }
-module.exports = { apply, PARTS, MATS, COLORS };
+/* Muster, die neu gebunden wurden: ganz ersetzen; OLD4 = letzter Stand, damit unveränderte gespeicherte Fliegen mitziehen */
+function redo(d, list) {
+  d.OLD4 = {}; list.forEach(({ nameEn, ...f }) => { const i = d.FLIES.findIndex(x => x.id === f.id); if (i < 0) throw new Error("Muster fehlt: " + f.id); d.OLD4[f.id] = d.FLIES[i].slots; d.FLIES[i] = f; });
+}
+/* Reihenfolge der Teile, Material und Bindeschritte prüfen */
+function check(d) {
+  d.FLIES.forEach(f => {
+    f.slots.sort((a, b) => ORDER.indexOf(a.type) - ORDER.indexOf(b.type));
+    f.slots.forEach(s => { if (s.enabled !== false && !d.MATERIALS[s.type].some(m => m.id === s.material)) throw new Error(`Material fehlt: ${f.id} ${s.type} ${s.material}`); });
+    if (f.steps.length !== f.stepParts.length) throw new Error("Schritte passen nicht: " + f.id);
+  });
+}
+module.exports = { apply, redo, check, PARTS, MATS, COLORS, HOOKS };

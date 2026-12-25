@@ -54,9 +54,10 @@
     const addPat = name => { const k = fold(name); if (name && !pats.has(k)) pats.set(k, name); };
     if (typeof ALL !== "undefined") ALL.forEach(g => (g.flies || []).forEach(addPat));
     if (typeof FB !== "undefined" && FB.FLIES) FB.FLIES.forEach(f => addPat(f.name));
-    /* Kennt der Atlas den Namen nicht, führt der Treffer zum Insekt, bei dem das Muster steht */
+    /* Gibt es den Namen im Baukasten nicht, führt der Treffer zum Insekt, bei dem das Muster steht */
     pats.forEach(name => { const gr = typeof ALL !== "undefined" ? ALL.filter(g => (g.flies || []).some(f => fold(f) === fold(name))) : [], gs = gr.map(g => T(g.de, g.en || g.de));
-      add("pat", name, gs.length ? T("imitiert ", "imitates ") + gs.slice(0, 3).join(", ") : "", gs.join(" "), () => { if (gr.length && !inAtlas(name)) { showTab("tree"); openGroup(gr[0].id); } else if (window.atlasFind) atlasFind(name); else showTab("atlas"); }); });
+      add("pat", name, gs.length ? T("imitiert ", "imitates ") + gs.slice(0, 3).join(", ") : "", gs.join(" "), () => { if (gr.length && !inAtlas(name)) { showTab("tree"); openGroup(gr[0].id); } else if (window.atlasFind) atlasFind(name); else showTab("builder"); }); });
+    add("page", T("Fliegen bauen", "Build flies"), "", T("Muster-Atlas: alle Muster mit Vorbild, Hakengröße, Einsatz, Binderezept und Einkaufsliste, im 3D-Baukasten zum Umbauen", "Pattern atlas: all patterns with what they imitate, hook size, use, tying recipe and shopping list, customizable in the 3D fly builder"), () => showTab("atlas"));
     /* Wiki-Artikel stehen als aufklappbare Abschnitte auf ihren Themenseiten und werden unten mit erfasst */
     /* Knoten */
     if (typeof KNOTS !== "undefined") KNOTS.forEach(k => add("knot", T(k.name.de, k.name.en), "", k.use ? T(k.use.de, k.use.en) : "", () => fakeClick(document.body, "data-knot", k.id)));
@@ -71,7 +72,7 @@
     /* Fliegenschnüre aus dem Schnur-Ratgeber (Ruten-Konfigurator) */
     if (typeof LINE_DATA !== "undefined") LINE_DATA.lines.forEach((l, i) => add("line", l.n, LINE_DATA.brands[l.b].n + " · " + T(l.kd || l.k, l.k), [l.s, T(l.de, l.en)].filter(Boolean).join(" "), () => reveal("rod", () => window.lineGuideShow && lineGuideShow(i))));
     /* Alle übrigen Seiten: Seitentitel, Zwischenüberschriften, aufklappbare Einträge und Glossar */
-    const SKIP = ["#tab-home,#tab-whub,#tab-atlas,#knotGrid,.pm,.spy-src,#srcIndex,#credits,.lg-ctl,.lg-res,.rod-wline,.see,svg,.sx,select,.gr-out"].concat(LISTS.map(L => L.skip).filter(Boolean)).join(",");
+    const SKIP = ["#tab-home,#tab-whub,#tab-builder,#knotGrid,.pm,.bbar,.bfil,.bf-act,.spy-src,#srcIndex,#credits,.lg-ctl,.lg-res,.rod-wline,.see,svg,.sx,select,.gr-out"].concat(LISTS.map(L => L.skip).filter(Boolean)).join(",");
     $$("section.panel-sec").forEach(sec => {
       if (sec.matches(SKIP)) return;
       const tab = sec.id.slice(4), pn = pageName(sec), head = sec.querySelector(".page-head");

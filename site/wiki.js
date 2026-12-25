@@ -26,7 +26,7 @@
     "insekten/caddis": [["cal", T("Schlupfkalender", "Hatch calendar")]],
     "insekten/stonefly": [["cal", T("Schlupfkalender", "Hatch calendar")]],
     "insekten/midge": [["key", T("Bestimmung", "Identification")]],
-    "insekten/emerger": [["atlas", T("Muster im Atlas", "Patterns in the atlas")]],
+    "insekten/emerger": [["builder", T("Emerger-Muster mit Rezept", "Emerger patterns with recipes")]],
     "haken/anatomy": [["builder", T("Hakentypen im Baukasten", "Hook types in the fly builder")]],
     "haken/sizes": [["tip", T("Vorfach & Haken", "Leader & hook")]],
     "technik/thread": [["starter", T("Binderezepte in der Starter-Box", "Tying recipes in the starter box")]],

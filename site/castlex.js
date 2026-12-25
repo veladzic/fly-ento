@@ -283,13 +283,10 @@
     <p class="hint" id="clCount"></p><div class="glossary" id="clList"></div>`;
   $("#clQ").addEventListener("input", e => { q = e.target.value; draw(); });
   $("#clCats").addEventListener("click", e => { const b = e.target.closest("[data-g]"); if (b) { gc = b.dataset.g; draw(); } });
-  /* ☰ Inhalt: Kategorie antippen filtert, Eintrag antippen öffnet ihn */
   const reset = () => { if (gc || q) { gc = ""; q = ""; $("#clQ").value = ""; draw(); } };
-  pageMenu(host, () => [{t: T("Alle Einträge", "All entries"), go: reset, el: () => $("#clList")}].concat(Object.keys(G).map(k => ({
-    t: G[k], go: () => { gc = k; q = ""; $("#clQ").value = ""; draw(); }, el: () => $("#clList"),
-    sub: E.filter(e => e.g === k).map(e => ({t: L(e.n), go: reset, el: () => $("#cl-" + E.indexOf(e))}))}))));
   /* Seitensuche: Einträge aus den Daten, nicht aus der gefilterten Liste; ein Treffer setzt die Filter zurück */
   (window.SX_LISTS = window.SX_LISTS || []).push({tab: host.id.slice(4), skip: "#clList", items: () => E.map((e, i) => ({t: L(e.n), text: text(e),
     show: () => { reset(); return $("#cl-" + i); }}))});
   draw();
+  sideMenu({search: $("#clQ"), groups: [[T("Thema", "Topic"), $("#clCats")]], count: $("#clCount"), main: [$("#clList")], old: host.querySelector(".filterbar")});
 })();

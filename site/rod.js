@@ -361,11 +361,12 @@
   foldSections(host, [0, 1]);
   ["#rodCtl", "#lineGuide"].forEach(s => $(s).closest(".pg-fold").classList.add("pg-tool"));
 
+  const isPre = p => ["type", "len", "w", "act"].every(k => A[k] === p[k]) && (!p.line || A.line === p.line), prePick = () => { const s = $("#rcPre"); if (s) s.value = PRESETS.findIndex(p => isPre(p[1])) + 1 ? String(PRESETS.findIndex(p => isPre(p[1]))) : ""; };
   function drawCtl() {
     const ty = TYPES[A.type];
     const seg = (name, opts, cur) => `<div class="seg rod-seg" role="group" aria-label="${h(name)}">${opts.map(([v, t]) => `<button type="button" data-set="${name}" data-v="${v}" class="${String(v) === String(cur) ? "on" : ""}" aria-pressed="${String(v) === String(cur)}">${h(t)}</button>`).join("")}</div>`;
     $("#rodCtl").innerHTML = `
-      <p class="rod-l">${h(T("Typische Ruten", "Typical rods"))}</p><div class="pillrow rod-pre">${PRESETS.map((p, i) => `<button type="button" class="chip-btn" data-pre="${i}">${h(p[0])}</button>`).join("")}</div>
+      <label class="rod-l" for="rcPre">${h(T("Typische Ruten", "Typical rods"))}</label><select class="dd" id="rcPre"><option value="">${h(T("Eigene Einstellung", "Own setup"))}</option>${PRESETS.map((p, i) => `<option value="${i}"${isPre(p[1]) ? " selected" : ""}>${h(p[0])}</option>`).join("")}</select>
       <p class="rod-l">${h(T("Rutentyp", "Rod type"))}</p>${seg("type", Object.keys(TYPES).map(k => [k, TYPES[k].t]), A.type)}
       <label class="rod-l" for="rcLen">${h(T("Länge", "Length"))} <b>${ft(A.len)}</b> <span>(${m(A.len)} m)</span></label>
       <input type="range" id="rcLen" min="${ty.len[0]}" max="${ty.len[1]}" step="0.5" value="${A.len}">
@@ -431,7 +432,7 @@
   host.addEventListener("click", e => {
     const v3 = e.target.closest("[data-r3]");
     if (v3) { $$("#rod3d [data-r3]").forEach(b => { const on = b === v3; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); }); $("#rod3d").dataset.view = v3.dataset.r3; if (r3 === "on") ROD3D.view(v3.dataset.r3); return; }
-    const s = e.target.closest("[data-set]"), p = e.target.closest("[data-pre]"), c = e.target.closest("[data-cmp]"), ax = e.target.closest("[data-ax]"), go = e.target.closest("#rtUse [data-go]");
+    const s = e.target.closest("[data-set]"), c = e.target.closest("[data-cmp]"), ax = e.target.closest("[data-ax]"), go = e.target.closest("#rtUse [data-go]");
     if (go) { showTab(go.dataset.go); scrollTo(0, 0); return; }
     if (s) {
       const k = s.dataset.set, v = s.dataset.v;
@@ -439,7 +440,6 @@
       else if (k === "act") A.act = +v; else A.line = v;
       draw(); return;
     }
-    if (p) { A = {line: "skagit", ...PRESETS[+p.dataset.pre][1]}; draw(); return; }
     if (c) { B = c.dataset.cmp === "on" ? {...A} : null; draw(); return; }
     if (ax) { const i = +ax.dataset.ax; focus = focus === i ? null : i; drawOut(); const el = $(`#rdSvg [data-ax="${i}"]`); if (el && document.activeElement && document.activeElement.closest("#rdSvg")) el.focus(); }
   });
@@ -447,9 +447,10 @@
   host.addEventListener("keydown", e => { const ax = e.target.closest("[data-ax]"); if (ax && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); ax.click(); } });
   host.addEventListener("pointerover", e => { const ax = e.target.closest("#rdSvg [data-ax]"); if (ax && e.pointerType === "mouse" && focus !== +ax.dataset.ax) { focus = +ax.dataset.ax; drawOut(); } });
   host.addEventListener("input", e => {
-    if (e.target.id === "rcLen") { A.len = +e.target.value; $('label[for="rcLen"]').innerHTML = `${h(T("Länge", "Length"))} <b>${ft(A.len)}</b> <span>(${m(A.len)} m)</span>`; drawOut(); tell(); }
-    if (e.target.id === "rcW") { A.w = +e.target.value; $('label[for="rcW"]').innerHTML = `${h(T("Schnurklasse", "Line weight"))} <b>#${A.w}</b>`; const o = $("#rodCtl .rod-over"); if (o) o.textContent = overTxt(A); drawOut(); tell(); }
+    if (e.target.id === "rcLen") { A.len = +e.target.value; $('label[for="rcLen"]').innerHTML = `${h(T("Länge", "Length"))} <b>${ft(A.len)}</b> <span>(${m(A.len)} m)</span>`; drawOut(); tell(); prePick(); }
+    if (e.target.id === "rcW") { A.w = +e.target.value; $('label[for="rcW"]').innerHTML = `${h(T("Schnurklasse", "Line weight"))} <b>#${A.w}</b>`; const o = $("#rodCtl .rod-over"); if (o) o.textContent = overTxt(A); drawOut(); tell(); prePick(); }
   });
+  host.addEventListener("change", e => { if (e.target.id !== "rcPre") return; const p = PRESETS[e.target.value]; if (e.target.value !== "" && p) { A = {line: "skagit", ...p[1]}; draw(); } $("#rcPre").focus({preventScroll: true}); });
   window.rodNow = now;
   /* Für die Schnur-Prüfung: Fenster und Bereiche je Rutentyp */
   window.rodGrains = grains; window.rodTypes = TYPES;
@@ -465,5 +466,6 @@
   draw();
   if (typeof IntersectionObserver === "undefined") load3d();
   else { const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io.disconnect(); load3d(); } }, {rootMargin: "300px"}); io.observe($("#rod3d")); }
+  window.rodMenu = sideMenu({name: T("Rute einstellen", "Set up rod"), panel: $("#rodCtl"), tags: () => [now().name]});
   if (typeof pageMenu === "function") pageMenu(host, () => headsOf(host));
 })();

@@ -1,7 +1,7 @@
 # Fly Lexikon – The fly fishing reference / Nachschlagewerk für Fliegenfischer
 
 Interaktive Website: Organigramm der Insekten und Beutetiere, Weltkarte der Verbreitung,
-Schlupfkalender, Lebenszyklen, Bestimmungshilfe, Vorfach-Rechner, Binderezepte, Wiki und Fliegen-Baukasten.
+Schlupfkalender, Lebenszyklen, Bestimmungshilfe, Vorfach-Rechner, Wiki und „Fliegen bauen“: alle Muster mit Binderezept und 3D-Baukasten.
 Sprache: Englisch (Standard) und Deutsch, umschaltbar oben im Menü und in der Fußzeile.
 
 ## Ordner
@@ -9,16 +9,17 @@ Sprache: Englisch (Standard) und Deutsch, umschaltbar oben im Menü und in der F
 - `site/` – die Website (statisch, ohne Build-Schritt), wird bei jedem Push auf `main` veröffentlicht
   - `i18n.js` – Sprachwahl, `T(de, en)` und Übersetzung der festen Texte in `index.html` (`data-en`)
   - `*-en.js` – englische Texte für die Datendateien (`data.js`, `data_extra.js`, `builder-data.js`)
-  - `knots.js` + `knot-art.js` – Knoten-Seite mit eigenen, animierten Schritt-Zeichnungen (SVG, eine Zeichnung pro Textschritt)
-  - `fly-model.js` + `fly-render.js` – Fliegen am Bindestock im Baukasten (WebGL 2), `builder2d.js` + `builder3d.js` – einfache Zeichnung als Ersatz
-  - `fliegen/` – fertige Bilder der 152 Muster, nach Änderungen an Modell oder Mustern neu erzeugen
+  - `knots.js` + `knot-art.js` – Knoten-Seite mit eigenen, animierten Schritt-Zeichnungen (SVG, eine Zeichnung pro Textschritt); `knot3d.js` macht daraus die 3D-Ansicht, `knot-tight.js` enthält das gerechnete Festziehen, `knoten/` die Vorschaubilder
+  - `fly-model.js` + `fly-render.js` – Fliegen am Bindestock im Baukasten (WebGL 2)
+  - `fliegen/` – fertige Bilder der Muster, nach Änderungen an Modell oder Mustern neu erzeugen
   - `fotos/` – Insekten-, Untergruppen- und Musterfotos, `lib/` – three.js für die 3D-Ansicht
 - `build/` – Quellen und Skripte, die Dateien in `site/` erzeugen
   - `make_wiki_data.js`: `wiki-src.json` → `site/wiki-data.js`
   - `make_knots_data.js`: `knots.json` → `site/knots-data.js` (Knoten-Anleitungen)
-  - `make_builder_data.js`: `builder-data.json` + `fly_overrides.js`, `extra_flies.js`, `fly_factcheck.js`, `fly_parts.js` (weitere Bauteile und Materialien), `cdc_flies.js` (CDC-Muster und Jig-Streamer) → `site/builder-data.js`; danach `make_builder_en.js` für das Englische
+  - `make_builder_data.js`: `builder-data.json` + `fly_overrides.js`, `extra_flies.js`, `fly_factcheck.js`, `fly_parts.js` (weitere Bauteile und Materialien), `cdc_flies.js` (CDC-Muster und Jig-Streamer), `streamer_flies.js` (Streamer mit zwei Haken, neuere Muster, Liste der entfernten Muster) → `site/builder-data.js`; danach `make_builder_en.js` für das Englische
   - `fetch_subs.py`, `fetch_gbif.py`, `subfilter.py`, `gen_subphotos.py`: Untergruppen-Fotos → `site/subphotos.js` (`sheets.py` zeigt sie zur Kontrolle als Bildbogen)
   - `fliegen_bilder.html` mit `fliegen_speichern.js`: Bilder der Muster → `site/fliegen/`
+  - `knoten_ziehen.js` mit `knoten_plan.js`: rechnet das Festziehen der Knoten → `site/knot-tight.js`; `knoten_bilder.html`: Vorschaubilder → `site/knoten/`
   - `make_icons.py`: App-Symbole, `standalone.py`: alles in eine einzelne HTML-Datei
   - `wp_sources.json`, `fly_photo_sources.json`: Herkunft der Insekten- und Musterfotos
 - `.github/workflows/pages.yml` – Syntaxprüfung und Deployment auf GitHub Pages

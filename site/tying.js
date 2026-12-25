@@ -100,8 +100,7 @@
   <div class="filterbar">
     <div class="fb-row"><label class="sr" for="tyQ">${esc(T("Material suchen", "Search materials"))}</label><input type="search" id="tyQ" placeholder="${esc(T("Material, Fliegenteil oder Muster suchen …", "Search material, fly part or pattern …"))}"></div>
     <div class="fb-row pillrow" id="tyCats"><button type="button" class="chip-btn on" data-c="">${esc(T("Alle", "All"))}</button>${Object.keys(CAT).map(k => `<button type="button" class="chip-btn" data-c="${k}">${esc(L(CAT[k]))}</button>`).join("")}</div>
-    <div class="fb-row ty-sels"><label><span>${esc(T("Teil der Fliege", "Fly part"))}</span><select id="tyPart">${opt(PART, T("alle Teile", "all parts"))}</select></label>
-      <label><span>${esc(T("Fliegentyp", "Fly type"))}</span><select id="tyType">${opt(TYPE, T("alle Typen", "all types"))}</select></label></div>
+    <select id="tyPart" aria-label="${esc(T("Teil der Fliege", "Fly part"))}">${opt(PART, T("alle Teile", "all parts"))}</select><select id="tyType" aria-label="${esc(T("Fliegentyp", "Fly type"))}">${opt(TYPE, T("alle Typen", "all types"))}</select>
   </div>
   <p class="hint" id="tyCount"></p><div class="glossary" id="tyMats"></div>${D.mats.forEach(m => cite(m.src)) ?? ""}${srcs()}
 
@@ -114,6 +113,8 @@
   ${h("desk", ["Arbeitsplatz und Pflege", "Workspace and care"])}
   ${list("ul", S.desk.items)}${pic("bench")}${cite(S.desk.src)}${srcs()}
   </div>`;
+
+  foldSections(host.firstElementChild);
 
   document.addEventListener("DOMContentLoaded", () => { PN = null; drawMats(); });
   host.addEventListener("click", e => {
@@ -128,6 +129,7 @@
   $("#tyPart").addEventListener("change", e => { F.part = e.target.value; drawMats(); });
   $("#tyType").addEventListener("change", e => { F.type = e.target.value; drawMats(); });
   drawMats();
+  sideMenu({search: $("#tyQ"), groups: [[T("Material", "Material"), $("#tyCats")], [T("Teil der Fliege", "Fly part"), $("#tyPart")], [T("Fliegentyp", "Fly type"), $("#tyType")]], count: $("#tyCount"), main: [$("#tyMats")], old: host.querySelector(".filterbar")});
   /* ☰ Inhalt: Abschnitte, darunter Werkzeuge, Materialarten und Techniken */
   const cards = sel => $$(sel + " > details").map(d => ({t: d.dataset.t, el: d}));
   pageMenu(host, () => headsOf(host).map(s => ({...s,

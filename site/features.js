@@ -381,6 +381,8 @@ const setSeg = (id, v) => { const inp = document.getElementById(id); inp.value =
     const t = e.target.closest("[data-tipcalc]"); if (t) { $("#tcHook").value = t.dataset.tipcalc; $("#tcHook").dispatchEvent(new Event("input", {bubbles: true})); showTab("tip"); }
   });
   window._renderFinder = render; render();
+  const nowOn = id => { const b = document.querySelector(`.seg[data-input="${id}"] .on`); return b && b.dataset.v ? b.textContent : ""; }, nowSel = s => s.selectedOptions[0] ? s.selectedOptions[0].textContent : "";
+  sideMenu({name: T("Bedingungen", "Conditions"), panel: $("#finder"), tags: () => [f.tv.textContent, nowSel(f.m), nowOn("fWater"), nowOn("fTime"), nowOn("fWeather"), f.h.value === "S" ? T("Südhalbkugel", "Southern hemisphere") : "", f.r.value ? nowSel(f.r) : ""]});
 })();
 
 /* ---------- Rezept-Bausteine der Starter-Box ---------- */
@@ -397,22 +399,28 @@ const recSrc = r => [r.vid && [T("Orvis-Bindevideo: ", "Orvis tying video: ") + 
 /* ---------- Starter-Box: alle Muster mit Foto, Rezept, Insekt und 3D-Muster in einer Liste ---------- */
 (function starterBox() {
   const host = $("#starter"), page = $("#tab-starter"); if (!host) return;
-  const lat = g => g.lat && g.lat !== g.de ? ` <i class="mono">${esc(g.lat)}</i>` : "";
-  /* main: ein Insekt als großer Knopf; sonst alle Gruppen als kleine Knöpfe (ohne Gruppen keine Zeile) */
-  const main = r => r.main ? GROUP_BY_ID[r.main] : null;
-  const imitBtn = g => `<button type="button" class="btn" data-open="${g.id}">${T("Imitiert", "Imitates")}: ${esc(g.de)}${lat(g)}</button>`;
-  const imitPills = r => r.groups.length ? `<p class="sb-imit">${T("Imitiert", "Imitates")}: ${r.groups.map(id => `<button type="button" class="pill" data-open="${id}">${esc(GROUP_BY_ID[id].de)}</button>`).join("")}</p>` : "";
-  const go = r => (main(r) ? imitBtn(main(r)) : "") + (r.bfly ? `<button type="button" class="btn" data-bfly="${r.bfly}">${T("3D-Muster bauen", "Build the 3D pattern")}</button>` : "");
+  const kind = r => /^Emerger/.test(r.type) ? "Emerger" : r.type, ids = r => r.main ? [r.main, ...r.groups.filter(g => g !== r.main)] : r.groups;
   const card = r => `<article class="sb" id="sb-${r.id}">${recPhoto(r)}
-    <div class="sb-h"><span class="chip">${esc(r.type)}</span><h3>${esc(r.name)}</h3><span class="hint">${esc(r.hook)}</span></div>
-    ${main(r) ? "" : imitPills(r)}${go(r) ? `<div class="sb-go">${go(r)}</div>` : ""}
-    <details class="sb-rec"><summary>${T("Binderezept", "Tying recipe")}</summary><div class="rec-in">${recBody(r)}</div></details></article>`;
+    <div class="sb-h"><h3>${esc(r.name)}</h3><span class="hint">${esc(r.type)} · ${esc(r.hook)}</span></div>
+    ${ids(r).length ? `<p class="sb-imit"><span>${T("Imitiert", "Imitates")}</span>${ids(r).map(id => `<button type="button" class="pill" data-open="${id}">${esc(GROUP_BY_ID[id].de)}</button>`).join("")}</p>` : ""}
+    <div class="bc-foot"><button type="button" data-rec="${r.id}">${T("Binderezept", "Recipe")}</button>${r.bfly ? `<button type="button" data-bfly="${r.bfly}">${T("Bauen", "Build")}</button>` : ""}</div></article>`;
   host.innerHTML = RECIPES.map(card).join("");
+  const F = {type: "", q: ""}, fold = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""), gs = [...new Set(RECIPES.flatMap(ids))].sort((a, b) => GROUP_BY_ID[a].de.localeCompare(GROUP_BY_ID[b].de, LANG));
+  host.insertAdjacentHTML("beforebegin", `<div class="filterbar"><label class="sr" for="sbQ">${T("Muster suchen", "Search patterns")}</label><input type="search" id="sbQ" placeholder="${T("Muster oder Insekt suchen …", "Search pattern or insect …")}">
+    <div class="chips" id="sbType">${[["", T("Alle", "All")]].concat([...new Set(RECIPES.map(kind))].map(t => [t, t])).map(([v, t]) => `<button type="button" class="chip-btn${v ? "" : " on"}" data-st="${esc(v)}">${esc(t)}</button>`).join("")}</div>
+    <select id="sbGrp" aria-label="${T("Imitiert", "Imitates")}"><option value="">${T("alle Insekten", "all insects")}</option>${gs.map(g => `<option value="${g}">${esc(GROUP_BY_ID[g].de)}</option>`).join("")}</select></div><p class="hint" id="sbN" aria-live="polite"></p>`);
+  const filter = () => { const q = fold($("#sbQ").value.trim()), g = $("#sbGrp").value; let n = 0;
+    $$("#sbType [data-st]").forEach(b => b.classList.toggle("on", b.dataset.st === F.type));
+    RECIPES.forEach(r => { const on = (!F.type || kind(r) === F.type) && (!g || ids(r).includes(g)) && (!q || fold([r.name, r.type, r.hook, ...ids(r).map(id => GROUP_BY_ID[id].de)].join(" ")).includes(q)); document.getElementById("sb-" + r.id).classList.toggle("hidden", !on); n += on; });
+    $("#sbN").textContent = n ? T(`${n} Muster`, `${n} ${n === 1 ? "pattern" : "patterns"}`) : T("Kein Muster passt dazu.", "No pattern matches."); };
+  $("#sbType").addEventListener("click", e => { const b = e.target.closest("[data-st]"); if (b) { F.type = b.dataset.st; filter(); } });
+  $("#sbGrp").addEventListener("change", filter); $("#sbQ").addEventListener("input", filter); filter();
+  sideMenu({search: $("#sbQ"), groups: [[T("Imitiert", "Imitates"), $("#sbGrp")], [T("Art", "Type"), $("#sbType")]], count: $("#sbN"), main: [host], old: page.querySelector(".filterbar")});
   page.addEventListener("click", e => { const o = e.target.closest("[data-open]"); if (o) return openGroup(o.dataset.open);
     const b = e.target.closest("[data-bfly]"); if (b) openBuilder(b.dataset.bfly); });
   addSrc("starter", RECIPES.flatMap(recSrc));
-  const reveal = id => { const el = document.getElementById("sb-" + id); if (el) el.querySelector(".sb-rec").open = true; return el; };
-  /* Rezept zeigen (aus Insekten-Dialog, Muster-Atlas, Baukasten, Fliegenwahl): Karte aufklappen und hinscrollen */
+  const reveal = id => { const el = document.getElementById("sb-" + id); if (el && el.classList.contains("hidden")) { F.type = ""; $("#sbGrp").value = ""; $("#sbQ").value = ""; filter(); } return el; };
+  /* Karte zeigen (aus der Suche): Filter lösen und hinscrollen */
   window.starterShow = id => { showTab("starter"); const el = reveal(id); if (el) { el.scrollIntoView({block: "start"}); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1800); } };
   (window.SX_LISTS = window.SX_LISTS || []).push({tab: "starter", skip: "#starter", items: () => RECIPES.map(r => ({t: r.name, text: [r.type, r.hook, ...r.groups.map(id => GROUP_BY_ID[id].de)].join(" "), show: () => reveal(r.id)}))});
   /* Insekten-Dialog: Rezepte für diese Gruppe */
@@ -425,6 +433,8 @@ const recSrc = r => [r.vid && [T("Orvis-Bindevideo: ", "Orvis tying video: ") + 
   };
   document.addEventListener("click", e => {
     const b = e.target.closest("[data-rec]"); if (!b) return;
+    /* das Rezeptblatt über der Seite, auf der man gerade ist; ohne passendes Baukasten-Muster die Karte in der Starter-Box */
+    if (window.recipeSheet && recipeSheet(b.dataset.rec)) return;
     if (!$("#dlg").classList.contains("hidden")) closeDlg();
     window.starterShow(b.dataset.rec);
   });
@@ -740,6 +750,8 @@ const recSrc = r => [r.vid && [T("Orvis-Bindevideo: ", "Orvis tying video: ") + 
   new ResizeObserver(() => { clearTimeout(roT); roT = setTimeout(() => { const w = $("#leaderSvg").clientWidth, n = innerWidth < 700; if (w && (Math.abs(w - lastW) > 24 || n !== lastNarrow)) { lastW = w; lastNarrow = n; calc(); } }, 120); }).observe($("#leaderSvg"));
   $("#tab-tip").addEventListener("click", e => { const b = e.target.closest("[data-open]"); if (b) openGroup(b.dataset.open); const k = e.target.closest(".hk"); if (k) { $("#tcHook").value = k.dataset.h; calc(); } });
   calc();
+  const tcOn = id => { const b = document.querySelector(`.seg[data-input="${id}"] .on`); return b ? b.textContent : ""; };
+  sideMenu({name: T("Einstellungen", "Settings"), panel: $("#tipCalc"), tags: () => [$("#hookVal").textContent, tcOn("leaderType"), $("#fldRod").classList.contains("hidden") ? "" : $("#rodLenV").textContent, $("#fldWt").classList.contains("hidden") ? "" : T("Klasse ", "Weight ") + tcOn("rodWt"), tcOn("tcMat")]});
 })();
 
 /* ---------- Bedingungen ---------- */
@@ -766,6 +778,8 @@ const recSrc = r => [r.vid && [T("Orvis-Bindevideo: ", "Orvis tying video: ") + 
       <p class="hint">${T("Richtwerte für Bach- und Regenbogenforelle; einzelne Gewässer und Arten weichen ab. Die Insekten-Spannen sind grobe Erfahrungswerte, entscheidend ist der Schlupf am Wasser.", "Guide values for brown and rainbow trout; individual waters and species vary. The insect ranges are rough rules of thumb; what matters is the actual hatch on the water.")}</p>`;
   }
   $("#condCalc").addEventListener("input", render); render();
+  const cdOn = id => { const b = document.querySelector(`.seg[data-input="${id}"] .on`); return b && b.dataset.v ? b.textContent : ""; };
+  sideMenu({name: T("Bedingungen", "Conditions"), panel: $("#condCalc"), tags: () => [$("#cdTempV").textContent, cdOn("cdColor"), cdOn("cdWx")]});
   const FT = $("#fTemp");
   TI.addEventListener("input", () => { if (FT.value !== TI.value) { FT.value = TI.value; FT.dispatchEvent(new Event("input", {bubbles: true})); } });
   FT.addEventListener("input", () => { if (TI.value !== FT.value) { TI.value = FT.value; render(); } });
@@ -774,5 +788,3 @@ const recSrc = r => [r.vid && [T("Orvis-Bindevideo: ", "Orvis tying video: ") + 
 
 /* ---------- Tab-Hook ---------- */
 window.onTab = id => { if (id === "now" && window._renderFinder) _renderFinder(); };
-
-document.addEventListener("click", e => { const b = e.target.closest("[data-scroll]"); if (b) { const el = document.getElementById(b.dataset.scroll); if (el) el.scrollIntoView({behavior: "smooth", block: "start"}); } });
