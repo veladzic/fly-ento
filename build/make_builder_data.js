@@ -24,6 +24,7 @@ parts.apply(d); parts.redo(d, REDO);
 NEW.forEach(({ nameEn, ...f }) => { if (d.FLIES.some(x => x.id === f.id)) throw new Error("Muster doppelt: " + f.id); d.FLIES.push(f); });
 parts.check(d);
 DROP.forEach(id => { if (!d.FLIES.some(f => f.id === id)) throw new Error("Muster fehlt: " + id); ["OLD", "OLD2", "OLD3", "OLD4"].forEach(k => delete d[k][id]); }); d.FLIES = d.FLIES.filter(f => !DROP.includes(f.id));
+require("./fly_era.js")(d.FLIES);
 /* Umriss je Haken aus dem 3D-Modell, damit Auswahl und Bild dieselbe Form zeigen */
 const vm = require("vm"), box = vm.createContext({ Math }); vm.runInContext(fs.readFileSync(path.join(root, "site/fly-model.js"), "utf8") + ";globalThis.FM=FlyModel", box);
 const hookPath = id => { const l = box.FM.hookLine(id), p = (a, step) => a.filter((_, i) => i % step === 0 || i === a.length - 1).map(v => v[0].toFixed(1) + " " + (-v[1]).toFixed(1)).join("L"); return { d: "M" + p(l.wire, 3) + "M" + p(l.eye, 4) + "Z", w: l.w }; };
@@ -42,7 +43,7 @@ const out = {
   TYPES: { dry: "Trockenfliege", nymph: "Nymphe", streamer: "Streamer" },
   DIFF: { 1: "Einfach", 2: "Mittel", 3: "Fortgeschritten" },
   FLIES: d.FLIES.map(f => ({
-    id: f.id, type: f.type, diff: f.diff, name: f.name, tag: de(f.tagline),
+    id: f.id, type: f.type, era: f.era, diff: f.diff, name: f.name, tag: de(f.tagline),
     slots: f.slots.map(s => { const o = { ...s }; if (o.enabled === true) delete o.enabled; return o; }),
     stepParts: f.stepParts, steps: f.steps.map(de),
   })),

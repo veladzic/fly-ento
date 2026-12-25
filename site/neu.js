@@ -139,12 +139,12 @@ const PREY = [
     cdcbiotdun: [T("Trockenfliege", "Dry fly"), T("Eintagsfliegen-Dun mit gegliedertem Hinterleib", "Mayfly dun with a segmented abdomen"), "#16", T("ruhiges Wasser, selektive Fische", "calm water, selective fish"), ["baetidae", "ephemerellidae"]],
     cdcbiotpara: [T("Trockenfliege", "Dry fly"), T("Kleine graue Eintagsfliegen", "Small gray mayflies"), "#18", T("klares Wasser, heikle Fische", "clear water, fussy fish"), ["baetidae"]],
     cdcpara: [T("Trockenfliege", "Dry fly"), T("Größere Eintagsfliegen, liegt flach im Film", "Larger mayflies, lies flat in the film"), "#12", T("wenn die Fliege gut sichtbar sein soll", "when you need to see the fly well"), ["heptageniidae", "ephemerellidae"]],
-    cdcolivedun: [T("Trockenfliege", "Dry fly"), T("Olive Eintagsfliegen-Duns", "Olive mayfly duns"), "#18", T("bedeckte Tage, schlechtes Licht", "overcast days, poor light"), ["baetidae"]],
+    cdcolivedun: [T("Trockenfliege", "Dry fly"), T("Olive Eintagsfliegen-Duns", "Olive mayfly duns"), "#18–20", T("bedeckte Tage, schlechtes Licht", "overcast days, poor light"), ["baetidae"]],
     ped: [T("Trockenfliege", "Dry fly"), T("Eintagsfliegen-Dun mit geteiltem Flügel", "Mayfly dun with a divided wing"), "#12–20", T("ruhiges Wasser, selektive Fische", "calm water, selective fish"), ["baetidae", "ephemerellidae"]],
     iobohumpy: [T("Trockenfliege", "Dry fly"), T("Kleine Insekten ohne festes Vorbild: Mücken, Eintagsfliegen, Köcherfliegen", "Small insects with no single model: midges, mayflies, caddisflies"), "#14–20", T("ruhiges Wasser, kleine Insekten", "calm water, small insects"), ["midge_adult", "baetidae"]],
     cdcant: ["Terrestrial", T("Geflügelte Ameise", "Winged ant"), "#16", T("schwüle Sommertage, Ameisenflug", "muggy summer days, ant flights"), ["lasius", "formica"]],
     cdcmidge: [T("Trockenfliege", "Dry fly"), T("Erwachsene Zuckmücke", "Adult midge"), "#18–24", T("ruhiges Wasser, auch im Winter", "calm water, in winter too"), ["midge_adult"]],
-    graylingmagnet: [T("Trockenfliege", "Dry fly"), T("Kleine dunkle Insekten", "Small dark insects"), "#20", T("Äschen", "grayling"), ["midge_adult"]],
+    graylingmagnet: [T("Trockenfliege", "Dry fly"), T("Kleine dunkle Insekten", "Small dark insects"), "#20–22", T("Äschen", "grayling"), ["midge_adult"]],
     cdcorangetag: [T("Trockenfliege", "Dry fly"), T("Reizfliege ohne festes Vorbild", "Attractor with no single model"), "#18", T("Äschen, Herbst", "grayling, fall"), []],
     cdcgams: [T("Trockenfliege", "Dry fly"), T("Köcherfliege", "Caddisfly"), "#12", T("Sommer, abends", "summer, evenings"), ["limnephilidae", "hydropsychidae"]],
     cdcdrakeem: ["Emerger", T("Schlüpfende große Maifliege (Ephemera danica)", "Hatching large mayfly (Ephemera danica)"), "#8", T("Mai bis Juni, Maifliegenschlupf", "May to June, Ephemera danica hatch"), ["ephemeridae"]],
@@ -227,7 +227,17 @@ const PREY = [
     huchennase: ["Streamer", T("Huchenstreamer: Nase, Döbel und andere Weißfische", "Huchen streamer: nase, chub and other coarse fish"), T("#5/0 vorn, #3/0 hinten, 15–25 cm lang", "#5/0 front, #3/0 rear, 15–25 cm long"), T("Huchen: langsamere, wärmere Strecken, Herbst und Winter", "huchen: slower, warmer stretches, fall and winter"), []],
     huchenforelle: ["Streamer", T("Huchenstreamer: Regenbogenforelle", "Huchen streamer: rainbow trout"), T("#5/0 vorn, #3/0 hinten, 15–25 cm lang", "#5/0 front, #3/0 rear, 15–25 cm long"), T("Huchen: kalte, schnelle Strecken, Herbst und Winter", "huchen: cold, fast stretches, fall and winter"), []],
     huchenkanin: ["Streamer", T("Huchenstreamer, dunkel und schwer: Koppe und andere Bodenfische", "Huchen streamer, dark and heavy: sculpin and other bottom fish"), T("#5/0 vorn, #3/0 hinten, rund 20 cm lang", "#5/0 front, #3/0 rear, about 20 cm long"), T("Huchen: tiefe Gumpen, langsam am Grund", "huchen: deep pools, slowly along the bottom"), []],
-    huchenschwarzgelb: ["Streamer", T("Huchenstreamer in Kontrastfarben, kein bestimmtes Vorbild", "Huchen streamer in contrasting colors, no specific model"), T("#4/0 vorn, #2/0 hinten, rund 17 cm lang", "#4/0 front, #2/0 rear, about 17 cm long"), T("Huchen: trübes Wasser, Morgen- und Abenddämmerung", "huchen: murky water, dawn and dusk"), []]
+    huchenschwarzgelb: ["Streamer", T("Huchenstreamer in Kontrastfarben, kein bestimmtes Vorbild", "Huchen streamer in contrasting colors, no specific model"), T("#4/0 vorn, #2/0 hinten, rund 17 cm lang", "#4/0 front, #2/0 rear, about 17 cm long"), T("Huchen: trübes Wasser, Morgen- und Abenddämmerung", "huchen: murky water, dawn and dusk"), []],
+    dubsculpin: ["Streamer", T("Koppe", "Sculpin"), T("#2, mit Gelenk", "#2, articulated"), T("nah am Grund, große Forellen", "close to the bottom, big trout"), []],
+    epbaitfish: ["Streamer", T("Kleinfisch mit hohem, schmalem Körper", "Baitfish with a deep, narrow body"), "#1/0", T("Hecht, Barsch und andere Raubfische", "pike, perch and other predators"), []],
+    nayatbaitfish: ["Streamer", T("Schlanker Kleinfisch", "Slim baitfish"), "#2", T("Raubfische, klares Wasser", "predators, clear water"), []],
+    hollowfleye: ["Streamer", T("Großer Beutefisch", "Large baitfish"), "#1/0–6/0", T("Hecht und andere Raubfische, auch im Meer", "pike and other predators, in the sea too"), []],
+    blacknosedace: ["Streamer", T("Kleiner Karpfenfisch mit dunklem Seitenstreifen", "Small minnow with a dark side stripe"), "#4–10", T("Forellen, Bäche und kleine Flüsse", "trout, streams and small rivers"), []],
+    littlebrooktrout: ["Streamer", T("Junger Bachsaibling", "Young brook trout"), "#6–10", T("Forellen und Saiblinge", "trout and char"), []],
+    thundercreek: ["Streamer", T("Schlanker Kleinfisch mit glattem Kopf", "Slim baitfish with a smooth head"), "#2–8", T("Forellen", "trout"), []],
+    brightbutt: [T("Nymphe", "Nymph"), T("Zuckmückenpuppe mit Reizpunkt", "Midge pupa with a hotspot"), "#20", T("tief geführt, auch im Winter", "fished deep, in winter too"), ["midge_pupa"]],
+    cdcltolive: [T("Trockenfliege", "Dry fly"), T("Helle, olive Eintagsfliegen-Duns", "Pale olive mayfly duns"), "#18–20", T("schlechtes Licht, Äschen und Forellen", "poor light, grayling and trout"), ["baetidae"]],
+    cdcblackant: ["Terrestrial", T("Kleine geflügelte Ameise", "Small winged ant"), "#20–22", T("Ameisenflug im Sommer", "ant flights in summer"), ["lasius", "formica"]],
   };
   /* Vorlagen der Hakenformen (Maße in fly-model.js) */
   addSrc("builder", [
@@ -303,7 +313,28 @@ const PREY = [
     [T("Huchenstreamer: Hucho Fishing", "Huchen flies: Hucho Fishing"), "https://huchofishing.com/huchen-flies/"],
     [T("Huchenstreamer: Websta", "Huchen streamers: Websta"), "https://www.websta.at/fliegenfischen/fliegen/huchenstreamer/"],
     [T("Huchenstreamer: Rudi Heger", "Huchen streamers: Rudi Heger"), "https://www.rudiheger.eu/fliegen/streamer/huchen.html"],
-    ["Streamer Fishing: Hucho hucho", "https://streamerfishing.com/hucho-hucho-europes-ultimate-streamer-fish/"]]);
+    ["Streamer Fishing: Hucho hucho", "https://streamerfishing.com/hucho-hucho-europes-ultimate-streamer-fish/"],
+    [T("Huchenfischen in Slowenien: Fly Fishing Odec", "Huchen fly fishing in Slovenia: Fly Fishing Odec"), "https://www.flyfishingodec.com/en/huchen-fly-fishing-slovenia/"]]);
+  /* EP-Fiber, Bucktail, Nayat und klassische Streamer */
+  addSrc("builder", [
+    ["Fly Fish Food: Dubbing Loop Sculpin", "https://flyfishfood.com/blogs/streamer-tutorials/dubbing-loop-sculpin"],
+    ["Trident Fly Fishing: EP Baitfish", "https://www.tridentflyfishing.com/blogs/all/ep-baitfish-fly-tying-tutorial"],
+    ["Fly Fisherman: Juvenile Trout Imitations", "https://www.flyfisherman.com/editorial/staton-kliens-juvenile-trout-lmitations/152316"],
+    ["Fly Fisherman: Tying Hollow Fleyes", "https://www.flyfisherman.com/editorial/fly-tying-hollow-fleyes/151795"],
+    ["ADH-Fishing: Articulated Hollow Bucktail Fleye", "https://www.adh-fishing.com/adh-world/adh-fishing-tv/tying-video-articulated-hollow-bucktail-fleye-pike-streamer-by-martin-rieck"],
+    ["Global FlyFisher: Simple Nayat Baitfish", "https://globalflyfisher.com/node/71133"],
+    ["ADH-Fishing: Pike Runner Streamer", "https://www.adh-fishing.com/adh-world/adh-fishing-tv/fly-tying-video-pike-runner-streamer"],
+    ["Global FlyFisher: Blacknosed Dace", "https://globalflyfisher.com/forage-fish-streamers/blacknosed-dace"],
+    ["SST Flies: Black Nose Dace", "https://sstflies.blogspot.com/2018/08/black-nose-dace.html"],
+    ["Fly Fishing the Sierra: Little Brook Trout", "https://flyfishingthesierra.com/?p=21437"],
+    ["Global FlyFisher: Thunder Creek", "https://globalflyfisher.com/streamers/thunder-creek-flies"],
+    ["J’s Fly Fishing: Brite Butt Zebra Midge", "https://www.jsflyfishing.com/pages/flybrary/brite-butt-zebra-midge"]]);
+  /* Einordnung modern, traditionell, zeitlos (build/fly_era.js) */
+  addSrc("builder", [
+    ["Wikipedia: Adams (dry fly)", "https://en.wikipedia.org/wiki/Adams_(dry_fly)"], ["Wikipedia: Royal Wulff", "https://en.wikipedia.org/wiki/Royal_Wulff"],
+    ["MidCurrent: The Four Horsemen of Classic Trout Streamers", "https://midcurrent.com/?p=46163"],
+    ["Charlie’s Fly Box: The Evolution of Modern Streamer Design", "https://charliesflybox.com/blogs/blog/the-evolution-of-modern-streamer-design"],
+    ["Fly Fishing the Sierra: Walt’s Worm", "https://flyfishingthesierra.com/waltworm.htm"], ["Fly Fishing the Sierra: WD-40", "https://flyfishingthesierra.com/wd40.htm"]]);
   /* Typ-Namen wie in PATTERNS/BINFO (gleiche Sprache, damit der Typ-Filter passt); FB.TYPES nur als Rückfall */
   const FTYPE = {dry: T("Trockenfliege", "Dry fly"), nymph: T("Nymphe", "Nymph"), streamer: "Streamer"};
   let EXTRA = [];

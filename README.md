@@ -16,7 +16,7 @@ Sprache: Englisch (Standard) und Deutsch, umschaltbar oben im Menü und in der F
 - `build/` – Quellen und Skripte, die Dateien in `site/` erzeugen
   - `make_wiki_data.js`: `wiki-src.json` → `site/wiki-data.js`
   - `make_knots_data.js`: `knots.json` → `site/knots-data.js` (Knoten-Anleitungen)
-  - `make_builder_data.js`: `builder-data.json` + `fly_overrides.js`, `extra_flies.js`, `fly_factcheck.js`, `fly_parts.js` (weitere Bauteile und Materialien), `cdc_flies.js` (CDC-Muster und Jig-Streamer), `streamer_flies.js` (Streamer mit zwei Haken, neuere Muster, Liste der entfernten Muster) → `site/builder-data.js`; danach `make_builder_en.js` für das Englische
+  - `make_builder_data.js`: `builder-data.json` + `fly_overrides.js`, `extra_flies.js`, `fly_factcheck.js`, `fly_parts.js` (weitere Bauteile und Materialien), `cdc_flies.js` (CDC-Muster und Jig-Streamer), `streamer_flies.js` (Streamer mit zwei Haken, neuere Muster, Liste der entfernten Muster), `fly_era.js` (modern, traditionell, zeitlos) → `site/builder-data.js`; danach `make_builder_en.js` für das Englische
   - `fetch_subs.py`, `fetch_gbif.py`, `subfilter.py`, `gen_subphotos.py`: Untergruppen-Fotos → `site/subphotos.js` (`sheets.py` zeigt sie zur Kontrolle als Bildbogen)
   - `fliegen_bilder.html` mit `fliegen_speichern.js`: Bilder der Muster → `site/fliegen/`
   - `knoten_ziehen.js` mit `knoten_plan.js`: rechnet das Festziehen der Knoten → `site/knot-tight.js`; `knoten_bilder.html`: Vorschaubilder → `site/knoten/`

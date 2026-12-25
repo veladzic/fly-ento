@@ -78,7 +78,7 @@
   const colorSet = type => COLSETS[type === "head" ? "thread" : type] || ALL;
 
   /* ---------- Zustand ---------- */
-  let st = { view: "catalog", f: { type: [], kind: [], diff: [] }, grp: "", q: "", menu: false, lim: 24, y: 0, flyId: null, build: null, name: "", step: 0, sel: "body", cf: "color", tab: "steps", undo: [], redo: [], toast: "" };
+  let st = { view: "catalog", f: { type: [], era: [], kind: [], diff: [] }, grp: "", q: "", menu: false, lim: 24, y: 0, flyId: null, build: null, name: "", step: 0, sel: "body", cf: "color", tab: "steps", undo: [], redo: [], toast: "" };
   const bySlot = (a, b) => FB.SLOT_ORDER.indexOf(a.type) - FB.SLOT_ORDER.indexOf(b.type);
   /* Teile zum Vergleichen: ohne Angaben, die nur den Normalfall wiederholen */
   const plain = l => JSON.stringify(l.map(s => { const o = { ...s }; if (o.enabled === true) delete o.enabled; if (o.style && o.style === defStyle(o)) delete o.style; if (o.hackLen === "med") delete o.hackLen; return o; }));
@@ -217,9 +217,12 @@
     if (on(get("rear")) && !mayRear()) w.push(T("Ein zweiter Haken passt nur zu Streamern. Dafür einen Streamerhaken wählen.", "A second hook only suits streamers. Choose a streamer hook for it."));
     return w;
   }
+  /* Zeitstil: Einordnung nach Alter und Bindeweise (build/fly_era.js) */
+  const ERA = { m: T("Modern", "Modern"), t: T("Traditionell", "Traditional"), z: T("Zeitlos", "Timeless") };
+  const ERA_TXT = { m: T("Neueres Muster oder neuere Materialien: Jighaken, Tungsten, CDC-Wicklungen, Kunstfasern, Gelenk", "Newer pattern or newer materials: jig hooks, tungsten, CDC wraps, synthetics, joints"), t: T("Klassisches Muster in alter Bindeweise", "Classic pattern tied the old way"), z: T("Seit Jahrzehnten bewährt und bis heute in vielen Dosen", "Proven for decades and still in many fly boxes") };
   /* Zu jedem Muster die Angaben aus neu.js: p = [Name, Typ, Imitiert, Haken, Einsatz, Gruppen, Rezept, Muster-ID, alter Name] */
   let ROWS = null;
-  const rows = () => ROWS || (ROWS = FB.FLIES.map(f => { const p = (window.atlasRowFor && atlasRowFor(f.id)) || [f.name, FB.TYPES[f.type], f.tag, "", "", [], "", f.id]; return { f, p, x: fold((window.atlasText ? atlasText(p) : p.join(" ")) + " " + f.tag) }; }));
+  const rows = () => ROWS || (ROWS = FB.FLIES.map(f => { const p = (window.atlasRowFor && atlasRowFor(f.id)) || [f.name, FB.TYPES[f.type], f.tag, "", "", [], "", f.id]; return { f, p, x: fold((window.atlasText ? atlasText(p) : p.join(" ")) + " " + f.tag + " " + ERA[f.era]) }; }));
   const rowOf = id => rows().find(r => r.f.id === id);
   const fold = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const recipeOf = r => r.p[6] && typeof RECIPES !== "undefined" ? RECIPES.find(x => x.id === r.p[6]) : null;
@@ -227,14 +230,15 @@
 
   /* ---------- Katalog: alle Muster mit Vorbild, Haken, Einsatz und Binderezept ---------- */
   const KINDS = { rear: r => r.f.slots.some(s => s.type === "rear" && s.enabled !== false), cdc: r => r.f.slots.some(s => s.material === "cdc" && s.enabled !== false), jig: r => r.f.slots.some(s => s.type === "hook" && JIG_HOOK.test(s.material)), starter: r => !!recipeOf(r) };
-  /* Filter: Art und Schwierigkeit gelten als „oder“, Besonderheiten als „und“; skip lässt eine Gruppe für die Zahlen im Menü weg */
-  const NOF = () => ({ type: [], kind: [], diff: [] });
-  const filtered = () => st.f.type.length + st.f.kind.length + st.f.diff.length + (st.grp ? 1 : 0);
-  const hits = skip => { const q = fold(st.q.trim()), F = st.f; return rows().filter(r => (skip === "type" || !F.type.length || F.type.includes(r.p[1])) && (skip === "diff" || !F.diff.length || F.diff.includes(String(r.f.diff))) && F.kind.every(k => KINDS[k](r)) && (skip === "grp" || !st.grp || r.p[5].includes(st.grp)) && (!q || r.x.includes(q))); };
+  /* Filter: Art, Zeitstil und Schwierigkeit gelten als „oder“, Besonderheiten als „und“; skip lässt eine Gruppe für die Zahlen im Menü weg */
+  const NOF = () => ({ type: [], era: [], kind: [], diff: [] });
+  const filtered = () => st.f.type.length + st.f.era.length + st.f.kind.length + st.f.diff.length + (st.grp ? 1 : 0);
+  const hits = skip => { const q = fold(st.q.trim()), F = st.f; return rows().filter(r => (skip === "type" || !F.type.length || F.type.includes(r.p[1])) && (skip === "era" || !F.era.length || F.era.includes(r.f.era)) && (skip === "diff" || !F.diff.length || F.diff.includes(String(r.f.diff))) && F.kind.every(k => KINDS[k](r)) && (skip === "grp" || !st.grp || r.p[5].includes(st.grp)) && (!q || r.x.includes(q))); };
   let SECT = null;
   const sect = () => { if (SECT) return SECT;
     const ORDER = [T("Trockenfliege", "Dry fly"), "Emerger", "Spinner", T("Nymphe", "Nymph"), T("Nassfliege", "Wet fly"), "Terrestrial", T("Attraktor", "Attractor"), "Streamer"], at = t => { const i = ORDER.indexOf(t); return i < 0 ? 99 : i; };
     return SECT = [["type", T("Art", "Type"), [...new Set(rows().map(r => r.p[1]))].sort((a, b) => at(a) - at(b) || a.localeCompare(b, LANG)).map(t => [t, t])],
+      ["era", T("Zeitstil", "Era"), ["m", "z", "t"].map(k => [k, ERA[k], ERA_TXT[k]])],
       ["kind", T("Besonderheit", "Feature"), [["cdc", T("Mit CDC", "With CDC")], ["jig", T("Jig-Haken", "Jig hook")], ["rear", T("Zwei Haken (Gelenk)", "Two hooks (articulated)")], ["starter", T("In der Starter-Box", "In the starter box")]]],
       ["diff", T("Schwierigkeit", "Difficulty"), Object.keys(FB.DIFF).map(d => [d, FB.DIFF[d]])]]; };
   const nPat = n => T(`${n} Muster`, `${n} ${n === 1 ? "pattern" : "patterns"}`);
@@ -243,7 +247,7 @@
     const grps = [...new Set(rows().flatMap(r => r.p[5]))].filter(id => GROUP_BY_ID[id]).sort((a, b) => GROUP_BY_ID[a].de.localeCompare(GROUP_BY_ID[b].de, LANG));
     return `<div class="bf-h"><b id="bfT">Filter</b><button type="button" class="bf-x" data-bmenu="0" aria-label="${T("Filter schließen", "Close filters")}">${ICON.x}</button></div>
       <div class="bf-b"><label class="bf-g"><span class="bf-l">${T("Imitiert", "Imitates")}</span><select id="bGrp"><option value="">${T("alle Insekten", "all insects")}</option>${grps.map(id => `<option value="${id}">${E(GROUP_BY_ID[id].de)}</option>`).join("")}</select></label>
-      ${sect().map(([k, n, l]) => `<fieldset class="bf-g"><legend class="bf-l">${n}</legend>${l.map(([v, t]) => `<label class="bf-o"><input type="checkbox" data-ff="${k}" value="${E(v)}"><span>${E(t)}</span><i></i></label>`).join("")}</fieldset>`).join("")}</div>
+      ${sect().map(([k, n, l]) => `<fieldset class="bf-g"><legend class="bf-l">${n}</legend>${l.map(([v, t, h]) => `<label class="bf-o"><input type="checkbox" data-ff="${k}" value="${E(v)}"><span>${E(t)}${h ? `<small>${E(h)}</small>` : ""}</span><i></i></label>`).join("")}</fieldset>`).join("")}</div>
       <div class="bf-e"><button type="button" class="btn" data-breset="1">${T("Zurücksetzen", "Reset")}</button><button type="button" class="btn pri" data-bmenu="0" id="bfN"></button></div>`;
   }
   /* Liste und Zahlen neu, ohne Suchfeld und Menü neu aufzubauen: Fokus und Rollstand bleiben */
@@ -251,7 +255,7 @@
     const l = $("#bList"); if (!l) return; l.innerHTML = listHtml(); paintThumbs();
     const n = filtered(), b = $("#bMenu"); b.classList.toggle("has", !!n); b.querySelector("i").textContent = n || ""; b.setAttribute("aria-label", "Filter" + (n ? T(`, ${n} aktiv`, `, ${n} active`) : ""));
     $("#bGrp").value = st.grp; $("#bfN").textContent = T(`${nPat(hits().length)} zeigen`, `Show ${nPat(hits().length)}`);
-    host.querySelectorAll("[data-ff]").forEach(x => { const k = x.dataset.ff, on = st.f[k].includes(x.value), m = hits(k).filter(r => k === "type" ? r.p[1] === x.value : k === "diff" ? String(r.f.diff) === x.value : KINDS[x.value](r)).length; x.checked = on; x.disabled = !m && !on; x.parentNode.classList.toggle("off", !m && !on); x.parentNode.lastElementChild.textContent = m; });
+    host.querySelectorAll("[data-ff]").forEach(x => { const k = x.dataset.ff, on = st.f[k].includes(x.value), m = hits(k).filter(r => k === "type" ? r.p[1] === x.value : k === "era" ? r.f.era === x.value : k === "diff" ? String(r.f.diff) === x.value : KINDS[x.value](r)).length; x.checked = on; x.disabled = !m && !on; x.parentNode.classList.toggle("off", !m && !on); x.parentNode.lastElementChild.textContent = m; });
   }
   const narrow = () => !!window.matchMedia && matchMedia("(max-width:900px)").matches;
   function menu(open, focus) {
@@ -263,7 +267,7 @@
   function listHtml() {
     const list = hits(), tag = (k, v, n) => `<button type="button" class="bf-tag" data-fx="${k}" data-v="${E(v)}" aria-label="${T(`Filter ${E(n)} entfernen`, `Remove filter ${E(n)}`)}">${E(n)}${ICON.x}</button>`;
     const act = (st.grp ? tag("grp", st.grp, GROUP_BY_ID[st.grp].de) : "") + sect().map(([k, , l]) => l.filter(o => st.f[k].includes(o[0])).map(o => tag(k, o[0], o[1])).join("")).join("");
-    const cards = list.slice(0, st.lim).map(r => { const { f, p } = r, c = TYPE_COL[f.type]; return `<article class="bcard"><button type="button" class="bc-main" data-fly="${f.id}"><span class="bthumb" data-thumb="${f.id}"></span><span class="bname">${E(f.name)}</span><span class="bmeta"><span class="btag" style="background:${c[0]};color:${c[1]}">${E(p[1])}</span><span class="bdiff">${E(p[3])}</span></span><span class="bsub">${E(p[2])}</span></button>
+    const cards = list.slice(0, st.lim).map(r => { const { f, p } = r, c = TYPE_COL[f.type]; return `<article class="bcard"><button type="button" class="bc-main" data-fly="${f.id}"><span class="bthumb" data-thumb="${f.id}"></span><span class="bname">${E(f.name)}</span><span class="bmeta"><span class="btag" style="background:${c[0]};color:${c[1]}">${E(p[1])}</span><span class="btag era" title="${E(ERA_TXT[f.era])}">${ERA[f.era]}</span><span class="bdiff">${E(p[3])}</span></span><span class="bsub">${E(p[2])}</span></button>
       <span class="bc-foot"><button type="button" data-sheet="${f.id}">${T("Binderezept", "Recipe")}</button><button type="button" data-fly="${f.id}">${T("Bauen", "Build")}</button></span></article>`; }).join("");
     return `<div class="bf-act"><span class="hint" role="status">${list.length ? nPat(list.length) : T("Kein Muster passt dazu.", "No pattern matches.")}</span>${act}${act || st.q ? `<button type="button" class="linkbtn" data-breset="1">${T("Alle zeigen", "Show all")}</button>` : ""}</div>
       <div class="bgrid"><button type="button" class="bcard bnew" data-new="1"><span class="bplus">+</span><span class="bname">${T("Eigene Fliege bauen", "Build your own fly")}</span><span class="bsub">${T("Starte bei null und setze Haken, Körper, Hechel und Flügel selbst zusammen.", "Start from scratch and put together hook, body, hackle and wing yourself.")}</span></button>${cards}</div>${list.length > st.lim ? `<button type="button" class="btn more-btn" data-bmore="1">${T(`Weitere ${Math.min(24, list.length - st.lim)} Muster anzeigen (${list.length - st.lim} übrig)`, `Show ${Math.min(24, list.length - st.lim)} more patterns (${list.length - st.lim} left)`)}</button>` : ""}
@@ -279,7 +283,7 @@
   const pageY = () => document.body.style.position === "fixed" ? -parseFloat(document.body.style.top) || 0 : scrollY;
   function openSheet(id) {
     const r = rowOf(id); if (!r) return false; const { f, p } = r, c = recipeOf(r), dlg = $("#dlg");
-    $("#dlgBody").innerHTML = `<div class="fs"><div class="dh"><div class="eb mono">${E(p[1])} · ${FB.DIFF[f.diff]}</div><h2 id="dlgTitle">${E(f.name)}</h2><div class="s">${E(f.tag)}</div></div>
+    $("#dlgBody").innerHTML = `<div class="fs"><div class="dh"><div class="eb mono">${E(p[1])} · ${ERA[f.era]} · ${FB.DIFF[f.diff]}</div><h2 id="dlgTitle">${E(f.name)}</h2><div class="s">${E(f.tag)}</div></div>
       <div class="db"><div><div class="bthumb fs-pic">${picHtml(f.id, true, f.name)}</div>${c ? recPhoto(c) : ""}${factsHtml(r)}</div>
       <div>${recipeHtml(r)}<div class="actions"><button type="button" class="btn pri" data-bopen="${f.id}">${T("Im Baukasten öffnen", "Open in the builder")}</button><button type="button" class="btn" data-bopen="${f.id}" data-to="steps">${T("Schritte in 3D", "Steps in 3D")}</button></div></div></div></div>`;
     dlg.classList.remove("hidden"); lockBody(); dlg.scrollTop = 0; $("#dlgX").focus({ preventScroll: true }); return true;
@@ -408,7 +412,7 @@
   }
   function aboutHtml() {
     const r = st.flyId && rowOf(st.flyId); if (!r) return ""; const c = recipeOf(r);
-    return `<div class="wb-about"><div>${c ? recPhoto(c) : ""}<p><b>${E(r.f.name)}</b> · ${FB.DIFF[r.f.diff]}. ${E(r.f.tag)}</p>${factsHtml(r)}</div>${c ? recipeHtml(r) : ""}</div>`;
+    return `<div class="wb-about"><div>${c ? recPhoto(c) : ""}<p><b>${E(r.f.name)}</b> · ${ERA[r.f.era]} · ${FB.DIFF[r.f.diff]}. ${E(r.f.tag)}</p>${factsHtml(r)}</div>${c ? recipeHtml(r) : ""}</div>`;
   }
   const tabsOf = () => [["steps", T("Bindeanleitung", "Tying steps")]].concat(st.flyId && FLY(st.flyId) ? [["about", recipeOf(rowOf(st.flyId)) ? T("Muster und Rezept", "Pattern and recipe") : T("Über das Muster", "About the pattern")]] : [], [["shop", T("Einkaufsliste", "Shopping list")]]);
 

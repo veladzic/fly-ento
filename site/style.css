@@ -711,6 +711,8 @@ button.bcard{cursor:pointer}.bcard:hover{border-color:var(--water);box-shadow:va
 .bname{font-weight:700;font-size:15px}
 .bmeta{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .btag{display:inline-block;border-radius:999px;padding:2px 9px;font-size:12px;font-weight:700}
+.btag.era{background:none;color:var(--muted);box-shadow:inset 0 0 0 1px var(--line);font-weight:600}
+.bf-o:has(small){align-items:flex-start;padding-top:6px}.bf-o small{display:block;font-size:12px;line-height:1.35;color:var(--muted);margin:1px 0 6px}
 .bdiff{font-size:12.5px;color:var(--muted)}
 .bsub{font-size:13px;color:var(--soft);line-height:1.35}
 .bnew{align-items:flex-start;justify-content:center;border-style:dashed;min-height:150px}

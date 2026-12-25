@@ -8,7 +8,7 @@ p.COLORS.forEach(x => add(["COLORS", FB.COLORS.findIndex(y => y.id === x.id), "n
 for (const t in p.PARTS) add(["SLOT_DEFS", t, "n"], p.PARTS[t].de, p.PARTS[t].en);
 for (const t in p.MATS) p.MATS[t].forEach(m => add(["MATERIALS", t, FB.MATERIALS[t].findIndex(y => y.id === m.id), "n"], m.de, m.en));
 p.HOOKS.forEach(h => { add(["MATERIALS", "hook", FB.MATERIALS.hook.findIndex(y => y.id === h.id), "n"], h.de, h.en); add(["HOOKS", h.id, "use"], h.use.de, h.use.en); });
-CDC.concat(REDO, NEW).forEach(f => { const i = FB.FLIES.findIndex(y => y.id === f.id); if (i < 0) return; /* nicht mehr in der Liste */ add(["FLIES", i, "name"], f.name, f.nameEn); add(["FLIES", i, "tag"], f.tagline.de, f.tagline.en); f.steps.forEach((s, k) => add(["FLIES", i, "steps", k], s.de, s.en)); });
+CDC.filter(f => !REDO.some(r => r.id === f.id)).concat(REDO, NEW).forEach(f => { const i = FB.FLIES.findIndex(y => y.id === f.id); if (i < 0) return; /* nicht mehr in der Liste */ add(["FLIES", i, "name"], f.name, f.nameEn); add(["FLIES", i, "tag"], f.tagline.de, f.tagline.en); f.steps.forEach((s, k) => add(["FLIES", i, "steps", k], s.de, s.en)); });
 const MARK = "/* ---------- ab hier erzeugt von build/make_builder_en.js ---------- */", F = site("builder-data-en.js");
 const hand = fs.readFileSync(F, "utf8").split(MARK)[0].trimEnd(), own = new Set(l.map(x => JSON.stringify(x[0])));
 /* von Hand geführte Zeilen, die jetzt erzeugt werden, fallen weg */
