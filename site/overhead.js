@@ -99,7 +99,7 @@
   const table = (head, rows) => {
     const hd = head.map(([de, en]) => T(de, en));
     return `<div class="cal-wrap"><table class="cmp stack spy-tbl"><thead><tr>${hd.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${rows.map(r =>
-      `<tr>${r.map(([de, en], i) => `<td data-label="${esc(hd[i])}">${md(T(de, en ?? de))}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+      `<tr>${r.map(([de, en], i) => `<td data-label="${esc(hd[i])}"><span>${md(T(de, en ?? de))}</span></td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   };
 
   host.innerHTML = `<div class="spey cs-host">

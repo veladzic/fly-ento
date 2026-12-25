@@ -2,6 +2,9 @@
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+/* Vergleichstabelle: am Handy wird jede Zeile zur Karte, die erste Spalte ist die Überschrift, die Spaltennamen kommen aus data-label */
+const cmpRows = (cols, rows, cell = esc) => `<thead><tr>${cols.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td data-label="${esc(cols[i])}"><span>${cell(c)}</span></td>`).join("")}</tr>`).join("")}</tbody>`;
+const cmpTbl = (cols, rows, cell) => `<div class="cal-wrap"><table class="cmp stack">${cmpRows(cols, rows, cell)}</table></div>`;
 const photo = f => "fotos/" + f;
 const hookTxt = g => `#${g.hook[0]}–${g.hook[1]}` + (g.hookNote ? " " + g.hookNote : "");
 const BR = {water:T("Wasserinsekten", "Aquatic insects"), land:T("Landinsekten", "Terrestrial insects"), other:T("Weitere Beute", "Other prey")};
@@ -436,7 +439,7 @@ $("#homeMonth").textContent = MONTHS_LONG[NOW];
 $("#homeSearch").addEventListener("submit", e => { e.preventDefault(); const q = $("#homeQ").value; if (window.siteSearch) return siteSearch(q); showTab("tree"); $("#q").value = q; $("#q").dispatchEvent(new Event("input", {bubbles: true})); });
 
 /* ========== Organigramm ========== */
-const chev = '<svg class="chev" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1C2620" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
+const chev = '<svg class="chev" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
 const state = {filter: "all", month: "", only: false, q: ""};
 
 
@@ -623,7 +626,7 @@ const proj = (lon, lat) => {
 };
 const LABELS = {NA:[-102,47], MA:[-95,18], SA:[-60,-14], EU:[14,50], NAS:[84,59], ME:[30,26], AF:[22,-3], AS:[102,29], OC:[134,-25]};
 const ramp = v => { // 0..3 -> farbe
-  const st = [[0,[230,236,232]],[1,[141,185,196]],[2,[30,95,116]],[3,[11,53,68]]];
+  const st = document.documentElement.dataset.theme === "dark" ? [[0,[34,52,58]],[1,[47,100,118]],[2,[87,165,188]],[3,[185,234,246]]] : [[0,[230,236,232]],[1,[141,185,196]],[2,[30,95,116]],[3,[11,53,68]]];
   v = Math.max(0, Math.min(3, v));
   for (let i = 1; i < st.length; i++) if (v <= st[i][0]) {
     const [a, ca] = st[i-1], [b, cb] = st[i], t = (v - a) / (b - a);
@@ -688,6 +691,7 @@ function renderRegion() {
   <div class="pillrow">${top.map(([g, v]) => `<button type="button" class="pill l${v}" data-g="${g.id}" title="${esc(g.lat)}">${esc(g.de)}</button>`).join("") || "<span class='hint'>" + T("Keine Gruppen mit hoher Relevanz hinterlegt.", "No high-relevance groups recorded.") + "</span>"}</div>`;
 }
 $("#mapSel").addEventListener("change", renderMap);
+addEventListener("themechange", () => { if (mapBuilt) renderMap(); });
 $("#mapRanks").addEventListener("click", e => { const b = e.target.closest("[data-r]"); if (b) { mapRegion = b.dataset.r; renderMap(); } });
 $("#regionDetail").addEventListener("click", e => { const b = e.target.closest("[data-g]"); if (b) openGroup(b.dataset.g); });
 
@@ -718,23 +722,8 @@ sideMenu({search: $("#calQ"), groups: [[T("Halbkugel", "Hemisphere"), $("#calHem
 $("#cal").addEventListener("click", e => { const r = e.target.closest("tr[data-g]"); if (r) openGroup(r.dataset.g); });
 renderCal();
 
-/* ========== Lebenszyklen ========== */
+/* ========== Lebenszyklen: die Bühne baut wasser.js, hier steht die Vergleichstabelle ========== */
 (function life() {
-  const picks = ["mayfly", "caddis", "stone", "midge"];
-  const stageNote = {
-    mayfly: ["Nymphe", "Dun", "Spinner"], caddis: ["Larve", "Puppe", "Adult"], stone: ["Nymphe", "Adult"], midge: ["Larve", "Puppe", "Adult"]};
-  const imitate = {
-    mayfly: [T("Nymphe: Pheasant Tail, Hare’s Ear (dead drift)", "Nymph: Pheasant Tail, Hare’s Ear (dead drift)"), T("Emerger: Klinkhamer, CDC-Emerger (im Film)", "Emerger: Klinkhamer, CDC Emerger (in the film)"), "Dun: Parachute, Comparadun, Adams", "Spinner: CDC Spent Spinner, Rusty Spinner"],
-    caddis: [T("Larve: Peeping Caddis, Czech Nymph (am Grund)", "Larva: Peeping Caddis, Czech Nymph (on the bottom)"), T("Puppe: Sparkle Pupa, Soft Hackle (aufsteigend)", "Pupa: Sparkle Pupa, Soft Hackle (rising)"), T("Adult: Elk Hair Caddis, Goddard Caddis (skaten)", "Adult: Elk Hair Caddis, Goddard Caddis (skated)")],
-    stone: [T("Nymphe: Rubber Legs, Kaufmann’s Stone (tief)", "Nymph: Rubber Legs, Kaufmann’s Stone (deep)"), T("Adult: Stimulator, Golden Stone Adult (Ufer)", "Adult: Stimulator, Golden Stone Adult (near the bank)")],
-    midge: [T("Larve: Bloodworm, San Juan Worm (wird auch als Bloodworm gefischt)", "Larva: Bloodworm, San Juan Worm (also fished as a bloodworm)"), T("Puppe/Emerger: Zebra Midge, Shipman’s Buzzer", "Pupa/emerger: Zebra Midge, Shipman’s Buzzer"), "Adult: Griffith’s Gnat, Black Gnat"]};
-  const find = id => { let o; DATA.forEach(b => b.orders.forEach(x => { if (x.id === id) o = x; })); return [o, DATA.find(b => b.orders.includes(o))]; };
-  $("#lifeGrid").innerHTML = picks.map(id => {
-    const [o, b] = find(id);
-    return `<article class="life ${b.key}"><header><img src="${photo(o.photo)}" alt=""><div><h3>${esc(o.de)}</h3><span class="mono">${esc(o.en)} · ${esc(o.lat)}</span></div></header>
-    <div class="flow">${o.stages.map((s, i) => (i ? '<span class="arr" aria-hidden="true">→</span>' : "") + `<div class="st">${esc(s)}</div>`).join("")}</div>
-    <ul>${imitate[id].map(t => `<li>${esc(t)}</li>`).join("")}</ul><p>${esc(o.stageTip)}</p></article>`;
-  }).join("");
   const rows = [
     [T("Flügel in Ruhe", "Wings at rest"), T("aufrecht wie ein Segel", "upright like a sail"), T("dachförmig, behaart", "tent-shaped, hairy"), T("flach auf dem Rücken", "flat over the back"), T("nur 2 Flügel", "only 2 wings")],
     [T("Schwanzfäden", "Tails"), T("2–3, sehr lang", "2–3, very long"), T("keine", "none"), T("2, bei großen Arten lang, bei kleinen kurz", "2, long in large species, short in small ones"), T("keine", "none")],
@@ -743,7 +732,7 @@ renderCal();
     [T("Verwandlung", "Metamorphosis"), T("unvollständig + Dun-Stadium", "incomplete + dun stage"), T("vollständig mit Puppe", "complete with pupa"), T("unvollständig", "incomplete"), T("vollständig mit Puppe", "complete with pupa")],
     [T("Typische Hakengröße", "Typical hook size"), "#12–22", "#10–20", "#4–16", "#16–26"],
     [T("Wichtigstes Muster", "Key pattern"), "Pheasant Tail / Adams / BWO", "Elk Hair Caddis / Sparkle Pupa", "Stimulator / Rubber Legs", "Zebra Midge / Griffith’s Gnat"]];
-  $("#cmpTable").innerHTML = `<thead><tr><th></th><th>${T("Eintagsfliegen", "Mayflies")}</th><th>${T("Köcherfliegen", "Caddisflies")}</th><th>${T("Steinfliegen", "Stoneflies")}</th><th>${T("Zuckmücken", "Midges")}</th></tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody>`;
+  $("#cmpTable").innerHTML = cmpRows(["", T("Eintagsfliegen", "Mayflies"), T("Köcherfliegen", "Caddisflies"), T("Steinfliegen", "Stoneflies"), T("Zuckmücken", "Midges")], rows);
 })();
 
 /* ========== Bestimmung ========== */
@@ -762,31 +751,34 @@ larva: {
 }};
 const keyState = {mode: "adult", path: ["start"], labels: [], arts: []};
 const keyArt = id => typeof KEYART === "function" ? KEYART(id) : "";
+/* Foto zu jeder Antwort; die Zeichnung mit dem orangen Merkmal liegt klein darauf. Ohne passendes Foto (Kriebelmückenlarve) steht die Zeichnung allein */
+const KEYPIC = {two: "sub_chironomus-plumosus", may2: "sub_cloeon-dipterum", four: "ins_dragonfly", beetle: "ins_melolontha", ant: "ins_camponotus", midge: "ins_chironomidae", crane: "sub_tipula-paludosa", bibio: "ins_bibio", blackfly: "ins_simuliidae", hover: "sub_syrphus-ribesii", mayfly: "sub_ephemera-vulgata", caddis: "sub_phryganea-grandis", stone: "ins_taeniopterygidae", dragon: "ins_odonata", moth: "sub_noctuidae", wasp: "ins_vespula", leafhop: "sub_cicadella-viridis", grass: "ins_grasshopper", maynymph: "sub_g-siphlonurus-armatus", stonenymph: "sub_perla-bipunctata-grandis", caddislarva: "ins_glossosoma", midgelarva: "ins_bloodworm", odolarva: "sub_g-pyrrhosoma-nymphula", gammarus: "ins_gammarus", asellus: "ins_asellus", bug: "sub_notonecta-glauca"};
+const keyPic = k => KEYPIC[k] ? `<span class="kp"><img src="${photo(KEYPIC[k] + ".jpg")}" alt="" loading="lazy"><i>${keyArt(k)}</i></span>` : `<span class="kp art">${keyArt(k)}</span>`;
 function findOrder(id) { let o; DATA.forEach(b => b.orders.forEach(x => { if (x.id === id) o = x; })); return o; }
 function renderKey() {
   const last = keyState.path[keyState.path.length - 1];
   if (last.startsWith("R:")) return renderResult(last);
   const node = NODES[keyState.mode][last];
-  const crumbs = keyState.labels.map(p => `<span>${esc(p)}</span>`).join("");
-  $("#keyBox").innerHTML = `<div class="stepn mono">${T("Schritt", "Step")} ${keyState.labels.length + 1}</div>${crumbs ? `<div class="crumbs">${crumbs}</div>` : ""}<h3>${esc(node.q)}</h3><p class="q-sub">${esc(node.sub || "")}</p>
-  ${keyState.labels.length ? "" : `<p class="key-hint"><span aria-hidden="true">●</span> ${T("Orange zeigt das Merkmal, auf das du achten musst.", "Orange marks the feature to look for.")}</p>`}
-  <div class="opts">${node.opts.map((o, i) => `<button class="opt" data-i="${i}">${o[3] ? `<span class="opt-art">${keyArt(o[3])}</span>` : ""}<b>${esc(o[0])}</b><span>${esc(o[1])}</span></button>`).join("")}</div>
-  ${keyState.path.length > 1 ? `<div class="keybtns"><button class="btn" id="keyBack">${T("← Zurück", "← Back")}</button><button class="btn" id="keyReset">${T("Neu starten", "Start over")}</button></div>` : ""}`;
+  $("#keyBox").innerHTML = `${keyCrumbs()}<h3>${esc(node.q)}</h3><p class="q-sub">${node.sub ? esc(node.sub) + " " : ""}${keyState.labels.length ? "" : `<span class="key-hint"><span aria-hidden="true">●</span> ${T("Orange zeigt das Merkmal, auf das du achten musst.", "Orange marks the feature to look for.")}</span>`}</p>
+  <div class="opts">${node.opts.map((o, i) => `<button type="button" class="opt" data-i="${i}">${keyPic(o[3])}<b>${esc(o[0])}</b><span>${esc(o[1])}</span></button>`).join("")}</div>`;
 }
+/* Weg bisher: jede Antwort antippen, um zu dieser Frage zurückzugehen */
+const keyCrumbs = () => keyState.labels.length ? `<nav class="crumbs" aria-label="${T("Deine Antworten", "Your answers")}"><button type="button" data-cr="0">${T("Neu starten", "Start over")}</button>${keyState.labels.map((p, i) => `<button type="button" class="cr" data-cr="${i}" title="${T("Antwort ändern", "Change answer")}">${esc(p)}<span aria-hidden="true">✕</span></button>`).join("")}</nav>` : "";
 function renderResult(code) {
-  const [, oid, gid] = code.split(":");
-  const o = findOrder(oid), gs = gid ? [ALL.find(g => g.id === gid)] : o.groups.slice(0, 4);
-  const art = keyArt(keyState.arts[keyState.arts.length - 1]);
-  $("#keyBox").innerHTML = `${art ? `<div class="res-art">${art}</div>` : ""}<h3>${T("Ergebnis", "Result")}: ${esc(o.de)}${gid ? " – " + esc(gs[0].de) : ""}</h3><p class="q-sub">${esc(o.en)} · ${esc(o.lat)}</p>
-  <div class="res"><div class="res-card"><img src="${photo(o.photo)}" alt="${esc(o.de)}"><div><h4>${esc(o.de)}</h4><p>${esc(o.blurb)}</p><p><b>${T("Erkennung:", "Identification:")}</b> ${o.id_features.map(esc).join(" · ")}</p></div></div>
-  ${gs.map(g => `<div class="res-card"><img src="${photo(g.img)}" alt="${esc(g.de)}"><div><h4>${esc(g.de)} <span class="mono" style="font-size:12px;color:var(--muted)">${esc(g.lat)}</span></h4><p>${T("Haken", "Hook")} ${esc(hookTxt(g))} · ${T("Muster", "Patterns")}: ${g.flies.map(esc).join(", ")}</p><button class="btn" data-open="${g.id}">Details</button></div></div>`).join("")}</div>
-  <div class="keybtns"><button class="btn" id="keyBack">${T("← Zurück", "← Back")}</button><button class="btn" id="keyReset">${T("Neu starten", "Start over")}</button></div>`;
+  const [, oid, gid] = code.split(":"), o = findOrder(oid), g0 = gid && ALL.find(g => g.id === gid), gs = g0 ? [g0] : o.groups, a = keyState.arts[keyState.arts.length - 1], G = g0 || o;
+  const pic = KEYPIC[a] && !g0 ? KEYPIC[a] + ".jpg" : g0 ? g0.img : o.photo, seen = new Set(), fl = window.fliesFor ? gs.flatMap(g => fliesFor(g)).filter(f => !seen.has(f.id) && seen.add(f.id)).slice(0, 6) : [];
+  $("#keyBox").innerHTML = `${keyCrumbs()}<div class="kr"><div class="kr-p"><img src="${photo(pic)}" alt="${esc(G.de)}"><i>${keyArt(a)}</i></div>
+  <div class="kr-t"><span class="stepn">${T("Ergebnis", "Result")}</span><h3>${esc(g0 ? g0.de : o.de)}</h3><p class="q-sub">${EN ? "" : esc(G.en) + " · "}<i>${esc(G.lat)}</i></p><p>${esc(g0 ? g0.info : o.blurb)}</p>
+  ${g0 ? "" : `<ul class="lc-l">${o.id_features.map(x => `<li>${esc(x)}</li>`).join("")}</ul>`}${g0 ? `<div class="nb-act"><button type="button" class="btn pri" data-open="${g0.id}">${T("Insekt ansehen", "View the insect")}</button></div>` : ""}</div></div>
+  ${fl.length ? `<h4 class="kr-h">${T("Passende Fliegen", "Matching flies")}</h4><div class="fb">${fl.map(f => flyBtn(f.id)).join("")}</div>` : ""}
+  ${g0 ? "" : `<h4 class="kr-h">${T("Welche Gruppe genau?", "Which group exactly?")}</h4><div class="lc-i">${gs.map(g => `<button type="button" data-open="${g.id}"><img src="${photo(g.img)}" alt="" loading="lazy"><span>${esc(g.de)}</span></button>`).join("")}</div>`}`;
 }
+/* Kleines Fliegenbild mit Name, öffnet das Binderezept (Bild und Rezept kommen aus dem Baukasten) */
+const flyBtn = id => { const f = typeof FB !== "undefined" && FB.FLIES.find(x => x.id === id); return f && window.flySrc ? `<button type="button" class="fb-c" data-sheet="${id}"><img src="${flySrc(id + "_s.webp")}" alt="" loading="lazy" width="448" height="240"><span>${esc(f.name)}</span></button>` : ""; };
 $("#keyBox").addEventListener("click", e => {
   const op = e.target.closest(".opt");
-  if (op) { const node = NODES[keyState.mode][keyState.path[keyState.path.length - 1]]; const t = node.opts[+op.dataset.i]; keyState.path.push(t[2]); keyState.labels.push(t[0]); keyState.arts.push(t[3]); renderKey(); return; }
-  if (e.target.id === "keyBack") { keyState.path.pop(); keyState.labels.pop(); keyState.arts.pop(); renderKey(); return; }
-  if (e.target.id === "keyReset") { keyState.path = ["start"]; keyState.labels = []; keyState.arts = []; renderKey(); return; }
+  if (op) { const node = NODES[keyState.mode][keyState.path[keyState.path.length - 1]]; const t = node.opts[+op.dataset.i]; keyState.path.push(t[2]); keyState.labels.push(t[0]); keyState.arts.push(t[3]); renderKey(); $("#keyMode").scrollIntoView({block: "start"}); return; }
+  const c = e.target.closest("[data-cr]"); if (c) { const n = +c.dataset.cr; keyState.path.length = n + 1; keyState.labels.length = keyState.arts.length = n; renderKey(); return; }
   const d = e.target.closest("[data-open]"); if (d) openGroup(d.dataset.open);
 });
 $("#keyMode").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; keyState.mode = b.dataset.m; keyState.path = ["start"]; keyState.labels = []; keyState.arts = []; $$("#keyMode button").forEach(x => x.classList.toggle("on", x === b)); renderKey(); });

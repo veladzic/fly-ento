@@ -73,6 +73,52 @@
   ];
   const ico = c => { const x = CATS.find(k => k[0] === c); return `<svg class="gr-ico" viewBox="0 0 24 24" aria-hidden="true">${x[2]}</svg>`; };
 
+  /* ---------- Zeichnung je Teil (48 × 48): Klasse a = Fläche, b = Akzent, ohne = Linie ---------- */
+  const PIX = {
+    waders: '<path class="a" d="M15 9h18l1 12 3 21h-9l-4-17-4 17h-9l3-21z"/><path d="M15 9h18l1 12 3 21h-9l-4-17-4 17h-9l3-21zM18 9l2-5M30 9l-2-5M14 20h20"/><path class="b" d="M14 18.500h20v3H14z"/>',
+    boots: '<path class="a" d="M14 8h13v17l11 5c3 1.500 3 4 3 7H14z"/><path d="M14 8h13v17l11 5c3 1.500 3 4 3 7H14zM27 13h-5M27 18h-5M27 23h-5"/><path class="b" d="M13 37h28v4H13z"/>',
+    belt: '<path class="a" d="M4 19h40v10H4z"/><path d="M4 19h40v10H4z"/><path class="b" d="M17 16h14v16H17z"/><path d="M17 16h14v16H17zM24 20v8M36 22v4M40 22v4"/>',
+    staff: '<path d="M31 5L15 43M11 45h8"/><path class="a" d="M29 3h7l-3 10h-6z"/><path d="M29 3h7l-3 10h-6z"/><path class="b" d="M33 13c6 1 5 7 0 7 4 0 4 0 0-7z"/><path d="M31 9c10 2 10 13 1 13M5 41c3-2 5-2 8 0M24 41c3-2 6-2 9 0s6 2 9 0"/>',
+    jacket: '<path class="a" d="M17 7h14l10 7-3 18-5-1v7H15v-7l-5 1-3-18z"/><path d="M17 7h14l10 7-3 18-5-1v7H15v-7l-5 1-3-18zM24 12v26M17 7c1 7 13 7 14 0M15 18v13M33 18v13"/><path class="b" d="M18 26h4v6h-4zM26 26h4v6h-4z"/>',
+    layers: '<path class="a" d="M5 32l19-8 19 8-19 8z"/><path d="M5 32l19-8 19 8-19 8zM5 24l19-8 19 8-19 8z"/><path class="b" d="M5 16l19-8 19 8-19 8z"/><path d="M5 16l19-8 19 8-19 8z"/>',
+    hat: '<path class="a" d="M14 28c0-12 3-16 10-16s10 4 10 16z"/><path d="M14 28c0-12 3-16 10-16s10 4 10 16"/><path class="b" d="M14 24h20v5H14z"/><path d="M4 30c4 6 36 6 40 0-3-2-6-2-10-2H14c-4 0-7 0-10 2z"/>',
+    gloves: '<path class="a" d="M14 43V26L9 20c-2-3 2-5 4-3l3 3V9c0-3 4-3 4 0V7c0-3 5-3 5 0v2c0-3 5-3 5 0v3c0-3 4-3 4 0v31z"/><path d="M14 43V26L9 20c-2-3 2-5 4-3l3 3V9c0-3 4-3 4 0v9M20 9V7c0-3 5-3 5 0v11M25 9c0-3 5-3 5 0v9M30 12c0-3 4-3 4 0v31H14"/><path class="b" d="M14 36h20v4H14z"/>',
+    sun: '<circle class="b" cx="24" cy="24" r="9"/><circle cx="24" cy="24" r="9"/><path d="M24 4v6M24 38v6M4 24h6M38 24h6M10 10l4 4M34 34l4 4M38 10l-4 4M14 34l-4 4"/>',
+    glasses: '<path class="a" d="M4 20h17l-2 10c-1 4-11 4-13 0zM27 20h17l-2 10c-1 4-11 4-13 0z"/><path d="M4 20h17l-2 10c-1 4-11 4-13 0zM27 20h17l-2 10c-1 4-11 4-13 0zM21 21c2-2 4-2 6 0M4 20l3-7M44 20l-3-7"/><path class="b" d="M9 23l5-1-3 7zM32 23l5-1-3 7z"/>',
+    pack: '<path class="a" d="M12 14h24l3 6v18c0 3-1 4-4 4H13c-3 0-4-1-4-4V20z"/><path d="M12 14h24l3 6v18c0 3-1 4-4 4H13c-3 0-4-1-4-4V20zM17 14c0-12 14-12 14 0M9 22h30"/><path class="b" d="M16 28h16v9H16z"/><path d="M16 28h16v9H16z"/>',
+    nippers: '<path class="a" d="M16 6h16l-2 14 4 20c0 3-20 3-20 0l4-20z"/><path d="M16 6h16l-2 14 4 20c0 3-20 3-20 0l4-20zM18 20h12M24 6v14"/><circle class="b" cx="24" cy="33" r="4"/><circle cx="24" cy="33" r="4"/>',
+    forceps: '<path d="M27 5L16 34M21 5l11 29"/><circle class="a" cx="13" cy="38" r="5"/><circle class="a" cx="35" cy="38" r="5"/><circle cx="13" cy="38" r="5"/><circle cx="35" cy="38" r="5"/><circle class="b" cx="24" cy="13" r="2.500"/><path d="M18 30l6-1M30 30l-6-1"/>',
+    net: '<path class="a" d="M24 4c12 0 15 9 13 17-1 6-8 10-13 10s-12-4-13-10C9 13 12 4 24 4z"/><path d="M24 4c12 0 15 9 13 17-1 6-8 10-13 10s-12-4-13-10C9 13 12 4 24 4zM14 8l18 20M34 8L16 28M24 4v27M11 17h26"/><path class="b" d="M22 31h4v13h-4z"/><path d="M22 31h4v13h-4z"/>',
+    flybox: '<path class="a" d="M6 22h36v18c0 1-1 2-2 2H8c-1 0-2-1-2-2z"/><path d="M6 22h36v18c0 1-1 2-2 2H8c-1 0-2-1-2-2zM6 22L10 8h28l4 14M12 30h24M12 36h24"/><path class="b" d="M14 26h4v3h-4zM22 26h4v3h-4zM30 26h4v3h-4zM18 32h4v3h-4zM26 32h4v3h-4z"/>',
+    thermo: '<path class="a" d="M19 9c0-7 10-7 10 0v19c8 5 4 16-5 16s-13-11-5-16z"/><path d="M19 9c0-7 10-7 10 0v19c8 5 4 16-5 16s-13-11-5-16zM33 10h5M33 16h3M33 22h5"/><path class="b" d="M22 18h4v13c4 2 3 9-2 9s-6-7-2-9z"/>',
+    linefloat: '<path class="a" d="M3 26c5-3 9-3 14 0s9 3 14 0 9-3 14 0v17H3z"/><path d="M3 26c5-3 9-3 14 0s9 3 14 0 9-3 14 0"/><path class="l" d="M4 20c14-4 24 2 40-2"/>',
+    lineinter: '<path class="a" d="M3 14c5-3 9-3 14 0s9 3 14 0 9-3 14 0v29H3z"/><path d="M3 14c5-3 9-3 14 0s9 3 14 0 9-3 14 0"/><path class="l" d="M4 21c14-1 26 3 40 3"/>',
+    linetip: '<path class="a" d="M3 14c5-3 9-3 14 0s9 3 14 0 9-3 14 0v29H3z"/><path d="M3 14c5-3 9-3 14 0s9 3 14 0 9-3 14 0M4 8h20"/><path class="l" d="M24 8c8 0 10 24 20 29"/>',
+    linesink: '<path class="a" d="M3 14c5-3 9-3 14 0s9 3 14 0 9-3 14 0v29H3z"/><path d="M3 14c5-3 9-3 14 0s9 3 14 0 9-3 14 0"/><path class="l" d="M4 7c10 2 14 32 40 32"/>',
+    leader: '<path class="a" d="M4 20l40 3.500L4 28z"/><path d="M4 20l40 3.500L4 28z"/><path class="b" d="M4 20h8v8H4z"/><path d="M12 20.700v6.600"/>',
+    tippet: '<circle class="a" cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="18"/><circle cx="24" cy="24" r="12"/><circle class="b" cx="24" cy="24" r="5"/><circle cx="24" cy="24" r="5"/><path d="M36 37c4 3 7 3 9 0"/>',
+    rings: '<circle class="b" cx="24" cy="24" r="8"/><circle class="h" cx="24" cy="24" r="4"/><circle cx="24" cy="24" r="8"/><circle cx="24" cy="24" r="4"/><path d="M2 22c6-2 10-2 15 1M46 26c-6 2-10 2-15-1"/>',
+    euroleader: '<path d="M4 10c14 0 20 6 24 14s8 14 16 16"/><path class="l" d="M22 16c4 3 6 6 8 11"/><circle class="b" cx="44" cy="40" r="3"/><path d="M4 10h6"/>',
+    sighter: '<path d="M3 10l12 8M33 32l12 8"/><path class="l" d="M15 18l6 5"/><path class="l2" d="M21 23l6 5"/><path class="l" d="M27 28l6 4"/>',
+    euroline: '<path class="l" d="M4 16c10 0 10 16 20 16s10-16 20-16"/><path d="M4 38h40M4 35v6M44 35v6"/>',
+    poly: '<path class="a" d="M4 14l30 12-3 5L4 20z"/><path d="M4 14l30 12-3 5L4 20z"/><path class="l" d="M32 28c6 3 9 8 12 13"/>',
+    skagit: '<path class="a" d="M4 24c8-9 14-10 22-9 6 1 9 4 10 9-1 5-4 8-10 9-8 1-14 0-22-9z"/><path d="M4 24c8-9 14-10 22-9 6 1 9 4 10 9-1 5-4 8-10 9-8 1-14 0-22-9z"/><path class="b" d="M36 21h8v6h-8z"/>',
+    scandi: '<path class="a" d="M3 24c4-6 8-7 13-6l29 6-29 6c-5 1-9 0-13-6z"/><path d="M3 24c4-6 8-7 13-6l29 6-29 6c-5 1-9 0-13-6z"/>',
+    tips: '<path d="M5 12h12M5 24h12M5 36h12"/><path class="l" d="M17 12c12 0 18 1 26 3"/><path class="l" d="M17 24c12 0 18 4 26 7"/><path class="l" d="M17 36c8 0 10 3 14 8"/>',
+    running: '<path class="a" d="M4 28c4-6 14-6 18 0-4 6-14 6-18 0z"/><path d="M4 28c4-6 14-6 18 0-4 6-14 6-18 0z"/><path class="l" d="M22 28c6 0 4-14 11-14s3 16 11 14"/>',
+    linecare: '<path class="a" d="M16 18h16l4 6v16c0 2-1 3-3 3H15c-2 0-3-1-3-3V24z"/><path d="M16 18h16l4 6v16c0 2-1 3-3 3H15c-2 0-3-1-3-3V24zM19 18v-7h10v7M12 28h24"/><path class="b" d="M20 5h8v6h-8z"/><path d="M20 5h8v6h-8zM18 35c4-3 8 3 12 0"/>',
+    floatant: '<path class="a" d="M15 16h18v24c0 2-1 3-3 3H18c-2 0-3-1-3-3z"/><path d="M15 16h18v24c0 2-1 3-3 3H18c-2 0-3-1-3-3zM20 16l2-7h4l2 7"/><path class="b" d="M24 22c4 5 6 7 6 10a6 6 0 0 1-12 0c0-3 2-5 6-10z"/>',
+    sinkant: '<path class="a" d="M6 22c0-8 36-8 36 0v12c0 8-36 8-36 0z"/><path d="M6 22c0-8 36-8 36 0v12c0 8-36 8-36 0zM6 22c0 8 36 8 36 0"/><path class="b" d="M12 21.500c4-3 20-3 24 0-4 3-20 3-24 0z"/><path d="M24 4v9M20 10l4 4 4-4"/>',
+    shot: '<path d="M4 8c12 6 28 22 40 32"/><circle class="a" cx="18" cy="17" r="6"/><circle cx="18" cy="17" r="6"/><circle class="b" cx="32" cy="29.500" r="5"/><circle cx="32" cy="29.500" r="5"/><path d="M13.500 14l9 7M28.500 26.500l7 6"/>',
+    indicator: '<path d="M24 3v6M24 33v12M3 25h8M37 25h8"/><circle class="a" cx="24" cy="21" r="12"/><path class="b" d="M12 21a12 12 0 0 1 24 0z"/><circle cx="24" cy="21" r="12"/><path d="M12 21h24"/>',
+    whistle: '<path class="a" d="M18 16h26v8H31c0 9-6 14-13 14S6 33 6 27s5-11 12-11z"/><path d="M18 16h26v8H31c0 9-6 14-13 14S6 33 6 27s5-11 12-11zM24 6v4M32 7l-2 4M16 7l2 4"/><circle class="b" cx="18" cy="27" r="4"/><circle cx="18" cy="27" r="4"/>',
+    pfd: '<path class="b" d="M14 6h6c0 8 8 8 8 0h6l4 14v20c0 1-1 2-2 2H12c-1 0-2-1-2-2V20z"/><path d="M14 6h6c0 8 8 8 8 0h6l4 14v20c0 1-1 2-2 2H12c-1 0-2-1-2-2V20zM24 12v30M10 24h28M10 33h28"/>',
+    firstaid: '<path class="a" d="M6 15h36v24c0 2-1 3-3 3H9c-2 0-3-1-3-3z"/><path d="M6 15h36v24c0 2-1 3-3 3H9c-2 0-3-1-3-3zM17 15V8h14v7"/><path class="b" d="M21 21h6v5h5v6h-5v5h-6v-5h-5v-6h5z"/>',
+    repellent: '<path class="a" d="M12 20h14v22H12z"/><path d="M12 20h14v22H12zM15 20v-6h8v6M23 15h3"/><path class="b" d="M12 27h14v8H12z"/><path d="M31 12l3 1M31 17h4M31 22l3-1M39 9l3 1M39 15h4M39 21l3 1"/>',
+    licence: '<path class="a" d="M5 10h38v28H5z"/><path d="M5 10h38v28H5zM26 18h12M26 24h12M26 30h8"/><path class="b" d="M10 24c4-6 9-5 12 0-3 5-8 6-12 0z"/><path d="M10 24c4-6 9-5 12 0-3 5-8 6-12 0zM10 24l-2-3v6z"/>'
+  };
+  const pix = k => `<svg class="gp" viewBox="0 0 48 48" aria-hidden="true">${PIX[k] || ""}</svg>`;
+
   /* ---------- Teile: Name, Bereich, Tipps mit Quellen, Foto (Fulling Mill, mit Genehmigung) ---------- */
   const I = {
     waders: {c: "wade", n: ["Wathose", "Waders"], f: [
@@ -244,7 +290,7 @@
   const links = (list, skip) => { const l = (list || []).filter(x => x !== skip); return l.length ? `<p class="pillrow gr-links">${l.map(to => xref(to, GOLAB[to] ? L(GOLAB[to]) : "")).join("")}</p>` : ""; };
   const used = k => TECH.filter(t => t.it.some(x => x[0] === k)).map(t => L(t.n));
   const row = ([k, e, de, en]) => { const it = I[k];
-    return `<li class="gr-row"><button type="button" class="gr-item" data-item="${k}">${ico(it.c)}<span><b>${h(L(it.n))}</b><span>${h(T(de, en))}</span></span><span class="gr-more" aria-hidden="true">›</span></button></li>`; };
+    return `<li class="gr-row"><button type="button" class="gr-item" data-item="${k}" aria-expanded="false">${pix(k)}<span><b>${h(L(it.n))}</b><span>${h(T(de, en))}</span></span><span class="gr-more" aria-hidden="true">›</span></button></li>`; };
   const listBlock = (title, arr, cls) => arr.length ? `<div class="gr-block ${cls}"><h4>${h(title)}</h4><ul class="gr-list">${arr.map(row).join("")}</ul></div>` : "";
   let cur = "dry", wade = true;
   function drawPick() {
@@ -261,11 +307,17 @@
       ${srcs(keys)}`;
     host.querySelectorAll(".gr-tech button").forEach(b => { b.setAttribute("aria-pressed", b.dataset.t === cur); b.classList.toggle("on", b.dataset.t === cur); });
   }
-  const card = k => { const it = I[k], u = used(k), ks = []; it.f.forEach(x => ks.push(...x[2]));
-    return `<details class="gl gr-card" id="gr-${k}"><summary>${ico(it.c)}<span class="gr-st">${h(L(it.n))}</span></summary>
-      <div class="gr-body">${it.f.map(x => `<p>${h(T(x[0], x[1]))}</p>`).join("")}${pic(it.pic)}
-      ${u.length ? `<p class="gr-use"><b>${h(T("Gebraucht bei:", "Used for:"))}</b> ${u.map(n => `<span class="chip">${h(n)}</span>`).join(" ")}</p>` : ""}
-      ${links(it.go)}${srcs(ks)}</div></details>`; };
+  /* Tipps zu einem Teil: klappen unter der Zeile oder Kachel auf */
+  const info = k => { const it = I[k], u = used(k);
+    return `<div class="gr-info${it.pic ? " p" : ""}">${it.pic ? pic(it.pic) : ""}<div class="gr-body"><h4>${h(L(it.n))}</h4>${it.f.map(x => `<p>${h(T(x[0], x[1]))}</p>`).join("")}
+      ${u.length ? `<p class="gr-use"><b>${h(T("Gebraucht bei:", "Used for:"))}</b> ${u.map(n => `<span class="chip">${h(n)}</span>`).join(" ")}</p>` : ""}${links(it.go)}</div></div>`; };
+  const inCat = c => Object.keys(I).filter(k => I[k].c === c);
+  let cat = "wade", open = "";
+  function drawCat(focus) {
+    $("#grCats").innerHTML = CATS.map(([c, n]) => `<button type="button" data-cat="${c}" aria-pressed="${c === cat}">${ico(c)}<b>${h(L(n))}</b><small>${inCat(c).length} ${h(inCat(c).length === 1 ? T("Teil", "item") : T("Teile", "items"))}</small></button>`).join("");
+    $("#grTiles").innerHTML = inCat(cat).map(k => `<button type="button" class="gr-t" data-tile="${k}" aria-expanded="${k === open}">${pix(k)}<b>${h(L(I[k].n)).replace(/(Wasser|Arterien|Schwimm)(?=thermo|klemme|schnur|mittel|weste)/, "$1&shy;")}</b></button>${k === open ? info(k) : ""}`).join("");
+    if (focus) { const b = host.querySelector(focus); if (b) b.focus({preventScroll: true}); }
+  }
   const REG = [
     ["**Filzsohlen** sind verboten zum Beispiel in Neuseeland (seit 2008), im Yellowstone-Nationalpark, in Alaskas Süßwasser (seit 2012) und an manchen Gewässern in Missouri. Vermont hat sein Verbot 2016 wieder aufgehoben. Regeln ändern sich, vor Ort nachsehen.",
      "**Felt soles** are banned for example in New Zealand (since 2008), in Yellowstone National Park, in Alaska's fresh water (since 2012) and on some waters in Missouri. Vermont repealed its ban in 2016. Rules change, so check locally.", ["S43", "S44", "S42", "S39", "S40", "S41"]],
@@ -283,26 +335,31 @@
     ["**Glasfarben** sind Richtwerte, keine festen Regeln.", "**Lens colours** are a guide, not fixed rules.", ["S28"]]
   ];
   const mdb = s => h(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
-  host.innerHTML = `<div class="page-head"><h2>${h(T("Ausrüstung", "Gear"))}</h2><p>${h(T("Technik wählen und sehen, was du dafür brauchst und warum. Darunter alle Teile mit Tipps.", "Pick a technique and see what you need for it and why. Below are all the items with tips."))}</p></div>
+  host.innerHTML = `<div class="page-head"><h2>${h(T("Ausrüstung", "Gear"))}</h2><p>${h(T("Technik wählen und sehen, was du dafür brauchst und warum. Teile antippen zeigt Tipps dazu.", "Pick a technique and see what you need for it and why. Tap an item for tips."))}</p></div>
     <h3 class="sub" id="grPickH">${h(T("Was brauche ich für …", "What do I need for …"))}</h3>
     <div class="gr-tech" role="group" aria-label="${h(T("Technik", "Technique"))}">${TECH.map(t => `<button type="button" class="chip-btn" data-t="${t.id}" aria-pressed="false">${h(L(t.n))}</button>`).join("")}</div>
     <div id="grOut" class="gr-out" aria-live="polite"></div>
-    <h3 class="sub">${h(T("Alle Teile", "All items"))}</h3>
-    ${CATS.map(([c, n]) => { const ks = Object.keys(I).filter(k => I[k].c === c); return `<h4 class="gr-cat" id="grc-${c}">${ico(c)}${h(L(n))}</h4><div class="glossary gr-grid">${ks.map(card).join("")}</div>`; }).join("")}
+    <h3 class="sub" id="grAll">${h(T("Alle Teile", "All items"))}</h3>
+    <div class="gr-cats" id="grCats" role="group" aria-label="${h(T("Bereich", "Area"))}"></div>
+    <div class="gr-tiles" id="grTiles"></div>
     <h3 class="sub">${h(T("Regeln je nach Land", "Rules by country"))}</h3>
     <ul class="gr-notes">${REG.map(x => `<li>${mdb(T(x[0], x[1]))}</li>`).join("")}</ul>${srcs(REG.flatMap(x => x[2]))}
     <details class="gr-dis"><summary>${h(T("Wo die Quellen uneins sind", "Where sources disagree"))}</summary><ul class="gr-notes">${DIS.map(x => `<li>${mdb(T(x[0], x[1]))}</li>`).join("")}</ul>${srcs(DIS.flatMap(x => x[2]))}</details>`;
   host.addEventListener("click", e => {
     const t = e.target.closest(".gr-tech button"); if (t) { cur = t.dataset.t; drawPick(); return; }
-    const it = e.target.closest(".gr-item"); if (it) { const d = $("#gr-" + it.dataset.item); if (d) { d.open = true; const y = d.getBoundingClientRect().top + scrollY - (typeof navBottom === "function" ? navBottom() + 60 : 120); window.scrollTo({top: y}); } }
+    const it = e.target.closest(".gr-item");
+    if (it) { const li = it.parentNode, was = li.querySelector(".gr-info"); host.querySelectorAll(".gr-out .gr-info").forEach(n => { n.previousElementSibling.setAttribute("aria-expanded", "false"); n.remove(); });
+      if (!was) { it.setAttribute("aria-expanded", "true"); li.insertAdjacentHTML("beforeend", info(it.dataset.item)); } return; }
+    const ct = e.target.closest("[data-cat]"); if (ct) { cat = ct.dataset.cat; open = ""; drawCat(`[data-cat="${cat}"]`); return; }
+    const ti = e.target.closest("[data-tile]"); if (ti) { open = open === ti.dataset.tile ? "" : ti.dataset.tile; drawCat(`[data-tile="${ti.dataset.tile}"]`); }
   });
   host.addEventListener("change", e => { if (e.target.id === "grWade") { wade = e.target.checked; drawPick(); host.querySelector(".gr-base").open = true; } });
-  drawPick();
+  drawPick(); drawCat();
   dropList(host.querySelector(".gr-tech"), T("Technik", "Technique"));
   /* Von anderen Seiten: Ausrüstung mit gewählter Technik zeigen */
   window.gearPick = id => { if (!TECH.some(t => t.id === id)) return; cur = id; drawPick();
     const go = () => { const y = $("#grPickH").getBoundingClientRect().top - (typeof navBottom === "function" ? navBottom() : 0) - 70; if (Math.abs(y) > 3) scrollTo(0, scrollY + y); };
     go(); setTimeout(go, 250); setTimeout(go, 700); };
   if (typeof pageMenu === "function") pageMenu(host, () => [{t: T("Was brauche ich für …", "What do I need for …"), el: $("#grPickH"), sub: TECH.map(t => ({t: L(t.n), el: $("#grPickH"), go: () => { cur = t.id; drawPick(); }}))},
-    {t: T("Alle Teile", "All items"), el: $("#grc-wade"), sub: CATS.map(([c, n]) => ({t: L(n), el: $("#grc-" + c)}))}].concat(headsOf(host).filter(x => !/Was brauche|What do I|Alle Teile|All items/.test(x.t))));
+    {t: T("Alle Teile", "All items"), el: $("#grAll"), sub: CATS.map(([c, n]) => ({t: L(n), el: $("#grAll"), go: () => { cat = c; open = ""; drawCat(); }}))}].concat(headsOf(host).filter(x => !/Was brauche|What do I|Alle Teile|All items/.test(x.t))));
 })();

@@ -363,7 +363,7 @@ const PREY = [
   window.atlasText = p => rowText(p);
 
   /* ---------- Probe & Wasserqualität ---------- */
-  const tb = (cols, rows) => `<div class="cal-wrap"><table class="cmp"><thead><tr>${cols.map(c => `<th>${E(c)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${E(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  const tb = cmpTbl;
   $("#tab-probe").innerHTML = `<div class="page-head"><h2>${T("Probe &amp; Wasserqualität", "Sampling &amp; water quality")}</h2><p>${T("Mit einem Netz in wenigen Minuten sehen, was im Wasser lebt, und daraus Fliege und Gewässerzustand ableiten.", "Use a net to see in a few minutes what lives in the water, and work out the fly and the condition of the stream from it.")}</p></div>
     <h3 class="sub">${T("Kick-Sampling in 6 Schritten", "Kick sampling in 6 steps")}</h3>
     <ol class="steps">${KICK_STEPS.map(s => `<li>${E(s)}</li>`).join("")}</ol>
@@ -379,28 +379,12 @@ const PREY = [
     ${tb([T("Güteklasse", "Quality class"), T("Zustand", "Condition"), T("Saprobienindex", "Saprobic index"), T("Beispiele", "Examples")], SAPRO)}
     <p class="hint">${T("Angaben nach dem Hessen-Verfahren (HLNUG). Die Grenzen sind gewässertypspezifisch und gelten nicht in allen Ländern gleich.", "Values follow the Hessen method (HLNUG). The limits are specific to each water type and are not the same in all countries.")}</p>`;
 
-  /* ---------- Beute ---------- */
-  let pk = "bachforelle";
+  /* ---------- Beute: die Seite selbst baut wasser.js ---------- */
   /* Nachweise im Quellen-Verzeichnis (Ressourcen): je Fisch die Grundlage, dazu die verlinkten Arbeiten */
   addSrc("prey", PREY.map(x => [E(x.t) + ": " + E(x.src).replace(/^(Quellen?|Sources?):\s*/, "")]).concat([
     [T("Nature Scientific Reports: Äschenernährung", "Nature Scientific Reports: grayling diet"), "https://www.nature.com/articles/s41598-019-55000-5"],
     [T("FishBase: Barbe", "FishBase: barbel"), "https://fishbase.se/summary/4472"],
     [T("Wikipedia: Döbel", "Wikipedia: chub"), "https://en.wikipedia.org/wiki/Squalius_cephalus"]]));
-  function drawPrey() {
-    const p = PREY.find(x => x.k === pk);
-    $("#prBtns").innerHTML = PREY.map(x => `<button type="button" role="tab" data-pk="${x.k}" aria-selected="${x.k === pk}">${E(x.t)}</button>`).join("");
-    $("#prCard").innerHTML = `<article class="stage-card"><div class="st-h"><h3>${E(p.t)}</h3></div><p class="lead2">${E(p.lead)}</p>
-      <h4>${T("Wo sie steht", "Where it holds")}</h4><p>${E(p.stand)}</p>
-      <h4>${T("Was sie frisst", "What it eats")}</h4><p>${E(p.food)}</p>
-      <h4>${T("Im Jahresverlauf", "Through the year")}</h4><p>${E(p.season)}</p>
-      <div class="flowhl"><b>${T("So nutzt du es:", "How to use it:")}</b> ${E(p.tips)}</div></article>`;
-  }
-  $("#tab-prey").innerHTML = `<div class="page-head"><h2>${T("Beute der Fische", "Fish prey")}</h2><p>${T("Was frisst welcher Fisch, wo steht er und was heißt das für die Fliege?", "What does each fish eat, where does it hold and what does that mean for your fly?")}</p></div>
-    <div class="stagebar" id="prBtns" role="tablist"></div><div id="prCard"></div>
-    <div class="flowhl">${T("<b>Grundregel:</b> Fische sind oft auf wenige Beutetypen fixiert. Zuerst herausfinden, was treibt oder im Netz ist (siehe Probe), dann Größe und Silhouette passend wählen.", "<b>Basic rule:</b> fish are often fixed on a few prey types. First find out what is drifting or in the net (see Sampling), then pick a matching size and silhouette.")}</div>`;
-  $("#prBtns").addEventListener("click", e => { const b = e.target.closest("[data-pk]"); if (b) { pk = b.dataset.pk; drawPrey(); } });
-  drawPrey();
-
   /* ---------- Offline-Modus ---------- */
   /* Offline-Stand: welche Version gespeichert ist. Seiten legt der Service Worker als Cache „flyento-v<Nr>“ an,
      die Fotos speichert der Knopf; Version, Datum und Anzahl merkt sich das Gerät unter „flyento.offline“ */
@@ -433,6 +417,7 @@ const PREY = [
     wrap.innerHTML = `<button type="button" class="cfg-btn" aria-label="${esc(cfgL)}" aria-expanded="false" aria-haspopup="dialog" title="${esc(cfgL)}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M21.5 12h-2.6M5.1 12H2.5M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8M18.7 18.7l-1.8-1.8M7.1 7.1L5.3 5.3"/><circle cx="12" cy="12" r="6.6"/></svg></button>
       <div class="cfg-pop" role="dialog" aria-label="${esc(cfgL)}" hidden><h3>${esc(cfgL)}</h3>
         <div class="cfg-row"><span class="cfg-l">Sprache / Language</span><span class="cfg-lang"></span></div>
+        <div class="cfg-row"><span class="cfg-l">${T("Darstellung", "Appearance")}</span><div class="lang cfg-theme" role="group" aria-label="${T("Darstellung", "Appearance")}">${[["auto", T("Automatisch", "Automatic")], ["light", T("Hell", "Light")], ["dark", T("Dunkel", "Dark")]].map(([k, t]) => `<button type="button" data-theme-set="${k}">${t}</button>`).join("")}</div></div>
         <div class="cfg-row"><span class="cfg-l">Info</span><button type="button" class="linkbtn" data-go="wiki">${T("Ressourcen und Bildnachweis", "Resources and image credits")} →</button></div>
         ${canOffline ? `<div class="cfg-row cfg-off"><span class="cfg-l">${T("Offline", "Offline")}</span><div class="offline"><button type="button" class="btn" id="offBtn">${T("Offline speichern", "Save offline")}</button><span class="hint" id="offMsg">${T("Lädt alle Seiten und Bilder auf dieses Gerät, damit die Seite auch ohne Empfang läuft.", "Downloads all pages and pictures to this device so the site also works without a signal.")}</span><p class="cfg-ver" id="offVer" aria-live="polite"></p></div></div>` : ""}</div>`;
     langBox.after(wrap);
@@ -442,6 +427,8 @@ const PREY = [
     const setOpen = o => { pop.hidden = !o; cb.setAttribute("aria-expanded", o); if (o) offStatus(); };
     cb.addEventListener("click", () => setOpen(pop.hidden));
     pop.addEventListener("click", e => { if (e.target.closest("[data-go]")) setOpen(false); });
+    const thm = v => { const now = window.setTheme ? setTheme(v) : "auto"; pop.querySelectorAll("[data-theme-set]").forEach(b => b.setAttribute("aria-pressed", b.dataset.themeSet === now)); };
+    pop.addEventListener("click", e => { const b = e.target.closest("[data-theme-set]"); if (b) thm(b.dataset.themeSet); }); thm();
     document.addEventListener("click", e => { if (!pop.hidden && !wrap.contains(e.target)) setOpen(false); });
     document.addEventListener("keydown", e => { if (e.key === "Escape" && !pop.hidden) { setOpen(false); cb.focus(); } });
   }
@@ -455,7 +442,7 @@ const PREY = [
       document.querySelectorAll('img[src^="fotos/"]').forEach(i => names.add(i.getAttribute("src").replace(/^fotos\//, "")));
       ["fluss.webp", "fluss_a.webp", "fluss_b.webp", "fluss_k.webp"].forEach(f => names.add(f)); /* Fluss in „Gewässer lesen“ */
       ["ufer_kies.webp", "ufer_gras.webp", "ufer_baum.webp", "ufer_berge.webp"].forEach(f => names.add(f)); /* Wurf-Szene */
-      const urls = [...names].map(photo).concat(FB.FLIES.flatMap(f => ["fliegen/" + f.id + ".webp", "fliegen/" + f.id + "_s.webp"]));
+      const urls = [...names].map(photo).concat(FB.FLIES.flatMap(f => ["fliegen/" + f.id + ".webp", "fliegen/" + f.id + "_s.webp"]), (window.uwPics || []).map(k => "fliegen/uw_" + k + ".webp"));
       try {
         /* Jedes Foto neu holen (ersetzte Fotos kommen so an); klappt das nicht, zählt eine schon gespeicherte Kopie. Gezählt wird nur, was wirklich da ist */
         const cache = await caches.open("flyento-photos-v1"); let n = 0, ok = 0;

@@ -172,7 +172,7 @@ window.FlyRender = (function () {
   const outFS = HEAD + `varying vec2 vUv;uniform sampler2D uTex;uniform float uAsp;uniform vec3 uSh;
     vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}vec3 srgb(vec3 c){return mix(12.92*c,1.055*pow(max(c,vec3(0.)),vec3(1./2.4))-.055,step(.0031308,c));}
     vec3 soft(vec3 c){vec3 k=vec3(.80);return mix(c,k+(1.-k)*(1.-exp(-(c-k)/(1.-k))),step(k,c));}
-    void main(){vec3 c=texture2D(uTex,vUv).rgb;if(uSh.z>0.){vec2 e=uSh.xy;vec3 a=texture2D(uTex,vUv+vec2(e.x,0.)).rgb,b=texture2D(uTex,vUv-vec2(e.x,0.)).rgb,d=texture2D(uTex,vUv+vec2(0.,e.y)).rgb,f=texture2D(uTex,vUv-vec2(0.,e.y)).rgb;vec3 s=sqrt(max(c,0.)),m=(sqrt(max(a,0.))+sqrt(max(b,0.))+sqrt(max(d,0.))+sqrt(max(f,0.)))*.25;s=max(s+(s-m)*uSh.z,s*.6);c=s*s;}vec2 q=(vUv-.5)*vec2(min(uAsp,2.),1.);c=mix(aces(c*1.12),soft(c*1.2),.62)*(1.-.35*dot(q,q));c=srgb(c);c+=(h12(gl_FragCoord.xy)-.5)/255.*2.5;gl_FragColor=vec4(c,1.);}`;
+    void main(){vec3 c=texture2D(uTex,vUv).rgb;if(uSh.z<0.){gl_FragColor=vec4(sqrt(clamp(c*.4,0.,1.)),1.);return;}if(uSh.z>0.){vec2 e=uSh.xy;vec3 a=texture2D(uTex,vUv+vec2(e.x,0.)).rgb,b=texture2D(uTex,vUv-vec2(e.x,0.)).rgb,d=texture2D(uTex,vUv+vec2(0.,e.y)).rgb,f=texture2D(uTex,vUv-vec2(0.,e.y)).rgb;vec3 s=sqrt(max(c,0.)),m=(sqrt(max(a,0.))+sqrt(max(b,0.))+sqrt(max(d,0.))+sqrt(max(f,0.)))*.25;s=max(s+(s-m)*uSh.z,s*.6);c=s*s;}vec2 q=(vUv-.5)*vec2(min(uAsp,2.),1.);c=mix(aces(c*1.12),soft(c*1.2),.62)*(1.-.35*dot(q,q));c=srgb(c);c+=(h12(gl_FragCoord.xy)-.5)/255.*2.5;gl_FragColor=vec4(c,1.);}`;
 
   /* ---------- Bühne ---------- */
   let ren = null, W = 0, H = 0, rtM, rtP, rtA, rtB, big, small, quadCam, quadScene, quad, blendMat, outMat, F32 = true, dead = false, lost = 0, bad = 0, eco = 1, again = 0, idle = 0;
@@ -282,7 +282,7 @@ window.FlyRender = (function () {
     F.meshes.forEach(m => { const d = m.geometry.userData; if (d && d.full) { m.geometry.setDrawRange(0, lo ? d.cut : d.full); m.material.uniforms.uWid.value = lo ? d.wide : 1; } });
     const kr = Math.sqrt(halton(n, 2)) * 0.08, ka = halton(n, 3) * TAU; U.uKeyDir.value.copy(KEY).addScaledVector(KA, Math.cos(ka) * kr).addScaledVector(KB, Math.sin(ka) * kr).normalize(); shadowPass(F, sm[0], U.uKeyMat.value, U.uKeyDir.value);
     { const y = -0.55 + 1.55 * Math.sqrt(halton(n, 5)), q = Math.sqrt(Math.max(0, 1 - y * y)), h = halton(n, 7) * TAU; U.uAmbDir.value.set(q * Math.cos(h), y, q * Math.sin(h)).normalize(); shadowPass(F, sm[1], U.uAmbMat.value, U.uAmbDir.value); }
-    F.bg.material = bgMat(); U.uTint.value.set(...SCENES[sceneId].tint);
+    F.bg.material = F.flat0 || bgMat(); U.uTint.value.set(...SCENES[sceneId].tint);
     const c2 = cam.clone(); c2.setViewOffset(W, H, (halton(n, 11) - 0.5) * JIT, (halton(n, 13) - 0.5) * JIT, W, H);
     c2.updateMatrixWorld(); c2.matrixWorldInverse.copy(c2.matrixWorld).invert(); U.uInvVP.value.multiplyMatrices(c2.projectionMatrix, c2.matrixWorldInverse).invert(); U.uAsp.value = W / H; U.uPx.value = 2 * Math.tan(cam.fov * Math.PI / 360) / H * 0.35;
     ren.setRenderTarget(rt); ren.setClearColor(0x000000, 1); ren.clear(); ren.render(F.scene, c2);
@@ -368,8 +368,11 @@ window.FlyRender = (function () {
   async function shot(build, only, w, h, N, o) {
     o = o || {}; sceneId = SCENES[o.scene] ? o.scene : "bench"; init(); size(w, h); const F = fly(build, only), s = side(F), all = F.meshes.concat(F.vise), cam = camera(F, w / h, o.yaw == null ? s[0] : o.yaw, o.pit == null ? s[1] : o.pit, o.zoom);
     if (o.bare) all.forEach(m => F.scene.remove(m));
+    /* zum Freistellen: ohne Bindestock vor einer gleichmäßigen Fläche (o.flat = Helligkeit), Ausgabe ohne Bildanpassung */
+    if (o.flat != null) { F.vise.forEach(m => F.scene.remove(m)); F.flat0 = new T3.ShaderMaterial({ vertexShader: `void main(){gl_Position=vec4(position.xy,.9999,1.);}`, fragmentShader: `void main(){gl_FragColor=vec4(vec3(${o.flat.toFixed(4)}),1.);}`, depthWrite: false, depthTest: false }); o.sharp = -1; }
     for (let n = 1; n <= N; n++) { pass(F, cam, n, !!o.lo); if (n % 8 === 0 || n === N) { show(o.sharp == null ? SHARP : o.sharp); await new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = r; c.port2.postMessage(0); }); } }
     if (o.bare) all.forEach(m => F.scene.add(m));
+    if (o.flat != null) { F.vise.forEach(m => F.scene.add(m)); F.flat0 = null; }
     return ren.domElement;
   }
   /* Bühne für andere Motive (knot3d.js): F = {scene, meshes, vise, bg, c, r} zeichnen, count Teilbilder ab Nummer n; immer vor dem Bindetisch */

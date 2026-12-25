@@ -208,32 +208,7 @@ const WORDS = [
   const recPill = id => { const r = RECIPES.find(x => x.id === id); return r ? `<button type="button" class="pill" data-rec="${id}">${E(r.name)}</button>` : ""; };
   const openDelegate = el => el.addEventListener("click", e => { const b = e.target.closest("[data-open]"); if (b) openGroup(b.dataset.open); });
 
-  /* ---------- Technik ---------- */
-  let tStage = "nymph", tFlow = "run";
-  function drawTech() {
-    const t = TECH.find(x => x.k === tStage);
-    $("#techStage").innerHTML = TECH.map(x => `<button type="button" role="tab" data-ts="${x.k}" aria-selected="${x.k === tStage}">${E(TLAB[x.k])}</button>`).join("");
-    $("#techFlow").innerHTML = FLOWS.map(([k, l]) => `<button type="button" role="tab" data-tf="${k}" aria-selected="${k === tFlow}">${E(l)}</button>`).join("");
-    $("#techCard").innerHTML = `<article class="stage-card"><div class="st-h"><h3>${E(t.t)}</h3><span class="chip">${E(t.sub)}</span></div>
-      <h4>${T("Wann", "When")}</h4><p>${E(t.when)}</p>
-      <h4>${T("Die Idee", "The idea")}</h4><p>${E(t.idea)}</p>
-      <div class="flowhl"><b>${E(FLOWS.find(f => f[0] === tFlow)[1])}:</b> ${E(t.flow[tFlow])}</div>
-      <div class="st-grid"><div><h4>${T("Ausrüstung", "Gear")}</h4><p>${E(t.gear)}</p><h4>${T("Biss erkennen", "Spotting the take")}</h4><p>${E(t.bite)}</p></div>
-      <div class="st-fish"><h4>${T("Typische Fehler", "Common mistakes")}</h4><ul>${t.err.map(x => `<li>${E(x)}</li>`).join("")}</ul>${t.extra ? `<h4>${T("Gut zu wissen", "Good to know")}</h4><p>${E(t.extra)}</p>` : ""}</div></div>
-      <h4>${T("Muster", "Patterns")}</h4><div class="pillrow">${t.flies.map(recPill).join("")}</div>
-      <h4>${T("Typische Insekten", "Typical insects")}</h4><div class="pillrow">${t.groups.map(pill).join("")}</div></article>`;
-  }
-  $("#tab-tech").innerHTML = `<div class="page-head"><h2>${T("Technik nach Stadium", "Technique by stage")}</h2><p>${T("Wähle das Insektenstadium und die Strömung: Du siehst, wie du die Fliege anbietest, woran du den Biss erkennst und welche Fehler du vermeidest.", "Choose the insect stage and the current: you’ll see how to present the fly, how to spot the take and which mistakes to avoid.")}</p></div>
-    <h3 class="sub">${T("Stadium", "Stage")}</h3><div class="stagebar" id="techStage" role="tablist"></div>
-    <h3 class="sub">${T("Strömung", "Current")}</h3><div class="stagebar" id="techFlow" role="tablist"></div>
-    <div id="techCard"></div>
-    <h3 class="sub">${T("Steigende Fische lesen", "Reading rising fish")}</h3><p class="hint">${T("Die Ringform ist ein Hinweis, kein Beweis: Ein sanftes Schlürfen kann Dun, Spinner, Emerger, Zuckmücke oder Ameise sein. Schau, was tatsächlich treibt.", "The rise form is a clue, not proof: a gentle sip can be a dun, spinner, emerger, midge or ant. Look at what is actually drifting.")}</p>
-    <div class="cal-wrap"><table class="cmp"><thead><tr><th>${T("Das siehst du", "What you see")}</th><th>${T("Das frisst der Fisch", "What the fish is eating")}</th><th>${T("Das bietest du an", "What you offer")}</th></tr></thead><tbody>${RISES.map(r => `<tr>${r.map(c => `<td>${E(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
-  $("#tab-tech").addEventListener("click", e => {
-    const a = e.target.closest("[data-ts]"); if (a) { tStage = a.dataset.ts; drawTech(); return; }
-    const b = e.target.closest("[data-tf]"); if (b) { tFlow = b.dataset.tf; drawTech(); }
-  });
-  openDelegate($("#tab-tech")); drawTech();
+  /* ---------- Technik nach Stadium: die Seite selbst baut wasser.js ---------- */
 
   /* ---------- Gewässer lesen: Flussabschnitt von oben (river.js), daneben die Karte zur gewählten Stelle ---------- */
   const HAB_ORDER = ["riffle", "run", "seam", "eddy", "pool", "cut", "tail", "weed", "pocket"], HAB = Object.fromEntries(HABS.map(h => [h.k, h]));

@@ -35,7 +35,7 @@
     "fischen/praesentation": [["cond", T("Bedingungen & Tipps", "Conditions & tips")]],
     "fischen/euro": [["gear", T("Ausrüstung für Euro-Nymphing", "Gear for Euro nymphing")]]
   };
-  const table = s => `<div class="cal-wrap"><table class="cmp"><thead><tr>${s.c.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead><tbody>${s.r.map(r => `<tr>${r.map(x => `<td>${esc(x)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+  const table = s => cmpTbl(s.c, s.r);
   const rows = s => `<dl class="wk-dl">${s.r.map(([t, x, u]) => `<div><dt>${u ? `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)} ↗</a>` : esc(t)}</dt><dd>${esc(x)}</dd></div>`).join("")}</dl>`;
   const goBtns = (list, here) => { const l = (list || []).filter(([id]) => id !== here);
     return l.length ? `<div class="pillrow wk-go">${l.map(([id, t]) => `<button type="button" class="pill" data-go="${id}">${esc(t)} →</button>`).join("")}</div>` : ""; };

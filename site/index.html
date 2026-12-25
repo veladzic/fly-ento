@@ -7,8 +7,13 @@
 <meta name="description" content="Fly Lexikon, das Nachschlagewerk für Fliegenfischer: Insekten und Schlupfkalender, Weltkarte der Verbreitung, Bestimmungshilfe, Würfe als Animation, Knoten, Fliegenmuster und Baukasten." data-en-content="Fly Lexikon, the reference for fly fishers: insects and hatch calendar, world distribution map, identification help, animated casts, knots, fly patterns and a fly builder.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1E5F74">
+<script>/* Hell oder dunkel vor dem ersten Zeichnen setzen: eigene Wahl (Einstellungen), sonst wie das Gerät */
+(function(){var m=window.matchMedia&&matchMedia("(prefers-color-scheme: dark)"),r=document.documentElement;
+window.setTheme=function(v){try{if(v)localStorage.setItem("flyento.theme",v);v=localStorage.getItem("flyento.theme")}catch(e){}
+var d=v==="dark"||(v!=="light"&&m&&m.matches);var o=r.dataset.theme;r.dataset.theme=d?"dark":"light";if(o&&o!==r.dataset.theme)dispatchEvent(new Event("themechange"));var c=document.querySelector("meta[name=theme-color]");if(c)c.content=d?"#0B100D":"#1E5F74";return v||"auto"};
+setTheme();if(m&&m.addEventListener)m.addEventListener("change",function(){setTheme()})})();</script>
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=125">
+<link rel="stylesheet" href="style.css?v=126">
 </head>
 <body>
 <a class="skip" href="#main" data-en="Skip to content">Zum Inhalt</a>
@@ -122,13 +127,14 @@
         <div class="seg wrap" data-input="fTime"><button type="button" data-v="" class="on" data-en="any">egal</button><button type="button" data-v="morgen" data-en="Morning">Morgen</button><button type="button" data-v="mittag" data-en="Midday">Mittag</button><button type="button" data-v="nachmittag" data-en="Afternoon">Nachmittag</button><button type="button" data-v="abend" data-en="Evening">Abend</button><button type="button" data-v="nacht" data-en="Night">Nacht</button></div><input type="hidden" id="fTime" value=""></div>
       <div class="fld"><span class="fl" data-en="Weather">Wetter</span>
         <div class="seg wrap" data-input="fWeather"><button type="button" data-v="" class="on" data-en="any">egal</button><button type="button" data-v="sonnig" data-en="Sunny">Sonnig</button><button type="button" data-v="bewoelkt" data-en="Cloudy">Bewölkt</button><button type="button" data-v="regen" data-en="Rain">Regen</button><button type="button" data-v="wind" data-en="Wind">Wind</button></div><input type="hidden" id="fWeather" value=""></div>
-      <div class="fld"><span class="fl"><span data-en="Water temperature">Wassertemperatur</span> <b id="fTempV">10 °C</b></span><input type="range" id="fTemp" min="0" max="25" step="1" value="10" aria-label="Wassertemperatur" data-en-aria-label="Water temperature"></div>
       <details class="more"><summary data-en="Month, hemisphere, region">Monat, Halbkugel, Region</summary>
         <label class="fld"><span class="fl" data-en="Month">Monat</span><select id="fMonth"></select></label>
         <label class="fld"><span class="fl" data-en="Hemisphere">Halbkugel</span><select id="fHemi"><option value="N" data-en="North (Europe, North America)">Nord (Europa, Nordamerika)</option><option value="S" data-en="South (New Zealand, Patagonia …)">Süd (Neuseeland, Patagonien …)</option></select></label>
         <label class="fld"><span class="fl" data-en="Region">Region</span><select id="fRegion"></select></label></details>
     </form>
-    <div class="result" aria-live="polite"><div id="nowSum"></div><div id="nowGrid"></div></div>
+    <div class="result"><div class="tstrip"><span class="ts-h"><span data-en="Water temperature">Wassertemperatur</span><b id="fTempV">10 °C</b></span>
+      <input type="range" id="fTemp" min="0" max="26" step="1" value="10" aria-label="Wassertemperatur" data-en-aria-label="Water temperature">
+      <span class="ts-l" aria-hidden="true"><i style="left:0">0</i><i style="left:15.4%">4</i><i style="left:38.5%">10</i><i style="left:69.2%">18</i><i style="left:76.9%">20</i><i style="left:100%">26</i></span></div><div id="nowSum" aria-live="polite"></div><div id="nowGrid"></div></div>
   </div>
 </section>
 
@@ -158,15 +164,15 @@
 <section class="panel-sec hidden" id="tab-life" role="tabpanel">
   <div class="page-head"><h2 data-en="Life cycles &amp; stages">Lebenszyklen &amp; Stadien</h2>
     <p data-en="Which stage does the fish want right now? The right pattern depends on the stage of development.">Welche Stufe will der Fisch gerade? Die richtige Muster-Wahl hängt vom Entwicklungsstadium ab.</p></div>
+  <div id="lifeGrid"></div>
   <div class="two-col">
     <div class="note"><h3 data-en="Incomplete metamorphosis">Unvollständige Verwandlung</h3>
       <p data-en-html="Mayflies, stoneflies and dragonflies develop without a pupa: egg → &lt;b&gt;nymph&lt;/b&gt; → adult. Mayflies also have the in-between stage &lt;b&gt;subimago (dun)&lt;/b&gt;.">Eintagsfliegen, Steinfliegen und Libellen entwickeln sich ohne Puppe: Ei → <b>Nymphe</b> → Adult. Bei Eintagsfliegen gibt es zusätzlich das Zwischenstadium <b>Subimago (Dun)</b>.</p></div>
     <div class="note"><h3 data-en="Complete metamorphosis">Vollständige Verwandlung</h3>
       <p data-en-html="Caddisflies, midges and beetles go through egg → &lt;b&gt;larva&lt;/b&gt; → &lt;b&gt;pupa&lt;/b&gt; → adult. The pupal stage is especially valuable for anglers: the rising pupa is easy prey.">Köcherfliegen, Zuckmücken und Käfer durchlaufen Ei → <b>Larve</b> → <b>Puppe</b> → Adult. Das Puppenstadium ist für den Angler besonders wertvoll: die aufsteigende Puppe ist leichte Beute.</p></div>
   </div>
-  <div class="life-grid" id="lifeGrid"></div>
   <h3 class="sub" data-en="Identification features compared">Erkennungsmerkmale im Vergleich</h3>
-  <div class="cal-wrap"><table class="cmp" id="cmpTable"></table></div>
+  <div class="cal-wrap"><table class="cmp stack" id="cmpTable"></table></div>
 </section>
 
 <!-- ===== Bestimmung ===== -->
@@ -218,16 +224,14 @@
   <div class="tool-grid">
     <div class="panel" id="condCalc">
       <div class="panel-h"><h3 data-en="Conditions">Bedingungen</h3></div>
-      <div class="fld"><span class="fl"><span data-en="Water temperature">Wassertemperatur</span> <b id="cdTempV">12 °C</b></span>
-        <input type="range" id="cdTemp" min="0" max="26" step="1" value="12" aria-label="Wassertemperatur" data-en-aria-label="Water temperature">
-        <div class="gauge" aria-hidden="true"><i style="width:15.4%" class="z bad"></i><i style="width:23.1%" class="z warn"></i><i style="width:30.8%" class="z good"></i><i style="width:7.7%" class="z warn"></i><i style="width:23%" class="z bad"></i><span class="mk" id="cdMk"></span></div>
-        <div class="gauge-l" aria-hidden="true"><span>0</span><span>4</span><span>10</span><span>18</span><span>20</span><span>26 °C</span></div></div>
       <div class="fld"><span class="fl" data-en="Water color">Wasserfarbe</span>
         <div class="seg" data-input="cdColor"><button type="button" data-v="klar" class="on" data-en="clear">klar</button><button type="button" data-v="leicht" data-en="stained">getrübt</button><button type="button" data-v="trueb" data-en="high water">Hochwasser</button></div><input type="hidden" id="cdColor" value="klar"></div>
       <div class="fld"><span class="fl" data-en="Weather">Wetter</span>
         <div class="seg wrap" data-input="cdWx"><button type="button" data-v="" class="on" data-en="any">egal</button><button type="button" data-v="sonne" data-en="Sun">Sonne</button><button type="button" data-v="bedeckt" data-en="Overcast">Bedeckt</button><button type="button" data-v="regen" data-en="Rain">Regen</button><button type="button" data-v="wind" data-en="Wind">Wind</button></div><input type="hidden" id="cdWx" value=""></div>
     </div>
-    <div class="result" id="cdOut" aria-live="polite"></div>
+    <div class="result"><div class="tstrip"><span class="ts-h"><span data-en="Water temperature">Wassertemperatur</span><b id="cdTempV">12 °C</b></span>
+      <input type="range" id="cdTemp" min="0" max="26" step="1" value="12" aria-label="Wassertemperatur" data-en-aria-label="Water temperature">
+      <span class="ts-l" aria-hidden="true"><i style="left:0">0</i><i style="left:15.4%">4</i><i style="left:38.5%">10</i><i style="left:69.2%">18</i><i style="left:76.9%">20</i><i style="left:100%">26</i></span></div><div id="cdOut" aria-live="polite"></div></div>
   </div>
   <details class="fold"><summary data-en="On the water: 8 basic rules">Vorgehen am Wasser: 8 Grundregeln</summary><div class="tips" id="tips"></div></details>
 </section>
@@ -253,42 +257,43 @@
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Bildansicht" data-en-aria-label="Image view"><img alt=""><p></p></div>
 
-<script src="i18n.js?v=125"></script>
-<script src="data.js?v=125"></script>
-<script src="data_extra.js?v=125"></script>
-<script src="data-en.js?v=125"></script>
-<script src="data_extra-en.js?v=125"></script>
-<script src="subphotos.js?v=125"></script>
-<script src="mapdata.js?v=125"></script>
-<script src="key-art.js?v=125"></script>
-<script src="app.js?v=125"></script>
-<script src="features.js?v=125"></script>
-<script src="deep.js?v=125"></script>
-<script src="wissen.js?v=125"></script>
-<script src="neu.js?v=125"></script>
-<script src="wiki-data.js?v=125"></script>
-<script src="wiki.js?v=125"></script>
-<script src="knots-data.js?v=125"></script>
-<script src="cast-anim.js?v=125"></script>
-<script src="knot-art.js?v=125"></script>
-<script src="knots.js?v=125"></script>
-<script src="overhead-data.js?v=125"></script>
-<script src="overhead.js?v=125"></script>
-<script src="spey-data.js?v=125"></script>
-<script src="spey.js?v=125"></script>
-<script src="castlex-data.js?v=125"></script>
-<script src="castlex.js?v=125"></script>
-<script src="tying-data.js?v=125"></script>
-<script src="tying-art.js?v=125"></script>
-<script src="tying.js?v=125"></script>
-<script src="rod.js?v=125"></script>
-<script src="line-data.js?v=125"></script>
-<script src="taper.js?v=125"></script>
-<script src="lineguide.js?v=125"></script>
-<script src="gear.js?v=125"></script>
-<script src="builder-data.js?v=125"></script>
-<script src="builder-data-en.js?v=125"></script>
-<script src="builder.js?v=125"></script>
-<script src="search.js?v=125"></script>
+<script src="i18n.js?v=126"></script>
+<script src="data.js?v=126"></script>
+<script src="data_extra.js?v=126"></script>
+<script src="data-en.js?v=126"></script>
+<script src="data_extra-en.js?v=126"></script>
+<script src="subphotos.js?v=126"></script>
+<script src="mapdata.js?v=126"></script>
+<script src="key-art.js?v=126"></script>
+<script src="app.js?v=126"></script>
+<script src="features.js?v=126"></script>
+<script src="deep.js?v=126"></script>
+<script src="wissen.js?v=126"></script>
+<script src="neu.js?v=126"></script>
+<script src="wiki-data.js?v=126"></script>
+<script src="wiki.js?v=126"></script>
+<script src="knots-data.js?v=126"></script>
+<script src="cast-anim.js?v=126"></script>
+<script src="knot-art.js?v=126"></script>
+<script src="knots.js?v=126"></script>
+<script src="overhead-data.js?v=126"></script>
+<script src="overhead.js?v=126"></script>
+<script src="spey-data.js?v=126"></script>
+<script src="spey.js?v=126"></script>
+<script src="castlex-data.js?v=126"></script>
+<script src="castlex.js?v=126"></script>
+<script src="tying-data.js?v=126"></script>
+<script src="tying-art.js?v=126"></script>
+<script src="tying.js?v=126"></script>
+<script src="rod.js?v=126"></script>
+<script src="line-data.js?v=126"></script>
+<script src="taper.js?v=126"></script>
+<script src="lineguide.js?v=126"></script>
+<script src="gear.js?v=126"></script>
+<script src="builder-data.js?v=126"></script>
+<script src="builder-data-en.js?v=126"></script>
+<script src="builder.js?v=126"></script>
+<script src="wasser.js?v=126"></script>
+<script src="search.js?v=126"></script>
 </body>
 </html>

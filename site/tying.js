@@ -20,7 +20,7 @@
   const table = (head, rows) => {
     const hd = head.map(L);
     return `<div class="cal-wrap"><table class="cmp stack spy-tbl"><thead><tr>${hd.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${rows.map(r =>
-      `<tr>${r.map((c, i) => `<td data-label="${esc(hd[i])}">${md(L(c))}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
+      `<tr>${r.map((c, i) => `<td data-label="${esc(hd[i])}"><span>${md(L(c))}</span></td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
   };
   const wiki = (id, x) => `<button type="button" class="ty-wiki" data-wiki="${esc(id)}">${esc(L(x))} →</button>`;
   const ART = id => id && typeof TYART === "function" ? TYART(id) : "";

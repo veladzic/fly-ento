@@ -93,31 +93,17 @@ const COMPARE = {cols: [T("Merkmal", "Feature"), T("Eintagsfliegen", "Mayflies")
 
 (function deepPages() {
   const esc2 = esc;
-  const stageSel = {};
   const recipesFor = key => RECIPES.filter(r => r.groups.some(id => GROUP_BY_ID[id] && GROUP_BY_ID[id].order === DEEP[key].orderId));
-  const tbl = (cols, rows) => `<div class="cal-wrap"><table class="cmp"><thead><tr>${cols.map(c => `<th>${esc2(c)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map(c => `<td>${esc2(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
-  const stageCard = (key, k) => {
-    const d = DEEP[key], s = d.stages.find(x => x.k === k) || d.stages[0], rec = RECIPES;
-    const pill = n => { const l = n.toLowerCase(); const r = rec.find(x => { const m = x.name.toLowerCase(); return m === l || m.startsWith(l) || l.startsWith(m); }); return r ? `<button type="button" class="pill" data-rec="${r.id}">${esc2(n)}</button>` : `<span class="pill plain">${esc2(n)}</span>`; };
-    return `<article class="stage-card"><div class="st-h"><h3>${esc2(s.t)}</h3><span class="chip">${esc2(s.when)}</span></div>
-      <div class="st-grid"><div><h4>${T("So erkennst du es", "How to recognize it")}</h4><ul>${s.look.map(x => `<li>${esc2(x)}</li>`).join("")}</ul>
-      <h4>${T("Verhalten", "Behavior")}</h4><p>${esc2(s.behavior)}</p></div>
-      <div class="st-fish"><h4>${T("So fischst du es", "How to fish it")}</h4><p>${esc2(s.fish.how)}</p>
-      <div class="tiles"><div><b>${esc2(s.fish.depth)}</b><span>${T("Tiefe", "Depth")}</span></div><div><b>${esc2(s.fish.hook)}</b><span>${T("Haken", "Hook")}</span></div></div>
-      ${s.fish.flies.length ? `<div class="pillrow">${s.fish.flies.map(pill).join("")}</div>` : ""}</div></div>
-      ${s.pics.length ? `<div class="stpics">${s.pics.map(p => `<figure><img loading="lazy" src="${photo(p)}" alt=""></figure>`).join("")}</div>` : ""}</article>`;
-  };
+  const tbl = cmpTbl;
   const seasonBar = g => `<div class="secbar mini">${g.season.map(v => `<i class="a${v}"></i>`).join("")}</div>`;
   function render(key) {
     const d = DEEP[key], o = ORDER_OF(d.orderId), groups = o.groups, el = document.getElementById("tab-" + key);
-    const first = d.stages[1].k; stageSel[key] = first;
     el.innerHTML = `<div class="deep water">
       <div class="deep-head"><img src="${photo(d.icon)}" alt=""><div><h2>${esc2(d.title)}</h2><p class="mono">${EN ? "" : `${esc2(d.en)} · `}<i>${esc2(d.lat)}</i></p><p class="lead2">${esc2(d.lead)}</p></div></div>
       <div class="tiles facts">${d.facts.map(f => `<div><b>${esc2(f[1])}</b><span>${esc2(f[0])}</span></div>`).join("")}</div>
 
-      <h3 class="sub">${T("Lebenszyklus: Stadium wählen", "Life cycle: pick a stage")}</h3>
-      <div class="stagebar" data-key="${key}" role="tablist">${d.stages.map((s, i) => (i ? '<span class="arr" aria-hidden="true">→</span>' : "") + `<button type="button" role="tab" data-stage="${s.k}" aria-selected="${s.k === first}">${esc2(s.t)}</button>`).join("")}</div>
-      <div id="stage-${key}">${stageCard(key, first)}</div>
+      <h3 class="sub">${T("Lebenszyklus: Stadium antippen", "Life cycle: tap a stage")}</h3>
+      <div id="stage-${key}"></div>
 
       <h3 class="sub">${esc2(d.types.title)}</h3>${tbl(d.types.cols, d.types.rows)}
 
@@ -169,12 +155,6 @@ const COMPARE = {cols: [T("Merkmal", "Feature"), T("Eintagsfliegen", "Mayflies")
     });
   }
   ["mayfly", "caddis", "stone"].forEach(foldSections);
-  document.addEventListener("click", e => {
-    const b = e.target.closest("[data-stage]"); if (!b) return;
-    const bar = b.closest(".stagebar"), key = bar.dataset.key;
-    $$("button", bar).forEach(x => x.setAttribute("aria-selected", x === b));
-    $("#stage-" + key).innerHTML = stageCard(key, b.dataset.stage);
-  });
   document.addEventListener("input", e => { const t = e.target.closest("[data-species]"); if (t) drawSpecies(t.dataset.species, t.value); });
   ["mayfly", "caddis", "stone"].forEach(key => {
     const el = document.getElementById("tab-" + key);

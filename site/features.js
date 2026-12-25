@@ -354,35 +354,55 @@ const setSeg = (id, v) => { const inp = document.getElementById(id); inp.value =
     return s > 0 ? {g, s, why} : null;
   }
   const evenHook = g => { const m = hookMid(g); return m % 2 ? m + 1 : m; };
-  const tipLine = g => `<p class="tp">${esc(g.tip)}</p>`;
-  /* Zwei Rezepte je Insekt, möglichst verschiedene Fliegenarten */
-  const recTwo = l => l.length < 2 ? l : [l[0], l.find(r => r.type !== l[0].type) || l[1]];
-  const buttons = g => `<div class="btnrow"><button class="btn" type="button" data-open="${g.id}">${T("Details &amp; Untergruppen", "Details &amp; subgroups")}</button><button class="btn" type="button" data-tipcalc="${evenHook(g)}">${T("Tippet berechnen", "Calculate tippet")}</button>${recTwo(RECIPE_BY_GROUP[g.id] || []).map(r => `<button class="btn" type="button" data-rec="${r.id}">${T("Rezept", "Recipe")}: ${esc(r.name)}</button>`).join("")}</div>`;
+  /* Baukasten-Muster je Insekt: zuerst die Muster, die beim Insekt genannt sind, dann weitere passende */
+  let FLYOF = null;
+  const nk = x => x.toLowerCase().replace(/[^a-z0-9]/g, "");
+  function fliesFor(g) {
+    if (typeof FB === "undefined" || !window.atlasRowFor) return [];
+    if (!FLYOF) { FLYOF = {}; FB.FLIES.forEach(f => { const p = atlasRowFor(f.id); ((p && p[5]) || []).forEach(id => (FLYOF[id] = FLYOF[id] || []).push({id: f.id, n: f.name, all: [f.name, p[8] || ""].map(nk).filter(Boolean)})); }); }
+    const want = g.flies.map(nk), rank = x => { const i = want.findIndex(w => x.all.some(a => a.includes(w) || w.includes(a))); return i < 0 ? 9 : i; };
+    return (FLYOF[g.id] || []).map(x => [rank(x), x]).sort((a, b) => a[0] - b[0]).slice(0, 4).map(x => x[1]);
+  }
+  window.fliesFor = fliesFor;
+  let pick = 0, fly = 0, RES = [];
+  const chips = r => `<div class="chiprow">${r.why.map(w => `<span class="chip">${esc(w[0])}: ${esc(w[1])}</span>`).join("")}</div>`;
+  function hero(r) {
+    const g = r.g, l = fliesFor(g), f = l[Math.min(fly, l.length - 1)], hk = evenHook(g);
+    const pic = f ? `<img class="nb-fly" src="fliegen/${f.id}.webp" alt="${esc(f.n)}" width="560" height="300">` : `<img class="nb-solo" src="${photo(g.fly || g.img)}" alt="${esc(g.fly ? g.flyName : g.de)}">`;
+    return `<article class="nb"><div class="nb-pic${f ? "" : " solo"}">${pic}<span class="nb-k">${pick ? T(`Kandidat ${pick + 1}`, `Candidate ${pick + 1}`) : T("Beste Wahl", "Best pick")}</span>
+        <button type="button" class="nb-ins" data-open="${g.id}" title="${T("Insekt zeigen", "Show the insect")}"><img src="${photo(g.img)}" alt=""><span>${esc(g.de)}</span></button></div>
+      ${l.length > 1 ? `<div class="nb-th" role="group" aria-label="${T("Passende Muster", "Matching patterns")}">${l.map((x, i) => `<button type="button" data-nf="${i}" aria-pressed="${x === f}" title="${esc(x.n)}"><img src="fliegen/${x.id}_s.webp" alt="${esc(x.n)}" loading="lazy"></button>`).join("")}</div>` : ""}
+      <div class="nb-in"><h3>${esc(f ? f.n : g.flies[0])}</h3><p class="nb-sub">${T("für", "for")} <b>${esc(g.de)}</b> <i>${esc(g.lat)}</i></p>
+        <dl class="nb-kv"><div><dt>${T("Haken", "Hook")}</dt><dd>${esc(hookTxt(g))}</dd></div><div><dt>Tippet</dt><dd>${xFor(hookMid(g))}X</dd></div><div><dt>${T("Beste Zeit", "Best time")}</dt><dd>${esc(g.day)}</dd></div></dl>
+        <p class="tp">${esc(g.tip)}</p>${chips(r)}
+        <div class="nb-act">${f ? `<button type="button" class="btn pri" data-sheet="${f.id}">${T("Binderezept", "Recipe")}</button><button type="button" class="btn" data-bopen="${f.id}">${T("Bauen", "Build")}</button>` : ""}<button type="button" class="btn" data-open="${g.id}">${T("Insekt", "Insect")}</button><button type="button" class="btn" data-tipcalc="${hk}">${T("Vorfach", "Leader")}</button></div></div></article>`;
+  }
+  function paint() {
+    const sum = $("#nowSum"), grid = $("#nowGrid");
+    if (!RES.length) { sum.innerHTML = `<div class="empty">${T("Keine passenden Gruppen – Filter lockern.", "No matching groups – loosen the filters.")}</div>`; grid.innerHTML = ""; return; }
+    const max = RES[0].s; sum.innerHTML = hero(RES[pick]);
+    grid.innerHTML = `<h3 class="sub">${T("Was sonst noch passt", "What else fits")}</h3><div class="nl">${RES.map((r, i) => { const g = r.g, f = fliesFor(g)[0];
+      return `<button type="button" class="nr" data-np="${i}" aria-pressed="${i === pick}"><img src="${photo(g.img)}" alt="" loading="lazy"><span class="nr-t"><b>${esc(g.de)}</b><small>${esc(f ? f.n : g.flies[0])} · ${esc(hookTxt(g))}</small><span class="nr-b"><i style="width:${Math.max(8, r.s / max * 100)}%"></i></span></span></button>`; }).join("")}</div>`;
+  }
   function render() {
     f.tv.textContent = f.temp.value + " °C";
-    const res = ALL.map(score).filter(Boolean).sort((a, b) => b.s - a.s).slice(0, 8);
-    const sum = $("#nowSum"), grid = $("#nowGrid");
-    if (!res.length) { sum.innerHTML = `<div class="empty">${T("Keine passenden Gruppen – Filter lockern.", "No matching groups – loosen the filters.")}</div>`; grid.innerHTML = ""; return; }
-    const top = res[0].g, max = res[0].s, mid = hookMid(top);
-    sum.innerHTML = `<article class="reco"><div class="reco-k">${T("Beste Wahl", "Best pick")}</div>
-      <h3>${esc(top.de)} <span class="mono">${esc(top.lat)}</span></h3>
-      <div class="tiles"><div><b>${esc(hookTxt(top))}</b><span>${T("Hakengröße", "Hook size")}</span></div><div><b>${xFor(mid)}X</b><span>Tippet</span></div><div><b>${esc(top.flies[0])}</b><span>${T("Muster", "Pattern")}</span></div><div><b>${esc(top.day)}</b><span>${T("Beste Zeit", "Best time")}</span></div></div>
-      <div class="chiprow">${res[0].why.map(w => `<span class="chip">${esc(w[0])}: ${esc(w[1])}</span>`).join("")}</div>
-      ${tipLine(top)}${buttons(top)}</article>`;
-    grid.innerHTML = `<h3 class="sub">${T("Weitere Kandidaten", "Other candidates")}</h3>` + res.slice(1).map((r, i) => { const g = r.g;
-      return `<details class="rowc"><summary><span class="rk">${i + 2}</span><span class="rn"><b>${esc(g.de)}</b><i class="mono">${esc(g.lat)}</i></span><span class="rb"><i style="width:${Math.max(8, r.s / max * 100)}%"></i></span><span class="rh mono">${esc(hookTxt(g))}</span></summary>
-      <div class="rowc-in"><div class="chiprow">${r.why.map(w => `<span class="chip">${esc(w[0])}: ${esc(w[1])}</span>`).join("")}</div>
-      <p>Tippet ~${xFor(hookMid(g))}X · ${T("Muster", "Patterns")}: ${g.flies.map(esc).join(", ")}</p>${tipLine(g)}${buttons(g)}</div></details>`; }).join("");
+    RES = ALL.map(score).filter(Boolean).sort((a, b) => b.s - a.s).slice(0, 8); pick = fly = 0; paint();
   }
-  $("#finder").addEventListener("input", render);
+  $("#tab-now").addEventListener("click", e => {
+    const p = e.target.closest("[data-np]"), n = e.target.closest("[data-nf]"); if (!p && !n) return;
+    if (p) { pick = +p.dataset.np; fly = 0; } else fly = +n.dataset.nf;
+    paint(); (p ? $(`#nowGrid [data-np="${pick}"]`) : $(`#nowSum [data-nf="${fly}"]`)).focus({preventScroll: true});
+    if (p) { const y = $(".nb").getBoundingClientRect().top - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--pmt")) || 60) - 10; if (y < 0) scrollBy({top: y, behavior: "smooth"}); }
+  });
+  $("#finder").addEventListener("input", render); f.temp.addEventListener("input", render);
   $("#fReset").addEventListener("click", () => { ["fWater", "fTime", "fWeather"].forEach(id => setSeg(id, "")); f.temp.value = 10; monthOpts(f.m); f.h.value = "N"; f.r.value = ""; f.temp.dispatchEvent(new Event("input", {bubbles: true})); });
   $("#tab-now").addEventListener("click", e => {
     const b = e.target.closest("[data-open]"); if (b) return openGroup(b.dataset.open);
     const t = e.target.closest("[data-tipcalc]"); if (t) { $("#tcHook").value = t.dataset.tipcalc; $("#tcHook").dispatchEvent(new Event("input", {bubbles: true})); showTab("tip"); }
   });
-  window._renderFinder = render; render();
+  window._renderFinder = render; document.addEventListener("DOMContentLoaded", render);
   const nowOn = id => { const b = document.querySelector(`.seg[data-input="${id}"] .on`); return b && b.dataset.v ? b.textContent : ""; }, nowSel = s => s.selectedOptions[0] ? s.selectedOptions[0].textContent : "";
-  sideMenu({name: T("Bedingungen", "Conditions"), panel: $("#finder"), tags: () => [f.tv.textContent, nowSel(f.m), nowOn("fWater"), nowOn("fTime"), nowOn("fWeather"), f.h.value === "S" ? T("Südhalbkugel", "Southern hemisphere") : "", f.r.value ? nowSel(f.r) : ""]});
+  sideMenu({name: T("Bedingungen", "Conditions"), panel: $("#finder"), tags: () => [nowSel(f.m), nowOn("fWater"), nowOn("fTime"), nowOn("fWeather"), f.h.value === "S" ? T("Südhalbkugel", "Southern hemisphere") : "", f.r.value ? nowSel(f.r) : ""]});
 })();
 
 /* ---------- Rezept-Bausteine der Starter-Box ---------- */
@@ -740,7 +760,7 @@ const recSrc = r => [r.vid && [T("Orvis-Bindevideo: ", "Orvis tying video: ") + 
     const TOPICS = [["aufbau", T("Aufbau", "Setup")], ["laenge", T("Länge und Rute", "Length and rod")], ["tippet", "Tippet"], ["knoten", T("Knoten", "Knots")], ["tiefe", T("Tiefe und Indikator", "Depth and indicator")], ["fliegen", T("Fliegen und Blei", "Flies and weight")], ["fischen", T("Beim Fischen", "While fishing")]];
     const notesOpen = $("#tcOut details.lnotes")?.open;
     const notesHtml = TOPICS.map(([k, t]) => { const ns = sp.notes.filter(n => n[0] === k); return ns.length ? `<h5>${t}</h5><ul class="mistakes">${ns.map(n => `<li>${esc(n[1])}</li>`).join("")}</ul>${k === "knoten" ? `<p class="knot-go"><button type="button" class="linkbtn" data-go="knot">${T("Knoten-Anleitungen →", "Knot instructions →")}</button></p>` : ""}` : ""; }).join("");
-    $("#tcOut").innerHTML = `<h4>${T("Teile und Material", "Sections and materials")}</h4><div class="cal-wrap"><table class="cmp"><thead><tr><th>${T("Teil", "Section")}</th><th>${T("Länge", "Length")}</th><th>${T("Durchmesser · X · lb", "Diameter · X · lb")}</th><th>Material</th></tr></thead><tbody>${sp.parts.map(p => p.kind === "ring" ? `<tr><td>${T("Tippetring", "Tippet ring")}</td><td>–</td><td>${p.sz ? p.sz + T(" Ring", " ring") : "Ring"}</td><td>${esc(p.mat)}</td></tr>` : `<tr><td>${esc(p.n)}</td><td>${p.unk ? T("variabel", "variable") : p.len >= 1 ? nf(p.len, 2) + " m" : cm(p.len) + " cm"}</td><td>${dTxt(p.d)}<br><small class="xlb">${xlbP(p)}</small></td><td>${esc(p.mat)}</td></tr>`).join("")}</tbody></table></div>
+    $("#tcOut").innerHTML = `<h4>${T("Teile und Material", "Sections and materials")}</h4>${cmpTbl([T("Teil", "Section"), T("Länge", "Length"), T("Durchmesser · X · lb", "Diameter · X · lb"), "Material"], sp.parts.map(p => p.kind === "ring" ? [T("Tippetring", "Tippet ring"), "–", p.sz ? p.sz + T(" Ring", " ring") : "Ring", esc(p.mat)] : [esc(p.n), p.unk ? T("variabel", "variable") : p.len >= 1 ? nf(p.len, 2) + " m" : cm(p.len) + " cm", `${dTxt(p.d)} <small class="xlb">${xlbP(p)}</small>`, esc(p.mat)]), x => x)}
       <details class="gl lnotes"${notesOpen ? " open" : ""}><summary>${T("Hinweise zu", "Notes on")} ${esc(sp.title)}<span class="chip">${sp.notes.length}</span></summary><div class="lnotes-in">${notesHtml}</div></details>${sp.src ? srcOut("tip", sp.src) : ""}
       <p class="hint">${T("Richtwerte, die je nach Rute, Gewässer und Hersteller abweichen.", "Guide values that vary with rod, water and manufacturer.")} ${mat === "fc" ? T("Fluorocarbon sinkt und ist fast unsichtbar: ideal für Nymphen.", "Fluorocarbon sinks and is almost invisible: ideal for nymphs.") : T("Nylon schwimmt: gut für Trockenfliegen.", "Nylon floats: good for dry flies.")} ${T("Faustregel: Hakengröße ÷ 3 = X-Stärke.", "Rule of thumb: hook size ÷ 3 = X size.")}</p>
       <h4>${T(`Passt zu ${matches.length} Gruppen in #${h}`, `Matches ${matches.length} groups in #${h}`)}</h4><div class="pillrow">${matches.slice(0, 14).map(g => `<button type="button" class="pill" data-open="${g.id}">${esc(g.de)}</button>`).join("")}${matches.length > 14 ? `<span class="hint">+ ${matches.length - 14} ${T("weitere", "more")}</span>` : ""}</div>`;
@@ -766,26 +786,29 @@ const recSrc = r => [r.vid && [T("Orvis-Bindevideo: ", "Orvis tying video: ") + 
     if (t < 20) return [T("warm", "warm"), T("Grenzbereich: früh am Morgen fischen, schnelles, sauerstoffreiches Wasser suchen, Fische kurz drillen und schonend zurücksetzen. Äschen sind empfindlicher als Forellen, bei ihnen schon ab etwa 18 °C vorsichtig sein.", "Borderline: fish early in the morning, look for fast, oxygen-rich water, keep fights short and release fish gently. Grayling are more sensitive than trout; with them, be careful from about 18 °C."), "warn"];
     return [T("Angeln einstellen", "Stop fishing"), T("Zu warm: ab etwa 20 °C stehen Forellen unter Stress, der Sauerstoff wird knapp und die Sterblichkeit nach dem Drill steigt. Besser pausieren oder auf andere Arten ausweichen.", "Too warm: from about 20 °C trout are stressed, oxygen runs short and mortality after the fight rises. Better take a break or switch to other species."), "bad"];
   }
-  const INS = [[T("Winter-Steinfliegen, Nemouridae", "Winter stoneflies, Nemouridae"), 0, 8], [T("Zuckmücken", "Midges"), 0, 26], ["Baetidae", 4, 16], ["Heptageniidae / Ephemerellidae", 10, 18], [T("Grabende (Ephemera)", "Burrowers (Ephemera)"), 9, 16], [T("Köcherfliegen", "Caddisflies"), 10, 24], [T("Ameisen, Käfer", "Ants, beetles"), 12, 26], ["Caenidae / Tricos", 14, 26], [T("Heuschrecken, Zikaden", "Grasshoppers, cicadas"), 16, 26]];
+  /* [Name, aktiv ab °C, bis °C, Insektengruppe für Bild und Verweis] */
+  const INS = [[T("Zuckmücken", "Midges"), 0, 26, "midge_larva"], [T("Winter-Steinfliegen", "Winter stoneflies"), 0, 8, "nemouridae"], ["Baetis", 4, 16, "baetidae"], [T("Große Eintagsfliegen", "Burrowing mayflies"), 9, 16, "ephemeridae"], [T("Klammerer, Kriecher", "Clingers, crawlers"), 10, 18, "heptageniidae"], [T("Köcherfliegen", "Caddisflies"), 10, 24, "limnephilidae"], [T("Ameisen, Käfer", "Ants, beetles"), 12, 26, "lasius"], [T("Caenis, Tricos", "Caenis, tricos"), 14, 26, "caenidae"], [T("Heuschrecken", "Grasshoppers"), 16, 26, "caelifera"]];
   function render() {
-    const t = +TI.value; $("#cdTempV").textContent = t + " °C"; $("#cdMk").style.left = (t / 26 * 100) + "%";
-    const [lbl, txt, cls] = act(t), color = $("#cdColor").value, wx = $("#cdWx").value;
+    const t = +TI.value; $("#cdTempV").textContent = t + " °C";
+    const [lbl, txt, cls] = act(t), lvl = t < 4 ? 1 : t < 10 ? 2 : t < 18 ? 4 : t < 20 ? 3 : 1, color = $("#cdColor").value, wx = $("#cdWx").value;
     const colTxt = {klar: T("Feines Vorfach (0,12–0,14 mm), natürliche Farben und kleinere Muster, vorsichtig anschleichen.", "Fine leader (0.12–0.14 mm), natural colors and smaller patterns; approach carefully."), leicht: T("Etwas größere Muster oder Beadheads, Standardvorfach. Gute Bedingungen für Nymphen.", "Slightly larger patterns or beadheads, standard leader. Good conditions for nymphs."), trueb: T("Große, dunkle oder kontrastreiche Muster (Woolly Bugger, San Juan Worm), ruhige Ufernähe, kräftigeres Tippet (ab 0,20 mm). Vorsicht beim Waten.", "Large, dark or high-contrast patterns (Woolly Bugger, San Juan Worm), calm water near the bank, stronger tippet (0.20 mm and up). Be careful when wading.")}[color];
     const wxTxt = {sonne: T("Früh und spät fischen, Schatten nutzen, lange feine Vorfächer; mittags Terrestrials und Tiefwasser-Nymphen.", "Fish early and late, use the shade, long fine leaders; at midday terrestrials and deep-water nymphs."), bedeckt: T("Gute Schlupfbedingungen – Eintagsfliegen (besonders Baetis) steigen oft. Trockenfliegen und Emerger probieren.", "Good hatch conditions – mayflies (especially Baetis) often hatch. Try dry flies and emergers."), regen: T("Baetis-Schlupf wahrscheinlich; Würmer werden ausgeschwemmt, Wurmmuster funktionieren oft.", "Baetis hatch likely; worms get washed in, worm patterns often work."), wind: T("Landinsekten wie Ameisen, Käfer und Hopper am Windufer anbieten; kürzeres, kräftigeres Vorfach.", "Fish terrestrials such as ants, beetles and hoppers along the wind-blown bank; shorter, stronger leader.")}[wx];
-    const ins = INS.filter(([, a, b]) => t >= a && t <= b).map(([n]) => `<span class="chip">${esc(n)}</span>`).join(" ");
-    $("#cdOut").innerHTML = `<article class="card-st ${cls}"><div class="reco-k">${T("Forellenaktivität", "Trout activity")}</div><h3>${esc(lbl)}</h3><p>${esc(txt)}</p></article>
-      <div class="cards2"><article class="card-s"><h4>${T(`Aktive Insekten bei ${t} °C`, `Active insects at ${t} °C`)}</h4><div class="chiprow">${ins}</div><button class="btn" type="button" data-go="now">${T("Passende Gruppen anzeigen →", "Show matching groups →")}</button></article>
+    const ins = INS.map(([n, a, b, id]) => `<button type="button" class="ci-i${t >= a && t <= b ? "" : " off"}" data-open="${id}"><img src="${photo(GROUP_BY_ID[id].img)}" alt="" loading="lazy"><b>${esc(n)}</b><small>${a}–${b} °C</small></button>`).join("");
+    $("#cdOut").innerHTML = `<article class="card-st ${cls}"><div class="reco-k">${T("Forellenaktivität", "Trout activity")}</div><h3>${esc(lbl)}<span class="cd-lv" aria-hidden="true">${[1, 2, 3, 4].map(i => `<i${i <= lvl ? ' class="on"' : ""}></i>`).join("")}</span></h3><p>${esc(txt)}</p></article>
+      <article class="card-s cd-ins"><h4>${T(`Aktive Insekten bei ${t} °C`, `Active insects at ${t} °C`)}</h4><div class="ci">${ins}</div><button class="btn" type="button" data-go="now">${T("Passende Fliege dazu →", "The matching fly →")}</button></article>
+      <div class="cards2">
       <article class="card-s"><h4>${T("Wasserfarbe", "Water color")}</h4><p>${esc(colTxt)}</p></article>
       ${wxTxt ? `<article class="card-s"><h4>${T("Wetter", "Weather")}</h4><p>${esc(wxTxt)}</p></article>` : ""}</div>
       <p class="hint">${T("Richtwerte für Bach- und Regenbogenforelle; einzelne Gewässer und Arten weichen ab. Die Insekten-Spannen sind grobe Erfahrungswerte, entscheidend ist der Schlupf am Wasser.", "Guide values for brown and rainbow trout; individual waters and species vary. The insect ranges are rough rules of thumb; what matters is the actual hatch on the water.")}</p>`;
   }
   $("#condCalc").addEventListener("input", render); render();
   const cdOn = id => { const b = document.querySelector(`.seg[data-input="${id}"] .on`); return b && b.dataset.v ? b.textContent : ""; };
-  sideMenu({name: T("Bedingungen", "Conditions"), panel: $("#condCalc"), tags: () => [$("#cdTempV").textContent, cdOn("cdColor"), cdOn("cdWx")]});
+  sideMenu({name: T("Bedingungen", "Conditions"), panel: $("#condCalc"), tags: () => [cdOn("cdColor"), cdOn("cdWx")]});
   const FT = $("#fTemp");
+  TI.addEventListener("input", render);
   TI.addEventListener("input", () => { if (FT.value !== TI.value) { FT.value = TI.value; FT.dispatchEvent(new Event("input", {bubbles: true})); } });
   FT.addEventListener("input", () => { if (TI.value !== FT.value) { TI.value = FT.value; render(); } });
-  $("#tab-cond").addEventListener("click", e => { if (e.target.closest("[data-go]")) return; });
+  $("#tab-cond").addEventListener("click", e => { const o = e.target.closest("[data-open]"); if (o) openGroup(o.dataset.open); });
 })();
 
 /* ---------- Tab-Hook ---------- */
