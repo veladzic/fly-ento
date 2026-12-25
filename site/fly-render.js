@@ -181,13 +181,15 @@ window.FlyRender = (function () {
     const R = F.r + 14, up = Math.abs(dir.y) > 0.95; lightCam.left = lightCam.bottom = -R; lightCam.right = lightCam.top = R; lightCam.position.copy(F.c).addScaledVector(dir, 300); lightCam.up.set(up ? 1 : 0, up ? 0 : 1, 0); lightCam.lookAt(F.c); lightCam.updateMatrixWorld(); lightCam.updateProjectionMatrix(); mat.multiplyMatrices(lightCam.projectionMatrix, lightCam.matrixWorldInverse); sunDir.value.copy(dir); shPx.value = 2 * R / rt.width;
     const all = F.scene.children, keep = all.map(m => m.material); all.forEach(m => { m.visible = !!m.userData.depth; if (m.visible) m.material = m.userData.depth; }); ren.setRenderTarget(rt); ren.clear(); ren.render(F.scene, lightCam); all.forEach((m, i) => { m.material = keep[i]; m.visible = true; });
   }
+  /* Versatz der Teilbilder in Bildpunkten: glättet Kanten; ein ganzer Punkt macht das stehende Bild sichtbar weicher als das bewegte */
+  const JIT = 0.7;
   /* Ein Teilbild; n = laufende Nummer, lo = beim Drehen */
   function pass(F, cam, n, lo) {
     const sm = lo ? small : big, rt = lo ? rtM : rtP; U.uKeyTex.value = sm[0].depthTexture; U.uAmbTex.value = sm[1].depthTexture; U.uSeed.value = n % 997;
     F.meshes.forEach(m => { const d = m.geometry.userData; if (d && d.full) { m.geometry.setDrawRange(0, lo ? d.cut : d.full); m.material.uniforms.uWid.value = lo ? d.wide : 1; } });
-    const kr = Math.sqrt(halton(n, 2)) * 0.19, ka = halton(n, 3) * TAU; U.uKeyDir.value.copy(KEY).addScaledVector(KA, Math.cos(ka) * kr).addScaledVector(KB, Math.sin(ka) * kr).normalize(); shadowPass(F, sm[0], U.uKeyMat.value, U.uKeyDir.value);
+    const kr = Math.sqrt(halton(n, 2)) * 0.08, ka = halton(n, 3) * TAU; U.uKeyDir.value.copy(KEY).addScaledVector(KA, Math.cos(ka) * kr).addScaledVector(KB, Math.sin(ka) * kr).normalize(); shadowPass(F, sm[0], U.uKeyMat.value, U.uKeyDir.value);
     { const y = -0.55 + 1.55 * Math.sqrt(halton(n, 5)), q = Math.sqrt(Math.max(0, 1 - y * y)), h = halton(n, 7) * TAU; U.uAmbDir.value.set(q * Math.cos(h), y, q * Math.sin(h)).normalize(); shadowPass(F, sm[1], U.uAmbMat.value, U.uAmbDir.value); }
-    const c2 = cam.clone(); c2.setViewOffset(W, H, halton(n, 11) - 0.5, halton(n, 13) - 0.5, W, H);
+    const c2 = cam.clone(); c2.setViewOffset(W, H, (halton(n, 11) - 0.5) * JIT, (halton(n, 13) - 0.5) * JIT, W, H);
     c2.updateMatrixWorld(); c2.matrixWorldInverse.copy(c2.matrixWorld).invert(); U.uInvVP.value.multiplyMatrices(c2.projectionMatrix, c2.matrixWorldInverse).invert(); U.uAsp.value = W / H; U.uPx.value = 2 * Math.tan(cam.fov * Math.PI / 360) / H * 0.35;
     ren.setRenderTarget(rt); ren.setClearColor(0x000000, 1); ren.clear(); ren.render(F.scene, c2);
     blendMat.uniforms.uA.value = rtA.texture; blendMat.uniforms.uB.value = rt.texture; blendMat.uniforms.uF.value = 1 / n; quad.material = blendMat; ren.setRenderTarget(rtB); ren.render(quadScene, quadCam); const t = rtA; rtA = rtB; rtB = t;
@@ -195,7 +197,7 @@ window.FlyRender = (function () {
   const px = new Uint8Array(4), pf = new Float32Array(4);
   /* wartet, bis die Grafikkarte fertig ist: nur so stimmt die gemessene Zeit */
   function sync() { const gl = ren.getContext(); ren.setRenderTarget(rtA); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.FLOAT, pf); }
-  const SHARP = 0.6;
+  const SHARP = 1;
   function show(sharp) { outMat.uniforms.uTex.value = rtA.texture; outMat.uniforms.uSh.value.set(1 / W, 1 / H, sharp || 0); quad.material = outMat; ren.setRenderTarget(null); ren.render(quadScene, quadCam); const gl = ren.getContext(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); }
   /* Bildausschnitt aus den Maßen der fertigen Fliege, auch in den Bindeschritten */
   function camera(F, asp, yaw, pit, zoom) {
@@ -217,11 +219,11 @@ window.FlyRender = (function () {
     kick();
   }
   function step(v) {
-    init(); const mv = moving(v), dpr = Math.min(2, window.devicePixelRatio || 1), box = v.cv.getBoundingClientRect(), snap = (a, l) => Math.max(2, Math.round((a + l) * dpr) - Math.round(a * dpr)), pw = snap(box.left, box.width || v.host.clientWidth), ph = snap(box.top, box.height || v.host.clientHeight), k = Math.min(1, 1600 / pw) * (mv ? scl : 1), w = Math.max(2, Math.round(pw * k)), h = Math.max(2, Math.round(ph * k));
+    init(); const mv = moving(v), dpr = Math.min(mv ? 2 : 3, window.devicePixelRatio || 1), box = v.cv.getBoundingClientRect(), snap = (a, l) => Math.max(2, Math.round((a + l) * dpr) - Math.round(a * dpr)), pw = snap(box.left, box.width || v.host.clientWidth), ph = snap(box.top, box.height || v.host.clientHeight), k = Math.min(1, 1600 / pw) * (mv ? scl : 1), w = Math.max(2, Math.round(pw * k)), h = Math.max(2, Math.round(ph * k));
     if (cur !== v || w !== v.w || h !== v.h || mv !== v.was) { cur = v; v.w = w; v.h = h; v.was = mv; v.n = 0; v.ms = 0; } if (mv) v.n = 0;
     const t0 = performance.now(); size(w, h); const F = fly(v.build, v.only), s = v.spin ? [v.yaw, v.pit] : side(F), cam = camera(F, w / h, s[0], s[1], v.spin ? v.zoom : 1), t1 = performance.now();
     if (mv) for (let i = 0; i < mvS; i++) pass(F, cam, ++v.n, true); else { const near = performance.now() - v.mv < 900 ? 9 : 16; let i = 0; do { pass(F, cam, ++v.n, false); sync(); i++; } while (v.n < v.N && i < 10 && performance.now() - t1 < near); }
-    if (v.n > 3 || mv || v.drawn) { if (!mv && v.drawn && v.n < 4) return; show(mv ? 0 : SHARP); if (v.cv.width !== w || v.cv.height !== h) { v.cv.width = w; v.cv.height = h; } v.cv.getContext("2d").drawImage(ren.domElement, 0, 0); if (!v.drawn) { v.drawn = true; if (v.onready) v.onready(); } }
+    if (v.n > 3 || mv || v.drawn) { if (!mv && v.drawn && v.n < 8) return; show(mv ? 0 : SHARP); if (v.cv.width !== w || v.cv.height !== h) { v.cv.width = w; v.cv.height = h; } v.cv.getContext("2d").drawImage(ren.domElement, 0, 0); if (!v.drawn) { v.drawn = true; if (v.onready) v.onready(); } }
     const ms = performance.now() - t1;
     /* so viele Teilbilder pro Bild, wie das Gerät flüssig schafft; reicht eines nicht, wird beim Drehen kleiner gerechnet */
     if (mv) { if (ms > 18) { fast = 0; if (++slow > 1) { slow = 0; if (mvS > 1) mvS--; else if (scl > 0.5) scl *= 0.85; } } else { slow = 0; if (ms < 7 && ++fast > 6) { fast = 0; if (scl < 1) scl = Math.min(1, scl * 1.2); else if (mvS < 6) mvS++; } } }

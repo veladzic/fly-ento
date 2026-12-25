@@ -7,6 +7,7 @@ const de = o => (o && typeof o === "object" && "de" in o ? o.de : o);
 const { O } = require("./fly_overrides.js");
 const { EXTRA } = require("./extra_flies.js");
 const { C } = require("./fly_factcheck.js");
+const { CDC } = require("./cdc_flies.js");
 const parts = require("./fly_parts.js");
 EXTRA.forEach(f => { if (!d.FLIES.some(x => x.id === f.id)) d.FLIES.push(f); });
 d.MATERIALS.body.push({ id: "foam", de: "Schaumstoff", en: "Foam" }, { id: "rubber", de: "Gummi / Silikon", en: "Rubber" });
@@ -18,14 +19,16 @@ d.SLOT_DEFS.body.hasStyle = true;
 d.SLOT_DEFS.hook.hasStyle = true;
 d.FLIES.forEach(f => { if (O[f.id]) O[f.id](f); });
 Object.keys(C).forEach(id => { const f = d.FLIES.find(x => x.id === id); if (!f) throw new Error("Faktencheck: Muster fehlt " + id); C[id](f); if (f.steps.length !== f.stepParts.length) throw new Error("Schritte passen nicht: " + id); });
+CDC.forEach(({ nameEn, ...f }) => { if (d.FLIES.some(x => x.id === f.id)) throw new Error("Muster doppelt: " + f.id); d.FLIES.push(f); });
 parts.apply(d);
 const out = {
   SIZES: d.SIZES,
   COLORS: d.COLORS.map(c => ({ id: c.id, n: c.de, hex: c.hex, metal: !!c.metal, barred: !!c.barred })),
   MATERIALS: Object.fromEntries(Object.entries(d.MATERIALS).map(([k, v]) => [k, v.map(m => ({ id: m.id, n: m.de }))])),
-  SLOT_DEFS: Object.fromEntries(Object.entries(d.SLOT_DEFS).map(([k, v]) => [k, { n: v.de, optional: !!v.optional, color: !!v.hasColor, size: !!v.hasSize, weight: !!v.hasWeight, style: !!v.hasStyle, len: !!v.hasLength, sweep: !!v.hasSweep, color2: !!v.hasColor2 }])),
+  SLOT_DEFS: Object.fromEntries(Object.entries(d.SLOT_DEFS).map(([k, v]) => [k, { n: v.de, optional: !!v.optional, color: !!v.hasColor, size: !!v.hasSize, weight: !!v.hasWeight, style: !!v.hasStyle, len: !!v.hasLength, sweep: !!v.hasSweep, color2: !!v.hasColor2, dens: !!v.hasDens }])),
   SLOT_ORDER: d.SLOT_ORDER,
   OLD: d.OLD,
+  OLD2: d.OLD2,
   TYPES: { dry: "Trockenfliege", nymph: "Nymphe", streamer: "Streamer" },
   DIFF: { 1: "Einfach", 2: "Mittel", 3: "Fortgeschritten" },
   FLIES: d.FLIES.map(f => ({
