@@ -450,13 +450,15 @@ const recSrc = r => [r.vid && [T("Orvis-Bindevideo: ", "Orvis tying video: ") + 
   const num = n => decSep(n);
   /* X-Zahl aus dem Durchmesser: 0X = 0,011 Zoll, je X 0,001 Zoll dünner; dicker als 0X heißt 01X, 02X … (wie bei Cortland) */
   const xOf = mm => { const x = Math.round(11 - mm / .0254); return x >= 0 ? x + "X" : "0" + -x + "X"; };
-  const inch = mm => decSep("0.") + String(Math.round(mm / .0254)).padStart(3, "0") + "″";
+  const inch = mm => { const k = mm / .0254, q = Math.round(k); return decSep("0.") + String(Math.abs(k - q) > .4 ? Math.floor(k) : q).padStart(3, "0") + (Math.abs(k - q) > .4 ? "5″" : "″"); };
   /* Tragkraft in lb: Orvis-Tabellenwert, sonst grob aus dem Durchmesser geschätzt (mit „ca.“) */
   const rowOf = mm => X.concat(THICK.map(([d, lb, hk]) => [null, d, lb, hk])).find(r => Math.abs(r[1] - mm) < .006);
   const lbOf = mm => { const r = rowOf(mm); if (r) return num(r[2]); const lb = 2.2046 * (mm <= .28 ? 97.8 * mm * mm : 7 * Math.pow(mm / .28, 1.6)); return T("ca. ", "approx. ") + (lb < 10 ? nf(lb, 1) : Math.round(lb)); };
   const dTxt = mm => `${nf(mm, mm < .1 ? 3 : 2)} mm`;
   const xlbP = p => (p.xTxt || xOf(p.d)) + (p.nolb ? "" : ` · ${p.lb || lbOf(p.d)} lb`);
   const ftS = f => (f % 1 ? nf(f, 1) : String(f)) + " ft";
+  /* Teile heißen nach dem Durchmesser in mm, die Zollangabe steht klein darunter */
+  const nameMm = (p, n) => / mm/.test(n) ? n : /^Tippet( \d+X)?$/.test(n) ? "Tippet " + dTxt(p.d) : n + " · " + dTxt(p.d);
   const lenS = p => p.unk ? T("variabel", "variable") : p.len >= 1 ? nf(p.len, 1) + " m" : cm(p.len) + " cm";
   const XT = THICK.map(([d, lb, hk]) => [xOf(d), d, lb, hk]).concat(X.map(([x, d, lb, hk]) => [x + "X", d, lb, hk]));
   $("#xTable").innerHTML = `<thead><tr><th>${T("Stärke", "Size")}</th><th>${T("Durchmesser", "Diameter")}</th><th>${T("Tragkraft Nylon", "Breaking strength (nylon)")}</th><th>${T("Fliegengrößen", "Fly sizes")}</th></tr></thead><tbody>${XT.map(([x, d, lb, hk]) => `<tr><td>${x}</td><td>${dTxt(d)}<br><small class="xlb">${inch(d)}</small></td><td>${num(lb)} lb<br><small class="xlb">${nf(lb / 2.2046, 1)} kg</small></td><td>${hk}</td></tr>`).join("")}</tbody><tfoot><tr><td colspan="4" class="hint">${T(`Durchmesser genormt: 0X = 0,011″, je X 0,001″ dünner. Tragkraft und Fliegengrößen aus der Orvis-Tippet-Tabelle (SuperStrong-Nylon); andere Hersteller weichen ab, z. B. RIO Powerflex 4X 2,9 kg. Dicker als 0X nennt Orvis nur den Durchmesser; Cortland schreibt 01X = 0,012″, 02X = 0,013″, andere zählen anders.`, `Standardized diameters: 0X = 0.011″, each X 0.001″ thinner. Breaking strength and fly sizes from the Orvis tippet chart (SuperStrong nylon); other manufacturers differ, e.g. RIO Powerflex 4X 2.9 kg. For sizes thicker than 0X, Orvis lists only the diameter; Cortland labels 01X = 0.012″, 02X = 0.013″, others count differently.`)}</td></tr></tfoot>`;
@@ -493,11 +495,11 @@ const recSrc = r => [r.vid && [T("Orvis-Bindevideo: ", "Orvis tying video: ") + 
     const ring = {n: T("Tippetring", "Tippet ring"), kind: "ring", len: 0, d: 0, sz: "2 mm", mat: T("Tippetring 2 mm", "Tippet ring 2 mm")};
     const IN = .0254, tMat = x => o.mat === "fc" ? `${x}X Fluorocarbon` : T(`${x}X weiches Nylon`, `${x}X soft nylon`);
     /* Trockenfliege und Indikator: Formeln mit höchstens 4 Knoten aus LeaderCalc (Global FlyFisher). Längen in Zoll, Durchmesser in Zoll. */
-    const sec = (lenIn, dIn, c, n, extra = {}) => ({n, len: lenIn * IN, d: dIn * 25.4, nolb: true, c, mat: T(`Monofil ${inch(dIn * 25.4)} (${nf(dIn * 25.4, 2)} mm)`, `Monofilament ${inch(dIn * 25.4)} (${nf(dIn * 25.4, 2)} mm)`), ...extra});
-    const chain = ps => ps.map(p => `${inch(p.d)} ${p.len >= 1 ? nf(p.len, 2) + " m" : cm(p.len) + " cm"}`).join(" → ");
+    const sec = (lenIn, dIn, c, n, extra = {}) => ({n, len: lenIn * IN, d: dIn * 25.4, nolb: true, c, mat: T(`Monofil ${dTxt(dIn * 25.4)} (${inch(dIn * 25.4)})`, `Monofilament ${dTxt(dIn * 25.4)} (${inch(dIn * 25.4)})`), ...extra});
+    const chain = ps => ps.map(p => `${p.len >= 1 ? nf(p.len, 2) + " m" : cm(p.len) + " cm"} (${dTxt(p.d)})`).join(" → ");
     const KNOT = ps => { const j = ps.slice(1).filter((p, i) => ps[i].d - p.d > .0021 * 25.4).length;
-      return T(`${j === 1 ? "Ein Übergang ist" : j + " Übergänge sind"} größer als 0,002″ (0,05 mm). Dort den Chirurgenknoten nehmen: Er verbindet auch sehr unterschiedliche Durchmesser und ist stark und schnell gebunden, aber nicht so glatt. Der Blutknoten ist nur für Stücke gedacht, die höchstens 0,002″ auseinanderliegen.`,
-        `${j === 1 ? "One step down is" : j + " steps down are"} larger than 0.002″ (0.05 mm). Use the surgeon’s knot there: it joins even very different diameters and is strong and quick to tie, but not as smooth. The blood knot is meant only for pieces no more than 0.002″ apart.`); };
+      return T(`${j === 1 ? "Ein Übergang ist" : j + " Übergänge sind"} größer als 0,05 mm (0,002″). Dort den Chirurgenknoten nehmen: Er verbindet auch sehr unterschiedliche Durchmesser und ist stark und schnell gebunden, aber nicht so glatt. Der Blutknoten ist nur für Stücke gedacht, die höchstens 0,002″ auseinanderliegen.`,
+        `${j === 1 ? "One step down is" : j + " steps down are"} larger than 0.05 mm (0.002″). Use the surgeon’s knot there: it joins even very different diameters and is strong and quick to tie, but not as smooth. The blood knot is meant only for pieces no more than 0.002″ apart.`); };
     if (type === "dry") {
       /* Längen in Zoll je Vorfachlänge in ft, aus den LeaderCalc-Tabellen. */
       const DRY3 = {8: [43, 11, 43], 8.5: [45, 11, 45], 9: [48, 12, 48], 9.5: [51, 13, 51], 10: [53, 13, 53], 10.5: [56, 14, 56], 11: [59, 15, 59], 11.5: [61, 15, 61], 12: [64, 16, 64]};
@@ -510,7 +512,7 @@ const recSrc = r => [r.vid && [T("Orvis-Bindevideo: ", "Orvis tying video: ") + 
       if (min && xT <= 5) { L = DRY3[ft]; D = [.013, .010]; }
       else if (min) { L = DRY4[ft]; D = [.013, .010, .007]; }
       else { L = ALLP[ft]; D = xT === 8 ? [.018, .011, .005] : xT >= 6 ? [.018, .012, .007] : xT >= 4 ? [.020, .014, .008] : [.022, .015, .010]; }
-      D.forEach((d, i) => parts.push(sec(L[i], d, i === 0 ? "base" : "mid", i === 0 ? T(`Basis ${inch(d * 25.4)}`, `Butt ${inch(d * 25.4)}`) : inch(d * 25.4))));
+      D.forEach((d, i) => parts.push(sec(L[i], d, i === 0 ? "base" : "mid", i === 0 ? T(`Basis ${dTxt(d * 25.4)}`, `Butt ${dTxt(d * 25.4)}`) : dTxt(d * 25.4))));
       const tl = L[L.length - 1] * IN;
       parts.push({n: `Tippet ${xT}X`, len: tl, d: dT, c: "tip", mat: tMat(xT), fly: true});
       const k = parts.length - 1;
@@ -522,7 +524,7 @@ const recSrc = r => [r.vid && [T("Orvis-Bindevideo: ", "Orvis tying video: ") + 
           `Rule of thumb: leader as long as the rod, here ${ftS(o.rodFt)}.${Math.abs(ft - want) > .01 ? ` The formula only exists from ${FMIN} to ${FMAX} ft, so ${ftS(ft)}.` : ""} For shallow, low or very clear water choose “Long”.`));
       if (o.wt < WT[0] || o.wt > WT[1]) note("laenge", T(`Die Formel ist für Schnurklasse ${WT[0]}–${WT[1]} angegeben, nicht für Klasse ${o.wt}.`, `The formula is given for line weight ${WT[0]}–${WT[1]}, not for ${o.wt} weight.`));
       else if (o.wt <= 3 || o.wt >= 6) note("laenge", T(`Für Klasse ${o.wt} passt nur ${min ? "Minimal" : "Allround"}: Minimal ist für Schnurklasse 1–5 angegeben, Allround für 4–7.`, `For ${o.wt} weight only ${min ? "Minimal" : "Allround"} fits: Minimal is given for line weight 1–5, Allround for 4–7.`));
-      note("aufbau", min ? T("Gedacht für die frei treibende Trockenfliege (Dead Drift). Bei 3X bis 5X sind es nur drei Teile; für 6X und 7X kommt ein Zwischenstück 0,007″ dazu.", "Designed for the free-drifting dry fly (dead drift). For 3X to 5X there are only three sections; for 6X and 7X an intermediate section of 0.007″ is added.")
+      note("aufbau", min ? T("Gedacht für die frei treibende Trockenfliege (Dead Drift). Bei 3X bis 5X sind es nur drei Teile; für 6X und 7X kommt ein Zwischenstück mit 0,18 mm (0,007″) dazu.", "Designed for the free-drifting dry fly (dead drift). For 3X to 5X there are only three sections; for 6X and 7X an intermediate section of 0.18 mm (0.007″) is added.")
         : T("Schnell gebunden und für fast jede Situation geeignet; laut Formel ein gutes Vorfach, um das Binden zu lernen.", "Quick to tie and suitable for almost any situation; according to the formula, a good leader for learning to tie leaders."));
       note("knoten", KNOT(parts));
       if (xT !== o.x) note("tippet", T(`Für #${o.hook} ergibt die Regel ${o.x}X; die Formel geht von ${lo}X bis ${hi}X, deshalb ${xT}X.`, `For #${o.hook} the rule gives ${o.x}X; the formula runs from ${lo}X to ${hi}X, so ${xT}X.`));
@@ -542,8 +544,8 @@ const recSrc = r => [r.vid && [T("Orvis-Bindevideo: ", "Orvis tying video: ") + 
       const reach = f => (IND[f][1] + IND[f][2]) * IN;
       const fit = [12, 12.5, 13, 13.5, 14].find(f => reach(f) >= D) || 14, cap = Math.max(12, Math.min(14, Math.floor(maxFt * 2 + 1e-9) / 2)), ft = Math.min(fit, cap);
       const [lb, lm, lt] = IND[ft], tip = lt * IN, mid = lm * IN, pos = D - tip;
-      parts.push(sec(lb, .012, "base", T("Basis 0,012″", "Butt 0.012″")));
-      parts.push(sec(lm, .011, "mid", T("Mittelteil 0,011″", "Midsection 0.011″"), {indOn: true, indAt: 1 - Math.min(mid, Math.max(0, pos)) / mid, indTxt: T("● Indikator", "● Indicator"), fly: n === 2 ? "drop" : undefined}));
+      parts.push(sec(lb, .012, "base", T("Basis 0,30 mm", "Butt 0.30 mm")));
+      parts.push(sec(lm, .011, "mid", T("Mittelteil 0,28 mm", "Midsection 0.28 mm"), {indOn: true, indAt: 1 - Math.min(mid, Math.max(0, pos)) / mid, indTxt: T("● Indikator", "● Indicator"), fly: n === 2 ? "drop" : undefined}));
       parts.push({n: n === 2 ? T("Tippet bis Endfliege", "Tippet to point fly") : "Tippet 5X", len: tip, d: X[5][1], c: "tip", mat: "5X Fluorocarbon", fly: true});
       const dist = Math.min(tip + mid, Math.max(tip, D));
       note("aufbau", T(`Aufbau ${ftS(ft)} (${nf(ft * .3048, 2)} m) für Schwimmschnur Klasse 5–6: ${chain(parts)} (Fluorocarbon). 3 Teile, 2 Knoten.`,
@@ -655,11 +657,11 @@ const recSrc = r => [r.vid && [T("Orvis-Bindevideo: ", "Orvis tying video: ") + 
   function svg(sp) {
     /* Zeichenfläche so breit wie der Platz, damit die Schrift gleich groß bleibt; rechts Platz für die Endfliege. */
     const box = ($("#leaderSvg").clientWidth || 640) - 14, VW = Math.round(Math.max(600, Math.min(1200, box))), pad = 14, END = 48, WF = VW - 2 * pad - END;
-    const label = p => p.short || (p.n.length > 16 ? p.n.split(/[ ,]/)[0] : p.n);
+    const label = p => { const t = p.short || (p.n.length > 19 ? p.n.split(/[ ,]/)[0] : p.n); return /^Tippet/.test(t) ? nameMm(p, t) : t; }, thick = p => / mm/.test(label(p)) ? inch(p.d) : dTxt(p.d);
     const drawn = sp.parts.filter(p => p.len > 0), total = drawn.reduce((s, p) => s + p.len, 0);
     /* Mit Rute: Vorfach und Rute im selben Maßstab, damit man sieht, wie lang das Vorfach im Vergleich ist. */
     const rodM = sp.rodFt ? sp.rodFt * .3048 : 0, span = Math.max(total, rodM), W = WF * total / span;
-    const need = drawn.map(p => Math.max(label(p).length * 7.4, Math.max(lenS(p).length, dTxt(p.d).length, xlbP(p).length) * 7) + (p.fly === "drop" ? 30 : 18));
+    const need = drawn.map(p => Math.max(label(p).length * 7.4, Math.max(lenS(p).length, thick(p).length, xlbP(p).length) * 7) + (p.fly === "drop" ? 30 : 18));
     const ws = fitW(drawn.map(p => p.len), need, W);
     let x = pad, i = 0, indX = null, h = "";
     sp.parts.forEach(p => {
@@ -667,7 +669,7 @@ const recSrc = r => [r.vid && [T("Orvis-Bindevideo: ", "Orvis tying video: ") + 
       if (!(p.len > 0)) return;
       const w = ws[i++], y = 64;
       h += `<line x1="${x}" y1="${y}" x2="${x + w}" y2="${y}" stroke="${COL[p.c]}" stroke-width="${Math.max(2, p.d * 12)}" stroke-linecap="round"${p.unk ? ' stroke-dasharray="10 8"' : ""}/>`;
-      h += `<text x="${x + w / 2}" y="40" text-anchor="middle" class="lt">${esc(label(p))}</text><text x="${x + w / 2}" y="26" text-anchor="middle" class="lt2">${lenS(p)}</text><text x="${x + w / 2}" y="100" text-anchor="middle" class="lt2">${dTxt(p.d)}</text><text x="${x + w / 2}" y="114" text-anchor="middle" class="lt3">${xlbP(p)}</text>`;
+      h += `<text x="${x + w / 2}" y="40" text-anchor="middle" class="lt">${esc(label(p))}</text><text x="${x + w / 2}" y="26" text-anchor="middle" class="lt2">${lenS(p)}</text><text x="${x + w / 2}" y="100" text-anchor="middle" class="lt2">${thick(p)}</text><text x="${x + w / 2}" y="114" text-anchor="middle" class="lt3">${xlbP(p)}</text>`;
       if (p.indOn) { indX = x + w * Math.min(.96, Math.max(.04, p.indAt ?? .4)); h += `<circle cx="${indX}" cy="64" r="9" fill="${COL.ind}" stroke="#fff" stroke-width="2"/><text x="${indX}" y="12" text-anchor="middle" class="lt" style="fill:${COL.ind}">${T("Indikator", "Indicator")}</text>`; }
       if (p.fly === "drop") { const dx = x + w - 4; h += `<path d="M${dx} 64v28" stroke="${COL.tip}" stroke-width="2" fill="none"/><path d="M${dx - 4} 92v8c0 6 8 6 8 0" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/>`; }
       if (p.drops && p.drops > 1) { const dx = x + w * .5; h += `<path d="M${dx} 64v28" stroke="${COL.tip}" stroke-width="2" fill="none"/><path d="M${dx - 4} 92v8c0 6 8 6 8 0" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/>`; }
@@ -697,7 +699,7 @@ const recSrc = r => [r.vid && [T("Orvis-Bindevideo: ", "Orvis tying video: ") + 
       if (p.kind === "ring") { h += `<circle cx="${L}" cy="${y + 10}" r="6" fill="#fff" stroke="#6B7570" stroke-width="2.5"/><text x="${L + 22}" y="${y + 15}" class="lv2">${T("Tippetring", "Tippet ring")}${p.sz ? " " + p.sz : ""}</text>`; y += 22; return; }
       const sh = Math.max((p.indOn ? 130 : 60) + (p.drops || 0) * 30, p.len / total * 170), fr = Math.min(1, Math.max(0, p.indAt ?? 0)), m = p.indOn ? (fr <= .5 ? y + sh - 40 : y + 30) : y + sh / 2;
       h += `<line x1="${L}" y1="${y}" x2="${L}" y2="${y + sh}" stroke="${COL[p.c]}" stroke-width="${Math.max(2.5, p.d * 14)}" stroke-linecap="round"${p.unk ? ' stroke-dasharray="10 8"' : ""}/>`;
-      h += `<text x="${L + 22}" y="${m - 10}" class="lv">${esc(p.n)}</text><text x="${L + 22}" y="${m + 8}" class="lv2">${lenS(p)} · ${dTxt(p.d)}</text><text x="${L + 22}" y="${m + 26}" class="lv3">${xlbP(p)}</text>`;
+      h += `<text x="${L + 22}" y="${m - 10}" class="lv">${esc(nameMm(p, p.n))}</text><text x="${L + 22}" y="${m + 8}" class="lv2">${lenS(p)} · ${inch(p.d)}</text><text x="${L + 22}" y="${m + 26}" class="lv3">${xlbP(p)}</text>`;
       if (p.indOn) { const cy = y + 14 + (sh - 28) * fr; h += `<circle cx="${L}" cy="${cy}" r="10" fill="${COL.ind}" stroke="#fff" stroke-width="2"/><text x="${L + 22}" y="${cy + 5}" class="lv" style="fill:${COL.ind}">${p.indTxt || T("● Indikator", "● Indicator")}${sp.ind ? T(` · ${nf(sp.ind, 2)} m bis ${sp.flies === 2 ? "Endfliege" : "Fliege"}`, ` · ${nf(sp.ind, 2)} m to ${sp.flies === 2 ? "point fly" : "fly"}`) : ""}</text>`; }
       if (p.drops && p.drops > 1) h += hook(L, y + sh * .3);
       if (p.fly === "drop") h += hook(L, y + sh - 12);

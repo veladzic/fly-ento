@@ -22,7 +22,7 @@ CDC.forEach(({ nameEn, ...f }) => { if (d.FLIES.some(x => x.id === f.id)) throw 
 const { REDO, NEW, DROP } = require("./streamer_flies.js");
 parts.apply(d); parts.redo(d, REDO);
 NEW.forEach(({ nameEn, ...f }) => { if (d.FLIES.some(x => x.id === f.id)) throw new Error("Muster doppelt: " + f.id); d.FLIES.push(f); });
-parts.hooks5(d); parts.check(d);
+parts.hooks5(d); parts.retie(d); parts.check(d);
 DROP.forEach(id => { if (!d.FLIES.some(f => f.id === id)) throw new Error("Muster fehlt: " + id); ["OLD", "OLD2", "OLD3", "OLD4", "OLD5"].forEach(k => delete d[k][id]); }); d.FLIES = d.FLIES.filter(f => !DROP.includes(f.id));
 require("./fly_era.js")(d.FLIES);
 /* Umriss je Haken aus dem 3D-Modell, damit Auswahl und Bild dieselbe Form zeigen */

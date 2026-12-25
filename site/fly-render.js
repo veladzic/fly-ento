@@ -4,8 +4,8 @@
    Braucht three.js und WebGL 2; ohne das bleibt im Baukasten das fertige Bild des Musters stehen */
 window.FlyRender = (function () {
   const T3 = THREE, FM = FlyModel, TAU = Math.PI * 2;
-  /* je Fasermaterial: Glanz, Schärfe des Glanzes, Durchlicht, Farbschimmer (1 = Pfauengras, 2 = Flash) */
-  const FIB = { hackle: [0.38, 70, 0.75, 0], post: [0.35, 40, 0.8, 0], elk: [0.24, 45, 0.35, 0], fur: [0.2, 18, 0.4, 0], pt: [0.3, 30, 0.3, 0], herl: [0.38, 26, 0.08, 1], mara: [0.22, 22, 0.8, 0], chen: [0.3, 24, 0.45, 0], flash: [1.9, 34, 0.5, 2], deer: [0.22, 22, 0.35, 0] };
+  /* je Fasermaterial: Glanz, Schärfe des Glanzes, Durchlicht, Farbschimmer (1 = Pfauengras, 2 = Flash, 3 = Glitzer-Dubbing: verdrehte, durchscheinende Folienfasern) */
+  const FIB = { hackle: [0.38, 70, 0.75, 0], post: [0.35, 40, 0.8, 0], elk: [0.24, 45, 0.35, 0], fur: [0.2, 18, 0.4, 0], pt: [0.3, 30, 0.3, 0], herl: [0.38, 26, 0.08, 1], mara: [0.22, 22, 0.8, 0], chen: [0.3, 24, 0.45, 0], flash: [1.9, 34, 0.5, 2], ice: [0.9, 40, 1.7, 3], deer: [0.22, 22, 0.35, 0] };
   const KIND = { metal: 0, thread: 1, varnish: 2, bead: 3, fur: 4, gloss: 5, floss: 6, tinsel: 7, foam: 8, rubber: 9, skin: 10, quill: 11, eye: 12, glass: 13 };
   const NOISE = `
     float h12(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
@@ -34,24 +34,30 @@ window.FlyRender = (function () {
     void main(){vec3 wp=position;${depth ? "vec3 V=uSunDir;float mw=uPx;" : "vec3 V=normalize(cameraPosition-wp);float mw=uPx*length(cameraPosition-wp);"}
       vec3 b=cross(aT,V);float l=length(b);b=l>1e-4?b/l:normalize(cross(aT,V+vec3(.01,.02,.03)));float tw=aA.y*uWid,w=max(tw,mw);
       wp+=b*aA.x*w*.5;vP=wp;vT=aT;vB=b;vA=vec4(aA.x,aA.z,aA.w,tw/w);vC=aC;vO=aO;gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);}`;
-  const depthFS = HEAD + `varying vec4 vA;uniform float uSeed,uFib;void main(){if(uFib>.5&&h12(gl_FragCoord.xy+uSeed*3.7)>vA.w)discard;gl_FragColor=vec4(1.);}`;
+  const depthFS = HEAD + `varying vec4 vA;uniform float uSeed,uFib;void main(){if(uFib>.5&&h12(gl_FragCoord.xy+uSeed*3.7)>vA.w*(uFib>1.5?.38:1.))discard;gl_FragColor=vec4(1.);}`;
   const fibFS = COMMON + `
     uniform vec4 uMat;varying vec3 vP,vT,vB,vC;varying vec4 vA;varying float vO;
     void main(){if(h12(gl_FragCoord.xy+uSeed*5.1+vA.z*91.)>vA.w)discard;
+      if(uMat.w>2.5&&h12(gl_FragCoord.yx+uSeed*7.7+vA.z*53.+11.)>mix(.34,.88,vA.x*vA.x))discard;
       vec3 V=normalize(cameraPosition-vP),T=normalize(vT),B=vB;if(dot(B,B)<1e-3)B=cross(T,V)+1e-3;B=normalize(B);vec3 Q=normalize(cross(B,T)+1e-5);if(dot(Q,V)<0.)Q=-Q;float s=clamp(vA.x,-1.,1.);vec3 N=normalize(B*s+Q*sqrt(max(0.,1.-s*s)));
       vec3 alb=clamp(vC,0.,1.)*(.86+.28*clamp(vA.z,0.,1.));vec3 L=uKeyDir;
       if(uMat.w>.5&&uMat.w<1.5){float a=dot(N,normalize(L+V))*2.2+vA.z*1.4+vA.y;vec3 ir=.5+.5*cos(6.283*(a*.55+vec3(.62,.28,.02)));alb=mix(alb,alb*.55+ir*ir*vec3(.11,.15,.065),.55);}
-      if(uMat.w>1.5){float a=dot(T,V)*1.7+vA.z*2.1+vA.y*5.;vec3 ir=.5+.5*cos(6.283*(a+vec3(0.,.33,.67)));alb=mix(alb,alb*.75+ir*.22,.24);}
+      if(uMat.w>1.5&&uMat.w<2.5){float a=dot(T,V)*1.7+vA.z*2.1+vA.y*5.;vec3 ir=.5+.5*cos(6.283*(a+vec3(0.,.33,.67)));alb=mix(alb,alb*.75+ir*.22,.24);}
       float tint=mix(.75,1.12,sqrt(max(0.,1.-s*s)));
       float bi=.55,sh=shad(uKeyTex,uKeyMat,vP,bi,.30,.0011);
       float sTL=sqrt(max(0.,1.-pow(dot(T,L),2.))),dif=mix(max(dot(N,L),0.),sTL*.55,.55);
       vec3 H=normalize(L+V);vec3 T1=normalize(T+N*.10),T2=normalize(T-N*.16);
       float s1=pow(sqrt(max(0.,1.-pow(dot(T1,H),2.))),uMat.y*3.),s2=pow(sqrt(max(0.,1.-pow(dot(T2,H),2.))),uMat.y*.8);
-      vec3 spec=(uMat.w>1.5?mix(alb*.55,vec3(.30),.3):vec3(.30))*s1*uMat.x+sqrt(alb)*.32*s2*uMat.x;float bt=pow(clamp(dot(-V,L)*.5+.5,0.,1.),3.)*sTL;vec3 tr=alb*sqrt(alb)*bt*uMat.z*1.2;
+      vec3 spec=(uMat.w>1.5&&uMat.w<2.5?mix(alb*.55,vec3(.30),.3):vec3(.30))*s1*uMat.x+sqrt(alb)*.32*s2*uMat.x;float bt=pow(clamp(dot(-V,L)*.5+.5,0.,1.),3.)*sTL;vec3 tr=alb*sqrt(alb)*bt*uMat.z*1.2;
       vec3 c=uKeyCol*sh*(alb*dif*tint+spec*smoothstep(-.2,.3,dot(Q,L)+.4)+tr);
       vec3 am=irr(N);float ao=clamp(vO,0.,1.);if(uAmbOn>.5){float as=shad(uAmbTex,uAmbMat,vP,bi,.22,.0011);float sA=sqrt(max(0.,1.-pow(dot(T,uAmbDir),2.)));ao*=mix(.10,1.,as)*(.55+.65*sA)*1.12;}else ao*=.62;
       c+=am*ao*(alb*tint*(1.+.25*uMat.z)+env(reflect(-V,N),.6)*.035*uMat.x);
       float rs=sqrt(max(0.,1.-pow(dot(T,normalize(RIM+V)),2.)));c+=vec3(.50,.68,.95)*(pow(rs,30.)*.13*min(uMat.x,1.2)+alb*uMat.z*.34*pow(clamp(dot(-V,RIM)*.5+.5,0.,1.),2.))*ao;
+      /* Glitzer-Dubbing: jede Faser ist ein verdrehter Folienstreifen. Ihre Flächen spiegeln Lampe und Gegenlicht nur in einem schmalen Winkel (Funkeln), die Farbe hängt vom Blickwinkel ab */
+      if(uMat.w>2.5){float w=vA.z*43.+vA.y*(7.+16.*fract(vA.z*7.31))+2.*vn(vec2(vA.y*9.,vA.z*97.));vec3 F=normalize(Q*cos(w)+B*sin(w)+T*.8*(vn(vec2(vA.y*13.+5.,vA.z*61.))-.5));if(dot(F,V)<0.)F=-F;
+        float mx=max(alb.r,max(alb.g,alb.b));vec3 ir=.5+.5*cos(6.283*(dot(F,V)*1.3+vA.z*1.9+vec3(0.,.33,.67)));vec3 tn=mix(alb/max(mx,.05),ir*ir*1.5,.45)*(.32+.68*mx);
+        float oc=mix(.30,1.,sh)*(.25+.75*ao);c*=.60;c+=tn*env(reflect(-V,F),.03)*.27*oc;
+        c+=(tn*1.3+.10)*uKeyCol*pow(max(dot(F,H),0.),90.)*13.*mix(.10,1.,sh);c+=(tn+.10)*vec3(.7,.85,1.)*pow(max(dot(F,normalize(RIM+V)),0.),80.)*6.*oc;}
       gl_FragColor=vec4(c,1.);}`;
   const solVS = `attribute vec2 aU;varying vec3 vP,vN;varying vec2 vU;void main(){vP=position;vN=normal;vU=aU;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`;
   const solDepthVS = `varying vec4 vA;void main(){vA=vec4(1.);gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`;
@@ -207,7 +213,7 @@ window.FlyRender = (function () {
     if (g.w) { const n = b.attributes.normal.array, p = g.p; for (let k = 0; k < p.length / 3; k += g.w) { const i = k * 3, j = (k + g.w - 1) * 3; if (Math.abs(p[i] - p[j]) + Math.abs(p[i + 1] - p[j + 1]) + Math.abs(p[i + 2] - p[j + 2]) > 1e-3) continue; for (let q = 0; q < 3; q++) n[i + q] = n[j + q] = (n[i + q] + n[j + q]) / 2; } }
     return b;
   }
-  function depthMat(fib) { return new T3.ShaderMaterial({ vertexShader: fib ? fibVS(true) : solDepthVS, fragmentShader: depthFS, uniforms: { uSeed: U.uSeed, uFib: { value: fib ? 1 : 0 }, uSunDir: sunDir, uPx: shPx, uWid: { value: 1 } }, side: T3.DoubleSide, colorWrite: false }); }
+  function depthMat(fib, ice) { return new T3.ShaderMaterial({ vertexShader: fib ? fibVS(true) : solDepthVS, fragmentShader: depthFS, uniforms: { uSeed: U.uSeed, uFib: { value: ice ? 2 : fib ? 1 : 0 }, uSunDir: sunDir, uPx: shPx, uWid: { value: 1 } }, side: T3.DoubleSide, colorWrite: false }); }
   function solidMesh(s, list, isBig) {
     const k = KIND[s.mat], col = Array.isArray(s.color) ? s.color : FM.lin(s.color), u = Object.assign({}, U, { uCol: { value: new T3.Vector3(...col) }, uKind: { value: k }, uBig: { value: isBig ? 1 : 0 }, uStripe: { value: s.stripe || 0 } });
     const m = new T3.Mesh(geoOf(s.geo), new T3.ShaderMaterial({ vertexShader: solVS, fragmentShader: solFS, uniforms: u, side: T3.DoubleSide, transparent: k === 2, blending: k === 2 ? T3.AdditiveBlending : T3.NoBlending, depthWrite: k !== 2 })); m.frustumCulled = false;
@@ -233,7 +239,7 @@ window.FlyRender = (function () {
       for (let k = st.length - 1; k > 0; k--) { const j = Math.floor(rn() * (k + 1)), t = st[k]; st[k] = st[j]; st[j] = t; }
       const share = b.n > 3000 ? Math.max(0.45, 3000 / b.n) : 1, last = Math.floor(st.length * share) - 1; let cut = b.i.length; st.forEach((q, k) => { for (let y = q[0]; y < q[1]; y++) ix[z++] = b.i[y]; if (k === last) cut = z; });
       g.setIndex(new T3.BufferAttribute(ix, 1)); g.userData = { full: z, cut, wide: Math.min(1.9, Math.pow(share, -0.5)) };
-      const me = new T3.Mesh(g, new T3.ShaderMaterial({ vertexShader: fibVS(false), fragmentShader: fibFS, uniforms: Object.assign({}, U, { uMat: { value: new T3.Vector4(...(FIB[b.name] || FIB.fur)) }, uWid: { value: 1 } }), side: T3.DoubleSide })); me.frustumCulled = false; const d = depthMat(true); d.uniforms.uWid = me.material.uniforms.uWid; me.userData = { depth: d, own: true }; meshes.push(me);
+      const me = new T3.Mesh(g, new T3.ShaderMaterial({ vertexShader: fibVS(false), fragmentShader: fibFS, uniforms: Object.assign({}, U, { uMat: { value: new T3.Vector4(...(FIB[b.name] || FIB.fur)) }, uWid: { value: 1 } }), side: T3.DoubleSide })); me.frustumCulled = false; const d = depthMat(true, b.name === "ice"); d.uniforms.uWid = me.material.uniforms.uWid; me.userData = { depth: d, own: true }; meshes.push(me);
     }
     m.solids.forEach(s => solidMesh(s, meshes)); viseOf(m.vise.p, vise);
     const bg = new T3.Mesh(new T3.PlaneGeometry(2, 2), bgMat()); bg.frustumCulled = false; bg.renderOrder = -10;

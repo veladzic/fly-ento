@@ -190,7 +190,7 @@ const PREY = [
     hotspotpt: [T("Nymphe", "Nymph"), T("Pheasant Tail mit leuchtendem Thorax (Hotspot)", "Pheasant Tail with a bright thorax (hot spot)"), "#14–18", T("klares Wasser", "clear water"), ["baetidae"]],
     twobit: [T("Nymphe", "Nymph"), T("Eintagsfliegen-Nymphe mit zwei Kugeln, sinkt sehr schnell", "Mayfly nymph with two beads, sinks very fast"), "#14–18", T("tiefe, schnelle Rinnen", "deep, fast runs"), ["baetidae", "heptageniidae"]],
     jignymph: [T("Nymphe", "Nymph"), T("Schwere Jig-Nymphe: Eintagsfliegen-Nymphen am Grund", "Heavy jig nymph: mayfly nymphs near the bottom"), "#12–18", T("Euronymphing, tiefe Strömung", "Euro nymphing, deep current"), ["baetidae", "heptageniidae"]],
-    duracell: [T("Nymphe", "Nymph"), T("Jig-Nymphe mit Glitzerkörper und CDC-Kragen, Euro-Muster", "Jig nymph with flashy body and CDC collar, Euro pattern"), "#12–16", T("Euronymphing, Herbst", "Euro nymphing, fall"), ["baetidae"]],
+    duracell: [T("Nymphe", "Nymph"), T("Jig-Nymphe mit pink schimmerndem Ice-Dub-Körper und CDC-Kragen, Euro-Muster", "Jig nymph with a pink-shimmering Ice Dub body and CDC collar, Euro pattern"), "#12–16", T("Euronymphing, Herbst", "Euro nymphing, fall"), ["baetidae"]],
     blowtorch: [T("Nymphe", "Nymph"), T("Jig-Nymphe mit Glitzerkörper und zwei orangen Hotspots (Schwanz und Kragen), Attraktor", "Jig nymph with flashy body and two orange hot spots (tail and collar), attractor"), "#12–16", T("Euronymphing, trübes Wasser", "Euro nymphing, murky water"), ["baetidae"]],
     rainbowwarrior: [T("Nymphe", "Nymph"), T("Attraktor-Nymphe (Lance Egan); kann Zuckmückenpuppen, Flohkrebse oder Wasserasseln andeuten", "Attractor nymph (Lance Egan); can suggest midge pupae, scuds or sowbugs"), "#16–20", T("Staustrecken", "impounded stretches"), ["midge_pupa", "gammarus", "asellus"]],
     wd40: [T("Nymphe", "Nymph"), T("Zuckmückenpuppe und kleine Baetis-Emerger", "Midge pupa and small Baetis emergers"), "#18–22", T("Winter, ruhige Strecken", "winter, calm stretches"), ["midge_pupa", "baetidae"]],
@@ -257,7 +257,8 @@ const PREY = [
     [T("Fulling Mill: Großer Bogenhaken", "Fulling Mill: big bug hook"), "https://www.fullingmill.com/Tactical-Big-Bug-Non-Reflective-Black-Barbless-US"],
     [T("Fulling Mill: Kurzschenkelhaken für Käfer und Humpies", "Fulling Mill: short-shank hook for beetles and Humpies"), "https://www.fullingmill.com/Tactical-Shorty-Non-Reflective-Black-Barbless-US"],
     [T("J. Stockard: kurzer Jig-Haken für Euro-Nymphen", "J. Stockard: short jig hook for Euro nymphs"), "https://www.jsflyfishing.com/products/fm5125-jig-force-short-barbless-black-nickel-fly-hooks"],
-    [T("DIY Fly Fishing: CDC Bubble Midge, kurzer runder Haken", "DIY Fly Fishing: CDC bubble midge, short curved hook"), "https://diyflyfishing.com/video-cdc-bubble-midge-by-davie-mcphail/"]
+    [T("DIY Fly Fishing: CDC Bubble Midge, kurzer runder Haken", "DIY Fly Fishing: CDC bubble midge, short curved hook"), "https://diyflyfishing.com/video-cdc-bubble-midge-by-davie-mcphail/"],
+    [T("Fly Fish Food: Duracell Jig, Material und Aufbau", "Fly Fish Food: Duracell Jig, materials and build"), "https://www.flyfishfood.com/blogs/nymph-tutorials/duracell-jig"]
   ]);
   /* Vorlagen der CDC-Muster und Jig-Streamer aus build/cdc_flies.js */
   addSrc("builder", [

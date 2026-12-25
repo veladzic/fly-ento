@@ -24,7 +24,7 @@ const MATS = {
   legs: [PHEASANT, HACKLEFIB, RUBBER, CDC, PARTRIDGE],
   hackle2: [M("rooster", "Hahnenhechel (Premium)", "Rooster hackle (premium)"), M("hen", "Hennenhechel (weich)", "Hen hackle (soft)"), M("cdc", "CDC", "CDC"), M("synthetic", "Synthetisch", "Synthetic"), PARTRIDGE, MALLARD, FUR, MARABOU, BUCKTAIL, EP, NAYAT],
   coat: [M("uv", "UV-Harz", "UV resin"), M("epoxy", "Epoxid", "Epoxy")],
-  hotspot: [M("thread", "Leuchtfaden", "Fluorescent thread"), M("dubbing", "Dubbing", "Dubbing")],
+  hotspot: [M("thread", "Leuchtfaden", "Fluorescent thread"), M("dubbing", "Dubbing", "Dubbing"), ICEDUB],
   antennae: [RUBBER, M("pheasant", "Fasanenfasern", "Pheasant tail fibers"), BIOT, WOODDUCK, MALLARD],
   eyes: [M("stick", "Klebeaugen (3D)", "Stick-on eyes (3D)"), M("chain", "Kugelkettenaugen", "Bead-chain eyes"), M("mono", "Mono-Augen (geschmolzen)", "Mono eyes (melted)"), M("jungle", "Jungle Cock", "Jungle cock")],
   shuck: [ZELON, CDC, MARABOU, WOODDUCK, MALLARD],
@@ -54,7 +54,8 @@ const FLAGS = {
 const ORDER = ["bead", "hook", "rear", "thread", "weight", "eyes", "tail", "shuck", "body", "rib", "coat", "gills", "thorax", "case", "legs", "hackle", "hackle2", "wing", "flash", "hotspot", "antennae", "head"];
 
 /* neue Farben, am Ende der Liste */
-const COLORS = [{ id: "dun", de: "Khaki-Grau (natürliches CDC)", en: "Khaki gray (natural CDC)", hex: "#978974" }, { id: "ginger", de: "Hellbraun (Ginger)", en: "Ginger", hex: "#bb8145" }, { id: "purple", de: "Violett", en: "Purple", hex: "#5c3d8e" }, { id: "blue", de: "Blau", en: "Blue", hex: "#2f629f" }];
+const COLORS = [{ id: "dun", de: "Khaki-Grau (natürliches CDC)", en: "Khaki gray (natural CDC)", hex: "#978974" }, { id: "ginger", de: "Hellbraun (Ginger)", en: "Ginger", hex: "#bb8145" }, { id: "purple", de: "Violett", en: "Purple", hex: "#5c3d8e" }, { id: "blue", de: "Blau", en: "Blue", hex: "#2f629f" },
+  { id: "uvbrown", de: "UV-Braun (schimmert pink)", en: "UV brown (pink sheen)", hex: "#8a3a66" }];
 
 /* Teil setzen; step = Nummer des Bindeschritts (ab 1), in dem es dazukommt, sonst der Schritt des Teils „bei“ */
 const put = (f, type, patch, at) => {
@@ -217,6 +218,19 @@ const HOOK5 = {
 function hooks5(d) {
   d.OLD5 = {}; Object.entries(HOOK5).forEach(([h, ids]) => ids.forEach(id => { const f = d.FLIES.find(x => x.id === id); if (!f) throw new Error("Muster fehlt: " + id); const s = f.slots.find(x => x.type === "hook"); d.OLD5[id] = s.material; s.material = h; }));
 }
+/* Fünfte Umstellung: Muster nach echten Vorlagen nachgebessert. Ganz am Ende, damit die Vergleichsstände OLD bis OLD5 bleiben, wie sie sind;
+   schon gespeicherte Fliegen behalten ihre Farben */
+const RETIE = {
+  duracell: f => {
+    put(f, "tail", { material: "cdl", color: "brown" }); put(f, "body", { material: "icedub", color: "uvbrown" });
+    steps(f, [[["bead", "hook", "thread"], "Perle aufziehen, Haken einspannen, Faden anlegen."], [["tail"], "Schwanz aus braunem Coq de León einbinden."],
+      [["body", "rib"], "Schlanken Körper aus UV-braunem Ice Dub dubben (es schimmert pink bis violett), roten Draht gegenwickeln."], [["hackle"], "CDC-Kragen wickeln."],
+      [["hotspot", "head"], "Vor dem CDC noch etwas vom selben Ice Dub dubben, hinter der Perle abbinden."]]);
+    put(f, "hotspot", { material: "icedub", color: "uvbrown", style: "collar" });
+    f.tagline = { de: "Euro-Jig mit pink schimmerndem Körper aus UV-braunem Ice Dub, rotem Draht und CDC-Kragen." };
+  },
+};
+const retie = d => Object.keys(RETIE).forEach(id => { const f = d.FLIES.find(x => x.id === id); if (!f) throw new Error("Muster fehlt: " + id); RETIE[id](f); if (f.steps.length !== f.stepParts.length) throw new Error("Schritte passen nicht: " + id); f.slots.sort((a, b) => ORDER.indexOf(a.type) - ORDER.indexOf(b.type)); });
 /* Muster, die neu gebunden wurden: ganz ersetzen; OLD4 = letzter Stand, damit unveränderte gespeicherte Fliegen mitziehen */
 function redo(d, list) {
   d.OLD4 = {}; list.forEach(({ nameEn, ...f }) => { const i = d.FLIES.findIndex(x => x.id === f.id); if (i < 0) throw new Error("Muster fehlt: " + f.id); d.OLD4[f.id] = d.FLIES[i].slots; d.FLIES[i] = f; });
@@ -229,4 +243,4 @@ function check(d) {
     if (f.steps.length !== f.stepParts.length) throw new Error("Schritte passen nicht: " + f.id);
   });
 }
-module.exports = { apply, redo, hooks5, check, PARTS, MATS, COLORS, HOOKS };
+module.exports = { apply, redo, hooks5, retie, check, PARTS, MATS, COLORS, HOOKS };
