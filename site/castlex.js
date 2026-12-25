@@ -1,9 +1,10 @@
 "use strict";
 /* Wiki (Techniken): Werf-Lexikon. Techniken rund um das Werfen, die keine eigenen Würfe sind, zum Nachschlagen.
+   Aufbau wie die Wurfseiten: links das bewegte Bild (castlex-data.js, gleiche Reihenfolge wie E), rechts der Text zum gewählten Eintrag.
    Quellen stehen nicht im Text, sondern gesammelt im Quellen-Verzeichnis (Ressourcen); am Eintrag bleibt nur das Video. */
 (function castLexicon() {
   const host = $("#tab-castlex");
-  if (!host) return;
+  if (!host || typeof CASTLEX_DATA === "undefined") return;
   const YT = id => "https://www.youtube.com/watch?v=" + id;
   const V = T("Video-Kurs", "Video course");
   const S = {
@@ -255,38 +256,29 @@
 
   const md = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
   const L = x => T(x[0], x[1]);
-  const fold = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
   const text = e => [L(e.n), L(e.d), ...(e.how || []).map(L), e.watch ? L(e.watch) : "", e.fix ? L(e.fix) : ""].join(" ");
   E.forEach(e => addSrc("castlex", (e.src || []).map(k => S[k])));
-  function card(e, open) {
-    const b = (lab, x) => x ? `<p><b>${esc(lab)}</b> ${md(L(x))}</p>` : "";
+  const D = CASTLEX_DATA, A = CASTKIT.make(D), ID = D.player;
+  function card(e) {
+    const b = (cls, lab, x) => x ? `<p class="cs-row${cls}"><b>${esc(lab)}</b>${md(L(x))}</p>` : "";
     /* Nur das Video bleibt am Eintrag, die übrigen Quellen stehen im Quellen-Verzeichnis (Ressourcen) */
-    const vid = `<p class="spy-vid"><span aria-hidden="true">▶</span> <a href="${esc(YT(e.v[0]) + "&t=" + e.v[1] + "s")}" target="_blank" rel="noopener">${esc(V)}</a></p>`;
-    return `<details class="gl" id="cl-${E.indexOf(e)}"${open ? " open" : ""}><summary>${esc(L(e.n))}<span class="chip">${esc(G[e.g])}</span></summary><div class="gl-b">
+    return `<h3 class="sub">${esc(L(e.n))}</h3><p class="spy-vid"><span aria-hidden="true">▶</span> <a href="${esc(YT(e.v[0]) + "&t=" + e.v[1] + "s")}" target="_blank" rel="noopener">${esc(V)}</a></p>
       <p>${md(L(e.d))}</p>${e.how ? `<ul>${e.how.map(x => `<li>${md(L(x))}</li>`).join("")}</ul>` : ""}
-      ${b(T("Darauf achten:", "Watch for:"), e.watch)}${b(T("Typische Fehler:", "Typical mistakes:"), e.fix)}
-      ${vid}</div></details>`;
+      ${b("", T("Darauf achten", "Watch for"), e.watch)}${b(" err", T("Typische Fehler", "Typical mistakes"), e.fix)}`;
   }
-  let gc = "", q = "";
-  function draw() {
-    const f = fold(q.trim());
-    const list = E.filter(e => (!gc || e.g === gc) && (!f || fold(text(e)).includes(f)));
-    $("#clCount").textContent = T(`${list.length} von ${E.length} Einträgen`, `${list.length} of ${E.length} entries`);
-    $("#clList").innerHTML = list.map(e => card(e, f && list.length <= 3)).join("") || `<p class="empty">${esc(T("Kein Eintrag gefunden.", "No entry found."))}</p>`;
-    $$("#clCats [data-g]").forEach(b => b.classList.toggle("on", b.dataset.g === gc));
-  }
-  host.innerHTML = `<div class="page-head"><h2>${esc(T("Werf-Lexikon", "Casting lexicon"))}</h2>
-    <p>${esc(T("Alles rund ums Werfen, das kein eigener Wurf ist: Griff, Timing, Schnurhand, Wind, Fehler und wie du übst. Zum Nachschlagen, wenn du dir bei einer Technik unsicher bist. Die Würfe selbst findest du bei den Einhand- und den Spey-Würfen.",
-      "Everything about casting that isn't a cast of its own: grip, timing, line hand, wind, faults and how to practise. Look things up here when you're unsure about a technique. The casts themselves are on the single-hand and spey pages."))}</p></div>
-    <div class="filterbar"><div class="fb-row"><label class="sr" for="clQ">${esc(T("Technik suchen", "Search techniques"))}</label><input type="search" id="clQ" placeholder="${esc(T("Technik suchen, z. B. Pause, Wind, Tailing …", "Search, e.g. pause, wind, tailing …"))}"></div>
-    <div class="fb-row pillrow" id="clCats"><button type="button" class="chip-btn on" data-g="">${esc(T("Alle", "All"))}</button>${Object.keys(G).map(k => `<button type="button" class="chip-btn" data-g="${k}">${esc(G[k])}</button>`).join("")}</div></div>
-    <p class="hint" id="clCount"></p><div class="glossary" id="clList"></div>`;
-  $("#clQ").addEventListener("input", e => { q = e.target.value; draw(); });
-  $("#clCats").addEventListener("click", e => { const b = e.target.closest("[data-g]"); if (b) { gc = b.dataset.g; draw(); } });
-  const reset = () => { if (gc || q) { gc = ""; q = ""; $("#clQ").value = ""; draw(); } };
-  /* Seitensuche: Einträge aus den Daten, nicht aus der gefilterten Liste; ein Treffer setzt die Filter zurück */
-  (window.SX_LISTS = window.SX_LISTS || []).push({tab: host.id.slice(4), skip: "#clList", items: () => E.map((e, i) => ({t: L(e.n), text: text(e),
-    show: () => { reset(); return $("#cl-" + i); }}))});
-  draw();
-  sideMenu({search: $("#clQ"), groups: [[T("Thema", "Topic"), $("#clCats")]], count: $("#clCount"), main: [$("#clList")], old: host.querySelector(".filterbar")});
+  host.innerHTML = `<div class="spey cs-host"><div class="page-head"><h2>${esc(T("Werf-Lexikon", "Casting lexicon"))}</h2>
+    <p>${esc(T("Griff, Timing, Schnurhand, Wind, Fehler und wie du übst: alles rund ums Werfen, das kein eigener Wurf ist.", "Grip, timing, line hand, wind, faults and how to practise: everything about casting that isn't a cast of its own."))}</p></div>
+    <div class="cs-page"><div class="cs-left"><div id="clPlay"></div>${CASTKIT.legend(false)}</div><div class="cs-card" id="clCard" aria-live="polite"></div></div></div>`;
+  const root = host.firstElementChild;
+  root.addEventListener("spy-cast", e => { $("#clCard").innerHTML = card(E[ID.indexOf(e.detail.id)]); });
+  A.mount($("#clPlay"), "player");
+  $("#clCard").innerHTML = card(E[0]);
+  const pick = i => { const s = root.querySelector("[data-pick]"); if (+s.value !== i) { s.value = i; s.dispatchEvent(new Event("change")); } return root.querySelector(".cs-nav"); };
+  /* Seitensuche: Einträge aus den Daten; ein Treffer wählt den Eintrag */
+  (window.SX_LISTS = window.SX_LISTS || []).push({tab: host.id.slice(4), skip: "#tab-castlex .cs-page", items: () => E.map((e, i) => ({t: L(e.n), text: text(e), show: () => pick(i)}))});
+  /* Menü: alle Einträge nach Thema, mit Suche */
+  pageMenu(host, () => Object.keys(G).map(g => {
+    const l = E.map((e, i) => [e, i]).filter(x => x[0].g === g);
+    return {t: G[g], el: () => pick(l[0][1]), sub: l.map(([e, i]) => ({t: L(e.n), text: text(e), el: () => pick(i)}))};
+  }), T("Technik suchen, z. B. Pause, Wind …", "Search, e.g. pause, wind …"));
 })();

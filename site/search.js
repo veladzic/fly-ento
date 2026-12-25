@@ -67,7 +67,7 @@
     LISTS.forEach(L => { const sec = document.getElementById("tab-" + L.tab); if (!sec) return; const pn = pageName(sec);
       L.items().forEach(it => it.t && add(L.kind || "sec", it.t, it.sub != null && it.sub !== "" ? it.sub : (L.kind ? "" : pn), it.text || "", () => reveal(L.tab, () => it.show()))); });
     /* Würfe: Auswahl der Wurfseiten */
-    $$("section.panel-sec [data-pick]").forEach(sel => { const sec = sel.closest("section.panel-sec"), tab = sec.id.slice(4);
+    $$("section.panel-sec [data-pick]").forEach(sel => { const sec = sel.closest("section.panel-sec"), tab = sec.id.slice(4); if (LISTS.some(L => L.tab === tab)) return;
       [...sel.options].forEach(o => o.dataset.id && add("cast", txt(o), pageName(sec), "", () => reveal(tab, sel, pickCast(sec, o.dataset.id)))); });
     /* Fliegenschnüre aus dem Schnur-Ratgeber (Ruten-Konfigurator) */
     if (typeof LINE_DATA !== "undefined") LINE_DATA.lines.forEach((l, i) => add("line", l.n, LINE_DATA.brands[l.b].n + " · " + T(l.kd || l.k, l.k), [l.s, T(l.de, l.en)].filter(Boolean).join(" "), () => reveal("rod", () => window.lineGuideShow && lineGuideShow(i))));

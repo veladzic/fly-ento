@@ -272,7 +272,19 @@ function loadThree(v) {
   if (!threeJob) threeJob = loadScript("lib/three.min.js?v=" + v).catch(err => { threeJob = null; throw err; });
   return threeJob;
 }
-function pageMenu(host, items) {
+function menuFind(flat) {
+  const fold = x => String(x).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""), q = SIDE.querySelector(".pm-q");
+  q.addEventListener("input", () => {
+    const f = fold(q.value.trim());
+    SIDE.querySelectorAll(".pm-sec").forEach(sec => {
+      let n = 0;
+      sec.querySelectorAll(".pm-sub button").forEach(b => { const x = flat[+b.dataset.pm], ok = !f || fold(x.t + " " + (x.text || "")).includes(f); b.hidden = !ok; n += ok; });
+      sec.hidden = !n;
+    });
+  });
+}
+/* find = Platzhalter: Suchfeld über den Einträgen, filtert nach Name und Text (sub[].text) */
+function pageMenu(host, items, find) {
   host.querySelector(".pm")?.remove();
   const lab = T("Inhalt", "Contents"), box = document.createElement("div");
   box.className = "pm";
@@ -292,8 +304,9 @@ function pageMenu(host, items) {
   btn.addEventListener("click", () => {
     flat = [];
     const add = x => { flat.push(x); return flat.length - 1; };
-    openSide(lab, (typeof items === "function" ? items() : items).map(s => `<div class="pm-sec"><button type="button" class="pm-h" data-pm="${add(s)}">${esc(s.t)}</button>${
+    openSide(lab, (find ? `<input type="search" class="pm-q" placeholder="${esc(find)}" aria-label="${esc(find)}">` : "") + (typeof items === "function" ? items() : items).map(s => `<div class="pm-sec"><button type="button" class="pm-h" data-pm="${add(s)}">${esc(s.t)}</button>${
       s.sub && s.sub.length ? `<div class="pm-sub">${s.sub.map(x => `<button type="button" data-pm="${add(x)}">${esc(x.t)}</button>`).join("")}</div>` : ""}</div>`).join(""), b => jump(flat[+b.dataset.pm]), btn);
+    if (find) menuFind(flat);
   });
 }
 /* Abschnitte einer Seite aus ihren Zwischenüberschriften */

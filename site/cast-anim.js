@@ -32,8 +32,10 @@ const CASTKIT = (function () {
      W = liegt auf dem Wasser bis zur Fliege (fx, fy); S = gestreckt (g = 1 nach vorne, -1 nach hinten, a = Steigung in Grad);
      F, B = Schlaufe rollt nach vorne oder hinten ab (u = Anteil abgerollt 0 bis 1, h = Schlaufenhöhe, low = Höhe der Fliege beim Abheben);
      der obere Schenkel ist der mit der Fliege, der untere hängt an der Rutenspitze (inv: umgekehrt, wie im Rückwurf des Ovalwurfs).
-     tilt kippt die Wurfebene zur Seite (Grad, sonst wie die Rute), x zieht die Schnur seitlich auf diese Linie, L = Schnurlänge. */
+     tilt kippt die Wurfebene zur Seite (Grad, sonst wie die Rute), x zieht die Schnur seitlich auf diese Linie, L = Schnurlänge,
+     az dreht S, F und B um die Rutenspitze (Grad, + = rechts), tail lässt den Fliegenschenkel durchhängen (gekreuzte Schlaufe). */
   function shape(sp, T, G, t0 = 0) {
+    if (sp.az) { const c = Math.cos(sp.az * RAD), s = Math.sin(sp.az * RAD); return shape(Object.assign({}, sp, {az: 0}), T, G, t0).map(p => { const x = p[0] - T[0], y = p[1] - T[1]; return [T[0] + x * c + y * s, T[1] - x * s + y * c, p[2]]; }); }
     const L = sp.L || G.L, ti = (sp.tilt ?? t0) * RAD, up = [Math.sin(ti), 0, Math.cos(ti)];
     if (sp.l === "W") {
       const fx = sp.fx ?? G.target[0], fy = sp.fy ?? G.target[1], y0 = T[1] + 1.6;
@@ -50,7 +52,8 @@ const CASTKIT = (function () {
     if (!sp.inv && A > 0) { const w = A / (run - A); fall = Math.max(0, Math.min(fall, up[2] * (w < 1 ? (0.6 * h - dr * A) / w : 0.6 * h - dr * (run - A)))); }
     const F = [N2[0], N2[1] - g * (run - A), Math.max(0, N2[2] - fall)];
     if (sp.x != null) N1[0] = N2[0] = F[0] = sp.x;
-    return [lerp(T, N1, 0.5), N1, N2, lerp(N2, F, 0.5), F];
+    const M = lerp(N2, F, 0.5); if (sp.tail) { M[2] -= h + sp.tail; M[0] += 0.06; F[2] = Math.max(0, F[2] - h * 0.55); }
+    return [lerp(T, N1, 0.5), N1, N2, M, F];
   }
   /* Keyframe in eine Zeile [Zeit, Richtung x, y, z, 15 Schnurzahlen, Handversatz?]; k[5] = Kippung nur für diesen Keyframe, sonst G.tilt */
   function expand(k, G, tip) {
@@ -314,10 +317,11 @@ const CASTKIT = (function () {
         const sl = fly[0] < x0;
         if (an) s += word(fly[0] + (se ? 0 : sl ? -10 : 10), se ? S.gy + 20 : fly[1] - 4, N.anker, se ? "middle" : sl ? "end" : "start", fs);
         if (dl) s += word(d2[0] + (se ? -8 : 10), d2[1] + 4, N.dl, se ? "end" : "start", fs);
-        /* Beschriftungen aus den Daten: lab = [{t: [von, bis], i: Punkt (0 = Rutenspitze, 5 = Fliege), txt, v: nur in dieser Ansicht, dx, dy, a}] */
+        /* Beschriftungen aus den Daten: lab = [{t: [von, bis], i: Punkt (0 = Rutenspitze, 5 = Fliege, auch dazwischen) oder at: hand | lh, o: Versatz, txt, v: nur in dieser Ansicht, dx, dy, a}] */
         (c.lab || []).forEach(L => {
           if (t < L.t[0] || t > L.t[1] || (L.v && L.v !== view)) return;
-          const p = Q[L.i]; s += word(p[0] + (L.dx ?? 10), p[1] + (L.dy ?? -8), L.txt, L.a || "start", fs, 1);
+          const i = L.i || 0, j = Math.floor(i), q = L.o, p = L.at === "hand" ? h : L.at === "lh" ? lh || h : L.at ? Q[0] : lerp(Q[j], Q[Math.min(5, j + 1)], i - j);
+          s += word(p[0] + (L.dx ?? (q ? q[0] : 10)), p[1] + (L.dy ?? (q ? q[1] : -8)), L.txt, L.a || (q ? "middle" : "start"), fs, 1);
         });
       }
       return svg(W, H, small ? "" : D.aria + " · " + VIEW[view], s);
@@ -389,10 +393,11 @@ const CASTKIT = (function () {
        Meldet jeden Wechsel als „spy-cast“ (detail.id), die Seite zeigt dazu die passende Anleitung */
     function castWidget(el, ids) {
       const list = ids.map(id => cast(id)), views = G.pviews.concat("oben"), first = c => views.includes(c.vs[0]) ? c.vs[0] : views[0];
+      const groups = D.groups ? D.groups.map(([t, l]) => `<optgroup label="${esc(t)}">${l.map(id => { const j = ids.indexOf(id); return `<option value="${j}" data-id="${id}">${esc(list[j].name)}</option>`; }).join("")}</optgroup>`).join("") : "", PT = D.pick || [T("Wurf wählen", "Choose a cast"), T("Vorheriger Wurf", "Previous cast"), T("Nächster Wurf", "Next cast")];
       const hasAdv = list.some(c => c.src.adv), opts = adv => list.map((c, j) => !!c.src.adv === adv ? `<option value="${j}" data-id="${ids[j]}">${esc(c.name)}</option>` : "").join("");
       const ib = (act, i, t, x = "") => `<button type="button" class="cs-ib" data-act="${act}" title="${esc(t)}" aria-label="${esc(t)}"${x}>${i}</button>`;
-      const html = `<div class="cs-nav"><button type="button" data-act="step" data-d="-1" aria-label="${T("Vorheriger Wurf", "Previous cast")}">‹</button><select data-pick aria-label="${T("Wurf wählen", "Choose a cast")}">${hasAdv
-        ? `<optgroup label="${esc(T("Grundwürfe", "Basic casts"))}">${opts(false)}</optgroup><optgroup label="${esc(T("Fortgeschritten", "Advanced"))}">${opts(true)}</optgroup>` : opts(false)}</select><button type="button" data-act="step" data-d="1" aria-label="${T("Nächster Wurf", "Next cast")}">›</button></div>
+      const html = `<div class="cs-nav"><button type="button" data-act="step" data-d="-1" aria-label="${esc(PT[1])}">‹</button><select data-pick aria-label="${esc(PT[0])}">${groups || (hasAdv
+        ? `<optgroup label="${esc(T("Grundwürfe", "Basic casts"))}">${opts(false)}</optgroup><optgroup label="${esc(T("Fortgeschritten", "Advanced"))}">${opts(true)}</optgroup>` : opts(false))}</select><button type="button" data-act="step" data-d="1" aria-label="${esc(PT[2])}">›</button></div>
         <div class="cs-stage load"><div class="cs-box" role="img"></div>
           <div class="cs-views" role="group" aria-label="${T("Ansicht", "View")}"></div>
           <button type="button" class="cs-re" data-act="home" hidden>${T("Zurücksetzen", "Reset")}</button>
@@ -402,19 +407,22 @@ const CASTKIT = (function () {
           <select class="cs-sp" aria-label="${T("Tempo", "Speed")}"><option value="0.25">${T("0,25", "0.25")}×</option><option value="0.5" selected>${T("0,5", "0.5")}×</option><option value="1">1×</option></select></div>
         <div class="cs-step">${ib("prev", ICO.prev, T("Schritt zurück", "Step back"))}<p><b></b> <span></span></p>${ib("next", ICO.next, T("Schritt vor", "Step forward"))}</div>
         <div class="cs-banks" hidden></div>`;
-      const n0 = Math.max(0, ids.indexOf(G.pdefault)), W = base(el, html, {n: n0, view: first(list[n0])});
+      const n0 = Math.max(0, ids.indexOf(G.pdefault)), W = base(el, html, {n: n0, k: 0, view: first(list[n0])});
       W.root.classList.add("cs");
       const R = W.root, $r = s => R.querySelector(s), rng = $r(".spy-range"), box = $r(".cs-box"), stage = $r(".cs-stage"), inset = $r(".cs-in"), sel = $r("[data-pick]");
       let V3 = null, flat = false, si = -1;
       /* Ufer-Schalter (flip): W.mir = anderes Ufer als in den Daten */
-      const src = () => D.casts[ids[W.n]], cur = () => cast(ids[W.n], 0, W.mir && !!src().flip), stepI = () => { const st = cur().st; let i = 0; st.forEach((s, j) => { if (s[0] <= W.t + 0.001) i = j; }); return i; };
-      const second = v => v === "oben" ? first(cur()) : "oben";
+      const src = () => D.casts[ids[W.n]], cases = () => src().cases, cur = () => cast(cases() ? cases()[W.k][0] : ids[W.n], 0, W.mir && !!src().flip), stepI = () => { const st = cur().st; let i = 0; st.forEach((s, j) => { if (s[0] <= W.t + 0.001) i = j; }); return i; };
+      const second = v => v !== "oben" ? "oben" : first(cur()) === "oben" ? views[0] : first(cur());
       function setup() {
         const c = cur(); W.dur = c.dur; rng.max = c.dur; si = -1; sel.value = W.n;
         el.dispatchEvent(new CustomEvent("spy-cast", {bubbles: true, detail: {id: ids[W.n]}}));
-        box.setAttribute("aria-label", D.aria + ": " + c.name);
+        box.setAttribute("aria-label", D.aria + ": " + src().name);
         $r(".cs-ticks").innerHTML = c.st.map(s => `<i style="--p:${(s[0] / c.dur).toFixed(4)}"></i>`).join("");
-        const bk = $r(".cs-banks"), fl = !!src().flip, side = fl && (W.mir ? -src().s : src().s); bk.hidden = !fl;
+        const bk = $r(".cs-banks"), fl = !!src().flip, side = fl && (W.mir ? -src().s : src().s), cs = cases(); bk.hidden = !fl && !cs;
+        /* Varianten stehen über dem Bild, der Ufer-Schalter darunter */
+        if (bk.classList.toggle("cs-var", !!cs) !== (bk.nextElementSibling === stage)) cs ? stage.before(bk) : stage.parentElement.append(bk);
+        if (cs) bk.innerHTML = `<div class="cs-seg" role="group" aria-label="${T("Varianten", "Variants")}">${cs.map(([, t], j) => `<button type="button" data-act="case" data-i="${j}" aria-pressed="${j === W.k}">${esc(t)}</button>`).join("")}</div>`; else
         bk.innerHTML = fl ? `<div class="cs-seg">${[-1, 1].map(b => `<button type="button" data-act="bank" data-b="${b}" aria-pressed="${b === side}">${b < 0 ? T("Linkes Ufer", "Left bank") : T("Rechtes Ufer", "Right bank")}</button>`).join("")}</div><span>${esc(W.mir ? T("Rechte Hand, Rute über die linke Schulter", "Right hand, rod over your left shoulder") : T("Rechte Hand, Rute über die rechte Schulter", "Right hand, rod over your right shoulder"))}</span>` : "";
         if (V3) { V3.cast(c); V3.go(W.view, true); } drawViews();
       }
@@ -441,8 +449,9 @@ const CASTKIT = (function () {
       const setView = v => { W.view = v; drawViews(); if (V3) V3.go(v); };
       W.act = (a, b) => {
         const c = cur();
-        if (a === "cast") { W.n = +b.dataset.i; W.t = 0; W.mir = false; W.view = first(cur()); if (!RM.matches) W.on = true; setup(); kick(); }
+        if (a === "cast") { W.n = +b.dataset.i; W.k = 0; W.t = 0; W.mir = false; W.view = first(cur()); if (!RM.matches) W.on = true; setup(); kick(); }
         else if (a === "step") { const o = [...sel.options], j = o.findIndex(x => +x.value === W.n); W.act("cast", {dataset: {i: o[(j + +b.dataset.d + o.length) % o.length].value}}); }
+        else if (a === "case") { const v = first(c); W.k = +b.dataset.i; W.t = 0; if (first(cur()) !== v) W.view = first(cur()); if (!RM.matches) W.on = true; setup(); kick(); }
         else if (a === "bank") { W.mir = +b.dataset.b !== src().s; setup(); }
         else if (a === "view") setView(b.dataset.v);
         else if (a === "swap") setView(second(W.view));
@@ -506,7 +515,7 @@ const CASTKIT = (function () {
       return W;
     }
 
-    const WIDGETS = {basics: D.basics.main ? loopsWidget : basicsWidget, cheat: cheatWidget, player: el => castWidget(el, D.player)};
+    const WIDGETS = {basics: D.basics && D.basics.main ? loopsWidget : basicsWidget, cheat: cheatWidget, player: el => castWidget(el, D.player)};
     return {mount: (el, id) => WIDGETS[id] && WIDGETS[id](el)};
   }
   /* Farben im Bild; am = mit Anker (Spey) */

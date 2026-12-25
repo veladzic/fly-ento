@@ -224,6 +224,8 @@ const OVERHEAD_DATA = (function () {
   };
 
   return {
+    /* Bausteine auch für die Bilder im Werf-Lexikon (castlex-data.js) */
+    kit: {k, kt, sk, W, S, F, B, lift, laydown, st, mid},
     /* Bildmaße: Seitenansicht (Breite, Höhe, x bei y = 0, Maßstab, Boden, Uferkante), von hinten (Mitte, Perspektive, Augenhöhe, Horizont, Ufer), von oben */
     geo: {L: 5.2, tilt: 20, water: 0.85, target: [0.3, 7.6], side: {w: 480, h: 280, x: 240, k: 27, gy: 236, bank: 264}, back: {cx: 240, f: 560, d: 20, ch: 8, hy: 12, bg: [136, 145, 226]},
       top: {k: 21, y: 185, bank: 166}, pviews: ["seite", "hinten"], pdefault: "pick"},

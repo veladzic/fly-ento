@@ -1157,6 +1157,7 @@ h3 .spy-badge{margin-left:8px;vertical-align:3px}
 .cs-step p{flex:1;min-width:0;margin:0;font-size:16px;line-height:1.4;font-weight:600}.cs-step .cs-ib{border-color:transparent;background:var(--slot)}
 .cs-step b{display:inline-block;font-size:12.5px;line-height:1;padding:5px 8px;margin-right:4px;border-radius:99px;background:var(--water-tint);color:var(--water);font-variant-numeric:tabular-nums;vertical-align:1px}
 .cs-banks{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:13px;color:var(--soft)}.cs-banks[hidden]{display:none}
+.cs-banks.cs-var .cs-seg{display:flex;width:100%;overflow-x:auto;scrollbar-width:none}.cs-banks.cs-var .cs-seg button{flex:1 0 auto;white-space:nowrap}
 .cs-seg{display:inline-flex;padding:3px;border-radius:99px;background:var(--slot);border:1px solid var(--border)}.cs-seg button{border:0;border-radius:99px;background:none;min-height:34px;padding:0 13px;font-size:13.5px;font-weight:600;color:var(--ink);cursor:pointer}.cs-seg button[aria-pressed=true]{background:var(--ink);color:#fff}
 /* Wurfseiten: links der Player, rechts die Anleitung zum gewählten Wurf */
 .spey.cs-host{max-width:none;display:flex;flex-wrap:wrap;align-items:flex-start;gap:0 12px}.cs-host>*{flex:0 0 100%;min-width:0;max-width:100%}
@@ -1170,13 +1171,14 @@ h3 .spy-badge{margin-left:8px;vertical-align:3px}
 .cs-card .spy-vid{margin:0 0 10px;font-size:14px}.cs-card .spy-vid a{color:var(--water);font-weight:600}.cs-card .spy-fam{margin:0 0 10px;font-size:14px}
 .cs-card ol{list-style:none;margin:4px 0 14px;padding:0;counter-reset:s;display:grid;gap:10px}.cs-card ol>li{counter-increment:s;position:relative;margin:0;padding-left:38px;font-size:15px;line-height:1.5}
 .cs-card ol>li::before{content:counter(s);position:absolute;left:0;top:-1px;width:26px;height:26px;border-radius:50%;background:var(--water-tint);color:var(--water);font-size:13px;font-weight:700;display:grid;place-items:center}
+.cs-card ul{margin:0 0 12px;padding:0 0 0 18px;display:grid;gap:7px}.cs-card li{font-size:15px;line-height:1.5}
 .cs-card .cs-row{margin:0;padding:10px 0;border-top:1px solid var(--border);font-size:14.5px;color:var(--soft)}
 .cs-card .cs-row>b:first-child{display:block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--water);margin-bottom:2px}
 .cs-card .cs-row.err>b:first-child{color:#A4502A}
 .cs-card .cs-row.best{border-top:0;background:var(--water-tint);border-radius:11px;padding:10px 12px;margin:4px 0;color:var(--ink)}
 .cs-more{border-top:1px solid var(--border);margin-top:4px}.cs-more summary{cursor:pointer;padding:11px 0 9px;font-size:14.5px;font-weight:650;color:var(--water)}.cs-more p{margin:0 0 6px;font-size:14.5px;color:var(--soft)}
-@media(min-width:900px){.cs-page{grid-template-columns:minmax(0,1.62fr) minmax(330px,1fr);gap:18px}.cs-left{position:sticky;top:calc(var(--pmt,120px) + 12px)}.cs-stage{aspect-ratio:auto;height:clamp(340px,calc(100vh - 410px),540px)}}
-@media(max-width:700px){.cs-stage{aspect-ratio:1/1.02;border-radius:14px}.cs-views{left:7px;top:7px}.cs-views button{font-size:12.5px;padding:0 10px;min-height:34px}.cs-re{bottom:7px}.cs-in{width:33%;right:7px;top:49px}.cs-in[data-c=bl]{left:7px;bottom:7px}.cs-in[data-c=br]{bottom:7px}.c3-labs span{font-size:12px}.cs-step .cs-ib{width:40px;height:40px}.cs-step p{font-size:15px}.cs-host>.pm span{display:none}.cs-host>.pm .bf-btn{width:44px;padding:0;justify-content:center}.cs-card{border-radius:14px;padding:14px}}
+@media(min-width:900px){.cs-page{grid-template-columns:minmax(0,1.62fr) minmax(330px,1fr);gap:18px}.cs-left{position:sticky;top:calc(var(--pmt,120px) + 12px)}.cs-stage{aspect-ratio:auto;height:clamp(340px,calc(100vh - 410px),540px)}.cs-banks.cs-var+.cs-stage{height:clamp(320px,calc(100vh - 462px),500px)}}
+@media(max-width:700px){.cs-stage{aspect-ratio:1/1.02;border-radius:14px}.cs-banks.cs-var+.cs-stage{aspect-ratio:1/.92}.cs-banks.cs-var .cs-seg button{padding:0 9px;font-size:13px}.cs-views{left:7px;top:7px}.cs-views button{font-size:12.5px;padding:0 10px;min-height:34px}.cs-re{bottom:7px}.cs-in{width:33%;right:7px;top:49px}.cs-in[data-c=bl]{left:7px;bottom:7px}.cs-in[data-c=br]{bottom:7px}.c3-labs span{font-size:12px}.cs-step .cs-ib{width:40px;height:40px}.cs-step p{font-size:15px}.cs-host>.pm span{display:none}.cs-host>.pm .bf-btn{width:44px;padding:0;justify-content:center}.cs-card{border-radius:14px;padding:14px}}
 /* Fliegen binden */
 .ty .sub{scroll-margin-top:80px}
 details.gl>.gl-b{padding:0 14px 12px;color:var(--soft);line-height:1.5}
@@ -1203,6 +1205,7 @@ details.gl>summary small{font-weight:400;color:var(--soft)}
 .pm-h{display:block;width:100%;text-align:left;font:inherit;font-weight:700;font-size:15px;min-height:42px;padding:8px 10px;border:0;background:none;color:var(--ink);cursor:pointer;border-radius:8px}
 .pm-sub{display:flex;flex-wrap:wrap;gap:5px 6px;padding:0 0 10px}
 .pm-sub button{font:inherit;font-size:13.5px;min-height:34px;padding:5px 11px;border:1px solid var(--border);border-radius:999px;background:#F8FAF7;color:var(--soft);cursor:pointer;text-align:left}
+.pm-q{width:100%;min-height:44px;margin:0 0 8px;padding:0 13px;font:inherit;font-size:16px;color:var(--ink);background:var(--slot);border:1px solid var(--border);border-radius:12px}.pm-sec[hidden],.pm-sub button[hidden]{display:none}
 .pm-h:hover,.pm-sub button:hover{background:var(--water-tint)}
 
 /* Fliegen binden: Zeichnungen in Werkzeug- und Technikkarten */

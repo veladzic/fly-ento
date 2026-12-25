@@ -11,7 +11,8 @@ Sprache: Englisch (Standard) und Deutsch, umschaltbar oben im Menü und in der F
   - `*-en.js` – englische Texte für die Datendateien (`data.js`, `data_extra.js`, `builder-data.js`)
   - `knots.js` + `knot-art.js` – Knoten-Seite mit eigenen, animierten Schritt-Zeichnungen (SVG, eine Zeichnung pro Textschritt); `knot3d.js` macht daraus die 3D-Ansicht, `knot-tight.js` enthält das gerechnete Festziehen, `knoten/` die Vorschaubilder
   - `fly-model.js` + `fly-render.js` – Fliegen am Bindestock im Baukasten (WebGL 2)
-  - `cast3d.js` – Wurf-Szene in 3D (three.js): Angler, Rute, Schnur und Fluss für Einhand- und Spey-Würfe; Bewegung aus `cast-anim.js`, Oberflächen in `fotos/ufer_*.webp`
+  - `cast3d.js` – Wurf-Szene in 3D (three.js): Angler, Rute, Schnur und Fluss für Einhand- und Spey-Würfe und das Werf-Lexikon; Bewegung aus `cast-anim.js`, Oberflächen in `fotos/ufer_*.webp`
+  - `castlex-data.js` – bewegte Bilder zu den Einträgen im Werf-Lexikon (Varianten, Wurfwinkel, Wind, Ziele), Texte in `castlex.js`
   - `river.js` – Fluss von oben in „Gewässer lesen“ (WebGL 2): Wasser, Schaum, Fische, treibendes Futter und der Angler je Stelle; Gelände und Strömung liegen vorgerechnet in `fotos/fluss*.webp`
   - `fliegen/` – fertige Bilder der Muster, nach Änderungen an Modell oder Mustern neu erzeugen
   - `fotos/` – Insekten-, Untergruppen- und Musterfotos, `lib/` – three.js für die 3D-Ansicht

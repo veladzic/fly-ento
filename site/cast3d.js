@@ -34,7 +34,7 @@ window.CAST3D = (function () {
     float fog(float d){return 1.-exp(-d*d*.000028);}`;
   const VS = `varying vec3 w;void main(){vec4 q=modelMatrix*vec4(position,1.);w=vec3(q.x,-q.z,q.y);gl_Position=projectionMatrix*viewMatrix*q;}`;
   const F_SKY = GL + `varying vec3 w;void main(){gl_FragColor=vec4(sky(normalize(w-cam)),1.);}`;
-  const F_LAND = GL + `varying vec3 w;void main(){vec2 p=w.xy;float a=shore(p)-p.y,n=texture2D(rau,p*.09).b,n2=texture2D(rau,p*.41+.3).b;if(p.y>12.)a=p.y-${YF}.;a=max(a,-ende(p));
+  const F_LAND = GL + `varying vec3 w;void main(){vec2 p=w.xy;float a=shore(p)-p.y,n=texture2D(rau,p*.09).b,n2=texture2D(rau,p*.41+.3).b;if(p.y>12.)a=yb>12.?max(a,p.y-${YF}.):p.y-${YF}.;a=max(a,-ende(p));
     vec3 k=texture2D(kies,p/3.).rgb,g=texture2D(gras,p/4.).rgb*.62+texture2D(gras,p.yx/9.7+.3).rgb*.42;k*=.86+.3*texture2D(rau,p*.13+.5).b;k*=mix(.55,1.,smoothstep(-.02,.22,a));
     float m=smoothstep(1.15,1.75,a+1.5*(n-.5)+.55*(n2-.5));vec3 c=mix(k,g*(.80+.42*n),m);c*=mix(1.,.80,smoothstep(2.,0.,abs(a-1.5))*.0);float d=distance(cam,w);gl_FragColor=vec4(mix(c,HAZE*.92,fog(d)),1.);}`;
   const F_WATER = GL + `varying vec3 w;
@@ -125,11 +125,19 @@ window.CAST3D = (function () {
     const fly = add(new X.SphereGeometry(1, 14, 10), std("#ff6b35", {emissive: new X.Color("#a82f08"), emissiveIntensity: 0.6})); fly.renderOrder = 12;
     const hoop = add(new X.TorusGeometry(0.36, 0.022, 10, 56), std("#ff7a3c", {emissive: new X.Color("#a03a10"), emissiveIntensity: 0.5})); hoop.rotation.x = PI / 2;
     const arrow = new X.Group(); { const s = new X.Shape(); s.moveTo(-0.5, -0.05); s.lineTo(0.22, -0.05); s.lineTo(0.22, -0.17); s.lineTo(0.55, 0); s.lineTo(0.22, 0.17); s.lineTo(0.22, 0.05); s.lineTo(-0.5, 0.05); const g = new X.ShapeGeometry(s), m = flat("#ffffff", 0.88); [0, 1, 2].forEach(i => { const o = new X.Mesh(g, m); o.rotation.x = -PI / 2; o.position.x = i * 1.5; arrow.add(o); }); } arrow.renderOrder = 2; scene.add(arrow);
+    /* Zeichen für das Werf-Lexikon: Wurfwinkel als Fächer, Weg der Hand, Lagen der Spitze in gleichen Zeitabständen, Wind, weitere Ziele, Maßband, Schlaufen in der Schnurhand */
+    const fan = add(new X.BufferGeometry(), flat("#ffd54a", 0.30, {side: X.DoubleSide})); { fan.geometry.setAttribute("position", new X.BufferAttribute(new Float32Array(150), 3)); const ix = []; for (let i = 0; i < 24; i++) ix.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2); fan.geometry.setIndex(ix); fan.frustumCulled = false; fan.renderOrder = 3; }
+    const htrail = tube(24, 6, flat("#ffffff", 0.95)), coils = [0, 1].map(() => tube(22, 6, line.material)); [htrail].concat(coils).forEach(o => { o.renderOrder = 6; scene.add(o); });
+    const dots = new X.InstancedMesh(new X.SphereGeometry(1, 12, 8), flat("#ffffff", 0.96), 14); dots.frustumCulled = false; dots.renderOrder = 11; scene.add(dots);
+    const wind = new X.Group(); { const g = arrow.children[0].geometry, m = flat("#ffffff", 0.85, {side: X.DoubleSide}); for (let i = 0; i < 6; i++) { const o = new X.Group(), a = new X.Mesh(g, m), b = new X.Mesh(g, m); b.rotation.x = -PI / 2; o.add(a, b); wind.add(o); } } wind.renderOrder = 4; scene.add(wind);
+    const marks = [0, 1, 2, 3].map(() => { const o = add(hoop.geometry, std("#ffffff", {emissive: new X.Color("#8a8f86"), emissiveIntensity: 0.5})); o.rotation.x = PI / 2; return o; });
+    const tape = new X.Group(); { const b = new X.Mesh(new X.BoxGeometry(1, 0.012, 0.05), std("#fff3b0", {emissive: new X.Color("#6a5f20"), emissiveIntensity: 0.5})), k = [0, 1].map(() => new X.Mesh(new X.ConeGeometry(0.14, 0.34, 20), std("#ff7a2c"))); tape.add(b, ...k); } scene.add(tape);
     /* Hindernisse je Wurf: Baum hinten, Ast über dem Wasser, Stein */
     const tree = forest([[0, 0, 0.05, 5, 1, 1, 1]], 1), stone = add(sg, std("#8b877c", {roughness: 0.95})), bough = new X.Group(); scene.add(bough);
     S.ready = Promise.all([load("kies", 1), load("gras", 1), load("baum"), load("berge")]).then(q => { ["kies", "gras", "baum", "berge"].forEach((k, i) => { U[k].value = q[i]; }); });
-    const setBank = y => { if (y === yb) return; const a = land.attributes.position; for (let i = 0; i < ys.length * 25; i++) a.setZ(i, a.getZ(i) - (y - yb)); a.needsUpdate = true; yb = y; U.yb.value = y; bank.position.z = -y; };
-    return Object.assign(S, {ren, scene, cam, cam2, cv, U, body, arms, hands, blank, grip, reel, line, lead, run, deep, trail, anchor, shade, fly, hoop, arrow, tree, stone, bough, setBank, dome, r});
+    /* über 12 = Wiese: ebener Boden, kein Wasser, keine Ufersteine */
+    const setBank = y => { if (y === yb) return; const a = land.attributes.position, wi = y > 12; for (let i = 0; i < ys.length * 25; i++) { const d = ys[Math.floor(i / 25)], Y = d + y; a.setZ(i, -Y); a.setY(i, wi && d < 0 ? 0.03 + Math.max(0, -Y - 9) * 0.035 : d < 0 && d > -0.9 ? 0.035 * Math.min(1, -d / 0.35) : zs(d)); } a.needsUpdate = true; water.visible = bank.visible = !wi; yb = y; U.yb.value = y; bank.position.z = -y; };
+    return Object.assign(S, {ren, scene, cam, cam2, cv, U, body, arms, hands, blank, grip, reel, line, lead, run, deep, trail, anchor, shade, fly, hoop, arrow, fan, htrail, coils, dots, wind, marks, tape, tree, stone, bough, setBank, dome, r});
   }
   const S = {owner: null, ready: null};
 
@@ -148,11 +156,11 @@ window.CAST3D = (function () {
   function view(box, o) {
     const lab = document.createElement("div"), labels = {}; lab.className = "c3-labs"; lab.setAttribute("aria-hidden", "true");
     let c = null, vn = "seite", W = 1, H = 1, q = 1, off = [0, 0], from = null, cur = null, ct = 1, ct0 = 0, pts = [], lands = [], sub = null, sg = null, cnt = 0, sum = 0, ref = 0, fix = false, stamp = 0;
-    const me = {};
+    const me = {}, bank = () => c && c.src && c.src.shore != null ? c.src.shore : o.bank;
     const label = (k, txt, p, dx, dy, cls) => { let e = labels[k]; if (!e) { e = labels[k] = document.createElement("span"); lab.appendChild(e); e._w = 0; } if (e._t !== txt || e._c !== cls) { e._t = txt; e.textContent = txt; e._c = cls; e.className = cls || ""; e._w = e.offsetWidth; e._h = e.offsetHeight; } e._on = true; const v = p.clone().project(S.cam), x = (v.x + 1) / 2 * W + dx, y = (1 - v.y) / 2 * H + dy; e._x = Math.max(4, Math.min(W - e._w - 4, x - e._w / 2)); e._y = Math.max(4, Math.min(H - e._h - 4, y - e._h / 2)); e.style.transform = `translate(${e._x.toFixed(1)}px,${e._y.toFixed(1)}px)`; e.style.opacity = v.z < 1 ? 1 : 0; };
     const size = () => { const w = box.clientWidth, h = box.clientHeight; if (w < 2 || h < 2) return; W = w; H = h; if (S.owner !== me || !S.ren) return; S.ren.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2) * q); S.ren.setSize(w, h, false); S.cam.aspect = w / h; S.cam.updateProjectionMatrix(); cur = sg = null; if (c) layout(); };
     function own() {
-      if (S.owner === me) return; if (!S.ren) build(o.src); S.owner = me; box.prepend(S.cv); box.appendChild(lab); S.setBank(o.bank); setup(); size();
+      if (S.owner === me) return; if (!S.ren) build(o.src); S.owner = me; box.prepend(S.cv); box.appendChild(lab); setup(); size();
     }
     /* Ausschnitt: alle Lagen von Spitze und Schnur dazu Angler und Ziel passen ins Bild */
     function goal(vn, off, cam, W, H) {
@@ -175,8 +183,8 @@ window.CAST3D = (function () {
         box = C[best]; e.dataset.c = best;
       }
       if (c.s) { const s = Math.sign(c.s), ok = p => { const q = at(p); return Math.abs(q[0]) < 0.94 && q[1] > -0.93 && q[1] < 0.8 && !(box && q[0] > box[0] && q[0] < box[2] && q[1] > box[1] && q[1] < box[3]); };
-        let hit = null; for (const y of [2.6, 3.6, 1.7, 5]) { for (let x = 9; x > -4 && !hit; x -= 0.3) if (ok([-s * x, o.bank + y, 0]) && ok([-s * (x - 4), o.bank + y, 0])) hit = [-s * (x - 0.5), o.bank + y]; if (hit) break; }
-        S.arrow.position.set(...(hit ? [hit[0], 0.03, -hit[1]] : [-s * 3, 0.03, -(o.bank + 2.6)])); }
+        let hit = null; for (const y of [2.6, 3.6, 1.7, 5]) { for (let x = 9; x > -4 && !hit; x -= 0.3) if (ok([-s * x, bank() + y, 0]) && ok([-s * (x - 4), bank() + y, 0])) hit = [-s * (x - 0.5), bank() + y]; if (hit) break; }
+        S.arrow.position.set(...(hit ? [hit[0], 0.03, -hit[1]] : [-s * 3, 0.03, -(bank() + 2.6)])); }
     }
     const same = () => { const h = main(); if (!cur) return h; let a = h.az; while (a - cur.az > PI) a -= 2 * PI; while (a - cur.az < -PI) a += 2 * PI; h.az = a; return h; };
     let to = null;
@@ -192,17 +200,36 @@ window.CAST3D = (function () {
     const go = (v, quick) => { vn = v; off = [0, 0]; if (S.owner === me && c) layout(); if (o.onturn) o.onturn(false); if (S.owner !== me || !cur || !c) { cur = null; return; } from = cur; to = same(); ct = 0; ct0 = performance.now(); if (quick || RM.matches) { cur = to; ct = 1; } };
     const turn = (dx, dy) => { off = [off[0] + dx, Math.max(-30, Math.min(80, off[1] + dy))]; const g = main(); g.D = Math.max(g.D, 6); cur = to = g; ct = 1; if (o.onturn) o.onturn(true); };
     function setup() {
-      if (!c || S.owner !== me) return; const f = c.s ? 0.55 * Math.sign(c.s) : 0.16; S.U.fl.value.set(f, 0); S.arrow.visible = !!c.s; S.arrow.rotation.y = c.s < 0 ? PI : 0; 
+      if (!c || S.owner !== me) return; S.setBank(bank()); extras(); const f = c.s ? 0.55 * Math.sign(c.s) : 0.16; S.U.fl.value.set(f, 0); S.arrow.visible = !!c.s; S.arrow.rotation.y = c.s < 0 ? PI : 0; 
       const T = c.target; S.hoop.position.set(T[0], 0.03, -T[1]); S.tree.visible = !!c.tree; if (c.tree) { const [y, w, h] = c.tree, a = S.tree.geometry.attributes; a.ip.setXYZW(0, 0, y, 0.05, h); a.it.setXYZ(0, 1, w / h / 0.60, 1); a.ip.needsUpdate = a.it.needsUpdate = true; }
       S.stone.visible = !!c.rock; if (c.rock) { const [x, y, r0] = c.rock; S.stone.position.set(x, r0 * 0.10, -y); S.stone.scale.set(r0 * 1.15, r0 * 1.05, r0); } branch(c.branch); layout(); cur = sg = null;
     }
+    /* feste Zeichen je Wurf */
+    function extras() {
+      const e = c.src || {}, ms = e.marks || [], tp = e.tape; S.hoop.visible = e.hoop !== false;
+      S.marks.forEach((m, i) => { m.visible = !!ms[i]; if (ms[i]) m.position.set(ms[i][0], 0.03 + (ms[i][1] < bank() ? 0.07 : 0), -ms[i][1]); });
+      S.tape.visible = !!tp; if (tp) { const [a, b] = tp, l = Math.hypot(b[0] - a[0], b[1] - a[1]), T = S.tape.children; T[0].scale.x = l; T[0].position.set((a[0] + b[0]) / 2, 0.11, -(a[1] + b[1]) / 2); T[0].rotation.y = Math.atan2(b[1] - a[1], b[0] - a[0]); [a, b].forEach((p, i) => T[i + 1].position.set(p[0], 0.24, -p[1])); }
+      S.wind.visible = !!e.wind; if (e.wind) S.wind.rotation.y = Math.atan2(e.wind.d[1], e.wind.d[0]);
+    }
+    /* bewegte Zeichen: gibt zurück, woran Beschriftungen hängen können */
+    function signs(t, w, un, hR, lh) {
+      const e = c.src || {}, at = {hand: hR, lh}, A = (e.arcs || []).filter(a => t > a[0] + 0.02 && t < a[2]).pop(); S.fan.visible = !!A; S.htrail.visible = !!A && !!e.hand;
+      if (A) {
+        const b = Math.min(t, A[1]), g = S.fan.geometry.attributes.position; for (let i = 0; i <= 24; i++) { const q = o.rod(c, mix(A[0], b, i / 24)), h = P(q.hand), p = P(q.tip).lerp(h, 0.04); g.setXYZ(i * 2, h.x, h.y, h.z); g.setXYZ(i * 2 + 1, p.x, p.y, p.z); if (i === 12) at.arc = p.clone().lerp(h, 0.42); } g.needsUpdate = true;
+        if (e.hand) S.htrail.set(Array.from({length: 24}, (_, i) => P(o.rod(c, mix(A[0], b, i / 23)).hand)), () => un * 1.7);
+      }
+      const D = e.dots, m4 = new X.Matrix4(); S.dots.visible = !!D && t > D[0] && t < D[3]; if (S.dots.visible) for (let i = 0; i < 14; i++) { const u = mix(D[0], D[1], i / (D[2] - 1)), p = P(o.rod(c, u).tip), z = i < D[2] && u <= t ? un * 3.1 : 0; m4.makeScale(z, z, z).setPosition(p); S.dots.setMatrixAt(i, m4); S.dots.instanceMatrix.needsUpdate = true; }
+      if (e.wind) { const p = e.wind.p; S.wind.position.copy(P(p)); at.wind = S.wind.position; S.wind.children.forEach((q, i) => { const u = ((w * 0.45 + i * 0.37) % 1), k = i % 3; q.position.set((u - 0.5) * 3.4, (k - 1) * 0.5, (i % 2 - 0.5) * 0.7); q.scale.setScalar(0.85 * Math.sin(u * PI)); }); }
+      const co = e.coil && t < e.coil; S.coils.forEach((q, i) => { q.visible = !!co; if (co) { const d = 0.62 + i * 0.16, x = 0.10 + i * 0.05; q.set(curve([lh, lh.clone().add(new X.Vector3(-x, -d * 0.6, -0.02)), lh.clone().add(new X.Vector3(0, -d, 0.02 * i)), lh.clone().add(new X.Vector3(x, -d * 0.6, 0.02)), lh], 22), () => Math.max(0.005, un * 0.9)); } });
+      return at;
+    }
     me.cast = k => {
-      if (c === k) return; c = k; pts = [[-0.35, -0.2, 0], [0.45, 0.4, 0], [0, 0, 1.95], [c.target[0], c.target[1] + 0.35, 0], [c.target[0] + (c.s || 0) * 0.6, c.target[1], 0]]; lands = []; const end = Math.min(c.dur, c.e < 90 ? c.e + 0.9 : c.dur); let was = 1;
+      if (c === k) return; c = k; pts = [[-0.35, -0.2, 0], [0.45, 0.4, 0], [0, 0, 1.95], [c.target[0], c.target[1] + 0.35, 0], [c.target[0] + (c.s || 0) * 0.6, c.target[1], 0]]; { const e = c.src || {}; (e.marks || []).forEach(m => pts.push([m[0], m[1] + 0.35, 0])); if (e.wind) [-1, 1].forEach(d => pts.push([e.wind.p[0] + d * 1.4 * Math.abs(e.wind.d[0]), e.wind.p[1] + d * 1.4 * Math.abs(e.wind.d[1]), e.wind.p[2] + 0.5])); } lands = []; const end = Math.min(c.dur, c.e < 90 ? c.e + 0.9 : c.dur); let was = 1;
       for (let t = 0; t <= c.dur; t += 0.05) { const L = o.line(c, t), r = o.rod(c, t); if (t <= end) { pts.push(r.tip); L.forEach(p => pts.push(p)); } const z = L[4][2]; if (was > 0.12 && z <= 0.12) { let u = t; while (u < c.dur && o.line(c, u)[4][2] > 0.02) u += 0.02; lands.push(u); } was = z; }
       if (S.owner === me) setup(); cur = null;
     };
     const IK = (sh, hd, a, b, pole) => { const v = hd.clone().sub(sh), l = Math.min(v.length(), a + b - 0.004); v.normalize(); const x = (a * a - b * b + l * l) / (2 * l), h = Math.sqrt(Math.max(0, a * a - x * x)), n = pole.clone().addScaledVector(v, -pole.dot(v)).normalize(); return [sh.clone().addScaledVector(v, x).addScaledVector(n, h), sh.clone().addScaledVector(v, l)]; };
-    function pose(t, cam, H, text) {
+    function pose(t, w, cam, H, text) {
       const r = o.rod(c, t), L = o.line(c, t), hand = P(r.hand), tip = P(r.tip), ctl = P(r.c), dir = ctl.clone().sub(hand).normalize(), px = p => { return cam.position.distanceTo(p) * 2 * Math.tan(cam.fov * RAD / 2) / H; }, un = px(P([0, 2, 1]));
       /* Körper lehnt sich etwas mit */
       const lean = Math.max(-0.06, Math.min(0.10, (r.hand[1] - 0.12) * 0.22)); S.body.rotation.x = -lean; S.body.position.y = 0.035;
@@ -216,18 +243,20 @@ window.CAST3D = (function () {
       S.grip.set([-0.13, -0.1, -0.03, 0.05, 0.12, 0.15].map(k => hR.clone().addScaledVector(dir, k)), i => Math.max([0.014, 0.019, 0.0175, 0.0185, 0.016, 0.010][i], un * 1.9)); const side = new X.Vector3().crossVectors(dir, new X.Vector3(0, 0, -1)); const dn = Math.abs(dir.y) > 0.97 ? new X.Vector3(0, 0, -1) : new X.Vector3(0, -1, 0).addScaledVector(dir, dir.y).normalize(); if (r.d[1] < 0) dn.set(0, 0, -1).addScaledVector(dir, dir.z).normalize(); S.reel.position.copy(hR).addScaledVector(dir, -0.10).addScaledVector(dn, 0.072); side.crossVectors(dir, dn); S.reel.quaternion.setFromRotationMatrix(new X.Matrix4().makeBasis(dn, dir, side.negate()));
       S.run.visible = !!c.hl; if (c.hl) S.run.set(curve([lh, lh.clone().lerp(B[7], 0.5), B[7]], 12), () => un * 0.8);
       /* Schnur: ab der Spitze glatt durch die Stützpunkte, das letzte Stück ist das Vorfach */
-      const TR = track([tip].concat(L.map(p => P([p[0], p[1], c.deep ? p[2] : Math.max(p[2], 0.018)])))), Q = TR.getSpacedPoints(122), at = i => TR.getPoint(i / 5); if (!c.deep) Q.forEach(p => { const f = Math.max(0.018, un * 1.3) + 0.05 * Math.max(0, Math.min(1, (o.bank + 0.05 + p.z) / 0.3)); if (p.y < f) p.y = f; });
+      const TR = track([tip].concat(L.map(p => P([p[0], p[1], c.deep ? p[2] : Math.max(p[2], 0.018)])))), Q = TR.getSpacedPoints(122), at = i => TR.getPoint(i / 5); if (!c.deep) Q.forEach(p => { const f = Math.max(0.018, un * 1.3) + 0.05 * Math.max(0, Math.min(1, (bank() + 0.05 + p.z) / 0.3)); if (p.y < f) p.y = f; });
       S.line.set(Q.slice(0, 94), i => Math.max(0.006, un * mix(1.4, 1.0, i / 93))); S.lead.set(Q.slice(93), () => un * 0.72); const fp = Q[122]; S.fly.position.copy(fp); S.fly.scale.setScalar(Math.max(0.022, un * 3.4));
       S.deep.visible = !!c.deep && fp.y < -0.02; if (S.deep.visible) { let k = 122; while (k > 60 && Q[k].y < 0.01) k--; S.deep.set(Array.from({length: 24}, (_, i) => Q[Math.round(mix(k, 122, i / 23))]), () => un * 0.9); S.fly.material.depthTest = false; } else S.fly.material.depthTest = true;
-      const gz = p => -p.z > o.bank ? 0.012 : 0.075; S.shade.set(Array.from({length: 60}, (_, i) => { const p = Q[Math.round(i / 59 * 122)]; return new X.Vector3(p.x, gz(p), p.z); }), () => un * 1.1);
+      const gz = p => -p.z > bank() ? 0.012 : 0.075; S.shade.set(Array.from({length: 60}, (_, i) => { const p = Q[Math.round(i / 59 * 122)]; return new X.Vector3(p.x, gz(p), p.z); }), () => un * 1.1);
       /* Spur der Spitze und Anker */
       const a0 = c.tr || 0, b0 = Math.max(a0 + 0.02, Math.min(t, c.f)); S.trail.visible = t > a0 + 0.03; if (S.trail.visible) { S.trail.set(Array.from({length: 60}, (_, i) => P(o.rod(c, mix(a0, b0, i / 59)).tip)), i => un * mix(0.6, 1.25, i / 59)); S.trail.material.opacity = t > c.e ? 0.18 : 0.88; }
       const an = t >= c.a && t <= c.f; S.anchor.visible = an; if (an) { S.anchor.set(Array.from({length: 16}, (_, i) => at(4 + i / 15).setY(0.02)), () => Math.max(0.05, un * 4.2)); }
       /* Ringe, wo die Fliege aufsetzt */
-      let k = 0; S.U.ring.value.forEach(v => v.set(0, 0, 0, 0)); lands.forEach(u => { const g = t - u; if (g > 0 && g < 1.6 && k < 3) { const p = o.line(c, u)[4]; if (p[1] > o.bank) S.U.ring.value[k++].set(p[0], p[1], 0.05 + g, Math.pow(1 - g / 1.6, 1.5)); } });
+      let k = 0; S.U.ring.value.forEach(v => v.set(0, 0, 0, 0)); lands.forEach(u => { const g = t - u; if (g > 0 && g < 1.6 && k < 3) { const p = o.line(c, u)[4]; if (p[1] > bank()) S.U.ring.value[k++].set(p[0], p[1], 0.05 + g, Math.pow(1 - g / 1.6, 1.5)); } });
+      const spot = signs(t, w, un, hR, lh);
       if (!text) return;
       /* Beschriftung */
-      for (const e in labels) labels[e]._on = false; const N = o.names, d2 = at(2); label("ziel", N.ziel, S.hoop.position, 0, vn === "oben" ? -22 : -18, "c3-t"); if (c.s) label("str", N.str, S.arrow.position.clone().add(new X.Vector3(c.s < 0 ? -1.5 : 1.5, 0, 0)), 0, 17, "c3-t"); if (an) label("anker", N.anker, fp, 0, 20, "c3-g"); if (c.d && t > c.d - 0.15 && t < c.d + 0.3) label("dl", N.dl, d2, 34, 0, "c3-y"); (c.lab || []).forEach((l, i) => { if (t < l.t[0] || t > l.t[1]) return; const p = l.i ? at(l.i) : tip; label("l" + i, l.txt, p, l.i ? 0 : 30, l.i === 0 ? -20 : 20, "c3-y"); });
+      for (const e in labels) labels[e]._on = false; const N = o.names, d2 = at(2); if (S.hoop.visible) label("ziel", N.ziel, S.hoop.position, 0, vn === "oben" ? -22 : -18, "c3-t"); if (c.s) label("str", N.str, S.arrow.position.clone().add(new X.Vector3(c.s < 0 ? -1.5 : 1.5, 0, 0)), 0, 17, "c3-t"); if (an) label("anker", N.anker, fp, 0, 20, "c3-g"); if (c.d && t > c.d - 0.15 && t < c.d + 0.3) label("dl", N.dl, d2, 34, 0, "c3-y"); (c.lab || []).forEach((l, i) => { if (t < l.t[0] || t > l.t[1]) return; const p = l.at ? spot[l.at] : l.i ? at(l.i) : tip, q = l.o || [l.i || l.at ? 0 : 30, l.i || l.at ? 20 : -20]; if (p) label("l" + i, l.txt, p, q[0], q[1], "c3-y"); });
+      if (c.src) { (c.src.marks || []).forEach((m, i) => { if (m[2]) label("m" + i, m[2], S.marks[i].position, 0, -18, "c3-t"); }); if (c.src.wind) label("wind", T("Wind", "Wind"), S.wind.position, 0, c.src.wind.dy || -34, "c3-t"); }
       const vis = Object.values(labels).filter(e => e._on);
       /* „Strömung“ und „Ziel“ weichen, wenn sie eine andere Beschriftung verdecken würden */
       ["str", "ziel"].forEach(k => { const e = labels[k]; if (e && e._on && vis.some(b => b !== e && (b._c !== "c3-t" || k === "str") && e._x < b._x + b._w + 4 && b._x < e._x + e._w + 4 && e._y < b._y + b._h + 2 && b._y < e._y + e._h + 2)) e.style.opacity = 0; });
@@ -238,12 +267,12 @@ window.CAST3D = (function () {
       if (!c) return; own(); const now = performance.now();
       if (stamp && now - stamp < 200 && !fix) { sum += now - stamp; if (++cnt === 40) { const m = sum / cnt; if (ref && m > ref * 0.85) { q /= 0.75; size(); fix = true; } else if (m > 30 && q > 0.5) { ref = m; q *= 0.75; size(); } else ref = 0; cnt = sum = 0; } } stamp = now;
       const R = S.ren; R.setScissorTest(false); R.setViewport(0, 0, W, H); R.shadowMap.autoUpdate = true;
-      camera(now); S.U.t.value = w; pose(t, S.cam, H, true); R.render(S.scene, S.cam);
+      camera(now); S.U.t.value = w; pose(t, w, S.cam, H, true); R.render(S.scene, S.cam);
       /* kleines Zweitbild: Rahmen o.inset(), Ansicht o.second(Hauptansicht) */
       const e = o.inset && o.inset(); if (!e || !e.offsetWidth) return;
       const x = e.offsetLeft + 2, y = e.offsetTop + 2, iw = e.offsetWidth - 4, ih = e.offsetHeight - 4, v2 = o.second(vn), k = [v2, iw, ih, c.id, c.mir].join();
       if (sub !== k || !sg) { sub = k; S.cam2.aspect = iw / ih; S.cam2.updateProjectionMatrix(); sg = goal(v2, [0, 0], S.cam2, iw, ih); }
-      aim(S.cam2, sg); pose(t, S.cam2, ih * 1.25, false); R.setScissorTest(true); R.setScissor(x, H - y - ih, iw, ih); R.setViewport(x, H - y - ih, iw, ih); R.shadowMap.autoUpdate = false; R.render(S.scene, S.cam2); R.setScissorTest(false);
+      aim(S.cam2, sg); pose(t, w, S.cam2, ih * 1.25, false); R.setScissorTest(true); R.setScissor(x, H - y - ih, iw, ih); R.setViewport(x, H - y - ih, iw, ih); R.shadowMap.autoUpdate = false; R.render(S.scene, S.cam2); R.setScissorTest(false);
     };
     Object.assign(me, {go, turn, size, home: () => go(vn), moving: () => ct < 1, ready: () => { own(); return S.ready; }, get cv() { return S.cv; }});
     return me;
