@@ -1,10 +1,10 @@
 "use strict";
 /* Offline-Modus: Grundseite beim Installieren speichern, Fotos beim Ansehen. */
 /* Eine Versionsnummer für alles: beim Erhöhen auch alle ?v= in index.html anpassen */
-const V = "120";
+const V = "121";
 const VERSION = "flyento-v" + V;
 const FONTS = ["inter-tight-latin-wght-normal", "inter-tight-latin-ext-wght-normal", "ibm-plex-mono-latin-400-normal", "ibm-plex-mono-latin-500-normal", "ibm-plex-mono-latin-ext-400-normal", "ibm-plex-mono-latin-ext-500-normal"].map(f => "fonts/" + f + ".woff2");
-const CORE = ["./", "index.html", "manifest.webmanifest", "icon-192.png"].concat(FONTS, ["style.css", "i18n.js", "data.js", "data_extra.js", "data-en.js", "data_extra-en.js", "subphotos.js", "mapdata.js", "key-art.js", "app.js", "features.js", "deep.js", "wissen.js", "neu.js", "builder-data.js", "builder-data-en.js", "wiki-data.js", "wiki.js", "knots-data.js", "knot-art.js", "knots.js", "cast-anim.js", "overhead-data.js", "overhead.js", "spey-data.js", "spey.js", "castlex.js", "tying-data.js", "tying-art.js", "tying.js", "rod.js", "rod3d.js", "line-data.js", "taper.js", "lineguide.js", "gear.js", "builder.js", "search.js", "fly-model.js", "fly-render.js", "knot-tight.js", "knot3d.js", "lib/three.min.js"].map(f => f + "?v=" + V));
+const CORE = ["./", "index.html", "manifest.webmanifest", "icon-192.png"].concat(FONTS, ["style.css", "i18n.js", "data.js", "data_extra.js", "data-en.js", "data_extra-en.js", "subphotos.js", "mapdata.js", "key-art.js", "app.js", "features.js", "deep.js", "wissen.js", "neu.js", "builder-data.js", "builder-data-en.js", "wiki-data.js", "wiki.js", "knots-data.js", "knot-art.js", "knots.js", "cast-anim.js", "overhead-data.js", "overhead.js", "spey-data.js", "spey.js", "castlex.js", "tying-data.js", "tying-art.js", "tying.js", "rod.js", "rod3d.js", "line-data.js", "taper.js", "lineguide.js", "gear.js", "builder.js", "search.js", "fly-model.js", "fly-render.js", "knot-tight.js", "knot3d.js", "river.js", "lib/three.min.js"].map(f => f + "?v=" + V));
 
 const PHOTOS = "flyento-photos-v1";
 

@@ -37,7 +37,7 @@ def js_json(x):
 html = text('index.html')
 
 # Fotos: alle aus site/fotos, viele Namen (st_, ty_, gear_) entstehen erst im Code
-img = {f: data_uri('fotos/' + f, 'image/jpeg') for f in sorted(os.listdir(os.path.join(S, 'fotos'))) if f.endswith('.jpg')}
+img = {f: data_uri('fotos/' + f, 'image/webp' if f.endswith('.webp') else 'image/jpeg') for f in sorted(os.listdir(os.path.join(S, 'fotos'))) if f.endswith(('.jpg', '.webp'))}
 # Fliegenbilder des Baukastens
 fly = {f: data_uri('fliegen/' + f, 'image/webp') for f in sorted(os.listdir(os.path.join(S, 'fliegen'))) if f.endswith('.webp')}
 # Vorschaubilder der Knoten

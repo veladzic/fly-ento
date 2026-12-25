@@ -235,41 +235,46 @@ const WORDS = [
   });
   openDelegate($("#tab-tech")); drawTech();
 
-  /* ---------- Gewässer lesen ---------- */
-  let hab = "riffle";
-  const diagram = () => `<svg viewBox="0 0 720 250" class="river" role="img" aria-label="${T("Schema eines Flussabschnitts mit Riffle, Run, Pool, Tailout, Kehrwasser, Prallufer und Krautbank", "Diagram of a river section with riffle, run, pool, tailout, eddy, cut bank and weed bed")}">
-    <rect width="720" height="250" fill="#E9EFE6"/>
-    <path d="M0 60 H720 V210 H0Z" fill="#B9D6E0"/>
-    <g data-hab="riffle" class="hz"><rect x="0" y="60" width="150" height="150" fill="#9CC7D6"/><path d="M12 85l14-6 14 6 14-6 14 6 14-6 14 6 14-6M12 125l14-6 14 6 14-6 14 6 14-6 14 6 14-6M12 165l14-6 14 6 14-6 14 6 14-6 14 6 14-6" fill="none" stroke="#fff" stroke-width="2" opacity=".8"/><circle cx="50" cy="105" r="7" fill="#8A8F85"/><circle cx="100" cy="150" r="8" fill="#8A8F85"/><circle cx="60" cy="185" r="6" fill="#8A8F85"/><text x="75" y="55" text-anchor="middle">Riffle</text></g>
-    <g data-hab="run" class="hz"><rect x="150" y="60" width="170" height="150" fill="#A9CFDC"/><path d="M165 105h140M165 135h140M165 165h140" stroke="#fff" stroke-width="1.5" opacity=".7" fill="none"/><text x="235" y="55" text-anchor="middle">Run</text></g>
-    <g data-hab="seam" class="hz"><path d="M150 135 C230 135 280 135 330 135" stroke="#fff" stroke-width="3" stroke-dasharray="6 6" fill="none"/><text x="235" y="130" text-anchor="middle" fill="#124357">Seam</text></g>
-    <g data-hab="pool" class="hz"><rect x="320" y="60" width="190" height="150" fill="#5E9DB5"/><text x="415" y="55" text-anchor="middle">Pool</text></g>
-    <g data-hab="tail" class="hz"><rect x="510" y="60" width="90" height="150" fill="#C3DDE6"/><text x="555" y="55" text-anchor="middle">Tailout</text></g>
-    <g data-hab="pocket" class="hz"><rect x="600" y="60" width="120" height="150" fill="#9CC7D6"/><circle cx="640" cy="105" r="10" fill="#8A8F85"/><circle cx="685" cy="150" r="11" fill="#8A8F85"/><circle cx="635" cy="185" r="9" fill="#8A8F85"/><text x="660" y="55" text-anchor="middle">${T("Taschenwasser", "Pocket water")}</text></g>
-    <g data-hab="cut" class="hz"><rect x="320" y="210" width="190" height="30" fill="#8B6B3E"/><path d="M330 215l10 20M360 215l10 20M390 215l10 20M420 215l10 20M450 215l10 20M480 215l10 20" stroke="#5E4724" stroke-width="2"/><text x="415" y="206" text-anchor="middle" fill="#fff" font-size="12">${T("Prallufer", "Cut bank")}</text></g>
-    <g data-hab="eddy" class="hz"><ellipse cx="270" cy="190" rx="38" ry="14" fill="#7FB1C4"/><path d="M245 190a25 9 0 1 1 50 0" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/><text x="270" y="194" text-anchor="middle" font-size="12">${T("Kehrwasser", "Eddy")}</text></g>
-    <g data-hab="weed" class="hz"><path d="M530 195c4-14 8-14 10 0M545 195c4-18 9-18 11 0M562 195c4-12 8-12 10 0" fill="none" stroke="#3E7D3A" stroke-width="3"/><text x="555" y="238" text-anchor="middle" font-size="12">${T("Kraut", "Weeds")}</text></g>
-    <text x="10" y="20" font-size="12" fill="#3B4A41">${T("Fließrichtung →", "Flow direction →")}</text><path d="M110 16h60" stroke="#3B4A41" stroke-width="2" marker-end="url(#ar)"/>
-    <defs><marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#3B4A41"/></marker></defs>
-  </svg>`;
+  /* ---------- Gewässer lesen: Flussabschnitt von oben (river.js), daneben die Karte zur gewählten Stelle ---------- */
+  const HAB_ORDER = ["riffle", "run", "seam", "eddy", "pool", "cut", "tail", "weed", "pocket"], HAB = Object.fromEntries(HABS.map(h => [h.k, h]));
+  const HAB_PIN = {riffle: "Riffle", run: "Run", seam: "Seam", eddy: T("Kehrwasser", "Eddy"), pool: "Pool", cut: T("Prallufer", "Cut bank"), tail: "Tailout", weed: T("Kraut", "Weeds"), pocket: T("Taschenwasser", "Pocket water")};
+  const HAB_RULES = [[T("Nahrung", "Food"), T("Fische stehen dort, wo die Drift hereinkommt (Futterspur, Kanten, Kehrwasserlinien).", "Fish hold where the drift comes in (feeding lanes, seams, eddy lines).")], [T("Deckung", "Cover"), T("Steine, Wurzeln, Tiefe, Überhänge. Große Fische stehen fast immer mit Schutz im Rücken.", "Rocks, roots, depth, overhangs. Big fish almost always hold with protection at their back.")], [T("Energie", "Energy"), T("Sie suchen langsames Wasser direkt neben schnellem, damit sie wenig Kraft verbrauchen und viel Nahrung erreichen.", "They look for slow water right next to fast water, so they spend little energy and reach plenty of food.")]];
+  let hab = "", rv = null, rvJob = null;
+  const rows = l => `<dl class="rv-rows">${l.map(([t, d, c]) => `<div${c ? ` class="${c}"` : ""}><dt>${t}</dt><dd>${d}</dd></div>`).join("")}</dl>`;
   function drawHab() {
-    const h = HABS.find(x => x.k === hab);
-    $$("#habSvg .hz").forEach(g => g.classList.toggle("on", g.dataset.hab === hab));
-    $("#habBtns").innerHTML = HABS.map(x => `<button type="button" class="pill ${x.k === hab ? "on" : ""}" data-hab="${x.k}" aria-pressed="${x.k === hab}">${E(x.t.split(" (")[0])}</button>`).join("");
-    $("#habCard").innerHTML = `<article class="stage-card"><div class="st-h"><h3>${E(h.t)}</h3></div><p class="lead2">${E(h.look)}</p>
-      <h4>${T("Warum hier Futter ist", "Why there’s food here")}</h4><p>${E(h.role)}</p>
-      <div class="st-grid"><div><h4>${T("Wo der Fisch steht", "Where the fish holds")}</h4><p>${E(h.fish)}</p></div><div class="st-fish"><h4>${T("So fischst du es", "How to fish it")}</h4><p>${E(h.how)}</p></div></div>
-      ${h.groups.length ? `<h4>${T("Typische Insekten", "Typical insects")}</h4><div class="pillrow">${h.groups.map(pill).join("")}</div>` : ""}</article>`;
+    const h = HAB[hab]; $("#habSel").value = hab;
+    $("#habCard").innerHTML = h ? `<p class="rv-look">${E(h.look)}</p>${rows([[T("Futter", "Food"), E(h.role)], [T("Fisch", "Fish"), E(h.fish)], [T("So fischst du es", "How to fish it"), E(h.how), "how"]])}${h.groups.length ? `<h4>${T("Typische Insekten", "Typical insects")}</h4><div class="pillrow">${h.groups.map(pill).join("")}</div>` : ""}`
+      : `<p class="rv-look">${T("Drei Regeln für die Suche nach dem Standplatz:", "Three rules for finding a lie:")}</p>${rows(HAB_RULES.map(([t, d]) => [t, E(d)]))}`;
   }
-  $("#tab-read").innerHTML = `<div class="page-head"><h2>${T("Gewässer lesen", "Reading water")}</h2><p>${T("Ein Fisch braucht drei Dinge: Nahrung, Deckung und Strömungsschutz. Tippe auf einen Bereich im Schema und sieh, welche Insekten dort leben, wo der Fisch steht und wie du fischst.", "A fish needs three things: food, cover and shelter from the current. Tap an area in the diagram to see which insects live there, where the fish holds and how to fish it.")}</p></div>
-    <div class="riverbox" id="habSvg">${diagram()}</div><p class="hint">${T("Schema, nicht maßstäblich. Tippe auf einen Bereich oder wähle unten.", "Diagram, not to scale. Tap an area or choose below.")}</p>
-    <div class="pillrow" id="habBtns"></div><div id="habCard"></div>
-    <h3 class="sub">${T("Die drei Regeln für die Standplatz-Suche", "The three rules for finding a lie")}</h3>
-    <ul class="mistakes"><li>${T("Nahrung: Fische stehen dort, wo die Drift hereinkommt (Futterspur, Kanten, Kehrwasserlinien).", "Food: fish hold where the drift comes in (feeding lanes, seams, eddy lines).")}</li><li>${T("Deckung: Steine, Wurzeln, Tiefe, Überhänge. Große Fische stehen fast immer mit Schutz im Rücken.", "Cover: rocks, roots, depth, overhangs. Big fish almost always hold with protection at their back.")}</li><li>${T("Energie: Sie suchen langsames Wasser direkt neben schnellem, damit sie wenig Kraft verbrauchen und viel Nahrung erreichen.", "Energy: they look for slow water right next to fast water, so they spend little energy and reach plenty of food.")}</li></ul>`;
+  const setHab = k => { hab = HAB[k] ? k : ""; drawHab(); if (rv) rv.go(hab); };
+  const icoP = {pause: '<path d="M8 5v14M16 5v14"/>', play: '<path d="M7 5l12 7-12 7z"/>'}, ico = d => `<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  $("#tab-read").innerHTML = `<div class="page-head"><h2>${T("Gewässer lesen", "Reading water")}</h2><p>${T("Ein Fisch braucht Nahrung, Deckung und Strömungsschutz. Tippe auf eine Stelle im Fluss.", "A fish needs food, cover and shelter from the current. Tap a spot in the river.")}</p></div>
+    <div class="rv-wrap"><div class="rv-left"><div class="rv" id="rvBox" role="group" aria-label="${T("Flussabschnitt von oben mit neun Stellen", "River section from above with nine spots")}">
+      <span class="rv-flow">${T("Fließrichtung", "Flow")} <b>→</b></span>
+      ${HAB_ORDER.map(k => `<button type="button" class="rv-pin" data-hab="${k}" aria-pressed="false">${E(HAB_PIN[k])}</button>`).join("")}
+      <button type="button" class="rv-b rv-all" data-hab="">${ico('<path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/>')}<span>${T("Ganzer Abschnitt", "Whole section")}</span></button>
+      <button type="button" class="rv-b rv-play"></button></div>
+      <p class="rv-leg"><span><i class="l-food"></i>${T("treibendes Futter", "drifting food")}</span><span><i class="l-fish"></i>${T("Standplatz", "holding lie")}</span><span><i class="l-fly"></i>${T("deine Fliege", "your fly")}</span><span class="l-no">${T("Nicht maßstäblich", "Not to scale")}</span></p></div>
+    <article class="stage-card rv-card"><div class="rv-nav"><button type="button" data-step="-1" aria-label="${T("Vorige Stelle", "Previous spot")}">‹</button><label class="sr" for="habSel">${T("Stelle im Fluss", "Spot in the river")}</label><select id="habSel"><option value="">${T("Ganzer Abschnitt", "Whole section")}</option>${HAB_ORDER.map(k => `<option value="${k}">${E(HAB[k].t)}</option>`).join("")}</select><button type="button" data-step="1" aria-label="${T("Nächste Stelle", "Next spot")}">›</button></div><div id="habCard" aria-live="polite"></div></article></div>`;
   $("#tab-read").addEventListener("click", e => {
-    const b = e.target.closest("[data-hab]"); if (b) { hab = b.dataset.hab; drawHab(); if (b.closest("svg")) $("#habCard").scrollIntoView({block: "nearest", behavior: "smooth"}); }
+    const s = e.target.closest("[data-step]"); if (s) { const l = ["", ...HAB_ORDER]; return setHab(l[(l.indexOf(hab) + +s.dataset.step + l.length) % l.length]); }
+    if (e.target.closest(".rv-play")) { if (rv) { rv.play(!rv.on); drawPlay(); } return; }
+    const b = e.target.closest("[data-hab]"); if (b) setHab(b.dataset.hab);
   });
-  openDelegate($("#tab-read")); drawHab();
+  $("#habSel").addEventListener("change", e => setHab(e.target.value));
+  function drawPlay() { const b = $("#rvBox .rv-play"), on = !!rv && rv.on; b.innerHTML = ico(on ? icoP.pause : icoP.play); b.setAttribute("aria-label", on ? T("Anhalten", "Pause") : T("Abspielen", "Play")); b.hidden = !rv; }
+  const WV = (document.querySelector('script[src*="wissen.js"]')?.src.match(/v=(\d+)/) || [])[1] || "0";
+  /* Bilder und river.js erst laden, wenn die Seite aufgeht */
+  function loadRiver() {
+    if (rvJob) return; const box = $("#rvBox"), img = new Image(); img.className = "rv-img"; img.alt = ""; img.src = photo("fluss_k.webp"); box.prepend(img);
+    rvJob = (window.RIVER ? Promise.resolve() : loadScript("river.js?v=" + WV)).then(() => {
+      img.remove(); rv = RIVER.mount(box, {img, src: ["fluss.webp", "fluss_a.webp", "fluss_b.webp"].map(photo), pins: Object.fromEntries($$("#rvBox .rv-pin").map(b => [b.dataset.hab, b])), pick: k => setHab(k)});
+      box.classList.add("on"); if (hab) rv.go(hab); drawPlay();
+    }).catch(() => { rvJob = null; img.remove(); });
+  }
+  new IntersectionObserver(l => { if (l.some(x => x.isIntersecting)) loadRiver(); }).observe($("#rvBox"));
+  openDelegate($("#tab-read")); drawHab(); drawPlay();
+  (window.SX_LISTS = window.SX_LISTS || []).push({tab: "read", skip: "#habCard,.rv-wrap", items: () => HAB_ORDER.map(k => HAB[k]).map(h => ({t: h.t, text: [h.look, h.role, h.fish, h.how].join(" "), show: () => { setHab(h.k); return $("#rvBox"); }})).concat({t: T("Die drei Regeln für die Standplatz-Suche", "The three rules for finding a lie"), text: HAB_RULES.flat().join(" "), show: () => { setHab(""); return $("#rvBox"); }})});
 
   /* ---------- Glossar ---------- */
   let gc = "Alle", gq = "";
