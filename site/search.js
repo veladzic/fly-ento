@@ -95,8 +95,8 @@
 
   /* ---------- Suchen und anzeigen ---------- */
   const KIND = {ins: T("Insekt", "Insect"), pat: T("Fliegenmuster", "Fly pattern"), knot: T("Knoten", "Knot"),
-    mat: T("Bindematerial", "Tying material"), cast: T("Wurf", "Cast"), line: T("Fliegenschnur", "Fly line"), page: T("Seite", "Page"), sec: ""};
-  const BOOST = {ins: 2, pat: 2, knot: 2, mat: 1, cast: 2, line: 2, page: 3, sec: 0};
+    mat: T("Bindematerial", "Tying material"), tech: T("Bindetechnik", "Tying technique"), cast: T("Wurf", "Cast"), line: T("Fliegenschnur", "Fly line"), page: T("Seite", "Page"), sec: ""};
+  const BOOST = {ins: 2, pat: 2, knot: 2, mat: 1, tech: 2, cast: 2, line: 2, page: 3, sec: 0};
   let hits = [], sel = 0;
   /* Wortanfang zählt mehr als Wortmitte; kurze Suchwörter (unter 4 Buchstaben) nur am Wortanfang, sonst trifft "elk" auch "Nagelknoten" */
   const atWord = (str, w) => { for (let i = str.indexOf(w); i >= 0; i = str.indexOf(w, i + 1)) if (i === 0 || !/[a-z0-9]/.test(str[i - 1])) return true; return false; };

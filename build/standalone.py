@@ -59,11 +59,10 @@ def script(m):
     code = text(f)
     if f == 'app.js':
         code = swap(code, 'const photo = f => "fotos/" + f;', 'const photo = f => __IMG[f] || "";', f)
+        code = swap(code, 'window.flySrc = f => "fliegen/" + f;', 'window.flySrc = f => __FLY[f] || "";', f)
         code = swap(code, 'function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement("script");',
                     'function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement("script"), own = __LIB[src.split("?")[0]];'
                     ' if (own) { s.textContent = own; document.head.appendChild(s); return res(); }', f)
-    if f == 'builder.js':
-        code = swap(code, 'const flyPic = f => "fliegen/" + f;', 'const flyPic = f => __FLY[f] || "";', f)
     if f == 'knots.js':
         code = swap(code, 'const knotPic = f => "knoten/" + f;', 'const knotPic = f => __KNOT[f] || "";', f)
     return '<script>\n' + in_script(code) + '\n</script>'

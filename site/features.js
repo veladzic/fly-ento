@@ -368,10 +368,10 @@ const setSeg = (id, v) => { const inp = document.getElementById(id); inp.value =
   const chips = r => `<div class="chiprow">${r.why.map(w => `<span class="chip">${esc(w[0])}: ${esc(w[1])}</span>`).join("")}</div>`;
   function hero(r) {
     const g = r.g, l = fliesFor(g), f = l[Math.min(fly, l.length - 1)], hk = evenHook(g);
-    const pic = f ? `<img class="nb-fly" src="fliegen/${f.id}.webp" alt="${esc(f.n)}" width="560" height="300">` : `<img class="nb-solo" src="${photo(g.fly || g.img)}" alt="${esc(g.fly ? g.flyName : g.de)}">`;
+    const pic = f ? `<img class="nb-fly" src="${flySrc(f.id + ".webp")}" alt="${esc(f.n)}" width="560" height="300">` : `<img class="nb-solo" src="${photo(g.fly || g.img)}" alt="${esc(g.fly ? g.flyName : g.de)}">`;
     return `<article class="nb"><div class="nb-pic${f ? "" : " solo"}">${pic}<span class="nb-k">${pick ? T(`Kandidat ${pick + 1}`, `Candidate ${pick + 1}`) : T("Beste Wahl", "Best pick")}</span>
         <button type="button" class="nb-ins" data-open="${g.id}" title="${T("Insekt zeigen", "Show the insect")}"><img src="${photo(g.img)}" alt=""><span>${esc(g.de)}</span></button></div>
-      ${l.length > 1 ? `<div class="nb-th" role="group" aria-label="${T("Passende Muster", "Matching patterns")}">${l.map((x, i) => `<button type="button" data-nf="${i}" aria-pressed="${x === f}" title="${esc(x.n)}"><img src="fliegen/${x.id}_s.webp" alt="${esc(x.n)}" loading="lazy"></button>`).join("")}</div>` : ""}
+      ${l.length > 1 ? `<div class="nb-th" role="group" aria-label="${T("Passende Muster", "Matching patterns")}">${l.map((x, i) => `<button type="button" data-nf="${i}" aria-pressed="${x === f}" title="${esc(x.n)}"><img src="${flySrc(x.id + "_s.webp")}" alt="${esc(x.n)}" loading="lazy"></button>`).join("")}</div>` : ""}
       <div class="nb-in"><h3>${esc(f ? f.n : g.flies[0])}</h3><p class="nb-sub">${T("für", "for")} <b>${esc(g.de)}</b> <i>${esc(g.lat)}</i></p>
         <dl class="nb-kv"><div><dt>${T("Haken", "Hook")}</dt><dd>${esc(hookTxt(g))}</dd></div><div><dt>Tippet</dt><dd>${xFor(hookMid(g))}X</dd></div><div><dt>${T("Beste Zeit", "Best time")}</dt><dd>${esc(g.day)}</dd></div></dl>
         <p class="tp">${esc(g.tip)}</p>${chips(r)}

@@ -214,6 +214,9 @@ window.FlyRender = (function () {
     return b;
   }
   function depthMat(fib, ice) { return new T3.ShaderMaterial({ vertexShader: fib ? fibVS(true) : solDepthVS, fragmentShader: depthFS, uniforms: { uSeed: U.uSeed, uFib: { value: ice ? 2 : fib ? 1 : 0 }, uSunDir: sunDir, uPx: shPx, uWid: { value: 1 } }, side: T3.DoubleSide, colorWrite: false }); }
+  function fibMesh(g, name) {
+    const me = new T3.Mesh(g, new T3.ShaderMaterial({ vertexShader: fibVS(false), fragmentShader: fibFS, uniforms: Object.assign({}, U, { uMat: { value: new T3.Vector4(...(FIB[name] || FIB.fur)) }, uWid: { value: 1 } }), side: T3.DoubleSide })); me.frustumCulled = false; const d = depthMat(true, name === "ice"); d.uniforms.uWid = me.material.uniforms.uWid; me.userData = { depth: d, own: true }; return me;
+  }
   function solidMesh(s, list, isBig) {
     const k = KIND[s.mat], col = Array.isArray(s.color) ? s.color : FM.lin(s.color), u = Object.assign({}, U, { uCol: { value: new T3.Vector3(...col) }, uKind: { value: k }, uBig: { value: isBig ? 1 : 0 }, uStripe: { value: s.stripe || 0 } });
     const m = new T3.Mesh(geoOf(s.geo), new T3.ShaderMaterial({ vertexShader: solVS, fragmentShader: solFS, uniforms: u, side: T3.DoubleSide, transparent: k === 2, blending: k === 2 ? T3.AdditiveBlending : T3.NoBlending, depthWrite: k !== 2 })); m.frustumCulled = false;
@@ -239,7 +242,7 @@ window.FlyRender = (function () {
       for (let k = st.length - 1; k > 0; k--) { const j = Math.floor(rn() * (k + 1)), t = st[k]; st[k] = st[j]; st[j] = t; }
       const share = b.n > 3000 ? Math.max(0.45, 3000 / b.n) : 1, last = Math.floor(st.length * share) - 1; let cut = b.i.length; st.forEach((q, k) => { for (let y = q[0]; y < q[1]; y++) ix[z++] = b.i[y]; if (k === last) cut = z; });
       g.setIndex(new T3.BufferAttribute(ix, 1)); g.userData = { full: z, cut, wide: Math.min(1.9, Math.pow(share, -0.5)) };
-      const me = new T3.Mesh(g, new T3.ShaderMaterial({ vertexShader: fibVS(false), fragmentShader: fibFS, uniforms: Object.assign({}, U, { uMat: { value: new T3.Vector4(...(FIB[b.name] || FIB.fur)) }, uWid: { value: 1 } }), side: T3.DoubleSide })); me.frustumCulled = false; const d = depthMat(true, b.name === "ice"); d.uniforms.uWid = me.material.uniforms.uWid; me.userData = { depth: d, own: true }; meshes.push(me);
+      meshes.push(fibMesh(g, b.name));
     }
     m.solids.forEach(s => solidMesh(s, meshes)); viseOf(m.vise.p, vise);
     const bg = new T3.Mesh(new T3.PlaneGeometry(2, 2), bgMat()); bg.frustumCulled = false; bg.renderOrder = -10;
@@ -375,12 +378,12 @@ window.FlyRender = (function () {
     if (o.flat != null) { F.vise.forEach(m => F.scene.add(m)); F.flat0 = null; }
     return ren.domElement;
   }
-  /* Bühne für andere Motive (knot3d.js): F = {scene, meshes, vise, bg, c, r} zeichnen, count Teilbilder ab Nummer n; immer vor dem Bindetisch */
+  /* Bühne für andere Motive (knot3d.js, tie3d.js): F = {scene, meshes, vise, bg, c, r} zeichnen, count Teilbilder ab Nummer n; immer vor dem Bindetisch */
   function stage(F, cam, w, h, n, count, lo) {
     const s = sceneId; sceneId = "bench"; cur = null;
     try { init(); size(w, h); for (let i = 0; i < count; i++) pass(F, cam, ++n, lo); show(lo ? 0 : SHARP); } finally { sceneId = s; }
     return ren.domElement;
   }
   const backdrop = () => { const b = new T3.Mesh(new T3.PlaneGeometry(2, 2), bgMat()); b.frustumCulled = false; b.renderOrder = -10; return b; };
-  return { supported, revive, view, shot, scene, stage, backdrop, GL: { U, HEAD, COMMON }, SCENES: Object.keys(SCENES), views, get info() { return { mvS, scl, eco, F32, W, H, dead, cur: cur && { n: cur.n, ms: Math.round(cur.ms), fin: cur.fin } }; } };
+  return { supported, revive, view, shot, scene, stage, backdrop, GL: { U, HEAD, COMMON }, KIT: { fib: fibMesh, solid: solidMesh, vise: viseOf }, SCENES: Object.keys(SCENES), views, get info() { return { mvS, scl, eco, F32, W, H, dead, cur: cur && { n: cur.n, ms: Math.round(cur.ms), fin: cur.fin } }; } };
 })();

@@ -491,5 +491,5 @@ const CASTKIT = (function () {
     });
   }
   /* Auch für andere bewegte Bilder (Knoten): Spieler, Zeitleisten-Interpolation, Knöpfe */
-  return {make, legend, guide, player: base, at: num, kick, btn, playBtn, speedBtns, RM};
+  return {make, legend, guide, player: base, at: num, kick, btn, playBtn, speedBtns, ICO, RM};
 })();

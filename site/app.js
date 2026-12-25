@@ -6,6 +6,7 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const cmpRows = (cols, rows, cell = esc) => `<thead><tr>${cols.map(c => `<th>${esc(c)}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${r.map((c, i) => `<td data-label="${esc(cols[i])}"><span>${cell(c)}</span></td>`).join("")}</tr>`).join("")}</tbody>`;
 const cmpTbl = (cols, rows, cell) => `<div class="cal-wrap"><table class="cmp stack">${cmpRows(cols, rows, cell)}</table></div>`;
 const photo = f => "fotos/" + f;
+window.flySrc = f => "fliegen/" + f; /* gerechnete Bilder: Fliegen, Bindetechnik, Werkzeug, Unterwasser */
 const hookTxt = g => `#${g.hook[0]}–${g.hook[1]}` + (g.hookNote ? " " + g.hookNote : "");
 const BR = {water:T("Wasserinsekten", "Aquatic insects"), land:T("Landinsekten", "Terrestrial insects"), other:T("Weitere Beute", "Other prey")};
 const NOW = new Date().getMonth();
