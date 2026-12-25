@@ -157,7 +157,7 @@
       ["In England und Wales sind Knotennetze und Metallgeflecht nicht erlaubt.", "In England and Wales knotted or metal mesh is not allowed.", ["S45"]]]},
     flybox: {c: "tools", n: ["Fliegendose", "Fly box"], go: ["starter"], pic: ["flybox", "FM-Xtreme-Fly-Box-Medium-UK", ["Streamer in einer Dose mit Schlitzschaum", "Streamer in a box with slotted foam"]], f: [
       ["Schlitze aus Silikon oder Gummi halten länger als Schaum. Der Deckel darf Hecheln und Parachute-Posts nicht zerdrücken.", "Silicone or rubber slots outlast foam. The lid must not crush hackles or parachute posts.", ["S31"]]]},
-    thermo: {c: "tools", n: ["Wasserthermometer", "Stream thermometer"], go: ["cond"], f: [
+    thermo: {c: "tools", n: ["Wasserthermometer", "Stream thermometer"], go: ["now"], f: [
       ["Forellen fühlen sich unter etwa 20 °C am wohlsten, Stress kann schon ab etwa 18 °C beginnen. Im Sommer mitnehmen und messen.", "Trout are most comfortable below about 20 °C, and stress can start from about 18 °C. Carry one in summer and measure.", ["S33"]]]},
     linefloat: {c: "line", n: ["Schwimmschnur", "Floating line"], go: ["tip"], f: [
       ["Die normale Schnur für Trockenfliege und Nymphe. Mit Polyleader kommst du auch etwas tiefer.", "The standard line for dries and nymphs. With a polyleader you can also fish a little deeper.", ["S14", "S13"]]]},

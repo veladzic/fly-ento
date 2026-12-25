@@ -21,7 +21,7 @@ function toast(t) {
 }
 
 /* ========== Navigation ========== */
-/* Wiki-Übersicht: jede Seite des Wiki mit Ziel und kurzer Erklärung (auch für die Startseite), nach Wichtigkeit sortiert:
+/* Wiki-Übersicht: jede Seite des Wiki mit Ziel und kurzer Erklärung , nach Wichtigkeit sortiert:
    erst die Natur (Insekten mit Schlupfkalender und Weltkarte, Bestimmen), dann die Praxis (Techniken, Würfe, Fliegen, Ausrüstung), dann Nachschlagen. */
 const WIKI_MAP = [
   {t: T("Insekten", "Insects"), items: [["tree", T("Alle Insektengruppen", "All insect groups"), T("Übersicht mit Suche, Filter und Monat", "Overview with search, filter and month")], ["mayfly", T("Eintagsfliegen", "Mayflies"), T("Lebenszyklus, Arten, Muster", "Life cycle, species, patterns")], ["caddis", T("Köcherfliegen", "Caddisflies"), T("Lebenszyklus, Arten, Muster", "Life cycle, species, patterns")], ["stone", T("Steinfliegen", "Stoneflies"), T("Lebenszyklus, Arten, Muster", "Life cycle, species, patterns")], ["life", T("Lebenszyklen", "Life cycles"), T("Vom Ei bis zum Spinner", "From egg to spinner")], ["cal", T("Schlupfkalender", "Hatch calendar"), T("Wann welche Gruppe schlüpft", "When each group hatches")], ["map", T("Weltkarte", "World map"), T("Wo die Gruppen vorkommen", "Where the groups occur")]]},
@@ -117,8 +117,8 @@ function openSide(title, html, pick, from) {
 /* Reiter mit mehreren Seiten aus einem Abschnitt der Wiki-Übersicht: [erste Seite, Abschnittsname, [[Seite, Name], …]] */
 function CL(id) { const s = WIKI_MAP.find(x => x.items.some(i => i[0] === id)); return [s.items[0][0], s.t, s.items.map(([k, t]) => [k, t])]; }
 const GROUPS = [
-  {k: "water", t: T("Am Wasser", "On the water"), short: T("Am Wasser", "On the water"), d: T("Schnelle Antworten beim Fischen: welche Fliege jetzt, wie die Bedingungen sind, welches Vorfach und welcher Knoten.", "Quick answers while fishing: which fly to use now, what the conditions are like, which leader to rig and which knot to tie."),
-   tabs: [["now", T("Fliegenwahl", "Fly choice")], ["cond", T("Bedingungen", "Conditions")], ["tip", T("Vorfach", "Leader")], ["knot", T("Knoten", "Knots")]]},
+  {k: "water", t: T("Am Wasser", "On the water"), short: T("Am Wasser", "On the water"), d: T("Schnelle Antworten beim Fischen: welche Fliege bei diesen Bedingungen, welches Vorfach und welcher Knoten.", "Quick answers while fishing: which fly suits the conditions, which leader to rig and which knot to tie."),
+   tabs: [["now", T("Fliegenwahl", "Fly choice")], ["tip", T("Vorfach", "Leader")], ["knot", T("Knoten", "Knots")]]},
   {k: "tie", t: "Wiki", short: "Wiki", d: T("Alles zum Nachschlagen, nach Wichtigkeit: Insekten und Bestimmen, Techniken und Würfe, Fliegen und Binden, Ausrüstung, Glossar und Ressourcen.", "Everything to look up, by importance: insects and identification, techniques and casts, flies and tying, gear, glossary and resources."),
    tabs: [["whub", T("Übersicht", "Overview")], CL("tree"), CL("read"), CL("overhead"), CL("builder"), CL("gear")]}
 ];
@@ -160,8 +160,7 @@ document.addEventListener("click", e => {
 const SEE = (() => {
   const ins = [["life", T("Stadien im Vergleich", "Stages compared")], ["tech", T("Nymphe, Emerger und Trockenfliege anbieten", "Presenting nymph, emerger and dry fly")], ["cal", T("Wann sie schlüpfen", "When they hatch")], ["key", T("Ein Tier bestimmen", "Identify a specimen")]];
   return {
-    now: [["cond", T("Wetter, Wasser und Tageszeit genauer", "Weather, water and time of day in detail")], ["tech", T("So bietest du die Fliege an", "How to present the fly")], ["builder", T("Alle Muster mit Binderezept", "Every pattern with its tying recipe")], ["cal", T("Was wann im Jahr schlüpft", "What hatches when")]],
-    cond: [["now", T("Die passende Fliege dazu", "The matching fly")], ["read", T("Wo der Fisch jetzt steht", "Where the fish holds now")], ["cal", T("Schlupfzeiten im Jahr", "Hatch times through the year")], ["gear", T("Thermometer, Kleidung, Polbrille", "Thermometer, clothing, polarised glasses")]],
+    now: [["tech", T("So bietest du die Fliege an", "How to present the fly")], ["read", T("Wo der Fisch jetzt steht", "Where the fish holds now")], ["builder", T("Alle Muster mit Binderezept", "Every pattern with its tying recipe")], ["cal", T("Was wann im Jahr schlüpft", "What hatches when")], ["gear", T("Thermometer, Kleidung, Polbrille", "Thermometer, clothing, polarised glasses")]],
     tip: [["knot", T("Die Knoten zum Verbinden", "The knots to join it")], ["gear", T("Tippet, Ringe, Schwimm- und Sinkmittel", "Tippet, rings, floatant and sinkant")], ["rod", T("Schnurklasse und Rute", "Line weight and rod")], ["tech", T("Präsentation nach Stadium", "Presentation by stage")]],
     knot: [["tip", T("Welches Vorfach, welcher Tippet", "Which leader, which tippet")], ["gear", T("Knipser und Tippet-Ringe", "Nippers and tippet rings")]],
     tree: [["key", T("Ein Tier Schritt für Schritt bestimmen", "Identify a specimen step by step")], ["life", T("Stadien vom Ei bis zum Spinner", "Stages from egg to spinner")], ["cal", T("Wann jede Gruppe schlüpft", "When each group hatches")], ["builder", T("Muster zu jeder Gruppe", "Patterns for every group")]],
@@ -171,7 +170,7 @@ const SEE = (() => {
     prey: [["key", T("Einen Fund bestimmen", "Identify what you found")], ["now", T("Die passende Fliege wählen", "Choose the matching fly")], ["tree", T("Alle Gruppen im Überblick", "All groups at a glance")]],
     probe: [["key", T("Den Fund bestimmen", "Identify what you found")], ["read", T("Strömung und Standplätze", "Current and holding lies")], ["tree", T("Alle Gruppen im Überblick", "All groups at a glance")]],
     overhead: [["castlex", T("Begriffe, Timing und Fehler", "Terms, timing and faults")], ["spey", T("Würfe ohne Rückraum", "Casts without back room")], ["rod", T("Die passende Rute wählen", "Choose the right rod")], ["gear", T("Schnüre und Vorfächer", "Lines and leaders")]],
-    read: [["tech", T("Präsentation am Standplatz", "Presenting at the lie")], ["cond", T("Bedingungen und Wassertemperatur", "Conditions and water temperature")], ["gear", T("Polbrille und Watausrüstung", "Polarised glasses and wading gear")], ["overhead", T("Würfe für jede Stelle", "Casts for every spot")]],
+    read: [["tech", T("Präsentation am Standplatz", "Presenting at the lie")], ["now", T("Fliege, Wetter und Wassertemperatur", "Fly, weather and water temperature")], ["gear", T("Polbrille und Watausrüstung", "Polarised glasses and wading gear")], ["overhead", T("Würfe für jede Stelle", "Casts for every spot")]],
     tech: [["read", T("Wo der Fisch steht", "Where the fish holds")], ["gear", T("Ausrüstung je Technik", "Gear for each technique")], ["tip", T("Das Vorfach berechnen", "Work out the leader")], ["life", T("Die Stadien der Insekten", "The insect stages")]],
     spey: [["rod", T("Zweihandrute, Skagit oder Scandi", "Two-hander, Skagit or Scandi")], ["gear#spey", T("Köpfe, Sinkspitzen, Schusslinie", "Heads, sink tips, running line"), T("Ausrüstung für Spey", "Gear for spey")], ["overhead", T("Würfe mit Rückraum", "Casts with back room")], ["castlex", T("Begriffe nachschlagen", "Look up terms")]],
     castlex: [["overhead", T("Die Würfe mit Animation", "The casts, animated")], ["spey", T("Würfe ohne Rückraum", "Casts without back room")], ["rod", T("Rute und Aktion", "Rod and action")]],
@@ -180,7 +179,7 @@ const SEE = (() => {
     builder: [["starter", T("Die erste Fliegendose, mit Fotos", "The first fly box, with photos")], ["now", T("Welches Muster jetzt passt", "Which pattern fits now")], ["tying", T("Material und Techniken", "Materials and techniques")]],
     gear: [["rod", T("Die Rute konfigurieren", "Configure the rod")], ["tip", T("Das Vorfach berechnen", "Work out the leader")], ["knot", T("Die Knoten binden", "Tie the knots")], ["tech", T("Die Techniken im Detail", "The techniques in detail")]],
     rod: [["gear", T("Ausrüstung je Technik", "Gear for each technique")], ["overhead", T("Würfe mit der Einhandrute", "Casts with a single-hander")], ["spey", T("Würfe ohne Rückraum", "Casts without back room")], ["tip", T("Das passende Vorfach", "The matching leader")]],
-    cal: [["now", T("Die Fliege für heute", "The fly for today")], ["tree", T("Alle Gruppen im Überblick", "All groups at a glance")], ["map", T("Wo sie vorkommen", "Where they occur")], ["cond", T("Bedingungen am Wasser", "Conditions at the water")]],
+    cal: [["now", T("Die Fliege für heute", "The fly for today")], ["tree", T("Alle Gruppen im Überblick", "All groups at a glance")], ["map", T("Wo sie vorkommen", "Where they occur")]],
     map: [["tree", T("Alle Gruppen im Überblick", "All groups at a glance")], ["cal", T("Wann sie schlüpfen", "When they hatch")]],
     wiki: [["gloss", T("Fachbegriffe kurz erklärt", "Technical terms in brief")], ["whub", T("Alle Bereiche des Wiki", "All areas of the wiki")]],
     gloss: [["tree", T("Die Insekten", "The insects")], ["tying", T("Werkzeug und Material", "Tools and materials")], ["castlex", T("Begriffe rund ums Werfen", "Casting terms")], ["wiki", T("Eigene Unterlagen", "Your own material")]]
@@ -226,23 +225,22 @@ function addSee(id) {
 /* Erst wenn alle Skripte ihre Seiten gebaut haben; Seiten, die sich beim Anzeigen neu aufbauen, bekommen ihn in showTab wieder */
 document.addEventListener("DOMContentLoaded", () => Object.keys(SEE).forEach(addSee));
 const ICON = {
-  home: '<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
   water: '<path d="M2 9c3 0 3-2 5-2s3 2 5 2 3-2 5-2 3 2 5 2M2 15c3 0 3-2 5-2s3 2 5 2 3-2 5-2 3 2 5 2"/>',
   ins: '<ellipse cx="12" cy="14" rx="4" ry="6"/><path d="M12 8V4M9 5l3 3 3-3M8 12H3M8 16l-4 3M16 12h5M16 16l4 3"/>',
   tie: '<path d="M4 4h10a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4zM4 16a4 4 0 0 1 4-4h10"/>'
 };
 const tabIco = k => `<svg class="ti" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
-$("#tabs").innerHTML = `<button role="tab" data-group="home" class="mob-only" aria-selected="false">${tabIco("home")}<span>${T("Start", "Home")}</span></button>` + GROUPS.map(g => `<button role="tab" data-group="${g.k}" aria-selected="false">${tabIco(g.k)}<span>${esc(g.short || g.t)}</span></button>`).join("");
+$("#tabs").innerHTML = GROUPS.map(g => `<button role="tab" data-group="${g.k}" aria-selected="false">${tabIco(g.k)}<span>${esc(g.short || g.t)}</span></button>`).join("");
 function showTab(id) {
   if (id === "spot") id = "read"; /* „Wasserarten“ ist in „Gewässer lesen“ aufgegangen */
   if (id === "rec") id = "starter"; /* die Binderezepte stehen jetzt in der Starter-Box */
   if (id === "atlas") { id = "builder"; if (window.showCatalog) showCatalog(); } /* der Muster-Atlas steckt jetzt in „Fliegen bauen“ */
-  if (!document.getElementById("tab-" + id)) id = "home";
+  if (!document.getElementById("tab-" + id)) id = "now"; /* auch alte Adressen #home und #cond: beides steckt in der Fliegenwahl */
   SM_CLOSE.forEach(f => f());
   /* Seitenwechsel (z. B. aus der Suche) bei offenem Insekten-Dialog: Dialog schließen, sonst deckt er die neue Seite zu und der Körper bleibt fixiert */
   const dlg = document.getElementById("dlg"); if (dlg && !dlg.classList.contains("hidden")) { dlg.classList.add("hidden"); unlockBody(); }
   const g = TAB_GROUP[id];
-  $$("#tabs button").forEach(b => b.setAttribute("aria-selected", g ? b.dataset.group === g.k : b.dataset.group === "home"));
+  $$("#tabs button").forEach(b => b.setAttribute("aria-selected", !!g && b.dataset.group === g.k));
   const sn = $("#subnav"); sn.classList.toggle("hidden", !g);
   const sel = TAB_ALIAS[id] || id;
   if (g) { lastTab[g.k] = id; sn.innerHTML = g.tabs.map(([i, t]) => `<button role="tab" data-tab="${i}" aria-selected="${i === sel}">${esc(t)}</button>`).join(""); }
@@ -252,14 +250,13 @@ function showTab(id) {
   if (id === "map") renderMap();
   if (window.onTab) window.onTab(id);
   addSee(id);
-  noteRecent(id); if (id === "home") drawRecent();
   history.replaceState(null, "", "#" + id);
   window.scrollTo({top: 0});
 }
-$("#tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { if (b.dataset.group === "home") return showTab("home"); const g = GROUPS.find(x => x.k === b.dataset.group), here = b.getAttribute("aria-selected") === "true"; showTab(here ? g.tabs[0][0] : lastTab[g.k] || g.tabs[0][0]); } });
+$("#tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { const g = GROUPS.find(x => x.k === b.dataset.group), here = b.getAttribute("aria-selected") === "true"; showTab(here ? g.tabs[0][0] : lastTab[g.k] || g.tabs[0][0]); } });
 $("#subnav").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; /* noch einmal auf den offenen Reiter: zurück zur Musterliste */ if (b.dataset.tab === "builder" && b.getAttribute("aria-selected") === "true" && window.showCatalog) showCatalog(); showTab(b.dataset.tab); });
 document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (!b) return; if (b.dataset.go === "builder" && window.showCatalog) showCatalog(); showTab(b.dataset.go); });
-$(".brand").addEventListener("click", e => { e.preventDefault(); showTab("home"); });
+$(".brand").addEventListener("click", e => { e.preventDefault(); showTab("now"); });
 (function stickyOffset() { const set = () => document.documentElement.style.setProperty("--hh", $(".top").offsetHeight + "px"); set(); addEventListener("resize", set); })();
 /* Höhe der Unterleiste, damit das Inhaltsmenü darunter kleben bleibt */
 /* Am Handy klebt nur die Unterleiste (oben 0), am Desktop klebt sie unter dem Kopf: --pmt ist die Unterkante */
@@ -337,43 +334,6 @@ function foldSections(root, open = [0]) {
   });
 }
 
-/* ========== Startseite ========== */
-/* Werkzeuge am Wasser: das, was man beim Fischen am häufigsten braucht */
-(function homeTools() {
-  const I = {
-    now: '<path d="M4 20c4-1 8-4 10-9l3-5"/><path d="M17 6c2-1 3 0 3 2-2 0-3-1-3-2z"/><circle cx="6" cy="18" r="1.4"/>',
-    cond: '<circle cx="9" cy="9" r="3.5"/><path d="M9 2v1.5M2 9h1.5M4 4l1 1M14 4l-1 1"/><path d="M8 20h9a3.5 3.5 0 0 0 0-7 5 5 0 0 0-9.6 1.5A3 3 0 0 0 8 20z"/>',
-    tip: '<path d="M4 4c6 0 9 5 9 10s2 6 7 6"/><path d="M18 18l2 2-2 2"/>',
-    knot: '<path d="M4 12h5c3 0 3-5 6-5s3 5 0 5-3 5 0 5h5"/>',
-    read: '<path d="M2 8c3 0 3-2 6-2s3 2 6 2 3-2 6-2M2 14c3 0 3-2 6-2s3 2 6 2 3-2 6-2"/><path d="M12 17l2 3h-4z"/>',
-    key: '<circle cx="10" cy="10" r="6"/><path d="M14.5 14.5L21 21"/><path d="M8 10h4M10 8v4"/>',
-    gear: '<path d="M8 4h8l2 4v11a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V8z"/><path d="M6 10h12M10 14h4"/>',
-    overhead: '<path d="M5 21L15 3"/><path d="M15 3c4 2 6 6 5 10-3-1-6 0-8 2"/>'
-  };
-  const L = [["now", T("Welche Fliege jetzt?", "Which fly now?"), T("Nach Monat, Wetter und Wasser", "By month, weather and water")],
-    ["cond", T("Bedingungen", "Conditions"), T("Wetter, Wassertemperatur, Tageszeit", "Weather, water temperature, time of day")],
-    ["tip", T("Vorfach berechnen", "Work out the leader"), T("Vom Haken zum Tippet", "From hook to tippet")],
-    ["knot", T("Knoten", "Knots"), T("Schritt für Schritt gezeichnet", "Drawn step by step")],
-    ["read", T("Wo steht der Fisch?", "Where is the fish?"), T("Gewässer lesen", "Reading water")],
-    ["key", T("Was ist das für ein Tier?", "What bug is this?"), T("Schritt für Schritt bestimmen", "Identify step by step")],
-    ["gear", T("Was packe ich ein?", "What do I pack?"), T("Ausrüstung nach Technik", "Gear by technique")],
-    ["overhead", T("Welcher Wurf?", "Which cast?"), T("Einhand- und Spey-Würfe", "Single-hand and spey casts")]];
-  $("#homeTools").innerHTML = L.map(([id, t, d]) => `<button type="button" class="tool" data-go="${id}"><svg viewBox="0 0 24 24" aria-hidden="true">${I[id]}</svg><span><b>${esc(t)}</b><span>${esc(d)}</span></span></button>`).join("");
-})();
-/* Wiki-Bereiche nach Wichtigkeit, je die wichtigsten Seiten */
-$("#homeAreas").innerHTML = WIKI_MAP.map(sec => `<article class="area"><h3><button type="button" class="area-h" data-go="${sec.items[0][0]}">${esc(sec.t)}</button> <span>${sec.items.length}</span></h3>
-  <ul>${sec.items.map(([id, t]) => `<li><button type="button" class="linkbtn" data-go="${id}">${esc(t)}</button></li>`).join("")}</ul></article>`).join("");
-/* Zuletzt angesehen (nur auf diesem Gerät) */
-const RECENT_KEY = "flyento.recent";
-function noteRecent(id) {
-  if (id === "home" || id === "whub" || !PAGE_NAME[id]) return;
-  try { const l = JSON.parse(localStorage.getItem(RECENT_KEY) || "[]").filter(x => x !== id); l.unshift(id); localStorage.setItem(RECENT_KEY, JSON.stringify(l.slice(0, 6))); } catch (e) {}
-}
-function drawRecent() {
-  let l = []; try { l = JSON.parse(localStorage.getItem(RECENT_KEY) || "[]").filter(id => PAGE_NAME[id]); } catch (e) {}
-  const box = $("#homeRecent"); box.classList.toggle("hidden", !l.length);
-  box.innerHTML = l.length ? `<span>${T("Zuletzt:", "Recent:")}</span>${l.map(id => `<button type="button" class="pill" data-go="${id}">${esc(PAGE_NAME[id])}</button>`).join("")}` : "";
-}
 /* Wiki-Übersicht als Fadenkreuz. Oben die Natur, unten die Praxis, jede Hälfte nach Wichtigkeit im Uhrzeigersinn:
    oben links Insekten (¼), oben rechts Bestimmen (¼); unten rechts Techniken (⅛) und Würfe (⅛), unten links Fliegen (⅙)
    und Ausrüstung (1/12). Nachschlagen (Artikel, Glossar) ist die Mitte. Außen ein Ring mit einem Segment je Seite. */
@@ -426,19 +386,6 @@ function drawRecent() {
 })();
 /* Gibt es zu diesem Namen ein Muster? (neu.js) */
 const inAtlas = name => !!window.atlasHas && atlasHas(name);
-$("#homeMonth").textContent = MONTHS_LONG[NOW];
-(function homeActive() {
-  const all = ALL.filter(g => g.season[NOW] >= 2).sort((a, b) => b.season[NOW] - a.season[NOW] || a.de.localeCompare(b.de, LANG));
-  const gs = all.slice(0, 6), lv = [T("", ""), T("vereinzelt", "occasional"), T("aktiv", "active"), T("Hauptzeit", "peak")];
-  $("#homeActive").innerHTML = gs.map(g => `<button type="button" class="hn-card l${g.season[NOW]}" data-open="${g.id}"><img loading="lazy" src="${photo(g.img)}" alt=""><span><b>${esc(g.de)}</b><i>${esc(lv[g.season[NOW]])} · ${T("Haken", "Hook")} ${esc(hookTxt(g))}</i><em>${esc((g.flies || []).slice(0, 2).join(", "))}</em></span></button>`).join("") +
-    (all.length > 6 ? `<div class="pillrow hn-more">${all.slice(6).map(g => `<button type="button" class="pill" data-open="${g.id}">${esc(g.de)}</button>`).join("")}</div>` : "");
-  const pats = new Map(); gs.forEach(g => (g.flies || []).forEach(f => pats.has(f) || pats.set(f, g)));
-  /* Muster, die es im Baukasten gibt, führen dorthin, die übrigen zu ihrem Insekt. Erst zeichnen, wenn der Baukasten geladen ist */
-  document.addEventListener("DOMContentLoaded", () => { $("#homePats").innerHTML = pats.size ? `<span>${T("Passende Muster:", "Matching patterns:")}</span>${[...pats].slice(0, 10).map(([f, g]) => `<button type="button" class="pill" ${inAtlas(f) ? `data-atfind="${esc(f)}" title="${T("Muster und Binderezept zeigen", "Show pattern and tying recipe")}"` : `data-open="${g.id}" title="${T("Insekt zeigen", "Show the insect")}: ${esc(g.de)}"`}>${esc(f)}</button>`).join("")}` : ""; });
-})();
-["#homeActive", "#homePats"].forEach(s => $(s).addEventListener("click", e => { const b = e.target.closest("[data-open]"); if (b) openGroup(b.dataset.open); }));
-$("#homeSearch").addEventListener("submit", e => { e.preventDefault(); const q = $("#homeQ").value; if (window.siteSearch) return siteSearch(q); showTab("tree"); $("#q").value = q; $("#q").dispatchEvent(new Event("input", {bubbles: true})); });
-
 /* ========== Organigramm ========== */
 const chev = '<svg class="chev" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
 const state = {filter: "all", month: "", only: false, q: ""};
@@ -818,7 +765,7 @@ $("#tips").innerHTML = [
 
 /* ========== Start ========== */
 const start = location.hash.slice(1);
-showTab(start || "home");
-/* Spätere Skripte (Insekten-Details, Wiki, Baukasten) zeichnen ihre Seiten neu: danach Menüleiste der Startseite erneut setzen */
+showTab(start || "now");
+/* Spätere Skripte (Insekten-Details, Wiki, Baukasten) zeichnen ihre Seiten neu: danach Menüleiste der ersten Seite erneut setzen */
 addEventListener("DOMContentLoaded", () => clusterSeg(TAB_ALIAS[location.hash.slice(1)] ? location.hash.slice(1) : ""));
 applyFilters();

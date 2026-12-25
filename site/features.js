@@ -395,14 +395,14 @@ const setSeg = (id, v) => { const inp = document.getElementById(id); inp.value =
     if (p) { const y = $(".nb").getBoundingClientRect().top - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--pmt")) || 60) - 10; if (y < 0) scrollBy({top: y, behavior: "smooth"}); }
   });
   $("#finder").addEventListener("input", render); f.temp.addEventListener("input", render);
-  $("#fReset").addEventListener("click", () => { ["fWater", "fTime", "fWeather"].forEach(id => setSeg(id, "")); f.temp.value = 10; monthOpts(f.m); f.h.value = "N"; f.r.value = ""; f.temp.dispatchEvent(new Event("input", {bubbles: true})); });
+  $("#fReset").addEventListener("click", () => { ["fWater", "fTime", "fWeather"].forEach(id => setSeg(id, "")); setSeg("cdColor", "klar"); f.temp.value = 10; monthOpts(f.m); f.h.value = "N"; f.r.value = ""; f.temp.dispatchEvent(new Event("input", {bubbles: true})); });
   $("#tab-now").addEventListener("click", e => {
     const b = e.target.closest("[data-open]"); if (b) return openGroup(b.dataset.open);
     const t = e.target.closest("[data-tipcalc]"); if (t) { $("#tcHook").value = t.dataset.tipcalc; $("#tcHook").dispatchEvent(new Event("input", {bubbles: true})); showTab("tip"); }
   });
   window._renderFinder = render; document.addEventListener("DOMContentLoaded", render);
   const nowOn = id => { const b = document.querySelector(`.seg[data-input="${id}"] .on`); return b && b.dataset.v ? b.textContent : ""; }, nowSel = s => s.selectedOptions[0] ? s.selectedOptions[0].textContent : "";
-  sideMenu({name: T("Bedingungen", "Conditions"), panel: $("#finder"), tags: () => [nowSel(f.m), nowOn("fWater"), nowOn("fTime"), nowOn("fWeather"), f.h.value === "S" ? T("Südhalbkugel", "Southern hemisphere") : "", f.r.value ? nowSel(f.r) : ""]});
+  sideMenu({name: T("Bedingungen", "Conditions"), panel: $("#finder"), tags: () => [nowSel(f.m), nowOn("fWater"), {klar: T("Wasser klar", "Clear water"), leicht: T("Wasser getrübt", "Stained water"), trueb: T("Hochwasser", "High water")}[$("#cdColor").value], nowOn("fTime"), nowOn("fWeather"), f.h.value === "S" ? T("Südhalbkugel", "Southern hemisphere") : "", f.r.value ? nowSel(f.r) : ""]});
 })();
 
 /* ---------- Rezept-Bausteine der Starter-Box ---------- */
@@ -776,39 +776,31 @@ const recSrc = r => [r.vid && [T("Orvis-Bindevideo: ", "Orvis tying video: ") + 
   sideMenu({name: T("Einstellungen", "Settings"), panel: $("#tipCalc"), tags: () => [$("#hookVal").textContent, tcOn("leaderType"), $("#fldRod").classList.contains("hidden") ? "" : $("#rodLenV").textContent, $("#fldWt").classList.contains("hidden") ? "" : T("Klasse ", "Weight ") + tcOn("rodWt"), tcOn("tcMat")]});
 })();
 
-/* ---------- Bedingungen ---------- */
+/* ---------- Bedingungen auf der Seite „Fliegenwahl“: Aktivität, Wasserfarbe, Wetter, Insekten nach Temperatur ---------- */
 (function cond() {
-  const TI = $("#cdTemp");
+  const TI = $("#fTemp");
   function act(t) {
     if (t < 4) return [T("träge", "sluggish"), T("Sehr kalt: der Stoffwechsel ist stark gedrosselt, die Fische fressen kaum. Nur in der Tagesmitte, tiefe ruhige Gumpen, kleine Nymphen und Zuckmücken, sehr langsam.", "Very cold: metabolism is strongly slowed and fish barely feed. Only in the middle of the day: deep, slow pools, small nymphs and midges, fished very slowly."), "bad"];
     if (t < 10) return [T("gedrosselt", "slowed"), T("Kühl: Fische stehen tief und fressen verhalten. Nymphen und Zuckmücken-Muster nahe am Grund, besonders in der warmen Tagesmitte.", "Cool: fish hold deep and feed cautiously. Nymphs and midge patterns near the bottom, especially during the warm middle of the day."), "warn"];
     if (t < 18) return [T("optimal", "optimal"), T("Bester Bereich (etwa 10–18 °C): Fische sind aktiv und fressen am Grund und an der Oberfläche. Alle Methoden sind möglich.", "Best range (about 10–18 °C): fish are active and feed both on the bottom and at the surface. All methods work."), "good"];
     if (t < 20) return [T("warm", "warm"), T("Grenzbereich: früh am Morgen fischen, schnelles, sauerstoffreiches Wasser suchen, Fische kurz drillen und schonend zurücksetzen. Äschen sind empfindlicher als Forellen, bei ihnen schon ab etwa 18 °C vorsichtig sein.", "Borderline: fish early in the morning, look for fast, oxygen-rich water, keep fights short and release fish gently. Grayling are more sensitive than trout; with them, be careful from about 18 °C."), "warn"];
-    return [T("Angeln einstellen", "Stop fishing"), T("Zu warm: ab etwa 20 °C stehen Forellen unter Stress, der Sauerstoff wird knapp und die Sterblichkeit nach dem Drill steigt. Besser pausieren oder auf andere Arten ausweichen.", "Too warm: from about 20 °C trout are stressed, oxygen runs short and mortality after the fight rises. Better take a break or switch to other species."), "bad"];
+    return [T("gestresst, nicht angeln", "stressed, don’t fish"), T("Zu warm: ab etwa 20 °C stehen Forellen unter Stress, der Sauerstoff wird knapp und die Sterblichkeit nach dem Drill steigt. Besser pausieren oder auf andere Arten ausweichen.", "Too warm: from about 20 °C trout are stressed, oxygen runs short and mortality after the fight rises. Better take a break or switch to other species."), "bad"];
   }
   /* [Name, aktiv ab °C, bis °C, Insektengruppe für Bild und Verweis] */
   const INS = [[T("Zuckmücken", "Midges"), 0, 26, "midge_larva"], [T("Winter-Steinfliegen", "Winter stoneflies"), 0, 8, "nemouridae"], ["Baetis", 4, 16, "baetidae"], [T("Große Eintagsfliegen", "Burrowing mayflies"), 9, 16, "ephemeridae"], [T("Klammerer, Kriecher", "Clingers, crawlers"), 10, 18, "heptageniidae"], [T("Köcherfliegen", "Caddisflies"), 10, 24, "limnephilidae"], [T("Ameisen, Käfer", "Ants, beetles"), 12, 26, "lasius"], [T("Caenis, Tricos", "Caenis, tricos"), 14, 26, "caenidae"], [T("Heuschrecken", "Grasshoppers"), 16, 26, "caelifera"]];
+  const COL = {klar: T("Feines Vorfach (0,12–0,14 mm), natürliche Farben und kleinere Muster, vorsichtig anschleichen.", "Fine leader (0.12–0.14 mm), natural colors and smaller patterns; approach carefully."), leicht: T("Etwas größere Muster oder Beadheads, Standardvorfach. Gute Bedingungen für Nymphen.", "Slightly larger patterns or beadheads, standard leader. Good conditions for nymphs."), trueb: T("Große, dunkle oder kontrastreiche Muster (Woolly Bugger, San Juan Worm), ruhige Ufernähe, kräftigeres Tippet (ab 0,20 mm). Vorsicht beim Waten.", "Large, dark or high-contrast patterns (Woolly Bugger, San Juan Worm), calm water near the bank, stronger tippet (0.20 mm and up). Be careful when wading.")};
+  const WX = {sonnig: T("Früh und spät fischen, Schatten nutzen, lange feine Vorfächer; mittags Terrestrials und Tiefwasser-Nymphen.", "Fish early and late, use the shade, long fine leaders; at midday terrestrials and deep-water nymphs."), bewoelkt: T("Gute Schlupfbedingungen – Eintagsfliegen (besonders Baetis) steigen oft. Trockenfliegen und Emerger probieren.", "Good hatch conditions – mayflies (especially Baetis) often hatch. Try dry flies and emergers."), regen: T("Baetis-Schlupf wahrscheinlich; Würmer werden ausgeschwemmt, Wurmmuster funktionieren oft.", "Baetis hatch likely; worms get washed in, worm patterns often work."), wind: T("Landinsekten wie Ameisen, Käfer und Hopper am Windufer anbieten; kürzeres, kräftigeres Vorfach.", "Fish terrestrials such as ants, beetles and hoppers along the wind-blown bank; shorter, stronger leader.")};
+  /* Muster, die im Text genannt sind */
+  const PAT = {trueb: ["woolly", "sanjuan"], regen: ["sanjuan", "squirmy"], wind: ["foamant", "beetle"]};
+  const card = (t, x, k) => x ? `<article class="card-s"><h4>${esc(t)}</h4><p>${esc(x)}</p>${PAT[k] ? `<div class="fb">${PAT[k].map(flyBtn).join("")}</div>` : ""}</article>` : "";
   function render() {
-    const t = +TI.value; $("#cdTempV").textContent = t + " °C";
-    const [lbl, txt, cls] = act(t), lvl = t < 4 ? 1 : t < 10 ? 2 : t < 18 ? 4 : t < 20 ? 3 : 1, color = $("#cdColor").value, wx = $("#cdWx").value;
-    const colTxt = {klar: T("Feines Vorfach (0,12–0,14 mm), natürliche Farben und kleinere Muster, vorsichtig anschleichen.", "Fine leader (0.12–0.14 mm), natural colors and smaller patterns; approach carefully."), leicht: T("Etwas größere Muster oder Beadheads, Standardvorfach. Gute Bedingungen für Nymphen.", "Slightly larger patterns or beadheads, standard leader. Good conditions for nymphs."), trueb: T("Große, dunkle oder kontrastreiche Muster (Woolly Bugger, San Juan Worm), ruhige Ufernähe, kräftigeres Tippet (ab 0,20 mm). Vorsicht beim Waten.", "Large, dark or high-contrast patterns (Woolly Bugger, San Juan Worm), calm water near the bank, stronger tippet (0.20 mm and up). Be careful when wading.")}[color];
-    const wxTxt = {sonne: T("Früh und spät fischen, Schatten nutzen, lange feine Vorfächer; mittags Terrestrials und Tiefwasser-Nymphen.", "Fish early and late, use the shade, long fine leaders; at midday terrestrials and deep-water nymphs."), bedeckt: T("Gute Schlupfbedingungen – Eintagsfliegen (besonders Baetis) steigen oft. Trockenfliegen und Emerger probieren.", "Good hatch conditions – mayflies (especially Baetis) often hatch. Try dry flies and emergers."), regen: T("Baetis-Schlupf wahrscheinlich; Würmer werden ausgeschwemmt, Wurmmuster funktionieren oft.", "Baetis hatch likely; worms get washed in, worm patterns often work."), wind: T("Landinsekten wie Ameisen, Käfer und Hopper am Windufer anbieten; kürzeres, kräftigeres Vorfach.", "Fish terrestrials such as ants, beetles and hoppers along the wind-blown bank; shorter, stronger leader.")}[wx];
-    const ins = INS.map(([n, a, b, id]) => `<button type="button" class="ci-i${t >= a && t <= b ? "" : " off"}" data-open="${id}"><img src="${photo(GROUP_BY_ID[id].img)}" alt="" loading="lazy"><b>${esc(n)}</b><small>${a}–${b} °C</small></button>`).join("");
-    $("#cdOut").innerHTML = `<article class="card-st ${cls}"><div class="reco-k">${T("Forellenaktivität", "Trout activity")}</div><h3>${esc(lbl)}<span class="cd-lv" aria-hidden="true">${[1, 2, 3, 4].map(i => `<i${i <= lvl ? ' class="on"' : ""}></i>`).join("")}</span></h3><p>${esc(txt)}</p></article>
-      <article class="card-s cd-ins"><h4>${T(`Aktive Insekten bei ${t} °C`, `Active insects at ${t} °C`)}</h4><div class="ci">${ins}</div><button class="btn" type="button" data-go="now">${T("Passende Fliege dazu →", "The matching fly →")}</button></article>
-      <div class="cards2">
-      <article class="card-s"><h4>${T("Wasserfarbe", "Water color")}</h4><p>${esc(colTxt)}</p></article>
-      ${wxTxt ? `<article class="card-s"><h4>${T("Wetter", "Weather")}</h4><p>${esc(wxTxt)}</p></article>` : ""}</div>
-      <p class="hint">${T("Richtwerte für Bach- und Regenbogenforelle; einzelne Gewässer und Arten weichen ab. Die Insekten-Spannen sind grobe Erfahrungswerte, entscheidend ist der Schlupf am Wasser.", "Guide values for brown and rainbow trout; individual waters and species vary. The insect ranges are rough rules of thumb; what matters is the actual hatch on the water.")}</p>`;
+    const t = +TI.value, [lbl, txt, cls] = act(t), lvl = t < 4 ? 1 : t < 10 ? 2 : t < 18 ? 4 : t < 20 ? 3 : 1, color = $("#cdColor").value, wx = $("#fWeather").value;
+    $("#nowAct").className = "ts-act " + cls;
+    $("#nowAct").innerHTML = `<b>${T("Forellen", "Trout")}: ${esc(lbl)}<span class="cd-lv" aria-hidden="true">${[1, 2, 3, 4].map(i => `<i${i <= lvl ? ' class="on"' : ""}></i>`).join("")}</span></b><p>${esc(txt)}</p>`;
+    $("#nowTips").innerHTML = card(T("Wasserfarbe", "Water color") + ": " + {klar: T("klar", "clear"), leicht: T("getrübt", "stained"), trueb: T("Hochwasser", "high water")}[color], COL[color], color) + card(T("Wetter", "Weather") + ": " + ({sonnig: T("sonnig", "sunny"), bewoelkt: T("bewölkt", "cloudy"), regen: T("Regen", "rain"), wind: "Wind"}[wx] || ""), WX[wx], wx);
+    $("#nowIns").innerHTML = INS.map(([n, a, b, id]) => `<button type="button" class="ci-i${t >= a && t <= b ? "" : " off"}" data-open="${id}"><img src="${photo(GROUP_BY_ID[id].img)}" alt="" loading="lazy"><b>${esc(n)}</b><small>${a}–${b} °C</small></button>`).join("");
   }
-  $("#condCalc").addEventListener("input", render); render();
-  const cdOn = id => { const b = document.querySelector(`.seg[data-input="${id}"] .on`); return b && b.dataset.v ? b.textContent : ""; };
-  sideMenu({name: T("Bedingungen", "Conditions"), panel: $("#condCalc"), tags: () => [cdOn("cdColor"), cdOn("cdWx")]});
-  const FT = $("#fTemp");
-  TI.addEventListener("input", render);
-  TI.addEventListener("input", () => { if (FT.value !== TI.value) { FT.value = TI.value; FT.dispatchEvent(new Event("input", {bubbles: true})); } });
-  FT.addEventListener("input", () => { if (TI.value !== FT.value) { TI.value = FT.value; render(); } });
-  $("#tab-cond").addEventListener("click", e => { const o = e.target.closest("[data-open]"); if (o) openGroup(o.dataset.open); });
+  $("#finder").addEventListener("input", render); TI.addEventListener("input", render); document.addEventListener("DOMContentLoaded", render);
 })();
 
 /* ---------- Tab-Hook ---------- */

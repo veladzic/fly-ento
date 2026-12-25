@@ -1,7 +1,7 @@
 "use strict";
 /* Suche über die ganze Seite: Insekten, Fliegenmuster, Wiki-Artikel, Knoten, Bindematerial, Würfe und alle Überschriften
    und aufklappbaren Einträge der Seiten. Der Index entsteht beim ersten Öffnen aus den Daten und dem fertigen Seiteninhalt.
-   Öffnen: Lupe oben, Suchfeld auf der Startseite, Taste "/" oder Strg+K. */
+   Öffnen: Lupe oben, Taste "/" oder Strg+K. */
 (function siteSearch() {
   const fold = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss");
   /* Text mit Leerzeichen zwischen den Elementen, sonst kleben Listenpunkte aneinander */
@@ -45,7 +45,7 @@
   function build() {
     IDX = [];
     /* Insekten */
-    if (typeof ALL !== "undefined") ALL.forEach(g => { const op = () => { showTab("tree"); openGroup(g.id); }, gn = T(g.de, g.en || g.de);
+    if (typeof ALL !== "undefined") ALL.forEach(g => { const op = () => { showTab("tree"); openGroup(g.id); }, gn = g.de;
       add("ins", gn, [g.lat, g.orderDe].filter(Boolean).join(" · "), [g.de, g.en, g.lat, g.nameNote, g.info, g.tip, (g.flies || []).join(" ")].join(" "), op);
       /* Arten in der Gruppe als eigene Treffer */
       (g.sub || []).forEach(a => a && a[0] && add("ins", a[0], gn + (a[1] ? " · " + a[1] : ""), a[2] || "", op)); });
@@ -55,7 +55,7 @@
     if (typeof ALL !== "undefined") ALL.forEach(g => (g.flies || []).forEach(addPat));
     if (typeof FB !== "undefined" && FB.FLIES) FB.FLIES.forEach(f => addPat(f.name));
     /* Gibt es den Namen im Baukasten nicht, führt der Treffer zum Insekt, bei dem das Muster steht */
-    pats.forEach(name => { const gr = typeof ALL !== "undefined" ? ALL.filter(g => (g.flies || []).some(f => fold(f) === fold(name))) : [], gs = gr.map(g => T(g.de, g.en || g.de));
+    pats.forEach(name => { const gr = typeof ALL !== "undefined" ? ALL.filter(g => (g.flies || []).some(f => fold(f) === fold(name))) : [], gs = gr.map(g => g.de);
       add("pat", name, gs.length ? T("imitiert ", "imitates ") + gs.slice(0, 3).join(", ") : "", gs.join(" "), () => { if (gr.length && !inAtlas(name)) { showTab("tree"); openGroup(gr[0].id); } else if (window.atlasFind) atlasFind(name); else showTab("builder"); }); });
     add("page", T("Fliegen bauen", "Build flies"), "", T("Muster-Atlas: alle Muster mit Vorbild, Hakengröße, Einsatz, Binderezept und Einkaufsliste, im 3D-Baukasten zum Umbauen", "Pattern atlas: all patterns with what they imitate, hook size, use, tying recipe and shopping list, customizable in the 3D fly builder"), () => showTab("atlas"));
     /* Wiki-Artikel stehen als aufklappbare Abschnitte auf ihren Themenseiten und werden unten mit erfasst */
@@ -72,7 +72,7 @@
     /* Fliegenschnüre aus dem Schnur-Ratgeber (Ruten-Konfigurator) */
     if (typeof LINE_DATA !== "undefined") LINE_DATA.lines.forEach((l, i) => add("line", l.n, LINE_DATA.brands[l.b].n + " · " + T(l.kd || l.k, l.k), [l.s, T(l.de, l.en)].filter(Boolean).join(" "), () => reveal("rod", () => window.lineGuideShow && lineGuideShow(i))));
     /* Alle übrigen Seiten: Seitentitel, Zwischenüberschriften, aufklappbare Einträge und Glossar */
-    const SKIP = ["#tab-home,#tab-whub,#tab-builder,#knotGrid,.pm,.bbar,.bfil,.bf-act,.spy-src,#srcIndex,#credits,.lg-ctl,.lg-res,.rod-wline,.see,svg,.sx,select,.gr-out"].concat(LISTS.map(L => L.skip).filter(Boolean)).join(",");
+    const SKIP = ["#nowSum,#nowGrid,#nowTips,#nowAct,#tab-whub,#tab-builder,#knotGrid,.pm,.bbar,.bfil,.bf-act,.spy-src,#srcIndex,#credits,.lg-ctl,.lg-res,.rod-wline,.see,svg,.sx,select,.gr-out"].concat(LISTS.map(L => L.skip).filter(Boolean)).join(",");
     $$("section.panel-sec").forEach(sec => {
       if (sec.matches(SKIP)) return;
       const tab = sec.id.slice(4), pn = pageName(sec), head = sec.querySelector(".page-head");
@@ -154,10 +154,5 @@
     const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName) || document.activeElement.isContentEditable;
     if ((e.key === "/" && !typing) || (e.key.toLowerCase() === "k" && (e.ctrlKey || e.metaKey))) { e.preventDefault(); open(); }
   });
-  /* Suchfeld der Startseite führt in die Suche */
-  const hs = $("#homeSearch"), hq = $("#homeQ");
-  if (hs && hq) {
-    hq.addEventListener("input", () => { if (hq.value.trim().length >= 2) { const v = hq.value; hq.value = ""; open(v); } });
-  }
   window.siteSearch = open;
 })();

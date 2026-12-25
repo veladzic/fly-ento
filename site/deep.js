@@ -160,7 +160,4 @@ const COMPARE = {cols: [T("Merkmal", "Feature"), T("Eintagsfliegen", "Mayflies")
     const el = document.getElementById("tab-" + key);
     el.addEventListener("click", e => { const b = e.target.closest("[data-open]"); if (b) openGroup(b.dataset.open); const r = e.target.closest("tr[data-g]"); if (r) openGroup(r.dataset.g); const f = e.target.closest(".sfig"); if (f) lightbox(f); });
   });
-  // Die großen Drei auf der Startseite
-  const big = $("#big3");
-  if (big) { big.innerHTML = ["mayfly", "caddis", "stone"].map(k => { const d = DEEP[k]; return `<button type="button" class="b3" data-go="${k}"><img src="${photo(d.icon)}" alt=""><span><b>${esc2(d.title)}</b><i class="mono">${esc2(d.lat)}</i><em>${T("Lebenszyklus, Arten, Muster", "Life cycle, species, patterns")}</em></span></button>`; }).join(""); }
 })();

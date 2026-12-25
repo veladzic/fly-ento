@@ -32,7 +32,7 @@
     "technik/thread": [["starter", T("Binderezepte in der Starter-Box", "Tying recipes in the starter box")]],
     "anatomie/types": [["builder", T("Fliege im Baukasten bauen", "Build a fly in the fly builder")]],
     "fischen/vorfach": [["knot", T("Knoten-Anleitungen", "Knot instructions")]],
-    "fischen/praesentation": [["cond", T("Bedingungen & Tipps", "Conditions & tips")]],
+    "fischen/praesentation": [["now", T("Fliege und Bedingungen", "Fly and conditions")]],
     "fischen/euro": [["gear", T("Ausrüstung für Euro-Nymphing", "Gear for Euro nymphing")]]
   };
   const table = s => cmpTbl(s.c, s.r);
