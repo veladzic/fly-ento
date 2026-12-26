@@ -154,6 +154,8 @@ window.FlyRender = (function () {
       {vec2 p=vec2(a+.040,y+.150);float R=length(p),w=atan(p.y,p.x),k=wn(vec2(w*2.6+9.,1.)),b=smoothstep(.0055,.0010,abs(R-.0600-.0012*sin(w*4.)))*(.30+.70*k)+smoothstep(.0022,.0004,abs(R-.0650))*.55*k+smoothstep(.0600,.0400,R)*.05;c=mix(c,c*vec3(.50,.29,.13),clamp(b,0.,1.)*.72);}
       for(int j=0;j<4;j++){vec2 p=vec2(a-.262-float(j)*.0345,y-.036-.003*sin(float(j)*5.));float R=length(p)+.0035*(fb(vec3(p*150.,float(j)))-.5)*2.,b=smoothstep(.0140,.0128,R);vec3 k=j==0?vec3(.42,.46,.16):j==1?vec3(.62,.27,.10):j==2?vec3(.36,.42,.47):vec3(.78,.60,.20);c=mix(c,c*k*1.55,b*(.55+.25*wn(p*170.+float(j)*9.)+.35*smoothstep(.0105,.0135,R)));}` },
   };
+  /* wie der Bindetisch, nur ohne Lichtpunkte: für Ansichten mit engem Bildwinkel, dort stünden sie als einzelne Flecken im Bild (F.calm) */
+  const CALM = SCENES.bench.fs.split("\n")[1];
   const bgFS = id => HEAD + `
     varying vec2 vUv;uniform mat4 uInvVP;
     /* eigenes Rauschen mit ganzen Zahlen: das mit Kommazahlen springt durch Rundung an manchen Feldgrenzen, auf großen Flächen sieht man das */
@@ -164,11 +166,11 @@ window.FlyRender = (function () {
     float fb(vec3 p){return wn3(p)*.55+wn3(p*2.1+3.7)*.29+wn3(p*4.3+9.1)*.16;}
     /* unscharfe Scheiben in einem Raster: Helligkeit, zwei Zufallszahlen. rr = kleinster und größter Radius, dens = Anteil besetzter Felder */
     vec4 bok(vec2 p,float cs,float dens,vec2 rr,float sd){vec2 g=p/cs,ip=floor(g);vec4 o=vec4(0.);for(int yy=-1;yy<=1;yy++)for(int xx=-1;xx<=1;xx++){vec2 jd=ip+vec2(xx,yy),id=jd+sd+400.;if(hh(id+3.1)>dens)continue;float R=mix(rr.x,rr.y,hh(id+5.)),ds=length(g-jd-hh2(id+1.7)),m=smoothstep(R,R*.84,ds)*(.75+.25*smoothstep(R*.5,R*.95,ds));if(m>o.x)o=vec4(m,hh(id+9.),hh(id+17.),wn(jd*cs*vec2(11.,26.)+sd));}return o;}
-    void main(){vec4 q4=uInvVP*vec4(vUv*2.-1.,1.,1.);vec3 d=normalize(q4.xyz/q4.w-cameraPosition),c;float A=atan(d.x,-d.z),a=.15+asin(sin(A-.15)),y=d.y;` + SCENES[id].fs + `
+    void main(){vec4 q4=uInvVP*vec4(vUv*2.-1.,1.,1.);vec3 d=normalize(q4.xyz/q4.w-cameraPosition),c;float A=atan(d.x,-d.z),a=.15+asin(sin(A-.15)),y=d.y;` + (id === "calm" ? CALM : SCENES[id].fs) + `
       gl_FragColor=vec4(max(c,vec3(0.)),1.);}`;
   /* gewählter Hintergrund, gilt für alle Ansichten */
   let sceneId = "bench"; const bgMats = {};
-  const bgMat = () => bgMats[sceneId] || (bgMats[sceneId] = new T3.ShaderMaterial({ vertexShader: `varying vec2 vUv;void main(){vUv=position.xy*.5+.5;gl_Position=vec4(position.xy,.9999,1.);}`, fragmentShader: bgFS(sceneId), uniforms: U, depthWrite: false, depthTest: false }));
+  const bgMat = (id = sceneId) => bgMats[id] || (bgMats[id] = new T3.ShaderMaterial({ vertexShader: `varying vec2 vUv;void main(){vUv=position.xy*.5+.5;gl_Position=vec4(position.xy,.9999,1.);}`, fragmentShader: bgFS(id), uniforms: U, depthWrite: false, depthTest: false }));
   const outFS = HEAD + `varying vec2 vUv;uniform sampler2D uTex;uniform float uAsp;uniform vec3 uSh;
     vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}vec3 srgb(vec3 c){return mix(12.92*c,1.055*pow(max(c,vec3(0.)),vec3(1./2.4))-.055,step(.0031308,c));}
     vec3 soft(vec3 c){vec3 k=vec3(.80);return mix(c,k+(1.-k)*(1.-exp(-(c-k)/(1.-k))),step(k,c));}
@@ -285,7 +287,7 @@ window.FlyRender = (function () {
     F.meshes.forEach(m => { const d = m.geometry.userData; if (d && d.full) { m.geometry.setDrawRange(0, lo ? d.cut : d.full); m.material.uniforms.uWid.value = lo ? d.wide : 1; } });
     const kr = Math.sqrt(halton(n, 2)) * 0.08, ka = halton(n, 3) * TAU; U.uKeyDir.value.copy(KEY).addScaledVector(KA, Math.cos(ka) * kr).addScaledVector(KB, Math.sin(ka) * kr).normalize(); shadowPass(F, sm[0], U.uKeyMat.value, U.uKeyDir.value);
     { const y = -0.55 + 1.55 * Math.sqrt(halton(n, 5)), q = Math.sqrt(Math.max(0, 1 - y * y)), h = halton(n, 7) * TAU; U.uAmbDir.value.set(q * Math.cos(h), y, q * Math.sin(h)).normalize(); shadowPass(F, sm[1], U.uAmbMat.value, U.uAmbDir.value); }
-    F.bg.material = F.flat0 || bgMat(); U.uTint.value.set(...SCENES[sceneId].tint);
+    F.bg.material = F.flat0 || bgMat(F.calm && sceneId === "bench" ? "calm" : sceneId); U.uTint.value.set(...SCENES[sceneId].tint);
     const c2 = cam.clone(); c2.setViewOffset(W, H, (halton(n, 11) - 0.5) * JIT, (halton(n, 13) - 0.5) * JIT, W, H);
     c2.updateMatrixWorld(); c2.matrixWorldInverse.copy(c2.matrixWorld).invert(); U.uInvVP.value.multiplyMatrices(c2.projectionMatrix, c2.matrixWorldInverse).invert(); U.uAsp.value = W / H; U.uPx.value = 2 * Math.tan(cam.fov * Math.PI / 360) / H * 0.35;
     ren.setRenderTarget(rt); ren.setClearColor(0x000000, 1); ren.clear(); ren.render(F.scene, c2);

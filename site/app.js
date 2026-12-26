@@ -25,7 +25,7 @@ function toast(t) {
    erst die Natur (Insekten mit Schlupfkalender und Weltkarte, Bestimmen), dann die Praxis (Techniken, Würfe, Fliegen, Ausrüstung), dann Nachschlagen. */
 const WIKI_MAP = [
   {t: T("Insekten", "Insects"), items: [["tree", T("Alle Insektengruppen", "All insect groups"), T("Übersicht mit Suche, Filter und Monat", "Overview with search, filter and month")], ["mayfly", T("Eintagsfliegen", "Mayflies"), T("Lebenszyklus, Arten, Muster", "Life cycle, species, patterns")], ["caddis", T("Köcherfliegen", "Caddisflies"), T("Lebenszyklus, Arten, Muster", "Life cycle, species, patterns")], ["stone", T("Steinfliegen", "Stoneflies"), T("Lebenszyklus, Arten, Muster", "Life cycle, species, patterns")], ["life", T("Lebenszyklen", "Life cycles"), T("Vom Ei bis zum Spinner", "From egg to spinner")], ["cal", T("Schlupfkalender", "Hatch calendar"), T("Wann welche Gruppe schlüpft", "When each group hatches")], ["map", T("Weltkarte", "World map"), T("Wo die Gruppen vorkommen", "Where the groups occur")]]},
-  {t: T("Bestimmen", "Identify"), hub: true, items: [["key", T("Tier bestimmen", "Identify a specimen"), T("Schritt für Schritt zur Gruppe", "Step by step to the group")], ["quiz", T("Insekten-Quiz", "Insect quiz"), T("Foto ansehen, Tier und Fliege erkennen", "See a photo, name the animal and the fly")], ["prey", T("Beute der Fische", "Fish prey"), T("Was Forelle, Äsche, Barbe und Döbel fressen", "What trout, grayling, barbel and chub eat")], ["probe", T("Probe & Wasserqualität", "Sampling & water quality"), T("Kescherprobe und Zeigertiere", "Kick-net sample and indicator species")]]},
+  {t: T("Bestimmen", "Identify"), items: [["key", T("Tier bestimmen", "Identify a specimen"), T("Schritt für Schritt zur Gruppe", "Step by step to the group")], ["quiz", T("Insekten-Quiz", "Insect quiz"), T("Foto ansehen, Tier und Fliege erkennen", "See a photo, name the animal and the fly")], ["prey", T("Beute der Fische", "Fish prey"), T("Was Forelle, Äsche, Barbe und Döbel fressen", "What trout, grayling, barbel and chub eat")], ["probe", T("Probe & Wasserqualität", "Sampling & water quality"), T("Kescherprobe und Zeigertiere", "Kick-net sample and indicator species")]]},
   {t: T("Techniken", "Techniques"), items: [["read", T("Gewässer lesen", "Reading water"), T("Flussschema mit allen Standplätzen", "River diagram with all holding lies")], ["tech", T("Technik nach Stadium", "Technique by stage"), T("Wie du Nymphe, Emerger und Trockenfliege anbietest", "How to present nymph, emerger and dry fly")]]},
   {t: T("Würfe", "Casts"), items: [["overhead", T("Einhandwürfe", "Single-hand casts"), T("13 Würfe vom Überkopfwurf bis zur umgedrehten Schlaufe, mit Animationen", "13 casts from the overhead cast to the inverted loop, animated")], ["spey", T("Spey-Würfe", "Spey casts"), T("Rollwurf bis Perry Poke, mit Animationen", "Roll cast to Perry Poke, animated")], ["castlex", T("Werf-Lexikon", "Casting lexicon"), T("Griff, Timing, Schnurhand, Fehler und mehr zum Nachschlagen", "Grip, timing, line hand, faults and more to look up")]]},
   {t: T("Fliegen", "Flies"), items: [["builder", T("Fliegen bauen", "Build flies"), T("Alle Muster mit Einsatz und Binderezept, in 3D zum Umbauen", "All patterns with use and tying recipe, customizable in 3D")], ["starter", T("Starter-Box", "Starter box"), T("Die wichtigsten Muster mit Foto und Binderezept", "The key patterns with photo and tying recipe")], ["tying", T("Fliegen binden", "Fly tying"), T("Werkzeug, Material und Techniken, und wofür was taugt", "Tools, materials and techniques, and what each is for")]]},
@@ -120,7 +120,7 @@ const GROUPS = [
   {k: "water", t: T("Am Wasser", "On the water"), short: T("Am Wasser", "On the water"), d: T("Schnelle Antworten beim Fischen: welche Fliege bei diesen Bedingungen, welches Vorfach und welcher Knoten.", "Quick answers while fishing: which fly suits the conditions, which leader to rig and which knot to tie."),
    tabs: [["now", T("Fliegenwahl", "Fly choice")], ["tip", T("Vorfach", "Leader")], ["knot", T("Knoten", "Knots")]]},
   {k: "tie", t: "Wiki", short: "Wiki", d: T("Alles zum Nachschlagen, nach Wichtigkeit: Insekten und Bestimmen, Techniken und Würfe, Fliegen und Binden, Ausrüstung, Glossar und Ressourcen.", "Everything to look up, by importance: insects and identification, techniques and casts, flies and tying, gear, glossary and resources."),
-   tabs: [["whub", T("Übersicht", "Overview")], CL("tree"), CL("read"), CL("overhead"), CL("builder"), CL("gear")]}
+   tabs: [["whub", T("Übersicht", "Overview")], CL("tree"), CL("key"), CL("read"), CL("overhead"), CL("builder"), CL("gear")]}
 ];
 /* Ein Reiter kann mehrere Seiten bündeln (Eintrag mit Liste); innen wählt eine Umschaltleiste die Seite. */
 const TAB_GROUP = {}, TAB_ALIAS = {}, CLUSTER = {}, BACK = {};
@@ -230,6 +230,18 @@ const ICON = {
   ins: '<ellipse cx="12" cy="14" rx="4" ry="6"/><path d="M12 8V4M9 5l3 3 3-3M8 12H3M8 16l-4 3M16 12h5M16 16l4 3"/>',
   tie: '<path d="M4 4h10a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4zM4 16a4 4 0 0 1 4-4h10"/>'
 };
+/* Symbole der Unterreiter, nur am Handy zu sehen: damit passen alle Punkte nebeneinander */
+Object.assign(ICON, {
+  whub: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/><path d="M12 3.5V9M12 15v5.5M3.5 12H9M15 12h5.5"/>', tree: ICON.ins,
+  key: '<circle cx="10.5" cy="10.5" r="7"/><path d="M15.6 15.6L21 21M7.4 10.8l2.3 2.3 3.9-4.6"/>',
+  read: '<path d="M3 20.5L16.5 4c3.4 3 4 7.5 2.5 12M12.5 20.500c1.6 0 1.6-1.2 3.2-1.200s1.6 1.2 3.2 1.2"/>',
+  overhead: '<path d="M4 20.500l5-8M9 12.500h8.500a3.7 3.7 0 0 0 0-7.500H6"/>',
+  builder: '<circle cx="4.6" cy="9" r="1.6"/><path d="M6.2 9H16a4.7 4.7 0 0 1 0 9.400h-2.500l2.3-2.700M8.5 9L7 4M8.5 9L7 13.500M12 9l-1.2-5M12 9l-1.2 4.5"/>',
+  gear: '<circle cx="12" cy="13.5" r="7.5"/><circle cx="12" cy="13.5" r="2.4"/><path d="M8 3h8M12 3v3M17 18.500l3 2.5"/>',
+  now: '<path d="M2.5 12c3-5 9.5-6 13.5-1.800L21.5 7v10L16 13.800C12 18 5.5 17 2.5 12zM7.5 11h.01"/>',
+  tip: '<path d="M3 5c7 0 7 5 10 8.500S18 19 21 19M3 2.800v4.400M11 9.700l-2.4 1.700M14.8 15l-1.9 2.2"/>',
+  knot: '<path d="M2.5 18c6.5 0 13.5-4 13.5-9a4 4 0 0 0-8 0c0 5 7 9 13.5 9"/>'
+});
 const tabIco = k => `<svg class="ti" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
 $("#tabs").innerHTML = GROUPS.map(g => `<button role="tab" data-group="${g.k}" aria-selected="false">${tabIco(g.k)}<span>${esc(g.short || g.t)}</span></button>`).join("");
 function showTab(id) {
@@ -244,7 +256,7 @@ function showTab(id) {
   $$("#tabs button").forEach(b => b.setAttribute("aria-selected", !!g && b.dataset.group === g.k));
   const sn = $("#subnav"); sn.classList.toggle("hidden", !g);
   const sel = TAB_ALIAS[id] || id;
-  if (g) { lastTab[g.k] = id; sn.innerHTML = g.tabs.map(([i, t]) => `<button role="tab" data-tab="${i}" aria-selected="${i === sel}">${esc(t)}</button>`).join(""); }
+  if (g) { lastTab[g.k] = id; sn.innerHTML = g.tabs.map(([i, t]) => `<button role="tab" data-tab="${i}" aria-selected="${i === sel}">${tabIco(i)}<span>${esc(t)}</span></button>`).join(""); }
   clusterSeg(id);
   $$(".panel-sec").forEach(s => s.classList.toggle("hidden", s.id !== "tab-" + id));
   const act = sn.querySelector("[aria-selected=true]"); if (act) act.scrollIntoView({inline: "center", block: "nearest"});

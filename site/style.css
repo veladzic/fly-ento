@@ -936,7 +936,8 @@ details.gl>p{margin:0;padding:0 14px 14px;color:var(--soft);line-height:1.5}
 @media (max-width:700px){
   /* Unterreiter: alle Punkte sichtbar, Breite nach Länge des Namens, zur Not brechen sie um */
   .subnav{overflow:visible;padding:0 4px;scroll-snap-type:none}
-  .subnav button{flex:1 1 auto;min-width:0;white-space:normal;padding:4px 3px;font-size:13px;line-height:1.15;min-height:52px;text-align:center;hyphens:auto}
+  .subnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;flex:1 1 auto;min-width:0;white-space:nowrap;padding:6px 1px 4px;font-size:11.5px;letter-spacing:-.01em;line-height:1.15;min-height:54px}
+  .subnav .ti{width:21px;height:21px}
   /* Umschaltleiste im Reiter: umbrechende Auswahl statt Wischleiste */
   .segbar .seg{flex-wrap:wrap;overflow:visible;gap:4px;padding:4px}
   .segbar .seg button{flex:1 1 auto;min-height:38px;font-size:13.5px;padding:0 10px;white-space:nowrap}
@@ -946,6 +947,7 @@ details.gl>p{margin:0;padding:0 14px 14px;color:var(--soft);line-height:1.5}
   .stagebar{flex-wrap:wrap;overflow:visible}.stagebar button{flex:1 1 auto}
   .wk-tabs{flex-wrap:wrap;overflow:visible;gap:4px;border-bottom:0}
 }
+@media (max-width:374px){.subnav button{font-size:10.5px;letter-spacing:-.02em}}@media (max-width:348px){.subnav button{font-size:9.7px;padding:6px 0 4px}}
 @media (max-width:700px){
   .wk-tab{flex:1 1 auto;min-height:38px;border:1px solid var(--border);border-radius:999px;margin:0;padding:0 12px;font-size:14px;background:var(--card)}
   .wk-tab.on{background:var(--water);color:#fff;border-color:var(--water)}

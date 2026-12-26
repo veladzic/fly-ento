@@ -78,7 +78,7 @@ window.LEADER3D = (function () {
     const M = p => { for (let i = 0; i < p.length; i += 3) { p[i] = (p[i] - W / 2) * U; p[i + 1] = (p[i + 1] + H / 2) * U; p[i + 2] *= U; } return p; };
     for (const k in bag.m) { const G = bag.m[k], g = new T3.BufferGeometry(); g.setAttribute("position", new T3.Float32BufferAttribute(M(G.p), 3)); g.setAttribute("normal", new T3.Float32BufferAttribute(G.n, 3)); g.setIndex(G.i); const [kind, c] = SKIN[k], [mt, dp] = KNOT3D.skin(kind, c), me = new T3.Mesh(g, mt); me.frustumCulled = false; me.userData = {depth: dp, own: true}; sc.add(me); }
     flies.forEach(([bld, B, s]) => { const o = M(B[0].slice()); fly(bld, [o, B[1], B[2], B[3]], s * U, sc); });
-    const bg = FR.backdrop(); sc.add(bg); const S = {scene: sc, meshes: [], vise: [], bg, c: new T3.Vector3(), r: Math.hypot(W, H) / 2 * U}; S.free = () => sc.children.slice().forEach(m => { m.geometry.dispose(); if (m !== bg) m.material.dispose(); if (m.userData.own) m.userData.depth.dispose(); }); return [S, lab, F];
+    const bg = FR.backdrop(); sc.add(bg); const S = {scene: sc, meshes: [], vise: [], bg, calm: true, c: new T3.Vector3(), r: Math.hypot(W, H) / 2 * U}; S.free = () => sc.children.slice().forEach(m => { m.geometry.dispose(); if (m !== bg) m.material.dispose(); if (m.userData.own) m.userData.depth.dispose(); }); return [S, lab, F];
   }
   const n1 = sp => { let k = sp.items.length - 1; while (sp.items[k].t !== "sec") k--; return k; };
   /* Knoten am Öhr: Windungen um das Tippet und die Schlaufe durch das Öhr */
