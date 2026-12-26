@@ -479,7 +479,7 @@ const CASTKIT = (function () {
       return W;
     }
 
-    const WIDGETS = {basics: el => castWidget(el, ["basics"], D.basics.title), cheat: cheatWidget, player: el => castWidget(el, D.player)};
+    const WIDGETS = {basics: el => castWidget(el, ["basics"], D.basics.title), cheat: cheatWidget, player: el => castWidget(el, D.player), quiz: el => castWidget(el, D.player, " ")};
     return {mount: (el, id) => WIDGETS[id] && WIDGETS[id](el)};
   }
   /* Farben im Bild; am = mit Anker (Spey) */

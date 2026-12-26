@@ -43,6 +43,14 @@
   /* Klick auf einen unsichtbaren Knopf nutzt die vorhandenen Sprung-Mechanismen der Seiten (Wiki-Artikel, Knoten) */
   const fakeClick = (parent, attr, val) => { const b = document.createElement("button"); b.type = "button"; b.hidden = true; b.setAttribute(attr, val); parent.append(b); b.click(); b.remove(); };
 
+  /* Einträge von anderer Stelle öffnen (Quiz): aus den Listen der Seiten, Knoten, Würfe oder eine Überschrift */
+  window.siteOpen = {
+    list: (tab, t) => { const it = (window.SX_LISTS || []).filter(L => L.tab === tab).flatMap(L => L.items()).find(x => x.t === t); if (it) reveal(tab, () => it.show()); else showTab(tab); },
+    knot: id => fakeClick(document.body, "data-knot", id),
+    cast: (tab, id) => { const sec = document.getElementById("tab-" + tab); reveal(tab, sec.querySelector("[data-pick]"), pickCast(sec, id)); },
+    find: (tab, t) => reveal(tab, [...document.querySelectorAll(`#tab-${tab} :is(summary, h3, h4)`)].find(x => txt(x).startsWith(t)))
+  };
+
   function build() {
     IDX = [];
     /* Insekten */

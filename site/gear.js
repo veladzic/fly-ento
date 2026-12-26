@@ -313,7 +313,7 @@
   drawPick(); drawCat();
   dropList(host.querySelector(".gr-tech"), T("Technik", "Technique"));
   /* Seitensuche: alle Teile aus den Daten, denn auf der Seite steht nur der gewählte Bereich; ein Treffer öffnet Bereich und Teil */
-  (window.SX_LISTS = window.SX_LISTS || []).push({tab: "gear", skip: "#grCats,#grTiles", items: () => Object.keys(I).map(k => ({t: L(I[k].n), sub: `${T("Ausrüstung", "Gear")} · ${L(CATS.find(c => c[0] === I[k].c)[1])}`, text: I[k].f.map(x => T(x[0], x[1])).join(" "),
+  (window.SX_LISTS = window.SX_LISTS || []).push({tab: "gear", skip: "#grCats,#grTiles", items: () => Object.keys(I).map(k => ({k, c: I[k].c, t: L(I[k].n), sub: `${T("Ausrüstung", "Gear")} · ${L(CATS.find(c => c[0] === I[k].c)[1])}`, text: I[k].f.map(x => T(x[0], x[1])).join(" "),
     show: () => { cat = I[k].c; open = k; drawCat(); return host.querySelector(`[data-tile="${k}"]`); }}))});
   /* Von anderen Seiten: Ausrüstung mit gewählter Technik zeigen */
   window.gearPick = id => { if (!TECH.some(t => t.id === id)) return; cur = id; drawPick();
