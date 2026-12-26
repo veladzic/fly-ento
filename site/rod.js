@@ -340,26 +340,48 @@
   }
 
   /* ---------- Seite ---------- */
-  host.innerHTML = `<div class="page-head"><h2>${h(T("Ruten-Konfigurator", "Rod configurator"))}</h2><p>${h(T("Stell eine Fliegenrute zusammen und sieh, wofür sie gebaut ist und welche Schnur passt. Im Diagramm liegt der klassische Allrounder 9' #5 gestrichelt darunter. Mit „Als Vergleich merken“ legst du zwei Ruten übereinander.", "Put together a fly rod and see what it is built for and which line suits it. The chart shows the classic 9' #5 all-rounder dashed underneath. With “Keep for comparison” you can lay two rods on top of each other."))}</p></div>
-    <h3 class="sub">${h(T("Konfigurator", "Configurator"))}</h3>
-    <div class="rod">
+  /* drei Teile statt einer langen Seite: Rute, Schnur, Vergleich; die Einstellungen der Rute gelten für alle drei */
+  const PARTS3 = [["rod", T("Rute", "Rod")], ["line", T("Schnur", "Line")], ["cmp", T("Vergleich", "Compare")]];
+  /* Farbe je Aktion für das Bild der Biegung */
+  const ACOL = ["#2A8F68", "#1172A6", "#C9701E", "#A8327D"];
+  const BEND = [T("Langsam: biegt sich tief, oft bis in den Griff.", "Slow: bends deep, often right into the handle."), T("Mittel: biegt sich in der oberen Hälfte.", "Medium: bends in the top half."),
+    T("Mittel-schnell: liegt zwischen mittel und schnell.", "Medium-fast: sits between medium and fast."), T("Schnell: biegt sich vor allem im oberen Drittel, der Rest bleibt fast gerade.", "Fast: bends mainly in the top third, the rest stays almost straight.")];
+  host.innerHTML = `<div class="page-head"><h2>${h(T("Ruten-Konfigurator", "Rod configurator"))}</h2><p>${h(T("Rute zusammenstellen, passende Schnur finden und zwei Ruten vergleichen.", "Put a rod together, find the matching line and compare two rods."))}</p></div>
+    <div class="seg rp-seg" role="group" aria-label="${h(T("Teil der Seite", "Part of the page"))}">${PARTS3.map(([k, t], i) => `<button type="button" data-rp="${k}" class="${i ? "" : "on"}" aria-pressed="${!i}">${h(t)}</button>`).join("")}</div>
+    <div class="rod" data-part="rod">
       <div class="rod-ctl" id="rodCtl"></div>
-      <div class="rod-out"><div class="rod-chart"><div class="rd-legend" id="rdLeg"></div><div id="rdSvg"></div><div id="rdInfo" aria-live="polite"></div></div><div id="rdTab"></div>
-        <div class="rod-3d" id="rod3d">
-          <p class="r3-h">${h(T("Rute in 3D: Länge im Vergleich", "Rod in 3D: length compared"))}</p>
-          <div class="seg rod-seg r3-seg" role="group" aria-label="${h(T("Ansicht", "View"))}">${[["side", T("Neben der Person", "Next to a person")], ["hand", T("In der Hand", "In the hand")]].map(([v, t], i) => `<button type="button" data-r3="${v}" class="${i ? "" : "on"}" aria-pressed="${!i}">${h(t)}</button>`).join("")}</div>
-          <div class="rd-legend" id="r3Leg"></div>
-          <div class="r3-stage" id="r3Stage" tabindex="0" role="img"><p class="rd-hint">${h(T("3D wird geladen …", "Loading 3D …"))}</p></div>
-          <p class="r3-t" id="r3Txt"></p>
-          <p class="rd-note">${h(T("Ziehen dreht die Ansicht. Längen sind maßstäblich; Griff, Rolle, Ringe und Dicke sind schematisch.", "Drag to turn the view. Lengths are to scale; handle, reel, guides and thickness are schematic."))}</p>
-        </div></div>
-    </div>
-    <h3 class="sub">${h(T("Schnur-Ratgeber", "Line advisor"))}</h3><div class="lg-wrap" id="lineGuide"></div>
-    <h3 class="sub">${h(T("Wofür sie gebaut ist: Einsatz, Aktion, Länge", "What it is built for: use, action, length"))}</h3><div class="rod-sec" id="rtUse"></div>
-    <h3 class="sub">${h(T("Schnur", "Line"))}</h3><div class="rod-sec" id="rtLine"></div>`;
-  /* Abschnitte als Klappen: Konfigurator und Schnur-Ratgeber starten offen */
-  foldSections(host, [0, 1]);
-  ["#rodCtl", "#lineGuide"].forEach(s => $(s).closest(".pg-fold").classList.add("pg-tool"));
+      <div class="rod-out">
+        <div class="rp" data-p="rod">
+          <section class="rod-3d"><h3>${h(T("So biegt sie sich unter Last", "How it bends under load"))}</h3>
+            <div id="rsA"><div class="r3-stage" id="r3Stage" tabindex="0" role="img"><p class="rd-hint">${h(T("3D wird geladen …", "Loading 3D …"))}</p></div></div>
+            <label class="rb-load" for="rbLoad"><span>${h(T("Last", "Load"))}</span><input type="range" id="rbLoad" min="0" max="100" step="1" value="60"><b id="rbTxt"></b></label>
+            <div class="rb-act" id="rbAct" role="group" aria-label="${h(T("Aktion", "Action"))}"></div>
+            <p class="r3-t" id="rbZone" aria-live="polite"></p>
+            <p class="rd-note">${h(T("Deine Rute ist dick gezeichnet, die anderen Aktionen tragen dieselbe Last. Die Kurven sind schematisch gerechnet, keine Messung einer bestimmten Rute. Ziehen dreht die Ansicht.", "Your rod is drawn thick, the other actions carry the same load. The curves are calculated schematically, not measured on a particular rod. Drag to turn the view."))}</p></section>
+          <section class="rod-sec rp-card"><h3>${h(T("Wofür sie gebaut ist", "What it is built for"))}</h3><div id="rtUse"></div></section>
+        </div>
+        <div class="rp" data-p="line" hidden>
+          <section class="rod-sec rp-card"><h3 id="rtLineH"></h3><div id="rtLine"></div></section>
+          <h3 class="rp-h">${h(T("Schnur-Ratgeber", "Line advisor"))}</h3><div class="lg-wrap" id="lineGuide"></div>
+        </div>
+        <div class="rp" data-p="cmp" hidden>
+          <section class="rod-chart"><h3>${h(T("Stärken im Vergleich", "Strengths compared"))}</h3><div class="rc-with" id="rcWith"></div><div class="rd-legend" id="rdLeg"></div><div id="rdSvg"></div><div id="rdInfo" aria-live="polite"></div>
+            <details class="rc-tab"><summary>${h(T("Werte als Tabelle", "Values as a table"))}</summary><div id="rdTab"></div></details></section>
+          <section class="rod-3d"><h3>${h(T("Länge im Vergleich", "Length compared"))}</h3><div class="rd-legend" id="r3Leg"></div><div id="rsB"></div><p class="r3-t" id="r3Txt"></p>
+            <p class="rd-note">${h(T("Ziehen dreht die Ansicht. Längen sind maßstäblich; Griff, Rolle, Ringe und Dicke sind schematisch.", "Drag to turn the view. Lengths are to scale; handle, reel, guides and thickness are schematic."))}</p></section>
+        </div>
+      </div>
+    </div>`;
+  let part = "rod", load = 60, rafL = 0;
+  /* Teil wechseln; das 3D-Bild gibt es nur einmal, es zieht mit */
+  function rodPart(p) {
+    if (!PARTS3.some(x => x[0] === p) || p === part) return; part = p; host.querySelector(".rod").dataset.part = p;
+    host.querySelectorAll("[data-rp]").forEach(b => { const on = b.dataset.rp === p; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
+    host.querySelectorAll(".rp").forEach(x => { x.hidden = x.dataset.p !== p; });
+    if (p !== "line") $(p === "rod" ? "#rsA" : "#rsB").append($("#r3Stage")); draw3d();
+  }
+  window.rodPart = rodPart;
+  const cards = PRESETS.map((p, i) => [String(i), p[0], p[1]]);
 
   const isPre = p => ["type", "len", "w", "act"].every(k => A[k] === p[k]) && (!p.line || A.line === p.line), prePick = () => { const s = $("#rcPre"); if (s) s.value = PRESETS.findIndex(p => isPre(p[1])) + 1 ? String(PRESETS.findIndex(p => isPre(p[1]))) : ""; };
   function drawCtl() {
@@ -374,14 +396,27 @@
       <input type="range" id="rcW" min="${ty.w[0]}" max="${ty.w[1]}" step="1" value="${A.w}">
       <p class="rod-l">${h(T("Aktion", "Action"))}</p>${seg("act", ACT.map((t, i) => [i, t]), A.act)}${overTxt(A) ? `<p class="rod-over o${overOf(A)}">${h(overTxt(A))}</p>` : ""}
       ${ty.two ? `<p class="rod-l">${h(T("Schusskopf", "Shooting head"))}</p>${seg("line", [["skagit", "Skagit"], ["scandi", "Scandi"]], A.line)}` : ""}
-      <p class="rod-wline" id="rodWline" aria-live="polite"></p>
-      <div class="rod-cmp">${B ? `<button type="button" class="chip-btn" data-cmp="off">${h(T("Vergleich entfernen", "Remove comparison"))}</button>` : `<button type="button" class="chip-btn" data-cmp="on">${h(T("Als Vergleich merken", "Keep for comparison"))}</button>`}</div>`;
+      <p class="rod-wline" id="rodWline" aria-live="polite"></p>`;
   }
-  /* ---------- 3D: Rute neben einer 1,80 m großen Person (rod3d.js, lädt erst, wenn der Kasten ins Bild kommt) ---------- */
+  /* Mit welcher Rute verglichen wird: Allrounder, eine typische Rute oder die eigene, die man sich gemerkt hat */
+  function drawWith() {
+    const same = p => B && ["type", "len", "w", "act"].every(k => B[k] === p[k]) && (!p.line || B.line === p.line), i = cards.findIndex(c => same(c[2]));
+    const html = `<label for="rcB">${h(T("Vergleichen mit", "Compare with"))}</label><select class="dd" id="rcB"><option value="">${h(T("Allrounder 9' #5 (gestrichelt)", "All-rounder 9' #5 (dashed)"))}</option>${cards.filter(c => c[2].type !== REF.type || c[2].len !== REF.len || c[2].w !== REF.w).map(c => `<option value="${c[0]}"${cards[i] === c ? " selected" : ""}>${h(c[1])}</option>`).join("")}${B && i < 0 ? `<option value="own" selected>${h(T("Gemerkt: ", "Kept: ") + label(B))}</option>` : ""}</select>
+      <button type="button" class="chip-btn" data-cmp="on">${h(T("Meine Rute merken", "Keep my rod"))}</button>`;
+    const el = $("#rcWith"); if (el._h !== html) el.innerHTML = el._h = html;
+  }
+  const loadTxt = v => v < 4 ? T("keine", "none") : v < 35 ? T("leicht", "light") : v < 70 ? T("mittel", "medium") : T("stark", "strong");
+  function drawBend() {
+    const html = ACT.map((t, i) => `<button type="button" data-set="act" data-v="${i}" class="${i === A.act ? "on" : ""}" aria-pressed="${i === A.act}"><i style="background:${ACOL[i]}"></i>${h(t)}</button>`).join(""), el = $("#rbAct");
+    if (el._h !== html) { const f = el.contains(document.activeElement); el.innerHTML = el._h = html; if (f) el.querySelector(".on").focus({preventScroll: true}); }
+    $("#rbTxt").textContent = loadTxt(load); if ($("#rbZone").textContent !== BEND[A.act]) $("#rbZone").textContent = BEND[A.act];
+  }
+  /* ---------- 3D (rod3d.js, lädt erst, wenn der Kasten ins Bild kommt): Biegung unter Last, sonst Rute neben einer 1,80 m großen Person ---------- */
   const MAN = 1.8;
   const inch = d => { const n = Math.round(Math.abs(d) * 12), f = Math.floor(n / 12); return (f ? `${f}'` : "") + (n % 12 || !f ? `${n % 12}"` : ""); };
   const gap = d => DE ? (Math.abs(d) * 0.3048 < 1 ? `${Math.round(Math.abs(d) * 30.48)} cm` : `${m(Math.abs(d))} m`) : inch(d);
-  function draw3d() {
+  function draw3d(live) {
+    drawBend();
     /* zum Vergleich: die gemerkte Rute, sonst der Allrounder (nicht, wenn er gleich lang ist) */
     const C = B || (A.len !== REF.len ? REF : null), one = (c, hex, ghost) => ({len: c.len, two: TYPES[c.type].two, hex, ghost, label: `<b>${ft(c.len)}</b><span>${m(c.len)} m</span>`});
     const x = A.len * 0.3048 / MAN, d = A.len - MAN / 0.3048;
@@ -390,18 +425,19 @@
       : T(`Deine Rute ist ${m(A.len)} m lang: ${nf(x)}-mal so lang, wie die Person groß ist (1,80 m), also ${gap(d)} länger.`, `Your rod is ${ft(A.len)} (${m(A.len)} m) long: ${nf(x)} times the height of the person (5'11", 1.80 m), or ${gap(d)} longer.`))
       + (C && C.len !== A.len ? " " + T(`Gegenüber ${B ? "der Vergleichsrute" : "dem Allrounder 9'"} ist sie ${gap(A.len - C.len)} ${A.len > C.len ? "länger" : "kürzer"}.`, `Against the ${B ? "comparison rod" : "9' all-rounder"} it is ${gap(A.len - C.len)} ${A.len > C.len ? "longer" : "shorter"}.`) : "");
     if ($("#r3Txt").textContent !== s) $("#r3Txt").textContent = s;
-    $("#r3Stage").setAttribute("aria-label", T("3D-Zeichnung: ", "3D drawing: ") + s);
-    if (r3 !== "on") return;
-    ROD3D.update({a: one(A, COL.a), b: C && one(C, B ? COL.b : COL.ref, !B), frame: Math.max(TYPES[A.type].len[1], C ? C.len : 0), man: DE ? "1,80 m" : "5'11\"<br>1.80 m",
+    $("#r3Stage").setAttribute("aria-label", T("3D-Zeichnung: ", "3D drawing: ") + (part === "rod" ? BEND[A.act] : s));
+    if (r3 !== "on" || part === "line") return;
+    if (part === "rod") { ROD3D.update({view: "load", a: one(A, ACOL[A.act]), act: A.act, load: load / 100, cols: ACOL, frame: TYPES[A.type].len[1], live}); return; }
+    ROD3D.update({view: "side", a: one(A, COL.a), b: C && one(C, B ? COL.b : COL.ref, !B), frame: Math.max(TYPES[A.type].len[1], C ? C.len : 0), man: DE ? "1,80 m" : "5'11\"<br>1.80 m",
       step: DE ? {m: 1, t: i => `${i} m`} : {m: 0.9144, t: i => `${i * 3} ft`}});
   }
   function load3d() {
     if (r3) return; r3 = "wait";
-    loadThree(RV).then(() => window.ROD3D ? 0 : loadScript("rod3d.js?v=" + RV)).then(() => { ROD3D.mount($("#r3Stage")); ROD3D.view($("#rod3d").dataset.view || "side"); r3 = "on"; draw3d(); })
-      .catch(err => { console.error("3D-Ansicht der Rute fehlgeschlagen", err); r3 = "off"; $("#r3Stage").innerHTML = `<p class="rd-hint">${h(T("Die 3D-Ansicht läuft auf diesem Gerät nicht. Die Maße stehen darunter.", "The 3D view does not run on this device. The measurements are below."))}</p>`; $(".r3-seg").hidden = true; });
+    loadThree(RV).then(() => window.ROD3D ? 0 : loadScript("rod3d.js?v=" + RV)).then(() => { ROD3D.mount($("#r3Stage")); r3 = "on"; draw3d(); })
+      .catch(err => { console.error("3D-Ansicht der Rute fehlgeschlagen", err); r3 = "off"; $("#r3Stage").innerHTML = `<p class="rd-hint">${h(T("Die 3D-Ansicht läuft auf diesem Gerät nicht. Das Wichtigste steht darunter.", "The 3D view does not run on this device. The key facts are below."))}</p>`; });
   }
   function drawOut() {
-    draw3d();
+    draw3d(); drawWith();
     const SA = score(A), SB = B && score(B), SR = score(REF);
     $("#rdLeg").innerHTML = `<span><i style="background:${COL.a}"></i>${h(T("Deine Rute", "Your rod"))}: ${h(label(A))}</span>` +
       (SB ? `<span><i style="background:${COL.b}"></i>${h(T("Vergleich", "Comparison"))}: ${h(label(B))}</span>` : `<span><i class="dash" style="border-color:${COL.ref}"></i>${h(T("Allrounder 9' #5 mittel-schnell", "All-rounder 9' #5 medium-fast"))}</span>`);
@@ -418,7 +454,9 @@
         <tr><th scope="row">${h(T("Länge", "Length"))} <span>${ft(A.len)}</span></th><td>${h(lt)}</td></tr></tbody></table>
       <p class="rd-note">${h(T("Aktion ist nicht genormt: Was ein Hersteller schnell nennt, heißt beim anderen mittel-schnell.", "Action is not standardised: what one maker calls fast, another calls medium-fast."))}</p>
       ${castLink ? `<button type="button" class="linkbtn" data-go="${castLink}">${h(castLink === "spey" ? T("Spey-Würfe ansehen →", "See Spey casts →") : T("Einhandwürfe ansehen →", "See single-hand casts →"))}</button>` : ""}${srcs(pu.src.concat(ak, lk, ["trident"]))}`;
-    $("#rtLine").innerHTML = `<ul>${lf.out.map(s => `<li>${h(s)}</li>`).join("")}</ul>${two ? `<p>${h(headFacts(A)[0])}</p>` : ""}${srcs(lf.src.concat(two ? headFacts(A)[1] : []))}`;
+    /* die wichtigste Angabe steht da, der Rest in der Klappe; sie bleibt offen, wenn man an der Rute dreht */
+    const more = $("#rtLine details"), op = !!(more && more.open); $("#rtLineH").textContent = T("Schnur für deine Rute: ", "Line for your rod: ") + label(A);
+    $("#rtLine").innerHTML = `<p>${h(lf.out[0])}</p><details${op ? " open" : ""}><summary>${h(T("Worauf du achten solltest", "What to watch for"))}</summary><ul>${lf.out.slice(1).map(s => `<li>${h(s)}</li>`).join("")}${two ? `<li>${h(headFacts(A)[0])}</li>` : ""}</ul></details>${srcs(lf.src.concat(two ? headFacts(A)[1] : []))}`;
   }
   /* Der Schnur-Ratgeber (lineguide.js) hört mit: Rutentyp, Klasse, Aktion, Kopf und das grain-Fenster */
   /* Fenster der nächsten Klasse: so viel Reserve hat man, wenn man für große Fliegen eine Klasse schwerer wählt */
@@ -430,8 +468,7 @@
   function draw() { drawCtl(); drawOut(); tell(); }
 
   host.addEventListener("click", e => {
-    const v3 = e.target.closest("[data-r3]");
-    if (v3) { $$("#rod3d [data-r3]").forEach(b => { const on = b === v3; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); }); $("#rod3d").dataset.view = v3.dataset.r3; if (r3 === "on") ROD3D.view(v3.dataset.r3); return; }
+    const rp = e.target.closest("[data-rp]"); if (rp) { rodPart(rp.dataset.rp); return; }
     const s = e.target.closest("[data-set]"), c = e.target.closest("[data-cmp]"), ax = e.target.closest("[data-ax]"), go = e.target.closest("#rtUse [data-go]");
     if (go) { showTab(go.dataset.go); scrollTo(0, 0); return; }
     if (s) {
@@ -440,17 +477,18 @@
       else if (k === "act") A.act = +v; else A.line = v;
       draw(); return;
     }
-    if (c) { B = c.dataset.cmp === "on" ? {...A} : null; draw(); return; }
+    if (c) { B = {...A}; draw(); return; }
     if (ax) { const i = +ax.dataset.ax; focus = focus === i ? null : i; drawOut(); const el = $(`#rdSvg [data-ax="${i}"]`); if (el && document.activeElement && document.activeElement.closest("#rdSvg")) el.focus(); }
   });
   $("#r3Stage").addEventListener("keydown", e => { const k = {ArrowLeft: [-0.15, 0], ArrowRight: [0.15, 0], ArrowUp: [0, 0.1], ArrowDown: [0, -0.1]}[e.key]; if (k && r3 === "on") { e.preventDefault(); ROD3D.turn(...k); } });
   host.addEventListener("keydown", e => { const ax = e.target.closest("[data-ax]"); if (ax && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); ax.click(); } });
   host.addEventListener("pointerover", e => { const ax = e.target.closest("#rdSvg [data-ax]"); if (ax && e.pointerType === "mouse" && focus !== +ax.dataset.ax) { focus = +ax.dataset.ax; drawOut(); } });
   host.addEventListener("input", e => {
+    if (e.target.id === "rbLoad") { load = +e.target.value; cancelAnimationFrame(rafL); rafL = requestAnimationFrame(() => draw3d(true)); return; } /* höchstens einmal je Bild rechnen */
     if (e.target.id === "rcLen") { A.len = +e.target.value; $('label[for="rcLen"]').innerHTML = `${h(T("Länge", "Length"))} <b>${ft(A.len)}</b> <span>(${m(A.len)} m)</span>`; drawOut(); tell(); prePick(); }
     if (e.target.id === "rcW") { A.w = +e.target.value; $('label[for="rcW"]').innerHTML = `${h(T("Schnurklasse", "Line weight"))} <b>#${A.w}</b>`; const o = $("#rodCtl .rod-over"); if (o) o.textContent = overTxt(A); drawOut(); tell(); prePick(); }
   });
-  host.addEventListener("change", e => { if (e.target.id !== "rcPre") return; const p = PRESETS[e.target.value]; if (e.target.value !== "" && p) { A = {line: "skagit", ...p[1]}; draw(); } $("#rcPre").focus({preventScroll: true}); });
+  host.addEventListener("change", e => { if (e.target.id === "rcB") { const v = e.target.value; if (v !== "own") { B = v === "" ? null : {line: "skagit", ...cards[+v][2]}; draw(); const s = $("#rcB"); if (s) s.focus({preventScroll: true}); } return; } if (e.target.id !== "rcPre") return; const p = PRESETS[e.target.value]; if (e.target.value !== "" && p) { A = {line: "skagit", ...p[1]}; draw(); } $("#rcPre").focus({preventScroll: true}); });
   window.rodNow = now;
   /* Für die Schnur-Prüfung: Fenster und Bereiche je Rutentyp */
   window.rodGrains = grains; window.rodTypes = TYPES;
@@ -465,7 +503,6 @@
   };
   draw();
   if (typeof IntersectionObserver === "undefined") load3d();
-  else { const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io.disconnect(); load3d(); } }, {rootMargin: "300px"}); io.observe($("#rod3d")); }
+  else { const io = new IntersectionObserver(es => { if (es.some(x => x.isIntersecting)) { io.disconnect(); load3d(); } }, {rootMargin: "300px"}); io.observe($("#r3Stage")); }
   window.rodMenu = sideMenu({name: T("Rute einstellen", "Set up rod"), panel: $("#rodCtl"), tags: () => [now().name]});
-  if (typeof pageMenu === "function") pageMenu(host, () => headsOf(host));
 })();

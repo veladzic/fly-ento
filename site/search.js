@@ -31,6 +31,7 @@
     showTab(tab);
     if (before) before();
     const t = typeof el === "function" ? el() : el; if (!t) { scrollTo(0, 0); return; }
+    const rp = t.closest(".rp"); if (rp && window.rodPart) rodPart(rp.dataset.p); /* Teil der Ruten-Seite, in dem der Treffer steht */
     for (let d = t.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
     const go = () => { const y = t.getBoundingClientRect().top - (typeof navBottom === "function" ? navBottom() : 0) - 70; if (Math.abs(y) > 3) scrollTo(0, scrollY + y); };
     go(); setTimeout(go, 250); setTimeout(go, 700);

@@ -602,7 +602,7 @@
     [...$("#lgCtl").querySelectorAll(".seg .on")].filter(b => b.dataset.lg !== "fit" && !/^(all|any|-1|g-?\d+)$/.test(b.dataset.v)).map(b => b.textContent))});
   /* Suche: die Schnur für die eingestellte Rute prüfen (die Rute bleibt, der Ratgeber sagt, ob und warum nicht) */
   window.lineGuideShow = i => {
-    const l = D[i]; if (!l) return null;
+    const l = D[i]; if (!l) return null; if (window.rodPart) rodPart("line");
     mode = "check"; chk = i; q = l.n; draw();
     const el = $("#lgOut");
     for (let d = el.closest("details"); d; d = d.parentElement && d.parentElement.closest("details")) d.open = true;
