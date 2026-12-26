@@ -1,6 +1,6 @@
 "use strict";
 /* Ausrüstung nach Technik: Technik wählen, dann steht da, was unverzichtbar und was hilfreich ist, jeweils mit Grund.
-   Darunter alle Teile nach Bereich mit Tipps, Regeln je nach Land und wo die Quellen uneins sind.
+   Darunter alle Teile nach Bereich mit Tipps und wo die Quellen uneins sind.
    Jede Angabe hat Quellen (im Quellen-Verzeichnis unter Ressourcen, nicht im Text). Fotos von Fulling Mill mit Genehmigung. */
 (function gearTool() {
   const host = $("#tab-gear"); if (!host) return;
@@ -47,14 +47,7 @@
     S36: [["Scientific Anglers: Schnurpflege", "Scientific Anglers: line care"], "https://www.scientificanglers.com/how-not-to-ruin-your-fly-line/"],
     S37: [["Orvis: Schnurpflege", "Orvis: fly line care"], "https://www.orvis.com/how-do-i-make-my-fly-line-last-longer.html"],
     S38: [["RIO: Schnurpflege", "RIO: line care"], "https://farbank.com/blogs/rio/rios-guide-to-line-care-and-maintenance"],
-    S39: [["Alaska ADF&G: Filzsohlen", "Alaska ADF&G: felt soles"], "https://adfg.alaska.gov/static/species/nonnative/invasive/pdfs/felt_soled_waders_faq.pdf"],
-    S40: [["Missouri MDC: Filzsohlen", "Missouri MDC: porous soles"], "https://mdc.mo.gov/fishing/regulations/porous-soled-waders-ban"],
-    S41: [["Vermont Public: Verbot aufgehoben", "Vermont Public: ban repealed"], "https://www.vermontpublic.org/vpr-news/2016-06-22/ban-on-felt-soled-waders-repealed-but-aquatic-invasive-species-still-a-concern"],
     S42: [["NPS Yellowstone: Angeln", "NPS Yellowstone: fishing"], "https://www.nps.gov/yell/planyourvisit/fishing.htm"],
-    S43: [["MidCurrent: Filzverbot Neuseeland", "MidCurrent: New Zealand felt ban"], "https://midcurrent.com/?p=6587"],
-    S44: [["NZ DOC: Fiordland", "NZ DOC: Fiordland"], "https://www.doc.govt.nz/parks-and-recreation/places-to-go/fiordland/places/fiordland-national-park/know-before-you-go/prevent-the-spread-of-freshwater-pests/notice-of-restrictions-on-fishing/"],
-    S45: [["GOV.UK: erlaubtes Gerät", "GOV.UK: tackle rules"], "https://www.gov.uk/freshwater-rod-fishing-rules/tackle-you-can-use"],
-    S46: [["Europäische Kommission: Blei", "European Commission: lead"], "https://single-market-economy.ec.europa.eu/news/commission-restricts-lead-fishing-weights-and-lures-protect-people-and-environment-2026-11-12_en"],
     S47: [["GOV.UK: Angellizenz", "GOV.UK: fishing licences"], "https://www.gov.uk/fishing-licences"],
     S48: [["Wikipedia: Fischereischein", "Wikipedia: Fischereischein"], "https://de.wikipedia.org/wiki/Fischereischein"],
     S49: [["Guideline: Sighter-Wachs", "Guideline: sighter wax"], "https://www.guidelineflyfish.com/en/hnd-sighter-wax-neon-pink"],
@@ -90,7 +83,7 @@
       ["Brusthoch, wenn es kühl ist. An heißen Tagen nass waten oder die Wathose auf Hüfthöhe umschlagen. Keine Baumwolle darunter.", "Chest-high when it is cool. On hot days wet-wade or fold the waders down to waist height. No cotton underneath.", ["S21"]]]},
     boots: {c: "wade", n: ["Watschuhe", "Wading boots"], f: [
       ["Filz greift gut auf glatten Steinen, friert aber unter 0 °C und sammelt Schnee. Gummi ist im Fluss etwas rutschiger, aber der beste Kompromiss und besser zum Laufen. Spikes geben mehr Halt, am besten am Rand der Sohle.", "Felt grips well on slick rocks but freezes below 0 °C and collects snow. Rubber is a bit slicker in the river but the best compromise and better for walking. Studs add grip, best around the edge of the sole.", ["S22", "S23"]],
-      ["Filz trocknet langsam und kann eingeschleppte Arten weitertragen. Deshalb ist er mancherorts verboten (siehe Regeln je nach Land).", "Felt dries slowly and can carry invasive species. That is why it is banned in some places (see rules by country).", ["S24"]]]},
+      ["Filz trocknet langsam und kann eingeschleppte Arten weitertragen. Deshalb ist er mancherorts verboten.", "Felt dries slowly and can carry invasive species. That is why it is banned in some places.", ["S24"]]]},
     belt: {c: "wade", n: ["Watgürtel", "Wading belt"], f: [
       ["Hält bei einem Sturz das Wasser unterhalb der Hüfte. Nach der Schwimmweste der wichtigste Schutz gegen Ertrinken. Gurtband nehmen, kein Gummiband.", "Keeps water below your waist if you fall. After a life jacket it is the most important protection against drowning. Choose webbing, not elastic.", ["S24", "S23"]]]},
     staff: {c: "wade", n: ["Watstock", "Wading staff"], f: [
@@ -116,8 +109,7 @@
     forceps: {c: "tools", n: ["Arterienklemme", "Forceps"], f: [
       ["Löst kleine Fliegen und drückt Widerhaken an. Sitzt der Haken tief, lieber die Schnur abschneiden.", "Removes small flies and crimps barbs. If the hook is deep, cut the line instead.", ["S2", "S42"]]]},
     net: {c: "tools", n: ["Kescher", "Net"], f: [
-      ["Ein gummiertes Netz schont die Forelle. Fisch schnell landen und im Wasser lassen.", "A rubber or rubber-coated net is gentle on trout. Land the fish quickly and keep it in the water.", ["S32", "S34"]],
-      ["In England und Wales sind Knotennetze und Metallgeflecht nicht erlaubt.", "In England and Wales knotted or metal mesh is not allowed.", ["S45"]]]},
+      ["Ein gummiertes Netz schont die Forelle. Fisch schnell landen und im Wasser lassen.", "A rubber or rubber-coated net is gentle on trout. Land the fish quickly and keep it in the water.", ["S32", "S34"]]]},
     flybox: {c: "tools", n: ["Fliegendose", "Fly box"], go: ["starter"], pic: ["flybox", "FM-Xtreme-Fly-Box-Medium-UK", ["Streamer in einer Dose mit Schlitzschaum", "Streamer in a box with slotted foam"]], f: [
       ["Schlitze aus Silikon oder Gummi halten länger als Schaum. Der Deckel darf Hecheln und Parachute-Posts nicht zerdrücken.", "Silicone or rubber slots outlast foam. The lid must not crush hackles or parachute posts.", ["S31"]]]},
     thermo: {c: "tools", n: ["Wasserthermometer", "Stream thermometer"], go: ["now"], f: [
@@ -179,7 +171,7 @@
     repellent: {c: "safe", n: ["Mückenschutz", "Insect repellent"], f: [
       ["DEET greift die Beschichtung der Fliegenschnur an, auch Sonnencreme und Lotionen können schaden. Hände waschen, bevor du die Schnur anfasst. Alternative: mit Permethrin behandelte Kleidung.", "DEET eats the coating of fly lines, and sunscreen and lotions can harm them too. Wash your hands before touching the line. Alternative: permethrin-treated clothing.", ["S35", "S36", "S37"]]]},
     licence: {c: "safe", n: ["Angelschein und Erlaubnis", "Licence and permit"], f: [
-      ["Deutschland: Fischereischein und dazu eine Erlaubnis für das Gewässer. Österreich: Fischerkarte oder Gastkarte. England und Wales: Angellizenz ab 13 Jahren, von 13 bis 16 kostenlos.", "Germany: Fischereischein plus a permit for the water. Austria: Fischerkarte or guest card. England and Wales: rod licence from age 13, free from 13 to 16.", ["S48", "S47"]]]}
+      ["Was du brauchst, ist von Land zu Land verschieden: zum Beispiel einen Fischereischein, eine Erlaubnis für das Gewässer oder eine Angellizenz. Vor dem Fischen klären und mitnehmen.", "What you need differs from country to country, for example a fishing certificate, a permit for the water or a rod licence. Sort it out before you fish and carry it with you.", ["S48", "S47"]]]}
   };
 
   /* ---------- Techniken: E = unverzichtbar, U = hilfreich, mit Grund für genau diese Technik ---------- */
@@ -291,15 +283,6 @@
     $("#grTiles").innerHTML = inCat(cat).map(k => `<button type="button" class="gr-t" data-tile="${k}" aria-expanded="${k === open}">${pix(k)}<b>${h(L(I[k].n)).replace(/(Wasser|Arterien|Schwimm)(?=thermo|klemme|schnur|mittel|weste)/, "$1&shy;")}</b></button>${k === open ? info(k) : ""}`).join("");
     if (focus) { const b = host.querySelector(focus); if (b) b.focus({preventScroll: true}); }
   }
-  const REG = [
-    ["**Filzsohlen** sind verboten zum Beispiel in Neuseeland (seit 2008), im Yellowstone-Nationalpark, in Alaskas Süßwasser (seit 2012) und an manchen Gewässern in Missouri. Vermont hat sein Verbot 2016 wieder aufgehoben. Regeln ändern sich, vor Ort nachsehen.",
-     "**Felt soles** are banned for example in New Zealand (since 2008), in Yellowstone National Park, in Alaska's fresh water (since 2012) and on some waters in Missouri. Vermont repealed its ban in 2016. Rules change, so check locally.", ["S43", "S44", "S42", "S39", "S40", "S41"]],
-    ["**Blei:** Im Yellowstone nur bleifreies Gerät. In England und Wales sind Bleigewichte von 0,06 g bis 28,35 g verboten. In der EU wird der Verkauf von Bleigewichten und -ködern schrittweise verboten, zuerst ab 3. Juni 2027, Gewichte bis 50 g ab 3. Dezember 2029 und schwerere ab 2031. Das Fischen damit ist nicht EU-weit verboten, die Staaten dürfen es aber einschränken.",
-     "**Lead:** Yellowstone allows lead-free tackle only. In England and Wales lead weights from 0.06 g to 28.35 g are banned. In the EU the sale of lead weights and lures is being phased out, starting 3 June 2027, weights up to 50 g from 3 December 2029 and heavier ones from 2031. Using them is not banned EU-wide, but member states may restrict it.", ["S42", "S45", "S46"]],
-    ["**Kescher:** In England und Wales sind Knotennetze und Metallgeflecht nicht erlaubt.", "**Nets:** In England and Wales knotted or metal mesh is not allowed.", ["S45"]],
-    ["**Warmes Wasser:** Montana schränkt das Angeln nachmittags ein, wenn das Wasser drei Tage in Folge etwa 23 °C erreicht.", "**Warm water:** Montana restricts afternoon fishing when the water reaches about 23 °C three days in a row.", ["S34"]],
-    ["**Papiere:** Deutschland verlangt den Fischereischein und eine Erlaubnis für das Gewässer, Österreich eine Fischerkarte oder Gastkarte, England und Wales eine Angellizenz ab 13 Jahren.", "**Papers:** Germany requires the Fischereischein and a permit for the water, Austria a Fischerkarte or guest card, England and Wales a rod licence from age 13.", ["S48", "S47"]]
-  ];
   const DIS = [
     ["**Tippet-Ringe beim Euro-Nymphing:** Die einen empfehlen sie, andere knoten das feine Tippet lieber direkt an oder setzen Ringe nur an die Enden des Sighters.", "**Tippet rings for Euro nymphing:** some recommend them, others prefer to tie fine tippet on directly or only put rings at the ends of the sighter.", ["S9", "S7", "S8"]],
     ["**Streamer-Vorfach:** etwa 9 ft auf der Schwimmschnur und 6 ft auf der Sinkspitze, mindestens 3X; oder nur 90 bis 120 cm kräftiges Fluorocarbon (0X bis 1X) auf Sinkschnüren.", "**Streamer leader:** about 9 ft on a floating line and 6 ft on a sink tip, at least 3X; or only 90 to 120 cm of strong fluorocarbon (0X to 1X) on sinking lines.", ["S12", "S13"]],
@@ -317,8 +300,6 @@
     <h3 class="sub" id="grAll">${h(T("Alle Teile", "All items"))}</h3>
     <div class="gr-cats" id="grCats" role="group" aria-label="${h(T("Bereich", "Area"))}"></div>
     <div class="gr-tiles" id="grTiles"></div>
-    <h3 class="sub">${h(T("Regeln je nach Land", "Rules by country"))}</h3>
-    <ul class="gr-notes">${REG.map(x => `<li>${mdb(T(x[0], x[1]))}</li>`).join("")}</ul>${srcs(REG.flatMap(x => x[2]))}
     <details class="gr-dis"><summary>${h(T("Wo die Quellen uneins sind", "Where sources disagree"))}</summary><ul class="gr-notes">${DIS.map(x => `<li>${mdb(T(x[0], x[1]))}</li>`).join("")}</ul>${srcs(DIS.flatMap(x => x[2]))}</details>`;
   host.addEventListener("click", e => {
     const t = e.target.closest(".gr-tech button"); if (t) { cur = t.dataset.t; drawPick(); return; }
