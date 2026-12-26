@@ -293,6 +293,7 @@ const WORDS = [
     if (!wd.contains(document.activeElement)) wd.focus({preventScroll: true});
   }
   function closeWord(back) { if (wd.classList.contains("hidden")) return; wd.classList.add("hidden"); $$(".gw.on").forEach(b => b.classList.remove("on")); if (back && wdFrom && wdFrom.isConnected) wdFrom.focus({preventScroll: true}); }
+  SM_CLOSE.push(() => closeWord());
   const stepWord = d => { const l = wdList, i = l[(l.indexOf(wdNow) + d + l.length) % l.length], b = $("#gw-" + i); if (b && !b.closest(".hidden")) b.scrollIntoView({block: "nearest", behavior: "instant"}); openWord(i, innerWidth > 700 ? wdFrom : b, l); };
   wd.addEventListener("click", e => { const b = e.target.closest("[data-wd]"); if (!b) return; const k = b.dataset.wd, i = wdNow;
     if (k === "x") closeWord(true); else if (k === "g") { closeWord(); showTab("gloss"); glReset(); const t = $("#gw-" + i); t.scrollIntoView({block: "center", behavior: "instant"}); setTimeout(() => openWord(i, t, glShown), 60); }

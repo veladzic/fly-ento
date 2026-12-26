@@ -13,7 +13,7 @@ window.setTheme=function(v){try{if(v)localStorage.setItem("flyento.theme",v);v=l
 var d=v==="dark"||(v!=="light"&&m&&m.matches);var o=r.dataset.theme;r.dataset.theme=d?"dark":"light";if(o&&o!==r.dataset.theme)dispatchEvent(new Event("themechange"));var c=document.querySelector("meta[name=theme-color]");if(c)c.content=d?"#0B100D":"#1E5F74";return v||"auto"};
 setTheme();if(m&&m.addEventListener)m.addEventListener("change",function(){setTheme()})})();</script>
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=137">
+<link rel="stylesheet" href="style.css?v=138">
 </head>
 <body>
 <a class="skip" href="#main" data-en="Skip to content">Zum Inhalt</a>
@@ -70,23 +70,26 @@ setTheme();if(m&&m.addEventListener)m.addEventListener("change",function(){setTh
 <!-- ===== Karte ===== -->
 <section class="panel-sec hidden" id="tab-map" role="tabpanel">
   <div class="page-head"><h2 data-en="World map">Weltkarte</h2>
-    <p data-en="Distribution and importance for fly fishers per world region (0–3). Pick a group, click a region – or the other way round.">Verbreitung und Bedeutung für Fliegenfischer je Weltregion (0–3). Gruppe wählen, Region anklicken – oder umgekehrt.</p></div>
-  <div class="map-grid">
-    <div class="map-ctl">
-      <label for="mapSel" class="lbl" data-en="Group or order">Gruppe oder Ordnung</label>
+    <p data-en="Where which group occurs. Tap a region to zoom in.">Wo welche Gruppe vorkommt. Region antippen, um sie heranzuholen.</p></div>
+  <div class="wm">
+    <div class="wm-l">
+      <label for="mapSel" class="sr" data-en="Group or order">Gruppe oder Ordnung</label>
       <select id="mapSel"></select>
-      <div class="legend" aria-label="Legende" data-en-aria-label="Legend">
-        <span data-en="rare / absent">selten / fehlt</span><i class="grad"></i><span data-en="very common">sehr häufig</span>
+      <div class="map-wrap" id="mapWrap">
+        <svg id="worldmap" viewBox="-275 -150 550 255" role="group" aria-label="Weltkarte mit Verbreitung der gewählten Insektengruppe" data-en-aria-label="World map with the distribution of the selected insect group"></svg>
+        <div class="wm-z"><button type="button" id="mapIn" aria-label="Heranzoomen" data-en-aria-label="Zoom in">+</button><button type="button" id="mapOut" aria-label="Herauszoomen" data-en-aria-label="Zoom out">−</button><button type="button" id="mapFit" aria-label="Ganze Welt" data-en-aria-label="Whole world"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button></div>
+        <div class="legend" aria-hidden="true"><span data-en="rare">selten</span><i class="grad"></i><span data-en="very common">sehr häufig</span></div>
+        <div class="tip hidden" id="mapTip"></div>
       </div>
-      <div id="mapInfo" class="mapinfo" aria-live="polite"></div>
-      <div class="ranks" id="mapRanks"></div>
+      <div class="rv-nav wm-nav"><button type="button" data-rs="-1" aria-label="Vorige Region" data-en-aria-label="Previous region">‹</button><label class="sr" for="mapReg" data-en="Region">Region</label><select id="mapReg"></select><button type="button" data-rs="1" aria-label="Nächste Region" data-en-aria-label="Next region">›</button></div>
     </div>
-    <div class="map-wrap">
-      <svg id="worldmap" viewBox="-275 -150 550 255" role="img" aria-label="Weltkarte mit Verbreitung der gewählten Insektengruppe" data-en-aria-label="World map with the distribution of the selected insect group"></svg>
-      <div class="tip hidden" id="mapTip"></div>
+    <div class="wm-r">
+      <div id="mapInfo"></div>
+      <div class="region-detail" id="regionDetail" aria-live="polite"></div>
+      <details class="wm-rk" id="mapRk"><summary data-en="Regions ranked">Rangfolge der Regionen</summary><div class="ranks" id="mapRanks"></div></details>
     </div>
   </div>
-  <div class="region-detail" id="regionDetail"></div>
+  <div id="mapGroups"></div>
 </section>
 
 <!-- ===== Jetzt am Wasser ===== -->
@@ -218,42 +221,42 @@ setTheme();if(m&&m.addEventListener)m.addEventListener("change",function(){setTh
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Bildansicht" data-en-aria-label="Image view"><img alt=""><p></p></div>
 
-<script src="i18n.js?v=137"></script>
-<script src="data.js?v=137"></script>
-<script src="data_extra.js?v=137"></script>
-<script src="data-en.js?v=137"></script>
-<script src="data_extra-en.js?v=137"></script>
-<script src="subphotos.js?v=137"></script>
-<script src="mapdata.js?v=137"></script>
-<script src="key-art.js?v=137"></script>
-<script src="app.js?v=137"></script>
-<script src="features.js?v=137"></script>
-<script src="deep.js?v=137"></script>
-<script src="wissen.js?v=137"></script>
-<script src="neu.js?v=137"></script>
-<script src="wiki-data.js?v=137"></script>
-<script src="wiki.js?v=137"></script>
-<script src="knots-data.js?v=137"></script>
-<script src="cast-anim.js?v=137"></script>
-<script src="knot-art.js?v=137"></script>
-<script src="knots.js?v=137"></script>
-<script src="overhead-data.js?v=137"></script>
-<script src="overhead.js?v=137"></script>
-<script src="spey-data.js?v=137"></script>
-<script src="spey.js?v=137"></script>
-<script src="castlex-data.js?v=137"></script>
-<script src="castlex.js?v=137"></script>
-<script src="tying-data.js?v=137"></script>
-<script src="tying.js?v=137"></script>
-<script src="rod.js?v=137"></script>
-<script src="line-data.js?v=137"></script>
-<script src="taper.js?v=137"></script>
-<script src="lineguide.js?v=137"></script>
-<script src="gear.js?v=137"></script>
-<script src="builder-data.js?v=137"></script>
-<script src="builder-data-en.js?v=137"></script>
-<script src="builder.js?v=137"></script>
-<script src="wasser.js?v=137"></script>
-<script src="search.js?v=137"></script>
+<script src="i18n.js?v=138"></script>
+<script src="data.js?v=138"></script>
+<script src="data_extra.js?v=138"></script>
+<script src="data-en.js?v=138"></script>
+<script src="data_extra-en.js?v=138"></script>
+<script src="subphotos.js?v=138"></script>
+<script src="mapdata.js?v=138"></script>
+<script src="key-art.js?v=138"></script>
+<script src="app.js?v=138"></script>
+<script src="features.js?v=138"></script>
+<script src="deep.js?v=138"></script>
+<script src="wissen.js?v=138"></script>
+<script src="neu.js?v=138"></script>
+<script src="wiki-data.js?v=138"></script>
+<script src="wiki.js?v=138"></script>
+<script src="knots-data.js?v=138"></script>
+<script src="cast-anim.js?v=138"></script>
+<script src="knot-art.js?v=138"></script>
+<script src="knots.js?v=138"></script>
+<script src="overhead-data.js?v=138"></script>
+<script src="overhead.js?v=138"></script>
+<script src="spey-data.js?v=138"></script>
+<script src="spey.js?v=138"></script>
+<script src="castlex-data.js?v=138"></script>
+<script src="castlex.js?v=138"></script>
+<script src="tying-data.js?v=138"></script>
+<script src="tying.js?v=138"></script>
+<script src="rod.js?v=138"></script>
+<script src="line-data.js?v=138"></script>
+<script src="taper.js?v=138"></script>
+<script src="lineguide.js?v=138"></script>
+<script src="gear.js?v=138"></script>
+<script src="builder-data.js?v=138"></script>
+<script src="builder-data-en.js?v=138"></script>
+<script src="builder.js?v=138"></script>
+<script src="wasser.js?v=138"></script>
+<script src="search.js?v=138"></script>
 </body>
 </html>

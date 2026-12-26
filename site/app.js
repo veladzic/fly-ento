@@ -528,7 +528,7 @@ $("#dlgX").onclick = closeDlg;
 $("#dlg").addEventListener("click", e => {
   if (e.target === $("#dlg")) return closeDlg();
   const gt = e.target.closest("[data-go],[data-atfind]"); if (gt) { closeDlg(); return; }
-  const m = e.target.closest("[data-map]"); if (m) { closeDlg(); $("#mapSel").value = "g:" + m.dataset.map; showTab("map"); return; }
+  const m = e.target.closest("[data-map]"); if (m) { closeDlg(); $("#mapSel").value = "g:" + m.dataset.map; showTab("map"); mvWas = true; mvSet(0, 0, 9999); return; }
   const c = e.target.closest("[data-cal]"); if (c) { closeDlg(); showTab("cal"); $("#calQ").value = ALL.find(x => x.id === c.dataset.cal).de; renderCal(); return; }
   const o = e.target.closest("[data-open]"); if (o) { openGroup(o.dataset.open); return; }
   const f = e.target.closest("figure"); if (f && !e.target.closest("a")) lightbox(f);
@@ -571,46 +571,92 @@ function mapValues(sel) {
   const vals = {}; REGIONS.forEach(r => vals[r.k] = groups.reduce((s, g) => s + g.geo[r.k], 0) / groups.length);
   return {vals, title, sub, groups};
 }
-let mapRegion = "EU", mapBuilt = false;
+let mapRegion = "EU", mapBuilt = false, mapAll = false;
+const mapNum = v => { const t = v.toFixed(1).replace(/\.0$/, ""); return LANG === "de" ? t.replace(".", ",") : t; };
+const scoreLabel = v => v < 0.2 ? T("fehlt / unbedeutend", "absent / insignificant") : v < 1 ? T("selten / lokal", "rare / local") : v < 1.8 ? T("regional vorhanden", "present regionally") : v < 2.5 ? T("häufig", "common") : T("sehr häufig / Schwerpunkt", "very common / stronghold");
+/* Ausschnitt je Region: Länge von/bis, Breite von/bis */
+const MAP_FRAME = {NA: [-150, -55, 20, 70], MA: [-116, -60, 6, 32], SA: [-82, -34, -55, 12], EU: [-22, 42, 35, 70], NAS: [30, 170, 40, 74], ME: [-14, 62, 14, 42], AF: [-17, 50, -35, 18], AS: [66, 146, -10, 48], OC: [112, 178, -47, 0]};
+/* Sichtfenster der Karte: MV.w = Breite in Karteneinheiten; ganze Welt = 550 × 255 */
+const MV = {x: -275, y: -150, w: 550, job: 0};
+const mvH = () => { const v = $("#worldmap"); return (v.clientHeight || 1) / (v.clientWidth || 1); };
+const mvMax = () => Math.max(550, 255 / mvH());
+const mvFar = () => MV.w > mvMax() * .985;
+function mvSet(x, y, w) {
+  const a = mvH(), svg = $("#worldmap"), W = Math.min(mvMax(), Math.max(42, w)), h = W * a;
+  MV.w = W; MV.x = W >= 550 ? -W / 2 : Math.min(275 - W, Math.max(-275, x)); MV.y = h >= 255 ? -22.5 - h / 2 : Math.min(105 - h, Math.max(-150, y));
+  const u = W / (svg.clientWidth || 550); svg.setAttribute("viewBox", `${MV.x.toFixed(2)} ${MV.y.toFixed(2)} ${W.toFixed(2)} ${h.toFixed(2)}`); svg.style.setProperty("--u", u.toFixed(4));
+  svg.classList.toggle("far", u > .8); svg.style.touchAction = mvFar() ? "pan-y" : "none"; $("#mapOut").disabled = $("#mapFit").disabled = mvFar(); $("#mapIn").disabled = W <= 43;
+}
+/* weich zum Ziel fahren: Mitte linear, Breite in gleichen Verhältnissen */
+function mvFly(cx, cy, w) {
+  cancelAnimationFrame(MV.job); const a = mvH(), W = Math.min(mvMax(), Math.max(42, w)), c0 = [MV.x + MV.w / 2, MV.y + MV.w * a / 2], w0 = MV.w, t0 = performance.now(), D = matchMedia("(prefers-reduced-motion:reduce)").matches ? 0 : 520;
+  const go = now => { const t = D ? Math.min(1, (now - t0) / D) : 1, e = t < .5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2, W1 = w0 * Math.pow(W / w0, e), k = Math.abs(W - w0) < 1 ? e : (W1 - w0) / (W - w0); mvSet(c0[0] + (cx - c0[0]) * k - W1 / 2, c0[1] + (cy - c0[1]) * k - W1 * a / 2, W1); if (t < 1) MV.job = requestAnimationFrame(go); };
+  D ? MV.job = requestAnimationFrame(go) : go(t0);
+}
+function mvRegion(k) { const [a, b, c, d] = MAP_FRAME[k], P = [[a, c], [b, c], [a, d], [b, d], [(a + b) / 2, d], [(a + b) / 2, c]].map(p => proj(...p)), X = P.map(p => p[0]), Y = P.map(p => p[1]), x0 = Math.min(...X), x1 = Math.max(...X), y0 = Math.min(...Y), y1 = Math.max(...Y); mvFly((x0 + x1) / 2, (y0 + y1) / 2, Math.max(x1 - x0, (y1 - y0) / mvH()) * 1.08); }
+const mvZoom = (f, cx, cy) => { const a = mvH(); mvFly(cx == null ? MV.x + MV.w / 2 : cx, cy == null ? MV.y + MV.w * a / 2 : cy, MV.w * f); };
 function buildMap() {
   const svg = $("#worldmap");
   svg.innerHTML = Object.keys(MAP_PATHS).map(k => `<g class="reg" data-r="${k}" tabindex="0" role="button" aria-label="${esc(REGIONS.find(r => r.k === k).de)}">${MAP_PATHS[k].map(d => `<path d="${d}"/>`).join("")}</g>`).join("") +
-    `<g id="lbls">${REGIONS.map(r => { const [x, y] = proj(...LABELS[r.k]); return `<text x="${x.toFixed(1)}" y="${(y - 4).toFixed(1)}" text-anchor="middle" data-t="${r.k}">${esc(r.short)}</text><text class="v" x="${x.toFixed(1)}" y="${(y + 8).toFixed(1)}" text-anchor="middle" data-v="${r.k}"></text>`; }).join("")}</g>`;
-  const tip = $("#mapTip"), wrap = $(".map-wrap");
+    `<g id="lbls">${REGIONS.map(r => { const [x, y] = proj(...LABELS[r.k]), p = `x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle"`; return `<text ${p} dy="-.35em" data-t="${r.k}">${esc(r.short)}</text><text class="v" ${p} dy=".8em" data-v="${r.k}"></text>`; }).join("")}</g>`;
+  const tip = $("#mapTip"), wrap = $("#mapWrap");
+  $("#mapReg").innerHTML = REGIONS.map(r => `<option value="${r.k}"></option>`).join("");
   svg.addEventListener("mousemove", e => {
-    const g = e.target.closest(".reg"); if (!g) return tip.classList.add("hidden");
-    const r = REGIONS.find(x => x.k === g.dataset.r), {vals} = mapValues($("#mapSel").value), v = vals[r.k];
-    const wb = wrap.getBoundingClientRect();
+    const g = e.target.closest(".reg"); if (!g || pts.size) return tip.classList.add("hidden");
+    const r = REGIONS.find(x => x.k === g.dataset.r), v = mapValues($("#mapSel").value).vals[r.k], wb = wrap.getBoundingClientRect();
     tip.innerHTML = `<b>${esc(r.de)}</b><br>${scoreLabel(v)}`; tip.style.left = (e.clientX - wb.left) + "px"; tip.style.top = (e.clientY - wb.top) + "px"; tip.classList.remove("hidden");
   });
   svg.addEventListener("mouseleave", () => tip.classList.add("hidden"));
-  svg.addEventListener("click", e => { const g = e.target.closest(".reg"); if (g) { mapRegion = g.dataset.r; renderMap(); $("#regionDetail").scrollIntoView({behavior: "smooth", block: "nearest"}); } });
-  svg.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { const g = e.target.closest(".reg"); if (g) { e.preventDefault(); mapRegion = g.dataset.r; renderMap(); } } });
-  mapBuilt = true;
+  /* ein Finger verschiebt die herangeholte Karte, zwei Finger zoomen; auf der ganzen Welt scrollt ein Finger die Seite */
+  const pts = new Map(); let from = null, moved = false;
+  const base = () => { const p = [...pts.values()]; from = {x: MV.x, y: MV.y, w: MV.w, c: p.length > 1 ? [(p[0][0] + p[1][0]) / 2, (p[0][1] + p[1][1]) / 2] : p[0], d: p.length > 1 ? Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]) || 1 : 0}; };
+  svg.addEventListener("pointerdown", e => { if (e.pointerType === "mouse" && e.button) return; if (!pts.size) moved = false; pts.set(e.pointerId, [e.clientX, e.clientY]); cancelAnimationFrame(MV.job); base(); });
+  svg.addEventListener("pointermove", e => {
+    if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, [e.clientX, e.clientY]); const p = [...pts.values()], r = svg.getBoundingClientRect(), u = from.w / r.width;
+    if (p.length > 1) { moved = true; const c = [(p[0][0] + p[1][0]) / 2, (p[0][1] + p[1][1]) / 2], w = Math.min(mvMax(), Math.max(42, from.w * from.d / (Math.hypot(p[0][0] - p[1][0], p[0][1] - p[1][1]) || 1))), px = from.x + (from.c[0] - r.left) * u, py = from.y + (from.c[1] - r.top) * u; mvSet(px - (c[0] - r.left) * w / r.width, py - (c[1] - r.top) * w / r.width, w); return; }
+    const dx = p[0][0] - from.c[0], dy = p[0][1] - from.c[1]; if (!moved && Math.hypot(dx, dy) < 7) return;
+    if (!moved) { moved = true; try { svg.setPointerCapture(e.pointerId); } catch (_) {} } if (from.w < mvMax() * .985) mvSet(from.x - dx * u, from.y - dy * u, from.w);
+  });
+  const up = e => { if (pts.delete(e.pointerId) && pts.size) base(); }; ["pointerup", "pointercancel", "lostpointercapture"].forEach(t => svg.addEventListener(t, up));
+  ["touchstart", "touchmove"].forEach(t => svg.addEventListener(t, e => { if (e.touches.length > 1) e.preventDefault(); }, {passive: false}));
+  svg.addEventListener("wheel", e => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); const r = svg.getBoundingClientRect(), u = MV.w / r.width, px = MV.x + (e.clientX - r.left) * u, py = MV.y + (e.clientY - r.top) * u, w = Math.min(mvMax(), Math.max(42, MV.w * Math.exp(Math.max(-60, Math.min(60, e.deltaY)) * .008))); mvSet(px - (e.clientX - r.left) * w / r.width, py - (e.clientY - r.top) * w / r.width, w); }, {passive: false});
+  svg.addEventListener("click", e => { const g = e.target.closest(".reg"); if (g && !moved) pickRegion(g.dataset.r); });
+  svg.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { const g = e.target.closest(".reg"); if (g) { e.preventDefault(); pickRegion(g.dataset.r); } } });
+  $("#mapIn").addEventListener("click", () => mvZoom(.55)); $("#mapOut").addEventListener("click", () => mvZoom(1.8)); $("#mapFit").addEventListener("click", () => mvFly(0, -22.5, 9999));
+  $("#mapReg").addEventListener("change", e => pickRegion(e.target.value));
+  $("#tab-map .wm-nav").addEventListener("click", e => { const b = e.target.closest("[data-rs]"); if (!b) return; const l = REGIONS.map(r => r.k); pickRegion(l[(l.indexOf(mapRegion) + +b.dataset.rs + l.length) % l.length]); });
+  if (window.ResizeObserver) new ResizeObserver(() => { if (svg.clientWidth) mvSet(MV.x, MV.y, mvWas ? 9999 : MV.w); }).observe(svg);
+  if (innerWidth > 900) $("#mapRk").open = true;
+  mapBuilt = true; mvSet(0, 0, 9999);
 }
-const scoreLabel = v => v < 0.2 ? T("fehlt / unbedeutend", "absent / insignificant") : v < 1 ? T("selten / lokal", "rare / local") : v < 1.8 ? T("regional vorhanden", "present regionally") : v < 2.5 ? T("häufig", "common") : T("sehr häufig / Schwerpunkt", "very common / stronghold");
+let mvWas = true;
+function pickRegion(k) { mapRegion = k; mapAll = false; mvWas = false; renderMap(); mvRegion(k); }
 function renderMap() {
   if (!mapBuilt) buildMap();
-  const sel = $("#mapSel").value, {vals, title, sub, groups} = mapValues(sel);
-  $$("#worldmap .reg").forEach(g => { const k = g.dataset.r; $$("path", g).forEach(p => p.style.fill = ramp(vals[k])); g.classList.toggle("sel", k === mapRegion); });
-  $$("#lbls [data-v]").forEach(t => t.textContent = vals[t.dataset.v].toFixed(1).replace(/\.0$/, ""));
-  $("#mapInfo").innerHTML = `<b>${esc(title)}</b><br>${esc(sub)}`;
+  const sel = $("#mapSel").value, {vals, title, sub, groups} = mapValues(sel), one = sel.startsWith("g:") && groups[0];
+  $$("#worldmap .reg").forEach(g => { const k = g.dataset.r; g.style.fill = ramp(vals[k]); g.classList.toggle("sel", k === mapRegion); });
+  $$("#lbls [data-v]").forEach(t => t.textContent = mapNum(vals[t.dataset.v]));
+  $$("#mapReg option").forEach(o => { o.textContent = `${REGIONS.find(r => r.k === o.value).de}`; }); $("#mapReg").value = mapRegion;
+  $("#mapInfo").innerHTML = sel === "all" ? "" : `<${one ? `button type="button" data-g="${one.id}"` : "div"} class="wm-i"><img src="${photo(one ? one.img : (groups[0] || {}).img)}" alt="" loading="lazy"><span><b>${esc(title)}</b>${esc(sub)}</span></${one ? "button" : "div"}>`;
   const sorted = REGIONS.map(r => [r, vals[r.k]]).sort((a, b) => b[1] - a[1]);
-  $("#mapRanks").innerHTML = `<div class="lbl">${T("Rangfolge der Regionen", "Regions ranked")}</div>` + sorted.map(([r, v]) => `<button type="button" class="rankrow" data-r="${r.k}"><span class="rn">${esc(r.short)}</span><span class="rankbar"><i style="width:${v / 3 * 100}%"></i></span><span class="mono">${v.toFixed(1).replace(/\.0$/, "")}</span></button>`).join("");
-  renderRegion();
+  $("#mapRanks").innerHTML = sorted.map(([r, v]) => `<button type="button" class="rankrow${r.k === mapRegion ? " on" : ""}" data-r="${r.k}"><span class="rn">${esc(r.short)}</span><span class="rankbar"><i style="width:${v / 3 * 100}%"></i></span><span class="mono">${mapNum(v)}</span></button>`).join("");
+  renderRegion(sel, vals, groups);
 }
-function renderRegion() {
-  const r = REGIONS.find(x => x.k === mapRegion);
-  const top = ALL.map(g => [g, g.geo[r.k]]).filter(([g, v]) => v >= 2).sort((a, b) => b[1] - a[1] || a[0].de.localeCompare(b[0].de, LANG));
-  const lead = top.filter(([, v]) => v === 3).length;
-  $("#regionDetail").innerHTML = `<h3>${esc(r.de)}</h3><div class="sub2 mono">${esc(r.sub)}</div><p>${esc(r.tip)}</p>
-  <div class="lbl">${T(`${lead} Gruppen mit Schwerpunkt in dieser Region · ${top.length - lead} weitere häufig (antippen öffnet die Einzelheiten)`, `${lead} groups centered in this region · ${top.length - lead} more common (tap for details)`)}</div>
-  <div class="pillrow">${top.map(([g, v]) => `<button type="button" class="pill l${v}" data-g="${g.id}" title="${esc(g.lat)}">${esc(g.de)}</button>`).join("") || "<span class='hint'>" + T("Keine Gruppen mit hoher Relevanz hinterlegt.", "No high-relevance groups recorded.") + "</span>"}</div>`;
+/* Fotokacheln: ohne Auswahl alle wichtigen Gruppen der Region, bei einer Ordnung nur deren Gruppen, bei einer Gruppe die übrigen wichtigen */
+function renderRegion(sel, vals, groups) {
+  const r = REGIONS.find(x => x.k === mapRegion), ord = sel.startsWith("o:"), v = vals[r.k];
+  /* zuerst Wasserinsekten, dann die mit den meisten passenden Fliegen */
+  const fl = g => window.fliesFor ? fliesFor(g).length : 0, pool = ord ? groups : ALL.filter(g => sel === "all" || g !== groups[0]), at = g => g.geo[r.k], by = l => pool.filter(g => at(g) === l).sort((a, b) => (b.branch === "water") - (a.branch === "water") || fl(b) - fl(a) || a.de.localeCompare(b.de, LANG));
+  $("#regionDetail").innerHTML = `<h3>${esc(r.de)} <span class="wm-v" style="--c:${ramp(v)}">${mapNum(v)} · ${esc(scoreLabel(v))}</span></h3><div class="sub2">${esc(r.sub)}</div><p>${esc(r.tip)}</p>`;
+  const lim = innerWidth < 700 ? 9 : innerWidth < 1100 ? 10 : 14, sect = (l, name) => { const list = by(l); if (!list.length) return ""; const cut = mapAll || list.length <= lim + 1 ? list : list.slice(0, lim); return `<h4 class="cl">${name}<span>${list.length}</span></h4><div class="ig">${cut.map(g => insCard(g, g.lat)).join("")}</div>${cut.length < list.length ? `<button type="button" class="btn cmore">${T(`Alle ${list.length} zeigen`, `Show all ${list.length}`)}</button>` : ""}`; };
+  const html = sect(3, T("Schwerpunkt in dieser Region", "Stronghold in this region")) + sect(2, T("Häufig", "Common")) + (ord ? sect(1, T("Selten oder lokal", "Rare or local")) : "");
+  $("#mapGroups").innerHTML = `<h3 class="sub">${ord ? esc(T(`${mapValues(sel).title} in dieser Region`, `${mapValues(sel).title} in this region`)) : sel === "all" ? T("Wichtige Insekten in dieser Region", "Key insects in this region") : T("Weitere wichtige Insekten in dieser Region", "Other key insects in this region")}</h3>` + (html || `<p class="hint">${T("Keine Gruppen mit hoher Bedeutung hinterlegt.", "No groups of high importance recorded.")}</p>`);
 }
-$("#mapSel").addEventListener("change", renderMap);
+$("#mapSel").addEventListener("change", () => { mapAll = false; renderMap(); });
 addEventListener("themechange", () => { if (mapBuilt) renderMap(); });
-$("#mapRanks").addEventListener("click", e => { const b = e.target.closest("[data-r]"); if (b) { mapRegion = b.dataset.r; renderMap(); } });
-$("#regionDetail").addEventListener("click", e => { const b = e.target.closest("[data-g]"); if (b) openGroup(b.dataset.g); });
+$("#mapRanks").addEventListener("click", e => { const b = e.target.closest("[data-r]"); if (b) { pickRegion(b.dataset.r); $("#mapWrap").scrollIntoView({behavior: "smooth", block: "nearest"}); } });
+$("#mapInfo").addEventListener("click", e => { const b = e.target.closest("[data-g]"); if (b) openGroup(b.dataset.g); });
+$("#mapGroups").addEventListener("click", e => { const b = e.target.closest("[data-open]"); if (b) return openGroup(b.dataset.open); if (e.target.closest(".cmore")) { mapAll = true; renderMap(); } });
 
 /* ========== Kalender ========== */
 const calState = {h: "N", f: "all", m: NOW, all: false};
