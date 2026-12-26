@@ -27,12 +27,14 @@ window.CAST3D = (function () {
   const ROW = (() => { const r = rng(77); return Array.from({length: 128}, () => { const k = r(); return [k < 0.34 ? 0 : k < 0.62 ? 1 : k < 0.84 ? 2 : 3, 0.35 + 0.65 * r(), r()]; }); })();
   const rowTex = () => { const D = new Uint8Array(128 * 4); ROW.forEach((q, i) => { D[i * 4] = q[0] * 64 + 32; D[i * 4 + 1] = q[1] * 255; D[i * 4 + 2] = q[2] * 255; D[i * 4 + 3] = 255; }); const t = new X.DataTexture(D, 128, 1, X.RGBAFormat); t.needsUpdate = true; return t; };
   const GL = `
-    uniform sampler2D berge,baum,kies,gras,rau,reihe;uniform float t,yb;uniform vec3 cam,sun;uniform vec2 fl;uniform vec4 ring[3];
+    uniform sampler2D berge,baum,kies,gras,rau,reihe;uniform float t,yb;uniform vec3 cam,sun;uniform vec2 fl;uniform vec4 zug;uniform vec4 ring[3];
     const vec3 HAZE=vec3(.66,.76,.77);const float XE=78.;
     vec3 sky(vec3 d){float e=asin(clamp(d.z,-1.,1.))*57.2958;return texture2D(berge,vec2(atan(d.x,d.y)*.159155+.5,clamp((e+3.)/45.,.004,.996))).rgb;}
     float shore(vec2 p){return yb+.22*(texture2D(rau,p.xx*vec2(.021,.0)+vec2(0.,.31)).b-.5)+.05*(texture2D(rau,vec2(p.x*.11,.7)).b-.5)+smoothstep(5.,26.,abs(p.x))*3.4*smoothstep(.36,.76,texture2D(rau,vec2(p.x*.0125+.18,.55)).b);}
     float ende(vec2 p){return XE-abs(p.x)-.95*p.y-9.*(texture2D(rau,vec2(p.y*.03,.43)).b-.5);}
     float depth(vec2 p){float a=p.y-shore(p),b=${YF}.-p.y-2.8*smoothstep(.35,.7,texture2D(rau,vec2(p.x*.013,.11)).b);return min(min(min(.24*a,.34*b),.55+.12*a),.25*ende(p));}
+    /* Tempo quer über den Fluss (zug: Mitte und halbe Breite der schnellen Zunge, Grundtempo, Zuschlag), 0 = überall gleich */
+    float tempo(float y){return zug.z>0.?(zug.z+zug.w*exp(-pow((y-zug.x)/zug.y,2.)))/.55:1.;}
     float fog(float d){return 1.-exp(-d*d*.000028);}`;
   /* w = Lage in der Landschaft (S.nat); sie kann gedreht sein, wenn der Fluss auf dich zu statt quer fließt (c.src.along). dir = Himmelskugel um die Kamera */
   const VS = `varying vec3 w;void main(){w=vec3(position.x,-position.z,position.y);gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.);}`, VS_SKY = `uniform vec3 cam;varying vec3 w;void main(){w=vec3(position.x,-position.z,position.y)+cam;gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.);}`;
@@ -42,9 +44,9 @@ window.CAST3D = (function () {
     float m=smoothstep(1.15,1.75,a+1.5*(n-.5)+.55*(n2-.5));vec3 c=mix(k,g*(.80+.42*n),m);c*=mix(1.,.80,smoothstep(2.,0.,abs(a-1.5))*.0);float d=distance(cam,w);gl_FragColor=vec4(mix(c,HAZE*.92,fog(d)),1.);}`;
   const F_WATER = GL + `varying vec3 w;
     vec4 adv(vec2 p,vec2 v,float s,float T,float k){float a=fract(t/T+k),b=fract(a+.5),q=abs(1.-2.*a);return mix(texture2D(rau,(p-v*(a-.5)*T)*s),texture2D(rau,(p-v*(b-.5)*T)*s+vec2(.37,.71)),q);}
-    void main(){vec2 p=w.xy;float d=depth(p);if(d<0.)discard;vec3 V=normalize(cam-w);float far=distance(cam,w),fa=1./(1.+far*.018);vec2 v=fl*(.35+.65*smoothstep(0.,.5,d));
+    void main(){vec2 p=w.xy;float d=depth(p);if(d<0.)discard;vec3 V=normalize(cam-w);float far=distance(cam,w),fa=1./(1.+far*.018);float tm=tempo(p.y);vec2 v=fl*tm*(.35+.65*smoothstep(0.,.5,d));
       vec4 a=adv(p,v,.19,4.6,0.),b=adv(p*vec2(1.,1.25),v,.55,3.1,.2),c=adv(p,v*1.1+vec2(.05,.09),1.45,2.,.6);
-      vec2 n=(a.rg*2.-1.)*.075+(b.rg*2.-1.)*.075+(c.rg*2.-1.)*.060;n*=fa*smoothstep(0.,.10,d+.02);
+      vec2 n=(a.rg*2.-1.)*.075+(b.rg*2.-1.)*.075+(c.rg*2.-1.)*.060;n*=fa*smoothstep(0.,.10,d+.02)*(zug.z>0.?.55+.45*tm:1.);
       for(int i=0;i<3;i++){vec4 r=ring[i];if(r.z<=0.)continue;vec2 q=p-r.xy;float l=length(q),R=r.z*.55,e=exp(-pow((l-R)/.07,2.))+.6*exp(-pow((l-R*.62)/.06,2.));n+=q/max(l,.01)*e*.34*r.w*cos((l-R)*42.);}
       vec3 N=normalize(vec3(n,1.)),R=reflect(-V,N);R.z=abs(R.z)+.004;R=normalize(R);vec3 s=sky(R);
       /* Bäume am anderen Ufer spiegeln sich */
@@ -54,7 +56,7 @@ window.CAST3D = (function () {
       vec3 ab=exp(-path*vec3(1.75,.62,.88)),dp=mix(vec3(.125,.285,.245),vec3(.060,.190,.190),smoothstep(.2,1.2,d));vec3 col=g*ab+dp*(1.-ab);col=mix(col,s,clamp(F*1.06,0.,1.));
       vec3 Hh=normalize(sun+V);col+=vec3(1.,.96,.86)*pow(max(dot(N,Hh),0.),420.)*.85;
       /* feine Schaumfäden zeigen, wohin das Wasser zieht */
-      float len=length(fl);if(len>.3){vec4 f=adv(p,v,.42,3.4,.35);vec4 f2=adv(p*vec2(.45,2.4),v*vec2(.45,2.4),.17,3.4,.1);col=mix(col,vec3(.93,.96,.95),smoothstep(.63,.80,f2.b+.16*(f.a-.4)+.10*(c.b-.5))*.22*smoothstep(.05,.3,d));}
+      float len=length(fl);if(len>.3){vec4 f=adv(p,v,.42,3.4,.35);vec4 f2=adv(p*vec2(.45,2.4),v*vec2(.45,2.4),.17,3.4,.1);col=mix(col,vec3(.93,.96,.95),smoothstep(.63,.80,f2.b+.16*(f.a-.4)+.10*(c.b-.5))*(zug.z>0.?clamp(.05+.26*tm,.05,.60):.22)*smoothstep(.05,.3,d));}
       float edge=smoothstep(0.,.045,d);col=mix(mix(g*.80,vec3(.9,.93,.92),.25*smoothstep(.4,.7,b.b)),col,edge);
       gl_FragColor=vec4(mix(col,HAZE*.90,fog(far)*.85),1.);}`;
   /* Bäume: stehen immer zur Kamera gedreht; was zwischen Kamera und Angler steht, verschwindet */
@@ -88,7 +90,7 @@ window.CAST3D = (function () {
     const ren = new X.WebGLRenderer({antialias: true, powerPreference: "high-performance"}), scene = new X.Scene(), cam = new X.PerspectiveCamera(27, 1, 0.3, 900), cam2 = new X.PerspectiveCamera(27, 1, 0.3, 900), cv = ren.domElement;
     ren.shadowMap.enabled = true; ren.shadowMap.type = X.PCFSoftShadowMap; cv.className = "c3-gl";
     const an = Math.min(8, ren.capabilities.getMaxAnisotropy()), load = (f, rep) => { const x = new X.Texture(); x.wrapS = rep ? X.RepeatWrapping : f === "berge" ? X.RepeatWrapping : X.ClampToEdgeWrapping; x.wrapT = rep ? X.RepeatWrapping : X.ClampToEdgeWrapping; x.anisotropy = an; return new Promise((res, no) => { const i = new Image(); i.onload = () => { x.image = i; x.needsUpdate = true; res(x); }; i.onerror = no; i.src = src(f); }); };
-    const U = {t: {value: 0}, yb: {value: 0.8}, cam: {value: new X.Vector3()}, mid: {value: new X.Vector3(0, 1, 1)}, sun: {value: new X.Vector3(SUN.x, -SUN.z, SUN.y)}, fl: {value: new X.Vector2()}, ring: {value: [0, 1, 2].map(() => new X.Vector4())}, rau: {value: noise()}, reihe: {value: rowTex()}, kies: {value: null}, gras: {value: null}, baum: {value: null}, berge: {value: null}};
+    const U = {t: {value: 0}, yb: {value: 0.8}, cam: {value: new X.Vector3()}, mid: {value: new X.Vector3(0, 1, 1)}, sun: {value: new X.Vector3(SUN.x, -SUN.z, SUN.y)}, fl: {value: new X.Vector2()}, zug: {value: new X.Vector4(0, 1, 0, 0)}, ring: {value: [0, 1, 2].map(() => new X.Vector4())}, rau: {value: noise()}, reihe: {value: rowTex()}, kies: {value: null}, gras: {value: null}, baum: {value: null}, berge: {value: null}};
     const sh = (vs, fs, o) => new X.ShaderMaterial(Object.assign({uniforms: U, vertexShader: vs, fragmentShader: fs}, o || {})), add = (g, m) => { const o = new X.Mesh(g, m); scene.add(o); return o; }, nat = new X.Group(); scene.add(nat);
     /* Boden mit Uferböschung und Flussbett; Wasser als Fläche bei z = 0 */
     const dome = add(new X.SphereGeometry(420, 48, 32), sh(VS_SKY, F_SKY, {side: X.BackSide, depthWrite: false})); nat.add(dome); dome.renderOrder = -5; dome.frustumCulled = false;
@@ -162,9 +164,11 @@ window.CAST3D = (function () {
   }
 
   /* Blickrichtung je Ansicht: Winkel um den Angler (0 = von hinten, 90 = von rechts), Höhe in Grad.
-     Seiten „Streamer führen“ und „Anhieb, Drill & Landung“ (fuehren.js): c.cam = eigene Blickrichtung und c.fit = Punkte für den Ausschnitt, beides je Ansicht; c.inn = Ecke für das kleine Bild;
+     Seiten „Drift“ und „Anhieb, Drill & Landung“ (fuehren.js): c.cam = eigene Blickrichtung und c.fit = Punkte für den Ausschnitt, beides je Ansicht; c.inn = Ecke für das kleine Bild;
      rod() darf zusätzlich face (Blickrichtung des Körpers, im Bogenmaß nach rechts), lh (Schnurhand), slack (lose Schnur an der Schnurhand), wade (Wassertiefe am Standplatz), lean (Vorbeugen), free (Schnurhand hält etwas anderes) und rod: false (ohne Rute) liefern;
-     c.prop = {build(THREE) → Körper, draw(Körper, t, Lagen)} für Fisch und Kescher */
+     c.prop = {build(THREE) → Körper, draw(Körper, t, Lagen)} für Fisch und Kescher.
+     Seite „Drift“ (drift.js) außerdem: line() mit beliebig vielen Punkten, c.lead(t) = Anteil des Vorfachs, src.zug = Tempo der Strömung quer über den Fluss, src.rise = [Zeit, x, y] Ring des steigenden Fisches,
+     src.fk = Größe der Fliege, src.str = false: ohne Pfeile „Strömung“, lab mit p = fester Punkt und c = Klasse */
   const VIEWS = {seite: [84, 6], hinten: [7, 14], oben: [0, 84], stromab: [-90, 8]};
   function view(box, o) {
     const lab = document.createElement("div"), labels = {}; lab.className = "c3-labs"; lab.setAttribute("aria-hidden", "true");
@@ -216,7 +220,7 @@ window.CAST3D = (function () {
     const go = (v, quick) => { vn = v; off = [0, 0]; if (S.owner === me && c) layout(); if (o.onturn) o.onturn(false); if (S.owner !== me || !cur || !c) { cur = null; return; } from = cur; to = same(); ct = 0; ct0 = performance.now(); if (quick || RM.matches) { cur = to; ct = 1; } };
     const turn = (dx, dy) => { off = [off[0] + dx, Math.max(-30, Math.min(80, off[1] + dy))]; const g = main(); g.D = Math.max(g.D, 6); cur = to = g; ct = 1; if (o.onturn) o.onturn(true); };
     function setup() {
-      if (!c || S.owner !== me) return; S.setBank(bank()); extras(); const f = c.s ? 0.55 * Math.sign(c.s) : 0.16; S.U.fl.value.set(f, 0); S.arrow.visible = !!c.s; S.arrow.scale.setScalar(c.src?.flow || 1); S.arrow.rotation.y = along() ? -PI / 2 : c.s < 0 ? PI : 0;
+      if (!c || S.owner !== me) return; S.setBank(bank()); extras(); const f = c.s ? 0.55 * Math.sign(c.s) : 0.16; S.U.fl.value.set(f, 0); S.U.zug.value.set(...(c.src && c.src.zug || [0, 1, 0, 0])); S.arrow.visible = !!c.s && c.src?.str !== false; S.arrow.scale.setScalar(c.src?.flow || 1); S.arrow.rotation.y = along() ? -PI / 2 : c.s < 0 ? PI : 0;
       /* Fluss neben dir, er kommt auf dich zu: die ganze Landschaft dreht sich um 90 Grad */
       S.nat.rotation.y = along() ? -PI / 2 : 0; S.U.sun.value.set(...(along() ? [SUN.z, SUN.x, SUN.y] : [SUN.x, -SUN.z, SUN.y])); { const g = !!(c.src && c.src.rig); S.run.material.color.set(g ? "#f4f7ee" : "#ffe13a"); S.run.material.emissive.set(g ? "#8d9288" : "#c9a400"); }
       const T = c.target; S.hoop.position.set(T[0], 0.03, -T[1]); S.tree.visible = !!c.tree; if (c.tree) { const [y, w, h] = c.tree, a = S.tree.geometry.attributes; a.ip.setXYZW(0, 0, y, 0.05, h); a.it.setXYZ(0, 1, w / h / 0.60, 1); a.ip.needsUpdate = a.it.needsUpdate = true; }
@@ -247,7 +251,7 @@ window.CAST3D = (function () {
       if (c === k) return; c = k;
       if (c.bare) { pts = [[-0.35, -0.2, 0], [0.45, 0.4, 0], [0, 0, 1.95]]; lands = []; for (let t = 0; t <= c.f + 0.01; t += 0.03) pts.push(o.rod(c, t).tip); if (S.owner === me) setup(); cur = null; return; }
       pts = [[-0.35, -0.2, 0], [0.45, 0.4, 0], [0, 0, 1.95], [c.target[0], c.target[1] + 0.35, 0], [c.target[0] + (c.s || 0) * 0.6, c.target[1], 0]]; { const e = c.src || {}; (e.marks || []).forEach(m => pts.push([m[0], m[1] + 0.35, 0])); if (e.wind) [-1, 1].forEach(d => pts.push([e.wind.p[0] + d * 1.4 * Math.abs(e.wind.d[0]), e.wind.p[1] + d * 1.4 * Math.abs(e.wind.d[1]), e.wind.p[2] + 0.5])); } lands = []; const end = Math.min(c.dur, c.e < 90 ? c.e + 0.9 : c.dur); let was = 1;
-      for (let t = 0; t <= c.dur; t += 0.05) { const L = o.line(c, t), r = o.rod(c, t); if (t <= end) { pts.push(r.tip); L.forEach(p => pts.push(p)); } const z = L[4][2]; if (was > 0.12 && z <= 0.12) { let u = t; while (u < c.dur && o.line(c, u)[4][2] > 0.02) u += 0.02; lands.push(u); } was = z; }
+      for (let t = 0; t <= c.dur; t += 0.05) { const L = o.line(c, t), r = o.rod(c, t); if (t <= end) { pts.push(r.tip); L.forEach(p => pts.push(p)); } const z = L[L.length - 1][2]; if (was > 0.12 && z <= 0.12) { let u = t; while (u < c.dur && o.line(c, u).slice(-1)[0][2] > 0.02) u += 0.02; lands.push(u); } was = z; }
       if (S.owner === me) setup(); cur = null;
     };
     const IK = (sh, hd, a, b, pole) => { const v = hd.clone().sub(sh), l = Math.min(v.length(), a + b - 0.004); v.normalize(); const x = (a * a - b * b + l * l) / (2 * l), h = Math.sqrt(Math.max(0, a * a - x * x)), n = pole.clone().addScaledVector(v, -pole.dot(v)).normalize(); return [sh.clone().addScaledVector(v, x).addScaledVector(n, h), sh.clone().addScaledVector(v, l)]; };
@@ -280,8 +284,8 @@ window.CAST3D = (function () {
       /* Einstrippen: Schnur vom Leitring über den Finger der Rutenhand zur Schnurhand, der Rest hängt lose herab */
       else if (r.lh && !r.free) { const f = hR.clone().addScaledVector(dir, 0.05).addScaledVector(dn, 0.02); S.run.set(curve([lh, lh.clone().lerp(f, 0.55), f, f.clone().lerp(B[7], 0.6), B[7]], 12), () => un * 0.9); }
       /* Schnur: ab der Spitze glatt durch die Stützpunkte, das letzte Stück ist das Vorfach */
-      const TR = track([tip].concat(L.map(p => P([p[0], p[1], c.deep ? p[2] : Math.max(p[2], 0.018)])))), Q = TR.getSpacedPoints(122), at = i => TR.getPoint(i / 5); if (!c.deep) Q.forEach(p => { const f = Math.max(0.018, un * 1.3) + 0.05 * Math.max(0, Math.min(1, (0.05 - off0(p)) / 0.3)); if (p.y < f) p.y = f; });
-      S.line.set(Q.slice(0, 94), i => Math.max(0.006, un * mix(1.4, 1.0, i / 93))); S.lead.set(Q.slice(93), () => un * 0.72); const fp = Q[122]; S.fly.position.copy(fp); S.fly.scale.setScalar(Math.max(0.022, un * 3.4));
+      const TR = track([tip].concat(L.map(p => P([p[0], p[1], c.deep ? p[2] : Math.max(p[2], 0.018)])))), Q = TR.getSpacedPoints(122), at = i => TR.getPoint(i / 5), kv = c.lead ? Math.max(12, Math.min(118, Math.round(122 * (1 - c.lead(t))))) : 93; if (!c.deep) Q.forEach(p => { const f = Math.max(0.018, un * 1.3) + 0.05 * Math.max(0, Math.min(1, (0.05 - off0(p)) / 0.3)); if (p.y < f) p.y = f; });
+      S.line.set(c.lead ? Array.from({length: 94}, (_, i) => Q[Math.round(kv * i / 93)]) : Q.slice(0, 94), i => Math.max(0.006, un * mix(1.4, 1.0, i / 93))); S.lead.set(c.lead ? Array.from({length: 30}, (_, i) => Q[Math.round(mix(kv, 122, i / 29))]) : Q.slice(93), () => un * 0.72); const fp = Q[122]; S.fly.position.copy(fp); S.fly.scale.setScalar(Math.max(0.022, un * 3.4) * (c.src?.fk || 1));
       if (rig) { const [a, b, d] = rig, m = (a + b) / 2, sp = (o, n, i, j, w) => o.set(Array.from({length: n}, (_, k) => Q[Math.round(mix(i, j, k / (n - 1)))]), () => w); sp(S.mono, 64, 0, a, un * 0.85); sp(S.sig[0], 9, a, m, Math.max(0.006, un * 1.75)); sp(S.sig[1], 9, m, b, Math.max(0.006, un * 1.75)); S.lead.set(Array.from({length: 30}, (_, i) => Q[Math.round(mix(b, 122, i / 29))]), () => un * 0.62); S.fly2.position.copy(Q[d]); S.fly2.scale.setScalar(Math.max(0.018, un * 2.6)); S.fly2.material.depthTest = !(c.deep && Q[d].y < -0.02); }
       S.deep.visible = !!c.deep && fp.y < -0.02; if (S.deep.visible) { let k = 122; while (k > 60 && Q[k].y < 0.01) k--; S.deep.set(Array.from({length: 24}, (_, i) => Q[Math.round(mix(k, 122, i / 23))]), () => un * 0.9); S.fly.material.depthTest = false; } else S.fly.material.depthTest = true;
       const gz = p => off0(p) > 0 ? 0.012 : 0.075; S.shade.set(Array.from({length: 60}, (_, i) => { const p = Q[Math.round(i / 59 * 122)]; return new X.Vector3(p.x, gz(p), p.z); }), () => un * 1.1);
@@ -289,13 +293,13 @@ window.CAST3D = (function () {
       const a0 = c.tr || 0, b0 = Math.max(a0 + 0.02, Math.min(t, c.f)); S.trail.visible = t > a0 + 0.03; if (S.trail.visible) { S.trail.set(Array.from({length: 60}, (_, i) => P(o.rod(c, mix(a0, b0, i / 59)).tip)), i => un * mix(0.6, 1.25, i / 59)); S.trail.material.opacity = t > c.e ? 0.18 : 0.88; }
       const az = c.src && c.src.az, an = az ? t >= az[0] && t <= az[1] : t >= c.a && t <= c.f; S.anchor.visible = an; if (an) { const a1 = c.src?.ab || 4; S.anchor.material.color.set(c.src?.bad ? "#ff5a45" : "#3fd07a"); S.anchor.set(Array.from({length: 16}, (_, i) => at(a1 + (5 - a1) * i / 15).setY(0.03)), () => Math.max(0.05, un * 4.2)); }
       /* Ringe, wo die Fliege aufsetzt */
-      let k = 0; S.U.ring.value.forEach(v => v.set(0, 0, 0, 0)); lands.forEach(u => { const g = t - u; if (g > 0 && g < 1.6 && k < 3) { const p = o.line(c, u)[4]; if (off0(P(p)) > 0) S.U.ring.value[k++].set(along() ? -p[1] : p[0], along() ? p[0] : p[1], 0.05 + g, Math.pow(1 - g / 1.6, 1.5)); } });
+      let k = 0; S.U.ring.value.forEach(v => v.set(0, 0, 0, 0)); lands.forEach(u => { const g = t - u; if (g > 0 && g < 1.6 && k < 3) { const p = o.line(c, u).slice(-1)[0]; if (off0(P(p)) > 0) S.U.ring.value[k++].set(along() ? -p[1] : p[0], along() ? p[0] : p[1], 0.05 + g, Math.pow(1 - g / 1.6, 1.5)); } }); if (c.src?.rise) { const [u, x, y] = c.src.rise, g = t - u; if (g > 0 && g < 1.8 && k < 3) S.U.ring.value[k++].set(x, y, 0.05 + g, 1.5 * Math.pow(1 - g / 1.8, 1.3)); }
       const spot = signs(t, w, un, hR, lh); [S.blank, S.grip, S.reel].forEach(x => { x.visible = !noRod; }); if (noRod) [S.line, S.lead, S.fly, S.shade, S.run, S.deep].forEach(x => { x.visible = false; });
-      if (S.prop) c.prop.draw(S.prop, t, {X, P, hand: hR, lh, fly: fp});
+      if (S.prop) c.prop.draw(S.prop, t, {X, P, hand: hR, lh, fly: fp, w, un});
       if (r.slack) { const g = off0(lh) > -0.05 ? 0.02 : 0.07, q = lh.clone().add(po([0.02, 0.10, 0])).setY(g), k = Math.min(1, r.slack / 2.5), R0 = 0.10 + 0.16 * k; S.coils[0].visible = true; S.coils[0].set(curve([lh, lh.clone().lerp(q, 0.45).add(po([-0.05, 0.01, 0])), q.clone().setY(g + 0.05)].concat(Array.from({length: 9}, (_, i) => { const a = i / 8 * 4.4 * PI * (0.25 + 0.75 * k); return q.clone().add(new X.Vector3(Math.cos(a) * R0 * (1 + 0.12 * i / 8) - R0, 0.004 * i, Math.sin(a) * R0 * 0.8)); })), 22), () => Math.max(0.004, un * 0.8)); }
       if (!text) return;
       /* Beschriftung */
-      for (const e in labels) labels[e]._on = false; const N = o.names, d2 = at(2); if (S.hoop.visible) label("ziel", N.ziel, S.hoop.position, 0, vn === "oben" ? -22 : -18, "c3-t"); if (c.s) label("str", N.str, S.arrow.position.clone().add(along() ? new X.Vector3(0.45, 0, 0) : new X.Vector3((c.s < 0 ? -1.5 : 1.5) * (c.src?.flow || 1), 0, 0)), along() && vn !== "seite" ? 34 : 0, along() && vn !== "seite" ? 0 : 17, "c3-t"); if (an) label("anker", az ? az[2] : N.anker, fp, 0, 20, c.src?.bad ? "c3-r" : "c3-g"); if (c.d && t > c.d - 0.15 && t < c.d + 0.3) label("dl", N.dl, d2, 34, 0, "c3-y"); (c.lab || []).forEach((l, i) => { if (t < l.t[0] || t > l.t[1] || (l.only && l.only !== vn)) return; const p = l.at ? spot[l.at] : l.i ? at(l.i) : tip, q = l.o || [l.i || l.at ? 0 : 30, l.i || l.at ? 20 : -20]; if (p) label("l" + i, l.txt, p, q[0], q[1], "c3-y"); });
+      for (const e in labels) labels[e]._on = false; const N = o.names, d2 = at(2); if (S.hoop.visible) label("ziel", N.ziel, S.hoop.position, 0, vn === "oben" ? -22 : -18, "c3-t"); if (S.arrow.visible) label("str", N.str, S.arrow.position.clone().add(along() ? new X.Vector3(0.45, 0, 0) : new X.Vector3((c.s < 0 ? -1.5 : 1.5) * (c.src?.flow || 1), 0, 0)), along() && vn !== "seite" ? 34 : 0, along() && vn !== "seite" ? 0 : 17, "c3-t"); if (an) label("anker", az ? az[2] : N.anker, fp, 0, 20, c.src?.bad ? "c3-r" : "c3-g"); if (c.d && t > c.d - 0.15 && t < c.d + 0.3) label("dl", N.dl, d2, 34, 0, "c3-y"); (c.lab || []).forEach((l, i) => { if (t < l.t[0] || t > l.t[1] || (l.only && l.only !== vn)) return; const p = l.p ? P(l.p) : l.at ? spot[l.at] : l.i ? at(l.i) : tip, q = l.o || [l.i || l.at ? 0 : 30, l.i || l.at ? 20 : -20]; if (p) label("l" + i, l.txt, p, q[0], q[1], l.c || "c3-y"); });
       /* „Strömung“ nicht unter das kleine Bild schieben */
       { const l = labels.str, e = o.inset && o.inset(); if (l && l._on && e && e.offsetWidth) { const x = e.offsetLeft, y = e.offsetTop, h = e.offsetHeight; if (l._x < x + e.offsetWidth && l._x + l._w > x && l._y < y + h && l._y + l._h > y) { if (y + h + 5 + l._h > H - 4) l._x = x + e.offsetWidth + 6; else l._y = y + h + 5; l.style.transform = `translate(${l._x.toFixed(1)}px,${l._y.toFixed(1)}px)`; } } }
       if (c.src?.abox) label("abox", N.box, P([(c.src.abox[0] + c.src.abox[2]) / 2, c.src.abox[3], 0.02]), 0, vn === "oben" ? -14 : -16, "c3-t");

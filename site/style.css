@@ -1778,15 +1778,22 @@ h3.sub.pb-h{margin-top:2px}#pbCard h3{font-size:20px}#pbStg+.hint{margin:6px 0 0
 [data-theme=dark] :is(.fly,.sfig,.stpics,.ty-photo,.bc,.fm) img{filter:brightness(.92)}
 
 /* Streamer führen; Anhieb, Drill & Landung (fuehren.js): Angler oben, dieselbe Szene unter Wasser darunter, Taktleiste */
-.fz-a.cs-stage{width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:16/9;border-radius:20px 20px 0 0;box-shadow:var(--shadow)}.fz-a .cs-in{width:28%;aspect-ratio:4/3}.fz-a.flat{display:none}
+.fz-a.cs-stage{width:100%;height:auto;min-height:0;max-height:none;aspect-ratio:16/9;border-radius:20px 20px 0 0;box-shadow:var(--shadow)}.fz-a .cs-in{width:28%;aspect-ratio:4/3}.fz-a .cs-in[data-c=tl]{top:10px}.fz-a.flat{display:none}
 .fz-u.uw{border-radius:0;aspect-ratio:16/10;max-height:none;margin-top:3px}.fz-a.flat+.fz-u{border-radius:20px 20px 0 0;margin-top:0}
 .fz-b{position:relative;height:36px;border-radius:0 0 20px 20px;background:#14312D;overflow:hidden;box-shadow:var(--shadow)}
-.fz-b i{position:absolute;top:0;height:14px;font-style:normal;background:#3B5A54}.fz-b i span{position:absolute;left:0;top:16px;font-size:11.5px;line-height:16px;font-weight:600;color:#EAF3EF;white-space:nowrap}.fz-b i:first-child span{left:8px}.fz-b .s span{left:5px}
+.fz-b i{position:absolute;top:0;height:14px;font-style:normal;background:#3B5A54}.fz-b i span{position:absolute;left:0;top:16px;font-size:11.5px;line-height:16px;font-weight:600;color:#EAF3EF;white-space:nowrap}.fz-b i:first-child span{left:8px}.fz-b .s span,.fz-b .b+.m span{left:5px}
 .fz-b .z{background:#FFB24A}.fz-b .p,.fz-b .d{background:#5FB0D6}.fz-b .m{background:#A99AE0}.fz-b .b{background:#FF6A4A}.fz-b .b span{left:auto;right:0}.fz-b .s{background:#D7E04A}
 .fz-b b{position:absolute;top:0;height:14px;width:3px;margin-left:-1.5px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.45);z-index:2}
 .fz-dl{margin:0;display:grid;gap:8px}.fz-dl div{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px}.fz-dl dt{font-size:13px;font-weight:700;color:var(--muted);padding-top:2px}.fz-dl dd{margin:0;font-size:15px;line-height:1.45}
-@media(max-width:640px){.fz-a .cs-in{width:31%}.fz-u.uw{aspect-ratio:16/12.6}.fz-dl div{grid-template-columns:86px minmax(0,1fr)}}
+@media(max-width:640px){.fz-a .cs-in{width:31%}#tab-drift .fz-a .cs-in{width:27%}.fz-u.uw{aspect-ratio:16/12.6}.fz-dl div{grid-template-columns:86px minmax(0,1fr)}}
 @media(min-width:900px){.tpick.fz-p{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .fb b,.fb span{overflow-wrap:anywhere;hyphens:auto}
 .fz-p small{display:block;font-size:11px;font-weight:600;color:var(--muted);line-height:1.2}.fz-p.six button img{object-fit:contain}@media(min-width:900px){.tpick.fz-p.six{grid-template-columns:repeat(6,minmax(0,1fr))}}
 .fz-ang{position:absolute;left:10px;top:10px;z-index:3;padding:5px 11px;border-radius:99px;background:rgba(15,34,30,.78);color:#fff;font-size:14px;font-weight:700;pointer-events:none}.tst li{cursor:pointer}
+/* Drift (drift.js): vier Gruppen, je Technik eine kleine Zeichnung der Schnur, Vergleich mit dem häufigsten Fehler */
+.df-g{margin:0 0 8px}.df-l{margin:0 0 10px;font-size:15px}.df-x{margin-top:10px}.df-x[hidden]{display:none}.df-x button.no.on{color:var(--bad-t)}
+.df-p svg{width:64px;height:34px;fill:none;stroke:var(--soft);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.df-p button[aria-selected=true] svg{stroke:var(--water-t)}
+.df-p svg .w{stroke:#5FB0D6;stroke-width:1.5}.df-p svg .a,.df-p svg .s{stroke-width:1.5;opacity:.62}.df-p svg .s{stroke-dasharray:2.500 3.500}.df-p svg .r{stroke-width:3}.df-p svg .p{stroke:#E0559A;stroke-width:3.500}.df-p svg .o{opacity:.4}.df-p svg .f{fill:#E8742C;stroke:none}
+.df-p button{align-content:start}.df-p.n4,.df-p.n5{grid-template-columns:repeat(2,minmax(0,1fr))}.df-p.n5 button:last-child{grid-column:1/-1}
+@media(max-width:899px){.df-p.n4 button,.df-p.n5 button{grid-template-columns:auto minmax(0,1fr);align-items:center;justify-items:start;gap:8px;padding:6px 9px}.df-p.n4 b,.df-p.n5 b{text-align:left;font-size:13px}.df-p.n4 svg,.df-p.n5 svg{width:52px;height:28px}.df-g button{padding:0 4px;font-size:13.5px}}
+@media(min-width:900px){.tpick.df-p.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.tpick.df-p.n4{grid-template-columns:repeat(4,minmax(0,1fr))}.tpick.df-p.n5{grid-template-columns:repeat(5,minmax(0,1fr))}.tpick.df-p.n6{grid-template-columns:repeat(6,minmax(0,1fr))}.df-p.n5 button:last-child{grid-column:auto}.df-g{max-width:620px}}

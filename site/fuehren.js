@@ -1,5 +1,6 @@
 "use strict";
-/* Zwei Seiten unter „Techniken“: „Streamer führen“ (#tab-strip) und „Anhieb, Drill & Landung“ (#tab-drill).
+/* Angler am Fluss und Fliege unter Wasser im selben Takt: Uhr, Rahmen und Angler für zwei Seiten unter „Techniken“.
+   „Drift“ (#tab-drift, drift.js) bekommt von hier die sechs Führungen mit dem Streamer (window.FZ), „Anhieb, Drill & Landung“ (#tab-drill) steht ganz hier.
    Oben der Angler am Fluss (cast3d.js: Rute, Schnurhand, kleines Bild von oben), darunter dieselbe Szene unter Wasser (uw.js). Beide laufen nach einer Uhr (kit).
    Blick auf den Angler vom Fluss aus: So sieht man Rutenhand und Schnurhand, und stromab ist in beiden Bildern rechts.
    Maße der Angler-Szene: x aus Sicht des Anglers nach rechts (= stromauf), y quer über den Fluss, z Höhe, in Metern; Angler bei 0, 0.
@@ -16,8 +17,8 @@
   /* ---------- Angler: Haltung aus Richtung und Höhe der Rute ----------
      az = Richtung (0 = quer über den Fluss, + stromab), el = Höhe der Rute, u = Schnurhand (0 = an der Rutenhand, 1 = an der Hüfte), o.pull = Punkt, der die Rute biegt, o.bend = wie stark */
   function pose(az, el, u, o) {
-    o = o || {}; az = -az; const f = o.face == null ? clamp(az * .72, -1.25, 1.1) : -o.face, c = Math.cos(f), s = Math.sin(f), w = o.wade == null ? .38 : o.wade, at = o.at || [0, 0], loc = (r, v, z) => [r * c + v * s + at[0], v * c - r * s + at[1], z - w], ce = Math.cos(el);
-    const d = [Math.sin(az) * ce, Math.cos(az) * ce, Math.sin(el)], h = o.hand ? loc(...o.hand) : loc(.20, .36, 1.12 + .22 * Math.max(0, d[2])), L = 2.7, b = o.bend || 0; let tip = h.map((v, i) => v + L * d[i]);
+    o = o || {}; az = -az; const LR = o.len || 2.7; const f = o.face == null ? clamp(az * .72, -1.25, 1.1) : -o.face, c = Math.cos(f), s = Math.sin(f), w = o.wade == null ? .38 : o.wade, at = o.at || [0, 0], loc = (r, v, z) => [r * c + v * s + at[0], v * c - r * s + at[1], z - w], ce = Math.cos(el);
+    const d = [Math.sin(az) * ce, Math.cos(az) * ce, Math.sin(el)], h = o.hand ? loc(...o.hand) : loc(.20, .36, 1.12 + .22 * Math.max(0, d[2])), L = LR, b = o.bend || 0; let tip = h.map((v, i) => v + L * d[i]);
     if (b && o.pull) { const q = mir(o.pull).map((v, i) => v - tip[i]), l = Math.hypot(...q) || 1; tip = tip.map((v, i) => v + q[i] / l * L * .52 * b); const k = tip.map((v, i) => v - h[i]), m = Math.hypot(...k), n = L * (1 - .10 * b); if (m > n) tip = h.map((v, i) => v + k[i] / m * n); }
     return {hand: h, d, tip, c: h.map((v, i) => v + d[i] * L * mix(.55, .66, b)), face: f, at, wade: w, free: o.free, lean: o.lean, rod: o.rod, lh: o.lh ? loc(...o.lh) : mix3(loc(.05, .40, 1.08 + .16 * Math.max(0, d[2])), loc(-.40, .04, .94), u), slack: o.slack || 0};
   }
@@ -68,7 +69,10 @@
         <div class="uw fz-u" id="${id}U"><div class="uw-cap" aria-hidden="true"></div>${PAUSE}</div>
         <div class="fz-b" id="${id}B" aria-hidden="true"></div>`;
   /* Takt: Abschnitte [von, bis, Art, Text] als Leiste mit Zeiger */
-  const beat = (el, seg, P) => { el.innerHTML = seg.map(([a, b, k, t]) => `<i class="${k}" style="left:${(a / P * 100).toFixed(2)}%;width:${((b - a) / P * 100).toFixed(2)}%">${t ? `<span>${E(t)}</span>` : ""}</i>`).join("") + "<b></b>"; };
+  /* Zu enge Beschriftung am Handy: von zwei Wörtern, die sich überdecken, bleibt das wichtigere: Biss, dann Mend und Zug, sonst das vom längeren Abschnitt */
+  const beatFit = el => { const l = [...el.querySelectorAll("span")]; l.forEach(x => { x.style.visibility = ""; }); const q = l.map(x => ({x, r: x.getBoundingClientRect(), w: x.parentNode.offsetWidth + ({b: 1e6, m: 1e4, z: 1e4}[x.parentNode.className] || 0)})).sort((m, n) => m.r.left - n.r.left); let p = null;
+    for (const c of q) { if (!c.r.width) return; if (p && c.r.left < p.r.right + 3) { if (p.w > c.w) { c.x.style.visibility = "hidden"; continue; } p.x.style.visibility = "hidden"; } p = c; } };
+  const beat = (el, seg, P) => { el.innerHTML = seg.map(([a, b, k, t]) => `<i class="${k}" style="left:${(a / P * 100).toFixed(2)}%;width:${((b - a) / P * 100).toFixed(2)}%">${t ? `<span>${E(t)}</span>` : ""}</i>`).join("") + "<b></b>"; beatFit(el); if (window.ResizeObserver) (beat.ro = beat.ro || new ResizeObserver(l => l.forEach(x => beatFit(x.target)))).observe(el); };
   const steps = (el, l) => { el.innerHTML = l.map(x => `<li>${E(x)}</li>`).join(""); };
   const phaser = (cap, ol) => { let n0 = -1, l0 = null; return (n, l) => { if (n === n0 && l === l0) return; n0 = n; l0 = l; cap.textContent = l[n]; [...ol.children].forEach((x, i) => x.classList.toggle("on", i === n)); }; };
   const jump = (ol, times, K) => ol.addEventListener("click", e => { const li = e.target.closest("li"); if (li) K().start(times()[[...ol.children].indexOf(li)] || 0, true); });
@@ -83,11 +87,12 @@
   const soft = (s, dt, flare, amp, hz) => { const k = 1 - Math.exp(-dt * 7); s.flare = mix(s.flare || 0, flare, k); s.amp = mix(s.amp || 0, amp, k); s.ph = (s.ph || 0) + dt * hz; };
 
   const SH = {};
-  /* ========== Streamer führen ========== */
+  window.FZ = {VER, stage, hunt, cut, clamp, mix, ease, mix3, ramp, bump, RM, mir, pose, lay, kit, frames, beat, steps, phaser, jump, dl, ul, flies, lead, mouth, soft};
+  /* ========== Streamer: sechs Führungen, gezeigt auf der Seite „Drift“ ========== */
   (function strip() {
-    const host = $("#tab-strip"); if (!host || typeof FB === "undefined") return;
+    if (typeof FB === "undefined") return;
     /* Bilder: weiches Material ab x, Ende des Hakens, Mittellinie, Hakenlinie (Anteile, y von unten) */
-    const SOFT = {zonker: [.26, .62, .70, .48], woolly: [.36, .50, .50, .30], maraboumuddler: [.16, .62, .60, .42], gulpsculp: [.48, .72, .64, .38], bunnyleech: [.22, .60, .62, .42]}, EYE = {zonker: [.02, .34], woolly: [.02, .49], maraboumuddler: [.02, .50], gulpsculp: [.035, .30], bunnyleech: [.02, .30]};
+    const SOFT = {zonker: [.26, .62, .70, .48], woolly: [.36, .50, .50, .30], maraboumuddler: [.16, .62, .60, .42], gulpsculp: [.48, .72, .64, .38], bunnyleech: [.22, .60, .62, .42], cdcjigstreamer: [.46, .60, .55, .34]}, EYE = {zonker: [.02, .34], woolly: [.02, .49], maraboumuddler: [.02, .50], gulpsculp: [.035, .30], bunnyleech: [.02, .30], cdcjigstreamer: [.02, .76]};
     const SET = T("Weiterstrippen, bis du Gewicht spürst, dann mit der Schnurhand lang durchziehen. Erst danach die Rute heben.", "Keep stripping until you feel weight, then pull long with your line hand. Only then raise the rod.");
     const D = [
       {k: "strip", t: T("Strippen", "Strip"), s: T("Gleichmäßige Züge, die Beute flieht", "Steady pulls, the prey flees"), fly: "zonker",
@@ -100,6 +105,11 @@
         d: [T("Wie beim Strippen quer oder schräg stromab.", "As with the plain strip, across or down and across."), T("Tief und auf die Fliege gerichtet. Die Schnur bleibt auch in der Pause straff.", "Low and pointing at the fly. The line stays tight even during the pause."), T("Zwei bis drei kurze Züge, dann warten. In sehr kaltem Wasser ruhig bis fünf oder sechs zählen.", "Two or three short pulls, then wait. In very cold water count to five or six."), T("In der Pause, wenn die Fliege sinkt oder schwebt. Achte auf jedes Zucken der Schnur.", "During the pause, when the fly sinks or hovers. Watch for every twitch of the line."), SET],
         w: T("Wasser unter etwa 10 °C, träge Fische und Koppenmuster nah am Grund. Auch wenn Fische folgen, aber nicht nehmen: Mach die Pause länger.", "Water below about 10 °C (50 °F), sluggish fish and sculpin patterns close to the bottom. Also when fish follow but won’t take: make the pause longer."),
         x: [T("Zu kurze Pausen", "Pauses that are too short"), T("Lose Schnur in der Pause: Du merkst den Biss nicht", "Slack line during the pause: you miss the take"), T("Zu hoch fischen: Im Winter gehört der Streamer nah an den Grund", "Fishing too high: in winter the streamer belongs close to the bottom")], f: ["woolly", "dubsculpin", "cdcjigstreamer", "sexdungeon"]},
+      {k: "saw", t: "Seesaw", s: T("Ziehen, zurückgeben, ziehen: wie eine Säge", "Pull, give back, pull: like a saw"), fly: "cdcjigstreamer", vid: "kEFOiposvR4",
+        ph: [T("Quer oder schräg stromab werfen", "Cast across or down and across"), T("Menden und sinken lassen", "Mend and let it sink"), T("Kurz ziehen, dieselbe Schnur zurückgeben, wieder ziehen", "Pull briefly, give the same line back, pull again"), T("Biss: Er fällt dem Verfolger vors Maul", "Take: it drops back in the face of the chasing fish"), T("Mit der Schnurhand anschlagen, dann erst heben", "Set with the line hand, only then lift")],
+        d: [T("Quer oder schräg stromab in Wasser mit genug Tiefe und Strömung. Danach ein, zwei Mends, damit der Streamer sinkt.", "Across or down and across, into water with enough depth and current. Then one or two mends so the streamer sinks."), T("Tief und ruhig, sie zeigt auf die Fliege.", "Low and still, pointing at the fly."), T("Etwa 20 bis 30 cm ziehen und dieselbe Schnur sofort zurückgeben, ohne loszulassen. Hin und her im gleichen Takt: Der Streamer schwimmt an, treibt zurück, schwimmt an.", "Pull about 20 to 30 cm (8 to 12 in) and give the same line straight back without letting go. Back and forth in a steady beat: the streamer swims up, drifts back, swims up."), T("Oft im Zurücktreiben. Die Strömung hält die Schnur dabei straff, du spürst Gewicht in der Schnurhand.", "Often while it drifts back. The current keeps the line tight, and you feel weight in your line hand."), SET],
+        w: T("Schnelle Strömung zwischen dir und dem Fisch, die den Streamer sonst zu rasch herauszieht. Er bleibt länger in der Tasche oder an der Kante und bewegt sich trotzdem. Gut in kaltem Wasser, wenn Fische nicht weit jagen. Wird es flach oder lässt die Strömung nach, in normales Strippen übergehen.", "Fast current between you and the fish that would otherwise drag the streamer out too quickly. It stays in the pocket or along the edge longer and still moves. Good in cold water, when fish won’t chase far. When it gets shallow or the current fades, switch to plain stripping."),
+        x: [T("In flachem oder langsamem Wasser: Der Streamer sinkt beim Zurückgeben auf den Grund", "In shallow or slow water: the streamer sinks to the bottom as you give line back"), T("Zu viel Schnur geben: Sie hängt durch, und der Biss geht verloren", "Giving too much line: it goes slack and you miss the take"), T("Den ganzen Wurf sägen: Im Flachen besser strippen", "Sawing through the whole cast: in the shallows stripping is better")], f: ["cdcjigstreamer", "woolly", "sparkleminnow", "dubsculpin"]},
       {k: "swing", t: T("Schwingen lassen", "Swing"), s: T("Die Strömung führt ihn im Bogen", "The current swings it in an arc"), fly: "maraboumuddler",
         ph: [T("Quer oder leicht stromab werfen", "Cast across or slightly downstream"), T("Schnur stromauf menden, damit er sinkt", "Mend the line upstream so it sinks"), T("Schnur straff halten, die Strömung macht den Rest", "Keep the line tight, the current does the rest"), T("Biss: ein harter Zug im Bogen oder am Ende", "Take: a hard pull during the swing or at its end"), T("Nicht hochreißen: Rute tief zur Seite führen", "Don’t yank up: sweep the rod low to the side")],
         d: [T("Quer oder leicht stromab. Danach einen großen Bogen Schnur stromauf legen (Mending), damit die Fliege sinkt.", "Across or slightly downstream. Then lay a big curve of line upstream (a mend) so the fly sinks."), T("Tief, sie folgt der Schnur. Schwingt die Fliege zu schnell, noch einmal menden.", "Low, following the line. If the fly swings too fast, mend again."), T("Schnur nur halten. Erst wenn die Fliege unter dir hängt, ein paar kurze Züge.", "Just hold the line. Only when the fly hangs below you, add a few short pulls."), T("Als harter Zug im Bogen oder am Ende, wenn die Fliege langsamer wird.", "As a hard pull during the swing or at its end, when the fly slows down."), T("Den Fisch die Schnur spannen lassen, dann die Rute tief zur Seite führen. Wer sie hochreißt, zieht die Fliege oft heraus.", "Let the fish tighten the line, then sweep the rod low to the side. Yanking it up often pulls the fly out.")],
@@ -122,15 +132,17 @@
       strip: {P: 11, T: 6.55, z: pulls(2, 6, .75, .42, .17)},
       pause: {P: 12.4, T: 7.75, z: [].concat(pulls(2.2, 2, .62, .36, .16), pulls(4.75, 2, .62, .36, .16))},
       swing: {P: 11.6, T: 7.0, z: []},
+      saw: {P: 12.2, T: 7.56, z: [], w: [2.2, .95]}, /* Seesaw: Beginn und Dauer eines Hin und Her */
       jig: {P: 11, T: 6.75, z: [], h: [[2.5, 1.35], [3.95, 1.35], [5.4, 1.35]]},
       dead: {P: 10.6, T: 6.3, z: []}
     };
-    const sets = m => m === M.strip || m === M.pause ? [[m.T + .10, .42, .5]] : [];
+    const sets = m => m === M.strip || m === M.pause || m.w ? [[m.T + .10, .42, .5]] : [];
     /* Weg, den die Fliege durch Züge zurückgelegt hat, und Lage der Schnurhand */
-    const gone = (m, t) => m.z.reduce((a, [t0, d, l]) => a + l * ease((t - t0) / d), 0);
-    const handU = (m, t) => { let u = 0; const l = m.z.concat(sets(m)); l.forEach(([t0, d], i) => { const nx = l[i + 1] ? l[i + 1][0] - .03 : t0 + d + .5, last = i === l.length - 1; if (t >= t0) u = ease((t - t0) / d) * (last && sets(m).length ? 1 : 1 - ease((t - t0 - d - .02) / Math.max(.12, Math.min(.5, nx - t0 - d - .02)))); }); return u; };
+    const saw = (m, t) => { const u = (Math.min(t, m.T) - m.w[0]) / m.w[1], f = u - Math.floor(u); return u < 0 ? 0 : f < .44 ? ease(f / .44) : 1 - ease((f - .44) / .56); };
+    const gone = (m, t) => m.w ? .27 * saw(m, t) : m.z.reduce((a, [t0, d, l]) => a + l * ease((t - t0) / d), 0);
+    const handU = (m, t) => { let u = 0; if (m.w && t < m.T + .1) return .78 * saw(m, t); const l = m.z.concat(sets(m)); l.forEach(([t0, d], i) => { const nx = l[i + 1] ? l[i + 1][0] - .03 : t0 + d + .5, last = i === l.length - 1; if (t >= t0) u = ease((t - t0) / d) * (last && sets(m).length ? 1 : 1 - ease((t - t0 - d - .02) / Math.max(.12, Math.min(.5, nx - t0 - d - .02)))); }); return u; };
     const hop = (m, t) => { let y = 0; (m.h || []).forEach(([a, d]) => { const u = (t - a) / d; if (u > 0 && u < 1) y = u < .30 ? ease(u / .30) : 1 - ease((u - .30) / .70); }); return y; };
-    const pulling = (m, t) => m.z.concat(sets(m)).some(([a, d]) => t > a && t < a + d) || (m.h || []).some(([a, d]) => t > a && t < a + d * .3);
+    const pulling = (m, t) => m.w && t > m.w[0] && t < m.T && (t - m.w[0]) / m.w[1] % 1 < .44 || m.z.concat(sets(m)).some(([a, d]) => t > a && t < a + d) || (m.h || []).some(([a, d]) => t > a && t < a + d * .3);
 
     /* Angler-Szene je Führung: Lage der Fliege F(t), Rute und Schnur */
     const land = t => 1 - ease(t / .75);
@@ -139,6 +151,9 @@
         return {F, rod: t => { const up = ramp(t, m.T + .95, m.T + 1.7) * (1 - ramp(t, m.P - .9, m.P - .1)), b = ramp(t, m.T + .1, m.T + .35) * .35 + up * .45; return pose(az, mix(-18, 37, up) * RAD, handU(m, t), {bend: b * (1 - ramp(t, m.P - .9, m.P - .2)), pull: F(t), slack: .5 + gone(m, t) * 1.3}); }, sl: t => (1 - ramp(t, m.T, m.T + .2)), belly: () => 0}; },
       swing: () => { const m = M.swing, A = t => mix(24, 82, ease((t - 1.9) / 5.6)) * RAD, F = t => { const a = A(Math.min(t, m.T + .3)), r = 8.4; return [Math.sin(a) * r, Math.cos(a) * r, mix(-.4, 1.7, land(t))]; };
         return {F, rod: t => { const md = bump(t, .85, 1.85), sw = ramp(t, m.T + .25, m.T + 1.1) * (1 - ramp(t, m.P - .9, m.P - .1)), a = Math.min(A(t), 72 * RAD) - md * .55 + sw * .62; return pose(a, (mix(-13, 30, md) + sw * 8) * RAD, 0, {bend: sw * .75 + ramp(t, m.T, m.T + .2) * .2 * (1 - ramp(t, m.P - .9, m.P - .2)), pull: F(t), slack: .3, face: clamp(A(t) * .72, -1, 1.1)}); }, sl: t => 1 - ramp(t, m.T, m.T + .4), belly: t => mix(mix(.2, -1.25, ramp(t, 1.05, 1.75)), .5, ramp(t, 2.6, 6)) * (1 - ramp(t, m.T, m.T + .4))}; },
+      /* Seesaw: schwingt langsam herum, dabei zieht die Schnurhand die Fliege an und lässt sie zurückfallen */
+      saw: () => { const m = M.saw, A = t => mix(30, 62, ease((t - 1.8) / 7)) * RAD, F = t => { const a = A(Math.min(t, m.T + .3)) + .035 * (1 - saw(m, t)) * (t > m.w[0] ? 1 : 0), r = 8.5 - gone(m, t) * 2.6 - ramp(t, m.T + .1, m.T + .5) * .5; return [Math.sin(a) * r, Math.cos(a) * r, mix(-.45, 1.7, land(t))]; };
+        return {F, rod: t => { const md = bump(t, .85, 1.85), up = ramp(t, m.T + .95, m.T + 1.7) * (1 - ramp(t, m.P - .9, m.P - .1)), b = ramp(t, m.T + .1, m.T + .35) * .35 + up * .45; return pose(A(t) - md * .5, (mix(-16, 30, md) + up * 52) * RAD, handU(m, t), {bend: b * (1 - ramp(t, m.P - .9, m.P - .2)), pull: F(t), slack: .55, face: clamp(A(t) * .72, -1, 1.1)}); }, sl: t => (1 - ramp(t, 2, 3)) * .8 + .2 * (1 - ramp(t, m.T, m.T + .2)), belly: t => mix(mix(.2, -1.1, ramp(t, 1.05, 1.75)), 0, ramp(t, 2.1, 3.6)) }; },
       jig: () => { const m = M.jig, F = t => [mix(-3.7, .7, clamp((t - .75) / (m.T - .75), 0, 1)), 3.5, mix(-.55 + .25 * hop(m, t), 1.4, land(t))];
         return {F, rod: t => { const f = F(t), a = Math.atan2(f[0], f[1]) * .92, st = ramp(t, m.T + .08, m.T + .4) * (1 - ramp(t, m.P - .9, m.P - .1)); return pose(a, (mix(20, 42, hop(m, t)) * (1 - st) + 48 * st) * RAD, .12, {bend: st * .75, pull: f, slack: .6 + ramp(t, 1, m.T) * .8}); }, sl: t => .28 * (1 - ramp(t, m.T, m.T + .2)), belly: () => 0}; },
       dead: () => { const m = M.dead, F = t => [mix(-4.4, 1.9, clamp((t - .75) / (m.T - .75), 0, 1)), 5.6, mix(-.55, 1.6, land(t))];
@@ -155,44 +170,19 @@
       c.src = {dash, shore: -1.5}; return c;
     })());
 
-    window.FUEHREN = Object.assign(window.FUEHREN || {}, {strip: D, stripTake: [T("Oft zwischen zwei Zügen", "Often between two pulls"), T("In der Pause, wenn er sinkt", "During the pause, while it sinks"), T("Als harter Zug im Bogen oder am Ende", "As a hard pull during the swing or at its end"), T("Im Fallen, nach dem Anheben", "On the drop, after the lift"), T("Leise: Die Schnur stoppt oder tickt", "Quietly: the line stops or ticks")]});
-    let k = "strip", tab = "how", K = null; const cur = () => D.find(x => x.k === k);
-    const TABS = [["how", T("So geht’s", "How to")], ["when", T("Wann", "When")], ["err", T("Fehler", "Mistakes")]], HD = [T("Wurf", "Cast"), T("Rutenspitze", "Rod tip"), T("Schnurhand", "Line hand"), T("Biss", "Take"), T("Anhieb", "Hook set")];
-    host.innerHTML = `<div><div class="page-head"><h2>${T("Streamer führen", "Working a streamer")}</h2><p>${T("Fünf Führungsarten: oben Rute und Schnurhand, darunter die Fliege im selben Moment.", "Five retrieves: rod and line hand on top, the fly at the same moment below.")}</p></div>
-      <div class="tpick fz-p" role="tablist" aria-label="${T("Führungsart", "Retrieve")}">${D.map(x => `<button type="button" role="tab" data-fz="${x.k}"><img src="${cut(x.fly)}" alt=""><b>${E(x.t)}</b></button>`).join("")}</div>
-      <div class="uw-g"><div>${frames("fz", T("Angler führt den Streamer", "Angler working the streamer"))}
-        <ol class="tst" id="fzSteps"></ol></div><div id="fzCard" aria-live="polite"></div></div>
-      <h3 class="sub">${T("Alle fünf im Vergleich", "All five compared")}</h3>
-      ${cmpTbl([T("Führung", "Retrieve"), T("Wurf", "Cast"), T("Schnurhand", "Line hand"), T("Biss", "Take"), T("Anhieb", "Hook set"), T("Stark bei", "Good for")], [
-        [D[0].t, T("quer oder 45° stromab", "across or 45° down"), T("Züge um 15 cm, gleichmäßig", "pulls around 15 cm (6 in), steady"), T("zwischen den Zügen", "between pulls"), T("Schnurhand", "line hand"), T("aktive Fische, Frühjahr und Herbst", "active fish, spring and fall")],
-        [D[1].t, T("quer oder 45° stromab", "across or 45° down"), T("2–3 Züge, dann warten", "2–3 pulls, then wait"), T("in der Pause", "during the pause"), T("Schnurhand", "line hand"), T("kaltes Wasser, Koppenmuster", "cold water, sculpin patterns")],
-        [D[2].t, T("quer, dann stromauf menden", "across, then mend upstream"), T("nur halten", "just hold"), T("im Bogen oder am Ende", "during the swing or at its end"), T("Rute tief zur Seite", "rod low to the side"), T("lange Züge, viel Wasser absuchen", "long runs, covering water")],
-        [D[3].t, T("kurz stromauf", "short, upstream"), T("lose Schnur einholen", "take in slack"), T("im Fallen", "on the drop"), T("sofort anheben", "lift at once"), T("tiefe Taschen und Gumpen", "deep pockets and plunge pools")],
-        [D[4].t, T("schräg stromauf, menden", "up and across, mend"), T("lose Schnur einholen", "take in slack"), T("Stopp oder Ticken", "a stop or a tick"), T("bei jedem Stopp anheben", "lift at every stop"), T("träge Fische, langsame Pools", "sluggish fish, slow pools")]])}
-      <h3 class="sub">${T("Das gilt immer", "This always applies")}</h3>
-      ${ul([T("Führung wechseln, bis eine fängt. Was gestern ging, kann heute falsch sein.", "Change the retrieve until one works. What worked yesterday can be wrong today."), T("Folgt ein Fisch, nimmt aber nicht: langsamer werden und länger pausieren.", "If a fish follows but won’t take: slow down and pause longer."), T("Tiefer kommst du mit beschwerter Fliege, Sinkspitze oder Sinkschnur. Mit Sinkschnur reicht ein kurzes Vorfach.", "A weighted fly, a sink tip or a sinking line gets you deeper. With a sinking line a short leader is enough."), T("Schwere Streamer langsamer werfen, mit weiter Schlaufe und kürzerem, stärkerem Vorfach.", "Cast heavy streamers more slowly, with a wide loop and a shorter, stronger leader."), T("Vor dem nächsten Wurf noch ein Stück weiterführen: Fische folgen oft quer über den Fluss.", "Keep working the fly a little longer before the next cast: fish often follow across the river.")])}
-      <h3 class="sub">${T("Auf Huchen", "For huchen")}</h3>
-      ${ul([T("Streamer von 15 bis 25 cm, langsam und dicht am Grund, mit Pausen. Oft kommt der Biss genau dann, manchmal schon beim ersten Wurf.", "Streamers of 15 to 25 cm (6 to 10 in), slow and close to the bottom, with pauses. The take often comes right then, sometimes on the very first cast."), T("Sinkschnur oder Schusskopf mit wechselbarer Sinkspitze, dazu ein starkes Vorfach.", "A sinking line or a shooting head with changeable sink tips, plus a strong leader."), T("Hart mit der Schnurhand anschlagen, der Haken muss scharf und stabil sein.", "Set hard with the line hand; the hook has to be sharp and strong."), T("Gut sind Morgen und Abend, trübe Tage und die Zeit nach einem kleinen Anstieg. Gesucht wird an Kanten, Pool-Ausläufen, unterspülten Ufern und hinter Blöcken.", "Mornings and evenings, overcast days and the time after a small rise are good. Look along drop-offs, pool outlets, undercut banks and behind boulders.")])}
-      ${flies(["huchennase", "huchenaesche", "huchenforelle", "huchenkanin", "huchenschwarzgelb", "circuspeanut"])}</div>`;
-    foldSections(host.firstElementChild, []);
-    const uB = $("#fzU"), ph = phaser(uB.querySelector(".uw-cap"), $("#fzSteps")), bB = $("#fzB");
-    function card() {
-      const x = cur(); host.querySelectorAll("[data-fz]").forEach(b => b.setAttribute("aria-selected", b.dataset.fz === k));
-      $("#fzCard").innerHTML = `<article class="lc"><div class="lc-t"><h3>${E(x.t)}</h3><span>${E(x.s)}</span></div>
-        <div class="seg lc-s" role="tablist">${TABS.map(([a, l]) => `<button type="button" role="tab" data-ft="${a}" aria-selected="${a === tab}" class="${a === tab ? "on" : ""}">${l}</button>`).join("")}</div>
-        ${tab === "how" ? dl(HD.map((h, i) => [h, x.d[i]])) : tab === "when" ? `<p>${E(x.w)}</p>` : ul(x.x, " x")}
-        <h4>${T("Passende Muster", "Matching patterns")}</h4>${flies(x.f)}</article>`;
-    }
+    window.FUEHREN = Object.assign(window.FUEHREN || {}, {strip: D, stripTake: {strip: T("Oft zwischen zwei Zügen", "Often between two pulls"), pause: T("In der Pause, wenn er sinkt", "During the pause, while it sinks"), saw: T("Im Zurücktreiben, dem Verfolger entgegen", "While it drifts back toward the chasing fish"), swing: T("Als harter Zug im Bogen oder am Ende", "As a hard pull during the swing or at its end"), jig: T("Im Fallen, nach dem Anheben", "On the drop, after the lift"), dead: T("Leise: Die Schnur stoppt oder tickt", "Quietly: the line stops or ticks")}});
+    let k = "strip"; const cur = () => D.find(x => x.k === k), uB = () => $("#dfU") || document.body;
     /* Takt je Führung */
     const seg = () => { const m = M[k], l = [[0, .8, "c", T("Wurf", "Cast")]], Z = T("Zug", "Pull"), Pz = T("Pause", "Pause");
       if (k === "strip") m.z.forEach(([a, d], i) => l.push([a, a + d, "z", i ? "" : Z]));
       else if (k === "pause") { m.z.forEach(([a, d], i) => l.push([a, a + d, "z", i ? "" : Z])); l.push([3.2, 4.7, "p", Pz], [5.75, m.T, "p", Pz]); }
-      else if (k === "swing") l.push([.85, 1.85, "m", T("Menden", "Mend")], [1.95, m.T, "d", T("Schwingen", "Swing")]);
-      else if (k === "jig") m.h.forEach(([a, d], i) => l.push([a, a + d * .3, "z", i ? "" : T("Hub", "Lift")], [a + d * .3 + .03, a + d - .03, "p", i ? "" : T("Fallen", "Drop")]));
-      else l.push([1.05, 2, "m", T("Menden", "Mend")], [2.1, m.T, "d", T("Treiben", "Drift")]);
+      else if (k === "saw") { l.push([.85, 1.85, "m", "Mend"]); for (let a = m.w[0], i = 0; a < m.T - .1; a += m.w[1], i++) l.push([a, a + .42, "z", i ? "" : T("hin und her", "back and forth")], [a + .44, Math.min(m.T, a + m.w[1] - .02), "p", ""]); }
+      else if (k === "swing") l.push([.85, 1.85, "m", "Mend"], [1.95, m.T, "d", T("Schwingen", "Swing")]);
+      else if (k === "jig") m.h.forEach(([a, d], i) => l.push([a, a + d * .3, "z", i ? "" : T("heben, fallen lassen", "lift, let drop")], [a + d * .3 + .03, a + d - .03, "p", ""]));
+      else l.push([1.05, 2, "m", "Mend"], [2.1, m.T, "d", T("Treiben", "Drift")]);
       l.push([m.T, m.T + .16, "b", T("Biss", "Take")], [m.T + .2, m.T + 1.1, "s", T("Anhieb", "Set")]); return l; };
-    const phaseOf = t => { const m = M[k], s = k === "jig" ? 2.4 : k === "swing" || k === "dead" ? 2 : m.z[0][0] - .05; return t < .8 ? 0 : t < s ? 1 : t < m.T - .05 ? 2 : t < m.T + .22 ? 3 : 4; };
-    const tick = t => { ph(phaseOf(t), cur().ph); const b = bB.lastElementChild; if (b) b.style.left = (t / M[k].P * 100).toFixed(2) + "%"; };
+    const from = k => k === "jig" ? 2.4 : k === "swing" || k === "dead" ? 2 : (M[k].w || M[k].z[0])[0] - .05;
+    const phaseOf = t => { const m = M[k], s = from(k); return t < .8 ? 0 : t < s ? 1 : t < m.T - .05 ? 2 : t < m.T + .22 ? 3 : 4; };
 
     /* ---------- Unter Wasser ---------- */
     const D0 = 1.02, st = [[-.86, -.95, .17], [.30, -1.15, .22], [.88, -.75, .15], [-.25, -1.9, .24]];
@@ -203,14 +193,15 @@
       /* Ort der Fliege zur Zeit u */
       const pos = u => { const sk = ease((u - .75) / 1.9);
         if (k === "strip" || k === "pause") { const X0 = k === "pause" ? .34 : .46, g = gone(m, u), lo = k === "pause" ? .74 : .52, tot = gone(m, m.T), dr = k === "pause" ? .10 * (clamp((u - 3.2) / 1.5, 0, 1) - ease((u - 4.75) / .5) + clamp((u - 5.75) / 2, 0, 1)) : 0; return [mix(W * X0, W * X0 - Math.min(W * (X0 + .52), tot * 1.25), g / tot), -De * lo * sk - dr * De + (k === "strip" ? .05 * Math.sin(u * 2) * sk : 0), -.17]; }
+        if (k === "saw") { const a = saw(m, u), on = ease((u - 2) / .4); return [W * .16 - .26 * a + .05 * on, -De * .56 * sk - .055 * (1 - a) * on, mix(-.9, -.17, ease((u - 1.4) / 1.4))]; }
         if (k === "swing") { const q = ease((u - 1.2) / (m.T - 1.0)); return [mix(-W * .50, W * .20, q), -De * mix(.50, .40, q) * sk, mix(-1.75, -.17, q)]; }
         const g = clamp((u - .75) / (m.T - .75), 0, 1), bot = -De + .10; if (k === "jig") return [mix(-W * .74, W * .16, g), mix(-.01, bot, ease((u - .75) / 1.55)) + .30 * De * hop(m, u), -.17];
         return [mix(-W * .86, W * .20, g), mix(-.01, bot + .04, ease((u - .75) / 1.9)) + .02 * Math.sin(u * 2.3), -.17]; };
-      const p = pos(Math.min(tau, m.T)), q = pos(m.T); s.on = true; s.flip = right; s.inv = k === "jig"; s.x = p[0]; s.y = tau < .75 ? mix(A * .75, -.01, fall) : p[1]; s.z = p[2]; s.a = al * (got ? 1 - ease((tau - m.T) / .08) : 1);
+      const p = pos(Math.min(tau, m.T)), q = pos(m.T); s.on = true; s.flip = right; s.inv = k === "jig" || k === "saw"; s.x = p[0]; s.y = tau < .75 ? mix(A * .75, -.01, fall) : p[1]; s.z = p[2]; s.a = al * (got ? 1 - ease((tau - m.T) / .08) : 1);
       /* Neigung: im Zug waagerecht, in der Pause kippt der Kopf nach unten */
-      const dive = k === "pause" ? .34 : k === "strip" ? .06 : k === "jig" ? .42 : 0, want = pull ? (k === "jig" ? -.38 : -.05) : tau > 1 ? dive : 0; s.r0 = mix(s.r0 || 0, want, 1 - Math.exp(-dt * 6)); s.rot = (right ? -1 : 1) * s.r0 + (k === "swing" ? -.10 + .05 * Math.sin(t * 2.1) : .03 * Math.sin(t * 2.4));
+      const dive = k === "saw" ? .20 : k === "pause" ? .34 : k === "strip" ? .06 : k === "jig" ? .42 : 0, want = pull ? (k === "jig" ? -.38 : -.05) : tau > 1 ? dive : 0; s.r0 = mix(s.r0 || 0, want, 1 - Math.exp(-dt * 6)); s.rot = (right ? -1 : 1) * s.r0 + (k === "swing" ? -.10 + .05 * Math.sin(t * 2.1) : .03 * Math.sin(t * 2.4));
       if (pull) soft(s, dt, -.42, .012, 9); else if (k === "swing") soft(s, dt, -.10, .055, 6.5); else soft(s, dt, k === "strip" ? 0 : .16, k === "strip" ? .035 : .050, 3.4);
-      const home = k === "swing" ? [W * .52, -De * .66, -.62] : right ? [q[0] + f.L * .62, -De + .09 + f.L * .1, -.34] : [W * (k === "pause" ? .70 : .60), -De + .12 + f.L * .1, -.42], hard = k === "strip" || k === "swing";
+      const home = k === "swing" ? [W * .52, -De * .66, -.62] : right ? [q[0] + f.L * .62, -De + .09 + f.L * .1, -.34] : [k === "saw" ? mix(W * .84, W * .58, ease((tau - 3) / 3.6)) : W * (k === "pause" ? .70 : .60), -De + .12 + f.L * .1, -.42], hard = k === "strip" || k === "swing";
       hunt(f, home, [q[0] + (right ? 0 : w * .42), q[1], -.17], tau, m.T, dt, {lead: hard ? 1.15 : 1.5, back: 5, pit: k === "swing" ? .22 : undefined});
       if (got) { const g = tau - m.T, kick = Math.exp(-g * .55) * (1 - ease((g - .05) / .1) * 0); f.x += Math.sin(g * 11) * .018 * kick; f.yaw += Math.sin(g * 9) * .30 * kick * ease(g / .3); f.hz = 3.2; f.amp = 1.3 * kick + .5; }
       const e = got ? mouth(f) : eye(s, x.fly), up = right || k === "swing" ? 0 : ramp(tau, m.T + .95, m.T + 1.7), set = ramp(tau, m.T + .08, m.T + .3);
@@ -220,23 +211,11 @@
       if (k !== "jig") v.line(2, null);
       if (got && f.l0 < m.T && q[1] > -.4 * De) v.ring(q[0], .012); f.l0 = tau;
     }
-    const opts = () => { const x = cur(), H = .34 + D0 * 1.12 + .03, asp = uB.clientWidth / Math.max(1, uB.clientHeight) || 1.5, big = asp < 1.4 ? .92 : 1; return {D: D0, air: .34, fresh: 1, flow: k === "dead" ? .34 : .42, rough: .014, murk: .24, weed: 18, seed: 31, stones: st, sprites: [{id: x.fly, src: cut(x.fly), w: .235 * H * big, soft: SOFT[x.fly], on: false}], fish: [{sp: "trout", L: .36 * H * big, x: 9, y: -.8, z: -.4}]}; };
-    function draw(fresh) {
-      card(); const x = cur(), m = M[k]; if (!fresh) return; steps($("#fzSteps"), x.ph); beat(bB, seg(), m.P);
-      if (!K) { K = kit({host, a: $("#fzA"), P: () => M[k].P, cast: () => cast(k), frame, tick}); K.S = stage(uB, Object.assign(opts(), {frame: (v, t, dt) => K.frame(v, t, dt), label: T("Streamer unter Wasser: sinken, führen, Biss, Anhieb", "Streamer under water: sink, retrieve, take, hook set")})); uB._s = K.S; } else K.S.set(opts());
-      K.start(RM.matches ? m.T - .4 : 0);
-    }
+    const opts = () => { const x = cur(), H = .34 + D0 * 1.12 + .03, asp = uB().clientWidth / Math.max(1, uB().clientHeight) || 1.5, big = asp < 1.4 ? .92 : 1; return {D: D0, air: .34, fresh: 1, flow: k === "dead" ? .34 : .42, rough: .014, murk: .24, weed: 18, seed: 31, stones: st, sprites: [{id: x.fly, src: cut(x.fly), w: .235 * H * big, soft: SOFT[x.fly], on: false}], fish: [{sp: "trout", L: .36 * H * big, x: 9, y: -.8, z: -.4}]}; };
     /* Biss und Anhieb beim Strippen zeigt auch die Seite „Anhieb, Drill & Landung“ */
-    SH.as = (key, fn) => { const o = k; k = key; try { return fn(); } finally { k = o; } }; SH.strip = {M, frame, opts, scene: scene.strip};
-    jump($("#fzSteps"), () => { const m = M[k], a = k === "jig" ? 2.4 : k === "swing" || k === "dead" ? 2 : m.z[0][0] - .05; return [0, .8, a, m.T - .6, m.T]; }, () => K);
-    host.addEventListener("click", e => {
-      let b = e.target.closest("[data-fz]"); if (b) { k = b.dataset.fz; draw(true); return; }
-      b = e.target.closest("[data-ft]"); if (b) { tab = b.dataset.ft; card(); host.querySelector(`[data-ft="${tab}"]`).focus({preventScroll: true}); }
-    });
-    addSrc("strip", [["The Catch and the Hatch: Strip, Swing, Drift or Jig a Streamer", "https://thecatchandthehatch.com/strip-swing-drift-or-jig-a-streamer/"], ["Orvis: Streamer Retrieves", "https://howtoflyfish.orvis.com/video-lessons/the-basics-of-fly-fishing/355-streamer-retrieves"], ["Orvis: How to Present a Streamer", "https://howtoflyfish.orvis.com/video-lessons/advanced-intermediate-fly-fishing-lessons/3-streamers/1376-9-how-to-present-a-streamer"], ["Orvis: Is It Better to Swing Streamers or Strip Them?", "https://www.orvis.com/is-it-better-to-swing-streamers-or-strip-them.html"], ["Troutbitten: Streamer Presentations", "https://troutbitten.com/2023/11/08/streamer-presentations-let-them-eat-it/"], ["Scientific Anglers: Streamer Tactics for Trout", "https://scientificanglers.com/streamer-tactics-trout/"], ["MidCurrent: How to Fish Winter Streamers", "https://midcurrent.com/?p=68453"], ["California Fly Fisher: Hooking Up", "https://calflyfisher.com/tips-and-techniques/under-the-alders-hooking-up/"],
-      [T("Rudi Heger: Fliegenfischen auf Huchen", "Rudi Heger: Fly Fishing for Huchen (German)"), "https://www.rudiheger.eu/erlebniswelten/fliegenfischen/fliegenfischen-auf-huchen.html"], [T("Simfisch: Angeln auf Huchen", "Simfisch: Fishing for Huchen (German)"), "https://www.simfisch.de/angeln-auf-huchen/"], ["Fly Fishing Odec: Huchen", "https://www.flyfishingodec.com/en/huchen-fly-fishing-slovenia/"], ["Streamerfishing: Hucho hucho", "https://streamerfishing.com/hucho-hucho-europes-ultimate-streamer-fish/"]]);
-    (window.SX_LISTS = window.SX_LISTS || []).push({tab: "strip", skip: "#tab-strip .uw-g", items: () => D.map(x => ({t: x.t, sub: T("Streamer führen", "Working a streamer"), text: [x.s, ...x.d, x.w, ...x.x].join(" "), show: () => { k = x.k; draw(true); return host.querySelector(".tpick"); }}))});
-    draw(true);
+    const as = (key, fn) => { const o = k; k = key; try { return fn(); } finally { k = o; } }; SH.as = as; SH.strip = {M, frame, opts, scene: scene.strip};
+    /* für drift.js: je Führung Texte, Länge, Biss, Szene, Unterwasserbild und Takt */
+    FZ.strip = D.map(x => ({x, P: M[x.k].P, T: M[x.k].T, cast: () => cast(x.k), opts: () => as(x.k, opts), frame: (v, t, dt, tau) => as(x.k, () => frame(v, t, dt, tau)), seg: () => as(x.k, seg), phase: t => as(x.k, () => phaseOf(t)), at: [0, .8, from(x.k), M[x.k].T - .6, M[x.k].T]}));
   })();
 
   /* ========== Anhieb, Drill & Landung ========== */
