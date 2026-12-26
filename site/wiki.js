@@ -80,7 +80,7 @@
   window.drawSources = () => {
     const box = $("#srcPages"); if (!box) return;
     const open = new Set([...box.querySelectorAll("details[open]")].map(d => d.id));
-    const order = [...new Set([...GROUPS.flatMap(g => g.items.map(i => i[0])), ...Object.keys(SOURCES)])];
+    const order = [...new Set([...GROUPS[0].tabs.map(t => t[0]), ...WIKI_MAP.flatMap(sec => sec.items.map(i => i[0])), ...Object.keys(SOURCES)])];
     const a = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`;
     box.innerHTML = order.filter(id => SOURCES[id] && SOURCES[id].size).map(id => {
       const by = new Map();

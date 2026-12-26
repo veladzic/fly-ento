@@ -21,16 +21,16 @@ function toast(t) {
 }
 
 /* ========== Navigation ========== */
-/* Bereiche und Seiten, eine Liste für alles: Hauptleiste (Bereiche; am Handy unten), Seitenleiste darunter (alle Seiten des Bereichs, nie versteckt),
-   Übersicht (Fadenkreuz) und Quellen-Verzeichnis. Seite = [id, Name, Erklärung, kurzer Name fürs Handy] */
-const GROUPS = [
-  {k: "water", t: T("Am Wasser", "On the water"), items: [["now", T("Fliegenwahl", "Fly choice"), T("Welche Fliege bei diesen Bedingungen passt", "Which fly suits the conditions")], ["read", T("Gewässer lesen", "Reading water"), T("Flussschema mit allen Standplätzen", "River diagram with all holding lies"), T("Gewässer", "Water")], ["tech", T("Technik nach Stadium", "Technique by stage"), T("Wie du Nymphe, Emerger und Trockenfliege anbietest", "How to present nymph, emerger and dry fly"), T("Technik", "Technique")], ["tip", T("Vorfach", "Leader"), T("Vorfach und Tippet zu Fliege, Technik und Tiefe", "Leader and tippet for fly, technique and depth")], ["knot", T("Knoten", "Knots"), T("Schritt für Schritt in 3D", "Step by step in 3D")]]},
-  {k: "ins", t: T("Insekten", "Insects"), items: [["tree", T("Alle Insektengruppen", "All insect groups"), T("Übersicht mit Suche, Filter und Monat", "Overview with search, filter and month"), T("Alle", "All")], ["mayfly", T("Eintagsfliegen", "Mayflies"), T("Lebenszyklus, Arten, Muster", "Life cycle, species, patterns")], ["caddis", T("Köcherfliegen", "Caddisflies"), T("Lebenszyklus, Arten, Muster", "Life cycle, species, patterns")], ["stone", T("Steinfliegen", "Stoneflies"), T("Lebenszyklus, Arten, Muster", "Life cycle, species, patterns")], ["life", T("Lebenszyklen", "Life cycles"), T("Vom Ei bis zum Spinner", "From egg to spinner")], ["cal", T("Schlupfkalender", "Hatch calendar"), T("Wann welche Gruppe schlüpft", "When each group hatches"), T("Kalender", "Calendar")], ["map", T("Weltkarte", "World map"), T("Wo die Gruppen vorkommen", "Where the groups occur")]]},
-  {k: "id", t: T("Bestimmen", "Identify"), items: [["key", T("Tier bestimmen", "Identify a specimen"), T("Schritt für Schritt zur Gruppe", "Step by step to the group"), T("Tier bestimmen", "Specimen")], ["quiz", T("Insekten-Quiz", "Insect quiz"), T("Foto ansehen, Tier und Fliege erkennen", "See a photo, name the animal and the fly"), T("Quiz", "Quiz")], ["prey", T("Beute der Fische", "Fish prey"), T("Was Forelle, Äsche, Barbe und Döbel fressen", "What trout, grayling, barbel and chub eat"), T("Beute", "Prey")], ["probe", T("Probe & Wasserqualität", "Sampling & water quality"), T("Kescherprobe und Zeigertiere", "Kick-net sample and indicator species"), T("Wasserprobe", "Sampling")]]},
-  {k: "cast", t: T("Würfe", "Casts"), items: [["overhead", T("Einhandwürfe", "Single-hand casts"), T("13 Würfe vom Überkopfwurf bis zur umgedrehten Schlaufe, mit Animationen", "13 casts from the overhead cast to the inverted loop, animated"), T("Einhand", "Single-hand")], ["spey", T("Spey-Würfe", "Spey casts"), T("Rollwurf bis Perry Poke, mit Animationen", "Roll cast to Perry Poke, animated"), T("Spey", "Spey")], ["eurocast", T("Euronymphen", "Euro nymphing"), T("7 Würfe mit straffem Vorfach, dazu 180-Grad-Regel und Timing", "7 tight-line casts, plus the 180-degree rule and timing"), T("Euronymphen", "Euro")], ["castlex", T("Werf-Lexikon", "Casting lexicon"), T("Griff, Timing, Schnurhand, Fehler und mehr zum Nachschlagen", "Grip, timing, line hand, faults and more to look up"), T("Lexikon", "Lexicon")]]},
-  {k: "fly", t: T("Fliegen", "Flies"), items: [["builder", T("Fliegen bauen", "Build flies"), T("Alle Muster mit Einsatz und Binderezept, in 3D zum Umbauen", "All patterns with use and tying recipe, customizable in 3D")], ["starter", T("Starter-Box", "Starter box"), T("Die wichtigsten Muster mit Foto und Binderezept", "The key patterns with photo and tying recipe")], ["tying", T("Fliegen binden", "Fly tying"), T("Werkzeug, Material und Techniken, und wofür was taugt", "Tools, materials and techniques, and what each is for"), T("Binden", "Tying")]]},
-  {k: "kit", t: T("Ausrüstung", "Gear"), items: [["gear", T("Ausrüstung nach Technik", "Gear by technique"), T("Technik wählen und sehen, was du dafür brauchst", "Pick a technique and see what you need for it"), T("Nach Technik", "By technique")], ["rod", T("Ruten-Konfigurator", "Rod configurator"), T("Rute wählen, Biegung unter Last sehen, Schnur finden und vergleichen", "Pick a rod, see how it bends under load, find a line and compare"), T("Rute & Schnur", "Rod & line")]]},
-  {k: "more", t: T("Mehr", "More"), items: [["whub", T("Übersicht", "Overview"), T("Alle Seiten auf einen Blick", "Every page at a glance")], ["gloss", T("Glossar", "Glossary"), T("Fachbegriffe kurz erklärt", "Technical terms in brief")], ["wiki", T("Ressourcen", "Resources"), T("Eigene PDFs und Unterlagen zum Nachlesen", "Your own PDFs and material to read")]]}
+/* Wiki-Übersicht: jede Seite des Wiki mit Ziel und kurzer Erklärung , nach Wichtigkeit sortiert:
+   erst die Natur (Insekten mit Schlupfkalender und Weltkarte, Bestimmen), dann die Praxis (Techniken, Würfe, Fliegen, Ausrüstung), dann Nachschlagen. */
+const WIKI_MAP = [
+  {t: T("Insekten", "Insects"), items: [["tree", T("Alle Insektengruppen", "All insect groups"), T("Übersicht mit Suche, Filter und Monat", "Overview with search, filter and month")], ["mayfly", T("Eintagsfliegen", "Mayflies"), T("Lebenszyklus, Arten, Muster", "Life cycle, species, patterns")], ["caddis", T("Köcherfliegen", "Caddisflies"), T("Lebenszyklus, Arten, Muster", "Life cycle, species, patterns")], ["stone", T("Steinfliegen", "Stoneflies"), T("Lebenszyklus, Arten, Muster", "Life cycle, species, patterns")], ["life", T("Lebenszyklen", "Life cycles"), T("Vom Ei bis zum Spinner", "From egg to spinner")], ["cal", T("Schlupfkalender", "Hatch calendar"), T("Wann welche Gruppe schlüpft", "When each group hatches")], ["map", T("Weltkarte", "World map"), T("Wo die Gruppen vorkommen", "Where the groups occur")]]},
+  {t: T("Bestimmen", "Identify"), items: [["key", T("Tier bestimmen", "Identify a specimen"), T("Schritt für Schritt zur Gruppe", "Step by step to the group")], ["quiz", T("Insekten-Quiz", "Insect quiz"), T("Foto ansehen, Tier und Fliege erkennen", "See a photo, name the animal and the fly")], ["prey", T("Beute der Fische", "Fish prey"), T("Was Forelle, Äsche, Barbe und Döbel fressen", "What trout, grayling, barbel and chub eat")], ["probe", T("Probe & Wasserqualität", "Sampling & water quality"), T("Kescherprobe und Zeigertiere", "Kick-net sample and indicator species")]]},
+  {t: T("Techniken", "Techniques"), items: [["read", T("Gewässer lesen", "Reading water"), T("Flussschema mit allen Standplätzen", "River diagram with all holding lies")], ["tech", T("Technik nach Stadium", "Technique by stage"), T("Wie du Nymphe, Emerger und Trockenfliege anbietest", "How to present nymph, emerger and dry fly")]]},
+  {t: T("Würfe", "Casts"), items: [["overhead", T("Einhandwürfe", "Single-hand casts"), T("13 Würfe vom Überkopfwurf bis zur umgedrehten Schlaufe, mit Animationen", "13 casts from the overhead cast to the inverted loop, animated")], ["spey", T("Spey-Würfe", "Spey casts"), T("Rollwurf bis Perry Poke, mit Animationen", "Roll cast to Perry Poke, animated")], ["eurocast", T("Euronymphen", "Euro nymphing"), T("7 Würfe mit straffem Vorfach, dazu 180-Grad-Regel und Timing", "7 tight-line casts, plus the 180-degree rule and timing")], ["castlex", T("Werf-Lexikon", "Casting lexicon"), T("Griff, Timing, Schnurhand, Fehler und mehr zum Nachschlagen", "Grip, timing, line hand, faults and more to look up")]]},
+  {t: T("Fliegen", "Flies"), items: [["builder", T("Fliegen bauen", "Build flies"), T("Alle Muster mit Einsatz und Binderezept, in 3D zum Umbauen", "All patterns with use and tying recipe, customizable in 3D")], ["starter", T("Starter-Box", "Starter box"), T("Die wichtigsten Muster mit Foto und Binderezept", "The key patterns with photo and tying recipe")], ["tying", T("Fliegen binden", "Fly tying"), T("Werkzeug, Material und Techniken, und wofür was taugt", "Tools, materials and techniques, and what each is for")]]},
+  {t: T("Ausrüstung", "Gear"), items: [["gear", T("Ausrüstung nach Technik", "Gear by technique"), T("Technik wählen und sehen, was du dafür brauchst", "Pick a technique and see what you need for it")], ["rod", T("Ruten-Konfigurator", "Rod configurator"), T("Rute wählen, Biegung unter Last sehen, Schnur finden und vergleichen", "Pick a rod, see how it bends under load, find a line and compare")]]},
+  {t: T("Nachschlagen", "Reference"), hub: true, items: [["wiki", T("Ressourcen", "Resources"), T("Eigene PDFs und Unterlagen zum Nachlesen", "Your own PDFs and material to read")], ["gloss", T("Glossar", "Glossary"), T("Fachbegriffe kurz erklärt", "Technical terms in brief")]]}
 ];
 /* ========== ☰ Menüs an der Seite: überall derselbe Knopf und dieselbe Schublade ==========
    sideMenu: Filter einer Liste (o.groups, o.main) oder Einstellungen eines Werkzeugs (o.panel).
@@ -114,14 +114,42 @@ function openSide(title, html, pick, from) {
   const nav = SIDE.children[1]; nav.setAttribute("aria-label", title); nav.querySelector(".bf-h b").textContent = title; const b = nav.querySelector(".bf-b"); b.innerHTML = html; b.scrollTop = 0;
   SIDE.pick = pick; SIDE.from = from; if (from) from.setAttribute("aria-expanded", "true"); SIDE.classList.remove("hidden"); nav.querySelector(".bf-x").focus({preventScroll: true});
 }
-const TAB_GROUP = {};
-GROUPS.forEach(g => g.items.forEach(([id]) => { TAB_GROUP[id] = g; }));
-/* zuletzt offene Seite je Bereich */
+/* Reiter mit mehreren Seiten aus einem Abschnitt der Wiki-Übersicht: [erste Seite, Abschnittsname, [[Seite, Name], …]] */
+function CL(id) { const s = WIKI_MAP.find(x => x.items.some(i => i[0] === id)); return [s.items[0][0], s.t, s.items.map(([k, t]) => [k, t])]; }
+const GROUPS = [
+  {k: "water", t: T("Am Wasser", "On the water"), short: T("Am Wasser", "On the water"), d: T("Schnelle Antworten beim Fischen: welche Fliege bei diesen Bedingungen, welches Vorfach und welcher Knoten.", "Quick answers while fishing: which fly suits the conditions, which leader to rig and which knot to tie."),
+   tabs: [["now", T("Fliegenwahl", "Fly choice")], ["tip", T("Vorfach", "Leader")], ["knot", T("Knoten", "Knots")]]},
+  {k: "tie", t: "Wiki", short: "Wiki", d: T("Alles zum Nachschlagen, nach Wichtigkeit: Insekten und Bestimmen, Techniken und Würfe, Fliegen und Binden, Ausrüstung, Glossar und Ressourcen.", "Everything to look up, by importance: insects and identification, techniques and casts, flies and tying, gear, glossary and resources."),
+   tabs: [["whub", T("Übersicht", "Overview")], CL("tree"), CL("key"), CL("read"), CL("overhead"), CL("builder"), CL("gear")]}
+];
+/* Ein Reiter kann mehrere Seiten bündeln (Eintrag mit Liste); innen wählt eine Umschaltleiste die Seite. */
+const TAB_GROUP = {}, TAB_ALIAS = {}, CLUSTER = {}, BACK = {};
+GROUPS.forEach(g => g.tabs.forEach(t => (t[2] || [[t[0]]]).forEach(([id]) => { TAB_GROUP[id] = g; TAB_ALIAS[id] = t[0]; if (t[2]) CLUSTER[id] = t[2]; })));
+/* Seiten der Wiki-Übersicht: gehören zum Reiter „Übersicht“, oben steht „‹ Wiki-Übersicht“ und die Nachbarseiten */
+WIKI_MAP.filter(s => s.hub).forEach(s => s.items.forEach(([id]) => { TAB_GROUP[id] = GROUPS[1]; TAB_ALIAS[id] = "whub"; CLUSTER[id] = s.items.map(([k, t]) => [k, t]); BACK[id] = s.t; }));
+function clusterSeg(id) {
+  const c = CLUSTER[id]; if (!c) return;
+  c.forEach(([i]) => {
+    const p = document.getElementById("tab-" + i); if (!p) return;
+    let bar = p.querySelector(":scope > .segbar");
+    if (!bar) { bar = document.createElement("div"); bar.className = "segbar"; p.insertBefore(bar, p.firstChild); }
+    /* viele Seiten: am Handy ein Menüknopf statt mehrerer Zeilen */
+    const big = c.length > 3 || (c.length > 2 && c.map(x => x[1]).join("").length > 40), sec = BACK[i] || (GROUPS.flatMap(g => g.tabs).find(t => t[0] === TAB_ALIAS[i]) || [])[1];
+    bar.classList.toggle("big", big);
+    bar.innerHTML = (BACK[i] ? `<div class="crumb"><button type="button" class="backlink" data-go="whub">${T("‹ Wiki-Übersicht", "‹ Wiki overview")}</button><span>${esc(BACK[i])}</span></div>` : "") +
+      (big ? `<button type="button" class="bf-btn seg-m" aria-expanded="false" data-segm="${i}">${ICO_MENU}<span>${esc(sec)}</span><small>${T(`${c.length} Seiten`, `${c.length} pages`)}</small></button>${i !== "quiz" && c.some(x => x[0] === "quiz") ? `<button type="button" class="bf-btn seg-m" data-go="quiz">${smIco("M9.2 9.2a2.9 2.9 0 1 1 4.2 2.6c-.9.5-1.4 1.1-1.4 2.2M12 17.6v.1M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18")}<span>Quiz</span></button>` : ""}` : "") +
+      `<div class="seg">${c.map(([k, t]) => `<button type="button" data-go="${k}" class="${k === id ? "on" : ""}">${esc(t)}</button>`).join("")}</div>`;
+  });
+}
+document.addEventListener("click", e => { const b = e.target.closest("[data-segm]"); if (!b) return; const id = b.dataset.segm, c = CLUSTER[id], d = Object.fromEntries(WIKI_MAP.flatMap(s => s.items.map(x => [x[0], x[2]])));
+  openSide(b.querySelector("span").textContent, c.map(([k, t]) => `<button type="button" class="sd-r${k === id ? " on" : ""}"${k === id ? ' aria-current="page"' : ""} data-k="${k}"><b>${esc(t)}</b><span>${esc(d[k] || "")}</span></button>`).join(""), x => { if (x.dataset.k === "builder" && window.showCatalog) showCatalog(); showTab(x.dataset.k); }, b); });
 const lastTab = {};
 /* ========== Querverweise ========== */
 /* Ziel: Seiten-ID, "wk:<Artikel>" (Wiki-Artikel auf seiner Themenseite) oder "gear#<Technik>" (Ausrüstung mit gewählter Technik) */
 const PAGE_NAME = {};
-GROUPS.forEach(g => g.items.forEach(([id, t]) => { PAGE_NAME[id] = t; }));
+WIKI_MAP.forEach(s => s.items.forEach(([id, t]) => { PAGE_NAME[id] = t; }));
+GROUPS[0].tabs.forEach(([id, t]) => { PAGE_NAME[id] = t; });
+PAGE_NAME.whub = T("Wiki-Übersicht", "Wiki overview");
 const xattr = to => to.startsWith("wk:") ? `data-wk="${esc(to.slice(3))}"` : to.startsWith("gear#") ? `data-gear="${esc(to.slice(5))}"` : `data-go="${esc(to)}"`;
 const xref = (to, label, cls = "pill") => `<button type="button" class="${cls}" ${xattr(to)}>${esc(label || PAGE_NAME[to] || to)} →</button>`;
 document.addEventListener("click", e => {
@@ -155,7 +183,7 @@ const SEE = (() => {
     rod: [["gear", T("Ausrüstung je Technik", "Gear for each technique")], ["overhead", T("Würfe mit der Einhandrute", "Casts with a single-hander")], ["spey", T("Würfe ohne Rückraum", "Casts without back room")], ["tip", T("Das passende Vorfach", "The matching leader")]],
     cal: [["now", T("Die Fliege für heute", "The fly for today")], ["tree", T("Alle Gruppen im Überblick", "All groups at a glance")], ["map", T("Wo sie vorkommen", "Where they occur")]],
     map: [["tree", T("Alle Gruppen im Überblick", "All groups at a glance")], ["cal", T("Wann sie schlüpfen", "When they hatch")]],
-    wiki: [["gloss", T("Fachbegriffe kurz erklärt", "Technical terms in brief")], ["whub", T("Alle Seiten auf einen Blick", "Every page at a glance")]],
+    wiki: [["gloss", T("Fachbegriffe kurz erklärt", "Technical terms in brief")], ["whub", T("Alle Bereiche des Wiki", "All areas of the wiki")]],
     gloss: [["tree", T("Die Insekten", "The insects")], ["tying", T("Werkzeug und Material", "Tools and materials")], ["castlex", T("Begriffe rund ums Werfen", "Casting terms")], ["wiki", T("Eigene Unterlagen", "Your own material")]]
   };
 })();
@@ -198,18 +226,25 @@ function addSee(id) {
 }
 /* Erst wenn alle Skripte ihre Seiten gebaut haben; Seiten, die sich beim Anzeigen neu aufbauen, bekommen ihn in showTab wieder */
 document.addEventListener("DOMContentLoaded", () => Object.keys(SEE).forEach(addSee));
-/* Symbole der Bereiche in der Hauptleiste */
 const ICON = {
   water: '<path d="M2 9c3 0 3-2 5-2s3 2 5 2 3-2 5-2 3 2 5 2M2 15c3 0 3-2 5-2s3 2 5 2 3-2 5-2 3 2 5 2"/>',
   ins: '<ellipse cx="12" cy="14" rx="4" ry="6"/><path d="M12 8V4M9 5l3 3 3-3M8 12H3M8 16l-4 3M16 12h5M16 16l4 3"/>',
-  id: '<circle cx="10.5" cy="10.5" r="7"/><path d="M15.6 15.6L21 21M7.4 10.8l2.3 2.3 3.9-4.6"/>',
-  cast: '<path d="M4 20.5l5-8M9 12.5h8.5a3.7 3.7 0 0 0 0-7.5H6"/>',
-  fly: '<circle cx="4.6" cy="9" r="1.6"/><path d="M6.2 9H16a4.7 4.7 0 0 1 0 9.4h-2.5l2.3-2.7M8.5 9L7 4M8.5 9L7 13.5M12 9l-1.2-5M12 9l-1.2 4.5"/>',
-  kit: '<circle cx="12" cy="13.5" r="7.5"/><circle cx="12" cy="13.5" r="2.4"/><path d="M8 3h8M12 3v3M17 18.5l3 2.5"/>',
-  more: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>'
+  tie: '<path d="M4 4h10a4 4 0 0 1 4 4v12H8a4 4 0 0 1-4-4zM4 16a4 4 0 0 1 4-4h10"/>'
 };
+/* Symbole der Unterreiter, nur am Handy zu sehen: damit passen alle Punkte nebeneinander */
+Object.assign(ICON, {
+  whub: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/><path d="M12 3.5V9M12 15v5.5M3.5 12H9M15 12h5.5"/>', tree: ICON.ins,
+  key: '<circle cx="10.5" cy="10.5" r="7"/><path d="M15.6 15.6L21 21M7.4 10.8l2.3 2.3 3.9-4.6"/>',
+  read: '<path d="M3 20.5L16.5 4c3.4 3 4 7.5 2.5 12M12.5 20.500c1.6 0 1.6-1.2 3.2-1.200s1.6 1.2 3.2 1.2"/>',
+  overhead: '<path d="M4 20.500l5-8M9 12.500h8.500a3.7 3.7 0 0 0 0-7.500H6"/>',
+  builder: '<circle cx="4.6" cy="9" r="1.6"/><path d="M6.2 9H16a4.7 4.7 0 0 1 0 9.400h-2.500l2.3-2.700M8.5 9L7 4M8.5 9L7 13.500M12 9l-1.2-5M12 9l-1.2 4.5"/>',
+  gear: '<circle cx="12" cy="13.5" r="7.5"/><circle cx="12" cy="13.5" r="2.4"/><path d="M8 3h8M12 3v3M17 18.500l3 2.5"/>',
+  now: '<path d="M2.5 12c3-5 9.5-6 13.5-1.800L21.5 7v10L16 13.800C12 18 5.5 17 2.5 12zM7.5 11h.01"/>',
+  tip: '<path d="M3 5c7 0 7 5 10 8.500S18 19 21 19M3 2.800v4.400M11 9.700l-2.4 1.700M14.8 15l-1.9 2.2"/>',
+  knot: '<path d="M2.5 18c6.5 0 13.5-4 13.5-9a4 4 0 0 0-8 0c0 5 7 9 13.5 9"/>'
+});
 const tabIco = k => `<svg class="ti" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
-$("#tabs").innerHTML = GROUPS.map(g => `<button role="tab" data-group="${g.k}" aria-selected="false">${tabIco(g.k)}<span>${esc(g.t)}</span></button>`).join("");
+$("#tabs").innerHTML = GROUPS.map(g => `<button role="tab" data-group="${g.k}" aria-selected="false">${tabIco(g.k)}<span>${esc(g.short || g.t)}</span></button>`).join("");
 function showTab(id) {
   if (id === "spot") id = "read"; /* „Wasserarten“ ist in „Gewässer lesen“ aufgegangen */
   if (id === "rec") id = "starter"; /* die Binderezepte stehen jetzt in der Starter-Box */
@@ -221,15 +256,18 @@ function showTab(id) {
   const g = TAB_GROUP[id];
   $$("#tabs button").forEach(b => b.setAttribute("aria-selected", !!g && b.dataset.group === g.k));
   const sn = $("#subnav"); sn.classList.toggle("hidden", !g);
-  if (g) { lastTab[g.k] = id; sn.setAttribute("aria-label", g.t); sn.innerHTML = g.items.map(([i, t, , sh]) => `<button role="tab" data-tab="${i}" aria-selected="${i === id}">${sh ? `<span class="tl">${esc(t)}</span><span class="ts">${esc(sh)}</span>` : `<span>${esc(t)}</span>`}</button>`).join(""); }
+  const sel = TAB_ALIAS[id] || id;
+  if (g) { lastTab[g.k] = id; sn.innerHTML = g.tabs.map(([i, t]) => `<button role="tab" data-tab="${i}" aria-selected="${i === sel}">${tabIco(i)}<span>${esc(t)}</span></button>`).join(""); }
+  clusterSeg(id);
   $$(".panel-sec").forEach(s => s.classList.toggle("hidden", s.id !== "tab-" + id));
+  const act = sn.querySelector("[aria-selected=true]"); if (act) act.scrollIntoView({inline: "center", block: "nearest"});
   if (id === "map") renderMap();
   if (window.onTab) window.onTab(id);
   addSee(id);
   history.replaceState(null, "", "#" + id);
   window.scrollTo({top: 0});
 }
-$("#tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { const g = GROUPS.find(x => x.k === b.dataset.group), here = b.getAttribute("aria-selected") === "true"; showTab(here ? g.items[0][0] : lastTab[g.k] || g.items[0][0]); } });
+$("#tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { const g = GROUPS.find(x => x.k === b.dataset.group), here = b.getAttribute("aria-selected") === "true"; showTab(here ? g.tabs[0][0] : lastTab[g.k] || g.tabs[0][0]); } });
 $("#subnav").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; /* noch einmal auf den offenen Reiter: zurück zur Musterliste */ if (b.dataset.tab === "builder" && b.getAttribute("aria-selected") === "true" && window.showCatalog) showCatalog(); showTab(b.dataset.tab); });
 document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (!b) return; if (b.dataset.go === "builder" && window.showCatalog) showCatalog(); showTab(b.dataset.go); });
 $(".brand").addEventListener("click", e => { e.preventDefault(); showTab("now"); });
@@ -326,18 +364,18 @@ function foldSections(root, open = [0]) {
 
 /* Vorschaubild je Wiki-Seite: Foto (fotos/), Bild aus dem Baukasten (fliegen/) oder Aufnahme aus der Seite selbst (fliegen/wk_, erzeugt mit build/wiki_bilder.html); c: = freigestellt */
 const WIKI_PIC = {tree: "ins_ephemeroptera.jpg", mayfly: "sub_ephemera-vulgata.jpg", caddis: "ins_trichoptera.jpg", stone: "sub_acroneuria.jpg", cal: "ins_palingenia.jpg", key: "sub_g-rhithrogena-semicolorata.jpg", starter: "st_pheasant-tail.jpg",
-  builder: "c:klinkhammer.webp", tying: "c:bt_dub.webp", gear: "c:ag_waders.webp", quiz: "ins_damselfly.jpg", now: "c:ag_thermo.webp", tip: "c:ag_leader.webp", wiki: "c:ag_book.webp", gloss: "c:ag_lens.webp"};
+  builder: "c:klinkhammer.webp", tying: "c:bt_dub.webp", gear: "c:ag_waders.webp", quiz: "ins_damselfly.jpg", wiki: "c:ag_book.webp", gloss: "c:ag_lens.webp"};
 const picCut = p => /^c:ag_/.test(p), picFly = p => /^(c:|wk_)/.test(p), picName = p => p.replace(/^c:/, ""), picSrc = p => picFly(p) ? flySrc(picName(p)) : photo(p), picPath = p => (picFly(p) ? "fliegen/" : "fotos/") + picName(p);
 const wikiPic = id => { const p = WIKI_PIC[id] || "wk_" + id + ".webp"; return `<img class="hub-p${picCut(p) ? " cut" : ""}" src="${picSrc(p)}" alt="" loading="lazy" decoding="async">`; };
-window.wikiPics = ["wk_life", "wk_map", "wk_prey", "wk_probe", "wk_read", "wk_tech", "wk_overhead", "wk_spey", "wk_eurocast", "wk_castlex", "wk_rod", "wk_knot", "ag_book", "ag_lens"].map(k => "fliegen/" + k + ".webp");
+window.wikiPics = ["wk_life", "wk_map", "wk_prey", "wk_probe", "wk_read", "wk_tech", "wk_overhead", "wk_spey", "wk_eurocast", "wk_castlex", "wk_rod", "ag_book", "ag_lens"].map(k => "fliegen/" + k + ".webp");
 
-/* Übersicht als Fadenkreuz, dieselben Bereiche wie im Menü. Oben die Natur, unten die Praxis, jede Hälfte nach Wichtigkeit im Uhrzeigersinn:
-   oben links Insekten (¼), oben rechts Bestimmen (¼); unten rechts Am Wasser (⅛) und Würfe (⅛), unten links Fliegen (⅙)
-   und Ausrüstung (1/12). Glossar und Ressourcen sind die Mitte. Außen ein Ring mit einem Segment je Seite. */
-(function overviewCross() {
-  const S = k => GROUPS.find(g => g.k === k), mid = {t: T("Nachschlagen", "Reference"), items: S("more").items.filter(x => x[0] !== "whub")};
-  const AREAS = [{s: S("ins"), a0: -90, a1: 0}, {s: S("id"), a0: 0, a1: 90},
-    {s: S("water"), a0: 90, a1: 135}, {s: S("cast"), a0: 135, a1: 180}, {s: S("fly"), a0: 180, a1: 240}, {s: S("kit"), a0: 240, a1: 270}, {s: mid, mid: true}];
+/* Wiki-Übersicht als Fadenkreuz. Oben die Natur, unten die Praxis, jede Hälfte nach Wichtigkeit im Uhrzeigersinn:
+   oben links Insekten (¼), oben rechts Bestimmen (¼); unten rechts Techniken (⅛) und Würfe (⅛), unten links Fliegen (⅙)
+   und Ausrüstung (1/12). Nachschlagen (Artikel, Glossar) ist die Mitte. Außen ein Ring mit einem Segment je Seite. */
+(function wikiCross() {
+  const S = id => WIKI_MAP.findIndex(x => x.items.some(i => i[0] === id));
+  const AREAS = [{i: S("tree"), a0: -90, a1: 0}, {i: S("key"), a0: 0, a1: 90},
+    {i: S("read"), a0: 90, a1: 135}, {i: S("overhead"), a0: 135, a1: 180}, {i: S("builder"), a0: 180, a1: 240}, {i: S("gear"), a0: 240, a1: 270}, {i: S("wiki"), mid: true}];
   /* Winkel: 0 Grad = oben, im Uhrzeigersinn; -90..0 ist oben links */
   const C = 200, R0 = 54, R1 = 148, R2 = 186, f = v => v.toFixed(1);
   const pt = (r, a) => { const t = (a - 90) * Math.PI / 180; return [C + r * Math.cos(t), C + r * Math.sin(t)]; };
@@ -348,7 +386,7 @@ window.wikiPics = ["wk_life", "wk_map", "wk_prey", "wk_probe", "wk_read", "wk_te
   let s = "";
   for (let a = 0; a < 360; a += 5) { const q = a % 30 === 0, p1 = pt(R2 + 4, a), p2 = pt(R2 + (q ? 13 : 8), a); s += `<line class="wx-tick${a % 90 === 0 ? " q" : ""}" x1="${f(p1[0])}" y1="${f(p1[1])}" x2="${f(p2[0])}" y2="${f(p2[1])}"/>`; }
   AREAS.forEach((A, n) => {
-    const sec = A.s; if (A.mid) return;
+    const sec = WIKI_MAP[A.i]; if (A.mid) return;
     const gap = 1.2, m = (A.a0 + A.a1) / 2, d = A.a1 - A.a0, sub = `${frac(d)} · ${pages(sec.items.length)}`;
     s += `<g class="wx-area" data-n="${n}" tabindex="0" role="button" aria-label="${esc(sec.t)} · ${pages(sec.items.length)}"><path class="wx-sec" d="${arc(R0 + 3, R1, A.a0 + gap, A.a1 - gap)}"/>`;
     if (d < 40) { /* schmaler Bereich: Schrift entlang des Radius, links gedreht, damit sie lesbar bleibt */
@@ -363,15 +401,15 @@ window.wikiPics = ["wk_life", "wk_map", "wk_prey", "wk_probe", "wk_read", "wk_te
       s += `<path class="wx-page" data-go="${id}" data-n="${n}" tabindex="0" role="button" aria-label="${esc(t)}" d="${arc(R1 + 5, R2, b0 + gap, b1 - gap)}"><title>${esc(t)}</title></path>`; });
   });
   /* Fadenkreuz: Linien bis an die Mitte; die Mitte ist der Bereich Nachschlagen */
-  const MI = AREAS.findIndex(A => A.mid), ms = AREAS[MI].s;
+  const MI = AREAS.findIndex(A => A.mid), ms = WIKI_MAP[AREAS[MI].i];
   s += `<path class="wx-cross" d="M${C} 2V${C - R0}M${C} ${C + R0}V398M2 ${C}H${C - R0}M${C + R0} ${C}H398"/><circle class="wx-ring" cx="${C}" cy="${C}" r="${R1 + 2}"/>`;
   s += `<g class="wx-area wx-center" data-n="${MI}" tabindex="0" role="button" aria-label="${esc(ms.t)} · ${pages(ms.items.length)}"><circle class="wx-mid" cx="${C}" cy="${C}" r="${R0 - 3}"/>
-    <text class="wx-core0" x="${C}" y="${C - 15}" text-anchor="middle">FLY LEXIKON</text><text class="wx-core" x="${C}" y="${C + 3}" text-anchor="middle">${esc(ms.t)}</text><text class="wx-core2" x="${C}" y="${C + 19}" text-anchor="middle">${pages(ms.items.length)}</text></g>`;
-  $("#tab-whub").innerHTML = `<div class="page-head"><h2>${T("Übersicht", "Overview")}</h2><p>${T("Alle Seiten auf einen Blick. Bereich antippen, dann die Seite wählen; der äußere Ring führt direkt zu jeder Seite.", "Every page at a glance. Tap an area, then pick a page; the outer ring goes straight to each page.")}</p></div>
-    <div class="wx"><svg class="wx-svg" viewBox="0 0 400 400" role="group" aria-label="${T("Bereiche im Fadenkreuz", "Areas in a crosshair")}">${s}</svg><div class="wx-panel" aria-live="polite"></div></div>`;
+    <text class="wx-core0" x="${C}" y="${C - 15}" text-anchor="middle">WIKI</text><text class="wx-core" x="${C}" y="${C + 3}" text-anchor="middle">${esc(ms.t)}</text><text class="wx-core2" x="${C}" y="${C + 19}" text-anchor="middle">${pages(ms.items.length)}</text></g>`;
+  $("#tab-whub").innerHTML = `<div class="page-head"><h2>Wiki</h2><p>${T("Alles zum Nachschlagen. Oben die Natur, unten die Praxis, in der Mitte Glossar und Ressourcen. Je wichtiger ein Bereich, desto größer ist er und desto früher kommt er im Uhrzeigersinn. Bereich antippen, dann die Seite wählen; der äußere Ring führt direkt zu jeder Seite.", "Everything to look up. Nature on top, practice below, glossary and resources in the centre. The more important an area, the bigger it is and the earlier it comes clockwise. Tap an area, then pick a page; the outer ring goes straight to each page.")}</p></div>
+    <div class="wx"><svg class="wx-svg" viewBox="0 0 400 400" role="group" aria-label="${T("Wiki-Bereiche im Fadenkreuz", "Wiki areas in a crosshair")}">${s}</svg><div class="wx-panel" aria-live="polite"></div></div>`;
   const root = $("#tab-whub"), panel = root.querySelector(".wx-panel");
   const pick = n => {
-    const A = AREAS[n], sec = A.s;
+    const A = AREAS[n], sec = WIKI_MAP[A.i];
     root.querySelectorAll(".wx-area").forEach(g => g.classList.toggle("on", +g.dataset.n === n));
     root.querySelectorAll(".wx-page").forEach(g => g.classList.toggle("on", +g.dataset.n === n));
     panel.innerHTML = `<h3>${esc(sec.t)} <span>${A.mid ? T("Mitte", "Centre") : frac(A.a1 - A.a0)}</span></h3><div class="hub-grid one">${sec.items.map(([id, t, d]) => `<button type="button" class="hub-tile" data-go="${id}">${wikiPic(id)}<b>${esc(t)}</b><span>${esc(d)}</span></button>`).join("")}</div>`;
@@ -764,3 +802,5 @@ $("#tips").innerHTML = [
 /* ========== Start ========== */
 const start = location.hash.slice(1);
 showTab(start || "now");
+/* Spätere Skripte (Insekten-Details, Wiki, Baukasten) zeichnen ihre Seiten neu: danach Menüleiste der ersten Seite erneut setzen */
+addEventListener("DOMContentLoaded", () => clusterSeg(TAB_ALIAS[location.hash.slice(1)] ? location.hash.slice(1) : ""));
