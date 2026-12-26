@@ -403,6 +403,9 @@ const CASTKIT = (function () {
       /* Ufer-Schalter (flip): W.mir = anderes Ufer als in den Daten */
       const src = () => D.casts[ids[W.n]], cases = () => src().cases, cur = () => cast(cases() ? cases()[W.k][0] : ids[W.n], 0, W.mir && !!src().flip), stepI = () => { const st = cur().st; let i = 0; st.forEach((s, j) => { if (s[0] <= W.t + 0.001) i = j; }); return i; };
       const second = v => v !== "oben" ? "oben" : first(cur()) === "oben" ? views[0] : first(cur());
+      /* Handy: Bild geteilt, oben der ganze Wurf, darunter Angler und Rute groß */
+      const SM = matchMedia("(max-width:700px)"), duo = () => SM.matches && !flat, split = () => { const d = duo(), h = d && W.view === "oben" && V3 && !V3.breit(); stage.classList.toggle("duo", d); inset.disabled = d; if (stage.classList.contains("duo-o") !== !!h) { stage.classList.toggle("duo-o", !!h); if (V3 && stageW === W) V3.size(); } };
+      SM.addEventListener("change", () => { split(); drawViews(); if (V3 && stageW === W) { V3.size(); W.draw(); } });
       function setup() {
         const c = cur(); W.dur = c.dur; rng.max = c.dur; si = -1; sel.value = W.n;
         if (!title) el.dispatchEvent(new CustomEvent("spy-cast", {bubbles: true, detail: {id: ids[W.n]}}));
@@ -413,16 +416,16 @@ const CASTKIT = (function () {
         if (bk.classList.toggle("cs-var", !!cs) !== (bk.nextElementSibling === stage)) cs ? stage.before(bk) : stage.parentElement.append(bk);
         if (cs) bk.innerHTML = `<div class="cs-seg" role="group" aria-label="${T("Varianten", "Variants")}">${cs.map(([, t], j) => `<button type="button" data-act="case" data-i="${j}" aria-pressed="${j === W.k}">${esc(t)}</button>`).join("")}</div>`; else
         bk.innerHTML = fl ? `<div class="cs-seg">${[-1, 1].map(b => `<button type="button" data-act="bank" data-b="${b}" aria-pressed="${b === side}">${b < 0 ? T("Linkes Ufer", "Left bank") : T("Rechtes Ufer", "Right bank")}</button>`).join("")}</div><span>${esc(W.mir ? T("Rechte Hand, Rute über die linke Schulter", "Right hand, rod over your left shoulder") : T("Rechte Hand, Rute über die rechte Schulter", "Right hand, rod over your right shoulder"))}</span>` : "";
-        if (V3) { take(W); V3.cast(c); V3.go(W.view, true); } drawViews();
+        if (V3) { take(W); V3.cast(c); split(); V3.go(W.view, true); } drawViews();
       }
       function drawViews() {
         $r(".cs-views").innerHTML = views.map(v => `<button type="button" data-act="view" data-v="${v}" aria-pressed="${v === W.view}">${esc(VIEW[v])}</button>`).join("");
-        const s = VIEW[second(W.view)]; $r(".cs-in span").textContent = s; inset.setAttribute("aria-label", s + ": " + T("groß zeigen", "show large"));
+        const s = duo() ? T("Rute nah", "Rod close up") : VIEW[second(W.view)]; $r(".cs-in span").textContent = s; inset.setAttribute("aria-label", duo() ? s : s + ": " + T("groß zeigen", "show large"));
       }
-      const load3 = () => scripts3().then(() => { take(W); const x = CAST3D.view(box, view3({second, inset: () => inset, bar: w => w < 560 ? 40 : 0, onturn: x => { $r(".cs-re").hidden = !x; }})); x.cast(cur()); x.go(W.view, true); return x.ready().then(() => { V3 = x; W.fast = true; x.cast(cur()); x.go(W.view, true); }); });
+      const load3 = () => scripts3().then(() => { take(W); const x = CAST3D.view(box, view3({second, duo, inset: () => inset, bar: w => w < 560 ? 40 : 0, onturn: x => { $r(".cs-re").hidden = !x; }})); x.cast(cur()); x.go(W.view, true); return x.ready().then(() => { V3 = x; W.fast = true; x.cast(cur()); x.go(W.view, true); }); });
       W.freeze = () => { if (V3) V3.still(); };
       const show = () => { stage.classList.remove("load"); W.draw(); if (W.on) kick(); };
-      W.init = () => { setup(); W.draw(); load3().then(show, () => { flat = true; stage.classList.add("flat"); show(); }); if (window.ResizeObserver) new ResizeObserver(() => { if (V3 && stageW === W) { V3.size(); W.draw(); } }).observe(box); };
+      W.init = () => { split(); setup(); W.draw(); load3().then(show, () => { flat = true; split(); drawViews(); stage.classList.add("flat"); show(); }); if (window.ResizeObserver) new ResizeObserver(() => { if (V3 && stageW === W) { V3.size(); W.draw(); } }).observe(box); };
       let more = 0;
       W.draw = () => {
         const c = cur(), i = stepI();
@@ -431,7 +434,7 @@ const CASTKIT = (function () {
         if (V3) { take(W); V3.draw(W.t, W.w); if (V3.moving() && !W.on) { cancelAnimationFrame(more); more = requestAnimationFrame(W.draw); } }
         else if (flat) { box.innerHTML = scene(c, W.t, W.view, W.w); inset.firstChild.nextSibling?.remove(); inset.insertAdjacentHTML("beforeend", scene(c, W.t, second(W.view), W.w, {small: true})); }
       };
-      const setView = v => { W.view = v; drawViews(); if (V3) V3.go(v); };
+      const setView = v => { W.view = v; drawViews(); if (V3) { take(W); split(); V3.go(v); } };
       W.act = (a, b) => {
         const c = cur();
         if (a === "cast") { W.n = +b.dataset.i; W.k = 0; W.t = 0; W.mir = false; W.view = first(cur()); if (!RM.matches) W.on = true; setup(); kick(); }

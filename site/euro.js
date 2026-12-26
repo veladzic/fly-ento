@@ -30,12 +30,12 @@
 
   host.innerHTML = `<div class="spey cs-host">
   <div class="page-head"><h2>${T("Euronymphen-Würfe", "Euro nymphing casts")}</h2>
-  ${p("Auch mit dünnem Vorfach und leichten Nymphen wird geworfen, nicht geschleudert: Rute schräg zur Seite, das Vorfach hinter dir strecken lassen, gerade zum Ziel und hoch stoppen. Dann hast du sofort Kontakt.",
-    "Even with a thin leader and light nymphs you cast, you don't lob: rod canted to the side, let the leader straighten behind you, go straight to the target and stop high. Then you have contact at once.")}</div>
+  ${p("Rute schräg, das Vorfach hinter dir strecken lassen, gerade zum Ziel, hoch stoppen.",
+    "Rod canted, let the leader straighten behind you, straight to the target, stop high.")}</div>
   <div class="cs-page"><div class="cs-left"><div data-w="player"></div>${CASTKIT.legend("euro")}
   <details class="cs-note"><summary>${T("Zum Bild", "About the picture")}</summary>
-  ${p("Du stehst am Rand des Flusses und schaust stromauf, das Wasser kommt auf dich zu. Die Rute ist bei jedem Wurf zur Seite geneigt, meist um 45 Grad, nie senkrecht. Grün leuchtet das Vorfach, solange das Wasser daran zieht. Die weiße gestrichelte Linie ist die 180-Grad-Linie. Ziehen dreht das Bild, das kleine Bild tauscht beim Antippen mit dem großen. Die Abläufe sind schematisch und gelten für Rechtshänder.",
-    "You stand at the edge of the river looking upstream, the water comes toward you. The rod is canted to the side in every cast, mostly by about 45 degrees, never upright. The leader glows green while the water pulls on it. The white dashed line is the 180-degree line. Drag to turn the picture, tap the small picture to swap it with the large one. The sequences are schematic and apply to right-handers.")}</details></div>
+  ${p("Du stehst am Rand des Flusses und schaust stromauf, das Wasser kommt auf dich zu. Die Rute ist bei jedem Wurf zur Seite geneigt, meist um 45 Grad, nie senkrecht. Grün leuchtet das Vorfach, solange das Wasser daran zieht. Die weiße gestrichelte Linie ist die 180-Grad-Linie. Ziehen dreht das Bild, das kleine Bild tauscht beim Antippen mit dem großen. Am Handy zeigt das untere Bild die Rute aus der Nähe. Die Abläufe sind schematisch und gelten für Rechtshänder.",
+    "You stand at the edge of the river looking upstream, the water comes toward you. The rod is canted to the side in every cast, mostly by about 45 degrees, never upright. The leader glows green while the water pulls on it. The white dashed line is the 180-degree line. Drag to turn the picture, tap the small picture to swap it with the large one. On a phone the lower picture shows the rod close up. The sequences are schematic and apply to right-handers.")}</details></div>
   <div class="spy-details cs-card">
   ${sec("basis", h("Kompakter Grundwurf", "Compact basic cast") + vid(["Video: Euro-Rig werfen", "Video: casting a euro rig", V.cast], ["Wurfwinkel", "casting angles", V.angle])
     + p("Der Wurf für fast alles in der Nähe, etwa 6 bis 7,5 m, meist gerade stromauf in der Strömungsbahn der Nymphe.", "The cast for almost everything up close, about 20 to 25 ft, mostly straight upstream in line with the nymph's current.")

@@ -104,12 +104,12 @@
 
   host.innerHTML = `<div class="spey cs-host">
   <div class="page-head"><h2>${T("Einhandwürfe", "Single-hand casts")}</h2>
-  ${p("Fast jeder Einhandwurf ist ein Überkopfwurf: Rückwurf, kurze Pause, Vorwurf. Die Varianten ändern die Wurfebene, die Höhe oder das, was du nach dem Stopp mit der Rute machst.",
-    "Almost every single-hand cast is an overhead cast: back cast, short pause, forward cast. The variants change the casting plane, the height or what you do with the rod after the stop.")}</div>
+  ${p("Rückwurf, kurze Pause, Vorwurf. Die Varianten ändern Wurfebene, Höhe oder Ablegen.",
+    "Back cast, short pause, forward cast. The variants change plane, height or lay-down.")}</div>
   <div class="cs-page"><div class="cs-left"><div data-w="player"></div>${CASTKIT.legend(false)}
   <details class="cs-note"><summary>${T("Zum Bild", "About the picture")}</summary>
-  ${p("Du stehst am Ufer und wirfst geradeaus zum Ziel. Ziehen dreht das Bild, das kleine Bild tauscht beim Antippen mit dem großen. Beim Doppelzug siehst du auch die Schnurhand. Beim Reach Cast und beim Schlangenwurf fließt das Wasser nach rechts, so siehst du, wie die Fliege danach treibt. Die Rute ist leicht zur Seite gekippt, so siehst du die Schlaufe auch von oben und von hinten. Nur beim Tuck Cast steht sie senkrecht. Die Abläufe sind schematisch und gelten für Rechtshänder.",
-    "You stand on the bank and cast straight ahead to the target. Drag to turn the picture, tap the small picture to swap it with the large one. In the double haul you also see the line hand. In the reach cast and the S-cast the water flows to the right, so you can see how the fly drifts afterwards. The rod is tilted slightly to the side so you can also see the loop from above and from behind. Only in the tuck cast is it vertical. The sequences are schematic and apply to right-handers.")}</details></div>
+  ${p("Du stehst am Ufer und wirfst geradeaus zum Ziel. Ziehen dreht das Bild, das kleine Bild tauscht beim Antippen mit dem großen. Am Handy zeigt das untere Bild die Rute aus der Nähe. Beim Doppelzug siehst du auch die Schnurhand. Beim Reach Cast und beim Schlangenwurf fließt das Wasser nach rechts, so siehst du, wie die Fliege danach treibt. Die Rute ist leicht zur Seite gekippt, so siehst du die Schlaufe auch von oben und von hinten. Nur beim Tuck Cast steht sie senkrecht. Die Abläufe sind schematisch und gelten für Rechtshänder.",
+    "You stand on the bank and cast straight ahead to the target. Drag to turn the picture, tap the small picture to swap it with the large one. On a phone the lower picture shows the rod close up. In the double haul you also see the line hand. In the reach cast and the S-cast the water flows to the right, so you can see how the fly drifts afterwards. The rod is tilted slightly to the side so you can also see the loop from above and from behind. Only in the tuck cast is it vertical. The sequences are schematic and apply to right-handers.")}</details></div>
   ${hold()}<div class="spy-details cs-card">
   <section class="spy-detail" data-casts="pick false" hidden>
   ${h("Überkopfwurf und Leerwurf", "Overhead cast and false cast")}

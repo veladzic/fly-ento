@@ -286,7 +286,7 @@
   function openSheet(id) {
     const r = rowOf(id); if (!r) return false; const { f, p } = r, c = recipeOf(r), dlg = $("#dlg");
     $("#dlgBody").innerHTML = `<div class="fs"><div class="dh"><div class="eb mono">${E(p[1])} · ${ERA[f.era]} · ${FB.DIFF[f.diff]}</div><h2 id="dlgTitle">${E(f.name)}</h2><div class="s">${E(f.tag)}</div></div>
-      <div class="db"><div><div class="bthumb fs-pic">${picHtml(f.id, true, f.name)}</div>${c ? recPhoto(c) : ""}${factsHtml(r)}</div>
+      <div class="db"><div><div class="${c && c.fm ? "fs-two" : ""}"><figure class="fs-pic"><span class="bthumb">${picHtml(f.id, true, f.name)}</span></figure>${c ? recPhoto(c) : ""}</div>${factsHtml(r)}</div>
       <div>${recipeHtml(r)}<div class="actions"><button type="button" class="btn pri" data-bopen="${f.id}">${T("Im Baukasten öffnen", "Open in the builder")}</button><button type="button" class="btn" data-bopen="${f.id}" data-to="bench">${T("Bindeanleitung", "Tying guide")}</button><button type="button" class="btn" data-bopen="${f.id}" data-to="water">${T("Im Wasser ansehen", "See it in the water")}</button></div></div></div></div>`;
     dlg.classList.remove("hidden"); lockBody(); dlg.scrollTop = 0; $("#dlgX").focus({ preventScroll: true }); return true;
   }

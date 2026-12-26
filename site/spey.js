@@ -129,12 +129,12 @@
 
   host.innerHTML = `<div class="spey cs-host">
   <div class="page-head"><h2>${T("Spey-Würfe", "Spey casts")}</h2>
-  ${p("Für die Einhandrute. Alle enden gleich: D-Loop aufbauen, kurz verankern, nach vorne werfen. Sie unterscheiden sich nur darin, wie die Schnur vorher in Position kommt.",
-    "For the single-hand rod. They all end the same way: build a D-loop, anchor briefly, cast forward. They only differ in how the line gets into position beforehand.")}</div>
+  ${p("Für die Einhandrute: D-Loop aufbauen, kurz verankern, nach vorne werfen.",
+    "For the single-hander: build the D-loop, anchor briefly, cast forward.")}</div>
   <div class="cs-page"><div class="cs-left"><div data-w="player"></div>${CASTKIT.legend(true)}
   <details class="cs-note"><summary>${T("Zum Bild", "About the picture")}</summary>
-  ${p("Du stehst immer am eigenen Ufer und schaust über den Fluss zum Ziel. Ziehen dreht das Bild, das kleine Bild tauscht beim Antippen mit dem großen. Der dunkle Schatten zeigt, wo die Schnur über dem Wasser ist. Das Wasser fließt in Pfeilrichtung und nimmt die Schnur nach dem Wurf stromab mit. Die Abläufe sind schematisch und gelten für Rechtshänder. Bei Snake Roll, Snap-T, Circle-C und Perry Poke wechselst du mit „Linkes Ufer“ und „Rechtes Ufer“ die Seite: Die Rute bleibt in der rechten Hand, am anderen Ufer geht sie über die linke Schulter.",
-    "You always stand on your own bank and look across the river to the target. Drag to turn the picture, tap the small picture to swap it with the large one. The dark shadow shows where the line is above the water. The water flows in the direction of the arrows and carries the line downstream after the cast. The sequences are schematic and apply to right-handers. For the Snake Roll, Snap-T, Circle-C and Perry Poke, “Left bank” and “Right bank” switch sides: the rod stays in your right hand and goes over your left shoulder on the other bank.")}</details></div>
+  ${p("Du stehst immer am eigenen Ufer und schaust über den Fluss zum Ziel. Ziehen dreht das Bild, das kleine Bild tauscht beim Antippen mit dem großen. Am Handy zeigt das untere Bild die Rute aus der Nähe. Der dunkle Schatten zeigt, wo die Schnur über dem Wasser ist. Das Wasser fließt in Pfeilrichtung und nimmt die Schnur nach dem Wurf stromab mit. Die Abläufe sind schematisch und gelten für Rechtshänder. Bei Snake Roll, Snap-T, Circle-C und Perry Poke wechselst du mit „Linkes Ufer“ und „Rechtes Ufer“ die Seite: Die Rute bleibt in der rechten Hand, am anderen Ufer geht sie über die linke Schulter.",
+    "You always stand on your own bank and look across the river to the target. Drag to turn the picture, tap the small picture to swap it with the large one. On a phone the lower picture shows the rod close up. The dark shadow shows where the line is above the water. The water flows in the direction of the arrows and carries the line downstream after the cast. The sequences are schematic and apply to right-handers. For the Snake Roll, Snap-T, Circle-C and Perry Poke, “Left bank” and “Right bank” switch sides: the rod stays in your right hand and goes over your left shoulder on the other bank.")}</details></div>
   ${hold()}<div class="spy-details cs-card">
   <section class="spy-detail" data-casts="roll switch" hidden>
   ${h("Rollwurf und Switch Cast", "Roll cast and switch cast")}

@@ -16,8 +16,8 @@ const TYING = {
   },
 
   sec: {
-    intro: ["Alles, was du zum Binden brauchst: Werkzeug, Haken, Faden, die gängigen Materialien mit ihrem Zweck und die Handgriffe, die in fast jedem Muster vorkommen. Zum Nachschlagen, wenn ein Rezept ein Material oder einen Schritt nennt, den du noch nicht kennst.",
-      "Everything you need to tie: tools, hooks, thread, the common materials and what they are for, and the moves that turn up in almost every pattern. Look things up here when a recipe names a material or step you don't know yet."],
+    intro: ["Werkzeug, Haken, Faden, Material und die Handgriffe, die fast jedes Muster braucht.",
+      "Tools, hooks, thread, materials and the moves almost every pattern needs."],
     kit: {
       intro: ["Für den Anfang reichen wenige Dinge. Ein fertiges Set ist gut, um auszuprobieren, ob dir das Binden liegt. Wenn du dabeibleibst, kaufst du besser einzeln, denn in Sets steckt vieles, was du nie brauchst.",
         "You need only a few things to start. A ready-made kit is fine for finding out whether you enjoy tying. If you stick with it, buy things individually, because kits contain much you will never use."],

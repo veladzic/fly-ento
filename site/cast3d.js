@@ -172,32 +172,36 @@ window.CAST3D = (function () {
   const VIEWS = {seite: [84, 6], hinten: [7, 14], oben: [0, 84], stromab: [-90, 8]};
   function view(box, o) {
     const lab = document.createElement("div"), labels = {}; lab.className = "c3-labs"; lab.setAttribute("aria-hidden", "true");
-    let c = null, vn = "seite", W = 1, H = 1, q = 1, off = [0, 0], from = null, cur = null, ct = 1, ct0 = 0, pts = [], lands = [], sub = null, sg = null, cnt = 0, sum = 0, ref = 0, fix = false, stamp = 0, lt = 0, lw = 0;
+    let c = null, vn = "seite", W = 1, H = 1, HT = 1, nah = [], sb = null, q = 1, off = [0, 0], from = null, cur = null, ct = 1, ct0 = 0, pts = [], lands = [], sub = null, sg = null, cnt = 0, sum = 0, ref = 0, fix = false, stamp = 0, lt = 0, lw = 0;
+    /* o.duo() = Handy: das Bild ist geteilt, oben der ganze Wurf, im Rahmen o.inset() darunter Angler und Rute groß */
+    const duo = () => !!(o.duo && o.duo() && o.inset && o.inset());
     const me = {}, bank = () => c && c.src && c.src.shore != null ? c.src.shore : o.bank, along = () => !!(c && c.src && c.src.along);
     /* wie weit ein Punkt vom Ufer im Wasser liegt (< 0 = Land); Punkt in three-Koordinaten */
     const off0 = p => (along() ? p.x : -p.z) - bank();
-    const label = (k, txt, p, dx, dy, cls) => { let e = labels[k]; if (!e) { e = labels[k] = document.createElement("span"); lab.appendChild(e); e._w = 0; } if (e._t !== txt || e._c !== cls) { e._t = txt; e.textContent = txt; e._c = cls; e.className = cls || ""; e.style.display = ""; e._w = e.offsetWidth; e._h = e.offsetHeight; } e._on = true; const v = p.clone().project(S.cam), x = (v.x + 1) / 2 * W + dx, y = (1 - v.y) / 2 * H + dy; e._x = Math.max(4, Math.min(W - e._w - 4, x - e._w / 2)); e._y = Math.max(4, Math.min(H - e._h - 4, y - e._h / 2)); e.style.transform = `translate(${e._x.toFixed(1)}px,${e._y.toFixed(1)}px)`; e.style.opacity = v.z < 1 && !(c.fit && (x < -8 || x > W + 8 || y < -8 || y > H + 8)) ? 1 : 0; };
-    const size = () => { const w = box.clientWidth, h = box.clientHeight; if (w < 2 || h < 2) return; W = w; H = h; if (S.owner !== me || !S.ren) return; S.ren.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2) * q); S.ren.setSize(w, h, false); S.cam.aspect = w / h; S.cam.updateProjectionMatrix(); cur = sg = null; if (c) layout(); };
+    const label = (k, txt, p, dx, dy, cls, nb) => { let e = labels[k]; if (!e) { e = labels[k] = document.createElement("span"); lab.appendChild(e); e._w = 0; } if (e._t !== txt || e._c !== cls) { e._t = txt; e.textContent = txt; e._c = cls; e.className = cls || ""; e.style.display = ""; e._w = e.offsetWidth; e._h = e.offsetHeight; } e._on = true; const v = p.clone().project(nb ? S.cam2 : S.cam), y0 = nb ? nb.y : 0, h1 = nb ? nb.h : H, x = (v.x + 1) / 2 * W + dx, y = y0 + (1 - v.y) / 2 * h1 + dy; e._x = Math.max(4, Math.min(W - e._w - 4, x - e._w / 2)); e._y = Math.max(y0 + 4, Math.min(y0 + h1 - e._h - 4, y - e._h / 2)); e.style.transform = `translate(${e._x.toFixed(1)}px,${e._y.toFixed(1)}px)`; e.style.opacity = v.z < 1 && !(c.fit && (x < -8 || x > W + 8 || y < -8 || y > H + 8)) ? 1 : 0; };
+    const size = () => { const w = box.clientWidth, h = box.clientHeight; if (w < 2 || h < 2) return; W = w; HT = h; H = duo() ? Math.max(40, o.inset().offsetTop) : h; if (S.owner !== me || !S.ren) return; S.ren.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2) * q); S.ren.setSize(w, h, false); S.cam.aspect = w / H; S.cam.updateProjectionMatrix(); cur = sg = null; if (c) layout(); };
     function own() {
       if (S.owner === me) return; if (!S.ren) build(o.src); S.owner = me; const k = box.querySelector(".c3-still"); if (k) k.remove(); box.prepend(S.cv); box.appendChild(lab); setup(); size();
     }
     /* Ausschnitt: alle Lagen von Spitze und Schnur dazu Angler und Ziel passen ins Bild */
-    function goal(vn, off, cam, W, H) {
+    function goal(vn, off, cam, W, H, near) {
       /* Fluss neben dir: der Wurf reicht weit nach vorne und hinten, im schmalen Bild deshalb schräger von hinten */
-      const PT = c.fit && c.fit[vn] || pts, [a0, e0] = c.cam && c.cam[vn] ? c.cam[vn] : vn === "seite" && along() ? (W / H < 1.25 ? [58, 11] : [76, 8]) : VIEWS[vn], sn = c.mir ? -1 : 1, az = (a0 * (vn === "seite" ? 1 : sn) + off[0]) * RAD, el = Math.max(2, Math.min(88, e0 + off[1])) * RAD, d = [Math.sin(az) * Math.cos(el), -Math.cos(az) * Math.cos(el), Math.sin(el)], R = [Math.cos(az), Math.sin(az), 0], V = [-Math.sin(az) * Math.sin(el), Math.cos(az) * Math.sin(el), Math.cos(el)];
-      const dot = (p, b) => p[0] * b[0] + p[1] * b[1] + p[2] * b[2], ty = Math.tan(cam.fov * RAD / 2), tx = ty * W / H, mx = 0.92, top = vn === "oben" && along() && H > 220 ? Math.max(0.5, Math.min(0.86, 1 - 148 / H)) : 0.86, bot = vn === "oben" ? 0.86 : 0.80; const q = PT.map(p => [dot(p, R), dot(p, V), dot(p, d)]);
+      const PT = near ? nah : c.fit && c.fit[vn] || pts, quer = duo() && vn === "oben" && breit(), [a0, e0] = c.cam && c.cam[vn] ? c.cam[vn] : vn === "seite" && along() ? (W / H < 1.25 ? [58, 11] : [76, 8]) : quer ? [90, 84] : VIEWS[vn], sn = c.mir ? -1 : 1, az = (a0 * (vn === "seite" || quer ? 1 : sn) + off[0]) * RAD, el = Math.max(2, Math.min(88, e0 + off[1])) * RAD, d = [Math.sin(az) * Math.cos(el), -Math.cos(az) * Math.cos(el), Math.sin(el)], R = [Math.cos(az), Math.sin(az), 0], V = [-Math.sin(az) * Math.sin(el), Math.cos(az) * Math.sin(el), Math.cos(el)];
+      const dot = (p, b) => p[0] * b[0] + p[1] * b[1] + p[2] * b[2], ty = Math.tan(cam.fov * RAD / 2), tx = ty * W / H, mx = 0.92, top = near ? 0.9 : duo() ? Math.max(0.2, 1 - 98 / H) : vn === "oben" && along() && H > 220 ? Math.max(0.5, Math.min(0.86, 1 - 148 / H)) : 0.86, bot = near ? 0.93 : vn === "oben" ? 0.86 : 0.80; const q = PT.map(p => [dot(p, R), dot(p, V), dot(p, d)]);
       /* kleinster Abstand, bei dem alle Punkte zwischen den Rändern liegen; waagerecht mittig, senkrecht unten ausgerichtet */
-      const fit = D => { let l = -99, r = 99, u = -99, b = 99; q.forEach(([x, y, z]) => { const k = D - z; l = Math.max(l, x - mx * tx * k); r = Math.min(r, x + mx * tx * k); u = Math.max(u, y - top * ty * k); b = Math.min(b, y + bot * ty * k); }); return [l <= r && u <= b, (l + r) / 2, b]; };
+      const fit = D => { let l = -99, r = 99, u = -99, b = 99; q.forEach(([x, y, z]) => { const k = D - z; l = Math.max(l, x - mx * tx * k); r = Math.min(r, x + mx * tx * k); u = Math.max(u, y - top * ty * k); b = Math.min(b, y + bot * ty * k); }); return [l <= r && u <= b, (l + r) / 2, b, u]; };
       let lo = Math.max(...q.map(p => p[2])) + 1.2, hi = 90; for (let k = 0; k < 22; k++) { const m = (lo + hi) / 2; if (fit(m)[0]) hi = m; else lo = m; }
-      const [, cx, cy] = fit(hi); return {az, el, D: hi, cx, cy};
+      const [, cx, b1, u1] = fit(hi), cy = quer ? (b1 + u1) / 2 : b1; return {az, el, D: hi, cx, cy};
     }
+    /* liegt der Wurf von oben gesehen eher längs (vor und zurück)? Dann im flachen Bild quer zeigen, vorne ist rechts wie in der Seitenansicht */
+    const breit = () => { let x = 0, y = 0; pts.forEach(p => { x = Math.max(x, Math.abs(p[0])); y = Math.max(y, Math.abs(p[1])); }); return y > x * 1.2; };
     const main = () => goal(vn, off, S.cam, W, H);
     /* Kleines Bild in die Ecke, in der am wenigsten vom Wurf liegt; Strömungspfeile dorthin, wo sie ganz zu sehen sind */
     function layout() {
       const g = main(), ce = Math.cos(g.el), se = Math.sin(g.el), sa = Math.sin(g.az), ca = Math.cos(g.az), ty = Math.tan(S.cam.fov * RAD / 2), tx = ty * W / H;
       const at = p => { const z = Math.max(0.3, g.D - (p[0] * sa * ce - p[1] * ca * ce + p[2] * se)); return [(p[0] * ca + p[1] * sa - g.cx) / z / tx, (-p[0] * sa * se + p[1] * ca * se + p[2] * ce - g.cy) / z / ty]; };
       const e = o.inset && o.inset(); let box = null;
-      if (e && e.offsetWidth) {
+      if (e && e.offsetWidth && !duo()) {
         const w = (e.offsetWidth + 22) / W * 2, h = (e.offsetHeight + 22) / H * 2, dn = o.bar(W) / H * 2, C = {tr: [1 - w, 1 - dn - h, 1, 1 - dn], bl: [-1, -1, -1 + w, -1 + h], br: [1 - w, -1, 1, -1 + h], tl: [-1, 1 - 104 / H - h, -1 + w, 1 - 104 / H]}, q = (c.fit && c.fit[vn] || pts).map(at);
         let best = null, n0 = 1e9; for (const k in C) { const b = C[k], n = q.filter(p => p[0] > b[0] && p[0] < b[2] && p[1] > b[1] && p[1] < b[3]).length + (k === "tr" ? 0 : 4); if (n < n0) { n0 = n; best = k; } }
         if (c.inn && vn !== "oben") best = c.inn; box = C[best]; e.dataset.c = best;
@@ -249,9 +253,10 @@ window.CAST3D = (function () {
     }
     me.cast = k => {
       if (c === k) return; c = k;
-      if (c.bare) { pts = [[-0.35, -0.2, 0], [0.45, 0.4, 0], [0, 0, 1.95]]; lands = []; for (let t = 0; t <= c.f + 0.01; t += 0.03) pts.push(o.rod(c, t).tip); if (S.owner === me) setup(); cur = null; return; }
+      if (c.bare) { pts = [[-0.35, -0.2, 0], [0.45, 0.4, 0], [0, 0, 1.95]]; lands = []; for (let t = 0; t <= c.f + 0.01; t += 0.03) pts.push(o.rod(c, t).tip); nah = pts; if (S.owner === me) setup(); cur = null; return; }
+      nah = [[-0.45, -0.2, 0], [0.45, 0.4, 0], [0, 0, 1.95]];
       pts = [[-0.35, -0.2, 0], [0.45, 0.4, 0], [0, 0, 1.95], [c.target[0], c.target[1] + 0.35, 0], [c.target[0] + (c.s || 0) * 0.6, c.target[1], 0]]; { const e = c.src || {}; (e.marks || []).forEach(m => pts.push([m[0], m[1] + 0.35, 0])); if (e.wind) [-1, 1].forEach(d => pts.push([e.wind.p[0] + d * 1.4 * Math.abs(e.wind.d[0]), e.wind.p[1] + d * 1.4 * Math.abs(e.wind.d[1]), e.wind.p[2] + 0.5])); } lands = []; const end = Math.min(c.dur, c.e < 90 ? c.e + 0.9 : c.dur); let was = 1;
-      for (let t = 0; t <= c.dur; t += 0.05) { const L = o.line(c, t), r = o.rod(c, t); if (t <= end) { pts.push(r.tip); L.forEach(p => pts.push(p)); } const z = L[L.length - 1][2]; if (was > 0.12 && z <= 0.12) { let u = t; while (u < c.dur && o.line(c, u).slice(-1)[0][2] > 0.02) u += 0.02; lands.push(u); } was = z; }
+      for (let t = 0; t <= c.dur; t += 0.05) { const L = o.line(c, t), r = o.rod(c, t); if (t <= end) { pts.push(r.tip); nah.push(r.tip, r.hand); L.forEach(p => pts.push(p)); } const z = L[L.length - 1][2]; if (was > 0.12 && z <= 0.12) { let u = t; while (u < c.dur && o.line(c, u).slice(-1)[0][2] > 0.02) u += 0.02; lands.push(u); } was = z; }
       if (S.owner === me) setup(); cur = null;
     };
     const IK = (sh, hd, a, b, pole) => { const v = hd.clone().sub(sh), l = Math.min(v.length(), a + b - 0.004); v.normalize(); const x = (a * a - b * b + l * l) / (2 * l), h = Math.sqrt(Math.max(0, a * a - x * x)), n = pole.clone().addScaledVector(v, -pole.dot(v)).normalize(); return [sh.clone().addScaledVector(v, x).addScaledVector(n, h), sh.clone().addScaledVector(v, l)]; };
@@ -298,8 +303,10 @@ window.CAST3D = (function () {
       if (S.prop) c.prop.draw(S.prop, t, {X, P, hand: hR, lh, fly: fp, w, un});
       if (r.slack) { const g = off0(lh) > -0.05 ? 0.02 : 0.07, q = lh.clone().add(po([0.02, 0.10, 0])).setY(g), k = Math.min(1, r.slack / 2.5), R0 = 0.10 + 0.16 * k; S.coils[0].visible = true; S.coils[0].set(curve([lh, lh.clone().lerp(q, 0.45).add(po([-0.05, 0.01, 0])), q.clone().setY(g + 0.05)].concat(Array.from({length: 9}, (_, i) => { const a = i / 8 * 4.4 * PI * (0.25 + 0.75 * k); return q.clone().add(new X.Vector3(Math.cos(a) * R0 * (1 + 0.12 * i / 8) - R0, 0.004 * i, Math.sin(a) * R0 * 0.8)); })), 22), () => Math.max(0.004, un * 0.8)); }
       if (!text) return;
-      /* Beschriftung */
-      for (const e in labels) labels[e]._on = false; const N = o.names, d2 = at(2); if (S.hoop.visible) label("ziel", N.ziel, S.hoop.position, 0, vn === "oben" ? -22 : -18, "c3-t"); if (S.arrow.visible) label("str", N.str, S.arrow.position.clone().add(along() ? new X.Vector3(0.45, 0, 0) : new X.Vector3((c.s < 0 ? -1.5 : 1.5) * (c.src?.flow || 1), 0, 0)), along() && vn !== "seite" ? 34 : 0, along() && vn !== "seite" ? 0 : 17, "c3-t"); if (an) label("anker", az ? az[2] : N.anker, fp, 0, 20, c.src?.bad ? "c3-r" : "c3-g"); if (c.d && t > c.d - 0.15 && t < c.d + 0.3) label("dl", N.dl, d2, 34, 0, "c3-y"); (c.lab || []).forEach((l, i) => { if (t < l.t[0] || t > l.t[1] || (l.only && l.only !== vn)) return; const p = l.p ? P(l.p) : l.at ? spot[l.at] : l.i ? at(l.i) : tip, q = l.o || [l.i || l.at ? 0 : 30, l.i || l.at ? 20 : -20]; if (p) label("l" + i, l.txt, p, q[0], q[1], l.c || "c3-y"); });
+      /* Beschriftung; bei geteiltem Bild steht alles, was an Rute und Hand hängt, in der Nahaufnahme */
+      const two = duo(), text2 = f => (c.lab || []).forEach((l, i) => { if (t < l.t[0] || t > l.t[1] || (l.only && l.only !== vn) || two && f !== !(l.p || l.i)) return; const p = l.p ? P(l.p) : l.at ? spot[l.at] : l.i ? at(l.i) : tip, q = l.o || [l.i || l.at ? 0 : 30, l.i || l.at ? 20 : -20]; if (p) label("l" + i, l.txt, p, q[0], q[1], l.c || "c3-y", f && two ? text : null); });
+      if (text !== true) { text2(true); for (const e in labels) labels[e].style.display = labels[e]._on ? "" : "none"; return; }
+      for (const e in labels) labels[e]._on = false; const N = o.names, d2 = at(2); if (S.hoop.visible) label("ziel", N.ziel, S.hoop.position, 0, vn === "oben" ? -22 : -18, "c3-t"); if (S.arrow.visible) label("str", N.str, S.arrow.position.clone().add(along() ? new X.Vector3(0.45, 0, 0) : new X.Vector3((c.s < 0 ? -1.5 : 1.5) * (c.src?.flow || 1), 0, 0)), along() && vn !== "seite" ? 34 : 0, along() && vn !== "seite" ? 0 : 17, "c3-t"); if (an) label("anker", az ? az[2] : N.anker, fp, 0, 20, c.src?.bad ? "c3-r" : "c3-g"); if (c.d && t > c.d - 0.15 && t < c.d + 0.3) label("dl", N.dl, d2, 34, 0, "c3-y"); text2(false);
       /* „Strömung“ nicht unter das kleine Bild schieben */
       { const l = labels.str, e = o.inset && o.inset(); if (l && l._on && e && e.offsetWidth) { const x = e.offsetLeft, y = e.offsetTop, h = e.offsetHeight; if (l._x < x + e.offsetWidth && l._x + l._w > x && l._y < y + h && l._y + l._h > y) { if (y + h + 5 + l._h > H - 4) l._x = x + e.offsetWidth + 6; else l._y = y + h + 5; l.style.transform = `translate(${l._x.toFixed(1)}px,${l._y.toFixed(1)}px)`; } } }
       if (c.src?.abox) label("abox", N.box, P([(c.src.abox[0] + c.src.abox[2]) / 2, c.src.abox[3], 0.02]), 0, vn === "oben" ? -14 : -16, "c3-t");
@@ -308,22 +315,23 @@ window.CAST3D = (function () {
       const vis = Object.values(labels).filter(e => e._on);
       /* „Strömung“ und „Ziel“ weichen, wenn sie eine andere Beschriftung verdecken würden */
       ["str", "ziel"].forEach(k => { const e = labels[k]; if (e && e._on && vis.some(b => b !== e && (b._c !== "c3-t" || k === "str") && e._x < b._x + b._w + 4 && b._x < e._x + e._w + 4 && e._y < b._y + b._h + 2 && b._y < e._y + e._h + 2)) e.style.opacity = 0; });
-      for (const e in labels) labels[e].style.display = labels[e]._on ? "" : "none";
+      if (!two) for (const e in labels) labels[e].style.display = labels[e]._on ? "" : "none";
     }
     /* t = Zeit im Wurf, w = Zeit fürs Wasser */
     me.draw = (t, w) => {
       if (!c) return; own(); lt = t; lw = w; const now = performance.now();
       if (stamp && now - stamp < 200 && !fix) { sum += now - stamp; if (++cnt === 40) { const m = sum / cnt; if (ref && m > ref * 0.85) { q /= 0.75; size(); fix = true; } else if (m > 30 && q > 0.5) { ref = m; q *= 0.75; size(); } else ref = 0; cnt = sum = 0; } } stamp = now;
-      const R = S.ren; R.setScissorTest(false); R.setViewport(0, 0, W, H); R.shadowMap.autoUpdate = true;
+      const R = S.ren, two = duo(); R.setScissorTest(two); R.setScissor(0, HT - H, W, H); R.setViewport(0, HT - H, W, H); R.shadowMap.autoUpdate = true;
       camera(now); S.U.t.value = w; pose(t, w, S.cam, H, true); R.render(S.scene, S.cam);
       /* kleines Zweitbild: Rahmen o.inset(), Ansicht o.second(Hauptansicht) */
       const e = o.inset && o.inset(); if (!e || !e.offsetWidth) return;
-      const x = e.offsetLeft + 2, y = e.offsetTop + 2, iw = e.offsetWidth - 4, ih = e.offsetHeight - 4, v2 = o.second(vn), k = [v2, iw, ih, c.id, c.mir].join();
-      if (sub !== k || !sg) { sub = k; S.cam2.aspect = iw / ih; S.cam2.updateProjectionMatrix(); sg = goal(v2, [0, 0], S.cam2, iw, ih); }
-      aim(S.cam2, sg); pose(t, w, S.cam2, ih * 1.25, false); R.setScissorTest(true); R.setScissor(x, H - y - ih, iw, ih); R.setViewport(x, H - y - ih, iw, ih); R.shadowMap.autoUpdate = false; R.render(S.scene, S.cam2); R.setScissorTest(false);
+      const x = e.offsetLeft + (two ? 0 : 2), y = e.offsetTop + (two ? 0 : 2), iw = e.offsetWidth - (two ? 0 : 4), ih = two ? HT - y : e.offsetHeight - 4, v2 = two ? vn === "oben" ? o.second(vn) : vn : o.second(vn), o2 = two && vn !== "oben" ? off : [0, 0], k = [v2, iw, ih, c.id, c.mir, two, o2].join();
+      if (sub !== k || !sg) { sb = sub && ct < 1 ? sg : null; sub = k; S.cam2.aspect = iw / ih; S.cam2.updateProjectionMatrix(); sg = goal(v2, o2, S.cam2, iw, ih, two); }
+      let g2 = sg; if (sb && ct < 1) { const u = ease(ct); g2 = {}; for (const i in sg) g2[i] = mix(sb[i], sg[i], u); }
+      aim(S.cam2, g2); pose(t, w, S.cam2, two ? ih : ih * 1.25, two ? {y: y + 3, h: ih - 3} : false); R.setScissorTest(true); R.setScissor(x, HT - y - ih, iw, ih); R.setViewport(x, HT - y - ih, iw, ih); R.shadowMap.autoUpdate = false; R.render(S.scene, S.cam2); R.setScissorTest(false);
     };
     me.still = () => { if (S.owner !== me || !S.ren || !c) return; me.draw(lt, lw); const k = document.createElement("canvas"); k.width = S.cv.width; k.height = S.cv.height; k.className = "c3-gl c3-still"; k.getContext("2d").drawImage(S.cv, 0, 0); const a = box.querySelector(".c3-still"); if (a) a.remove(); box.insertBefore(k, lab); };
-    Object.assign(me, {go, turn, size, home: () => go(vn), moving: () => ct < 1, ready: () => { own(); return S.ready; }, get cv() { return S.cv; }});
+    Object.assign(me, {go, turn, size, breit: () => breit(), home: () => go(vn), moving: () => ct < 1, ready: () => { own(); return S.ready; }, get cv() { return S.cv; }});
     return me;
   }
   return {supported, view, VIEWS, state: S};

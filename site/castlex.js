@@ -267,7 +267,7 @@
       ${b("", T("Darauf achten", "Watch for"), e.watch)}${b(" err", T("Typische Fehler", "Typical mistakes"), e.fix)}`;
   }
   host.innerHTML = `<div class="spey cs-host"><div class="page-head"><h2>${esc(T("Werf-Lexikon", "Casting lexicon"))}</h2>
-    <p>${esc(T("Griff, Timing, Schnurhand, Wind, Fehler und wie du übst: alles rund ums Werfen, das kein eigener Wurf ist.", "Grip, timing, line hand, wind, faults and how to practise: everything about casting that isn't a cast of its own."))}</p></div>
+    <p>${esc(T("Griff, Timing, Schnurhand, Wind, Fehler und wie du übst.", "Grip, timing, line hand, wind, faults and how to practise."))}</p></div>
     <div class="cs-page"><div class="cs-left"><div id="clPlay"></div>${CASTKIT.legend(false)}</div><div class="cs-card" id="clCard" aria-live="polite"></div></div></div>`;
   const root = host.firstElementChild;
   root.addEventListener("spy-cast", e => { $("#clCard").innerHTML = card(E[ID.indexOf(e.detail.id)]); });

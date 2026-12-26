@@ -365,7 +365,7 @@ const setSeg = (id, v) => { const inp = document.getElementById(id); inp.value =
   }
   window.fliesFor = fliesFor;
   let pick = 0, fly = 0, RES = [];
-  const chips = r => `<div class="chiprow">${r.why.map(w => `<span class="chip">${esc(w[0])}: ${esc(w[1])}</span>`).join("")}</div>`;
+  const chips = r => `<p class="nb-why">${r.why.map(w => `${esc(w[0])}: <b>${esc(w[1])}</b>`).join(" · ")}</p>`;
   function hero(r) {
     const g = r.g, l = fliesFor(g), f = l[Math.min(fly, l.length - 1)], hk = evenHook(g);
     const pic = f ? `<img class="nb-fly" src="${flySrc(f.id + ".webp")}" alt="${esc(f.n)}" width="560" height="300">` : `<img class="nb-solo" src="${photo(g.fly || g.img)}" alt="${esc(g.fly ? g.flyName : g.de)}">`;
@@ -408,7 +408,7 @@ const setSeg = (id, v) => { const inp = document.getElementById(id); inp.value =
 
 /* ---------- Rezept-Bausteine der Starter-Box ---------- */
 /* Foto von Fulling Mill; fm[2] = ähnliches Muster statt genau dieses Rezepts */
-const recPhoto = r => r.fm ? `<figure class="ty-photo fm st-photo"><img loading="lazy" src="${photo("st_" + r.id + ".jpg")}" alt="${esc(r.name)}"><figcaption><span>${esc(T("Foto: ", "Photo: "))}${r.fm[2] ? esc(T("ähnliches Muster von ", "similar pattern by ")) : ""}<a href="${esc(r.fm[0])}" target="_blank" rel="noopener">Fulling Mill</a></span></figcaption></figure>` : "";
+const recPhoto = r => r.fm ? `<figure class="ty-photo fm st-photo"><img loading="lazy" src="${photo("st_" + r.id + ".jpg")}" alt="${esc(r.name)}"><figcaption><span>${esc(r.fm[2] ? T("Foto ähnlich: ", "Similar fly: ") : T("Foto: ", "Photo: "))}<a href="${esc(r.fm[0])}" target="_blank" rel="noopener">Fulling Mill</a></span></figcaption></figure>` : "";
 const recBody = r => `<div><h4>${T("Material · Faden", "Materials · Thread")}: ${esc(r.thread)}</h4><dl class="parts">${r.parts.map(p => `<div><dt>${esc(p[0])}</dt><dd>${esc(p[1])}</dd></div>`).join("")}</dl></div>
    <div><h4>${T("Bindeschritte", "Tying steps")}</h4><ol>${r.steps.map(s => `<li>${esc(s)}</li>`).join("")}</ol></div>
    <p class="tp"><b>${T("Tipp", "Tip")}:</b> ${esc(r.tip)}</p>${r.vid ? `<p class="spy-vid"><span aria-hidden="true">▶</span> <a href="${esc(r.vid)}" target="_blank" rel="noopener">${T("Bindevideo bei Orvis", "Tying video at Orvis")}</a></p>` : ""}`;
@@ -752,7 +752,7 @@ const recSrc = r => [r.vid && [T("Orvis-Bindevideo: ", "Orvis tying video: ") + 
       P.forEach((p, i) => {
         if (p.kind === "ring") { out.push({t: "ring", p}); return; }
         const c = p.c === "sight" && s.parts.some(q => q.c === "hv") ? {c: "sight", two: true} : {c: p.c};
-        out.push({t: "sec", ...c, p, r: p.d * 13, len: p.len, min: vert ? (p.indOn ? 128 : i === P.length - 1 ? 104 : 58) : p.indOn ? 150 : 58, wave: type === "euro" ? 2 : p.c === "tip" ? 9 : 6, ind: p.indOn ? Math.min(.94, Math.max(.06, p.indAt ?? .4)) : null});
+        out.push({t: "sec", ...c, p, r: p.d * 13, len: p.len, min: vert ? (p.indOn ? 128 : i === P.length - 1 ? (type === "dry" ? 142 : 104) : 58) : p.indOn ? 150 : 58, wave: type === "euro" ? 2 : p.c === "tip" ? 9 : 6, ind: p.indOn ? Math.min(.94, Math.max(.06, p.indAt ?? .4)) : null});
         const q = P[i + 1]; if (!q || q.kind === "ring") return; ring = ring || P.slice(0, i).some(x => x.kind === "ring");
         out.push(ring ? {t: "ring", tag: p.fly === "drop"} : {t: "knot", k: p.fly === "drop" || (type !== "euro" && p.d - q.d > .0021 * 25.4) ? "surgeon" : "blood", tag: p.fly === "drop"});
       });

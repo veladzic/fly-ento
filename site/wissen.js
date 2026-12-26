@@ -277,7 +277,7 @@ const WORDS = [
     $("#glCount").textContent = T(list.length + (list.length === 1 ? " Begriff" : " Begriffe"), list.length + (list.length === 1 ? " term" : " terms"));
     $("#glList").innerHTML = glShown.map(i => { const x = WORDS[i]; return `<button type="button" class="gw" id="gw-${i}" data-w="${i}" aria-haspopup="dialog"><img src="${picSrc(x[3])}" alt="" loading="lazy" decoding="async"${picCut(x[3]) ? ' class="cut"' : ""}><b>${E(x[0]).replace("Katastrophendrift", "Katastrophen&shy;drift")}</b></button>`; }).join("") || `<p class="empty">${T("Kein Begriff gefunden.", "No term found.")}</p>`;
   }
-  $("#tab-gloss").innerHTML = `<div class="page-head"><h2>${T("Glossar", "Glossary")}</h2><p>${T("Die wichtigsten Begriffe aus Entomologie, Fliegenbinden, Technik und Gewässerkunde. Antippen zeigt die Erklärung.", "The key terms from entomology, fly tying, technique and water types. Tap one for the explanation.")}</p></div>
+  $("#tab-gloss").innerHTML = `<div class="page-head"><h2>${T("Glossar", "Glossary")}</h2><p>${T("Die wichtigsten Begriffe, mit Bild. Antippen zeigt die Erklärung.", "The key terms, with pictures. Tap one for the explanation.")}</p></div>
     <div class="filterbar"><div class="fb-row"><label class="sr" for="glQ">${T("Begriff suchen", "Search terms")}</label><input type="search" id="glQ" placeholder="${T("Begriff suchen …", "Search terms …")}"></div><div class="fb-row pillrow" id="glCats">${cats.map(c => `<button type="button" class="chip-btn ${c === gc ? "on" : ""}" data-gc="${E(c)}">${E(catLabel(c))}</button>`).join("")}</div></div>
     <p class="hint" id="glCount"></p><div class="gw-grid" id="glList"></div>`;
   $("#glQ").addEventListener("input", e => { gq = e.target.value; drawGloss(); });

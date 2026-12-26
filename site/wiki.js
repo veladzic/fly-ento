@@ -68,7 +68,7 @@
   /* Nachschlagen: nur noch die Ressourcen */
   const host = $("#tab-wiki");
   const res = W.filter(c => c.id === "ressourcen").flatMap(c => c.nodes);
-  host.innerHTML = `<div class="page-head"><h2>${T("Ressourcen", "Resources")}</h2><p>${T("Eigene Unterlagen zum Nachlesen. Die Wiki-Artikel stehen jetzt bei ihren Themen: Insektenkunde bei den Insekten, Haken, Material, Bindetechniken und Anatomie bei „Fliegen binden“, Fischen bei Gewässer lesen, Vorfach und Technik nach Stadium.", "Your own material to read. The wiki articles now sit with their topics: entomology with the insects, hooks, materials, tying techniques and anatomy under “Fly tying”, fishing under reading water, leader and technique by stage.")}</p></div>
+  host.innerHTML = `<div class="page-head"><h2>${T("Ressourcen", "Resources")}</h2><p>${T("Quellen aller Seiten, Bildnachweise und der Ordner mit eigenen Unterlagen.", "Sources of every page, image credits and the folder with your own material.")}</p></div>
     <div class="wk">${res.map(n => `<article class="wk-art"><h3>${esc(n.t)}</h3>${body(n)}</article>`).join("")}
     <article class="wk-art" id="srcIndex"><h3>${T("Quellen", "Sources")}</h3><p class="src-intro">${T("Alle Nachweise der Seiten, nach Seite geordnet. Beispielvideos stehen weiter auf den Seiten selbst. Bücher und allgemeine Grundlagen ohne Link.", "All references of the pages, sorted by page. Example videos stay on the pages themselves. Books and general background without a link.")}</p><div id="srcPages"></div></article>
     <article class="wk-art" id="credits"><h3>${T("Bildnachweis", "Image credits")}</h3><section><dl class="wk-dl">
