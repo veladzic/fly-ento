@@ -653,8 +653,8 @@ const FlyModel = (function () {
     /* Perlen auf der Schlaufe: Halbmesser und Zahl; at = Punkt u hinter dem Schenkelende, v darüber */
     const lift = H.w / 2 + 0.75, at = (u, v, z) => [q0.x + d0[0] * u + n0[0] * (v + lift), q0.y + d0[1] * u + n0[1] * (v + lift), z || 0];
     const J = at(uE, 0), da = a0 - 0.045, ca = Math.cos(da), sa = Math.sin(da), mv = (x, y) => { x = (x - B.eye[0]) * k; y = (y - B.eye[1]) * k; return [J[0] + ca * x - sa * y, J[1] + sa * x + ca * y]; }, turn = v => { if (v) for (let i = 0; i < v.length; i += 3) { const x = v[i], y = v[i + 1]; v[i] = ca * x - sa * y; v[i + 1] = sa * x + ca * y; } }, move = p => { for (let i = 0; i < p.length; i += 3) { const m = mv(p[i], p[i + 1]); p[i] = m[0]; p[i + 1] = m[1]; p[i + 2] *= k; } }, nm = n => !raw && (n === "hook" || n === "head") ? "rear" : n;
-    for (const b of B.batches) { move(b.p); turn(b.t); b.q = b.q.map(nm); b.rear = raw; }
-    for (const s of B.solids) { move(s.geo.p); turn(s.geo.n); s.part = nm(s.part); s.rear = raw; }
+    for (const b of B.batches) { move(b.p); turn(b.t); b.q = b.q.map(nm); b.rear = raw; b.back = 1; }
+    for (const s of B.solids) { move(s.geo.p); turn(s.geo.n); s.part = nm(s.part); s.rear = raw; s.back = 1; }
     const box = F ? F.box.slice() : [1e9, 1e9, -1e9, -1e9]; for (const [x, y] of [[0, 1], [0, 3], [2, 1], [2, 3]]) { const m = mv(B.box[x], B.box[y]); box[0] = Math.min(box[0], m[0]); box[1] = Math.min(box[1], m[1]); box[2] = Math.max(box[2], m[0]); box[3] = Math.max(box[3], m[1]); }
     const joint = [], add1 = (geo, mat, color) => joint.push({ geo, mat, part: "rear", color: lin(color) });
     if (joined) {
@@ -663,7 +663,7 @@ const FlyModel = (function () {
       const id = j.color || "red", col = METAL[id] && !PAL[id] ? METAL[id] : HEX.test(id) ? id : (PAL[id] || PAL.red)[1];
       for (let i = 0; i < bn; i++) add1(ball(at(2.6 + br * (2 * i + 1), 0), br), j.material === "glass" ? "glass" : "gloss", col);
     }
-    return { batches: (F ? F.batches : []).concat(B.batches), solids: (F ? F.solids : []).concat(B.solids, joint), vise: F ? F.vise : { p: mv(B.vise.p[0], B.vise.p[1]) }, box, deep: Math.max(F ? F.deep : 0, B.deep * k), size: hk.size, flat: 0, strands: (F ? F.strands : 0) + B.strands, lay: F && F.lay, rlay: B.lay && Object.assign({}, B.lay, { k, wire: B.lay.wire.map(p => mv(p[0], p[1]).concat(0)), P: p => { const q = B.lay.P(p), m = mv(q[0], q[1]); return [m[0], m[1], q[2] * k]; }, ang: x => B.lay.ang(x) + da }) };
+    return { batches: (F ? F.batches : []).concat(B.batches), solids: (F ? F.solids : []).concat(B.solids, joint), vise: F ? F.vise : { p: mv(B.vise.p[0], B.vise.p[1]) }, box, deep: Math.max(F ? F.deep : 0, B.deep * k), size: hk.size, flat: 0, strands: (F ? F.strands : 0) + B.strands, eye: F ? F.eye : B.eye, er: F ? F.er : B.er, pivot: { x: J[0], y: J[1], a: da, k }, lay: F && F.lay, rlay: B.lay && Object.assign({}, B.lay, { k, wire: B.lay.wire.map(p => mv(p[0], p[1]).concat(0)), P: p => { const q = B.lay.P(p), m = mv(q[0], q[1]); return [m[0], m[1], q[2] * k]; }, ang: x => B.lay.ang(x) + da }) };
   }
   return { make, hookLine, gauge, floats, HOOKS: Object.keys(HOOK), lin, Rng, sweep, ball };
 })();

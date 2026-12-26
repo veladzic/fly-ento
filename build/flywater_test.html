@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>Fliege im Wasser prüfen</title>
+<!-- Entwicklungsseite: Einzelbilder aus flywater.js. await film("adams", {cam: "fish", t: [0, 1, 2]}) -->
+<style>body{margin:0;background:#222;color:#eee;font:12px sans-serif}#g{display:grid;grid-template-columns:repeat(var(--c,3),minmax(0,1fr));gap:4px}figure{margin:0}figure canvas{width:100%;display:block}figcaption{font-size:10px;white-space:nowrap;overflow:hidden}#h{position:fixed;left:0;top:0;opacity:.01;pointer-events:none}#h canvas{width:100%;height:100%}</style>
+<body><div id="h"></div><div id="g"></div><script>window.T = (a, b) => a; const photo = f => "../site/fotos/" + f;</script><script src="../site/lib/three.min.js"></script><script src="../site/builder-data.js"></script>
+<script>const V_ = Date.now(); ["fly-model", "fly-render", "flywater"].forEach(f => document.write(`<script src="../site/${f}.js?x=${V_}"><\/script>`));</script>
+<script>
+window.onerror = (m, f, l) => { (window.ERR = window.ERR || []).push(m + " " + l); };
+const H = document.getElementById("h"), G = document.getElementById("g");
+window.film = async (id, o) => {
+  o = o || {}; if (!o.add) G.innerHTML = ""; G.style.setProperty("--c", o.c || 3); H.style.width = (o.w || 640) + "px"; H.style.height = (o.h || 420) + "px"; H.innerHTML = "";
+  const f = typeof id === "string" ? FB.FLIES.find(x => x.id === id) : id, out = []; let say = "";
+  const v = FLYWATER.view(H, { build: { id: f.id, slots: f.slots }, kind: f.type, move: o.move, cam: o.cam, onstep: t => { say = t; }, onfail: e => { out.push("FEHLER " + (e && (e.stack || e.message))); } });
+  for (let i = 0; i < 100 && !(v.moves || out.length); i++) await new Promise(r => setTimeout(r, 40)); if (!v.moves) { v.destroy(); return out; } v.toggle(false); v.pause(true); if (o.zoom) v.zoomBy(o.zoom); if (o.yaw) v.yaw = o.yaw;
+  for (const t of o.t || [1]) { const t0 = performance.now(), c = v.shot(t), q = document.createElement("canvas"), g = document.createElement("figure"), k = document.createElement("figcaption"); q.width = c.width; q.height = c.height; q.getContext("2d").drawImage(c, 0, 0); k.textContent = id + " " + v.move + " t" + t + " " + say + " " + Math.round(performance.now() - t0) + " ms"; g.append(q, k); G.append(g); await new Promise(r => setTimeout(r, 0)); }
+  const i = v.info(); out.push(JSON.stringify({ c: { ...i.c, eye: 0, ed: 0, dent: i.c.dent && i.c.dent.length }, moves: v.moves.map(x => x[0]) })); v.destroy(); return out;
+};
+</script>

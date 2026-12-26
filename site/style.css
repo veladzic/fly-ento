@@ -696,7 +696,7 @@ button.bcard{cursor:pointer}.bcard:hover{border-color:var(--water-e);box-shadow:
 .wb-prop li.ok em{color:var(--other-t)}.wb-prop li.off em{color:var(--land-t)}.wb-prop li [data-fit]{grid-column:1/-1;margin-top:5px;justify-self:start}
 .wb-tip{position:absolute;transform:translate(-50%,-100%);pointer-events:none;background:rgba(20,17,15,.88);color:#fff;font-size:13px;font-weight:600;border-radius:7px;padding:3px 9px;white-space:nowrap}
 .wb-hint{position:absolute;left:0;right:0;bottom:12px;margin:0;text-align:center;font-size:13px;color:rgba(255,255,255,.72);pointer-events:none;padding:0 60px;text-shadow:0 1px 3px rgba(0,0,0,.65)}.wb-view.light .wb-hint{color:#3B372F;text-shadow:none}
-.wb-toast{position:absolute;left:50%;top:14px;transform:translateX(-50%);margin:0;max-width:90%;background:rgba(20,17,15,.9);color:#fff;font-size:14px;border-radius:9px;padding:7px 14px;pointer-events:none}.wb-toast:empty{display:none}
+.wb-toast{position:absolute;z-index:4;left:50%;top:56px;transform:translateX(-50%);margin:0;max-width:90%;background:rgba(20,17,15,.9);color:#fff;font-size:14px;border-radius:9px;padding:7px 14px;pointer-events:none}.wb-toast:empty{display:none}
 .wb-tools{position:absolute;right:10px;bottom:10px;display:flex;flex-direction:column;gap:2px;background:rgba(20,17,15,.55);border-radius:11px;padding:3px}
 .wb-tools .wb-ib{width:34px;height:34px;color:#EFE8DB}.wb-tools .wb-ib:hover{background:rgba(255,255,255,.16);color:#fff}
 /* Hintergrund: beschrifteter Knopf oben links im Bild, die Auswahl bleibt im Bild und scrollt, wenn es niedrig ist */
@@ -704,7 +704,15 @@ button.bcard{cursor:pointer}.bcard:hover{border-color:var(--water-e);box-shadow:
 .wb-bg.wb-menu>div{left:10px;right:auto;top:52px;min-width:0;width:min(300px,calc(100% - 20px));max-height:calc(100% - 60px);overflow:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:6px}
 .wb-bg.wb-menu>div>button{flex-direction:column;gap:3px;min-height:0;padding:4px 2px 5px;font-size:12px;line-height:1.15;font-weight:600;text-align:center;color:var(--soft)}
 .wb-bg img{display:block;width:100%;height:auto;border-radius:7px}.wb-bg.wb-menu>div>button.on{background:var(--water-tint);box-shadow:inset 0 0 0 2px var(--water);color:var(--ink)}
-.wb-fail{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;padding:12px 60px 12px 16px;background:rgba(20,17,15,.82);color:#fff;font-size:14px}.wb-fail p{margin:0}.wb-view:has(.wb-fail) :is(.wb-tools,.wb-bg){display:none}.wb-fail .btn{color:var(--ink)}
+/* Umschalter Bindestock / Im Wasser und die Bedienung im Wasser */
+.wb-view .bstage[hidden]{display:none}#bWater{background:#1c5550}#bWater .wa{position:absolute;inset:0;cursor:grab;touch-action:pan-y;transition:opacity .12s linear}#bWater .wa:active{cursor:grabbing}#bWater .wa:focus-visible{outline:2px solid #BEE8F6;outline-offset:-3px}#bWater .bload{color:#DDF1EC}
+.wv-to,.wv-seg{display:flex;gap:2px;background:rgba(14,22,21,.62);border-radius:11px;padding:3px}.wv-to{position:absolute;right:10px;top:10px;z-index:3}
+:is(.wv-to,.wv-seg) button{border:0;background:none;color:#F1F3EC;font:inherit;font-size:13.5px;font-weight:600;min-height:32px;padding:0 11px;border-radius:8px;cursor:pointer;white-space:nowrap}:is(.wv-to,.wv-seg) button:hover{background:rgba(255,255,255,.14)}:is(.wv-to,.wv-seg) button.on{background:#F1F3EC;color:#1d2624}
+.wv-ui{display:none}.wb-view.water .wv-ui{display:contents}.wv-seg{position:absolute;z-index:3}.wv-seg.wcam{left:10px;top:10px}.wv-seg.wmove{left:10px;bottom:10px}
+.wv-say{position:absolute;z-index:2;left:10px;bottom:56px;margin:0;max-width:calc(100% - 84px);padding:6px 12px;border-radius:10px;background:rgba(14,22,21,.62);color:#fff;font-size:13.5px;line-height:1.3;pointer-events:none}.wv-say:empty{display:none}
+.wb-tools [data-act=wplay]{display:none}.wb-view.water .wb-tools [data-act=wplay]{display:inline-grid}.wb-tools [data-act=wplay] svg{width:18px;height:18px;fill:currentColor}.wb-view.water :is(.wb-bg,.wb-tools [data-act=prop],#bRule,#bMask,#bTip,.wb-hint){display:none}
+.wb-prop .wet-l li{display:block;padding:0}.wb-prop .wet-l li>button[data-part]{grid-template-columns:minmax(0,1fr) auto auto;gap:0 9px;width:100%;min-height:34px;padding:0 9px}.wb-prop .wet-l small{grid-column:auto;min-width:92px}.wet-b{display:flex;gap:3px}.wb-prop .wet-l .wet-b i{width:14px;height:6px;border-radius:3px;background:var(--border)}.wb-prop .wet-l .wet-b i.on{background:var(--water)}
+.wb-fail{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center;padding:12px 60px 12px 16px;background:rgba(20,17,15,.82);color:#fff;font-size:14px}.wb-fail p{margin:0}.wb-view:has(.wb-fail) :is(.wb-tools,.wb-bg,.wv-to){display:none}.wb-fail .btn{color:var(--ink)}
 /* Leiste mit den Teilen der Fliege */
 .wb-parts{display:flex;flex-wrap:wrap;gap:5px;padding:9px 10px;border-top:1px solid var(--border);border-radius:0 0 0 18px}
 .wb-part{display:inline-flex;align-items:center;gap:7px;min-height:34px;border:1px solid var(--border);border-radius:999px;background:var(--card);padding:0 12px 0 6px;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap}
@@ -795,7 +803,8 @@ button.bcard{cursor:pointer}.bcard:hover{border-color:var(--water-e);box-shadow:
   .wb-parts{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;border-radius:0;position:relative}.wb-part{flex:none;min-height:38px}
   .wb-insp{height:auto;min-height:0;overflow:visible;border-left:0;border-top:1px solid var(--border)}
   .wb-tools{flex-direction:row;right:6px;bottom:6px}.wb-bg.wb-menu>div{grid-template-columns:repeat(4,1fr);width:calc(100% - 20px)}.wb-tools .wb-ib{width:36px;height:36px}
-  .wb-hint{text-align:right;bottom:auto;top:11px;left:158px;right:12px;padding:0;line-height:1.3}
+  .wb-hint{text-align:left;bottom:12px;left:12px;right:170px;padding:0;line-height:1.3}
+  .wb-view.water{height:clamp(270px,43vh,440px)}.wb-view.water .wb-tools :is([data-act=zoomin],[data-act=zoomout]){display:none}.wv-seg.wmove{left:6px;bottom:6px}.wv-seg.wcam{left:6px;top:6px}.wv-to{right:6px;top:6px}:is(.wv-to,.wv-seg) button{padding:0 9px;min-height:36px;font-size:13px}.wv-say{left:6px;bottom:54px;max-width:calc(100% - 12px);font-size:13px;padding:5px 11px}
   .wi-seg button{min-height:38px}.wi-f select{min-height:44px;font-size:16px}
   .cp-hex{font-size:16px;width:98px;min-height:40px}.cp-sv{height:150px}
   .wb-about{grid-template-columns:minmax(0,1fr)}

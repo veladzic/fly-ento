@@ -78,7 +78,7 @@
   const colorSet = type => COLSETS[type === "head" ? "thread" : type] || ALL;
 
   /* ---------- Zustand ---------- */
-  let st = { view: "catalog", f: { type: [], era: [], kind: [], diff: [] }, grp: "", q: "", menu: false, lim: 24, y: 0, flyId: null, build: null, name: "", step: 0, sel: "body", cf: "color", tab: "about", undo: [], redo: [], toast: "" };
+  let st = { view: "catalog", f: { type: [], era: [], kind: [], diff: [] }, grp: "", q: "", menu: false, lim: 24, y: 0, flyId: null, build: null, name: "", step: 0, sel: "body", cf: "color", tab: "about", undo: [], redo: [], toast: "", water: false, wcam: "side", wmove: "" };
   const bySlot = (a, b) => FB.SLOT_ORDER.indexOf(a.type) - FB.SLOT_ORDER.indexOf(b.type);
   /* Teile zum Vergleichen: ohne Angaben, die nur den Normalfall wiederholen */
   const plain = l => JSON.stringify(l.map(s => { const o = { ...s }; if (o.enabled === true) delete o.enabled; if (o.style && o.style === defStyle(o)) delete o.style; if (o.hackLen === "med") delete o.hackLen; return o; }));
@@ -287,7 +287,7 @@
     const r = rowOf(id); if (!r) return false; const { f, p } = r, c = recipeOf(r), dlg = $("#dlg");
     $("#dlgBody").innerHTML = `<div class="fs"><div class="dh"><div class="eb mono">${E(p[1])} · ${ERA[f.era]} · ${FB.DIFF[f.diff]}</div><h2 id="dlgTitle">${E(f.name)}</h2><div class="s">${E(f.tag)}</div></div>
       <div class="db"><div><div class="bthumb fs-pic">${picHtml(f.id, true, f.name)}</div>${c ? recPhoto(c) : ""}${factsHtml(r)}</div>
-      <div>${recipeHtml(r)}<div class="actions"><button type="button" class="btn pri" data-bopen="${f.id}">${T("Im Baukasten öffnen", "Open in the builder")}</button><button type="button" class="btn" data-bopen="${f.id}" data-to="bench">${T("Bindeanleitung", "Tying guide")}</button></div></div></div></div>`;
+      <div>${recipeHtml(r)}<div class="actions"><button type="button" class="btn pri" data-bopen="${f.id}">${T("Im Baukasten öffnen", "Open in the builder")}</button><button type="button" class="btn" data-bopen="${f.id}" data-to="bench">${T("Bindeanleitung", "Tying guide")}</button><button type="button" class="btn" data-bopen="${f.id}" data-to="water">${T("Im Wasser ansehen", "See it in the water")}</button></div></div></div></div>`;
     dlg.classList.remove("hidden"); lockBody(); dlg.scrollTop = 0; $("#dlgX").focus({ preventScroll: true }); return true;
   }
   let thumbObs = null;
@@ -416,10 +416,11 @@
         <details class="wb-menu"><summary class="wb-ib" title="${T("Mehr", "More")}" aria-label="${T("Mehr", "More")}">${ICON.more}</summary><div><button type="button" data-act="reset">${own ? T("Neu beginnen", "Start over") : T("Muster zurücksetzen", "Reset pattern")}</button><button type="button" data-act="yaml">${T("Als Datei speichern (YAML)", "Save as a file (YAML)")}</button><label>${T("Aus Datei laden (YAML)", "Load from a file (YAML)")}<input type="file" accept=".yaml,.yml,.txt" data-act="load" class="sr"></label></div></details></div>
       <button type="button" class="wb-guide" data-bench="1"><i>${CASTKIT.ICO.play}</i><span><b>${T("Bindeanleitung", "Tying guide")}</b><small>${T("Jeder Handgriff an der echten Fliege", "Every move on the actual fly")}</small></span>${ICON.back}</button>
       <div class="wb-main"><div class="wb-left">
-          <div class="wb-view${scene === "sketch" ? " light" : ""}" id="bView"><div class="bstage" id="bStage"></div><canvas id="bRule" aria-hidden="true"></canvas><canvas id="bMask" aria-hidden="true"></canvas><span class="wb-tip" id="bTip" hidden></span><p class="wb-hint" id="bHint"></p>
-            <div class="wb-tools" id="bTools">${ib("prop", ICON.rule, T("Proportionen: Hilfslinien zeigen", "Proportions: show guide lines"), `aria-pressed="${!!st.prop}"`)}${ib("zoomin", ICON.plus, T("Vergrößern", "Zoom in"))}${ib("zoomout", ICON.minus, T("Verkleinern", "Zoom out"))}${ib("home", ICON.home, T("Seitenansicht", "Side view"))}</div>${sceneHtml()}<p class="wb-toast" id="bNote" role="status"></p></div>
+          <div class="wb-view${scene === "sketch" ? " light" : ""}${st.water ? " water" : ""}" id="bView"><div class="bstage" id="bStage"></div><div class="bstage" id="bWater" ${st.water ? "" : "hidden"}></div><canvas id="bRule" aria-hidden="true"></canvas><canvas id="bMask" aria-hidden="true"></canvas><span class="wb-tip" id="bTip" hidden></span><p class="wb-hint" id="bHint"></p>
+            <div class="wv-to" role="group" aria-label="${T("Ansicht", "View")}">${[["0", T("Bindestock", "Vise")], ["1", T("Im Wasser", "In the water")]].map(([k, n]) => `<button type="button" class="${!!st.water === (k === "1") ? "on" : ""}" aria-pressed="${!!st.water === (k === "1")}" data-water="${k}">${n}</button>`).join("")}</div><div class="wv-ui" id="bWui">${waterUi()}</div>
+            <div class="wb-tools" id="bTools">${ib("wplay", CASTKIT.ICO.pause, T("Pause", "Pause"))}${ib("prop", ICON.rule, T("Proportionen: Hilfslinien zeigen", "Proportions: show guide lines"), `aria-pressed="${!!st.prop}"`)}${ib("zoomin", ICON.plus, T("Vergrößern", "Zoom in"))}${ib("zoomout", ICON.minus, T("Verkleinern", "Zoom out"))}${ib("home", ICON.home, T("Seitenansicht", "Side view"))}</div>${sceneHtml()}<p class="wb-toast" id="bNote" role="status"></p></div>
           <div class="wb-parts" id="bParts" role="group" aria-label="${T("Teile der Fliege", "Parts of the fly")}">${partsHtml()}</div></div>
-        <aside class="wb-insp" id="bInsp" aria-label="${T("Einstellungen zum Teil", "Settings for the part")}">${propHtml()}${inspHtml()}</aside></div>
+        <aside class="wb-insp" id="bInsp" aria-label="${T("Einstellungen zum Teil", "Settings for the part")}">${topHtml()}${inspHtml()}</aside></div>
       <div id="bWarn"></div></div>
       <div class="wb-tabs" role="group">${tabsOf().map(([k, n]) => `<button type="button" class="${st.tab === k ? "on" : ""}" aria-pressed="${st.tab === k}" data-tab="${k}">${n}</button>`).join("")}</div><div class="wb-tab" id="bTab"></div>`;
   }
@@ -537,11 +538,11 @@
 
   /* ---------- Zeichnen ---------- */
   let stageV = null; /* laufende Ansicht im Hauptbild: {el, v} */
-  function dropStage(keep) { if (stageV && stageV.v) stageV.v.destroy(keep); stageV = null; }
+  function dropStage(keep) { if (stageV && stageV.v) stageV.v.destroy(keep); stageV = null; dropWater(); }
   /* Hauptbild: immer die drehbare Ansicht, sie startet von der Seite. Bis sie bereit ist, steht bei unveränderten Mustern das fertige Bild da */
   const coarse = !!window.matchMedia && window.matchMedia("(pointer:coarse)").matches;
   function paintPreview() {
-    const stage = $("#bStage"); if (!stage) return;
+    const stage = $("#bStage"); if (!stage) return; if (st.water && !noGL) { paintWater(); return; }
     const hint = $("#bHint"), label = st.name + ", " + T("drehbare 3D-Ansicht", "rotatable 3D view");
     if (hint) hint.textContent = noGL || st.picked || st.prop ? "" : coarse ? T("Teil antippen zum Bearbeiten, wischen dreht", "Tap a part to edit it, swipe to rotate") : T("Teil anklicken zum Bearbeiten, ziehen dreht", "Click a part to edit it, drag to rotate");
     if (noGL) { failStage("gl"); return; }
@@ -555,12 +556,53 @@
     }).catch(() => { if (stageV === me) { stageV = null; failStage(noGL ? "gl" : "net"); } });
   }
 
+  /* ---------- Im Wasser: dieselbe Fliege am Vorfach statt am Bindestock (flywater.js) ---------- */
+  let waterV = null; /* {el, v} */
+  function dropWater() { if (waterV && waterV.v) waterV.v.destroy(); waterV = null; }
+  function waterUi() {
+    const v = waterV && waterV.v, seg = (l, on, a, n) => `<div class="wv-seg ${a}" role="group" aria-label="${n}">${l.map(([k, x]) => `<button type="button" class="${k === on ? "on" : ""}" aria-pressed="${k === on}" data-${a}="${k}">${x}</button>`).join("")}</div>`;
+    return seg([["side", T("Seite", "Side")], ["fish", T("Fischblick", "Fish’s view")]], st.wcam, "wcam", T("Blick", "Viewpoint")) + `<p class="wv-say" id="bSay" aria-hidden="true"></p>` + (v && v.moves ? seg(v.moves, v.move, "wmove", T("Bewegung", "Movement")) : "");
+  }
+  /* Knöpfe an die Fliege anpassen: Trockenfliegen treiben und zupfen, Streamer strippen, Nymphen hüpfen */
+  function tuneWater() { const u = $("#bWui"), x = $("#bSay"); if (!u) return; const say = x ? x.textContent : ""; u.innerHTML = waterUi(); $("#bSay").textContent = say; const w = $("#bWet"); if (w) w.outerHTML = waterHtml(); playWater(); }
+  function playWater() { const b = host.querySelector('[data-act="wplay"]'), p = !waterV || !waterV.v || waterV.v.play, n = p ? T("Pause", "Pause") : T("Abspielen", "Play"); if (!b) return; b.innerHTML = p ? CASTKIT.ICO.pause : CASTKIT.ICO.play; b.title = n; b.setAttribute("aria-label", n); }
+  function paintWater() {
+    const el = $("#bWater"); if (!el) return; const hint = $("#bHint"); if (hint) hint.textContent = ""; hideMask();
+    if (waterV && waterV.el === el) { if (waterV.v) waterV.v.update(st.build, flyType()); return; }
+    dropWater(); const me = waterV = { el, v: null }; el.innerHTML = '<p class="hint bload">' + T("Ab ins Wasser …", "Into the water …") + "</p>";
+    const back = t => { if (waterV !== me) return; toWater(false); note(t); };
+    loadFly().then(() => window.FLYWATER ? 0 : loadScript("flywater.js?v=" + BV)).then(() => {
+      if (waterV !== me || !el.isConnected) return;
+      me.v = FLYWATER.view(el, { build: st.build, kind: flyType(), move: st.wmove, cam: st.wcam, label: st.name + ", " + T("bewegte Ansicht im Wasser", "moving view in the water"), onready: () => { [...el.children].forEach(x => { if (x !== me.v.cv) x.remove(); }); }, onstep: t => { const p = $("#bSay"); if (p) p.textContent = t; }, ontune: v => { me.v = v; tuneWater(); }, onfail: () => back(T("Die Ansicht im Wasser läuft auf diesem Gerät gerade nicht.", "The view in the water is not running on this device right now.")) }); playWater(); sync3D();
+    }).catch(() => { if (noGL) { st.water = false; paintPreview(); } back(T("Die Ansicht im Wasser konnte nicht geladen werden.", "The view in the water could not be loaded.")); });
+  }
+  function toWater(on) {
+    if (on && noGL) { note(T("Dafür braucht es die 3D-Ansicht.", "This needs the 3D view.")); return; }
+    st.water = on; const v = $("#bView"); if (!v) return; v.classList.toggle("water", on); $("#bWater").hidden = !on; v.querySelectorAll("[data-water]").forEach(b => { const x = (b.dataset.water === "1") === on; b.classList.toggle("on", x); b.setAttribute("aria-pressed", x); });
+    if (on && st.prop) { st.prop = false; const b = host.querySelector('[data-act="prop"]'); if (b) b.setAttribute("aria-pressed", "false"); drawProp(); if (stageV && stageV.v) stageV.v.reset(); }
+    if (!on) { dropWater(); $("#bWater").innerHTML = ""; } renderUI(true); paintPreview(); sync3D();
+  }
+  /* Einstellungen: was man gerade sieht, und wie stark sich die Teile bewegen */
+  function waterHtml() {
+    const a = waterV && waterV.v && waterV.v.about, S = window.FLYWATER && FLYWATER.SOFT; if (!a || !S) return `<section class="wb-prop wb-wet" id="bWet"><h3>${T("Im Wasser", "In the water")}</h3><p>${T("Wird geladen …", "Loading …")}</p></section>`;
+    const fish = st.wcam === "fish", film = a.kind === "film", l = film ? [] : st.build.slots.filter(s => isOn(s) && s.material && /^(tail|wing|hackle|hackle2|legs|gills|shuck|antennae|flash)$/.test(s.type) || isOn(s) && s.type === "body" && /^(rabbit|mop|rubber)$/.test(s.material)).map(s => [s.type, S[s.material] || 0]).sort((x, y) => y[1] - x[1]).slice(0, 5);
+    const txt = film ? fish ? T("Der Fisch sieht die Luft nur durch ein rundes Fenster über sich. Rundherum spiegelt die Oberfläche den Grund. Dort erkennt er zuerst nur, was durch den Film ins Wasser ragt. Am Rand des Fensters kommen die Flügelspitzen dazu, dahinter wachsen Flügel und Körper zusammen.", "The fish only sees the air through a round window above it. All around it the surface mirrors the bottom. There it first makes out only what pokes through the film into the water. At the edge of the window the wing tips appear, and further in wing and body grow together.")
+      : a.stand ? T("Die aufrechte Hechel steht auf den Spitzen und drückt kleine Dellen in den Film. Der Körper bleibt über dem Wasser.", "The upright hackle stands on its tips and presses small dents into the film. The body stays above the water.")
+      : a.hang ? T("Flügel und Hechel halten die Fliege im Film, der Hinterleib hängt darunter. So sieht eine Fliege aus, die gerade schlüpft.", "Wing and hackle hold the fly in the film, the abdomen hangs below. That is what a hatching insect looks like.")
+      : T("Der Körper liegt flach im Film, nur Flügel oder Rücken schauen heraus.", "The body lies flat in the film, only the wing or back shows above it.")
+      : a.kind === "streamer" ? T("Weiches Material arbeitet auch in der Pause weiter und legt sich beim Zug an. Steifes Haar behält seine Form, dort kommt die Bewegung von der Schnurhand.", "Soft material keeps working during the pause and folds back on the strip. Stiff hair keeps its shape; there the movement comes from your line hand.") + (a.jig ? " " + T("Das Gewicht oben am Kopf dreht die Hakenspitze nach oben.", "The weight on top of the head turns the hook point up.") : "")
+      : a.jig ? T("Der Jighaken schwimmt mit der Spitze nach oben. Deshalb hängt er am Grund seltener als ein normaler Haken.", "The jig hook rides point up. That is why it snags on the bottom less often than a standard hook.") : a.bead ? T("Die Perle zieht den Kopf nach unten, die Hakenspitze zeigt zum Grund.", "The bead pulls the head down, the hook point faces the bottom.") : T("Ohne Perle treibt die Fliege flach und sinkt langsam.", "Without a bead the fly drifts level and sinks slowly.");
+    const word = [T("kaum", "hardly"), T("etwas", "a little"), T("stark", "a lot")];
+    return `<section class="wb-prop wb-wet" id="bWet" aria-label="${T("Im Wasser", "In the water")}"><h3>${film && fish ? T("So sieht der Fisch die Fliege", "What the fish sees") : T("Im Wasser", "In the water")}</h3><p>${txt}</p>${l.length ? `<ul class="wet-l">${l.map(([t, f]) => { const k = f >= .6 ? 2 : f >= .28 ? 1 : 0; return `<li><button type="button" data-part="${t}"><b>${E(NAME_P(t))}</b><span class="wet-b" aria-hidden="true">${[0, 1, 2].map(i => `<i class="${i <= k ? "on" : ""}"></i>`).join("")}</span><small>${T("bewegt sich ", "moves ")}${word[k]}</small></button></li>`; }).join("")}</ul>` : ""}<p class="wet-h">${film && fish ? T("Zieh die Fliege selbst durch den Spiegel ins Fenster.", "Drag the fly through the mirror into the window yourself.") : T("Ziehen dreht die Ansicht. Änderungen am Muster siehst du sofort im Wasser.", "Drag to rotate the view. Changes to the pattern show up in the water right away.")}</p></section>`;
+  }
+  const topHtml = () => st.water ? waterHtml() : propHtml();
+
   /* ---------- Teile in der Ansicht: zeigen, hervorheben, auswählen ---------- */
   let maskT = 0, hover = "", last = null;
   function hideMask() { clearTimeout(maskT); hover = ""; const m = $("#bMask"), t = $("#bTip"); if (m) m.classList.remove("on"); if (t) t.hidden = true; }
   /* Umriss und leichter Schein über dem Teil; x, y = Mauszeiger, sonst sitzt der Name über dem Teil */
   function showMask(t, x, y) {
-    const cv = $("#bMask"), tip = $("#bTip"), v = stageV && stageV.v, g = v && v.drawn ? v.parts() : null, n = g ? g.names.indexOf(t) : -1; clearTimeout(maskT); if (n < 0) { hideMask(); return; }
+    const cv = $("#bMask"), tip = $("#bTip"), v = stageV && stageV.v, g = v && v.drawn && !st.water ? v.parts() : null, n = g ? g.names.indexOf(t) : -1; clearTimeout(maskT); if (n < 0) { hideMask(); return; }
     const W = g.gw, H = g.gh, c = drawMask(cv, W, H, k => g.all[k] >>> n & 1); if (!c) { hideMask(); return; }
     cv.classList.add("on");
     tip.textContent = short(FB.SLOT_DEFS[t].n); tip.hidden = false; const px = x == null ? c[0] / W * g.w : x, py = x == null ? c[1] / H * g.h - 8 : y - 14; tip.style.left = Math.max(50, Math.min(g.w - 50, px)) + "px"; tip.style.top = Math.max(26, py) + "px";
@@ -593,7 +635,7 @@
   function drawProp() {
     const cv = $("#bRule"); if (!cv) return; const sp = st.prop && window.PROP3D && st.meas && stageV && stageV.v && stageV.v.space(); cv.classList.toggle("on", !!sp); if (!sp) return;
     /* Knöpfe im Bild bleiben frei */
-    const b = cv.getBoundingClientRect(), keep = [...host.querySelectorAll("#bView .wb-bg>summary,#bTools")].map(x => { const q = x.getBoundingClientRect(); return [q.left - b.left, q.top - b.top, q.width, q.height]; }); PROP3D.draw(cv, sp, st.meas, keep);
+    const b = cv.getBoundingClientRect(), keep = [...host.querySelectorAll("#bView .wb-bg>summary,#bView .wv-to,#bTools")].map(x => { const q = x.getBoundingClientRect(); return [q.left - b.left, q.top - b.top, q.width, q.height]; }); PROP3D.draw(cv, sp, st.meas, keep);
   }
   function propHtml() {
     if (!st.prop) return ""; const l = st.meas || [], P = window.PROP3D;
@@ -635,7 +677,7 @@
   /* Teile-Leiste und Einstellungen neu aufbauen; der Fokus bleibt auf demselben Bedienelement */
   function renderUI(keep) {
     const p = $("#bParts"), i = $("#bInsp"); if (!p || !i) return; const a = document.activeElement, k = a && host.contains(a) ? ["part", "set", "v", "col", "cf", "drag", "f"].filter(x => a.dataset[x] != null).map(x => `[data-${x}="${CSS.escape(a.dataset[x])}"]`).join("") : "", x = p.scrollLeft, y = i.scrollTop;
-    p.innerHTML = partsHtml(); p.scrollLeft = x; i.innerHTML = propHtml() + inspHtml(); if (keep) i.scrollTop = y; else i.scrollTop = 0;
+    p.innerHTML = partsHtml(); p.scrollLeft = x; i.innerHTML = topHtml() + inspHtml(); if (keep) i.scrollTop = y; else i.scrollTop = 0;
     if (k) { const n = host.querySelector((a.closest("#bParts") ? "#bParts " : "#bInsp ") + k); if (n) n.focus({ preventScroll: true }); }
     const on = p.querySelector(".on"); if (on && (on.offsetLeft < p.scrollLeft || on.offsetLeft + on.offsetWidth > p.scrollLeft + p.clientWidth)) p.scrollLeft = on.offsetLeft - 40;
     for (const [n, l2] of [["undo", st.undo], ["redo", st.redo]]) { const b = host.querySelector(`[data-act="${n}"]`); if (b) b.disabled = !l2.length; }
@@ -708,12 +750,15 @@
     if (t.closest("[data-breset]")) { Object.assign(st, { q: "", grp: "", f: NOF(), lim: 24 }); $("#bQ").value = ""; paintCat(); return; }
     if ((b = t.closest("[data-fx]"))) { const k = b.dataset.fx; if (k === "grp") st.grp = ""; else st.f[k] = st.f[k].filter(v => v !== b.dataset.v); st.lim = 24; paintCat(); $("#bMenu").focus({ preventScroll: true }); return; }
     if (t.closest("[data-bmore]")) { st.lim += 24; paintCat(); return; }
-    if ((b = t.closest("[data-fly]"))) { st.y = scrollY; openFly(b.dataset.fly); scrollTo({ top: 0, behavior: "instant" }); return; }
-    if (t.closest("[data-new]")) { openScratch(); host.scrollIntoView({ block: "start" }); return; }
-    if ((b = t.closest("[data-oset]"))) { const s = saved.find(x => x.sid === b.dataset.oset); if (!s) return; st.flyId = s.flyId && FLY(s.flyId) ? s.flyId : null; st.build = { id: s.flyId || "scratch", custom: !!s.custom, slots: s.slots.map(x => ({ ...x })) }; st.name = s.name; st.view = "build"; fresh(); draw(); return; }
+    if ((b = t.closest("[data-fly]"))) { st.y = scrollY; st.water = false; openFly(b.dataset.fly); scrollTo({ top: 0, behavior: "instant" }); return; }
+    if (t.closest("[data-new]")) { st.water = false; openScratch(); host.scrollIntoView({ block: "start" }); return; }
+    if ((b = t.closest("[data-oset]"))) { const s = saved.find(x => x.sid === b.dataset.oset); if (!s) return; st.water = false; st.flyId = s.flyId && FLY(s.flyId) ? s.flyId : null; st.build = { id: s.flyId || "scratch", custom: !!s.custom, slots: s.slots.map(x => ({ ...x })) }; st.name = s.name; st.view = "build"; fresh(); draw(); return; }
     if ((b = t.closest("[data-del]"))) { saved = saved.filter(x => x.sid !== b.dataset.del); const ok = persistSaved(); draw(); if (!ok) note(NOSAVE()); return; }
     host.querySelectorAll(".wb-menu[open]").forEach(d => { if (!d.contains(t)) d.open = false; });
     if ((b = t.closest("[data-part]"))) { select(b.dataset.part); return; }
+    if ((b = t.closest("[data-water]"))) { const on = b.dataset.water === "1"; if (on !== !!st.water) toWater(on); return; }
+    if ((b = t.closest("[data-wcam]"))) { st.wcam = b.dataset.wcam; if (waterV && waterV.v) waterV.v.setCam(st.wcam); tuneWater(); $("#bWui [data-wcam='" + st.wcam + "']").focus({ preventScroll: true }); return; }
+    if ((b = t.closest("[data-wmove]"))) { st.wmove = b.dataset.wmove; if (waterV && waterV.v) waterV.v.setMove(st.wmove); tuneWater(); $("#bWui [data-wmove='" + st.wmove + "']").focus({ preventScroll: true }); return; }
     if ((b = t.closest("[data-bg]"))) { scene = b.dataset.bg; store.set("flyento.bg", scene); b.parentElement.querySelectorAll("[data-bg]").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); $("#bView").classList.toggle("light", scene === "sketch"); if (window.FlyRender) FlyRender.scene(scene); return; }
     if ((b = t.closest("[data-set]"))) { const f = b.dataset.set, v = b.dataset.v; edit(() => setField(st.sel, f, v)); return; }
     if ((b = t.closest("[data-cf]"))) { st.cf = b.dataset.cf; renderUI(true); return; }
@@ -733,7 +778,8 @@
       else if (a === "undo") travel(st.undo, st.redo);
       else if (a === "redo") travel(st.redo, st.undo);
       else if (a === "prop") { st.prop = !st.prop; b.setAttribute("aria-pressed", st.prop); if (st.prop) showProp(true); else { drawProp(); renderUI(true); homeView(); paintPreview(); } }
-      else if (a === "home" || a === "zoomin" || a === "zoomout") { const v = stageV && stageV.v; if (v) { if (a === "home") homeView(); else v.zoomBy(a === "zoomin" ? 1.3 : 1 / 1.3); } }
+      else if (a === "wplay") { if (waterV && waterV.v) { waterV.v.toggle(); playWater(); } }
+      else if (a === "home" || a === "zoomin" || a === "zoomout") { const v = st.water ? waterV && waterV.v : stageV && stageV.v; if (v) { if (a === "home") st.water ? v.reset() : homeView(); else v.zoomBy(a === "zoomin" ? 1.3 : 1 / 1.3); } }
       else if (a === "yaml") { download(fileBase() + ".yaml", toYaml(), "application/x-yaml"); note(T("YAML-Datei gespeichert.", "YAML file saved.")); }
       else if (a === "reset") { if (st.flyId) openFly(st.flyId); else { st.build = makeScratch(); st.name = T("Meine Fliege", "My fly"); fresh(); persistScratch(); draw(); } }
       else if (a === "copyshop") { if (navigator.clipboard) navigator.clipboard.writeText(shopText()).then(() => note(T("Einkaufsliste kopiert.", "Shopping list copied.")), () => note(T("Kopieren nicht möglich.", "Copying is not possible."))); }
@@ -777,17 +823,24 @@
   window.showCatalog = () => { Object.assign(st, { view: "catalog", q: "", grp: "", f: NOF(), lim: 24, y: 0 }); if (host.dataset.ready) draw(); };
   /* Muster nach Namen: Liste danach filtern, bei genauem Namen gleich das Rezeptblatt dazu */
   window.atlasFind = name => { st.q = name || ""; st.f = NOF(); st.grp = ""; st.lim = 24; st.view = "catalog"; showTab("builder"); host.dataset.ready = "1"; draw(); const q = fold(st.q.trim()), r = q && rows().find(r => fold(r.f.name) === q || r.p[8] && fold(r.p[8]) === q); if (r) openSheet(r.f.id); };
+  /* im Wasser öffnen, von der Suche aus */
+  const openWater = (id, cam) => { st.water = true; st.wcam = cam; st.wmove = ""; openBuilder(id); };
+  (window.SX_LISTS = window.SX_LISTS || []).push({ tab: "builder", skip: "#tab-builder", items: () => [
+    { t: T("Fliege im Wasser ansehen", "See a fly in the water"), sub: T("Baukasten", "Builder"), text: T("Im Fluss, unter Wasser, Strippen, Jiggen, Schwingen, Hüpfen am Grund, Marabou, Hasenfell, Bewegung", "In the river, underwater, strip, jig, swing, hop along the bottom, marabou, rabbit, movement"), show: () => openWater("woolly", "side") },
+    { t: T("Trockenfliege im Oberflächenfilm", "Dry fly in the surface film"), sub: T("Baukasten", "Builder"), text: T("Steht auf den Hechelspitzen, Körper im Film, Hinterleib hängt, Zupfen", "Stands on the hackle tips, body in the film, abdomen hanging, twitch"), show: () => openWater("adams", "side") },
+    { t: T("Fischblick: Fenster und Spiegel", "Fish’s view: window and mirror"), sub: T("Baukasten", "Builder"), text: T("So sieht der Fisch die Fliege von unten, Snellius-Fenster", "How the fish sees the fly from below, Snell’s window"), show: () => openWater("adams", "fish") }] });
   window.recipeSheet = rec => { const r = rows().find(r => r.p[6] === rec); return !!r && openSheet(r.f.id); };
   document.addEventListener("click", e => {
     let b = e.target.closest("[data-sheet]"); if (b) { openSheet(b.dataset.sheet); return; }
-    b = e.target.closest("[data-bopen]"); if (!b) return; if (onBuilder && st.view === "catalog") st.y = pageY(); openBuilder(b.dataset.bopen);
+    b = e.target.closest("[data-bopen]"); if (!b) return; if (onBuilder && st.view === "catalog") st.y = pageY(); st.water = b.dataset.to === "water"; if (b.dataset.cam) st.wcam = b.dataset.cam; if (st.water) st.wmove = b.dataset.move || ""; openBuilder(b.dataset.bopen);
     if (b.dataset.to === "bench") { openBench(); return; }
+    if (b.dataset.to === "water") { scrollTo({ top: 0, behavior: "instant" }); return; }
     if (b.dataset.to) { st.tab = b.dataset.to; draw(); const n = host.querySelector(".wb-tabs"); if (n) scrollTo({ top: n.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--pmt")) || 60) - 8, behavior: "instant" }); }
   });
   const prev = window.onTab;
   /* 3D nur rechnen, wenn man es sieht: ein anderer Reiter oder ein verstecktes Fenster pausiert die Zeichenschleife */
   let onBuilder = location.hash === "#builder";
-  function sync3D() { const p = document.hidden || !onBuilder; if (window.FlyRender) FlyRender.views.forEach(v => v.pause(p || !!bench)); if (!p) wakeOn(); }
+  function sync3D() { const p = document.hidden || !onBuilder; if (window.FlyRender) FlyRender.views.forEach(v => v.pause(p || !!bench || !!st.water && !!stageV && v === stageV.v)); if (waterV && waterV.v) waterV.v.pause(p || !!bench); if (!p) wakeOn(); }
   window.onTab = tab => { if (prev) prev(tab); onBuilder = tab === "builder"; if (onBuilder && !host.dataset.ready) { host.dataset.ready = "1"; draw(); } sync3D(); };
   document.addEventListener("visibilitychange", sync3D);
   if (location.hash === "#builder") { host.dataset.ready = "1"; draw(); }

@@ -208,6 +208,15 @@ const SAPRO = [
     cdcltolive: [T("Trockenfliege", "Dry fly"), T("Helle, olive Eintagsfliegen-Duns", "Pale olive mayfly duns"), "#18–20", T("schlechtes Licht, Äschen und Forellen", "poor light, grayling and trout"), ["baetidae"]],
     cdcblackant: ["Terrestrial", T("Kleine geflügelte Ameise", "Small winged ant"), "#20–22", T("Ameisenflug im Sommer", "ant flights in summer"), ["lasius", "formica"]],
   };
+  /* Ansicht „Im Wasser“: Blick des Fisches und wie sich Materialien bewegen */
+  addSrc("builder", [
+    ["The Field: How does a trout see a fly?", "https://www.thefield.co.uk/?p=44347"],
+    ["Wikipedia: Snell’s window", "https://en.wikipedia.org/wiki/Snell%27s_window"],
+    ["Wikipedia: Klinkhammer", "https://en.wikipedia.org/wiki/Klinkhammer"],
+    ["MidCurrent: Marabou, The Soft Sell", "https://midcurrent.com/?p=724"],
+    ["California Fly Fisher: Making the Right Moves", "https://calflyfisher.com/tips-and-techniques/catchy-ideas-making-the-right-moves/"],
+    ["Umpqua: Why Jig Hooks?", "https://umpqua.com/stories/why-jig-hooks"]
+  ]);
   /* Vorlagen der Hakenformen (Maße in fly-model.js) */
   addSrc("builder", [
     [T("Fulling Mill: Haken ohne Widerhaken", "Fulling Mill: barbless hooks"), "https://www.fullingmill.com/products-us/Fly-Tying-Materials-US/Hooks-US/Barbless-Hooks-US"],
