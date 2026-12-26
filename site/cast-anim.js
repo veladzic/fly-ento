@@ -307,6 +307,7 @@ const CASTKIT = (function () {
         s += path(`M${f1(a[0])} ${f1(a[1])}Q${f1(a[0] - 12)} ${f1(b[1])} ${f1(b[0])} ${f1(b[1])}`, C.bark, 5 * m) + `<g fill="${C.leaf}">${Array.from({length: 13}, (_, i) => `<ellipse cx="${f1(b[0] + (a[0] - b[0]) * i / 13 * 0.7 + 5 * Math.sin(i * 5))}" cy="${f1(b[1] - i * i * 0.35 + 5 * Math.cos(i * 7))}" rx="${5.5 * m}" ry="${3.2 * m}" transform="rotate(${i * 47 % 180} ${f1(b[0] + (a[0] - b[0]) * i / 13 * 0.7)} ${f1(b[1] - i * i * 0.35)})"/>`).join("")}</g>`;
       }
       s += `<ellipse cx="${f1(zi[0])}" cy="${f1(zi[1])}" rx="10" ry="${ob ? 10 : 4}" fill="none" stroke="${C.fly}" stroke-width="${2 * m}"/>`;
+      if (c.src && c.src.rule) s += c.src.rule.map(([ax, ay, bx, by, col]) => path(poly([P([ax, hi ? Math.max(ay, -5) : ay, 0]), P([bx, by, 0])]), col || "#fff", 2 * m, ` stroke-dasharray="${8 * m} ${7 * m}" stroke-opacity="0.9"`)).join("");
       s += path(trail(c.k, a0, b0, P), C.tipc, 2 * m, ` stroke-opacity="${t > c.e ? 0.2 : 0.95}"`);
       if (hi) s += path(smooth(q.map(p => P([p[0], p[1], 0]))), C.dark, 2, ` stroke-opacity="0.3"`);
       if (an) s += path(poly(Q.slice(4)), C.good, 11, ` stroke-opacity="0.65"`);

@@ -140,12 +140,14 @@ window.CAST3D = (function () {
     const abox = new X.Group(); { const f = new X.Mesh(new X.PlaneGeometry(1, 1), flat("#46d07f", 0.20)); f.rotation.x = -PI / 2; const e = flat("#5df095", 0.9); abox.add(f); for (let i = 0; i < 4; i++) abox.add(new X.Mesh(new X.BoxGeometry(1, 0.012, 1), e)); abox.renderOrder = 3; } scene.add(abox);
     const marks = [0, 1, 2, 3].map(() => { const o = add(hoop.geometry, std("#ffffff", {emissive: new X.Color("#8a8f86"), emissiveIntensity: 0.5})); o.rotation.x = PI / 2; return o; });
     const tape = new X.Group(); { const b = new X.Mesh(new X.BoxGeometry(1, 0.012, 0.05), std("#fff3b0", {emissive: new X.Color("#6a5f20"), emissiveIntensity: 0.5})), k = [0, 1].map(() => new X.Mesh(new X.ConeGeometry(0.14, 0.34, 20), std("#ff7a2c"))); tape.add(b, ...k); } scene.add(tape);
+    /* 180-Grad-Regel: gestrichelte Linien auf dem Wasser (rule) */
+    const rule = new X.InstancedMesh(new X.BoxGeometry(1, 0.01, 1), flat("#ffffff", 0.9), 60); rule.frustumCulled = false; rule.renderOrder = 3; scene.add(rule);
     /* Hindernisse je Wurf: Baum hinten, Ast über dem Wasser, Stein */
     const tree = forest([[0, 0, 0.05, 5, 1, 1, 1]], 1), stone = add(sg, std("#8b877c", {roughness: 0.95})), bough = new X.Group(); scene.add(bough);
     S.ready = Promise.all([load("kies", 1), load("gras", 1), load("baum"), load("berge")]).then(q => { ["kies", "gras", "baum", "berge"].forEach((k, i) => { U[k].value = q[i]; }); });
     /* über 12 = Wiese: ebener Boden, kein Wasser, keine Ufersteine */
     const setBank = y => { if (y === yb) return; const a = land.attributes.position, wi = y > 12; for (let i = 0; i < ys.length * 25; i++) { const d = ys[Math.floor(i / 25)], Y = d + y; a.setZ(i, -Y); a.setY(i, wi && d < 0 ? 0.03 + Math.max(0, -Y - 9) * 0.035 : d < 0 && d > -0.9 ? 0.035 * Math.min(1, -d / 0.35) : zs(d)); } a.needsUpdate = true; water.visible = bank.visible = !wi; yb = y; U.yb.value = y; bank.position.z = -y; };
-    return Object.assign(S, {ren, scene, cam, cam2, cv, U, body, arms, hands, blank, grip, reel, line, lead, run, deep, trail, anchor, shade, fly, hoop, arrow, fan, htrail, coils, dots, wind, marks, tape, ghost, start, pdots, abox, tree, stone, bough, setBank, dome, r, nat, mono, sig, fly2});
+    return Object.assign(S, {ren, scene, cam, cam2, cv, U, body, arms, hands, blank, grip, reel, line, lead, run, deep, trail, anchor, shade, fly, hoop, arrow, fan, htrail, coils, dots, wind, marks, tape, ghost, start, pdots, abox, tree, stone, bough, rule, setBank, dome, r, nat, mono, sig, fly2});
   }
   const S = {owner: null, ready: null};
 
@@ -176,7 +178,7 @@ window.CAST3D = (function () {
     function goal(vn, off, cam, W, H) {
       /* Fluss neben dir: der Wurf reicht weit nach vorne und hinten, im schmalen Bild deshalb schräger von hinten */
       const [a0, e0] = vn === "seite" && along() ? (W / H < 1.25 ? [58, 11] : [76, 8]) : VIEWS[vn], sn = c.mir ? -1 : 1, az = (a0 * (vn === "seite" ? 1 : sn) + off[0]) * RAD, el = Math.max(2, Math.min(88, e0 + off[1])) * RAD, d = [Math.sin(az) * Math.cos(el), -Math.cos(az) * Math.cos(el), Math.sin(el)], R = [Math.cos(az), Math.sin(az), 0], V = [-Math.sin(az) * Math.sin(el), Math.cos(az) * Math.sin(el), Math.cos(el)];
-      const dot = (p, b) => p[0] * b[0] + p[1] * b[1] + p[2] * b[2], ty = Math.tan(cam.fov * RAD / 2), tx = ty * W / H, mx = 0.92, top = 0.86, bot = vn === "oben" ? 0.86 : 0.80; const q = pts.map(p => [dot(p, R), dot(p, V), dot(p, d)]);
+      const dot = (p, b) => p[0] * b[0] + p[1] * b[1] + p[2] * b[2], ty = Math.tan(cam.fov * RAD / 2), tx = ty * W / H, mx = 0.92, top = vn === "oben" && along() && H > 220 ? Math.max(0.5, Math.min(0.86, 1 - 148 / H)) : 0.86, bot = vn === "oben" ? 0.86 : 0.80; const q = pts.map(p => [dot(p, R), dot(p, V), dot(p, d)]);
       /* kleinster Abstand, bei dem alle Punkte zwischen den Rändern liegen; waagerecht mittig, senkrecht unten ausgerichtet */
       const fit = D => { let l = -99, r = 99, u = -99, b = 99; q.forEach(([x, y, z]) => { const k = D - z; l = Math.max(l, x - mx * tx * k); r = Math.min(r, x + mx * tx * k); u = Math.max(u, y - top * ty * k); b = Math.min(b, y + bot * ty * k); }); return [l <= r && u <= b, (l + r) / 2, b]; };
       let lo = Math.max(...q.map(p => p[2])) + 1.2, hi = 90; for (let k = 0; k < 22; k++) { const m = (lo + hi) / 2; if (fit(m)[0]) hi = m; else lo = m; }
@@ -223,6 +225,7 @@ window.CAST3D = (function () {
       S.abox.visible = !!bx; if (bx) { const [x1, y1, x2, y2] = bx, w = x2 - x1, l = y2 - y1, k = S.abox.children, q = 0.035; S.abox.position.set((x1 + x2) / 2, 0.022, -(y1 + y2) / 2); k[0].scale.set(w, l, 1); [[0, l / 2, w, q], [0, -l / 2, w, q], [w / 2, 0, q, l], [-w / 2, 0, q, l]].forEach(([x, z, a, b], i) => { k[i + 1].position.set(x, 0, z); k[i + 1].scale.set(a, 1, b); }); }
       S.marks.forEach((m, i) => { m.visible = !!ms[i]; if (ms[i]) m.position.set(ms[i][0], 0.03 + (ms[i][1] < bank() ? 0.07 : 0), -ms[i][1]); });
       S.tape.visible = !!tp; if (tp) { const [a, b] = tp, l = Math.hypot(b[0] - a[0], b[1] - a[1]), T = S.tape.children; T[0].scale.x = l; T[0].position.set((a[0] + b[0]) / 2, 0.11, -(a[1] + b[1]) / 2); T[0].rotation.y = Math.atan2(b[1] - a[1], b[0] - a[0]); [a, b].forEach((p, i) => T[i + 1].position.set(p[0], 0.24, -p[1])); }
+      S.rule.visible = !!e.rule; if (e.rule) { const m4 = new X.Matrix4(), q4 = new X.Quaternion(), ey = new X.Euler(), co = new X.Color(); let n = 0; e.rule.forEach(([x0, y0, x1, y1, col]) => { const l = Math.hypot(x1 - x0, y1 - y0), k = Math.round(l / 0.55); q4.setFromEuler(ey.set(0, Math.atan2(y1 - y0, x1 - x0), 0)); for (let i = 0; i < k && n < 60; i++, n++) { const u = (i + 0.5) / k; S.rule.setMatrixAt(n, m4.compose(new X.Vector3(mix(x0, x1, u), 0.035, -mix(y0, y1, u)), q4, new X.Vector3(l / k * 0.6, 1, 0.055))); S.rule.setColorAt(n, co.set(col || "#ffffff")); } }); S.rule.count = n; S.rule.instanceMatrix.needsUpdate = true; if (S.rule.instanceColor) S.rule.instanceColor.needsUpdate = true; }
       S.wind.visible = !!e.wind; if (e.wind) S.wind.rotation.y = Math.atan2(e.wind.d[1], e.wind.d[0]);
     }
     /* bewegte Zeichen: gibt zurück, woran Beschriftungen hängen können */
@@ -285,7 +288,10 @@ window.CAST3D = (function () {
       if (!text) return;
       /* Beschriftung */
       for (const e in labels) labels[e]._on = false; const N = o.names, d2 = at(2); if (S.hoop.visible) label("ziel", N.ziel, S.hoop.position, 0, vn === "oben" ? -22 : -18, "c3-t"); if (c.s) label("str", N.str, S.arrow.position.clone().add(along() ? new X.Vector3(0.45, 0, 0) : new X.Vector3(c.s < 0 ? -1.5 : 1.5, 0, 0)), along() && vn !== "seite" ? 34 : 0, along() && vn !== "seite" ? 0 : 17, "c3-t"); if (an) label("anker", az ? az[2] : N.anker, fp, 0, 20, c.src?.bad ? "c3-r" : "c3-g"); if (c.d && t > c.d - 0.15 && t < c.d + 0.3) label("dl", N.dl, d2, 34, 0, "c3-y"); (c.lab || []).forEach((l, i) => { if (t < l.t[0] || t > l.t[1] || (l.only && l.only !== vn)) return; const p = l.at ? spot[l.at] : l.i ? at(l.i) : tip, q = l.o || [l.i || l.at ? 0 : 30, l.i || l.at ? 20 : -20]; if (p) label("l" + i, l.txt, p, q[0], q[1], "c3-y"); });
+      /* „Strömung“ nicht unter das kleine Bild schieben */
+      { const l = labels.str, e = o.inset && o.inset(); if (l && l._on && e && e.offsetWidth) { const x = e.offsetLeft, y = e.offsetTop, h = e.offsetHeight; if (l._x < x + e.offsetWidth && l._x + l._w > x && l._y < y + h && l._y + l._h > y) { l._y = y + h + 5; l.style.transform = `translate(${l._x.toFixed(1)}px,${l._y.toFixed(1)}px)`; } } }
       if (c.src?.abox) label("abox", N.box, P([(c.src.abox[0] + c.src.abox[2]) / 2, c.src.abox[3], 0.02]), 0, vn === "oben" ? -14 : -16, "c3-t");
+      if (c.src?.rule) { const u = c.src.rule[0]; label("rule", "180°", P([u[0], mix(u[1], u[3], 0.36), 0.03]), vn === "oben" ? 24 : 0, vn === "oben" ? 0 : 16, "c3-t"); }
       if (c.src) { (c.src.marks || []).forEach((m, i) => { if (m[2]) label("m" + i, m[2], S.marks[i].position, 0, -18, "c3-t"); }); if (c.src.wind) label("wind", T("Wind", "Wind"), S.wind.position, 0, c.src.wind.dy || -34, "c3-t"); }
       const vis = Object.values(labels).filter(e => e._on);
       /* „Strömung“ und „Ziel“ weichen, wenn sie eine andere Beschriftung verdecken würden */

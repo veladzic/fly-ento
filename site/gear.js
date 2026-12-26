@@ -56,7 +56,13 @@
     S45: [["GOV.UK: erlaubtes Gerät", "GOV.UK: tackle rules"], "https://www.gov.uk/freshwater-rod-fishing-rules/tackle-you-can-use"],
     S46: [["Europäische Kommission: Blei", "European Commission: lead"], "https://single-market-economy.ec.europa.eu/news/commission-restricts-lead-fishing-weights-and-lures-protect-people-and-environment-2026-11-12_en"],
     S47: [["GOV.UK: Angellizenz", "GOV.UK: fishing licences"], "https://www.gov.uk/fishing-licences"],
-    S48: [["Wikipedia: Fischereischein", "Wikipedia: Fischereischein"], "https://de.wikipedia.org/wiki/Fischereischein"]
+    S48: [["Wikipedia: Fischereischein", "Wikipedia: Fischereischein"], "https://de.wikipedia.org/wiki/Fischereischein"],
+    S49: [["Guideline: Sighter-Wachs", "Guideline: sighter wax"], "https://www.guidelineflyfish.com/en/hnd-sighter-wax-neon-pink"],
+    S50: [["Tactical Fly Fisher: Sighter-Stifte und Wachs", "Tactical Fly Fisher: sighter markers and wax"], "https://tacticalflyfisher.com/blogs/news/adding-and-removing-sighter-markers-and-wax"],
+    S51: [["Fly Fisherman: Nymphen im flachen Wasser", "Fly Fisherman: nymphing skinny water"], "https://www.flyfisherman.com/editorial/nymphing-skinny-water/152477"],
+    S52: [["MidCurrent: den Sighter schwimmen lassen", "MidCurrent: floating the sighter"], "https://midcurrent.com/?p=51341"],
+    S53: [["MidCurrent: CDC-Fliegen trocknen", "MidCurrent: drying CDC flies"], "https://midcurrent.com/techniques/ask-midcurrent-how-to-dry-cdc-flies/"],
+    S54: [["Global FlyFisher: Fliegen trocknen", "Global FlyFisher: drying your flies"], "https://globalflyfisher.com/node/52558"]
   };
   /* Alle Quellen dieser Seite stehen im Quellen-Verzeichnis (Ressourcen), nicht mehr am Abschnitt */
   const srcs = () => "";
@@ -153,6 +159,12 @@
     floatant: {c: "float", n: ["Schwimmmittel", "Floatant"], pic: ["floatant", "FM-High-Glide-30g-UK", ["Schwimm- und Trockenmittel", "Floatant and desiccant"]], f: [
       ["Gel: vor dem ersten Wurf, sparsam. Flüssig: Trockenfliege vorbehandeln. Pulver oder Trockenmittel: nach einem Fisch oder alle 10 bis 15 Würfe auffrischen.", "Gel: before the first cast, sparingly. Liquid: pre-treat a dry fly. Powder or desiccant: refresh after a fish or every 10 to 15 casts.", ["S10"]],
       ["CDC nur mit Pulver, nie mit Gel. Eine nasse Fliege trocken tupfen, nicht drücken.", "CDC gets powder only, never gel. Blot a wet fly dry, don't squeeze it.", ["S10", "S2"]]]},
+    sighterwax: {c: "float", n: ["Schwimmwachs und Wachsstift", "Floatant wax and wax stick"], go: ["eurocast"], f: [
+      ["Wachsstift: farbiges Wachs aus der Hülse, aufgetragen wie ein Lippenpflegestift. Es macht den Sighter besser sichtbar, setzt eine Tiefenmarke aufs Tippet oder verschiebt den Sighter, wenn du tiefer fischen willst. Es wiegt fast nichts und lässt sich mit einem Tuch abwischen.", "Wax stick: coloured wax in a tube, applied like lip balm. It makes the sighter easier to see, puts a depth mark on the tippet or moves the sighter when you want to fish deeper. It weighs next to nothing and wipes off with a cloth.", ["S49", "S50"]],
+      ["Schwimmwachs oder Fett: Ein gefetteter Sighter liegt in flachem, ruhigem Wasser auf und trägt leichte Nymphen. Schwere Nymphen ziehen ihn unter.", "Floatant wax or grease: a greased sighter rides on shallow, calm water and carries light nymphs. Heavy nymphs pull it under.", ["S51", "S52"]]]},
+    papertowel: {c: "float", n: ["Papiertuch zum Abwischen", "Paper towel for wiping"], f: [
+      ["Trockenfliege: die einfache Alternative zu Schwimm- und Trockenmittel. Erst ein, zwei kurze Leerwürfe, dann die Fliege sanft ins Papiertuch drücken. Nicht reiben, sonst leidet der Flügel. Geht auch bei CDC.", "Dry fly: the simple alternative to floatant and desiccant. First make one or two short false casts, then press the fly gently into the paper towel. Don't rub, or the wing suffers. Works for CDC too.", ["S54", "S53"]],
+      ["Euro-Nymphing: wischt Farbwachs vom Sighter und vom Tippet.", "Euro nymphing: wipes coloured wax off the sighter and tippet.", ["S49"]]]},
     sinkant: {c: "float", n: ["Sinkmittel", "Sinkant"], pic: ["sinkant", "Fullers-Mud-UK", ["Sinkmittel in der Dose", "Sinkant in a tin"]], f: [
       ["Entfettet das Tippet, damit es sinkt und nicht auf der Oberfläche blitzt.", "Degreases the tippet so it sinks and doesn't flash on the surface.", ["S11"]]]},
     shot: {c: "float", n: ["Schrot (bleifrei)", "Split shot (lead-free)"], f: [
@@ -177,6 +189,7 @@
       ["leader", "E", "Um 9 ft mit Spitze 3X bis 4X; bei scheuen Fischen 5X bis 8X.", "About 9 ft with a 3X to 4X tip; 5X to 8X for spooky fish.", ["S1"]],
       ["tippet", "E", "Nylon: weich, legt sich in lockeren Bögen ab und hilft gegen Dragging.", "Nylon: supple, lays down in slack curves and helps against drag.", ["S8"]],
       ["floatant", "E", "Fliege einfetten, bevor sie zum ersten Mal aufs Wasser kommt; für CDC nur Pulver.", "Treat the fly before it first touches the water; powder only for CDC.", ["S10", "S2"]],
+      ["papertowel", "U", "Statt Schwimm- und Trockenmittel: die nasse Fliege sanft ins Papiertuch drücken.", "Instead of floatant and desiccant: press the wet fly gently into the paper towel.", ["S54", "S53"]],
       ["flybox", "E", "Der Deckel darf Hecheln und Posts nicht zerdrücken.", "The lid must not crush hackles or posts.", ["S31"]],
       ["sinkant", "U", "Lässt das Tippet absinken, dann blitzt es nicht neben der Fliege.", "Sinks the tippet so it doesn't flash next to the fly.", ["S11"]]]},
     {id: "ind", n: ["Nymphe mit Bissanzeiger", "Indicator nymphing"], d: ["Die Nymphe treibt tief, ein Schwimmer zeigt den Biss.", "The nymph drifts deep and a float shows the take."], go: ["tech", "tip"], it: [
@@ -191,6 +204,8 @@
       ["euroleader", "E", "Langes, dünnes Monofil; weniger Zug in der Strömung, leichte Nymphen kommen weiter hinaus.", "Long, thin mono; less drag in the current, light nymphs reach farther.", ["S6", "S7"]],
       ["sighter", "E", "Zeigt, wo die Nymphe läuft, und den Biss.", "Shows where the nymph drifts, and the take.", ["S6"]],
       ["tippet", "E", "1,2 bis 2,4 m Fluorocarbon, 5,5X bis 8X; auch Copolymer geht.", "1.2 to 2.4 m of fluorocarbon, 5.5X to 8X; copolymer works too.", ["S6", "S7"]],
+      ["sighterwax", "U", "Wachsstift für Sighter und Tiefenmarke; Schwimmwachs, wenn der Sighter im flachen Wasser aufliegen soll.", "Wax stick for the sighter and a depth mark; floatant wax when the sighter should ride on shallow water.", ["S49", "S51"]],
+      ["papertowel", "U", "Wischt das Wachs wieder ab.", "Wipes the wax off again.", ["S49"]],
       ["flybox", "U", "Dieselben Muster in mehreren Perlengewichten.", "The same patterns in several bead weights.", ["S7"]],
       ["euroline", "U", "Dünne Schnur gleicher Stärke; eine Fliegenschnur ist kein Muss.", "A thin level line; a fly line is optional.", ["S6", "S7"]],
       ["rings", "U", "Manche setzen Ringe an die Enden des Sighters, andere knoten das Tippet direkt an.", "Some put rings at the ends of the sighter, others tie the tippet on directly.", ["S9", "S7", "S8"]]],
@@ -288,6 +303,7 @@
   const DIS = [
     ["**Tippet-Ringe beim Euro-Nymphing:** Die einen empfehlen sie, andere knoten das feine Tippet lieber direkt an oder setzen Ringe nur an die Enden des Sighters.", "**Tippet rings for Euro nymphing:** some recommend them, others prefer to tie fine tippet on directly or only put rings at the ends of the sighter.", ["S9", "S7", "S8"]],
     ["**Streamer-Vorfach:** etwa 9 ft auf der Schwimmschnur und 6 ft auf der Sinkspitze, mindestens 3X; oder nur 90 bis 120 cm kräftiges Fluorocarbon (0X bis 1X) auf Sinkschnüren.", "**Streamer leader:** about 9 ft on a floating line and 6 ft on a sink tip, at least 3X; or only 90 to 120 cm of strong fluorocarbon (0X to 1X) on sinking lines.", ["S12", "S13"]],
+    ["**Fliege trocknen:** Einer Quelle reicht ein Papiertuch, sie hält es für besser als Schüttelpulver. Andere tupfen damit nur vor und nehmen danach Trockenpulver.", "**Drying a fly:** one source is happy with a paper towel and rates it above shake-in powder. Others only blot with it first and then use desiccant.", ["S54", "S53"]],
     ["**Schnurpflege:** Die einen tragen nach dem Reinigen ein Pflegemittel auf, andere raten davon ab.", "**Line care:** some apply a dressing after cleaning, others advise against it.", ["S37", "S36"]],
     ["**Temperaturgrenzen:** Je nach Quelle beginnt der Stress für Forellen bei etwa 18 bis 20 °C, Behörden schränken teils erst bei etwa 23 °C ein.", "**Temperature limits:** depending on the source, trout get stressed from about 18 to 20 °C, while some agencies only restrict fishing at about 23 °C.", ["S33", "S34"]],
     ["**Glasfarben** sind Richtwerte, keine festen Regeln.", "**Lens colours** are a guide, not fixed rules.", ["S28"]]

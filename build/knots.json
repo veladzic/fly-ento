@@ -385,8 +385,8 @@
    "en": "Dropper loop, Springerknoten"
   },
   "use": {
-   "de": "Bildet eine abstehende Schlaufe mitten im Vorfach. Daran hängst du einen Seitenarm, eine zusätzliche Fliege oder ein Blei ein.",
-   "en": "Makes a loop that stands out from the middle of the leader. Use it to attach a dropper, an extra fly or a weight."
+   "de": "Bildet eine abstehende Schlaufe mitten im Vorfach. Daran hängst du einen Seitenarm, eine zusätzliche Fliege oder ein Blei ein. Nach demselben Prinzip verbindet er auch zwei Stücke ähnlicher Stärke, das Ergebnis ist ein Blutknoten.",
+   "en": "Makes a loop that stands out from the middle of the leader. Use it to attach a dropper, an extra fly or a weight. The same principle also joins two pieces of similar diameter, and the result is a blood knot."
   },
   "steps": [
    {
@@ -412,6 +412,10 @@
   ],
   "tips": [
    {
+    "de": "Zwei Stücke verbinden: Enden nebeneinanderlegen und zusammen zehn- bis vierzehnmal verdrillen. In der Mitte eine Öffnung aufhalten, beide Enden in entgegengesetzter Richtung hindurchstecken, anfeuchten und an den Hauptschnüren festziehen.",
+    "en": "To join two pieces: lay the ends side by side and twist them together ten to fourteen times. Open a hole in the middle, pass both ends through it in opposite directions, moisten and pull the standing lines tight."
+   },
+   {
     "de": "Wie viele Wicklungen passen, hängt vom Schnurdurchmesser ab: Bei sehr dicker, steifer Schnur lässt sich der Knoten mit zu vielen Wicklungen kaum noch zuziehen.",
     "en": "How many wraps work depends on line diameter: with very thick, stiff line the knot hardly tightens if you use too many wraps."
    },
@@ -424,6 +428,10 @@
    [
     "Springerknoten (Dr. Catch)",
     "https://www.doctor-catch.com/de/angelknoten-und-montagen/springerknoten"
+   ],
+   [
+    "Blood Knot, alternative method (Animated Knots)",
+    "https://www.animatedknots.com/blood-knot"
    ]
   ],
   "anim": "https://www.doctor-catch.com/de/angelknoten-und-montagen/springerknoten"
