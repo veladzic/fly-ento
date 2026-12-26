@@ -163,7 +163,8 @@ window.CAST3D = (function () {
 
   /* Blickrichtung je Ansicht: Winkel um den Angler (0 = von hinten, 90 = von rechts), Höhe in Grad.
      Seiten „Streamer führen“ und „Anhieb, Drill & Landung“ (fuehren.js): c.cam = eigene Blickrichtung und c.fit = Punkte für den Ausschnitt, beides je Ansicht; c.inn = Ecke für das kleine Bild;
-     rod() darf zusätzlich face (Blickrichtung des Körpers, im Bogenmaß nach rechts), lh (Schnurhand), slack (lose Schnur an der Schnurhand) und wade (Wassertiefe am Standplatz) liefern */
+     rod() darf zusätzlich face (Blickrichtung des Körpers, im Bogenmaß nach rechts), lh (Schnurhand), slack (lose Schnur an der Schnurhand), wade (Wassertiefe am Standplatz), lean (Vorbeugen), free (Schnurhand hält etwas anderes) und rod: false (ohne Rute) liefern;
+     c.prop = {build(THREE) → Körper, draw(Körper, t, Lagen)} für Fisch und Kescher */
   const VIEWS = {seite: [84, 6], hinten: [7, 14], oben: [0, 84], stromab: [-90, 8]};
   function view(box, o) {
     const lab = document.createElement("div"), labels = {}; lab.className = "c3-labs"; lab.setAttribute("aria-hidden", "true");
@@ -198,7 +199,7 @@ window.CAST3D = (function () {
         if (c.inn && vn !== "oben") best = c.inn; box = C[best]; e.dataset.c = best;
       }
       if (c.s) { const s = Math.sign(c.s), ok = p => { const q = at(p); return Math.abs(q[0]) < 0.94 && q[1] > -0.93 && q[1] < 0.8 && !(box && q[0] > box[0] && q[0] < box[2] && q[1] > box[1] && q[1] < box[3]); };
-        let hit = null; if (along()) for (const x of [2.8, 3.8, 2, 5, 6.5]) { for (let y = 8; y > -3 && !hit; y -= 0.3) if (ok([x, y, 0]) && ok([x, y - 4, 0])) hit = [x, y - 0.5]; if (hit) break; } else for (const y of c.fit && vn !== "oben" ? [3.4, 2.8, 2.3, 1.9] : [2.6, 3.6, 1.7, 5]) { for (let x = 9; x > -4 && !hit; x -= 0.3) if (ok([-s * x, bank() + y, 0]) && ok([-s * (x - 4), bank() + y, 0])) hit = [-s * (x - 0.5), bank() + y]; if (hit) break; }
+        let hit = null; if (along()) for (const x of [2.8, 3.8, 2, 5, 6.5]) { for (let y = 8; y > -3 && !hit; y -= 0.3) if (ok([x, y, 0]) && ok([x, y - 4, 0])) hit = [x, y - 0.5]; if (hit) break; } else for (const y of c.src?.flow ? [3.5, 3.2, 2.9, 2.6] : c.fit && vn !== "oben" ? [3.4, 2.8, 2.3, 1.9] : [2.6, 3.6, 1.7, 5]) { for (let x = 9; x > -4 && !hit; x -= 0.3) if (ok([-s * x, bank() + y, 0]) && ok([-s * (x - 4 * (c.src?.flow || 1)), bank() + y, 0])) hit = [-s * (x - 0.5), bank() + y]; if (hit) break; }
         S.arrow.position.set(...(hit ? [hit[0], 0.03, -hit[1]] : along() ? [2.8, 0.03, -3] : [-s * 3, 0.03, -(bank() + 2.6)])); }
     }
     const same = () => { const h = main(); if (!cur) return h; let a = h.az; while (a - cur.az > PI) a -= 2 * PI; while (a - cur.az < -PI) a += 2 * PI; h.az = a; return h; };
@@ -215,7 +216,7 @@ window.CAST3D = (function () {
     const go = (v, quick) => { vn = v; off = [0, 0]; if (S.owner === me && c) layout(); if (o.onturn) o.onturn(false); if (S.owner !== me || !cur || !c) { cur = null; return; } from = cur; to = same(); ct = 0; ct0 = performance.now(); if (quick || RM.matches) { cur = to; ct = 1; } };
     const turn = (dx, dy) => { off = [off[0] + dx, Math.max(-30, Math.min(80, off[1] + dy))]; const g = main(); g.D = Math.max(g.D, 6); cur = to = g; ct = 1; if (o.onturn) o.onturn(true); };
     function setup() {
-      if (!c || S.owner !== me) return; S.setBank(bank()); extras(); const f = c.s ? 0.55 * Math.sign(c.s) : 0.16; S.U.fl.value.set(f, 0); S.arrow.visible = !!c.s; S.arrow.rotation.y = along() ? -PI / 2 : c.s < 0 ? PI : 0;
+      if (!c || S.owner !== me) return; S.setBank(bank()); extras(); const f = c.s ? 0.55 * Math.sign(c.s) : 0.16; S.U.fl.value.set(f, 0); S.arrow.visible = !!c.s; S.arrow.scale.setScalar(c.src?.flow || 1); S.arrow.rotation.y = along() ? -PI / 2 : c.s < 0 ? PI : 0;
       /* Fluss neben dir, er kommt auf dich zu: die ganze Landschaft dreht sich um 90 Grad */
       S.nat.rotation.y = along() ? -PI / 2 : 0; S.U.sun.value.set(...(along() ? [SUN.z, SUN.x, SUN.y] : [SUN.x, -SUN.z, SUN.y])); { const g = !!(c.src && c.src.rig); S.run.material.color.set(g ? "#f4f7ee" : "#ffe13a"); S.run.material.emissive.set(g ? "#8d9288" : "#c9a400"); }
       const T = c.target; S.hoop.position.set(T[0], 0.03, -T[1]); S.tree.visible = !!c.tree; if (c.tree) { const [y, w, h] = c.tree, a = S.tree.geometry.attributes; a.ip.setXYZW(0, 0, y, 0.05, h); a.it.setXYZ(0, 1, w / h / 0.60, 1); a.ip.needsUpdate = a.it.needsUpdate = true; }
@@ -262,8 +263,8 @@ window.CAST3D = (function () {
     function pose(t, w, cam, H, text) {
       const r = o.rod(c, t), bare = !!c.bare, L = bare ? null : o.line(c, t), hand = P(r.hand), tip = P(r.tip), ctl = P(r.c), dir = ctl.clone().sub(hand).normalize(), px = p => { return cam.position.distanceTo(p) * 2 * Math.tan(cam.fov * RAD / 2) / H; }, un = px(P([0, 2, 1]));
       /* Körper lehnt sich etwas mit */
-      const lean = Math.max(-0.06, Math.min(0.10, (r.hand[1] - 0.12) * 0.22)); const fa = r.face || 0, fc = Math.cos(fa), fs = Math.sin(fa), at0 = r.at || [0, 0], fr = p => new X.Vector3(p[0] * fc + p[1] * fs + at0[0], p[2], -(p[1] * fc - p[0] * fs + at0[1])), po = p => fr(p).sub(fr([0, 0, 0])), wade = r.wade || 0; S.body.rotation.set(-lean, -fa, 0, "YXZ"); S.body.position.set(at0[0], 0.035 - wade, -at0[1]);
-      const sh = s => { const p = fr([s * 0.195, -0.005 + 1.4 * Math.sin(lean), 1.455 - wade]); return p; };
+      const lean = r.lean != null ? r.lean : Math.max(-0.06, Math.min(0.10, (r.hand[1] - 0.12) * 0.22)), noRod = r.rod === false; const fa = r.face || 0, fc = Math.cos(fa), fs = Math.sin(fa), at0 = r.at || [0, 0], fr = p => new X.Vector3(p[0] * fc + p[1] * fs + at0[0], p[2], -(p[1] * fc - p[0] * fs + at0[1])), po = p => fr(p).sub(fr([0, 0, 0])), wade = r.wade || 0; S.body.rotation.set(-lean, -fa, 0, "YXZ"); S.body.position.set(at0[0], 0.035 - wade, -at0[1]);
+      const sh = s => { const p = fr([s * 0.195, -0.005 + 1.4 * Math.sin(lean), 1.455 * (r.lean != null ? Math.cos(lean) : 1) - wade]); return p; };
       const arm = (i, s, target, pole) => { const a = sh(s), [e, h] = IK(a, target, 0.30, 0.285, pole), m = curve([a.clone().add(new X.Vector3(-s * 0.05, 0.01, 0)), a.clone().lerp(e, 0.5), e, e.clone().lerp(h, 0.55), h], 16); S.arms[i].set(m, k => k === 0 ? 0.030 : mix(0.054, 0.034, k / 15)); const H2 = S.hands[i]; H2.position.copy(h); H2.scale.set(0.038, 0.046, 0.038); return h; };
       const hR = arm(0, 1, hand, po([0.35, -0.25, -1])); let lh = null;
       if (c.hl) { const u = o.num(c.hl, t, 1); lh = P([mix(r.hand[0] - 0.24, -0.30, u), mix(r.hand[1] + 0.06, 0.10, u), mix(r.hand[2] - 0.22, 0.86, u)]); } else lh = r.lh ? P(r.lh) : fr([-0.10, 0.27, 1.02 - wade]);
@@ -273,10 +274,11 @@ window.CAST3D = (function () {
       S.grip.set([-0.13, -0.1, -0.03, 0.05, 0.12, 0.15].map(k => hR.clone().addScaledVector(dir, k)), i => Math.max([0.014, 0.019, 0.0175, 0.0185, 0.016, 0.010][i], un * 1.9)); const side = new X.Vector3().crossVectors(dir, new X.Vector3(0, 0, -1)); const dn = Math.abs(dir.y) > 0.97 ? new X.Vector3(0, 0, -1) : new X.Vector3(0, -1, 0).addScaledVector(dir, dir.y).normalize(); if (r.d[1] < 0) dn.set(0, 0, -1).addScaledVector(dir, dir.z).normalize(); S.reel.position.copy(hR).addScaledVector(dir, -0.10).addScaledVector(dn, 0.072); side.crossVectors(dir, dn); S.reel.quaternion.setFromRotationMatrix(new X.Matrix4().makeBasis(dn, dir, side.negate()));
       [S.line, S.lead, S.fly, S.shade].forEach(x => { x.visible = !bare; }); [S.ghost, S.start, S.pdots].forEach(x => { x.visible = bare; });
       const rig = !bare && c.src && c.src.rig; [S.mono, S.fly2].concat(S.sig).forEach(x => { x.visible = !!rig; }); if (rig) S.line.visible = false;
+      if (S.propC !== c) { if (S.prop) S.scene.remove(S.prop); S.propC = c; S.prop = c.prop ? c._prop || (c._prop = c.prop.build(X)) : null; if (S.prop) S.scene.add(S.prop); }
       if (bare) { way(t, un); return; }
-      S.run.visible = !!c.hl || !!r.lh; if (c.hl) S.run.set(curve([lh, lh.clone().lerp(B[7], 0.5), B[7]], 12), () => un * 0.8);
+      S.run.visible = !!c.hl || !!r.lh && !r.free; if (c.hl) S.run.set(curve([lh, lh.clone().lerp(B[7], 0.5), B[7]], 12), () => un * 0.8);
       /* Einstrippen: Schnur vom Leitring über den Finger der Rutenhand zur Schnurhand, der Rest hängt lose herab */
-      else if (r.lh) { const f = hR.clone().addScaledVector(dir, 0.05).addScaledVector(dn, 0.02); S.run.set(curve([lh, lh.clone().lerp(f, 0.55), f, f.clone().lerp(B[7], 0.6), B[7]], 12), () => un * 0.9); }
+      else if (r.lh && !r.free) { const f = hR.clone().addScaledVector(dir, 0.05).addScaledVector(dn, 0.02); S.run.set(curve([lh, lh.clone().lerp(f, 0.55), f, f.clone().lerp(B[7], 0.6), B[7]], 12), () => un * 0.9); }
       /* Schnur: ab der Spitze glatt durch die Stützpunkte, das letzte Stück ist das Vorfach */
       const TR = track([tip].concat(L.map(p => P([p[0], p[1], c.deep ? p[2] : Math.max(p[2], 0.018)])))), Q = TR.getSpacedPoints(122), at = i => TR.getPoint(i / 5); if (!c.deep) Q.forEach(p => { const f = Math.max(0.018, un * 1.3) + 0.05 * Math.max(0, Math.min(1, (0.05 - off0(p)) / 0.3)); if (p.y < f) p.y = f; });
       S.line.set(Q.slice(0, 94), i => Math.max(0.006, un * mix(1.4, 1.0, i / 93))); S.lead.set(Q.slice(93), () => un * 0.72); const fp = Q[122]; S.fly.position.copy(fp); S.fly.scale.setScalar(Math.max(0.022, un * 3.4));
@@ -288,11 +290,12 @@ window.CAST3D = (function () {
       const az = c.src && c.src.az, an = az ? t >= az[0] && t <= az[1] : t >= c.a && t <= c.f; S.anchor.visible = an; if (an) { const a1 = c.src?.ab || 4; S.anchor.material.color.set(c.src?.bad ? "#ff5a45" : "#3fd07a"); S.anchor.set(Array.from({length: 16}, (_, i) => at(a1 + (5 - a1) * i / 15).setY(0.03)), () => Math.max(0.05, un * 4.2)); }
       /* Ringe, wo die Fliege aufsetzt */
       let k = 0; S.U.ring.value.forEach(v => v.set(0, 0, 0, 0)); lands.forEach(u => { const g = t - u; if (g > 0 && g < 1.6 && k < 3) { const p = o.line(c, u)[4]; if (off0(P(p)) > 0) S.U.ring.value[k++].set(along() ? -p[1] : p[0], along() ? p[0] : p[1], 0.05 + g, Math.pow(1 - g / 1.6, 1.5)); } });
-      const spot = signs(t, w, un, hR, lh);
+      const spot = signs(t, w, un, hR, lh); [S.blank, S.grip, S.reel].forEach(x => { x.visible = !noRod; }); if (noRod) [S.line, S.lead, S.fly, S.shade, S.run, S.deep].forEach(x => { x.visible = false; });
+      if (S.prop) c.prop.draw(S.prop, t, {X, P, hand: hR, lh, fly: fp});
       if (r.slack) { const g = off0(lh) > -0.05 ? 0.02 : 0.07, q = lh.clone().add(po([0.02, 0.10, 0])).setY(g), k = Math.min(1, r.slack / 2.5), R0 = 0.10 + 0.16 * k; S.coils[0].visible = true; S.coils[0].set(curve([lh, lh.clone().lerp(q, 0.45).add(po([-0.05, 0.01, 0])), q.clone().setY(g + 0.05)].concat(Array.from({length: 9}, (_, i) => { const a = i / 8 * 4.4 * PI * (0.25 + 0.75 * k); return q.clone().add(new X.Vector3(Math.cos(a) * R0 * (1 + 0.12 * i / 8) - R0, 0.004 * i, Math.sin(a) * R0 * 0.8)); })), 22), () => Math.max(0.004, un * 0.8)); }
       if (!text) return;
       /* Beschriftung */
-      for (const e in labels) labels[e]._on = false; const N = o.names, d2 = at(2); if (S.hoop.visible) label("ziel", N.ziel, S.hoop.position, 0, vn === "oben" ? -22 : -18, "c3-t"); if (c.s) label("str", N.str, S.arrow.position.clone().add(along() ? new X.Vector3(0.45, 0, 0) : new X.Vector3(c.s < 0 ? -1.5 : 1.5, 0, 0)), along() && vn !== "seite" ? 34 : 0, along() && vn !== "seite" ? 0 : 17, "c3-t"); if (an) label("anker", az ? az[2] : N.anker, fp, 0, 20, c.src?.bad ? "c3-r" : "c3-g"); if (c.d && t > c.d - 0.15 && t < c.d + 0.3) label("dl", N.dl, d2, 34, 0, "c3-y"); (c.lab || []).forEach((l, i) => { if (t < l.t[0] || t > l.t[1] || (l.only && l.only !== vn)) return; const p = l.at ? spot[l.at] : l.i ? at(l.i) : tip, q = l.o || [l.i || l.at ? 0 : 30, l.i || l.at ? 20 : -20]; if (p) label("l" + i, l.txt, p, q[0], q[1], "c3-y"); });
+      for (const e in labels) labels[e]._on = false; const N = o.names, d2 = at(2); if (S.hoop.visible) label("ziel", N.ziel, S.hoop.position, 0, vn === "oben" ? -22 : -18, "c3-t"); if (c.s) label("str", N.str, S.arrow.position.clone().add(along() ? new X.Vector3(0.45, 0, 0) : new X.Vector3((c.s < 0 ? -1.5 : 1.5) * (c.src?.flow || 1), 0, 0)), along() && vn !== "seite" ? 34 : 0, along() && vn !== "seite" ? 0 : 17, "c3-t"); if (an) label("anker", az ? az[2] : N.anker, fp, 0, 20, c.src?.bad ? "c3-r" : "c3-g"); if (c.d && t > c.d - 0.15 && t < c.d + 0.3) label("dl", N.dl, d2, 34, 0, "c3-y"); (c.lab || []).forEach((l, i) => { if (t < l.t[0] || t > l.t[1] || (l.only && l.only !== vn)) return; const p = l.at ? spot[l.at] : l.i ? at(l.i) : tip, q = l.o || [l.i || l.at ? 0 : 30, l.i || l.at ? 20 : -20]; if (p) label("l" + i, l.txt, p, q[0], q[1], "c3-y"); });
       /* „Strömung“ nicht unter das kleine Bild schieben */
       { const l = labels.str, e = o.inset && o.inset(); if (l && l._on && e && e.offsetWidth) { const x = e.offsetLeft, y = e.offsetTop, h = e.offsetHeight; if (l._x < x + e.offsetWidth && l._x + l._w > x && l._y < y + h && l._y + l._h > y) { if (y + h + 5 + l._h > H - 4) l._x = x + e.offsetWidth + 6; else l._y = y + h + 5; l.style.transform = `translate(${l._x.toFixed(1)}px,${l._y.toFixed(1)}px)`; } } }
       if (c.src?.abox) label("abox", N.box, P([(c.src.abox[0] + c.src.abox[2]) / 2, c.src.abox[3], 0.02]), 0, vn === "oben" ? -14 : -16, "c3-t");

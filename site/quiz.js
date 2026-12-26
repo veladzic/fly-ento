@@ -97,6 +97,11 @@
     strip: () => { const D = window.FUEHREN && FUEHREN.strip; if (!D) return null; const i = Math.random() * D.length | 0, x = D[i], o = {img: flySrc("wk_strip.webp"), go: ["list", "strip", x.t]};
       if (Math.random() < .5) return make("tech", "strip:" + x.k, [x.t], shuf(D.filter(y => y !== x && !same([["pause", "dead"]], x.k, y.k))).map(y => [y.t]), {q: T("Wie führst du den Streamer hier?", "How do you work the streamer here?"), quote: veil(cut(x.w, 260), x.t), why: P(x.d[2]), ...o});
       return make("tech", "take:" + x.k, [FUEHREN.stripTake[i]], shuf(FUEHREN.stripTake.filter((y, j) => j !== i && !same([[0, 1]], i, j))).map(y => [y]), {q: T("Wann kommt der Biss?", "When does the take come?"), quote: `<b>${T("Streamer: ", "Streamer: ") + esc(x.t)}</b><br>${esc(x.s)}`, why: P(x.d[4]), ...o}); },
+    /* Anhieb erkennen, Fehler finden, Rutenwinkel im Drill */
+    drill: () => { const D = window.FUEHREN && FUEHREN.drill; if (!D) return null; const o = x => ({img: flySrc("wk_drill.webp"), go: ["list", "drill", x.h]}), r = Math.random();
+      if (r < .35) { const l = D.filter(x => x.g), x = one(l), a = y => [cut(y.d[1][1], 110)]; return make("tech", "set:" + x.k, a(x), l.filter(y => y !== x).map(a).concat([[cut(l.find(y => y.k === "streamer").d[4][1], 110)]].slice(x.k === "streamer" ? 1 : 0)), {q: T(`Wie schlägst du hier an: ${x.t}?`, `How do you set the hook here: ${x.t}?`), why: P(x.d[2][1]), ...o(x)}); }
+      if (r < .7) { const x = one(D.filter(y => !y.g)), e = one(x.x); return make("tech", "err:" + x.k, [e], shuf(x.ph).map(y => [y]), {q: T(`Was davon ist ein Fehler: ${x.t}?`, `Which of these is a mistake: ${x.t}?`), why: P(x.s + "."), ...o(x)}); }
+      const x = D.find(y => y.k === "fight"), A = x.d.slice(0, 4), a = one(A); return make("tech", "ang:" + a[0], [cut(a[1], 110)], shuf(A.filter(y => y !== a)).map(y => [cut(y[1], 110)]), {q: T(`Rutenwinkel im Drill: Was gilt für „${a[0]}“?`, `Rod angle in the fight: what is true for “${a[0]}”?`), why: "", ...o(x)}); },
     word: () => { const l = WORDS.filter(w => w[1] === "Technik"); return wordQ("tech", one(l), hard() ? l : WORDS); }
   };
 
@@ -165,7 +170,7 @@
   /* Thema → Fragearten mit Gewicht */
   const GEN = {
     ins: [[7, INS.photo], [1, INS.stage], [1, INS.month], [1, INS.place]], fish: [[4, FISH.photo], [2, FISH.look], [2, FISH.fly], [1, FISH.spawn]], read: [[3, READ.pic], [3, READ.look], [2, READ.fish], [2, READ.water]],
-    tech: [[2, TECHQ.when], [2, TECHQ.strip], [2, TECHQ.rise], [3, TECHQ.word]], cast: [[4, CASTQ.anim], [3, CASTQ.use], [1, CASTQ.wind], [2, CASTQ.fault], [2, CASTQ.lex]], fly: [[4, FLYQ.pic], [2, FLYQ.imit], [2, FLYQ.find]],
+    tech: [[2, TECHQ.when], [2, TECHQ.strip], [2, TECHQ.drill], [2, TECHQ.rise], [3, TECHQ.word]], cast: [[4, CASTQ.anim], [3, CASTQ.use], [1, CASTQ.wind], [2, CASTQ.fault], [2, CASTQ.lex]], fly: [[4, FLYQ.pic], [2, FLYQ.imit], [2, FLYQ.find]],
     tie: [[3, TIEQ.pic], [2, TIEQ.text], [3, TIEQ.tech], [2, TIEQ.tool]], knot: [[3, KNOTQ.pic], [2, KNOTQ.use]], gear: [[3, GEARQ.pic], [3, GEARQ.text], [2, GEARQ.taper]], gloss: [[1, GLOSS.word]]
   };
   const base = id => id.split(":").pop();

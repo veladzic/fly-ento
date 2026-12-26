@@ -186,7 +186,9 @@ window.PERSON = (function () {
     return {pos: new Float32Array(pos), nor: new Float32Array(nor), col: new Float32Array(col), gl: new Float32Array(gl), idx: new Uint32Array(idx)};
   }
   const y0 = S => min(1.1, ...S.map(p => p.lo[1] - 0.02));
-  return {build, grips};
+  /* einzelne freie Hand mit Unterarm für die Unterwasser-Bühne (Zurücksetzen): Finger nach +x, Handfläche nach +y, Daumen nach s · z */
+  const hand = (s, curl) => [net(open([0, 0, 0], [1, 0, 0], [0, 1, 0], s, curl).concat(cap([0, 0, 0], [-0.06, 0, 0], 0.0265, 0.028, 0.02)), 0.0042, {}), net([cap([-0.055, 0, 0], [-0.42, 0, 0], 0.037, 0.052, 0.01)], 0.009, {})];
+  return {build, grips, hand};
   }
 
   /* ---------- Schnittstelle: rechnet im Worker, ohne Worker direkt ---------- */
@@ -204,5 +206,6 @@ window.PERSON = (function () {
     if (geos[pose]) return Promise.resolve(); if (jobs[pose]) return jobs[pose].p;
     const j = jobs[pose] = {}; j.p = new Promise(ok => { j.done = ok; }); const w = worker(); if (w) w.postMessage(pose); else setTimeout(() => { geo(pose); j.done(); }, 0); return j.p;
   }
-  return {geo, ready, has: pose => !!geos[pose], grips: M.grips};
+  const raw = r => { const g = new X.BufferGeometry(); g.setAttribute("position", new X.Float32BufferAttribute(r.p, 3)); g.setAttribute("normal", new X.Float32BufferAttribute(r.n, 3)); g.setIndex(r.i); return g; };
+  return {geo, ready, has: pose => !!geos[pose], grips: M.grips, hand: (s, curl) => M.hand(s, curl).map(raw)};
 })();

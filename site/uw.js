@@ -320,5 +320,8 @@ window.UW = (function () {
     if ("ResizeObserver" in window) new ResizeObserver(() => { if (V === v) kick(); }).observe(box);
     return v;
   }
-  return {supported, view, ready, SPECIES: Object.keys(SP), ease, mix, clamp, get state() { return {S, V, lost}; }};
+  /* für eigene Körper in der Bühne (Kescher, Hände) und den Fisch am Angler (cast3d.js) */
+  const solid = (hex, o) => mat(`varying vec3 vN,vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vN=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*viewMatrix*w;}`, GL + LIT + `varying vec3 vN,vW;uniform vec3 uC;void main(){vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;gl_FragColor=vec4(lit(uC,n,vW,.10,0.),1.);}`, {uC: {value: new X.Vector3(...col(hex))}}, Object.assign({side: X.DoubleSide}, o));
+  const fish = sp => ({geo: fishGeo(sp), tex: skin(sp)});
+  return {supported, view, ready, solid, fish, SPECIES: Object.keys(SP), ease, mix, clamp, get state() { return {S, V, lost}; }};
 })();

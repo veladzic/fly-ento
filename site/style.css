@@ -1779,3 +1779,5 @@ h3.sub.pb-h{margin-top:2px}#pbCard h3{font-size:20px}#pbStg+.hint{margin:6px 0 0
 @media(max-width:640px){.fz-a .cs-in{width:31%}.fz-u.uw{aspect-ratio:16/12.6}.fz-dl div{grid-template-columns:86px minmax(0,1fr)}}
 @media(min-width:900px){.tpick.fz-p{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .fb b,.fb span{overflow-wrap:anywhere;hyphens:auto}
+.fz-p small{display:block;font-size:11px;font-weight:600;color:var(--muted);line-height:1.2}.fz-p.six button img{object-fit:contain}@media(min-width:900px){.tpick.fz-p.six{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.fz-ang{position:absolute;left:10px;top:10px;z-index:3;padding:5px 11px;border-radius:99px;background:rgba(15,34,30,.78);color:#fff;font-size:14px;font-weight:700;pointer-events:none}.tst li{cursor:pointer}
