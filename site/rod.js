@@ -433,7 +433,7 @@
   }
   function load3d() {
     if (r3) return; r3 = "wait";
-    loadThree(RV).then(() => window.ROD3D ? 0 : loadScript("rod3d.js?v=" + RV)).then(() => { ROD3D.mount($("#r3Stage")); r3 = "on"; draw3d(); })
+    loadThree(RV).then(() => window.PERSON ? 0 : loadScript("person3d.js?v=" + RV)).then(() => window.ROD3D ? 0 : loadScript("rod3d.js?v=" + RV)).then(() => { ROD3D.mount($("#r3Stage")); r3 = "on"; draw3d(); })
       .catch(err => { console.error("3D-Ansicht der Rute fehlgeschlagen", err); r3 = "off"; $("#r3Stage").innerHTML = `<p class="rd-hint">${h(T("Die 3D-Ansicht läuft auf diesem Gerät nicht. Das Wichtigste steht darunter.", "The 3D view does not run on this device. The key facts are below."))}</p>`; });
   }
   function drawOut() {

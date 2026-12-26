@@ -2,7 +2,7 @@
 /* Wurf-Szene in 3D (three.js, erst bei Bedarf geladen): Angler, Rute und Schnur am Fluss.
    Bewegung und Schnurform kommen unverändert aus cast-anim.js (o.rod, o.line), hier wird nur gezeichnet.
    Wurfdaten: x quer (+ rechts), y zum Ziel, z Höhe, 1 Einheit = etwa 1 m; three.js: (x, z, -y).
-   Bilder: fotos/ufer_*.webp (build/ufer.html). Person: ROD3D.person("none").
+   Bilder: fotos/ufer_*.webp (build/ufer.html). Person: PERSON.geo("none") aus person3d.js.
    Es gibt eine einzige Bühne; sie wandert in den Rahmen, der gerade gezeichnet wird.
    CAST3D.view(box, o) → {cast(c), draw(t, w), go(Ansicht, sofort), turn(dx, dy), home(), size(), still()}
    still() lässt das letzte Bild als Standbild im Rahmen stehen, bevor die Bühne weiterwandert.
@@ -117,7 +117,7 @@ window.CAST3D = (function () {
     scene.add(new X.HemisphereLight(0xeaf3f7, 0x6f7a54, 0.72)); const key = new X.DirectionalLight(0xfff3dc, 0.78); key.position.copy(SUN).multiplyScalar(12); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); Object.assign(key.shadow.camera, {left: -3.4, right: 3.4, top: 3.6, bottom: -2.4, near: 2, far: 24}); key.shadow.bias = -0.002; key.shadow.normalBias = 0.02; scene.add(key);
     const sg2 = new X.PlaneGeometry(9, 9); sg2.rotateX(-PI / 2); const sm = new X.ShadowMaterial({opacity: 0.34}); sm.depthWrite = false; sm.polygonOffset = true; sm.polygonOffsetFactor = -4; const catcher = add(sg2, sm); catcher.position.y = 0.05; catcher.receiveShadow = true; catcher.renderOrder = 2;
     /* Angler: Körper aus ROD3D, Arme und Hände folgen der Rute */
-    const skin = new X.MeshStandardMaterial({vertexColors: true, roughness: 0.86, metalness: 0}), man = new X.Mesh(window.ROD3D.person("none"), skin); man.rotation.y = PI / 2; man.castShadow = true; man.receiveShadow = true; const body = new X.Group(); body.add(man); scene.add(body);
+    const skin = new X.MeshStandardMaterial({vertexColors: true, roughness: 0.86, metalness: 0}), man = new X.Mesh(window.PERSON.geo("none"), skin); man.rotation.y = PI / 2; man.castShadow = true; man.receiveShadow = true; const body = new X.Group(); body.add(man); scene.add(body);
     const shirt = std("#4f7c86", {roughness: 0.88}), haut = std("#b98f72", {roughness: 0.75}), cork = std("#d2a878", {roughness: 0.9}), dark = std("#2b3033", {roughness: 0.35, metalness: 0.35}), metal = std("#aeb6bb", {roughness: 0.3, metalness: 0.5});
     const cast = o => { o.castShadow = true; scene.add(o); return o; }, arms = [0, 1].map(() => cast(tube(16, 12, shirt))), hands = [0, 1].map(() => { const g = new X.SphereGeometry(1, 16, 12); return cast(new X.Mesh(g, haut)); });
     const blank = cast(tube(34, 8, std("#39443a", {roughness: 0.32, metalness: 0.1}))), grip = cast(tube(6, 12, cork)), reel = new X.Group(); { const c = (r0, h, m, z) => { const o = new X.Mesh(new X.CylinderGeometry(r0, r0, h, 28), m); o.rotation.x = PI / 2; o.position.z = z; o.castShadow = true; reel.add(o); }; c(0.046, 0.030, std("#e3c23b"), 0); c(0.056, 0.005, dark, -0.018); c(0.056, 0.005, dark, 0.018); c(0.016, 0.05, metal, 0); } scene.add(reel);

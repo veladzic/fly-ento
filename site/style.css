@@ -1208,14 +1208,14 @@ details.gl.ty-has-art>summary{padding-left:8px}
 
 /* Ruten-Konfigurator: Rute und Person in 3D */
 .r3-h{margin:0 0 8px;font-weight:700;font-size:16px}
-.r3-stage{position:relative;height:clamp(290px,40vh,360px);background:linear-gradient(#f3f6f3,#fafbf9);border-radius:12px;overflow:hidden;display:grid;place-items:center;-webkit-user-select:none;user-select:none}
+.r3-stage{position:relative;height:clamp(290px,40vh,360px);background:radial-gradient(75% 85% at 50% 58%,#fff 0,#f6f7f8 32%,#dfe2e5 68%,#c2c7cc 100%);border-radius:12px;overflow:hidden;display:grid;place-items:center;-webkit-user-select:none;user-select:none}
 .r3-stage canvas{position:absolute;inset:0;display:block;touch-action:pan-y;cursor:grab}.r3-stage canvas:active{cursor:grabbing}
 .r3-stage:focus-visible{outline:2px solid #1172A6;outline-offset:2px}
 /* die Vergleichsrute steht nur neben der Person */
 .r3-labs{position:absolute;inset:0;pointer-events:none}
 .r3-l{position:absolute;left:0;top:0;white-space:nowrap;font-size:12.5px;line-height:1.2;color:var(--ink);text-align:center;text-shadow:0 0 3px #fff,0 0 3px #fff}
 .r3-rod b{display:block;font-size:15px;color:#1172A6}.r3-rod span{color:var(--soft)}.r3-rod.r3-cmp b{color:var(--soft)}
-.r3-l.r3-tick{font-size:11.5px;color:#66756b}.r3-l.r3-man{font-weight:700;text-align:right}
+.r3-l.r3-tick{font-size:11.5px;color:#4b555e}.r3-l.r3-man{font-weight:700;text-align:right}
 .r3-t{margin:10px 0 0;font-size:15px;line-height:1.45}
 
 /* Fliegen binden: Fotos von Commons mit Angabe */
@@ -1675,7 +1675,7 @@ body.sx-open{overflow:hidden}
 [data-theme=dark] input::placeholder{color:#8A9A91}
 /* helle Inseln: Knöpfe über Bildern und die 3D-Rute behalten dunkle Schrift */
 [data-theme=dark] :is(.rv-b,.cs-re,.k3-re,.cs-views button[aria-pressed=true],.wb-fail .btn,.r3-stage){--ink:#1C2620;--soft:#3B4A41;--muted:#4A5A50;color:#1C2620}
-[data-theme=dark] .wb-fail .btn{background:#fff}[data-theme=dark] .r3-stage{background:linear-gradient(#DDE4DE,#EEF2ED)}
+[data-theme=dark] .wb-fail .btn{background:#fff}[data-theme=dark] .r3-stage{background:radial-gradient(75% 85% at 50% 58%,#eef0f2 0,#e2e5e8 32%,#c6cace 68%,#a3a9af 100%)}
 [data-theme=dark] .map-wrap{background:linear-gradient(#142A33,#101D22)}[data-theme=dark] #worldmap path{stroke:#101D22}[data-theme=dark] #worldmap .reg:is(:hover,:focus,.sel) path{stroke:#fff}
 [data-theme=dark] #worldmap text{stroke:#0C171B;fill:#EAF5F8}
 [data-theme=dark] .grad{background:linear-gradient(90deg,#22343A,#2F6476,#57A5BC,#B9EAF6)}

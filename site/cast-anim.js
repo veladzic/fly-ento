@@ -365,7 +365,7 @@ const CASTKIT = (function () {
     /* 3D erst laden, wenn ein Bild gebraucht wird; klappt es nicht, bleibt das flache Bild */
     function scripts3() {
       const v = SRC.split("?v=")[1] || "1", need = (n, f) => window[n] ? Promise.resolve() : f();
-      return loadThree(v).then(() => need("ROD3D", () => loadScript("rod3d.js?v=" + v))).then(() => need("CAST3D", () => loadScript("cast3d.js?v=" + v))).then(() => { if (!CAST3D.supported()) throw new Error("WebGL2 fehlt"); });
+      return loadThree(v).then(() => need("PERSON", () => loadScript("person3d.js?v=" + v))).then(() => PERSON.ready("none")).then(() => need("CAST3D", () => loadScript("cast3d.js?v=" + v))).then(() => { if (!CAST3D.supported()) throw new Error("WebGL2 fehlt"); });
     }
     const view3 = o => Object.assign({src: f => photo("ufer_" + f + ".webp"), rod: (c, t) => rodAt(c.k, t), line: (c, t) => lineAt(c.k, t, c.deep), num, names: N, bank: G.water}, o);
 
