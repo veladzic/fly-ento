@@ -20,7 +20,7 @@ async function senden(ids) { const r = []; for (const id of ids || Object.keys(B
 /* ---------- Aufnahmeplan: alle Bilder der Wiki-Übersicht und des Glossars, die es nicht schon als Foto oder Fliegenbild gibt ---------- */
 const ROH = {}, kopie = q => { const c = document.createElement("canvas"); c.width = q.width; c.height = q.height; c.getContext("2d").drawImage(q, 0, 0); return c; };
 /* Vorlagen aufnehmen: Name → [Seite, Auswahl, Zeitpunkt, Blick] */
-const WURF = {over: ["overhead", "pick", .7, 0], reach: ["overhead", "reach", .95, 2], slack: ["overhead", "wiggle", .97, 2], spey: ["spey", "snake", .5, 0], terms: ["castlex", "terms", .4, 0], drag: ["castlex", "mend", .3, 2], mend: ["castlex", "mend", .95, 2]};
+const WURF = {over: ["overhead", "pick", .7, 0], reach: ["overhead", "reach", .95, 2], slack: ["overhead", "wiggle", .97, 2], spey: ["spey", "snake", .5, 0], terms: ["castlex", "terms", .4, 0], euro: ["eurocast", "basis", .268, 0], drag: ["castlex", "mend", .3, 2], mend: ["castlex", "mend", .95, 2]};
 const TECHNIK = {n1: ["nymph", 3.2], n2: ["nymph", 5.1], e1: ["emerger", 3.4], e2: ["emerger", 5.9], d1: ["dry", 3.2], d2: ["dry", 4.6], d3: ["dry", 5.5], c1: ["caddis", 3.4], s1: ["spinner", 3.2]};
 async function vorlagen(names) { let tab = ""; for (const n of names) { const w = WURF[n], t = TECHNIK[n]; if (w) { if (tab !== w[0]) { tab = w[0]; await szene(tab, "canvas", 1200); } ROH[n] = kopie(await wurf(...w)); } else if (t) { if (tab !== "tech") { tab = "tech"; await szene(tab, "canvas", 2600); } ROH[n] = kopie(await technik(...t)); } else ROH[n] = kopie((await szene(n, "canvas", 4200))[0]); } return Object.keys(ROH); }
 const schnitt = (id, n, a) => bild(id, ROH[n], a);
@@ -31,7 +31,7 @@ async function setz(x, src, cx, cy, b, rot, al, flt) { const q = await foto(src)
 async function fluss(id, cx, cy, b) { return bild(id, await foto("/site/fotos/fluss_k.webp"), [cx / 2 - b / 2, cy / 1.5 - b / 2, b]); }
 async function zuschnitt() {
   const F_ = n => "/site/fotos/" + n + ".jpg", U_ = n => "/site/fliegen/uw_" + n + ".webp", r = [];
-  schnitt("overhead", "over", [.33, .36, .62]); schnitt("spey", "spey", [0, .26, .60]); schnitt("castlex", "terms", [.05, .46, .66]);
+  schnitt("overhead", "over", [.33, .36, .62]); schnitt("spey", "spey", [0, .26, .60]); schnitt("castlex", "terms", [.05, .46, .66]); schnitt("eurocast", "euro", [.47, .40, .50]);
   schnitt("prey", "prey", [.34, .40, .50]); schnitt("probe", "probe", [.05, .30, .80]); schnitt("tech", "d2", [.33, .18, .52]); schnitt("life", "life", [.12, .24, .76]);
   bild("read", await foto("/site/fotos/fluss_k.webp"), [.06, .10, .84]);
   /* Glossar: Technik */

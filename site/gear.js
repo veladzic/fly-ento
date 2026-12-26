@@ -136,7 +136,7 @@
       ["An manchen reinen Fliegenfischer-Strecken sind solche Montagen nicht erlaubt.", "Such rigs are not allowed on some fly-fishing-only waters.", ["S6"]]]},
     sighter: {c: "line", n: ["Sighter", "Sighter"], go: ["wk:fischen/euro"], pic: ["sighter", "Tactical-Sighter-Yellow-Pink-UK", ["Zweifarbiger Sighter", "Two-colour sighter"]], f: [
       ["Mehrfarbiges Stück im Euro-Vorfach. Es zeigt, wo und wie tief die Nymphe läuft, und den Biss. Ein Tiefenmesser, kein Schwimmer.", "A multi-coloured section in the Euro leader. It shows where and how deep the nymph is drifting, and the take. A depth gauge, not a float.", ["S6"]]]},
-    euroline: {c: "line", n: ["Euro-Schnur", "Euro line"], go: ["wk:fischen/euro"], f: [
+    euroline: {c: "line", n: ["Euro-Schnur", "Euro line"], go: ["wk:fischen/euro", "eurocast"], f: [
       ["Dünne Schnur mit gleicher Stärke. Eine Fliegenschnur ist beim Euro-Nymphing kein Muss.", "A thin level line. A fly line is optional for Euro nymphing.", ["S6", "S7"]]]},
     poly: {c: "line", n: ["Polyleader", "Polyleader"], go: ["spey"], f: [
       ["Kurzes Vorfach mit eigener Sinkrate auf der Schwimmschnur oder dem Spey-Kopf. Wirft sich auf Scandi- und längeren Köpfen besser als auf Skagit.", "A short leader with its own sink rate for a floating line or spey head. It casts better on Scandi and longer heads than on Skagit.", ["S13", "S18"]]]},
@@ -187,7 +187,7 @@
       ["tippet", "U", "Fluorocarbon ist steifer und hält Steinen und Schrot besser stand.", "Fluorocarbon is stiffer and stands up better to rocks and split shot.", ["S8"]],
       ["rings", "U", "Damit hängst du die zweite Fliege schnell an.", "Makes adding the second fly quick.", ["S9"]],
       ["floatant", "U", "Pulver trocknet einen Woll-Bissanzeiger, der zu tief liegt.", "Powder dries out a yarn indicator that rides low.", ["S5"]]]},
-    {id: "euro", n: ["Euro-Nymphing", "Euro nymphing"], d: ["Ohne Schwimmer, mit langem, dünnem Vorfach und direktem Kontakt zur Nymphe.", "No float: a long, thin leader and direct contact with the nymph."], go: ["wk:fischen/euro", "rod"], it: [
+    {id: "euro", n: ["Euro-Nymphing", "Euro nymphing"], d: ["Ohne Schwimmer, mit langem, dünnem Vorfach und direktem Kontakt zur Nymphe.", "No float: a long, thin leader and direct contact with the nymph."], go: ["wk:fischen/euro", "eurocast", "rod"], it: [
       ["euroleader", "E", "Langes, dünnes Monofil; weniger Zug in der Strömung, leichte Nymphen kommen weiter hinaus.", "Long, thin mono; less drag in the current, light nymphs reach farther.", ["S6", "S7"]],
       ["sighter", "E", "Zeigt, wo die Nymphe läuft, und den Biss.", "Shows where the nymph drifts, and the take.", ["S6"]],
       ["tippet", "E", "1,2 bis 2,4 m Fluorocarbon, 5,5X bis 8X; auch Copolymer geht.", "1.2 to 2.4 m of fluorocarbon, 5.5X to 8X; copolymer works too.", ["S6", "S7"]],

@@ -30,6 +30,7 @@ const CASTKIT = (function () {
   const lerp = (a, b, u) => a.map((v, i) => v + (b[i] - v) * u);
   /* Schnurformen aus der Lage der Rutenspitze T:
      W = liegt auf dem Wasser bis zur Fliege (fx, fy); S = gestreckt (g = 1 nach vorne, -1 nach hinten, a = Steigung in Grad);
+     T = straff bis zur Fliege (fx, fy, fz), sag = Durchhang in der Mitte (Nymphe an gespannter Schnur);
      F, B = Schlaufe rollt nach vorne oder hinten ab (u = Anteil abgerollt 0 bis 1, h = Schlaufenhöhe, low = Höhe der Fliege beim Abheben);
      der obere Schenkel ist der mit der Fliege, der untere hängt an der Rutenspitze (inv: umgekehrt, wie im Rückwurf des Ovalwurfs).
      tilt kippt die Wurfebene zur Seite (Grad, sonst wie die Rute), x zieht die Schnur seitlich auf diese Linie, L = Schnurlänge,
@@ -41,6 +42,7 @@ const CASTKIT = (function () {
       const fx = sp.fx ?? G.target[0], fy = sp.fy ?? G.target[1], y0 = T[1] + 1.6;
       return [[T[0] + (fx - T[0]) * 0.12, T[1] + 0.75, T[2] * 0.3]].concat([0, 1, 2, 3].map(i => [T[0] + (fx - T[0]) * (0.25 + 0.25 * i), y0 + (fy - y0) * i / 3, 0]));
     }
+    if (sp.l === "T") return [1, 2, 3, 4, 5].map(i => { const u = i / 5, p = lerp(T, [sp.fx, sp.fy, sp.fz || 0], u); p[2] -= (sp.sag || 0) * 4 * u * (1 - u); return p; });
     if (sp.l === "S") {
       const a = (sp.a || 0) * RAD, d = [up[0] * Math.sin(a), (sp.g || 1) * Math.cos(a), up[2] * Math.sin(a)];
       return [1, 2, 3, 4, 5].map(i => { const p = T.map((v, j) => v + d[j] * L * i / 5); if (sp.x != null) p[0] = T[0] + (sp.x - T[0]) * i / 5; return p; });
@@ -153,10 +155,12 @@ const CASTKIT = (function () {
   const put = (body, a, b, s) => a[0] === b[0] && a[1] === b[1] && s === 1 ? body : `<g transform="translate(${f1(b[0])} ${f1(b[1])}) scale(${s.toFixed(3)}) translate(${f1(-a[0])} ${f1(-a[1])})">${body}</g>`;
   const unput = (p, a, b, s) => p && [(p[0] - b[0]) / s + a[0], (p[1] - b[1]) / s + a[1]];
   /* Schnur gelb mit dunklem Rand, das letzte Stück ist das Vorfach, orange die Fliege */
-  const lineArt = (Q, sw, r) => { const d = smooth(Q); return path(d, C.dark, sw + 2, ` stroke-opacity="0.45"`) + path(d, C.line, sw) + path(`M${f1(Q[4][0])} ${f1(Q[4][1])}` + segs(Q)[4], C.lead, sw * 0.9) + `<circle cx="${f1(Q[5][0])}" cy="${f1(Q[5][1])}" r="${r}" fill="${C.fly}" stroke="${C.dark}" stroke-opacity="0.5"/>`; };
+  const nym = (p, r) => `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(r)}" fill="${C.fly}" stroke="${C.dark}" stroke-opacity="0.5"/>`;
+  /* rig = Euronymphen-Vorfach: helles Mono, zweifarbiger Sighter [Anfang, Ende von 122 Teilen], zweite Nymphe */
+  const lineArt = (Q, sw, r, rig) => { const d = smooth(Q); if (rig) { const [a, b, n] = rig, l = (b - a) / 2, sig = (c, i) => path(d, c, sw * 1.5, ` pathLength="122" stroke-dasharray="${l} 500" stroke-dashoffset="${-a - l * i}"`); return path(d, C.dark, sw + 1.4, ` stroke-opacity="0.45"`) + path(d, C.lead, sw * 0.8) + sig("#ff4f9a", 0) + sig("#d8f03a", 1) + nym(lerp(Q[4], Q[5], n / 122 * 5 - 4), r * 0.75) + nym(Q[5], r); } return path(d, C.dark, sw + 2, ` stroke-opacity="0.45"`) + path(d, C.line, sw) + path(`M${f1(Q[4][0])} ${f1(Q[4][1])}` + segs(Q)[4], C.lead, sw * 0.9) + nym(Q[5], r); };
   /* Rute von der Hand h über den Kontrollpunkt c zur Spitze e, gebogen während eines Schlags */
   const rod = (h, c, e, sw) => path(`M${f1(h[0])} ${f1(h[1])}Q${f1(c[0])} ${f1(c[1])} ${f1(e[0])} ${f1(e[1])}`, C.rod, sw);
-  const rodLine = (Q, h, c, m, sw) => lineArt(Q, sw[0] * m, sw[1] * m) + rod(h, c, Q[0], sw[2] * m);
+  const rodLine = (Q, h, c, m, sw, rig) => lineArt(Q, sw[0] * m, sw[1] * m, rig) + rod(h, c, Q[0], sw[2] * m);
 
   /* ---------- Abspielen ---------- */
   const live = [];
@@ -275,11 +279,14 @@ const CASTKIT = (function () {
       const W = ob ? 360 : S.w, H = ob ? 340 : S.h;
       const h = P(r.hand), fly = Q[5], zi = P([c.target[0], c.target[1], 0]), x0 = P(Z0)[0];
       const back = r.tip[1] < 0, a0 = o.from ?? c.tr ?? 0, b0 = Math.max(a0, Math.min(t, c.f));
-      const an = t >= c.a && t <= c.f, dl = t > c.d - 0.15 && t < c.d + 0.3, d2 = Q[2], rute = rodLine(Q, h, P(r.c), m, [2.5, 4, 3]);
-      let s = ob ? `<rect width="360" height="${TP.bank}" fill="${C.water}"/><rect y="${TP.bank}" width="360" height="${340 - TP.bank}" fill="${C.grass}"/><rect y="${TP.bank}" width="360" height="${f1(TP.k * 0.9)}" fill="${C.stone}"/>`
+      const az = c.src && c.src.az, an = az ? t >= az[0] && t <= az[1] : t >= c.a && t <= c.f, dl = t > c.d - 0.15 && t < c.d + 0.3, d2 = Q[2], rute = rodLine(Q, h, P(r.c), m, [2.5, 4, 3], c.src && c.src.rig);
+      const al = c.src && c.src.along, sx = al ? P([c.src.shore, 0, 0])[0] : 0;
+      let s = al && ob ? `<rect width="360" height="340" fill="${C.water}"/><rect width="${f1(sx)}" height="340" fill="${C.grass}"/><rect x="${f1(sx - TP.k * 0.6)}" width="${f1(TP.k * 0.6)}" height="340" fill="${C.stone}"/>`
+        : al ? land(W, se ? S.gy : B.bg[0]) + (se ? `<rect y="${S.gy}" width="${W}" height="${H - S.gy}" fill="${C.water}"/>` : `<rect y="${B.bg[0]}" width="${W}" height="${H - B.bg[0]}" fill="${C.water}"/><path d="M0 ${B.bg[0]}L${f1(P([c.src.shore, 60, 0])[0])} ${B.bg[0]}L${f1(P([c.src.shore, -6, 0])[0])} ${H}H0Z" fill="${C.grass}"/>`)
+        : ob ? `<rect width="360" height="${TP.bank}" fill="${C.water}"/><rect y="${TP.bank}" width="360" height="${340 - TP.bank}" fill="${C.grass}"/><rect y="${TP.bank}" width="360" height="${f1(TP.k * 0.9)}" fill="${C.stone}"/>`
         : se ? land(W, S.gy) + `<rect y="${S.gy}" width="${S.bank}" height="${H - S.gy}" fill="${C.grass}"/><rect x="${f1(S.bank - S.k)}" y="${S.gy}" width="${f1(S.k)}" height="${H - S.gy}" fill="${C.stone}"/><rect x="${S.bank}" y="${S.gy}" width="${W - S.bank}" height="${H - S.gy}" fill="${C.water}"/>`
         : land(W, B.bg[0]) + `<rect y="${B.bg[0]}" width="${W}" height="${B.bg[1] - B.bg[0]}" fill="${C.stone}"/><rect y="${B.bg[1]}" width="${W}" height="${B.bg[2] - B.bg[1]}" fill="${C.water}"/><rect y="${B.bg[2]}" width="${W}" height="${H - B.bg[2]}" fill="${C.grass}"/><rect y="${B.bg[2]}" width="${W}" height="${f1((H - B.bg[2]) * 0.4)}" fill="${C.stone}"/>`;
-      if (!small) s += se ? wave(S.bank, S.gy + 1, 26, (W - S.bank + 10) / 26, 1.4, 0.8, w, 1.25) : ripples(P, cx, c.s, w, hi, 1.25, [46, 28]);
+      if (!small && !(al && !se)) s += se ? wave(S.bank, S.gy + 1, 26, (W - S.bank + 10) / 26, 1.4, 0.8, w, 1.25) : ripples(P, cx, c.s, w, hi, 1.25, [46, 28]);
       /* Hindernisse: Baum hinter dir (tree = [y, Kronenbreite, Höhe]), Ast über dem Wasser (branch = [y von, y bis, Höhe]) */
       if (c.tree && (se || ob)) {
         const [ty, tw, th] = c.tree, p = P([0, ty, 0]), k = se ? S.k : TP.k, r = tw * k / 2, trunk = C.bark;
@@ -307,7 +314,7 @@ const CASTKIT = (function () {
       let lh = null;
       if (c.hl) {
         lh = P(lerp([r.hand[0] - 0.3, r.hand[1] + 0.1, r.hand[2] - 0.25], [0.05, 0.7, 0.55], num(c.hl, t, 1)));
-        s += seg(P(lerp(r.hand, r.tip, 0.22)), lh, 1.5 * m, C.line);
+        s += seg(P(lerp(r.hand, r.tip, 0.22)), lh, 1.5 * m, c.src && c.src.rig ? C.lead : C.line);
       }
       if (!back) s += rute;
       let pa = [0, 0], pb = [0, 0], sc = 1;
@@ -320,11 +327,11 @@ const CASTKIT = (function () {
         const fs = 12.5;
         s += ob ? word(x0 - 24 * sc, TP.y + 26 * sc, N.du, "middle", fs, 1) : word(se ? S.x : x0, se ? S.gy + 20 : B.hy + (B.ch || 5) * 28 + 18, N.du, "middle", fs, 1);
         s += ob ? word(zi[0] + 15, zi[1] + 4, N.ziel, "start", fs) : word(zi[0], se ? S.gy + 20 : zi[1] - 9, N.ziel, "middle", fs);
-        if (c.s && ob) s += word(c.s < 0 ? 344 : 16, 49, N.str, c.s < 0 ? "end" : "start", fs);
-        if (c.s && !se) s += path(c.s < 0 ? `M${W - 16} 0H${W - 56}l6 -4M${W - 56} 0l6 4` : "M16 0H56l-6 -4M56 0l-6 4", "#fff", 2.5, ` transform="translate(0 ${ob ? 30 : B.bg[2] - 13})"`);
+        if (al && ob && !small) s += word(340, 180, N.str, "end", fs) + path("M322 120V160l-5 -8M322 160l5 -8", "#fff", 2.5); else if (c.s && ob) s += word(c.s < 0 ? 344 : 16, 49, N.str, c.s < 0 ? "end" : "start", fs);
+        if (c.s && !se && !al) s += path(c.s < 0 ? `M${W - 16} 0H${W - 56}l6 -4M${W - 56} 0l6 4` : "M16 0H56l-6 -4M56 0l-6 4", "#fff", 2.5, ` transform="translate(0 ${ob ? 30 : B.bg[2] - 13})"`);
         /* Anker-Beschriftung auf der Seite der Fliege, die vom Körper weg zeigt */
         const sl = fly[0] < x0;
-        if (an) s += word(fly[0] + (se ? 0 : sl ? -10 : 10), se ? S.gy + 20 : fly[1] - 4, N.anker, se ? "middle" : sl ? "end" : "start", fs);
+        if (an) s += word(az && se ? Math.max(62, fly[0]) : fly[0] + (se ? 0 : sl ? -10 : 10), se ? S.gy + 20 : fly[1] - 4, az ? az[2] : N.anker, se ? "middle" : sl ? "end" : "start", fs);
         if (dl) s += word(d2[0] + (se ? -8 : 10), d2[1] + 4, N.dl, se ? "end" : "start", fs);
         /* Beschriftungen aus den Daten: lab = [{t: [von, bis], i: Punkt (0 = Rutenspitze, 5 = Fliege, auch dazwischen) oder at: hand | lh, o: Versatz, txt, v: nur in dieser Ansicht, dx, dy, a}] */
         (c.lab || []).forEach(L => {
@@ -475,7 +482,7 @@ const CASTKIT = (function () {
     return {mount: (el, id) => WIDGETS[id] && WIDGETS[id](el)};
   }
   /* Farben im Bild; am = mit Anker (Spey) */
-  const legend = am => `<div class="rv-leg cs-leg">${[["#ff8a2a", T("Weg der Rutenspitze", "Path of the rod tip")], ["#f3cf1f", T("Schnur", "Line")], ["#fff", T("Vorfach", "Leader")], ["#ff6b35", T("Fliege", "Fly")]].concat(am ? [["#3fd07a", T("Anker", "Anchor")]] : [])
+  const legend = am => `<div class="rv-leg cs-leg">${(am === "euro" ? [["#ff8a2a", T("Weg der Rutenspitze", "Path of the rod tip")], ["#fff", T("Vorfach", "Leader")], ["linear-gradient(90deg,#ff4f9a 50%,#d8f03a 50%)", T("Sighter", "Sighter")], ["#ff6b35", T("Zwei Nymphen", "Two nymphs")]] : [["#ff8a2a", T("Weg der Rutenspitze", "Path of the rod tip")], ["#f3cf1f", T("Schnur", "Line")], ["#fff", T("Vorfach", "Leader")], ["#ff6b35", T("Fliege", "Fly")]]).concat(am === true ? [["#3fd07a", T("Anker", "Anchor")]] : am ? [["#3fd07a", T("Zug vom Wasser", "Pull of the water")]] : [])
     .map(([c, t]) => `<span><i style="background:${c}"></i>${esc(t)}</span>`).join("")}</div>`;
   /* Anleitung eines Wurfs als Karte: Titel, Video, Kurztext und Schritte zuerst, danach Zeilen mit Überschrift; „Rute und Schnur“ klappt auf */
   function guide(sec) {
