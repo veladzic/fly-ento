@@ -329,7 +329,7 @@ window.FlyRender = (function () {
   function step(v) {
     init(); const mv = moving(v), dpr = Math.min(mv ? 2 : 3, window.devicePixelRatio || 1), box = v.cv.getBoundingClientRect(), snap = (a, l) => Math.max(2, Math.round((a + l) * dpr) - Math.round(a * dpr)), pw = snap(box.left, box.width || v.host.clientWidth), ph = snap(box.top, box.height || v.host.clientHeight), k = Math.min(1, 1600 / pw) * (mv ? Math.min(scl, eco) : eco), w = Math.max(2, Math.round(pw * k)), h = Math.max(2, Math.round(ph * k));
     if (cur !== v || w !== v.w || h !== v.h || mv !== v.was) { cur = v; v.w = w; v.h = h; v.was = mv; v.n = 0; v.ms = 0; } if (mv) v.n = 0;
-    const t0 = performance.now(); size(w, h); mir = v.flip ? -1 : 1; const F = fly(v.build, v.only), s = angle(v, F), cam = camera(F, w / h, s[0], s[1], v.spin ? v.zoom : 1), t1 = performance.now();
+    const t0 = performance.now(); size(w, h); mir = v.flip ? -1 : 1; const F = fly(v.build, v.only); if (v.F !== F) { v.F = F; if (v.onfly) v.onfly(); } const s = angle(v, F), cam = camera(F, w / h, s[0], s[1], v.spin ? v.zoom : 1), t1 = performance.now();
     if (mv) for (let i = 0; i < mvS; i++) pass(F, cam, ++v.n, true); else { const near = performance.now() - v.mv < 900 ? 9 : 16; let i = 0; do { pass(F, cam, ++v.n, false); sync(); i++; } while (v.n < v.N && i < 10 && performance.now() - t1 < near); }
     if (v.n > 3 || mv || v.drawn) { if (!mv && v.drawn && v.n < 8) return; show(mv ? 0 : SHARP); if (v.cv.width !== w || v.cv.height !== h) { v.cv.width = w; v.cv.height = h; } v.cv.getContext("2d").drawImage(ren.domElement, 0, 0); if (!v.drawn) { v.drawn = true; if (v.onready) v.onready(); } }
     const ms = performance.now() - t1;
@@ -342,7 +342,7 @@ window.FlyRender = (function () {
   const ro = "ResizeObserver" in window ? new ResizeObserver(es => { es.forEach(e => { const v = views.find(x => x.host === e.target); if (v && (Math.abs(v.host.clientWidth - v.cw) > 1 || Math.abs(v.host.clientHeight - v.ch) > 1)) { v.cw = v.host.clientWidth; v.ch = v.host.clientHeight; v.fin = false; } }); kick(); }) : null;
   /* host = Element, o = {build, only, spin, side (Start in der Seitenansicht), flip (von hinten, Öhr rechts), N, label, onready, onfail, onpick(x, y), onmove(dreht)} */
   function view(host, o) {
-    const cv = document.createElement("canvas"), v = { host, cv, build: o.build, only: o.only || null, spin: !!o.spin, flip: !!o.flip, N: o.N || 160, yaw: 0.45, pit: 0.2, zoom: 1, home: !!o.side, mv: -1e9, n: 0, ms: 0, on: true, seen: !io, fin: false, cw: 0, ch: 0, onready: o.onready, onfail: o.onfail };
+    const cv = document.createElement("canvas"), v = { host, cv, build: o.build, only: o.only || null, spin: !!o.spin, flip: !!o.flip, N: o.N || 160, yaw: 0.45, pit: 0.2, zoom: 1, home: !!o.side, mv: -1e9, n: 0, ms: 0, on: true, seen: !io, fin: false, cw: 0, ch: 0, onready: o.onready, onfail: o.onfail, onfly: o.onfly, F: null };
     const old = views.find(x => x.host === host); if (old) old.destroy(true);
     cv.className = v.spin ? "spin" : "still"; cv.setAttribute("role", "img"); if (o.label) cv.setAttribute("aria-label", o.label); host.appendChild(cv);
     const lim = () => { v.pit = clamp(v.pit, -0.5, 1.3); v.zoom = clamp(v.zoom, 0.7, 5); v.mv = performance.now(); v.fin = false; v.grid = null; if (o.onmove) o.onmove(); kick(); };
@@ -358,6 +358,8 @@ window.FlyRender = (function () {
     v.turn = (yaw, pit) => { v.home = false; v.yaw += yaw; v.pit += pit || 0; lim(); };
     v.zoomBy = k => { v.zoom *= k; lim(); };
     v.reset = () => { v.home = true; v.zoom = 1; lim(); };
+    /* Fliege, die gerade gezeigt wird, und ihr Weg ins Bild: pick = Fasern und Flächen je Teil, px(x, y, z) = Punkt im Rahmen */
+    v.space = () => { const w = host.clientWidth, h = host.clientHeight, F = v.F; if (!F || !w || !h) return null; const s = angle(v, F), c = camera(F, w / h, s[0], s[1], v.spin ? v.zoom : 1), q = new T3.Vector3(); return { pick: F.pick, build: v.build, w, h, px: (x, y, z) => { q.set(x, y, z || 0).project(c); return [(q.x + 1) / 2 * w, (1 - q.y) / 2 * h]; } }; };
     /* Raster der Teile für die jetzige Ansicht: bleibt, bis sich Blickwinkel, Größe oder Fliege ändern */
     v.parts = () => { const w = host.clientWidth, h = host.clientHeight; if (!w || !h || !ren) return null; if (v.grid && v.grid.w === w && v.grid.h === h) return v.grid; const F = fly(v.build, v.only), s = angle(v, F); v.grid = Object.assign(rasterize(F.pick, camera(F, w / h, s[0], s[1], v.spin ? v.zoom : 1), w, h), { w, h }); return v.grid; };
     /* Teile in der Nähe eines Punkts, das wahrscheinlichste zuerst */
@@ -366,7 +368,7 @@ window.FlyRender = (function () {
     let wait = 0, due = 0;
     v.update = (build, only) => { clearTimeout(wait); const b = { id: build.id, slots: build.slots.map(s => ({ ...s })) }; const now = performance.now(); if (!due) due = now + Math.max(180, made * 2.5); wait = setTimeout(() => { due = 0; v.build = b; v.only = only || null; v.n = 0; v.fin = false; v.grid = null; if (cur === v) cur = null; kick(); }, clamp(due - now, 0, 60)); };
     v.pause = p => { v.on = !p; if (!p) kick(); };
-    v.destroy = keep => { clearTimeout(wait); const i = views.indexOf(v); if (i >= 0) views.splice(i, 1); if (cur === v) cur = null; if (io) io.unobserve(host); if (ro) ro.unobserve(host); if (!keep) cv.remove(); };
+    v.destroy = keep => { v.F = null; clearTimeout(wait); const i = views.indexOf(v); if (i >= 0) views.splice(i, 1); if (cur === v) cur = null; if (io) io.unobserve(host); if (ro) ro.unobserve(host); if (!keep) cv.remove(); };
     v.build = { id: o.build.id, slots: o.build.slots.map(s => ({ ...s })) }; views.push(v); if (io) io.observe(host); if (ro) ro.observe(host); kick(); return v;
   }
   /* Hintergrund wechseln: alle Ansichten neu zeichnen; das alte Bild bleibt stehen, bis das neue ruhig genug ist */

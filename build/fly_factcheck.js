@@ -34,6 +34,7 @@ const C = {
   hares: f => tag(f, "Impressionistische Nymphe aus Hasenohr."),
   wulff: f => tag(f, "Haarflügel-Trockenfliege von Lee Wulff mit Schwanz aus Moose-Haar."),
   clouser: f => {
+    set(f, "wing", { hackLen: "long" });
     tag(f, "Streamer von Bob Clouser, läuft mit der Hakenspitze nach oben. Im Original ohne Körper, mit Bauch aus weißem Bucktail.");
     steps(f, [[["weight", "hook", "thread"], "Bleiaugen oben auf den Schenkel binden."],
       [["body", "tail"], "Weißen Bucktail als Bauch hinter den Augen auf den Schenkel binden."],

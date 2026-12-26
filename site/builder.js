@@ -302,7 +302,7 @@
 
   /* ---------- Baukasten ---------- */
   const I = d => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-  const ICON = { menu: I('<path d="M4 6h16M4 12h16M4 18h16"/>'), x: I('<path d="M6 6l12 12M18 6L6 18"/>'), back: I('<path d="M15 5l-7 7 7 7"/>'), undo: I('<path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 6 6"/>'), redo: I('<path d="M15 7l5 5-5 5"/><path d="M20 12H10a6 6 0 0 0-6 6"/>'), more: I('<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>'), trash: I('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'), pic: I('<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4 3.5 3 3.5-4 4.5 5"/>'), home: I('<path d="M4 4v6h6"/><path d="M5 10a8 8 0 1 1-1 5"/>'), plus: I('<path d="M12 5v14M5 12h14"/>'), minus: I('<path d="M5 12h14"/>'), drop: I('<path d="M14 6l4 4M12 4l8 8M16 8l-9 9-4 1 1-4 9-9"/>') };
+  const ICON = { rule: I('<path d="M3 15.5L15.5 3 21 8.5 8.5 21z"/><path d="M7 11.5l2 2M10 8.5l3 3M13 5.5l2 2"/>'), menu: I('<path d="M4 6h16M4 12h16M4 18h16"/>'), x: I('<path d="M6 6l12 12M18 6L6 18"/>'), back: I('<path d="M15 5l-7 7 7 7"/>'), undo: I('<path d="M9 7L4 12l5 5"/><path d="M4 12h10a6 6 0 0 1 6 6"/>'), redo: I('<path d="M15 7l5 5-5 5"/><path d="M20 12H10a6 6 0 0 0-6 6"/>'), more: I('<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>'), trash: I('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'), pic: I('<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4 3.5 3 3.5-4 4.5 5"/>'), home: I('<path d="M4 4v6h6"/><path d="M5 10a8 8 0 1 1-1 5"/>'), plus: I('<path d="M12 5v14M5 12h14"/>'), minus: I('<path d="M5 12h14"/>'), drop: I('<path d="M14 6l4 4M12 4l8 8M16 8l-9 9-4 1 1-4 9-9"/>') };
   const short = n => n.replace(/\s*\([^()]*\)\s*$/, ""); const inner = n => (n.match(/\(([^()]*)\)\s*$/) || [])[1] || "";
   const swBg = c => c.barred ? "repeating-linear-gradient(45deg,#d8d8d8 0 3px,#3a3a3a 3px 6px)" : c.hex;
   const dotBg = s => { const c = hasColor(s) && s.color && COLOR(s.color), c2 = c && hasColor2(s) && s.color2 && s.color2 !== s.color && COLOR(s.color2); return c ? (c2 && !c.barred && !c2.barred ? `linear-gradient(135deg,${c.hex} 50%,${c2.hex} 50%)` : swBg(c)) : s.type === "hook" ? "#34383D" : "#8D949B"; };
@@ -416,10 +416,10 @@
         <details class="wb-menu"><summary class="wb-ib" title="${T("Mehr", "More")}" aria-label="${T("Mehr", "More")}">${ICON.more}</summary><div><button type="button" data-act="reset">${own ? T("Neu beginnen", "Start over") : T("Muster zurücksetzen", "Reset pattern")}</button><button type="button" data-act="yaml">${T("Als Datei speichern (YAML)", "Save as a file (YAML)")}</button><label>${T("Aus Datei laden (YAML)", "Load from a file (YAML)")}<input type="file" accept=".yaml,.yml,.txt" data-act="load" class="sr"></label></div></details></div>
       <button type="button" class="wb-guide" data-bench="1"><i>${CASTKIT.ICO.play}</i><span><b>${T("Bindeanleitung", "Tying guide")}</b><small>${T("Jeder Handgriff an der echten Fliege", "Every move on the actual fly")}</small></span>${ICON.back}</button>
       <div class="wb-main"><div class="wb-left">
-          <div class="wb-view${scene === "sketch" ? " light" : ""}" id="bView"><div class="bstage" id="bStage"></div><canvas id="bMask" aria-hidden="true"></canvas><span class="wb-tip" id="bTip" hidden></span><p class="wb-hint" id="bHint"></p>
-            <div class="wb-tools" id="bTools">${ib("zoomin", ICON.plus, T("Vergrößern", "Zoom in"))}${ib("zoomout", ICON.minus, T("Verkleinern", "Zoom out"))}${ib("home", ICON.home, T("Seitenansicht", "Side view"))}</div>${sceneHtml()}<p class="wb-toast" id="bNote" role="status"></p></div>
+          <div class="wb-view${scene === "sketch" ? " light" : ""}" id="bView"><div class="bstage" id="bStage"></div><canvas id="bRule" aria-hidden="true"></canvas><canvas id="bMask" aria-hidden="true"></canvas><span class="wb-tip" id="bTip" hidden></span><p class="wb-hint" id="bHint"></p>
+            <div class="wb-tools" id="bTools">${ib("prop", ICON.rule, T("Proportionen: Hilfslinien zeigen", "Proportions: show guide lines"), `aria-pressed="${!!st.prop}"`)}${ib("zoomin", ICON.plus, T("Vergrößern", "Zoom in"))}${ib("zoomout", ICON.minus, T("Verkleinern", "Zoom out"))}${ib("home", ICON.home, T("Seitenansicht", "Side view"))}</div>${sceneHtml()}<p class="wb-toast" id="bNote" role="status"></p></div>
           <div class="wb-parts" id="bParts" role="group" aria-label="${T("Teile der Fliege", "Parts of the fly")}">${partsHtml()}</div></div>
-        <aside class="wb-insp" id="bInsp" aria-label="${T("Einstellungen zum Teil", "Settings for the part")}">${inspHtml()}</aside></div>
+        <aside class="wb-insp" id="bInsp" aria-label="${T("Einstellungen zum Teil", "Settings for the part")}">${propHtml()}${inspHtml()}</aside></div>
       <div id="bWarn"></div></div>
       <div class="wb-tabs" role="group">${tabsOf().map(([k, n]) => `<button type="button" class="${st.tab === k ? "on" : ""}" aria-pressed="${st.tab === k}" data-tab="${k}">${n}</button>`).join("")}</div><div class="wb-tab" id="bTab"></div>`;
   }
@@ -543,7 +543,7 @@
   function paintPreview() {
     const stage = $("#bStage"); if (!stage) return;
     const hint = $("#bHint"), label = st.name + ", " + T("drehbare 3D-Ansicht", "rotatable 3D view");
-    if (hint) hint.textContent = noGL || st.picked ? "" : coarse ? T("Teil antippen zum Bearbeiten, wischen dreht", "Tap a part to edit it, swipe to rotate") : T("Teil anklicken zum Bearbeiten, ziehen dreht", "Click a part to edit it, drag to rotate");
+    if (hint) hint.textContent = noGL || st.picked || st.prop ? "" : coarse ? T("Teil antippen zum Bearbeiten, wischen dreht", "Tap a part to edit it, swipe to rotate") : T("Teil anklicken zum Bearbeiten, ziehen dreht", "Click a part to edit it, drag to rotate");
     if (noGL) { failStage("gl"); return; }
     hideMask();
     if (stageV && stageV.el === stage) { if (stageV.v) stageV.v.update(st.build); return; }
@@ -551,7 +551,7 @@
     if (!stage.firstElementChild) stage.innerHTML = isStock(st.flyId, st.build.slots) ? picHtml(st.flyId, true, label) : '<p class="hint bload">' + T("Ansicht wird geladen …", "Loading view …") + "</p>";
     loadFly().then(() => {
       if (stageV !== me || !stage.isConnected) return;
-      me.v = FlyRender.view(stage, { build: st.build, spin: true, side: true, label, onready: () => { [...stage.children].forEach(x => { if (x !== me.v.cv) x.remove(); }); }, onpick: pickPart, onmove: hideMask, onfail: () => { noGL = true; if (stageV === me) stageV = null; if ($("#bStage") === stage) paintPreview(); } }); sync3D();
+      me.v = FlyRender.view(stage, { build: st.build, spin: true, side: true, label, onready: () => { [...stage.children].forEach(x => { if (x !== me.v.cv) x.remove(); }); }, onpick: pickPart, onmove: () => { hideMask(); drawProp(); }, onfly: () => { if (st.prop) setTimeout(measureProp); }, onfail: () => { noGL = true; if (stageV === me) stageV = null; if ($("#bStage") === stage) paintPreview(); } }); if (st.prop) me.v.zoom = 0.8; sync3D();
     }).catch(() => { if (stageV === me) { stageV = null; failStage(noGL ? "gl" : "net"); } });
   }
 
@@ -573,6 +573,32 @@
     const full = grow(grow(inn, 2, true), 1, false), core = grow(full, 1, false); cv.width = W; cv.height = H; const cx = cv.getContext("2d"), im = cx.createImageData(W, H);
     for (let k = 0; k < full.length; k++) if (full[k]) { im.data[k * 4] = 190; im.data[k * 4 + 1] = 232; im.data[k * 4 + 2] = 246; im.data[k * 4 + 3] = core[k] ? 46 : 225; }
     cx.putImageData(im, 0, 0); return [sx / m, sy];
+  }
+  /* ---------- Proportionen: Maßstäbe über der Fliege, dazu die Liste mit gemessenen Werten (prop3d.js) ---------- */
+  const NAME_P = t => short(FB.SLOT_DEFS[t].n);
+  function showProp(first) {
+    if (noGL) { st.prop = false; note(T("Dafür braucht es die 3D-Ansicht.", "This needs the 3D view.")); return; }
+    loadFly().then(() => window.PROP3D ? 0 : loadScript("prop3d.js?v=" + BV)).then(() => { if (!st.prop) return; if (first) homeView(); const h = $("#bHint"); if (h) h.textContent = ""; measureProp(); }).catch(() => { st.prop = false; const b = host.querySelector('[data-act="prop"]'); if (b) b.setAttribute("aria-pressed", "false"); });
+  }
+  /* mit Maßstäben etwas mehr Rand, damit auch der obere Richtwert ins Bild passt */
+  const homeView = () => { const v = stageV && stageV.v; if (!v) return; v.reset(); if (st.prop) v.zoomBy(0.8); };
+  function measureProp() {
+    if (!st.prop) return; if (!window.PROP3D) { showProp(); return; } const sp = stageV && stageV.v && stageV.v.space(); if (!sp) return; sp.type = flyType();
+    const f = st.flyId && FLY(st.flyId), LN = { short: 0.66, med: 1, long: 1.35, xlong: 1.75 };
+    st.meas = PROP3D.measure(sp); st.meas.forEach(m => { const s = slotOf(st.build, m.t), o = f && slotOf(f, m.t); if (!m.ok || !s) return; m.as = !!o && plain([s]) === plain([o]); if (!hasLen(s)) return;
+      /* andere Länge, die näher am Richtwert liegt */
+      const c = s.hackLen || "med", off = k => { const v = m.v * LN[k] / LN[c]; return v < m.lo ? m.lo - v : v > m.hi ? v - m.hi : 0; }, b = Object.keys(LN).sort((x, y) => off(x) - off(y) || Math.abs(LN[x] - 1) - Math.abs(LN[y] - 1))[0]; if (b !== c && off(b) < off(c) * 0.8) m.fit = b; });
+    drawProp(); const el = $("#bProp"); if (el) el.outerHTML = propHtml(); else { const i = $("#bInsp"); if (i) i.insertAdjacentHTML("afterbegin", propHtml()); }
+  }
+  function drawProp() {
+    const cv = $("#bRule"); if (!cv) return; const sp = st.prop && window.PROP3D && st.meas && stageV && stageV.v && stageV.v.space(); cv.classList.toggle("on", !!sp); if (!sp) return;
+    /* Knöpfe im Bild bleiben frei */
+    const b = cv.getBoundingClientRect(), keep = [...host.querySelectorAll("#bView .wb-bg>summary,#bTools")].map(x => { const q = x.getBoundingClientRect(); return [q.left - b.left, q.top - b.top, q.width, q.height]; }); PROP3D.draw(cv, sp, st.meas, keep);
+  }
+  function propHtml() {
+    if (!st.prop) return ""; const l = st.meas || [], P = window.PROP3D;
+    return `<section class="wb-prop" id="bProp" aria-label="${T("Proportionen", "Proportions")}"><h3>${T("Proportionen", "Proportions")}</h3>${!P || !st.meas ? `<p>${T("Wird gemessen …", "Measuring …")}</p>` : (l.length ? `<ul>${l.map(m => `<li class="${m.ok ? m.as ? "as" : "off" : "ok"}"><button type="button" data-part="${m.t}"><i></i><b>${E(NAME_P(m.t))}</b><span>${P.mul(m)}</span><small>${T("Richtwert: ", "Guideline: ")}${m.txt}</small></button><em>${!m.ok ? T("passt", "fits") : (m.ok > 0 ? m.as ? T("länger als üblich, so im Rezept", "longer than usual, as in the recipe") : T("zu lang", "too long") : m.as ? T("kürzer als üblich, so im Rezept", "shorter than usual, as in the recipe") : T("zu kurz", "too short"))}</em>${m.fit && !m.as ? `<button type="button" class="btn sm2" data-fit="${m.t}">${T("Anpassen", "Adjust")}</button>` : ""}</li>`).join("")}</ul>` : `<p>${T("Für die Teile dieser Fliege gibt es keinen festen Richtwert. Schenkel und Öffnung sind trotzdem eingezeichnet.", "There is no fixed guideline for the parts of this fly. Shank and gap are drawn in anyway.")}</p>`)
+      + `<p>${T("Der Haken ist das Lineal. Grün ist der übliche Bereich, der blaue Streifen bleibt für den Kopf frei.", "The hook is the ruler. Green is the usual range; keep the blue strip free for the head.")} <button type="button" class="linklike" data-ptab="1">${T("Zur Tabelle", "To the table")}</button></p>`}</section>`;
   }
   const near2 = (x, y) => { const v = stageV && stageV.v; return v && v.drawn ? v.pickAt(x, y).filter(t => isOn(slotOf(st.build, t))) : []; };
   /* zweiter Klick auf dieselbe Stelle: das Teil darunter */
@@ -609,7 +635,7 @@
   /* Teile-Leiste und Einstellungen neu aufbauen; der Fokus bleibt auf demselben Bedienelement */
   function renderUI(keep) {
     const p = $("#bParts"), i = $("#bInsp"); if (!p || !i) return; const a = document.activeElement, k = a && host.contains(a) ? ["part", "set", "v", "col", "cf", "drag", "f"].filter(x => a.dataset[x] != null).map(x => `[data-${x}="${CSS.escape(a.dataset[x])}"]`).join("") : "", x = p.scrollLeft, y = i.scrollTop;
-    p.innerHTML = partsHtml(); p.scrollLeft = x; i.innerHTML = inspHtml(); if (keep) i.scrollTop = y; else i.scrollTop = 0;
+    p.innerHTML = partsHtml(); p.scrollLeft = x; i.innerHTML = propHtml() + inspHtml(); if (keep) i.scrollTop = y; else i.scrollTop = 0;
     if (k) { const n = host.querySelector((a.closest("#bParts") ? "#bParts " : "#bInsp ") + k); if (n) n.focus({ preventScroll: true }); }
     const on = p.querySelector(".on"); if (on && (on.offsetLeft < p.scrollLeft || on.offsetLeft + on.offsetWidth > p.scrollLeft + p.clientWidth)) p.scrollLeft = on.offsetLeft - 40;
     for (const [n, l2] of [["undo", st.undo], ["redo", st.redo]]) { const b = host.querySelector(`[data-act="${n}"]`); if (b) b.disabled = !l2.length; }
@@ -618,7 +644,7 @@
   function snap() { const j = JSON.stringify(st.build.slots); if (st.undo[st.undo.length - 1] !== j) st.undo.push(j); if (st.undo.length > 60) st.undo.shift(); st.redo = []; }
   function travel(from, to) { if (!from.length) return; to.push(JSON.stringify(st.build.slots)); st.build.slots = JSON.parse(from.pop()); if (st.sel !== "+" && !isOn(slotOf(st.build, st.sel))) st.sel = "hook"; persistScratch(); renderUI(true); refresh(); }
   function edit(fn) { snap(); fn(); persistScratch(); renderUI(true); refresh(); }
-  function fresh() { st.undo = []; st.redo = []; st.step = 0; st.cf = "color"; st.sel = isOn(slotOf(st.build, "body")) ? "body" : "hook"; }
+  function fresh() { st.meas = null; st.undo = []; st.redo = []; st.step = 0; st.cf = "color"; st.sel = isOn(slotOf(st.build, "body")) ? "body" : "hook"; }
   function refresh() { paintPreview(); paintSide(); }
   function note(t) { st.toast = t; const n = $("#bNote"); if (n) n.textContent = t; clearTimeout(note.t); note.t = setTimeout(() => { if (st.toast === t) { st.toast = ""; const n2 = $("#bNote"); if (n2) n2.textContent = ""; } }, 3500); }
 
@@ -696,6 +722,8 @@
     if ((b = t.closest("[data-off]"))) { const s = slotOf(st.build, b.dataset.off); if (!s) return; edit(() => { s.enabled = false; st.sel = isOn(slotOf(st.build, "body")) ? "body" : "hook"; }); note(T("Entfernt: ", "Removed: ") + short(FB.SLOT_DEFS[s.type].n)); return; }
     if ((b = t.closest("[data-add]"))) { const ty = b.dataset.add; edit(() => { let s = slotOf(st.build, ty); if (s) delete s.enabled; else { s = defaultSlot(ty, flyType()); st.build.slots.push(s); st.build.slots.sort(bySlot); } if (ty === "rear") { const l = FB.SIZES, h = slotOf(st.build, "hook"); s.size = l[Math.min(l.length - 1, l.indexOf(h.size) + 1)]; } st.sel = ty; st.cf = "color"; if (ty === "hackle" && /^(parachute|vee)$/.test(s.style)) addPost(); }); $("#bInsp").scrollTop = 0; return; }
     if ((b = t.closest("[data-tab]"))) { st.tab = b.dataset.tab; host.querySelectorAll("[data-tab]").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); const m = $("#bTab"); if (m) m.innerHTML = ""; paintSide(); return; }
+    if (t.closest("[data-ptab]")) { showTab("tying"); const h = $("#ty-prop"), d = h && h.closest("details"); if (d) d.open = true; if (h) requestAnimationFrame(() => h.scrollIntoView({ block: "start", behavior: "instant" })); return; }
+    if ((b = t.closest("[data-fit]"))) { const m = st.prop && st.meas && st.meas.find(x => x.t === b.dataset.fit); if (m) { edit(() => { slotOf(st.build, m.t).hackLen = m.fit; st.sel = m.t; }); note(NAME_P(m.t) + ": " + LENS[m.fit]); } return; }
     if (t.closest("[data-bench]")) { openBench(); return; }
     if ((b = t.closest("[data-open]"))) { openGroup(b.dataset.open); return; }
     if ((b = t.closest("[data-act]"))) {
@@ -704,7 +732,8 @@
       else if (a === "retry") { noGL = false; if (window.FlyRender) FlyRender.revive(); pFly = null; const s = $("#bStage"); if (s) s.innerHTML = ""; paintPreview(); }
       else if (a === "undo") travel(st.undo, st.redo);
       else if (a === "redo") travel(st.redo, st.undo);
-      else if (a === "home" || a === "zoomin" || a === "zoomout") { const v = stageV && stageV.v; if (v) { if (a === "home") v.reset(); else v.zoomBy(a === "zoomin" ? 1.3 : 1 / 1.3); } }
+      else if (a === "prop") { st.prop = !st.prop; b.setAttribute("aria-pressed", st.prop); if (st.prop) showProp(true); else { drawProp(); renderUI(true); homeView(); paintPreview(); } }
+      else if (a === "home" || a === "zoomin" || a === "zoomout") { const v = stageV && stageV.v; if (v) { if (a === "home") homeView(); else v.zoomBy(a === "zoomin" ? 1.3 : 1 / 1.3); } }
       else if (a === "yaml") { download(fileBase() + ".yaml", toYaml(), "application/x-yaml"); note(T("YAML-Datei gespeichert.", "YAML file saved.")); }
       else if (a === "reset") { if (st.flyId) openFly(st.flyId); else { st.build = makeScratch(); st.name = T("Meine Fliege", "My fly"); fresh(); persistScratch(); draw(); } }
       else if (a === "copyshop") { if (navigator.clipboard) navigator.clipboard.writeText(shopText()).then(() => note(T("Einkaufsliste kopiert.", "Shopping list copied.")), () => note(T("Kopieren nicht möglich.", "Copying is not possible."))); }

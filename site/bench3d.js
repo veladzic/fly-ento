@@ -344,7 +344,7 @@ window.BENCH3D = (function () {
 
   KIND.collar = c => {
     const soft = c.kind === "soft", s = look(c, c.t), [a, b] = span(c, c.neu), n = soft ? 2 : clamp(Math.round((a - b) / 1.9), 4, 7), bl = barbLen(c, c.t), W = [[a, b, n, x => c.R(x) + .5]], q = turnOf(W), ph = .9, g0 = new Grp(c, c.neu, q), z = Math.min(a, 96), tz = z - 1, w = c.tw / 2, W1 = go(c.x0, tz + 2.4, c.R).concat([[tz + 2.4, tz - 2.6, 4, over1(c.R(tz) - w, .6, w)]], go(tz - 2.6, Math.max(c.L.xHead[0] + 1.5, b - 1.4), c.R)), k0 = cnt(go(c.x0, tz + 2.4, c.R)), k1 = k0 + 4, kn = cnt(W1), fx = Math.max(c.L.xHead[0] + 1.5, b - 1.4), W2 = W1.concat([[fx, fx - 1.6, 4, x => c.R(x) + .6]]), C0 = c.P([(a + b) / 2, 0, 0]), D = norm(sub(c.P([a + 5, 0, 0]), c.P([b - 5, 0, 0]))), F = frameOf(D), d0 = norm([.42, .86, .28]), Lf = soft ? 62 : 108;
-    return {dur: soft ? DUR.soft : DUR.collar, box: c.uni(c.boxOf(c.neu), c.near(b - 40, a + 40, -46, 62)), draw(G, g, p) {
+    return {dur: soft ? DUR.soft : DUR.collar, box: c.uni(c.boxOf(c.neu), c.near(b - 40, a + 40, -46, soft ? 62 : Math.max(62, bl * 1.35))), draw(G, g, p) {
       /* t0 = Einbinden, t1 = Wickeln, t2 = Abbinden */
       const [t0, t1, t2] = soft ? [0, 1, 2] : [2, 3, 4], on = P_(p, t0, t0 + .5), N = n * L_(p, t1 + .05, t1 + .9), ab = L_(p, t2 + .1, t2 + .55); g0.N = N; thr(c, G, W2, k0 * L_(p, t0, t0 + .2) + 4 * L_(p, t0 + .52, t0 + .8) + (kn - k1) * L_(p, t0 + .82, t0 + .98) + 4 * ab);
       const fold = soft ? P_(p, 2.05, 2.6) : 1; pose(g0.M, C0, {D, F, s: [mix(.45, 1, fold), 1, 1]});
