@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><title>Bindeanleitung prüfen</title>
+<!-- Entwicklungsseite: Einzelbilder der Bindeanleitung (bench3d.js). film("adams") = alle Handgriffe, film("adams", {i: 4, n: 8}) = ein Handgriff in 8 Bildern -->
+<style>body{margin:0;background:#222;color:#eee;font:12px sans-serif;display:grid;grid-template-columns:repeat(var(--c,4),minmax(0,1fr));gap:4px}figure{margin:0}canvas{width:100%;display:block}figcaption{font-size:10px;white-space:nowrap;overflow:hidden}</style>
+<body><script>window.T = (a, b) => a; const LANG = "de";</script><script src="../site/lib/three.min.js"></script><script src="../site/builder-data.js"></script><script src="../site/moves.js"></script><script src="../site/tying-data.js"></script><script src="../site/fly-model.js"></script><script src="../site/fly-render.js"></script><script src="../site/tie3d.js"></script><script src="../site/bench3d.js"></script>
+<script>
+const COL = id => FB.COLORS.find(x => x.id === id) || {};
+function movesOf(id) {
+  const f = FB.FLIES.find(x => x.id === id), build = {id, slots: JSON.parse(JSON.stringify(f.slots))}, on = t => { const s = build.slots.find(x => x.type === t); return s && s.enabled !== false ? s : null; };
+  const M = MOVES({parts: f.stepParts, slot: on, hex: h => COL(h).hex || "#8D949B", bar: h => !!COL(h).barred, style: s => s.style, txt: t => t, fly: id}), list = []; M.forEach((l, i) => l.forEach((m, j) => list.push(Object.assign(m, {i, j, step: f.steps[i]})))); return {build, list, f};
+}
+function fig(c, t) { const f = document.createElement("figure"); f.append(c); const k = document.createElement("figcaption"); k.textContent = t; f.append(k); document.body.append(f); }
+window.film = (id, o) => {
+  o = o || {}; if (!o.add) document.querySelectorAll("figure").forEach(f => f.remove()); document.body.style.setProperty("--c", o.c || 4); const {build, list} = movesOf(id), q = {build, list, hex: h => COL(h).hex || null, bar: h => !!COL(h).barred}, w = o.w || 400, h = Math.round(w * .72), log = [];
+  const one = (i, p, sc) => { const t0 = performance.now(); try { const s = sc || BENCH3D.stage({...q, i}); if (!s) { log.push(i + " -"); return null; } if (!s.dur) s.dur = [1]; const P = p == null ? null : p; fig(TIE3D.shot(s, P == null ? .7 : P, w, h, o.N || 8, {o: s.o, lo: o.lo}), id + " " + i + " " + s.kind + " p" + P + " " + list[i].n + " " + Math.round(performance.now() - t0) + "ms"); return s; } catch (e) { log.push(i + " " + BENCH3D.kindOf(list[i]) + " " + e.message + " " + (e.stack || "").split("\n")[1]); return null; } };
+  if (o.i != null) { const n = o.n || 8, k = o.p ? null : BENCH3D.steps(list[o.i]); (o.p || Array.from({length: n}, (_, j) => (j + .5) / n * k)).forEach(p => one(o.i, Math.min(k || 99, p))); }
+  else (o.l || list.map((_, i) => i)).forEach(i => one(i, (o.f == null ? .6 : o.f) * BENCH3D.steps(list[i]) - .001));
+  return log;
+};
+/* alle Muster, alle Handgriffe: Fehler und Zeiten sammeln */
+window.sweep = async (from, to) => {
+  const R = window.SW = {err: [], slow: [], n: 0, done: false}; for (const f of FB.FLIES.slice(from || 0, to || 999)) { const {build, list} = movesOf(f.id), q = {build, list, hex: h => COL(h).hex || null, bar: h => !!COL(h).barred};
+    for (let i = 0; i < list.length; i++) { R.at = f.id + " " + i; try { const a = performance.now(), s = BENCH3D.stage({...q, i}); if (!s) continue; const t1 = performance.now(); let k = BENCH3D.steps(list[i]); for (const u of [.02, .3, .55, .8, .999]) TIE3D.shot(s, u * k, 40, 30, 1, {o: s.o, lo: 1}); if (s.dur.length !== k) R.err.push(f.id + " " + i + " " + s.kind + " Schritte " + s.dur.length + "/" + k); const ms = t1 - a; if (ms > 250) R.slow.push(f.id + " " + i + " " + s.kind + " " + Math.round(ms)); R.n++; } catch (e) { R.err.push(f.id + " " + i + " " + BENCH3D.kindOf(list[i]) + " " + e.message + " " + (e.stack || "").split("\n")[1]); } await new Promise(r => setTimeout(r)); } }
+  R.done = true; };
+window.namesOf = id => movesOf(id).list.map((m, i) => i + " " + BENCH3D.kindOf(m) + " " + (m.t || "") + " " + (m.add || []).join("+") + " " + m.n);
+</script>

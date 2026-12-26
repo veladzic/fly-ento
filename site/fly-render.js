@@ -31,9 +31,9 @@ window.FlyRender = (function () {
   const fibVS = depth => `
     attribute vec3 aT;attribute vec4 aA;attribute float aO;attribute vec3 aC;uniform float uPx,uWid;uniform vec3 uSunDir;
     varying vec3 vP,vT,vB,vC;varying vec4 vA;varying float vO;
-    void main(){vec3 wp=position;${depth ? "vec3 V=uSunDir;float mw=uPx;" : "vec3 V=normalize(cameraPosition-wp);float mw=uPx*length(cameraPosition-wp);"}
-      vec3 b=cross(aT,V);float l=length(b);b=l>1e-4?b/l:normalize(cross(aT,V+vec3(.01,.02,.03)));float tw=aA.y*uWid,w=max(tw,mw);
-      wp+=b*aA.x*w*.5;vP=wp;vT=aT;vB=b;vA=vec4(aA.x,aA.z,aA.w,tw/w);vC=aC;vO=aO;gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);}`;
+    void main(){vec3 wp=(modelMatrix*vec4(position,1.)).xyz,tg=normalize(mat3(modelMatrix)*aT);${depth ? "vec3 V=uSunDir;float mw=uPx;" : "vec3 V=normalize(cameraPosition-wp);float mw=uPx*length(cameraPosition-wp);"}
+      vec3 b=cross(tg,V);float l=length(b);b=l>1e-4?b/l:normalize(cross(tg,V+vec3(.01,.02,.03)));float tw=aA.y*uWid,w=max(tw,mw);
+      wp+=b*aA.x*w*.5;vP=wp;vT=tg;vB=b;vA=vec4(aA.x,aA.z,aA.w,tw/w);vC=aC;vO=aO;gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);}`;
   const depthFS = HEAD + `varying vec4 vA;uniform float uSeed,uFib;void main(){if(uFib>.5&&h12(gl_FragCoord.xy+uSeed*3.7)>vA.w*(uFib>1.5?.38:1.))discard;gl_FragColor=vec4(1.);}`;
   const fibFS = COMMON + `
     uniform vec4 uMat;varying vec3 vP,vT,vB,vC;varying vec4 vA;varying float vO;
@@ -59,8 +59,8 @@ window.FlyRender = (function () {
         float oc=mix(.30,1.,sh)*(.25+.75*ao);c*=.60;c+=tn*env(reflect(-V,F),.03)*.27*oc;
         c+=(tn*1.3+.10)*uKeyCol*pow(max(dot(F,H),0.),90.)*13.*mix(.10,1.,sh);c+=(tn+.10)*vec3(.7,.85,1.)*pow(max(dot(F,normalize(RIM+V)),0.),80.)*6.*oc;}
       gl_FragColor=vec4(c,1.);}`;
-  const solVS = `attribute vec2 aU;varying vec3 vP,vN;varying vec2 vU;void main(){vP=position;vN=normal;vU=aU;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`;
-  const solDepthVS = `varying vec4 vA;void main(){vA=vec4(1.);gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`;
+  const solVS = `attribute vec2 aU;varying vec3 vP,vN;varying vec2 vU;void main(){vec4 q=modelMatrix*vec4(position,1.);vP=q.xyz;vN=mat3(modelMatrix)*normal;vU=aU;gl_Position=projectionMatrix*viewMatrix*q;}`;
+  const solDepthVS = `varying vec4 vA;void main(){vA=vec4(1.);gl_Position=projectionMatrix*viewMatrix*modelMatrix*vec4(position,1.);}`;
   const solFS = COMMON + `
     uniform vec3 uCol;uniform int uKind;uniform float uBig,uStripe;varying vec3 vP,vN;varying vec2 vU;
     void main(){vec3 V=normalize(cameraPosition-vP),N=normalize(vN);if(dot(N,V)<0.)N=-N;vec3 L=uKeyDir;

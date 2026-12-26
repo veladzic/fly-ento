@@ -53,9 +53,9 @@ const FlyModel = (function () {
   };
   const soft = m => m === "hen" || m === "partridge" || m === "mallard" || m === "fur" || m === "marabou";
   /* ---------- Faserbündel ---------- */
-  function Batch(name) { this.name = name; this.o = "hook"; this.q = []; this.p = []; this.t = []; this.a = []; this.b = []; this.c = []; this.i = []; this.s = []; this.n = 0; }
+  function Batch(name) { this.name = name; this.o = "hook"; this.q = []; this.p = []; this.t = []; this.a = []; this.b = []; this.c = []; this.i = []; this.s = []; this.u = []; this.m = 0; this.n = 0; }
   Batch.prototype.strand = function (pts, w, c, ao, rnd) {
-    const n = pts.length, base = this.p.length / 3; this.n++; this.s.push(this.i.length); this.q.push(this.o);
+    const n = pts.length, base = this.p.length / 3; this.n++; this.s.push(this.i.length); this.q.push(this.o); this.u.push(this.m);
     for (let k = 0; k < n; k++) {
       const f = k / (n - 1), q = pts[k], tg = norm(sub(pts[Math.min(n - 1, k + 1)], pts[Math.max(0, k - 1)]));
       const wd = typeof w === "function" ? w(f) : w, cc = typeof c === "function" ? c(f) : c, o = ao == null ? 1 : typeof ao === "function" ? ao(f) : ao;
@@ -74,7 +74,7 @@ const FlyModel = (function () {
       for (let j = 0; j <= sides; j++) { const h = j / sides * TAU, d = add(mul(s, Math.cos(h)), up, Math.sin(h)); P.push(pts[k][0] + d[0] * r, pts[k][1] + d[1] * r, pts[k][2] + d[2] * r); N.push(d[0], d[1], d[2]); U.push(k / (n - 1), j / sides); }
     }
     for (let k = 0; k < n - 1; k++) for (let j = 0; j < sides; j++) { const a = k * (sides + 1) + j, b = a + sides + 1; I.push(a, a + 1, b, b, a + 1, b + 1); }
-    return { p: P, n: N, u: U, i: I };
+    return { p: P, n: N, u: U, i: I, m: sides + 1 };
   }
   /* Drehkörper um den Schenkel; r(t, Winkel), 0 = oben */
   function lathe(x0, x1, r, seg, sides, cy, a0, a1) {
@@ -87,7 +87,7 @@ const FlyModel = (function () {
   const ring = (x, r, ph) => [x, r * Math.cos(ph), r * Math.sin(ph)];
   const helix = (x0, x1, r, turns, ph0, per) => { const n = Math.ceil(Math.abs(turns) * (per || 22)), a = []; for (let k = 0; k <= n; k++) { const t = k / n; a.push(ring(mix(x0, x1, t), r(t), ph0 + turns * TAU * t)); } return a; };
   /* flaches Band als Wendel (Goldtinsel) */
-  function ribbon(x0, x1, r, turns, w) { const P = [], N = [], U = [], I = [], n = Math.ceil(Math.abs(turns) * 30); for (let k = 0; k <= n; k++) { const t = k / n, h = turns * TAU * t, x = mix(x0, x1, t); for (let j = 0; j < 4; j++) { const e = (j / 3 - 0.5) * w, q = ring(x + e, r(t) + 0.22 * (1 - Math.pow(j / 1.5 - 1, 2)), h); P.push(q[0], q[1], q[2]); N.push(norm([(j / 1.5 - 1) * 0.35, Math.cos(h), Math.sin(h)])[0], Math.cos(h) * 0.95, Math.sin(h) * 0.95); U.push(t, j / 3); } } for (let k = 0; k < n; k++) for (let j = 0; j < 3; j++) { const a = k * 4 + j, b = a + 4; I.push(a, b, a + 1, b, b + 1, a + 1); } return { p: P, n: N, u: U, i: I }; }
+  function ribbon(x0, x1, r, turns, w) { const P = [], N = [], U = [], I = [], n = Math.ceil(Math.abs(turns) * 30); for (let k = 0; k <= n; k++) { const t = k / n, h = turns * TAU * t, x = mix(x0, x1, t); for (let j = 0; j < 4; j++) { const e = (j / 3 - 0.5) * w, q = ring(x + e, r(t) + 0.22 * (1 - Math.pow(j / 1.5 - 1, 2)), h); P.push(q[0], q[1], q[2]); N.push(norm([(j / 1.5 - 1) * 0.35, Math.cos(h), Math.sin(h)])[0], Math.cos(h) * 0.95, Math.sin(h) * 0.95); U.push(t, j / 3); } } for (let k = 0; k < n; k++) for (let j = 0; j < 3; j++) { const a = k * 4 + j, b = a + 4; I.push(a, b, a + 1, b, b + 1, a + 1); } return { p: P, n: N, u: U, i: I, m: 4 }; }
 
   /* ---------- Schenkellinie je Haken ---------- */
   function shank(H) {
@@ -135,19 +135,22 @@ const FlyModel = (function () {
     return { env, xt, T: x => clamp((X0 + k * x) / L, 0, 1), over: g && !g.rear ? L : 0 };
   }
 
-  function tie(build, only) {
+  /* opt.raw = für die Bindeanleitung (bench3d.js): von der Seite des Bindenden aus gesehen (z gespiegelt, der Faden läuft oben herum vom Körper weg), jedes Teil behält seine Lage
+     auf dem geraden Schenkel (r), dazu die Maße (lay). Fadengrund und Beschwerung bleiben unter dem Körper liegen, Faden und Bobbin zeichnet die Anleitung selbst */
+  function tie(build, only, opt) {
+    const raw_ = !!(opt && opt.raw);
     build = modern(build);
     const get = t => build.slots.find(s => s.type === t), has = t => { const s = get(t); return s && s.enabled !== false ? s : null; }, on = t => { const s = has(t); return s && (!only || only.has(t)) ? s : null; };
     const hs = get("hook") || { material: "nymph", size: 14 }, H = HOOK[hs.material] || HOOK.nymph, size = hs.size || 14, BIG = H.big || 1, S = shank(H), hk = H.both && floats(build) ? "dry" : H.base, dry = hk === "dry", str = hk === "streamer" || hk === "jig" && build.slots.some(s => s.enabled !== false && (s.type === "wing" && /^(streamer|hollow|profile)$/.test(s.style) || s.type === "tail" && /^(marabou|rabbit|craftfur|fox|flashabou|ep|nayat)$/.test(s.material)));
     /* Dichte (Zahl der Fasern), Dicke, Flügel- und Schwanzlänge */
     const DN = s => s.dens === "low" ? 0.5 : s.dens === "high" ? 1.7 : 1, GD = s => s && s.dens === "low" ? 0.76 : s && s.dens === "high" ? 1.32 : 1, WL = s => ({ short: 0.66, med: 1, long: 1.3, xlong: 1.65 })[s.hackLen || "med"] || 1;
     /* own = Bauteil, das gerade entsteht: jede Faser und jedes feste Teil merkt es sich, damit man es in der Ansicht anklicken kann */
-    let own = "hook"; const G = {}, solids = [], B = n => { const b = G[n] || (G[n] = new Batch(n)); b.o = own; return b; };
+    let own = "hook", sub_ = 0; const G = {}, solids = [], B = n => { const b = G[n] || (G[n] = new Batch(n)); b.o = own; b.m = sub_; return b; };
     /* kleine Haken: Fasern wirken im Verhältnis dicker, und es sind weniger */
     const fs = clamp(1 + (size - H.ref) * 0.035, 0.84, 1.28), cnt = n => Math.max(1, Math.round(n / fs));
     let rnd = Rng(1); const R = (a, b) => a + (b - a) * rnd(), gs = () => (rnd() + rnd() + rnd() - 1.5) / 1.5, pick = a => a[Math.floor(rnd() * a.length)], part = n => { rnd = Rng(hash(n + (build.salt || ""))); own = n; };
     const vary = (c, amt) => { const k = Math.exp((rnd() - 0.5) * 2 * amt), w = (rnd() - 0.5) * amt * 0.35; return [c[0] * k * (1 + w), c[1] * k, c[2] * k * (1 - w)]; };
-    const solid = (geo, mat, color, o) => solids.push(Object.assign({ geo, mat, part: own, color: Array.isArray(color) ? color : lin(color) }, o || {}));
+    const solid = (geo, mat, color, o) => solids.push(Object.assign({ geo, mat, part: own, sub: sub_, color: Array.isArray(color) ? color : lin(color) }, o || {}));
     const pal = id => (PAL[id] || HEX.test(id) && shades(id) || [0, 1, 2].map(() => (typeof FB !== "undefined" && (FB.COLORS.find(c => c.id === id) || {}).hex) || "#888888")).map(lin);
     const metal = id => METAL[id] || (HEX.test(id) ? id : (PAL[id] || PAL.gray)[1]);
 
@@ -270,9 +273,9 @@ const FlyModel = (function () {
 
     /* ---------- Beschwerung ---------- */
     if (on("weight")) { own = "weight"; if (eyes) { const xe = beadS ? xb + 6 : 12.5, r = 5.4 * (wt.weight === "heavy" ? 1.1 : 1), z = deer ? 13 : 8.4, y = 3.4; solid(sweep([[xe, y, -z], [xe, y, 0], [xe, y, z]], 1.6, 10), "metal", "#a9adb2"); for (const s of [-1, 1]) solid(ball([xe, y, s * z], r), "eye", wt.color ? metal(wt.color) : "#b9bdc2"); const p = []; for (let k = 0; k <= 160; k++) { const t = k / 160, h = t * TAU * 9; p.push([xe + 3.2 * Math.sin(h * 0.5) * (1 - 0.1 * t), y * 0.5 + 3.4 * Math.cos(h), 3.2 * Math.sin(h)]); } solid(sweep(p, 0.4 * fs, 5), "thread", thHex); }
-      else if (only && !on("body")) solid(sweep(helix(xF + 6, 82, () => 2.0, (76 - xF) / 2.1, 0, 18), 1.0, 8), "metal", "#8d9095"); }
+      else if (only && (raw_ || !on("body"))) solid(sweep(helix(xF + 6, 82, () => 2.0, (76 - xF) / 2.1, 0, 18), 1.0, 8), "metal", "#8d9095"); }
     /* ---------- Grundwicklung und Bindefaden (nur in den Schritten) ---------- */
-    if (only && on("thread")) { own = "thread"; if (!on("body")) wraps(xHead[0] + 2, 97, () => H.w * 0.72, thHex); if (!on("head")) { const x = on("body") ? xF - 1 : 94, q = S.at(x), y = q.y - 2; solid(sweep([[q.x, y, 0.4], [q.x + 0.4, y - 26, 0.6], [q.x + 0.8, y - 52, 0.6]], 0.34 * fs, 6), "thread", thHex, raw); solid(sweep([[q.x + 0.8, y - 50, 0.6], [q.x + 1.2, y - 78, 0.6], [q.x + 2, y - 150, 0.6]], 1.7, 14), "metal", "#b9bdc2", raw); } }
+    if (only && on("thread")) { own = "thread"; if (raw_ || !on("body")) wraps(xHead[0] + 2, 97, () => H.w * 0.72, thHex); if (!raw_ && !on("head")) { const x = on("body") ? xF - 1 : 94, q = S.at(x), y = q.y - 2; solid(sweep([[q.x, y, 0.4], [q.x + 0.4, y - 26, 0.6], [q.x + 0.8, y - 52, 0.6]], 0.34 * fs, 6), "thread", thHex, raw); solid(sweep([[q.x + 0.8, y - 50, 0.6], [q.x + 1.2, y - 78, 0.6], [q.x + 2, y - 150, 0.6]], 1.7, 14), "metal", "#b9bdc2", raw); } }
 
     /* ---------- Schwanz ---------- */
     const tailLen = { dry: 90, nymph: 44, scud: 34, jig: 40, streamer: 46 }[hk] * (dry ? clamp(1 - (size - 14) * 0.01, 0.9, 1.05) : 1);
@@ -347,10 +350,10 @@ const FlyModel = (function () {
       else if (shp === "ant") { spread(xR, mix(xR, xF, 0.525), t => rB(t * 0.525)); spread(mix(xR, xF, 0.60), xF, t => rB(0.60 + t * 0.4)); wraps(mix(xR, xF, 0.51), mix(xR, xF, 0.63), () => 1.8, thHex); }
       else if (cen) { const a = mix(xR, xF, 0.36), b = mix(xR, xF, 0.68); spread(xR, a, t => rB(t * 0.36) * 1.15); solid(lathe(a, b, t => rB(0.5) * 0.86, 20, 26), "floss", pal(rib_.color)[1], { stripe: 14 }); spread(b, xF, t => rB(0.68 + 0.32 * t) * 1.12); }
       else spread(xR, xF, rB);
-      if (shp === "beetle") sheet(99, xF - 3, t => 13 * Math.pow(Math.sin(PI * clamp(0.06 + t * 0.88, 0, 1)), 0.5), 1.72, "foam", sc, { cy: 0.6 }), solid(ball([xF - 6, 3.2, 0], 5.2, 1.15), "foam", sc);
-      if (shp === "scud") { sheet(xR + 0.5, xF - 1, t => rB(t) + 1.1, 1.35, "skin", vmix(sc, P[1], 0.45)); for (let i = 0; i < cnt(190); i++) { const t = R(0.04, 0.98), h = PI + gs() * 0.75; barb(B("fur"), ring(mix(xR, xF, t), rB(t) * 0.8, h), norm([0.25 + gs() * 0.4, Math.cos(h), Math.sin(h)]), R(7, 14), [0.18, 0, 0], 0.4, vary(vmix(P[1], P[2], rnd()), 0.25), f => 0.6 + 0.4 * f, 5); } }
-      if (shp === "isopod") { sheet(xR + 0.5, xF - 1, t => rB(t) + 1.0, 1.45, "skin", vmix(sc, P[0], 0.3)); for (const s of [-1, 1]) for (let i = 0; i < cnt(80); i++) { const t = R(0.05, 0.95), h = s * R(1.7, 2.2); barb(B("fur"), ring(mix(xR, xF, t), rB(t) * 0.85, h), norm([0.35 + gs() * 0.3, Math.cos(h) * 1.2, Math.sin(h)]), R(6, 10), [0.15, -0.1, 0], 0.42, vary(P[2], 0.25), f => 0.6 + 0.4 * f, 5); } }
-      if (shp === "hump") { const b = B("elk"), hc = hairCols(body.shell || "tan", "elk"); for (let i = 0; i < cnt(170); i++) { const h = ((i + rnd()) / cnt(170) - 0.5) * 2.5, c = vary(pick(hc.b), 0.22), lay = R(0, 1.9), dk = R(0.25, 0.9), p = []; for (let k = 0; k <= 14; k++) { const f = k / 14, ar = Math.pow(Math.sin(PI * clamp(0.03 + f * 0.94, 0, 1)), 0.7), r = mix(3, 10.5, ar) + lay * ar, hh = h * mix(0.6, 1, ar); p.push([mix(xR + 1, xF - 1, f), r * Math.cos(hh) + 0.8 * ar, r * Math.sin(hh) * 0.8]); } b.strand(p, R(0.7, 1.0) * fs, f => mul(c, mix(dk, 1, Math.pow(Math.sin(PI * clamp(f * 0.96 + 0.02, 0, 1)), 0.6))), f => 0.5 + 0.5 * Math.sin(PI * f), rnd()); } } }
+      sub_ = "shell"; if (shp === "beetle") sheet(99, xF - 3, t => 13 * Math.pow(Math.sin(PI * clamp(0.06 + t * 0.88, 0, 1)), 0.5), 1.72, "foam", sc, { cy: 0.6 }), solid(ball([xF - 6, 3.2, 0], 5.2, 1.15), "foam", sc);
+      if (shp === "scud") { sheet(xR + 0.5, xF - 1, t => rB(t) + 1.1, 1.35, "skin", vmix(sc, P[1], 0.45)); sub_ = 0; for (let i = 0; i < cnt(190); i++) { const t = R(0.04, 0.98), h = PI + gs() * 0.75; barb(B("fur"), ring(mix(xR, xF, t), rB(t) * 0.8, h), norm([0.25 + gs() * 0.4, Math.cos(h), Math.sin(h)]), R(7, 14), [0.18, 0, 0], 0.4, vary(vmix(P[1], P[2], rnd()), 0.25), f => 0.6 + 0.4 * f, 5); } }
+      if (shp === "isopod") { sheet(xR + 0.5, xF - 1, t => rB(t) + 1.0, 1.45, "skin", vmix(sc, P[0], 0.3)); sub_ = 0; for (const s of [-1, 1]) for (let i = 0; i < cnt(80); i++) { const t = R(0.05, 0.95), h = s * R(1.7, 2.2); barb(B("fur"), ring(mix(xR, xF, t), rB(t) * 0.85, h), norm([0.35 + gs() * 0.3, Math.cos(h) * 1.2, Math.sin(h)]), R(6, 10), [0.15, -0.1, 0], 0.42, vary(P[2], 0.25), f => 0.6 + 0.4 * f, 5); } }
+      if (shp === "hump") { const b = B("elk"), hc = hairCols(body.shell || "tan", "elk"); for (let i = 0; i < cnt(170); i++) { const h = ((i + rnd()) / cnt(170) - 0.5) * 2.5, c = vary(pick(hc.b), 0.22), lay = R(0, 1.9), dk = R(0.25, 0.9), p = []; for (let k = 0; k <= 14; k++) { const f = k / 14, ar = Math.pow(Math.sin(PI * clamp(0.03 + f * 0.94, 0, 1)), 0.7), r = mix(3, 10.5, ar) + lay * ar, hh = h * mix(0.6, 1, ar); p.push([mix(xR + 1, xF - 1, f), r * Math.cos(hh) + 0.8 * ar, r * Math.sin(hh) * 0.8]); } b.strand(p, R(0.7, 1.0) * fs, f => mul(c, mix(dk, 1, Math.pow(Math.sin(PI * clamp(f * 0.96 + 0.02, 0, 1)), 0.6))), f => 0.5 + 0.5 * Math.sin(PI * f), rnd()); } } sub_ = 0; }
 
     /* ---------- Rippung ---------- */
     if (on("rib") && !cen && (on("body") || !only)) { part("rib"); const m = rib_.material, id = rib_.color, flat = shp === "scud" || shp === "isopod", r = t => (body ? rB(t) : 1.6) + (flat ? 1.3 : bm === "chenille" || bm === "crystal" ? 1.4 : bm === "icedub" ? 2 : 0.35), T = -Math.round((xR - xF) / (str ? 9.5 : /floss|tinsel|pearl|thread|wire|quill|biot/.test(bm) ? 9 : 8) * (rib_.dens === "low" ? 0.55 : rib_.dens === "high" ? 1.7 : 1));
@@ -598,13 +601,19 @@ const FlyModel = (function () {
       else if (m === "jungle") for (const s of [-1, 1]) { const ln = (str ? 30 : 17), w = (str ? 6.4 : 3.8), dk = lin("#15120f"), cr = lin("#f3e4b8"), or = lin("#e6a24a"), p = [], o = [x + 1, 1.4, s * (zr + 0.7)]; for (let j = 0; j <= 14; j++) { const f = j / 14; p.push([o[0] + ln * f, o[1] + 1.2 * Math.sin(f * 2), o[2] + s * 1.6 * f]); } B("pt").strand(p, f => w * Math.pow(Math.sin(PI * clamp(0.16 + f * 0.8, 0, 1)), 0.5), dk, 1, 0.5); const q = p.map(v => [v[0], v[1], v[2] + s * 0.25]); B("pt").strand(q.slice(4, 9), f => w * 0.62 * Math.sin(PI * clamp(0.12 + f * 0.76, 0, 1)), cr, 1, 0.5); B("pt").strand(q.slice(9, 14), f => w * 0.55 * Math.sin(PI * clamp(0.12 + f * 0.76, 0, 1)), f => vmix(cr, or, f), 1, 0.5); }
       else for (const s of [-1, 1]) { const r = (brushH && str ? 7 : wool && str ? 5.6 : fish && str && !deer ? (w_.seg ? 7.4 : 6.4) : revH ? 3.7 : big ? 4.6 : deer || foamH ? 3.5 : 3) * k * (str ? 1 : 1.05), c = [x, resin ? 0.8 : brushH ? (str ? 3 : 1.8) : fish && str && !deer ? 3.4 : 1, s * (zr + 0.1)]; solid(squash(c, r, 0.42), "gloss", id === "silver" || id === "gold" || id === "copper" ? metal(id) : pal(id)[1]); solid(squash([c[0], c[1], c[2] + s * r * 0.24], r * 0.52, 0.42), "gloss", "#0c0c0e"); solid(squash(c, r * 1.05, 0.5), "varnish", "#ffffff"); } }
 
+    /* ---------- für die Bindeanleitung: Seite wechseln, Lage auf dem geraden Schenkel merken ---------- */
+    let lay = null; if (raw_) {
+      const flip = v => { if (v) for (let i = 2; i < v.length; i += 3) v[i] = -v[i]; }; for (const b of Object.values(G)) { flip(b.p); flip(b.t); b.r = Float32Array.from(b.p); } for (const s of solids) { flip(s.geo.p); flip(s.geo.n); s.r = Float32Array.from(s.geo.p); }
+      lay = { w: H.w, xR, xF, xT, xC, xW, xP, xH, hz, hz2, xHead, xb, rb, fs, str, dry, hst, wst, shp, th: thHex, wire: wire.map(p => p.slice()), wt: !!wt && !eyes, nl, rAt, rT: x => xT && x >= xT[0] && x <= xT[1] ? rT((xT[1] - x) / (xT[1] - xT[0])) : 0, P: p => { const q = S.at(p[0]), c = Math.cos(q.a), s = Math.sin(q.a); return [q.x - s * p[1], q.y + c * p[1], p[2]]; }, ang: x => S.at(x).a };
+    }
+
     /* ---------- auf den gebogenen Schenkel legen, Ausmaße ---------- */
     let deep = 0; const batches = Object.values(G).filter(b => b.n), box = [1e9, 1e9, -1e9, -1e9], grow = (x, y) => { if (x < box[0]) box[0] = x; if (y < box[1]) box[1] = y; if (x > box[2]) box[2] = x; if (y > box[3]) box[3] = y; };
     for (const b of batches) { warp(S, b.p, b.t); for (let i = 0; i < b.p.length; i += 6) { grow(b.p[i], b.p[i + 1]); deep = Math.max(deep, Math.abs(b.p[i + 2])); } }
     for (const s of solids) if (!s.nowarp) { warp(S, s.geo.p, null, s.geo.n); for (let i = 0; i < s.geo.p.length; i += 30) { grow(s.geo.p[i], s.geo.p[i + 1]); deep = Math.max(deep, Math.abs(s.geo.p[i + 2])); } }
     grow(eye[0], eye[1]);
     for (const p of wire) grow(p[0], p[1]);
-    return { batches, solids, vise, box, deep, size, flat: wst === "spent" ? 2 : lst && (shp === "foam" || shp === "ant" || shp === "beetle") ? 1 : 0, strands: batches.reduce((a, b) => a + b.n, 0), eye: oe.c, er: H.er };
+    return { batches, solids, vise, box, deep, size, flat: wst === "spent" ? 2 : lst && (shp === "foam" || shp === "ant" || shp === "beetle") ? 1 : 0, strands: batches.reduce((a, b) => a + b.n, 0), eye: oe.c, er: H.er, lay };
   }
 
   /* ---------- Zwei Haken mit Gelenk ----------
@@ -612,8 +621,8 @@ const FlyModel = (function () {
      Bindeschritte: "r.tail" und so weiter meinen den hinteren Haken, "rear" die Verbindung. Der Schwanz sitzt hinten; vorn deckt ein kurzes Büschel das Gelenk ab */
   const REAR = { full: /^(tail|body|rib|coat|hackle|legs|wing|flash)$/, nolegs: /^(tail|body|rib|coat|hackle|wing|flash)$/, plain: /^(tail|body|rib|coat)$/, bare: /^$/ };
   const smooth = (P, n) => { const o = []; for (let i = 0; i < P.length - 1; i++) for (let k = 0; k < n; k++) { const t = k / n, g = j => P[clamp(j, 0, P.length - 1)], a = g(i - 1), b = g(i), c = g(i + 1), d = g(i + 2); o.push([0, 1, 2].map(q => 0.5 * (2 * b[q] + (c[q] - a[q]) * t + (2 * a[q] - 5 * b[q] + 4 * c[q] - d[q]) * t * t + (3 * b[q] - a[q] - 3 * c[q] + d[q]) * t * t * t))); } o.push(P[P.length - 1]); return o; };
-  function make(build, only) {
-    const j = build.slots.find(s => s.type === "rear" && s.enabled !== false); if (!j) return tie(build, only);
+  function make(build, only, opt) {
+    const j = build.slots.find(s => s.type === "rear" && s.enabled !== false); if (!j) return tie(build, only, opt);
     const ro = only ? new Set([...only].filter(t => /^r\./.test(t)).map(t => t.slice(2))) : null, joined = !only || only.has("rear"), fo = only ? new Set([...only].filter(t => !/^r\.|^(rear|tail)$/.test(t))) : null;
     const st = REAR[j.style] ? j.style : "full", bare = st === "bare", get = t => build.slots.find(s => s.type === t), hk = get("hook") || { material: "streamer", size: 6 }, th = get("thread") || { type: "thread", material: "140d", color: "black" }, tl = get("tail"), H = HOOK[hk.material] || HOOK.streamer;
     const cover = tl && tl.enabled !== false && !bare ? [Object.assign({ type: "tail", material: /^(marabou|craftfur|bucktail|fox|ep|nayat)$/.test(tl.material) ? tl.material : "marabou", color: tl.color, hackLen: "short" }, tl.color2 ? { color2: tl.color2 } : {})] : [];
@@ -622,15 +631,15 @@ const FlyModel = (function () {
     /* rückwärts gebundene und geschnittene Flügel laufen über beide Haken: ein Fisch, nicht zwei */
     const one = REAR[st].test("wing"), seg = (s, rear) => one && s.type === "wing" && /^(hollow|profile)$/.test(s.style) ? Object.assign({}, s, { seg: { X0: 99 + uE, k, rear } }) : s;
     const front = { id: build.id, slots: build.slots.filter(s => s.type !== "rear" && (bare || s.type !== "tail")).map(s => seg(s, 0)).concat(cover) };
-    if (only && !joined && (!ro.size || only.has("hook"))) return tie(front, fo); /* solange vorn gebunden wird, liegt der hintere Teil fertig daneben */
+    if (only && !joined && (!ro.size || only.has("hook"))) return tie(front, fo, opt); /* solange vorn gebunden wird, liegt der hintere Teil fertig daneben */
     if (ro && joined) { if (!ro.size) for (const s of build.slots) ro.add(s.type); ro.add("head"); }
     const back = { id: build.id, salt: "r", slots: [{ type: "hook", material: "streamer", size: hk.size }].concat(bare ? [] : [th, { type: "head", material: "thread", color: th.color }], build.slots.filter(s => REAR[st].test(s.type)).map(s => seg(s, 1))) };
-    const F = !only || only.has("hook") ? tie(front, fo) : null, B = tie(back, ro), q0 = shank(H).at(99), a0 = q0.a * 0.4, d0 = [Math.cos(a0), Math.sin(a0)], n0 = [-d0[1], d0[0]];
+    const F = !only || only.has("hook") ? tie(front, fo, opt) : null, B = tie(back, ro, opt), raw = !!(opt && opt.raw), q0 = shank(H).at(99), a0 = q0.a * 0.4, d0 = [Math.cos(a0), Math.sin(a0)], n0 = [-d0[1], d0[0]];
     /* Perlen auf der Schlaufe: Halbmesser und Zahl; at = Punkt u hinter dem Schenkelende, v darüber */
     const lift = H.w / 2 + 0.75, at = (u, v, z) => [q0.x + d0[0] * u + n0[0] * (v + lift), q0.y + d0[1] * u + n0[1] * (v + lift), z || 0];
-    const J = at(uE, 0), da = a0 - 0.045, ca = Math.cos(da), sa = Math.sin(da), mv = (x, y) => { x = (x - B.eye[0]) * k; y = (y - B.eye[1]) * k; return [J[0] + ca * x - sa * y, J[1] + sa * x + ca * y]; }, turn = v => { if (v) for (let i = 0; i < v.length; i += 3) { const x = v[i], y = v[i + 1]; v[i] = ca * x - sa * y; v[i + 1] = sa * x + ca * y; } }, move = p => { for (let i = 0; i < p.length; i += 3) { const m = mv(p[i], p[i + 1]); p[i] = m[0]; p[i + 1] = m[1]; p[i + 2] *= k; } }, nm = n => n === "hook" || n === "head" ? "rear" : n;
-    for (const b of B.batches) { move(b.p); turn(b.t); b.q = b.q.map(nm); }
-    for (const s of B.solids) { move(s.geo.p); turn(s.geo.n); s.part = nm(s.part); }
+    const J = at(uE, 0), da = a0 - 0.045, ca = Math.cos(da), sa = Math.sin(da), mv = (x, y) => { x = (x - B.eye[0]) * k; y = (y - B.eye[1]) * k; return [J[0] + ca * x - sa * y, J[1] + sa * x + ca * y]; }, turn = v => { if (v) for (let i = 0; i < v.length; i += 3) { const x = v[i], y = v[i + 1]; v[i] = ca * x - sa * y; v[i + 1] = sa * x + ca * y; } }, move = p => { for (let i = 0; i < p.length; i += 3) { const m = mv(p[i], p[i + 1]); p[i] = m[0]; p[i + 1] = m[1]; p[i + 2] *= k; } }, nm = n => !raw && (n === "hook" || n === "head") ? "rear" : n;
+    for (const b of B.batches) { move(b.p); turn(b.t); b.q = b.q.map(nm); b.rear = raw; }
+    for (const s of B.solids) { move(s.geo.p); turn(s.geo.n); s.part = nm(s.part); s.rear = raw; }
     const box = F ? F.box.slice() : [1e9, 1e9, -1e9, -1e9]; for (const [x, y] of [[0, 1], [0, 3], [2, 1], [2, 3]]) { const m = mv(B.box[x], B.box[y]); box[0] = Math.min(box[0], m[0]); box[1] = Math.min(box[1], m[1]); box[2] = Math.max(box[2], m[0]); box[3] = Math.max(box[3], m[1]); }
     const joint = [], add1 = (geo, mat, color) => joint.push({ geo, mat, part: "rear", color: lin(color) });
     if (joined) {
@@ -639,7 +648,7 @@ const FlyModel = (function () {
       const id = j.color || "red", col = METAL[id] && !PAL[id] ? METAL[id] : HEX.test(id) ? id : (PAL[id] || PAL.red)[1];
       for (let i = 0; i < bn; i++) add1(ball(at(2.6 + br * (2 * i + 1), 0), br), j.material === "glass" ? "glass" : "gloss", col);
     }
-    return { batches: (F ? F.batches : []).concat(B.batches), solids: (F ? F.solids : []).concat(B.solids, joint), vise: F ? F.vise : { p: mv(B.vise.p[0], B.vise.p[1]) }, box, deep: Math.max(F ? F.deep : 0, B.deep * k), size: hk.size, flat: 0, strands: (F ? F.strands : 0) + B.strands };
+    return { batches: (F ? F.batches : []).concat(B.batches), solids: (F ? F.solids : []).concat(B.solids, joint), vise: F ? F.vise : { p: mv(B.vise.p[0], B.vise.p[1]) }, box, deep: Math.max(F ? F.deep : 0, B.deep * k), size: hk.size, flat: 0, strands: (F ? F.strands : 0) + B.strands, lay: F && F.lay, rlay: B.lay && Object.assign({}, B.lay, { k, wire: B.lay.wire.map(p => mv(p[0], p[1]).concat(0)), P: p => { const q = B.lay.P(p), m = mv(q[0], q[1]); return [m[0], m[1], q[2] * k]; }, ang: x => B.lay.ang(x) + da }) };
   }
   return { make, hookLine, HOOKS: Object.keys(HOOK), lin, Rng, sweep, ball };
 })();

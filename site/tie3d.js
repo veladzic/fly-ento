@@ -315,29 +315,32 @@ window.TIE3D = (function () {
   /* ---------- Szene je Technik ---------- */
   const SURF = {steel: {mat: "metal", color: "#e9ecef", big: 1}, dark: {mat: "metal", color: "#4a4d53"}, brass: {mat: "metal", color: "#b08a4a", big: 1}, alu: {mat: "metal", color: "#8f969c", big: 1}, gold: {mat: "bead", color: "#efc56e"}, silver: {mat: "metal", color: "#d9dde0"}, lead: {mat: "metal", color: "#c9ccd1", big: 1}, wood: {mat: "quill", color: "#8a5a30"}, cord: {mat: "thread", color: "#ea6f26"}, cordw: {mat: "thread", color: "#f1ece0"}, cordb: {mat: "thread", color: "#3f9bd8"}, spool: {mat: "thread", color: "#ea6f26", stripe: 16}, spoolw: {mat: "thread", color: "#e8e2d4", stripe: 16}, spoolb: {mat: "thread", color: "#3f9bd8", stripe: 16}, furO: {mat: "fur", color: "#545830"}, furB: {mat: "fur", color: "#4a3020"}, furT: {mat: "fur", color: "#5c5c3c"}, furS: {mat: "fur", color: "#7a5d38"}, floss: {mat: "floss", color: "#e3a32c", stripe: 34}, lack: {mat: "gloss", color: "#c98a2a"}, pupil: {mat: "gloss", color: "#101012"}, tie: {mat: "gloss", color: "#c0504d"}};
   const TINT = {furO: "b", furS: "b", furT: "b", floss: "b", furB: "k", gold: "k", tie: "k", silver: "w", cord: "th", spool: "th"}, dim = h => "#" + [1, 3, 5].map(i => Math.round(parseInt(h.slice(i, i + 2), 16) * .66).toString(16).padStart(2, "0")).join("");
+  /* id = Name einer Technik oder eine eigene Szene wie die in T, dazu init(sc) für feste Netze, pre(lo) vor dem Zeichnen, free() (bench3d.js) */
+  const tk = id => typeof id === "object" ? id : T[id];
   function scene(id, o) {
     o = o || {}; const surf = n => { const h = o[TINT[n]]; return h ? Object.assign({}, SURF[n], {color: /^fur/.test(n) || n === "floss" && /^(fz|dub)$/.test(o.look) ? dim(h) : h}, n === "floss" && o.bs || n === "tie" && o.ts || {}) : SURF[n]; };
-    const t = T[id], sc = new T3.Scene(), fib = {}, sol = {}, own = [], list = [], vis = [], free = []; const bg = FR.backdrop(); sc.add(bg);
+    const t = tk(id), sc = new T3.Scene(), fib = {}, sol = {}, own = [], list = [], vis = [], free = []; const bg = FR.backdrop(); sc.add(bg);
     if (t.hook) { const m = FM.make({id: "tie", slots: [{type: "hook", material: t.hook, size: 12}]}); m.solids.forEach(s => FR.KIT.solid(t.col ? Object.assign({}, s, {color: t.col}) : s, list)); FR.KIT.vise(m.vise.p, vis); list.concat(vis).forEach(x => sc.add(x)); }
+    if (t.init) t.init(sc);
     const vb = vis.map(m => m.geometry.attributes.position.array.slice()); let vo = 0, key = "";
-    const G = {o, f: n => fib[n] || (fib[n] = new Fib(n === "thread" ? "post" : n === "quill" ? "hackle" : n, sc)), s: n => sol[n] || (sol[n] = new Sol(surf(n), sc)), vise(o) { if (Math.abs(o - vo) < .01) return; vo = o; vis.forEach((m, i) => { const a = m.geometry.attributes.position; for (let k = 0; k < a.array.length; k += 3) { a.array[k] = vb[i][k] + o * .62; a.array[k + 1] = vb[i][k + 1] - o * .785; } a.needsUpdate = true; }); }};
+    const G = {o, f: n => fib[n] || (fib[n] = new Fib(n === "thread" ? "post" : n === "quill" ? "hackle" : n, sc)), s: n => sol[n] || (sol[n] = new Sol(surf(n), sc)), sol: (n, sp) => sol["=" + n] || (sol["=" + n] = new Sol(sp, sc)), vise(o) { if (Math.abs(o - vo) < .01) return; vo = o; vis.forEach((m, i) => { const a = m.geometry.attributes.position; for (let k = 0; k < a.array.length; k += 3) { a.array[k] = vb[i][k] + o * .62; a.array[k + 1] = vb[i][k + 1] - o * .785; } a.needsUpdate = true; }); }};
     const F = {scene: sc, meshes: [], vise: [], bg, c: new T3.Vector3(46, -8, 0), r: 110};
     /* Bild zum Zeitpunkt p rechnen, nur wenn es sich geändert hat */
     F.at = p => { if (key === p) return false; key = p; for (const k in fib) fib[k].zero(); for (const k in sol) sol[k].zero(); t.draw(G, p); for (const k in fib) fib[k].flush(); for (const k in sol) sol[k].flush(); const c = F.cam(p); F.c.set(c[0], c[1], 0); F.r = c[2] * .62 + 26; return true; };
     F.cam = p => { const c = t.cam(p); return o.dx ? [c[0] + o.dx * .72, c[1], c[2] * 1.12] : c; };
-    F.free = () => { sc.children.slice().forEach(m => { m.geometry.dispose(); if (m !== bg) m.material.dispose(); if (m.userData.own) m.userData.depth.dispose(); }); };
+    F.free = () => { if (t.free) t.free(); sc.children.slice().forEach(m => { m.geometry.dispose(); if (m !== bg) m.material.dispose(); if (m.userData.own) m.userData.depth.dispose(); }); };
     return F;
   }
   const YAW = -.2, PIT = .15;
   function camera(c, asp, yaw, pit, zoom) { const cm = new T3.PerspectiveCamera(16, asp, 40, 5000), w = Math.max(c[2], c[2] * .75 * asp) / zoom, dist = w / asp / 2 / Math.tan(8 * PI / 180); cm.near = Math.max(10, dist - 360); cm.position.set(c[0] + Math.sin(yaw) * Math.cos(pit) * dist, c[1] + Math.sin(pit) * dist, Math.cos(yaw) * Math.cos(pit) * dist); cm.lookAt(c[0], c[1], 0); cm.updateMatrixWorld(); cm.updateProjectionMatrix(); return cm; }
-  function draw(x, F, id, p, w, h, n, count, lo, V) { F.at(p); const t = T[id], c = camera(V.cam || F.cam(p), w / h, (t.yaw == null ? YAW : t.yaw) + V.yaw, (t.pit == null ? PIT : t.pit) + V.pit, V.zoom), im = FR.stage(F, c, w, h, n, count, lo); x.save(); if (!V.left) { x.translate(w, 0); x.scale(-1, 1); } x.drawImage(im, 0, 0); x.restore(); }
+  function draw(x, F, id, p, w, h, n, count, lo, V) { F.at(p); const t = tk(id); if (t.pre) t.pre(lo); const c = camera(V.cam || F.cam(p), w / h, (t.yaw == null ? YAW : t.yaw) + V.yaw, (t.pit == null ? PIT : t.pit) + V.pit, V.zoom), im = FR.stage(F, c, w, h, n, count, lo); x.save(); if (!V.left) { x.translate(w, 0); x.scale(-1, 1); } x.drawImage(im, 0, 0); x.restore(); }
 
   /* ---------- Ansicht auf der Seite: host, o = {label, onstep(k, u), onturn, onfail, onready, onplay} ---------- */
   const HOLD = 1.1, FULL = 64, RM = matchMedia("(prefers-reduced-motion: reduce)");
   function view(host, o) {
-    const cv = document.createElement("canvas"), x = cv.getContext("2d"), V = {yaw: 0, pit: 0, zoom: 1, left: !!o.left}; let id = "", F = null, D = [], S = [], held = false, tm = 0, play = false, until = null, last = 0, n = 0, mv = 1, scl = 1, slow = 0, raf = 0, seen = true, gone = false, bad = 0, moved = -1e9, step = -1, sp = 1;
+    const cv = document.createElement("canvas"), x = cv.getContext("2d"), V = {yaw: 0, pit: 0, zoom: 1, left: !!o.left}; let id = "", F = null, D = [], S = [], end = 0, held = false, tm = 0, play = false, until = null, last = 0, n = 0, mv = 1, scl = 1, slow = 0, raf = 0, seen = true, gone = false, bad = 0, moved = -1e9, step = -1, sp = 1;
     cv.className = "k3 t3"; cv.tabIndex = 0; cv.setAttribute("role", "img"); host.appendChild(cv);
-    const dur = () => D.reduce((a, d) => a + d + HOLD, 0), at = t => { let k = 0; while (k < D.length - 1 && t >= D[k] + HOLD) { t -= D[k] + HOLD; k++; } return [k, clamp(t / D[k], 0, 1)]; }, t0 = k => D.slice(0, k).reduce((a, d) => a + d + HOLD, 0);
+    const dur = () => D.reduce((a, d) => a + d + HOLD, end), at = t => { let k = 0; while (k < D.length - 1 && t >= D[k] + HOLD) { t -= D[k] + HOLD; k++; } return [k, clamp(t / D[k], 0, 1)]; }, t0 = k => D.slice(0, k).reduce((a, d) => a + d + HOLD, 0);
     const kick = () => { if (!raf && !gone && F) raf = requestAnimationFrame(tick); };
     function tick(now) {
       raf = 0; if (gone || !F || held && F.p != null) { last = 0; return; } if (!cv.isConnected) { destroy(); return; } const cw = host.clientWidth, ch = host.clientHeight; if (!cw || !ch || !seen || document.hidden) { last = 0; return; }
@@ -365,13 +368,13 @@ window.TIE3D = (function () {
     const setPlay = (v, auto) => { play = v && !(auto && RM.matches); last = 0; o.onplay(play); kick(); };
     return {destroy, reset() { V.yaw = V.pit = 0; V.zoom = 1; lim(); }, left(v) { V.left = v; n = 0; moved = performance.now(); kick(); }, speed(v) { sp = v; },
       /* o = {segs: [[Schritt, von, bis] …] nur dieser Ausschnitt, o: Farben und Werkstoffe} */
-      show(k, label, o_) { if (F) F.free(); id = k; S = o_ && o_.segs || T[k].dur.map((d, i) => [i, 0, 1]); D = S.map(([i, a, b]) => T[k].dur[i] * (b - a)); F = scene(k, o_ && o_.o); tm = 0; n = 0; step = -1; until = null; V.yaw = V.pit = 0; V.zoom = 1; if (label) cv.setAttribute("aria-label", label); if (o.onturn) o.onturn(false); if (RM.matches) tm = t0(0) + D[0] + .5; setPlay(true, true); },
+      show(k, label, o_) { if (F) F.free(); id = k; const kd = tk(k).dur; S = o_ && o_.segs || kd.map((d, i) => [i, 0, 1]); D = S.map(([i, a, b]) => kd[i] * (b - a)); end = o_ && o_.end || 0; F = scene(k, o_ && o_.o); tm = 0; n = 0; step = -1; until = null; if (!(o_ && o_.keep)) { V.yaw = V.pit = 0; V.zoom = 1; } if (label) cv.setAttribute("aria-label", label); if (o.onturn && !(o_ && o_.keep)) o.onturn(false); if (RM.matches) tm = o_ && o_.keep ? dur() - .01 : t0(0) + D[0] + .5; setPlay(true, true); },
       play(v) { until = null; setPlay(v); }, seek(u) { tm = clamp(u, 0, .9999) * dur(); until = null; setPlay(false); },
       hold(v) { held = v; last = 0; if (!v) kick(); }, go(k) { k = Math.max(0, S.findIndex(s => s[0] === k)); if (RM.matches) { tm = t0(k) + D[k] + .5; setPlay(false); } else { tm = t0(k) + .001; until = t0(k) + D[k] + .4; setPlay(true); } }, get step() { return Math.max(0, step); }, get playing() { return play; }};
   }
   /* Einzelbild zum Zeitpunkt p, für Vorschaubilder und zum Prüfen */
   function shot(id, p, w, h, N, o) { const F = scene(id, o && o.o), cv = document.createElement("canvas"); cv.width = w; cv.height = h; const V = Object.assign({yaw: 0, pit: 0, zoom: 1}, o || {}), x = cv.getContext("2d"); let n = 0; while (n < N) { draw(x, F, id, p, w, h, n, Math.min(8, N - n), !!V.lo, V); n += 8; } F.free(); return cv; }
   /* Baukasten für weitere Motive (Werkzeugbilder: build/bind_bilder.html) */
-  const KIT = {G3: {turn, cat, mix, clamp, add, norm, cross}, C, R0, X, Y, Z, TAU, wind, cord, thread, feather, dubBody, hair, tuft, drawBob, drawPliers, drawTwist, wire: (p, r, n) => FM.sweep(p, r, n || 8), ball: FM.ball, shade, lin, hookPts};
+  const KIT = {G3: {turn, cat, mix, clamp, add, norm, cross}, C, R0, X, Y, Z, TAU, wind, cord, thread, feather, dubBody, hair, tuft, drawBob, drawPliers, drawTwist, wire: (p, r, n) => FM.sweep(p, r, n || 8), ball: FM.ball, shade, lin, hookPts, noodle, fuzzy, frameOf, drawHook, over, hull, ring, PH, P_, L_, ease, drop, grizzly, stem, wound};
   return {supported: () => FR.supported(), view, shot, KIT, add: (id, t) => { T[id] = t; }, IDS: Object.keys(T), steps: id => T[id].dur.length, marks: id => { const d = T[id].dur, s = d.reduce((a, v) => a + v + HOLD, 0); let t = 0; return d.map(v => { const u = t / s; t += v + HOLD; return u; }); }};
 })();

@@ -1,5 +1,5 @@
 "use strict";
-/* Bindemodus: zerlegt die Schritte eines Rezepts in Handgriffe und ordnet jedem die passende Technik aus den Grundlagen zu (tying-data.js: TYING.tech, tie3d.js).
+/* Bindeanleitung: zerlegt die Schritte eines Rezepts in Handgriffe und ordnet jedem die passende Technik aus den Grundlagen zu (tying-data.js: TYING.tech, tie3d.js).
    MOVES(o) → je Schritt eine Liste von Handgriffen {t Bauteil, n Text, tech, segs [[Technikschritt, von, bis] …], o Farben und Werkstoffe für tie3d.js, txt eigener Text, add neue Teile, own ohne Verweis auf die Technik}.
    o = {parts Bauteile je Schritt, slot(t) eingeschaltetes Bauteil oder nichts, hex(Farbe), bar(Farbe), style(Bauteil), txt(Bauteil) Text, fly Muster} */
 window.MOVES = (function () {
@@ -13,7 +13,7 @@ window.MOVES = (function () {
   /* Muster, deren Rezepttext ein Material früher einbindet, als es der Plan unten täte (Schritt ab 0) oder es in der Schlaufe verarbeitet */
   const FIX = {caddis: {rib: 0}, griffith: {body: 0, hackle: 0}, stimulator: {front: 1}, wd40: {case: -1}, transmidge: {case: -1}, cdcloop: {wing: 3}, captivedun: {wing: 3}, bubbleback: {wing: 2}, iobohumpy: {wing: 1}, beetle: {shell: 0}, stimiduo: {shell: 0}, cdcnatur: {loop: "hackle"}, cdcjigstreamer: {loop: "hackle"}, shuttlecock: {loop: "thorax"}, cdcelk: {nohackle: 1}, wulff: {band: 1}, coachman: {band: 1}, czech: {first: "hotspot"}, clouser: {belly: 1}};
 
-  return function (q) {
+  const make = function (q) {
     const fix = FIX[q.fly] || {}, P = q.parts, bare = t => t.replace(/^r\.|\.up$/g, ""), S = t => q.slot(bare(t)), out = P.map(() => []), at = (t, last) => { const l = P.map((x, i) => x.includes(t) ? i : -1).filter(i => i >= 0); return l.length ? l[last ? l.length - 1 : 0] : -1; };
     const hx = (s, f) => s ? s[f || "color"] ? q.hex(s[f || "color"]) : DEF[s.material] || "#8D949B" : undefined, barOf = s => s && (BARRED.test(s.material) || q.bar(s.color)) ? 1 : 0;
     const bodyHex = hx(q.slot("body")) || "#8a8a7c", wingUp = s => s && /^(post|upright|split|fan)$/.test(q.style(s) || ""), W = q.slot("wing"), B = q.slot("body"), H = q.slot("hackle"), palm = H && q.style(H) === "palmered", para = H && q.style(H) === "parachute";
@@ -38,7 +38,7 @@ window.MOVES = (function () {
       const same = bare(t) === "body" && m === "pheasant" && (q.slot("tail") || {}).material === "pheasant"; return (same || fix.body != null && bare(t) === "body" ? [] : [mv(t, n[0], "tiein", null, Object.assign({k: hx(s)}, L_(m)[0]))]).concat(wrap(t, n[1], null, rib));
     }
     /* Humpy: Haar mit den Spitzen nach hinten für den Buckel */
-    const tie2 = t => [mv(t, T("Haar für den Rücken stacken", "stack the hair for the back"), "stack", null, {k: hx(S(t), "shell")}), mv(t, T("Haar mit den Spitzen nach hinten einbinden", "tie in the hair with the tips to the rear"), "pinch", null, {k: hx(S(t), "shell"), look: "hair", dx: 30})];
+    const tie2 = t => [mv(t, T("Haar für den Rücken stacken", "stack the hair for the back"), "stack", null, {k: hx(S(t), "shell")}), mv(t, T("Haar mit den Spitzen nach hinten einbinden", "tie in the hair with the tips to the rear"), "pinch", null, {k: hx(S(t), "shell"), look: "hair", dx: 30}, {hang: "shell"})];
     function hackle(t, n) {
       const s = S(t), m = s.material, st = q.style(s), k = hx(s), o = {k, bar: barOf(s), b: bodyHex};
       if (/beard/.test(st)) return tie(t, n); if (fix.loop === bare(t) || m === "fur") return [loop(t, n)];
@@ -50,14 +50,14 @@ window.MOVES = (function () {
     }
     function wing(t, n) {
       const s = S(t), st = q.style(s), k = hx(s);
-      if (B && q.style(B) === "hump") return [mv(t, T("Haar als Buckel nach vorn legen, Spitzen aufrichten und teilen", "fold the hair forward as a hump, stand the tips up and divide them"))];
-      if (/^(loop|bubble)$/.test(st)) return (fix.wing != null ? [] : tie(t, T("CDC einbinden", "tie in the CDC"), {dx: 40})).concat(mv(t, T("CDC locker nach vorn legen und festbinden", "fold the CDC forward loosely and tie it down")));
+      if (B && q.style(B) === "hump") return [mv(t, T("Haar als Buckel nach vorn legen, Spitzen aufrichten und teilen", "fold the hair forward as a hump, stand the tips up and divide them"), null, null, null, {fold: "shell"})];
+      if (/^(loop|bubble)$/.test(st)) return (fix.wing != null ? [] : tie(t, T("CDC einbinden", "tie in the CDC"), {dx: 40})).concat(mv(t, T("CDC locker nach vorn legen und festbinden", "fold the CDC forward loosely and tie it down"), null, null, null, {fold: 1}));
       if (st === "post" || wingUp(s) && STACK.test(s.material)) return (STACK.test(s.material) ? [mv(t, T("Haar stacken", "stack the hair"), "stack", null, {k})] : []).concat(mv(t, st === "post" ? T("Pfosten einbinden und aufrichten", "tie in the post and stand it up") : T("Flügel einbinden und aufrichten", "tie in the wing and stand it up"), "para", [[0, 0, 1]], {p: k}, st === "post" ? {} : {tn: "wing"}));
       return tie(t, n);
     }
     /* Kopf: Haar, Dubbing oder Schlaufe formen, dann der Abschlussknoten */
     const whip = (t, n) => mv(t, n || T("Kopf formen und mit dem Abschlussknoten sichern", "form the head and secure it with a whip finish"), "whip", null, {b: hx(q.slot("thorax")) || bodyHex});
-    function head(t) { const m = (S(t) || {}).material; return m === "deerhair" ? [mv(t, T("Kopf aus Rehhaar spinnen und schneiden", "spin and trim the deer-hair head"), "spin", null, {k: hx(S(t))}), whip(t, T("Abbinden", "tie off"))] : m === "dubbing" ? [dub(t, T("Kopf dubben", "dub the head")), whip(t, T("Abbinden", "tie off"))] : /^(brush|wool)$/.test(m) ? [loop(t, T("Kopf in der Dubbingschlaufe drehen, wickeln und ausbürsten", "spin the head in a dubbing loop, wind it and brush it out")), whip(t, T("Abbinden", "tie off"))] : m === "reversed" ? [mv(t, T("Haar nach hinten legen und festbinden", "fold the hair back and tie it down")), whip(t, T("Abbinden", "tie off"))] : [whip(t)]; }
+    function head(t) { const m = (S(t) || {}).material; return m === "deerhair" ? [mv(t, T("Kopf aus Rehhaar spinnen und schneiden", "spin and trim the deer-hair head"), "spin", null, {k: hx(S(t))}), whip(t, T("Abbinden", "tie off"))] : m === "dubbing" ? [dub(t, T("Kopf dubben", "dub the head")), whip(t, T("Abbinden", "tie off"))] : /^(brush|wool)$/.test(m) ? [loop(t, T("Kopf in der Dubbingschlaufe drehen, wickeln und ausbürsten", "spin the head in a dubbing loop, wind it and brush it out")), whip(t, T("Abbinden", "tie off"))] : m === "reversed" ? [mv(t, T("Haar nach hinten legen und festbinden", "fold the hair back and tie it down"), null, null, null, {back: 1}), whip(t, T("Abbinden", "tie off"))] : [whip(t)]; }
 
     const one = {
       bead: t => [mv(t, q.txt("bead"), "bead", [[0, 0, 1]], {k: hx(S(t))})],
@@ -75,7 +75,7 @@ window.MOVES = (function () {
       const o = l.map((t, k) => [t, rank(t), k]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(x => x[0]), swap = (a, b) => { const x = o.indexOf(a), y = o.indexOf(b); if (x >= 0 && y >= 0 && x < y) { o.splice(x, 1); o.splice(o.indexOf(b) + 1, 0, a); } };
       ["", "r."].forEach(r => { swap(r + "rib", r + "body"); if (palm) swap(r + "rib", r + "hackle"); swap(r + "hackle", r + "body"); swap(r + "case", r + "thorax"); }); if (B && q.style(B) === "hump") swap("hackle", "wing"); if (fix.first && o.includes(fix.first)) { o.splice(o.indexOf(fix.first), 1); o.unshift(fix.first); }
       /* was laut Rezepttext schon in diesem Schritt eingebunden wird */
-      const early = () => { if (fix.rib === i && S("rib")) push([mv("rib", T("Rippung einbinden und hängen lassen", "tie in the rib and leave it hanging"), "tiein", null, Object.assign({k: hx(S("rib"))}, L_(S("rib").material)[0]))]); if (fix.shell === i && B && B.shell) push([mv("body", T("Schaumstoff für den Rücken einbinden", "tie in the foam for the back"), "tiein", null, Object.assign({k: hx(B, "shell")}, LOOK.foam[0]))]); if (fix.hackle === i && palm) push([palmIn("hackle")]); if (fix.body === i && B) push([mv("body", TXT.body[0], "tiein", null, Object.assign({k: hx(B)}, L_(B.material)[0]))]); if (fix.wing === i && W) push(tie("wing", T("CDC einbinden", "tie in the CDC"), {dx: fix.wing < 3 ? 48 : 20})); };
+      const early = () => { if (fix.rib === i && S("rib")) push([mv("rib", T("Rippung einbinden und hängen lassen", "tie in the rib and leave it hanging"), "tiein", null, Object.assign({k: hx(S("rib"))}, L_(S("rib").material)[0]))]); if (fix.shell === i && B && B.shell) push([mv("body", T("Schaumstoff für den Rücken einbinden", "tie in the foam for the back"), "tiein", null, Object.assign({k: hx(B, "shell")}, LOOK.foam[0]), {hang: "shell"})]); if (fix.hackle === i && palm) push([palmIn("hackle")]); if (fix.body === i && B) push([mv("body", TXT.body[0], "tiein", null, Object.assign({k: hx(B)}, L_(B.material)[0]))]); if (fix.wing === i && W) push(tie("wing", T("CDC einbinden", "tie in the CDC"), {dx: fix.wing < 3 ? 48 : 20})); };
       const palmIn = t => mv(t, T("Hechel an der Spitze hinten einbinden", "tie in the hackle by its tip at the rear"), "palmer", [[0, 0, 1], [1, 0, .58]], {k: hx(H), bar: barOf(H), b: bodyHex, t: hx(q.slot("tail"))});
       let done = false;
       o.forEach(t => {
@@ -87,29 +87,31 @@ window.MOVES = (function () {
         if (b === "body" || b === "thorax") {
           const rs = fix.band ? null : S(r + "rib"), rl = P.flat().includes(r + "rib") ? rs : null, body = b === "body";
           if (body && rl && fix.rib == null && at(r + "rib") >= i) push([mv(r + "rib", T("Rippung einbinden und hängen lassen", "tie in the rib and leave it hanging"), "tiein", null, Object.assign({k: hx(rl)}, L_(rl.material)[0]))]);
-          if (body && B.shell && /^(scud|isopod)$/.test(q.style(B)) && fix.shell == null) push([mv(t, T("Folie für den Rücken einbinden", "tie in the shellback"), "tiein", null, Object.assign({k: hx(B, "shell")}, foil[0]))]);
+          if (body && B.shell && /^(scud|isopod)$/.test(q.style(B)) && fix.shell == null) push([mv(t, T("Folie für den Rücken einbinden", "tie in the shellback"), "tiein", null, Object.assign({k: hx(B, "shell")}, foil[0]), {hang: "shell"})]);
           if (body && palm && P.flat().includes(r + "hackle") && fix.hackle == null && !fix.front && at(r + "hackle") >= i) push([palmIn(r + "hackle")]);
           /* Parachute: Hechel am fertigen Pfosten einbinden, bevor davor gedubbt wird */
           if (para && H.material !== "cdc" && !r && at("wing") >= 0 && (body ? at("thorax") < 0 && at("wing") < i : at("wing") <= i)) push([mv("hackle", T("Sockel am Pfosten wickeln, Hechel am Pfosten einbinden", "build a thread base up the post and tie the hackle to it"), "para", [[1, 0, .57]], {k: hx(H), bar: barOf(H), p: hx(W), b: bodyHex})]);
           const cs = !body && S("case"); if (cs && fix.case == null && at(r + "case") >= 0) push(tie("case", T("Flügelscheide einbinden", "tie in the wing case")));
           push(trunk(t, rl), t);
-          if (body && B.shell && (fix.shell != null || /^(scud|isopod)$/.test(q.style(B)) && !(at("rib") > i))) push([mv(t, fix.shell != null ? T("Schaumstoff über den Rücken legen und festbinden", "fold the foam over the back and tie it down") : T("Folie über den Rücken nach vorn legen", "pull the shellback forward over the back"))]);
+          if (body && B.shell && (fix.shell != null || /^(scud|isopod)$/.test(q.style(B)) && !(at("rib") > i))) push([mv(t, fix.shell != null ? T("Schaumstoff über den Rücken legen und festbinden", "fold the foam over the back and tie it down") : T("Folie über den Rücken nach vorn legen", "pull the shellback forward over the back"), null, null, null, {fold: "shell"})]);
           return;
         }
         if (b === "rib" && fix.band) { push([mv(t, T("Rotes Mittelband wickeln, davor wieder Pfauengras", "wrap the red centre band, then peacock again in front"))], t); return; }
         if (b === "rib") { const tw = P.filter(x => x.includes(t)).length > 1; if (tw && at(t) === i && i < at(r + "body")) { push([mv(t, T("Rippung einbinden und hängen lassen", "tie in the rib and leave it hanging"), "tiein", null, Object.assign({k: hx(S(t))}, L_(S(t).material)[0]))], t); return; }
-          if (B && B.shell && /^(scud|isopod)$/.test(q.style(B)) && at("body") < i) push([mv("body", T("Rücken nach vorn legen", "pull the back forward"))]); push([ribOver(t, q.txt("rib"))], t); return; }
-        if (b === "case") { const cs = S(t), pads = q.style(cs) === "pads"; if (at("thorax") < 0 || pads) { if (at("thorax") < 0 || !fix.case && !L.some(m => m.t === "case")) push([mv(t, pads || fix.case ? T("Kleine Flügelknospen seitlich stehen lassen", "leave small wing buds at the sides") : q.txt("case"))], t); else if (L.length) L[L.length - 1].add.push(t); } else push([mv(t, T("Flügelscheide nach vorn über den Brustkorb legen", "fold the wing case forward over the thorax"))], t); return; }
-        if (b === "legs" && S("case") && S("case").material === S(t).material && o.indexOf("case") >= 0 && o.indexOf("case") < o.indexOf(t)) { push([mv(t, T("Spitzen als Beine zurücklegen", "fold the tips back as legs"))], t); return; }
+          if (B && B.shell && /^(scud|isopod)$/.test(q.style(B)) && at("body") < i) push([mv("body", T("Rücken nach vorn legen", "pull the back forward"), null, null, null, {fold: "shell"})]); push([ribOver(t, q.txt("rib"))], t); return; }
+        if (b === "case") { const cs = S(t), pads = q.style(cs) === "pads"; if (at("thorax") < 0 || pads) { if (at("thorax") < 0 || !fix.case && !L.some(m => m.t === "case")) push([mv(t, pads || fix.case ? T("Kleine Flügelknospen seitlich stehen lassen", "leave small wing buds at the sides") : q.txt("case"))], t); else if (L.length) L[L.length - 1].add.push(t); } else push([mv(t, T("Flügelscheide nach vorn über den Brustkorb legen", "fold the wing case forward over the thorax"), null, null, null, {fold: 1})], t); return; }
+        if (b === "legs" && S("case") && S("case").material === S(t).material && o.indexOf("case") >= 0 && o.indexOf("case") < o.indexOf(t)) { push([mv(t, T("Spitzen als Beine zurücklegen", "fold the tips back as legs"), null, null, null, {back: 1})], t); return; }
         if (b === "hackle" && fix.nohackle) { if (L.length) L[L.length - 1].add.push(t); return; }
         if (one[t] || one[b]) push((one[t] || one[b])(t), t);
       });
       if (!done) early();
       /* der hintere Haken wird fertig abgebunden, bevor der vordere drankommt; ein Harzkopf wird nach dem Abbinden geformt */
       if (l.some(t => t.startsWith("r.")) && !(P[i + 1] || []).some(t => t.startsWith("r."))) push([whip("r.thread", T("Hinteren Haken abbinden", "tie off the rear hook"))]);
-      if (has("head") && (S("head") || {}).material === "resin") push([mv("head", T("Kopf mit Harz formen", "shape the head with resin"))]);
+      if (has("head") && (S("head") || {}).material === "resin") push([mv("head", T("Kopf mit Harz formen", "shape the head with resin"), null, null, null, {resin: 1})]);
       if (!L.length) L.push(mv(l0[0], q.txt(bare(l0[0])))); const seen = new Set(L.flatMap(m => m.add)); l0.forEach(t => { if (!seen.has(t)) L[L.length - 1].add.push(t); });
     });
     return out;
   };
+  make.look = m => (LOOK[m] || [{look: "yarn"}, {}])[0];
+  return make;
 })();
