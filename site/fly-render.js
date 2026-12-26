@@ -281,11 +281,13 @@ window.FlyRender = (function () {
   }
   /* Versatz der Teilbilder in Bildpunkten: glättet Kanten; ein ganzer Punkt macht das stehende Bild sichtbar weicher als das bewegte */
   const JIT = 0.7;
+  /* mir = -1: von der Rückseite gesehen (Bindemodus, Öhr rechts wie bei den Techniken), das Hauptlicht kommt mit herum */
+  let mir = 1;
   /* Ein Teilbild; n = laufende Nummer, lo = beim Drehen */
   function pass(F, cam, n, lo) {
     const sm = lo ? small : big, rt = lo ? rtM : rtP; U.uKeyTex.value = sm[0].depthTexture; U.uAmbTex.value = sm[1].depthTexture; U.uSeed.value = n % 997;
     F.meshes.forEach(m => { const d = m.geometry.userData; if (d && d.full) { m.geometry.setDrawRange(0, lo ? d.cut : d.full); m.material.uniforms.uWid.value = lo ? d.wide : 1; } });
-    const kr = Math.sqrt(halton(n, 2)) * 0.08, ka = halton(n, 3) * TAU; U.uKeyDir.value.copy(KEY).addScaledVector(KA, Math.cos(ka) * kr).addScaledVector(KB, Math.sin(ka) * kr).normalize(); shadowPass(F, sm[0], U.uKeyMat.value, U.uKeyDir.value);
+    const kr = Math.sqrt(halton(n, 2)) * 0.08, ka = halton(n, 3) * TAU; U.uKeyDir.value.copy(KEY).addScaledVector(KA, Math.cos(ka) * kr).addScaledVector(KB, Math.sin(ka) * kr).normalize(); U.uKeyDir.value.z *= mir; shadowPass(F, sm[0], U.uKeyMat.value, U.uKeyDir.value);
     { const y = -0.55 + 1.55 * Math.sqrt(halton(n, 5)), q = Math.sqrt(Math.max(0, 1 - y * y)), h = halton(n, 7) * TAU; U.uAmbDir.value.set(q * Math.cos(h), y, q * Math.sin(h)).normalize(); shadowPass(F, sm[1], U.uAmbMat.value, U.uAmbDir.value); }
     F.bg.material = F.flat0 || bgMat(F.calm && sceneId === "bench" ? "calm" : sceneId); U.uTint.value.set(...SCENES[sceneId].tint);
     const c2 = cam.clone(); c2.setViewOffset(W, H, (halton(n, 11) - 0.5) * JIT, (halton(n, 13) - 0.5) * JIT, W, H);
@@ -304,7 +306,7 @@ window.FlyRender = (function () {
     cam.near = Math.max(10, dist - 320); cam.position.set(x + Math.sin(yaw) * Math.cos(pit) * dist, y + Math.sin(pit) * dist, Math.cos(yaw) * Math.cos(pit) * dist); cam.lookAt(x, y, 0); cam.updateMatrixWorld(); cam.updateProjectionMatrix(); return cam;
   }
   /* Blickwinkel einer Ansicht: die Seitenansicht hängt von der Fliege ab, erst beim Drehen wird sie zum eigenen Winkel */
-  const angle = (v, F) => { if (v.home || !v.spin) { const s = side(F); v.yaw = s[0]; v.pit = s[1]; return s; } return [v.yaw, v.pit]; };
+  const angle = (v, F) => { if (v.home || !v.spin) { const s = side(F).slice(); if (v.flip) s[0] = Math.PI - s[0]; v.yaw = s[0]; v.pit = s[1]; return s; } return [v.yaw, v.pit]; };
   const side = F => F.flat === 2 ? [-0.5, 0.74] : F.flat ? [-0.4, 0.36] : [-0.14, 0.06];
 
   /* ---------- Ansichten auf der Seite: alle teilen sich eine Bühne ---------- */
@@ -327,7 +329,7 @@ window.FlyRender = (function () {
   function step(v) {
     init(); const mv = moving(v), dpr = Math.min(mv ? 2 : 3, window.devicePixelRatio || 1), box = v.cv.getBoundingClientRect(), snap = (a, l) => Math.max(2, Math.round((a + l) * dpr) - Math.round(a * dpr)), pw = snap(box.left, box.width || v.host.clientWidth), ph = snap(box.top, box.height || v.host.clientHeight), k = Math.min(1, 1600 / pw) * (mv ? Math.min(scl, eco) : eco), w = Math.max(2, Math.round(pw * k)), h = Math.max(2, Math.round(ph * k));
     if (cur !== v || w !== v.w || h !== v.h || mv !== v.was) { cur = v; v.w = w; v.h = h; v.was = mv; v.n = 0; v.ms = 0; } if (mv) v.n = 0;
-    const t0 = performance.now(); size(w, h); const F = fly(v.build, v.only), s = angle(v, F), cam = camera(F, w / h, s[0], s[1], v.spin ? v.zoom : 1), t1 = performance.now();
+    const t0 = performance.now(); size(w, h); mir = v.flip ? -1 : 1; const F = fly(v.build, v.only), s = angle(v, F), cam = camera(F, w / h, s[0], s[1], v.spin ? v.zoom : 1), t1 = performance.now();
     if (mv) for (let i = 0; i < mvS; i++) pass(F, cam, ++v.n, true); else { const near = performance.now() - v.mv < 900 ? 9 : 16; let i = 0; do { pass(F, cam, ++v.n, false); sync(); i++; } while (v.n < v.N && i < 10 && performance.now() - t1 < near); }
     if (v.n > 3 || mv || v.drawn) { if (!mv && v.drawn && v.n < 8) return; show(mv ? 0 : SHARP); if (v.cv.width !== w || v.cv.height !== h) { v.cv.width = w; v.cv.height = h; } v.cv.getContext("2d").drawImage(ren.domElement, 0, 0); if (!v.drawn) { v.drawn = true; if (v.onready) v.onready(); } }
     const ms = performance.now() - t1;
@@ -338,9 +340,9 @@ window.FlyRender = (function () {
   }
   const io = "IntersectionObserver" in window ? new IntersectionObserver(es => { es.forEach(e => { const v = views.find(x => x.host === e.target); if (v) v.seen = e.isIntersecting; }); kick(); }, { rootMargin: "120px" }) : null;
   const ro = "ResizeObserver" in window ? new ResizeObserver(es => { es.forEach(e => { const v = views.find(x => x.host === e.target); if (v && (Math.abs(v.host.clientWidth - v.cw) > 1 || Math.abs(v.host.clientHeight - v.ch) > 1)) { v.cw = v.host.clientWidth; v.ch = v.host.clientHeight; v.fin = false; } }); kick(); }) : null;
-  /* host = Element, o = {build, only, spin, side (Start in der Seitenansicht), N, label, onready, onfail, onpick(x, y), onmove(dreht)} */
+  /* host = Element, o = {build, only, spin, side (Start in der Seitenansicht), flip (von hinten, Öhr rechts), N, label, onready, onfail, onpick(x, y), onmove(dreht)} */
   function view(host, o) {
-    const cv = document.createElement("canvas"), v = { host, cv, build: o.build, only: o.only || null, spin: !!o.spin, N: o.N || 160, yaw: 0.45, pit: 0.2, zoom: 1, home: !!o.side, mv: -1e9, n: 0, ms: 0, on: true, seen: !io, fin: false, cw: 0, ch: 0, onready: o.onready, onfail: o.onfail };
+    const cv = document.createElement("canvas"), v = { host, cv, build: o.build, only: o.only || null, spin: !!o.spin, flip: !!o.flip, N: o.N || 160, yaw: 0.45, pit: 0.2, zoom: 1, home: !!o.side, mv: -1e9, n: 0, ms: 0, on: true, seen: !io, fin: false, cw: 0, ch: 0, onready: o.onready, onfail: o.onfail };
     const old = views.find(x => x.host === host); if (old) old.destroy(true);
     cv.className = v.spin ? "spin" : "still"; cv.setAttribute("role", "img"); if (o.label) cv.setAttribute("aria-label", o.label); host.appendChild(cv);
     const lim = () => { v.pit = clamp(v.pit, -0.5, 1.3); v.zoom = clamp(v.zoom, 0.7, 5); v.mv = performance.now(); v.fin = false; v.grid = null; if (o.onmove) o.onmove(); kick(); };
@@ -371,7 +373,7 @@ window.FlyRender = (function () {
   function scene(id) { if (!SCENES[id] || id === sceneId) return; sceneId = id; views.forEach(v => { v.n = 0; v.fin = false; }); cur = null; kick(); }
   /* Einzelbild ohne Seite, für die Vorschaubilder (build/fliegen_bilder.html) */
   async function shot(build, only, w, h, N, o) {
-    o = o || {}; sceneId = SCENES[o.scene] ? o.scene : "bench"; init(); size(w, h); const F = fly(build, only), s = side(F), all = F.meshes.concat(F.vise), cam = camera(F, w / h, o.yaw == null ? s[0] : o.yaw, o.pit == null ? s[1] : o.pit, o.zoom);
+    o = o || {}; mir = 1; sceneId = SCENES[o.scene] ? o.scene : "bench"; init(); size(w, h); const F = fly(build, only), s = side(F), all = F.meshes.concat(F.vise), cam = camera(F, w / h, o.yaw == null ? s[0] : o.yaw, o.pit == null ? s[1] : o.pit, o.zoom);
     if (o.bare) all.forEach(m => F.scene.remove(m));
     /* zum Freistellen: ohne Bindestock vor einer gleichmäßigen Fläche (o.flat = Helligkeit), Ausgabe ohne Bildanpassung */
     if (o.flat != null) { F.vise.forEach(m => F.scene.remove(m)); F.flat0 = new T3.ShaderMaterial({ vertexShader: `void main(){gl_Position=vec4(position.xy,.9999,1.);}`, fragmentShader: `void main(){gl_FragColor=vec4(vec3(${o.flat.toFixed(4)}),1.);}`, depthWrite: false, depthTest: false }); o.sharp = -1; }

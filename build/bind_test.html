@@ -1,0 +1,8 @@
+<!doctype html><meta charset="utf-8"><title>Bindetechniken mit Rezeptfarben</title>
+<!-- Entwicklungsseite: Einzelbilder der Techniken (tie3d.js) mit Farben und Werkstoffen, wie der Bindemodus sie verwendet. ?s=<JSON-Liste [[Technik, p, {Optionen}] …]> -->
+<style>body{margin:0;background:#222;color:#eee;font:13px sans-serif;display:grid;grid-template-columns:repeat(4,1fr);gap:4px}figure{margin:0}canvas{width:100%;display:block}</style>
+<body><script src="../site/lib/three.min.js"></script><script src="../site/fly-model.js"></script><script src="../site/fly-render.js"></script><script src="../site/tie3d.js"></script>
+<script>
+window.sheet = (L, w, h, N) => { document.querySelectorAll("figure").forEach(f => f.remove()); for (const [id, p, o] of L) { const f = document.createElement("figure"); f.append(TIE3D.shot(id, p, w || 480, h || 300, N || 16, {o})); const c = document.createElement("figcaption"); c.textContent = id + " " + p + " " + JSON.stringify(o || {}); f.append(c); document.body.append(f); } };
+const q = new URLSearchParams(location.search).get("s"); if (q) sheet(JSON.parse(q));
+</script>

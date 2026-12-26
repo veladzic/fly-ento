@@ -436,45 +436,79 @@
       <div class="wb-tabs" role="group">${tabsOf().map(([k, n]) => `<button type="button" class="${st.tab === k ? "on" : ""}" aria-pressed="${st.tab === k}" data-tab="${k}">${n}</button>`).join("")}</div><div class="wb-tab" id="bTab"></div>`;
   }
 
-  /* ---------- Bindemodus: ein Schritt groß über den ganzen Bildschirm, das Display bleibt an ---------- */
-  let bench = null; /* {el, v, only, wl, t} */
-  const newIn = i => new Set((stepsHtml().parts[i] || []).map(slotName));
+  /* ---------- Bindemodus: ein Handgriff nach dem anderen, groß über den ganzen Bildschirm, das Display bleibt an ----------
+     Oben läuft die passende Technik aus den Grundlagen (tie3d.js) in den Farben des Musters, klein daneben steht die Fliege bis hierher; Tippen tauscht beide */
+  let bench = null; /* {el, v große Fliege, s kleine Fliege, tv Technik, list Handgriffe, m Nummer, swap, wl, t, iv} */
+  const TECH = k => (typeof TYING === "object" ? TYING.tech : []).find(x => x.k === k), L2 = a => T(a[0], a[1]), bold = x => E(x).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+  function benchMoves() {
+    const { steps, parts } = stepsHtml(), hs = (slotOf(st.build, "hackle") || {}).style, on = t => { const s = slotOf(st.build, t); return isOn(s) ? s : null; };
+    const M = MOVES({ parts, slot: on, hex: id => (COLOR(id) || {}).hex || "#8D949B", bar: id => !!(COLOR(id) || {}).barred, style: styleOf, txt: t => STEP_TXT[t === "hackle" && hs === "stacker" ? "hackle.over" : t] || short(FB.SLOT_DEFS[slotName(t)].n), fly: st.flyId }), has = new Set(), list = [];
+    M.forEach((l, i) => l.forEach((m, j) => { const old = new Set(has); m.add.forEach(t => has.add(t)); list.push(Object.assign(m, { i, j, of: l.length, old, only: new Set(has), step: steps[i] })); }));
+    return { steps, list };
+  }
+  /* Animation als Ziel, solange Technik und Grafik da sind; sonst die Fliege */
+  /* der laufende Technikschritt bleibt im Blick, bis jemand den Text selbst verschiebt */
+  const nearP = b => { const p = $("#bbP"), q = p.getBoundingClientRect(), r = b.getBoundingClientRect(), top = q.top + 40, d = r.bottom > q.bottom - 8 ? r.bottom - q.bottom + 8 : r.top < top ? r.top - top : 0; if (d) p.scrollBy({ top: d, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
+  const benchTech = () => bench && !noGL && bench.list[bench.m].tech && !bench.swap;
   function openBench() {
-    if (bench || !st.build) return; const el = document.createElement("div"), me = bench = { el, v: null, only: null, wl: null, t: 0 };
+    if (bench || !st.build) return; const el = document.createElement("div"), me = bench = { el, v: null, s: null, tv: null, list: benchMoves().list, m: 0, swap: false, wl: null, t: 0, iv: 0 };
+    me.m = Math.max(0, me.list.findIndex(x => x.i === st.step));
     el.className = "bb"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-labelledby", "bbT");
     el.innerHTML = `<header class="bb-h"><button type="button" class="bb-i" data-bb="x" aria-label="${T("Bindemodus schließen", "Close tying mode")}">${ICON.x}</button><div><b id="bbT">${E(st.name)}</b><span class="bb-w" id="bbW" role="status"></span></div></header>
-      <div class="bb-s"><div class="bb-v" id="bbV"><p class="bb-l">${T("Ansicht wird geladen …", "Loading view …")}</p></div><canvas id="bbM" aria-hidden="true"></canvas><p class="bb-hint" id="bbH"></p></div>
+      <div class="bb-s"><div class="bb-v" id="bbK"></div><div class="bb-v" id="bbV"><p class="bb-l">${T("Ansicht wird geladen …", "Loading view …")}</p></div><canvas id="bbM" aria-hidden="true"></canvas><p class="bb-hint" id="bbH"></p>
+        <button type="button" class="bb-in" data-bb="swap" id="bbI" hidden><span class="bb-iv" id="bbS"></span><img alt="" id="bbSt" hidden><b></b></button><button type="button" class="bb-pl" data-bb="play" id="bbPl" hidden></button></div>
       <div class="bb-p" id="bbP"><div class="bb-bar" id="bbB"></div><div id="bbX" aria-live="polite"></div></div>
       <div class="bb-n"><button type="button" data-bb="-1" id="bbPrev">${ICON.back}<span>${T("Zurück", "Back")}</span></button><button type="button" class="go" data-bb="1" id="bbNext"><span></span>${ICON.back}</button></div>`;
     /* eigener Eintrag im Verlauf: die Zurück-Taste am Handy schließt den Bindemodus und verlässt nicht die Seite */
     history.pushState({ bench: 1 }, ""); lockBody(); document.body.appendChild(el); benchStep(); $("#bbNext").focus({ preventScroll: true }); sync3D(); wakeOn();
-    el.addEventListener("click", e => { const b = e.target.closest("[data-bb]"); if (!b) return; if (b.dataset.bb === "x") closeBench(); else if (b.dataset.bb === "go") { st.step = +b.dataset.k; benchStep(); } else turnBench(+b.dataset.bb); });
-    /* wischen auf dem Text blättert, auf dem Bild dreht es die Fliege */
-    const p = $("#bbP"); let sx = 0, sy = 0; p.addEventListener("pointerdown", e => { sx = e.clientX; sy = e.clientY; }); p.addEventListener("pointerup", e => { const x = e.clientX - sx, y = e.clientY - sy; if (Math.abs(x) > 50 && Math.abs(x) > 1.6 * Math.abs(y)) turnBench(x < 0 ? 1 : -1, true); });
-    const flat = () => { const v = $("#bbV"); if (bench !== me || !v) return; const f = st.flyId && FLY(st.flyId); v.innerHTML = f ? picHtml(f.id, true, f.name) : `<p class="bb-l">${T("Die 3D-Ansicht läuft auf diesem Gerät gerade nicht. Die Schritte kannst du trotzdem lesen.", "The 3D view is not running on this device right now. You can still read the steps.")}</p>`; $("#bbH").textContent = f ? T("Fertige Fliege, die 3D-Ansicht läuft hier gerade nicht", "Finished fly, the 3D view is not running here right now") : ""; };
-    if (noGL) { flat(); return; }
-    loadFly().then(() => {
-      if (bench !== me) return; const v = $("#bbV");
-      me.v = FlyRender.view(v, { build: st.build, only: me.only, spin: true, side: true, label: st.name, onready: () => { [...v.children].forEach(x => { if (x !== me.v.cv) x.remove(); }); $("#bbH").textContent = T("Wischen dreht, Tippen zeigt das Neue", "Swipe to rotate, tap to see what is new"); }, onpick: glow, onmove: unglow, onfail: () => { noGL = true; me.v = null; flat(); } }); sync3D(); glow();
-    }).catch(flat);
+    el.addEventListener("click", e => {
+      const b = e.target.closest("[data-bb]"); if (!b) return; const a = b.dataset.bb;
+      if (a === "x") closeBench(); else if (a === "go") { me.m = Math.max(0, me.list.findIndex(x => x.i === +b.dataset.k)); me.swap = false; benchStep(); } else if (a === "swap") { me.swap = !me.swap; benchStage(); } else if (a === "play") { if (me.tv) me.tv.play(!me.tv.playing); } else if (a === "k") { if (me.tv && benchTech()) me.tv.go(+b.dataset.k); } else turnBench(+a);
+    });
+    /* wischen auf dem Text blättert, auf dem Bild dreht es die Ansicht */
+    const p = $("#bbP"); let sx = 0, sy = 0; ["wheel", "touchmove"].forEach(n => p.addEventListener(n, () => { me.own = true; }, { passive: true })); p.addEventListener("pointerdown", e => { sx = e.clientX; sy = e.clientY; }); p.addEventListener("pointerup", e => { const x = e.clientX - sx, y = e.clientY - sy; if (Math.abs(x) > 50 && Math.abs(x) > 1.6 * Math.abs(y)) turnBench(x < 0 ? 1 : -1, true); });
+    if (noGL) return;
+    loadFly().then(() => window.TIE3D ? 0 : loadScript("tie3d.js?v=" + BV)).then(() => { if (bench !== me) return; me.ready = true; $("#bbV").replaceChildren(); benchStage(); }).catch(() => { noGL = true; if (bench === me) benchStage(); });
+    /* beide Ansichten teilen sich eine Bühne: die Technik wartet, bis die kleine Fliege fertig gezeichnet ist */
+    me.iv = setInterval(() => { if (me.tv) me.tv.hold(!benchTech() || !!me.s && !(me.s.fin && me.s.only === me.only) && performance.now() - me.at < 4000); }, 80);
+  }
+  /* ohne 3D: Standbild der Technik, sonst die fertige Fliege */
+  function benchFlat() {
+    const v = $("#bbV"), m = bench.list[bench.m], f = st.flyId && FLY(st.flyId), t = m.tech && TECH(m.tech); $("#bbK").hidden = $("#bbI").hidden = $("#bbPl").hidden = true; v.hidden = false;
+    v.innerHTML = t ? `<img src="${flySrc("bt_" + m.tech + ".webp")}" alt="${E(L2(t.n))}">` : f ? picHtml(f.id, true, f.name) : `<p class="bb-l">${T("Die 3D-Ansicht läuft auf diesem Gerät gerade nicht. Die Schritte kannst du trotzdem lesen.", "The 3D view is not running on this device right now. You can still read the steps.")}</p>`; $("#bbH").textContent = t ? T("Standbild, die 3D-Ansicht läuft hier gerade nicht", "Still image, the 3D view is not running here right now") : f ? T("Fertige Fliege, die 3D-Ansicht läuft hier gerade nicht", "Finished fly, the 3D view is not running here right now") : "";
+  }
+  const benchFail = () => { noGL = true; const me = bench; if (!me) return; me.v = me.s = me.tv = null; benchFlat(); };
+  function benchStage() {
+    const me = bench; if (!me) return; unglow(); if (noGL) { benchFlat(); return; } if (!me.ready) return;
+    const m = me.list[me.m], tech = benchTech(), kb = $("#bbK"), vb = $("#bbV"), inn = $("#bbI"), pl = $("#bbPl"), last = me.m === me.list.length - 1; me.only = last ? null : m.only; me.at = performance.now(); kb.hidden = !tech; vb.hidden = tech; pl.hidden = !tech; inn.hidden = !m.tech;
+    $("#bbS").hidden = !tech; const im = $("#bbSt"); im.hidden = tech || !m.tech; if (!im.hidden) im.src = flySrc("bt_" + m.tech + ".webp");
+    inn.querySelector("b").textContent = tech ? T("Fliege", "Fly") : T("Technik", "Technique"); inn.setAttribute("aria-label", tech ? T("Fliege bis hierher groß zeigen", "Show the fly so far enlarged") : T("Technik groß zeigen", "Show the technique enlarged")); $("#bbH").textContent = tech ? "" : T("Wischen dreht, Tippen zeigt das Neue", "Swipe to rotate, tap to see what is new");
+    if (tech) {
+      if (!me.tv) me.tv = TIE3D.view(kb, { onstep: k => { me.el.querySelectorAll("#bbX [data-bb=k]").forEach(b => { const x = +b.dataset.k === k; b.classList.toggle("on", x); x ? b.setAttribute("aria-current", "step") : b.removeAttribute("aria-current"); if (x && !me.own && !me.first) nearP(b); }); me.first = false; }, onplay: v => { const t = v ? T("Pause", "Pause") : T("Abspielen", "Play"); pl.innerHTML = v ? CASTKIT.ICO.pause : CASTKIT.ICO.play; pl.title = t; pl.setAttribute("aria-label", t); }, onfail: benchFail });
+      if (me.shown !== m) { me.shown = m; me.tv.show(m.tech, m.n, { segs: m.segs, o: m.o }); }
+      const o = { build: st.build, only: me.only, flip: true }; if (!me.s) me.s = FlyRender.view($("#bbS"), Object.assign(o, { N: 26, label: "", onfail: benchFail })); else me.s.update(st.build, me.only);
+    } else if (!me.v) me.v = FlyRender.view(vb, { build: st.build, only: me.only, flip: true, spin: true, side: true, label: m.n, onpick: glow, onmove: unglow, onfail: benchFail }); else { me.v.update(st.build, me.only); me.v.cv.setAttribute("aria-label", m.n); }
+    sync3D(); if (!tech) glow();
   }
   function benchStep() {
-    const { steps, parts, i } = stepsHtml(), last = i === steps.length - 1, r = st.flyId && rowOf(st.flyId), c = r && recipeOf(r), me = bench; if (!me) return; st.step = i;
-    const mats = (parts[i] || []).map(t0 => { const t = slotName(t0), s = t0 === "r.hook" ? backHook() : slotOf(st.build, t); return s && isOn(s) ? `<li><i style="background:${dotBg(s)}"></i><span><b>${E(t0 === "r.hook" ? T("Haken hinten", "Rear hook") : short(FB.SLOT_DEFS[t].n))}</b> ${E(partText(s))}</span></li>` : ""; }).join("");
-    $("#bbB").innerHTML = steps.map((x, k) => `<button type="button" data-bb="go" data-k="${k}" class="${k < i ? "done" : k === i ? "on" : ""}" aria-label="${T(`Schritt ${k + 1}`, `Step ${k + 1}`)}"${k === i ? ' aria-current="step"' : ""}><i></i></button>`).join("");
-    $("#bbX").innerHTML = `<small>${T(`Schritt ${i + 1} von ${steps.length}`, `Step ${i + 1} of ${steps.length}`)}</small><p>${E(steps[i])}</p>${mats ? `<ul>${mats}</ul>` : ""}${last && c && c.tip ? `<p class="bb-tip"><b>${T("Tipp", "Tip")}:</b> ${E(c.tip)}</p>` : ""}`;
-    $("#bbP").scrollTop = 0; $("#bbPrev").disabled = !i; $("#bbNext").classList.toggle("end", last); $("#bbNext span").textContent = last ? T("Fertig", "Done") : T("Weiter", "Next");
-    const l = $("#bbB .on"); if (l && l.scrollIntoView) $("#bbB").scrollLeft = l.offsetLeft - 60;
-    me.only = last ? null : uptoStep(parts, i); if (me.v) { me.v.update(st.build, me.only); me.v.cv.setAttribute("aria-label", steps[i]); glow(); }
+    const me = bench; if (!me) return; const { steps, list } = benchMoves(); me.list = list; me.m = Math.min(me.m, list.length - 1); const m = list[me.m], last = me.m === list.length - 1, r = st.flyId && rowOf(st.flyId), c = r && recipeOf(r), t = m.tech && TECH(m.tech); st.step = m.i;
+    const t0 = m.t, s = t0 === "r.hook" ? backHook() : t0 && slotOf(st.build, slotName(t0)), extra = m.t2 && slotOf(st.build, m.t2), li = (s, n) => s && isOn(s) ? `<li><i style="background:${dotBg(s)}"></i><span><b>${E(n || short(FB.SLOT_DEFS[s.type].n))}</b> ${E(partText(s))}</span></li>` : "", mats = li(s, t0 === "r.hook" ? T("Haken hinten", "Rear hook") : "") + (extra && extra !== s ? li(extra) : "");
+    $("#bbB").innerHTML = steps.map((x, k) => { const l = list.filter(y => y.i === k); return `<button type="button" data-bb="go" data-k="${k}" style="--n:${l.length}" aria-label="${T(`Schritt ${k + 1}`, `Step ${k + 1}`)}"${k === m.i ? ' aria-current="step"' : ""}>${l.map(y => `<i class="${k < m.i || k === m.i && y.j < m.j ? "done" : k === m.i && y.j === m.j ? "on" : ""}"></i>`).join("")}</button>`; }).join("");
+    /* Text der Technik: nur die Schritte, die hier vorkommen */
+    const ks = m.segs ? [...new Set(m.segs.map(x => x[0]))] : [], tl = t ? ks.map((k, a) => [k, m.txt ? m.txt[a] : m.swap && m.swap[k] || t.steps[k]]).filter(x => x[1]) : [];
+    $("#bbX").innerHTML = `<small>${T(`Schritt ${m.i + 1} von ${steps.length}`, `Step ${m.i + 1} of ${steps.length}`)}${m.of > 1 ? T(` · Handgriff ${m.j + 1} von ${m.of}`, ` · move ${m.j + 1} of ${m.of}`) : ""}</small><p>${E(m.n)}</p>${mats ? `<ul>${mats}</ul>` : ""}<div class="bb-r"><b>${T("Im Rezept", "In the recipe")}:</b> ${E(m.step)}</div>
+      ${tl.length ? `<h3>${m.own ? T("So geht es", "How to do it") : E(L2(t.n))}</h3><ol>${tl.map(([k, x]) => `<li><button type="button" data-bb="k" data-k="${k}"><span>${bold(L2(x))}</span></button></li>`).join("")}</ol>` : ""}${t && !m.own ? [["tip", T("Darauf achten", "Watch for")], ["err", T("Typischer Fehler", "Typical mistake")]].map(([k, n]) => t[k] ? `<div class="bb-tip"><b>${n}:</b> ${bold(L2(t[k]))}</div>` : "").join("") : ""}${last && c && c.tip ? `<div class="bb-tip"><b>${T("Tipp zum Muster", "Tip for this pattern")}:</b> ${E(c.tip)}</div>` : ""}`;
+    me.own = false; me.first = true; $("#bbP").scrollTop = 0; $("#bbPrev").disabled = !me.m; $("#bbNext").classList.toggle("end", last); $("#bbNext span").textContent = last ? T("Fertig", "Done") : T("Weiter", "Next");
+    const l = $("#bbB [aria-current]"); if (l) $("#bbB").scrollLeft = l.offsetLeft - 60; me.shown = null; benchStage();
   }
-  function turnBench(d, swipe) { const n = stepsHtml().steps.length; if (d > 0 && st.step >= n - 1) { if (!swipe) closeBench(); return; } st.step = Math.max(0, st.step + d); benchStep(); }
+  function turnBench(d, swipe) { const me = bench, n = me.list.length; if (d > 0 && me.m >= n - 1) { if (!swipe) closeBench(); return; } me.m = Math.max(0, me.m + d); me.swap = false; benchStep(); }
   const unglow = () => { if (!bench) return; clearTimeout(bench.t); const m = $("#bbM"); if (m) m.classList.remove("on"); };
-  /* kurz aufleuchten lassen, was in diesem Schritt dazukommt: Raster dieses Schritts minus Raster des vorigen */
+  /* kurz aufleuchten lassen, was mit diesem Handgriff dazukommt: Raster jetzt minus Raster davor */
   function glow() {
-    unglow(); const me = bench; if (!me || !me.v || !st.step) return; let n = 0;
+    unglow(); const me = bench; if (!me || !me.v || benchTech() || !me.m) return; let n = 0;
     const go = () => {
-      const v = me.v; if (bench !== me || !v) return; if (!v.drawn || v.only !== me.only || v.n < 4) { if (++n < 60) me.t = setTimeout(go, 90); return; }
-      const names = newIn(st.step), now = v.parts(); if (!now) return; const keep = v.only; v.only = uptoStep(stepsHtml().parts, st.step - 1); v.grid = null; const old = v.parts(); v.only = keep; v.grid = null;
+      const v = me.v, h = me.list[me.m]; if (bench !== me || !v || benchTech()) return; if (!v.drawn || v.only !== me.only || v.n < 4) { if (++n < 60) me.t = setTimeout(go, 90); return; }
+      const names = new Set(h.add.map(slotName)); if (!names.size) return; const now = v.parts(); if (!now) return; const keep = v.only; v.only = h.old; v.grid = null; const old = v.parts(); v.only = keep; v.grid = null;
       const bits = g => g.names.reduce((s, x, k) => names.has(x) ? s | 1 << k : s, 0), a = bits(now), b = bits(old), m = $("#bbM"); if (!drawMask(m, now.gw, now.gh, k => now.all[k] & a && !(old.all[k] & b))) return;
       m.classList.add("on"); me.t = setTimeout(unglow, 1700);
     };
@@ -482,7 +516,7 @@
   }
   function closeBench() { if (history.state && history.state.bench) history.back(); else shutBench(); }
   function shutBench() {
-    const me = bench; if (!me) return; clearTimeout(me.t); if (me.v) me.v.destroy(); if (me.wl) me.wl.release().catch(() => {}); bench = null; me.el.remove(); unlockBody(); sync3D(); if (st.view === "build") paintSide();
+    const me = bench; if (!me) return; clearTimeout(me.t); clearInterval(me.iv); [me.v, me.s, me.tv].forEach(v => v && v.destroy()); if (me.wl) me.wl.release().catch(() => {}); bench = null; me.el.remove(); unlockBody(); sync3D(); if (st.view === "build") paintSide();
     const b = host.querySelector("[data-bench]"); if (b) b.focus({ preventScroll: true });
   }
   addEventListener("popstate", shutBench);
@@ -496,7 +530,7 @@
     if (!bench) return; const k = e.key, d = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[k];
     if (k === "Escape") { e.stopPropagation(); closeBench(); return; }
     if (d && !e.ctrlKey && !e.altKey && !e.metaKey) { e.preventDefault(); e.stopPropagation(); turnBench(d, true); return; }
-    if (k === "Tab") { const l = [...bench.el.querySelectorAll("button:not(:disabled),canvas[tabindex]")], a = l[0], z = l[l.length - 1], out = !bench.el.contains(document.activeElement); if (out || (e.shiftKey ? document.activeElement === a : document.activeElement === z)) { e.preventDefault(); (e.shiftKey ? z : a).focus(); } }
+    if (k === "Tab") { const l = [...bench.el.querySelectorAll("button:not(:disabled),canvas[tabindex]")].filter(x => x.offsetParent), a = l[0], z = l[l.length - 1], out = !bench.el.contains(document.activeElement); if (out || (e.shiftKey ? document.activeElement === a : document.activeElement === z)) { e.preventDefault(); (e.shiftKey ? z : a).focus(); } }
   }, true);
 
   function shopText() {
@@ -752,7 +786,7 @@
   const prev = window.onTab;
   /* 3D nur rechnen, wenn man es sieht: ein anderer Reiter oder ein verstecktes Fenster pausiert die Zeichenschleife */
   let onBuilder = location.hash === "#builder";
-  function sync3D() { const p = document.hidden || !onBuilder; if (window.FlyRender) FlyRender.views.forEach(v => v.pause(p || !!bench && v !== bench.v)); if (!p) wakeOn(); }
+  function sync3D() { const p = document.hidden || !onBuilder; if (window.FlyRender) FlyRender.views.forEach(v => v.pause(p || !!bench && v !== bench.v && v !== bench.s)); if (!p) wakeOn(); }
   window.onTab = tab => { if (prev) prev(tab); onBuilder = tab === "builder"; if (onBuilder && !host.dataset.ready) { host.dataset.ready = "1"; draw(); } sync3D(); };
   document.addEventListener("visibilitychange", sync3D);
   if (location.hash === "#builder") { host.dataset.ready = "1"; draw(); }
