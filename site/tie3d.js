@@ -340,9 +340,10 @@ window.TIE3D = (function () {
     const io = "IntersectionObserver" in window ? new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; if (seen) { last = 0; kick(); } }, {rootMargin: "80px"}) : null; if (io) io.observe(host); const ro = "ResizeObserver" in window ? new ResizeObserver(() => { n = 0; kick(); }) : null; if (ro) ro.observe(host);
     const vc = () => { last = 0; kick(); }; document.addEventListener("visibilitychange", vc);
     function destroy() { if (gone) return; gone = true; cancelAnimationFrame(raf); if (io) io.disconnect(); if (ro) ro.disconnect(); document.removeEventListener("visibilitychange", vc); if (F) F.free(); F = null; cv.remove(); }
-    const setPlay = v => { play = v && !RM.matches; last = 0; o.onplay(play); kick(); };
+    /* „Bewegung reduzieren“ verhindert nur den Start von selbst (auto), nicht den Tipp auf Abspielen */
+    const setPlay = (v, auto) => { play = v && !(auto && RM.matches); last = 0; o.onplay(play); kick(); };
     return {destroy, reset() { V.yaw = V.pit = 0; V.zoom = 1; lim(); }, left(v) { V.left = v; n = 0; moved = performance.now(); kick(); }, speed(v) { sp = v; },
-      show(k, label) { if (F) F.free(); id = k; D = T[k].dur; F = scene(k); tm = 0; n = 0; step = -1; until = null; V.yaw = V.pit = 0; V.zoom = 1; if (label) cv.setAttribute("aria-label", label); if (o.onturn) o.onturn(false); if (RM.matches) tm = t0(0) + D[0] + .5; setPlay(true); },
+      show(k, label) { if (F) F.free(); id = k; D = T[k].dur; F = scene(k); tm = 0; n = 0; step = -1; until = null; V.yaw = V.pit = 0; V.zoom = 1; if (label) cv.setAttribute("aria-label", label); if (o.onturn) o.onturn(false); if (RM.matches) tm = t0(0) + D[0] + .5; setPlay(true, true); },
       play(v) { until = null; setPlay(v); }, seek(u) { tm = clamp(u, 0, .9999) * dur(); until = null; setPlay(false); },
       go(k) { k = clamp(k, 0, D.length - 1); if (RM.matches) { tm = t0(k) + D[k] + .5; setPlay(false); } else { tm = t0(k) + .001; until = t0(k) + D[k] + .4; setPlay(true); } }, get step() { return Math.max(0, step); }, get playing() { return play; }};
   }

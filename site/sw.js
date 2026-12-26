@@ -1,7 +1,7 @@
 "use strict";
 /* Offline-Modus: Grundseite beim Installieren speichern, Fotos beim Ansehen. */
 /* Eine Versionsnummer für alles: beim Erhöhen auch alle ?v= in index.html anpassen */
-const V = "134";
+const V = "135";
 const VERSION = "flyento-v" + V;
 const FONTS = ["inter-tight-latin-wght-normal", "inter-tight-latin-ext-wght-normal"].map(f => "fonts/" + f + ".woff2");
 const CORE = ["./", "index.html", "manifest.webmanifest", "icon-192.png"].concat(FONTS, ["style.css", "i18n.js", "data.js", "data_extra.js", "data-en.js", "data_extra-en.js", "subphotos.js", "mapdata.js", "key-art.js", "app.js", "features.js", "deep.js", "wissen.js", "neu.js", "builder-data.js", "builder-data-en.js", "wiki-data.js", "wiki.js", "knots-data.js", "knot-art.js", "knots.js", "cast-anim.js", "overhead-data.js", "overhead.js", "spey-data.js", "spey.js", "castlex-data.js", "castlex.js", "tying-data.js", "tying.js", "rod.js", "rod3d.js", "line-data.js", "taper.js", "lineguide.js", "gear.js", "builder.js", "wasser.js", "search.js", "fly-model.js", "fly-render.js", "knot-tight.js", "knot3d.js", "river.js", "cast3d.js", "uw.js", "tie3d.js", "leader-knots.js", "leader3d.js", "lib/three.min.js"].map(f => f + "?v=" + V));

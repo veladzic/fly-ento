@@ -187,16 +187,20 @@ window.UW = (function () {
   const CF = GL + `varying vec2 vU;varying vec3 vW;uniform vec3 uC;uniform float uA;void main(){float e=abs(vU.y-.5)*2.;vec3 c=uC*(1.12-.45*e);if(vW.y<0.)c=mix(c,wc(vW.y),.18);gl_FragColor=vec4(c,uA*(1.-smoothstep(.72,1.,e)));}`;
 
   /* ---------- Bühne ---------- */
-  let S = null, V = null, raf = 0, last = 0, job = null, dead = false;
+  let S = null, V = null, raf = 0, last = 0, job = null, lost = 0, lostAt = -1e9, wake = 0;
   const mat = (vs, fs, un, o) => new X.ShaderMaterial(Object.assign({vertexShader: vs, fragmentShader: fs, uniforms: Object.assign({}, U, un || {}), extensions: {derivatives: true}}, o || {}));
   function init() {
     if (S) return S;
     const ren = new X.WebGLRenderer({antialias: true, alpha: false, powerPreference: "high-performance", preserveDrawingBuffer: false}), sc = new X.Scene(), cam = new X.PerspectiveCamera(45, 1, .05, 60);
     ren.sortObjects = true; ren.domElement.className = "uw-cv"; ren.domElement.setAttribute("role", "img"); U.tN.value = noise();
-    ren.domElement.addEventListener("webglcontextlost", e => { e.preventDefault(); dead = true; if (V && V.o.fail) V.o.fail(); });
+    /* Grafikspeicher verloren (Ruhezustand, Treiber, zu viele Fenster): alles verwerfen und neu aufbauen, bei Wiederholung mit längerer Pause */
+    ren.domElement.addEventListener("webglcontextlost", () => {
+      if (!S || S.ren !== ren) return; S = null; job = null; cancelAnimationFrame(raf); raf = 0; ren.dispose(); ren.domElement.remove(); const now = performance.now(); lost = now - lostAt < 60000 ? lost + 1 : 0; lostAt = now;
+      if (V) { V.W = 0; V.up = false; V.box.classList.remove("on"); clearTimeout(wake); wake = setTimeout(() => { if (V && !document.hidden) V.go(); }, 400 * 2 ** Math.min(6, lost)); }
+    });
     const rect = {value: new X.Vector4()}, q = new X.PlaneGeometry(2, 2), bg = new X.Mesh(q, mat(VS2, BG, {uRect: rect}, {depthWrite: false, depthTest: false})), ln = new X.Mesh(q, mat(VS2, LINE, {uRect: rect}, {transparent: true, depthWrite: false, depthTest: false}));
     [bg, ln].forEach(m => { m.frustumCulled = false; }); bg.renderOrder = -10; ln.renderOrder = 50; sc.add(bg, ln);
-    S = {ren, sc, cam, rect, bg, ln, set: new X.Group(), geo: {}, skins: {}, tex: {}, rock: [3, 4, 5, 6].map(i => rockGeo(i * 131, 5)), peb: [1, 2, 3].map(i => rockGeo(i * 97, 2)), dpr: Math.min(2, window.devicePixelRatio || 1), slow: 0, W: 0, H: 0};
+    S = {ren, sc, cam, rect, bg, ln, set: new X.Group(), geo: {}, skins: {}, tex: {}, rock: [3, 4, 5, 6].map(i => rockGeo(i * 131, 5)), peb: [1, 2, 3].map(i => rockGeo(i * 97, 2)), dpr: Math.min(2, window.devicePixelRatio || 1), max: Math.min(2, window.devicePixelRatio || 1), slow: 0, fast: 0, falls: 0, W: 0, H: 0};
     sc.add(S.set); return S;
   }
   /* Bilder einmal laden */
@@ -217,10 +221,12 @@ window.UW = (function () {
     v.fish = (o.fish || []).map(f => { const geo = S.geo[f.sp] || (S.geo[f.sp] = fishGeo(f.sp)), tx = S.skins[f.sp] || (S.skins[f.sp] = skin(f.sp)), un = {tS: {value: tx}, uAmp: {value: .02}, uPh: {value: r() * 9}, uMo: {value: 0}, uFlap: {value: 1}, uGl: {value: SP[f.sp].gl}};
       const m = new X.Mesh(geo, mat(FV, FF, un, {side: X.DoubleSide, transparent: true})); m.frustumCulled = false; m.renderOrder = 2; g.add(m); const s = new X.Mesh(sh, mat(SV, BF, {uA: {value: .5}}, {transparent: true, depthWrite: false})); s.renderOrder = 1; g.add(s);
       return Object.assign({x: 0, y: -D * .7, z: -.5, L: .35, yaw: 0, pit: 0, amp: 1, mo: 0, hz: 1.6, m, un, sh: s}, f); });
-    v.spr = {}; (o.sprites || []).forEach(s => { const un = {tS: {value: null}, uA: {value: 1}}, m = new X.Mesh(new X.PlaneGeometry(1, 1), mat(SV, SF, un, {transparent: true, depthWrite: false, side: X.DoubleSide})); m.userData.own = 1; m.visible = false; m.renderOrder = s.order || 6; g.add(m); const it = Object.assign({x: 0, y: 0, z: -.12, w: .16, rot: 0, a: 1, on: true, m, un, ar: 1}, s); v.spr[s.id] = it; tex(s.src).then(T => { un.tS.value = T; it.ar = T.image.height / T.image.width; it.ok = true; }).catch(() => {}); });
+    v.spr = {}; (o.sprites || []).forEach(s => { const un = {tS: {value: null}, uA: {value: 1}}, m = new X.Mesh(new X.PlaneGeometry(1, 1), mat(SV, SF, un, {transparent: true, depthWrite: false, side: X.DoubleSide})); m.userData.own = 1; m.visible = false; m.renderOrder = s.order || 6; g.add(m); const it = Object.assign({x: 0, y: 0, z: -.12, w: .16, rot: 0, a: 1, on: true, m, un, ar: 1}, s); v.spr[s.id] = it;
+      /* angehalten folgt kein weiteres Bild von selbst: nach dem Laden einmal zeichnen. Schlägt es fehl, noch ein paar Mal versuchen, solange die Szene steht */
+      const need = n => tex(s.src).then(T => { un.tS.value = T; it.ar = T.image.height / T.image.width; it.ok = true; if (V === v && !v.run) kick(); }, () => { if (n < 6) setTimeout(() => { if (S && v.spr[s.id] === it) need(n + 1); }, 3000 * 2 ** n); }); need(0); });
     v.lines = [];
   }
-  const tex = src => S.tex[src] || (S.tex[src] = img(src).then(i => { const T = new X.Texture(i); T.premultiplyAlpha = true; T.generateMipmaps = true; T.minFilter = X.LinearMipmapLinearFilter; T.anisotropy = 4; T.needsUpdate = true; return T; }));
+  const tex = src => { const M = S.tex; return M[src] || (M[src] = img(src).then(i => { const T = new X.Texture(i); T.premultiplyAlpha = true; T.generateMipmaps = true; T.minFilter = X.LinearMipmapLinearFilter; T.anisotropy = 4; T.needsUpdate = true; return T; }).catch(e => { delete M[src]; throw e; })); };
   /* Schnur k durch Punkte [x, y, z], Breite in Bildpunkten */
   function line(v, k, pts, w, c, a) {
     let L = v.lines[k]; const N = 64;
@@ -247,16 +253,20 @@ window.UW = (function () {
   }
   const vis = v => v && v.box.isConnected && v.seen && !document.hidden && v.box.clientWidth > 0;
   function tick(now) {
-    raf = 0; const v = V; if (!v || dead) return; if (!vis(v)) { last = 0; return; }
+    raf = 0; const v = V; if (!v || !S) return; if (!vis(v)) { last = 0; return; }
     const dt = last ? Math.min(.05, (now - last) / 1000) : .016, raw = last ? now - last : 16; last = now;
     if (S.ren.domElement.parentNode !== v.box) v.box.prepend(S.ren.domElement);
     if (v.run) v.time += dt; paint(v, v.time, v.run ? dt : 0); if (!v.up) { v.up = true; v.box.classList.add("on"); if (v.o.ready) v.o.ready(v); }
-    /* zu langsam: Auflösung senken */
-    if (v.run) { S.slow = raw > 30 ? S.slow + 1 : Math.max(0, S.slow - .25); if (S.slow > 24 && S.dpr > .8) { S.dpr = Math.max(.8, S.dpr * .75); S.slow = 0; } }
+    /* zu langsam: Auflösung senken; läuft es wieder flüssig, zurück nach oben, nach jedem Rückfall mit doppelter Wartezeit. 30 Bilder je Sekunde gelten als flüssig (Stromsparmodus) */
+    if (v.run) {
+      S.slow = raw > 40 ? S.slow + 1 : Math.max(0, S.slow - .25); S.fast = raw < 37 ? S.fast + 1 : Math.max(0, S.fast - 4);
+      if (S.slow > 24 && S.dpr > .8) { S.dpr = Math.max(.8, S.dpr * .75); S.slow = S.fast = 0; S.falls++; }
+      else if (S.dpr < S.max && S.fast > 150 * 2 ** S.falls) { S.dpr = Math.min(S.max, S.dpr / .75); S.fast = 0; }
+    }
     if (v.run) kick();
   }
   const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
-  document.addEventListener("visibilitychange", () => { last = 0; if (V) kick(); });
+  document.addEventListener("visibilitychange", () => { last = 0; if (!V || document.hidden) return; if (S) kick(); else V.go(); });
   function view(box, o) {
     const v = {box, o: Object.assign({D: 1, air: .4, flow: .4, rough: .012}, o), fish: [], spr: {}, lines: [], time: o.t0 || 3, run: !RM.matches, seen: true, rings: [0, 1, 2].map(() => ({x: 0, age: 99, a: 0})), nr: 0};
     v.set = n => { const keep = v.o.D === n.D && !n.fresh; Object.assign(v.o, n); if (!keep || n.fresh) v.W = 0; kick(); };
@@ -265,11 +275,11 @@ window.UW = (function () {
     v.line = (k, pts, w, c, a) => line(v, k, pts, w, c, a);
     v.wave = x => { const f = v.o.flow * v.time; return Math.sin((x - f) * 5.1) * v.o.rough * .22 + Math.sin((x - f) * 11.3 + 1) * v.o.rough * .12; };
     /* Weltpunkt → Bildpunkt im Rahmen */
-    v.project = p => { const q = new X.Vector3(p[0], p[1], p[2] || 0).applyMatrix4(S.cam.matrixWorldInverse).applyMatrix4(S.cam.projectionMatrix); return [(q.x + 1) / 2 * v.box.clientWidth, (1 - q.y) / 2 * v.box.clientHeight]; };
-    v.go = () => { if (dead) { if (v.o.fail) v.o.fail(); return Promise.resolve(); } return ready().then(() => { V = v; v.W = 0; last = 0; S.ren.domElement.setAttribute("aria-label", v.o.label || ""); kick(); }); };
+    v.project = p => { if (!S) return [-99, -99]; const q = new X.Vector3(p[0], p[1], p[2] || 0).applyMatrix4(S.cam.matrixWorldInverse).applyMatrix4(S.cam.projectionMatrix); return [(q.x + 1) / 2 * v.box.clientWidth, (1 - q.y) / 2 * v.box.clientHeight]; };
+    v.go = () => { clearTimeout(wake); return ready().then(() => { V = v; v.W = 0; last = 0; v.box.classList.remove("flat"); S.ren.domElement.setAttribute("aria-label", v.o.label || ""); kick(); }, () => { v.box.classList.add("flat"); wake = setTimeout(() => { if (v.box.isConnected) v.go(); }, 8000); }); };
     if ("IntersectionObserver" in window) new IntersectionObserver(es => { v.seen = es[es.length - 1].isIntersecting; if (!v.seen) return; if (V === v) { last = 0; kick(); } else v.go(); }, {rootMargin: "60px"}).observe(box); else v.go();
     if ("ResizeObserver" in window) new ResizeObserver(() => { if (V === v) kick(); }).observe(box);
     return v;
   }
-  return {supported, view, ready, SPECIES: Object.keys(SP), ease, mix, clamp, get state() { return {S, V, dead}; }};
+  return {supported, view, ready, SPECIES: Object.keys(SP), ease, mix, clamp, get state() { return {S, V, lost}; }};
 })();

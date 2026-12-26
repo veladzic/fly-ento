@@ -273,6 +273,20 @@ function loadThree(v) {
   if (!threeJob) threeJob = loadScript("lib/three.min.js?v=" + v).catch(err => { threeJob = null; throw err; });
   return threeJob;
 }
+/* 3D erst laden, wenn el ins Bild kommt. Klappt das nicht (Funkloch), zeigt fail das flache Bild, und es wird neu versucht: nach einer Pause, beim nächsten
+   Anzeigen und sobald das Netz zurück ist. noWebGL() gilt endgültig. el muss auch beim flachen Bild sichtbar bleiben, sonst meldet es sich nie wieder */
+const noWebGL = () => Object.assign(new Error("WebGL 2 fehlt"), {final: true});
+function lazy3D(el, load, fail) {
+  let busy = false, end = false, seen = false, n = 0, tm = 0, io = null;
+  const stop = () => { end = true; clearTimeout(tm); if (io) io.disconnect(); removeEventListener("online", go); };
+  function go() {
+    if (busy || end) return; if (!el.isConnected) { stop(); return; } if (!seen) return;
+    busy = true; clearTimeout(tm);
+    load().then(() => { busy = false; stop(); }, e => { busy = false; fail(e); if (e && e.final) stop(); else if (n < 8) tm = setTimeout(go, 4000 * 2 ** Math.min(4, n++)); });
+  }
+  addEventListener("online", go);
+  if ("IntersectionObserver" in window) { io = new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; go(); }, {rootMargin: "200px"}); io.observe(el); } else { seen = true; go(); }
+}
 function menuFind(flat) {
   const fold = x => String(x).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""), q = SIDE.querySelector(".pm-q");
   q.addEventListener("input", () => {

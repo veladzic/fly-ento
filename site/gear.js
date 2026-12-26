@@ -293,7 +293,7 @@
     ["**Glasfarben** sind Richtwerte, keine festen Regeln.", "**Lens colours** are a guide, not fixed rules.", ["S28"]]
   ];
   const mdb = s => h(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
-  window.gearPics = Object.keys(I).map(k => "fliegen/ag_" + k + ".webp");
+  window.gearPics = Object.keys(I).map(k => "fliegen/ag_" + k + ".webp").concat(Object.values(I).filter(x => x.pic).map(x => photo("gear_" + x.pic[0] + ".jpg")));
   host.innerHTML = `<div class="page-head"><h2>${h(T("Ausrüstung", "Gear"))}</h2><p>${h(T("Technik wählen und sehen, was du dafür brauchst und warum. Teile antippen zeigt Tipps dazu.", "Pick a technique and see what you need for it and why. Tap an item for tips."))}</p></div>
     <h3 class="sub" id="grPickH">${h(T("Was brauche ich für …", "What do I need for …"))}</h3>
     <div class="gr-tech" role="group" aria-label="${h(T("Technik", "Technique"))}">${TECH.map(t => `<button type="button" class="chip-btn" data-t="${t.id}" aria-pressed="false">${h(L(t.n))}</button>`).join("")}</div>
@@ -315,6 +315,9 @@
   host.addEventListener("change", e => { if (e.target.id === "grWade") { wade = e.target.checked; drawPick(); host.querySelector(".gr-base").open = true; } });
   drawPick(); drawCat();
   dropList(host.querySelector(".gr-tech"), T("Technik", "Technique"));
+  /* Seitensuche: alle Teile aus den Daten, denn auf der Seite steht nur der gewählte Bereich; ein Treffer öffnet Bereich und Teil */
+  (window.SX_LISTS = window.SX_LISTS || []).push({tab: "gear", skip: "#grCats,#grTiles", items: () => Object.keys(I).map(k => ({t: L(I[k].n), sub: `${T("Ausrüstung", "Gear")} · ${L(CATS.find(c => c[0] === I[k].c)[1])}`, text: I[k].f.map(x => T(x[0], x[1])).join(" "),
+    show: () => { cat = I[k].c; open = k; drawCat(); return host.querySelector(`[data-tile="${k}"]`); }}))});
   /* Von anderen Seiten: Ausrüstung mit gewählter Technik zeigen */
   window.gearPick = id => { if (!TECH.some(t => t.id === id)) return; cur = id; drawPick();
     const go = () => { const y = $("#grPickH").getBoundingClientRect().top - (typeof navBottom === "function" ? navBottom() : 0) - 70; if (Math.abs(y) > 3) scrollTo(0, scrollY + y); };

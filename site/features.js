@@ -386,7 +386,8 @@ const setSeg = (id, v) => { const inp = document.getElementById(id); inp.value =
   }
   function render() {
     f.tv.textContent = f.temp.value + " °C";
-    RES = ALL.map(score).filter(Boolean).sort((a, b) => b.s - a.s).slice(0, 8); pick = fly = 0; paint();
+    /* Bleibt die Liste gleich (Rückkehr zur Seite, andere Wasserfarbe), bleibt auch die gewählte Fliege */
+    const ids = () => RES.map(r => r.g.id).join(), old = ids(); RES = ALL.map(score).filter(Boolean).sort((a, b) => b.s - a.s).slice(0, 8); if (ids() !== old) pick = fly = 0; paint();
   }
   $("#tab-now").addEventListener("click", e => {
     const p = e.target.closest("[data-np]"), n = e.target.closest("[data-nf]"); if (!p && !n) return;
@@ -395,7 +396,7 @@ const setSeg = (id, v) => { const inp = document.getElementById(id); inp.value =
     if (p) { const y = $(".nb").getBoundingClientRect().top - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--pmt")) || 60) - 10; if (y < 0) scrollBy({top: y, behavior: "smooth"}); }
   });
   $("#finder").addEventListener("input", render); f.temp.addEventListener("input", render);
-  $("#fReset").addEventListener("click", () => { ["fWater", "fTime", "fWeather"].forEach(id => setSeg(id, "")); setSeg("cdColor", "klar"); f.temp.value = 10; monthOpts(f.m); f.h.value = "N"; f.r.value = ""; f.temp.dispatchEvent(new Event("input", {bubbles: true})); });
+  $("#fReset").addEventListener("click", () => { pick = fly = 0; ["fWater", "fTime", "fWeather"].forEach(id => setSeg(id, "")); setSeg("cdColor", "klar"); f.temp.value = 10; monthOpts(f.m); f.h.value = "N"; f.r.value = ""; f.temp.dispatchEvent(new Event("input", {bubbles: true})); });
   $("#tab-now").addEventListener("click", e => {
     const b = e.target.closest("[data-open]"); if (b) return openGroup(b.dataset.open);
     const t = e.target.closest("[data-tipcalc]"); if (t) { $("#tcHook").value = t.dataset.tipcalc; $("#tcHook").dispatchEvent(new Event("input", {bubbles: true})); showTab("tip"); }
@@ -740,8 +741,8 @@ const recSrc = r => [r.vid && [T("Orvis-Bindevideo: ", "Orvis tying video: ") + 
   /* ---------- Vorfach in 3D (leader3d.js) ----------
      Ohne WebGL 2 oder ohne Netz bleibt die flache Zeichnung (svg, svgV) */
   const V3D = (function () {
-    const host = $("#leaderSvg"), KV = (document.querySelector('script[src*="features.js"]')?.src.match(/v=(\d+)/) || [])[1] || "0"; let view = null, flat = false, job = null, sp = null;
-    const load = () => job || (job = loadThree(KV).then(() => typeof FlyModel === "undefined" ? loadScript("fly-model.js?v=" + KV) : 0).then(() => window.FlyRender ? 0 : loadScript("fly-render.js?v=" + KV)).then(() => { if (!FlyRender.supported()) throw new Error("WebGL 2 fehlt"); return window.KNOT3D ? 0 : loadScript("knot3d.js?v=" + KV); }).then(() => window.LEADER_KNOTS ? 0 : loadScript("leader-knots.js?v=" + KV)).then(() => window.LEADER3D ? 0 : loadScript("leader3d.js?v=" + KV)));
+    const host = $("#leaderSvg"), KV = (document.querySelector('script[src*="features.js"]')?.src.match(/v=(\d+)/) || [])[1] || "0"; let view = null, flat = false, job = null, sp = null, args = null, armed = false, ok = false;
+    const load = () => job || (job = loadThree(KV).then(() => typeof FlyModel === "undefined" ? loadScript("fly-model.js?v=" + KV) : 0).then(() => window.FlyRender ? 0 : loadScript("fly-render.js?v=" + KV)).then(() => { if (!FlyRender.supported()) throw noWebGL(); return window.KNOT3D ? 0 : loadScript("knot3d.js?v=" + KV); }).then(() => window.LEADER_KNOTS ? 0 : loadScript("leader-knots.js?v=" + KV)).then(() => window.LEADER3D ? 0 : loadScript("leader3d.js?v=" + KV)).catch(e => { job = null; throw e; }));
     const KNAME = {blood: ["blood", T("Blutknoten", "Blood knot")], surgeon: ["surgeon", T("Chirurgenknoten", "Surgeon’s knot")]};
     const pat = (id, short) => { const b = FB.FLIES.find(f => f.id === id); return short ? {id: b.id + "_s", slots: b.slots} : b; };
     /* Teile und Verbindungen der Reihe nach */
@@ -778,15 +779,18 @@ const recSrc = r => [r.vid && [T("Orvis-Bindevideo: ", "Orvis tying video: ") + 
       return v;
     }
     function show(s, type, hook) {
-      const W = host.clientWidth, vert = W < 560, flatDraw = () => { host.innerHTML = innerWidth < 700 ? svgV(s) : svg(s); };
+      args = [s, type, hook]; const W = host.clientWidth, vert = W < 560, flatDraw = () => { host.innerHTML = innerWidth < 700 ? svgV(s) : svg(s); };
       if (flat) { flatDraw(); return; }
       /* Reiter noch zu: Der Beobachter unten rechnet beim ersten Anzeigen noch einmal. Musterdaten kommen erst mit builder-data.js */
       if (!W) return; if (typeof FB === "undefined") { addEventListener("load", calc, {once: true}); return; }
       sp = scene(s, type, hook, W, vert);
       if (!host.querySelector(".ld3")) host.innerHTML = `<div class="ld3 load"><div class="ld-lbs"></div></div><div class="ld-more"></div>`;
       const box = host.querySelector(".ld3"); box.style.height = sp.H + "px"; host.querySelector(".ld-more").innerHTML = bars(s);
-      const fail = () => { flat = true; view = null; flatDraw(); };
-      load().then(() => { if (!view) view = LEADER3D.view(box, {labels, onready: () => box.classList.remove("load"), onfail: fail}); view.set(sp, `${T("Vorfachaufbau", "Leader setup")} ${sp.s.title}`); }).catch(fail);
+      const fail = () => { flat = true; view = null; host.innerHTML = innerWidth < 700 ? svgV(args[0]) : svg(args[0]); };
+      /* Bis die Skripte da sind, steht die flache Zeichnung oder der Ladekreis; danach mit den zuletzt gewählten Werten in 3D */
+      if (!ok) { if (!armed) { armed = true; lazy3D(host, () => load().then(() => { ok = true; flat = false; show(...args); }), fail); } return; }
+      if (!view) view = LEADER3D.view(box, {labels, onready: () => box.classList.remove("load"), onfail: fail});
+      view.set(sp, `${T("Vorfachaufbau", "Leader setup")} ${sp.s.title}`);
     }
     return {show};
   })();

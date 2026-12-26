@@ -4,7 +4,7 @@
    und data.js. uw.js und three.js laden erst, wenn eine Bühne ins Bild kommt; ohne WebGL 2 bleiben Bildpunkte und Texte. */
 (function waterPages() {
   const E = esc, VER = ((document.querySelector('script[src*="app.js"]') || {getAttribute: () => ""}).getAttribute("src").match(/v=(\d+)/) || [])[1] || "1";
-  const load = () => loadThree(VER).then(() => window.UW || loadScript("uw.js?v=" + VER)).then(() => { if (!UW.supported()) throw new Error("WebGL2 fehlt"); });
+  const load = () => loadThree(VER).then(() => window.UW || loadScript("uw.js?v=" + VER)).then(() => { if (!UW.supported()) throw noWebGL(); return UW.ready(); });
   const cut = id => flySrc(`uw_${id}.webp`);
   window.uwPics = "adams adams_std beetle bwo caddis caddislarva caddispupa cdcemerger cdcspent czech daveshopper f_barbel f_chub f_grayling f_minnow f_rainbow f_trout foamant frenchie gammarusbead griffith hares kaufmannstone klinkhammer muddler peepingcaddis perdigon prince ptn rustyspinner sanjuan scud shuttlecock stimulator zebra t_baetis t_klammer t_kriecher t_koecher t_rhyaco t_stein t_gamm t_mueck t_assel k_netzb k_netzv k_bein".split(" "); /* zum Speichern für unterwegs (neu.js) */
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, u) => a + (b - a) * u, ease = u => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); };
@@ -12,14 +12,15 @@
   const ANCH = {ptn: [.015, .28, .4], hares: [.025, .39, .4], frenchie: [.02, .375, .4], perdigon: [.02, .38, .4], klinkhammer: [.21, .77, .60], cdcemerger: [.02, .62, .55], bwo: [.02, .615, .72], adams: [.10, .60, .60], adams_std: [.015, .555, .72], rustyspinner: [.025, .755, .62], cdcspent: [.12, .68, .62], caddis: [.025, .545, .62], griffith: [.02, .53, .62], foamant: [.02, .37, .42], daveshopper: [.015, .36, .5], stimulator: [.02, .42, .60], beetle: [.02, .35, .45], shuttlecock: [.36, .78, .50]};
   const at = id => ANCH[id] || [.03, .4, .5];
 
-  /* Rahmen mit Bühne: lädt beim ersten Blick */
+  /* Rahmen mit Bühne: lädt beim ersten Blick. Beobachtet wird der Kasten darum, denn ohne Szene sind manche Rahmen ausgeblendet */
   function stage(box, o) {
-    const s = {v: null, o}; let asked = false;
-    const go = () => { if (asked) return; asked = true; load().then(() => { s.v = UW.view(box, s.o); }).catch(() => { asked = false; box.classList.add("flat"); }); };
+    const s = {v: null, o};
     s.set = n => { Object.assign(s.o, n); if (s.v) s.v.set(n); };
-    if ("IntersectionObserver" in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); go(); } }, {rootMargin: "200px"}); io.observe(box); } else go();
+    lazy3D(box.parentElement, () => load().then(() => { box.classList.remove("flat"); s.v = UW.view(box, s.o); }), () => box.classList.add("flat"));
     return s;
   }
+  /* Neue Auswahl von vorn zeigen; angehalten das Bild kurz vor dem Biss, sonst wäre das Tier noch nicht zu sehen */
+  const restart = v => { v.kick(); return v.time - (v.run ? 0 : 3); };
   /* Fisch schwimmt von seinem Platz zur Beute, nimmt sie genau zur Zeit T und lässt sich zurückfallen */
   function hunt(f, home, meet, tau, T, dt, o) {
     o = o || {}; const sc = f.L / 1.18 * .42, lead = o.lead || 1.3, up = meet[1] - home[1], pm = o.pit == null ? clamp(up / Math.max(.25, Math.abs(meet[0] - home[0]) + sc) * .8, -.7, .85) : o.pit;
@@ -27,14 +28,14 @@
     const x0 = home[0] + Math.sin(f.un.uPh.value * .11) * .012, y0 = home[1] + Math.sin(f.un.uPh.value * .083 + 1) * .010, back = .10 * f.L * Math.sin(Math.PI * clamp((tau - T) / 2, 0, 1));
     const nx = mix(x0, meet[0] + sc * Math.cos(pm), k) + back, ny = mix(y0, meet[1] - sc * Math.sin(pm), k), nz = mix(home[2], meet[2] == null ? -.16 : meet[2], k);
     const sp = dt > 0 ? Math.min(2, Math.hypot(nx - f.x, ny - f.y, (nz - f.z) * .7) / dt) : 0; f.s = mix(f.s || 0, sp, .15);
-    f.yaw = clamp((nz - f.z) / Math.max(dt, .008) * .35, -.35, .35) * .4 + (f.yaw || 0) * .6; f.x = nx; f.y = ny; f.z = nz; f.pit = pit; f.hz = 1.25 + f.s * 2.2; f.amp = .62 + Math.min(1, f.s * 1.3); f.mo = Math.exp(-Math.pow((tau - T + .05) / .11, 2));
+    f.yaw = (dt > 0 ? clamp((nz - f.z) / Math.max(dt, .008) * .35, -.35, .35) : 0) * .4 + (f.yaw || 0) * .6; f.x = nx; f.y = ny; f.z = nz; f.pit = pit; f.hz = 1.25 + f.s * 2.2; f.amp = .62 + Math.min(1, f.s * 1.3); f.mo = Math.exp(-Math.pow((tau - T + .05) / .11, 2));
   }
   const rest = (f, home, dt) => hunt(f, home, home, 0, 99, dt);
   /* Knopf für die Bewegung */
   const PAUSE = `<button type="button" class="uw-p" aria-pressed="false" aria-label="${T("Bewegung anhalten", "Pause the motion")}"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pa" d="M6 4v12M14 4v12"/><path class="pl" d="M6 3.500l10 6.500-10 6.500z"/></svg></button>`;
   document.addEventListener("click", e => { const b = e.target.closest(".uw-p"); if (!b) return; const s = b.closest(".uw")._s; if (!s || !s.v) return; const p = s.v.run; s.v.play(!p); b.setAttribute("aria-pressed", p); });
   /* Bildpunkt auf der Bühne: x von -1 bis 1, y in Metern */
-  const place = (v, els) => els.forEach(({el, x, y, z}) => { const p = v.project([x * v.W / 2, y, z || 0]); el.style.left = clamp(p[0], 34, v.box.clientWidth - 34) + "px"; el.style.top = p[1] + "px"; });
+  const place = (v, els) => els.forEach(({el, x, y, z}) => { const p = v.project([x * v.W / 2, y, z || 0]); const w = Math.max(34, (el.querySelector("span")?.offsetWidth || 0) / 2 + 6); el.style.left = clamp(p[0], w, v.box.clientWidth - w) + "px"; el.style.top = p[1] + "px"; });
 
 
   /* ========== Beute der Fische ========== */
@@ -72,8 +73,8 @@
       <div id="prCard"></div>
       <div class="flowhl">${T("<b>Grundregel:</b> Fische sind oft auf wenige Beutetypen fixiert. Zuerst herausfinden, was treibt oder im Netz ist (siehe Probe), dann Größe und Silhouette passend wählen.", "<b>Basic rule:</b> fish are often fixed on a few prey types. First find out what is drifting or in the net (see Sampling), then pick a matching size and silhouette.")}</div>`;
     const box = $("#prStage"), ov = box.querySelector(".uw-ov"), items = () => DIET[pk].map(k => P_[k]);
-    /* Plätze der Bildpunkte je Schicht */
-    const spots = () => { const n = {film: [[.40], [-.62, .40]], drift: [[-.66], [-.70, .74]], grund: [[-.58], [-.62, .66], [-.70, .02, .74]]}, c = {}, L = LIE[pk]; items().forEach(i => { c[i[3]] = (c[i[3]] || 0) + 1; }); const u = {}; return items().map(i => { const l = i[3], k = u[l] = (u[l] || 0) + 1; return {x: n[l][c[l] - 1][k - 1], y: l === "film" ? .13 : l === "drift" ? -.36 * L.D : -L.D + .10}; }); };
+    /* Plätze der Bildpunkte je Schicht und Anzahl: x oder [x, Tiefe], damit mehrere den Fisch frei lassen */
+    const spots = () => { const n = {film: [[.40], [-.62, .40]], drift: [[-.66], [-.70, .74], [-.72, [-.20, -.15], .74]], grund: [[-.58], [-.62, .66], [-.70, .02, .74], [-.76, [-.44, -.50], [.44, -.50], .78]]}, c = {}, L = LIE[pk]; items().forEach(i => { c[i[3]] = (c[i[3]] || 0) + 1; }); const u = {}; return items().map(i => { const l = i[3], k = u[l] = (u[l] || 0) + 1, [x, y] = [].concat(n[l][c[l] - 1][k - 1]); return {x, y: y != null ? y * L.D : l === "film" ? .13 : l === "drift" ? -.36 * L.D : -L.D + .10}; }); };
     let dots = [];
     function overlay() {
       const sp = spots(); ov.innerHTML = items().map((i, n) => `<button type="button" class="uw-c" data-pi="${n}" aria-pressed="${n === sel}"><img src="${i[2] ? photo(i[2]) : cut("f_minnow")}" alt=""${i[2] ? "" : ' class="ct"'}><span>${E(i[1])}</span></button>`).join("");
@@ -104,7 +105,7 @@
     function draw(fresh) {
       host.querySelectorAll("[data-pk]").forEach(b => b.setAttribute("aria-selected", b.dataset.pk === pk)); overlay(); info(); text();
       if (fresh) { const o = opts(); if (!S) { S = stage(box, Object.assign(o, {label: T("Fisch und seine Beute im Fluss", "Fish and its prey in the river"), frame, build: v => place(v, dots)})); box._s = S; } else S.set(o); }
-      if (S.v) t0 = S.v.time;
+      if (S.v) t0 = restart(S.v);
     }
     host.addEventListener("click", e => {
       const a = e.target.closest("[data-pk]"); if (a) { pk = a.dataset.pk; sel = 0; draw(true); return; }
@@ -160,7 +161,7 @@
       s.x = x; s.y = y; s.z = -.16; s.rot = rot; s.on = !meet || tau < T0; s.a = ease(tau / .5) * (meet ? 1 : 1 - ease((tau - P + .6) / .6));
       if (meet) { hunt(f, home, meet, tau, T0, dt, o); if (meet[1] > -.05 && tau >= T0 && f.last < T0) v.ring(meet[0], m === "lauf" ? .026 : .015); f.last = tau; } else rest(f, home, dt);
     };
-    host.addEventListener("click", e => { const b = e.target.closest("[data-ls]"); if (!b) return; cur = b.dataset.ls; if (S.v) { t0 = S.v.time; for (const i in S.v.spr) S.v.spr[i].flip = false; } card(); });
+    host.addEventListener("click", e => { const b = e.target.closest("[data-ls]"); if (!b) return; cur = b.dataset.ls; if (S.v) { t0 = restart(S.v); for (const i in S.v.spr) S.v.spr[i].flip = false; } card(); });
     card(); dots.forEach(d => { d.el.style.left = (d.x + 1) * 50 + "%"; d.el.style.top = (.62 - d.y) / (.62 + L.D + .12) * 100 + "%"; });
     S = stage(box, Object.assign({air: .62, foot: .12, frame, build: lay, label: T("Lebenszyklus im Fluss, vom Grund bis in die Luft", "Life cycle in the river, from the bottom to the air"), fish: [{sp: "trout", L: .44, x: 0, y: -.6, z: -.42}], sprites: ks.map(k => L.st[k][3]).filter(Boolean).map(i => ({id: i, src: cut(i), w: .17, on: false}))}, L)); box._s = S;
   }
@@ -254,14 +255,15 @@
       <h3 class="sub">${T("Steigende Fische lesen", "Reading rising fish")}</h3><p class="hint">${T("Die Ringform ist ein Hinweis, kein Beweis: Ein sanftes Schlürfen kann Dun, Spinner, Emerger, Zuckmücke oder Ameise sein. Schau, was tatsächlich treibt.", "The rise form is a clue, not proof: a gentle sip can be a dun, spinner, emerger, midge or ant. Look at what is actually drifting.")}</p>
       ${cmpTbl([T("Das siehst du", "What you see"), T("Das frisst der Fisch", "What the fish is eating"), T("Das bietest du an", "What you offer")], RISES)}`;
     const box = $("#techStg"), cap = box.querySelector(".uw-cap");
-    const RB = id => { const r = RECIPES.find(x => x.id === id); return r && r.bfly ? flyBtn(r.bfly) : ""; };
+    /* Muster mit Bild aus dem Baukasten; gibt es dort keins, ein einfacher Knopf zum Rezept */
+    const RB = ids => { const l = ids.map(id => RECIPES.find(x => x.id === id)).filter(Boolean), b = l.filter(r => r.bfly), p = l.filter(r => !r.bfly); return `${b.length ? `<div class="fb">${b.map(r => flyBtn(r.bfly)).join("")}</div>` : ""}${p.length ? `<div class="pillrow">${p.map(r => `<button type="button" class="pill" data-rec="${r.id}">${E(r.name)}</button>`).join("")}</div>` : ""}`; };
     function card() {
       const t = TECH.find(x => x.k === st), h = (a, b) => `<h4>${a}</h4><p>${E(b)}</p>`, tabs = [["how", T("So geht’s", "How to")], ["gear", T("Ausrüstung", "Gear")], ["err", T("Fehler", "Mistakes")]];
       host.querySelectorAll("[data-ts]").forEach(b => b.setAttribute("aria-selected", b.dataset.ts === st)); host.querySelectorAll("[data-tf]").forEach(b => { b.setAttribute("aria-selected", b.dataset.tf === fl); b.classList.toggle("on", b.dataset.tf === fl); });
       $("#techCard").innerHTML = `<article class="lc"><div class="lc-t"><h3>${E(t.t)}</h3><span>${E(t.sub)}</span></div>
         <div class="flowhl"><b>${E(FLOWS.find(f => f[0] === fl)[1])}:</b> ${E(t.flow[fl])}</div>
         <div class="seg lc-s" role="tablist">${tabs.map(([k, l]) => `<button type="button" role="tab" data-tt="${k}" aria-selected="${k === tab}" class="${k === tab ? "on" : ""}">${l}</button>`).join("")}</div>
-        ${tab === "how" ? h(T("Wann", "When"), t.when) + h(T("Die Idee", "The idea"), t.idea) + (WAYS[st] ? `<h4>${st === "nymph" ? T("Drei Wege, im Bild von links nach rechts", "Three ways, left to right in the picture") : T("Zwei Wege, im Bild links und rechts", "Two ways, left and right in the picture")}</h4><div class="tri-l">${WAYS[st].map((x, i) => `<details name="tri"${i === tr ? " open" : ""}><summary><b>${i + 1}</b>${E(x[0])}</summary><dl>${[T("Aufbau", "Rig"), T("Führen", "Drift"), T("Biss", "Take"), T("Stark bei", "Good for")].map((n, j) => `<div><dt>${n}</dt><dd>${E(x[j + 1])}</dd></div>`).join("")}</dl></details>`).join("")}</div>${st === "nymph" ? xref("wk:fischen/euro", T("Euro-Nymphing im Detail", "Euro nymphing in detail")) : ""}` : h(T("Biss erkennen", "Spotting the take"), t.bite)) : tab === "gear" ? `<p>${E(t.gear)}</p><h4>${T("Muster", "Patterns")}</h4><div class="fb">${t.flies.map(RB).join("")}</div>` : `<ul class="lc-l x">${t.err.map(x => `<li>${E(x)}</li>`).join("")}</ul>${t.extra ? h(T("Gut zu wissen", "Good to know"), t.extra) : ""}`}
+        ${tab === "how" ? h(T("Wann", "When"), t.when) + h(T("Die Idee", "The idea"), t.idea) + (WAYS[st] ? `<h4>${st === "nymph" ? T("Drei Wege, im Bild von links nach rechts", "Three ways, left to right in the picture") : T("Zwei Wege, im Bild links und rechts", "Two ways, left and right in the picture")}</h4><div class="tri-l">${WAYS[st].map((x, i) => `<details name="tri"${i === tr ? " open" : ""}><summary><b>${i + 1}</b>${E(x[0])}</summary><dl>${[T("Aufbau", "Rig"), T("Führen", "Drift"), T("Biss", "Take"), T("Stark bei", "Good for")].map((n, j) => `<div><dt>${n}</dt><dd>${E(x[j + 1])}</dd></div>`).join("")}</dl></details>`).join("")}</div>${st === "nymph" ? xref("wk:fischen/euro", T("Euro-Nymphing im Detail", "Euro nymphing in detail")) : ""}` : h(T("Biss erkennen", "Spotting the take"), t.bite)) : tab === "gear" ? `<p>${E(t.gear)}</p><h4>${T("Muster", "Patterns")}</h4>${RB(t.flies)}` : `<ul class="lc-l x">${t.err.map(x => `<li>${E(x)}</li>`).join("")}</ul>${t.extra ? h(T("Gut zu wissen", "Good to know"), t.extra) : ""}`}
         <h4>${T("Typische Insekten", "Typical insects")}</h4><div class="lc-i">${t.groups.filter(g => GROUP_BY_ID[g]).map(g => `<button type="button" data-open="${g}"><img src="${photo(GROUP_BY_ID[g].img)}" alt="" loading="lazy"><span>${E(GROUP_BY_ID[g].de)}</span></button>`).join("")}</div></article>`;
       const lanes = $("#techTri"), ws = WAYS[st] || []; lanes.hidden = !ws.length; box.classList.toggle("tri", !!ws.length);
       if (lanes.dataset.st !== st) { lanes.dataset.st = st; lanes.innerHTML = ws.map((x, i) => `<button type="button" data-tr="${i}"><span>${E(x[0])}</span></button><i aria-hidden="true"></i>`).join(""); rings = lanes.querySelectorAll("i"); }
@@ -341,7 +343,7 @@
       const L = .22 * H + .13, sp = [{id: M[st].fly, src: cut(M[st].fly), w, on: false}]; if (st === "spinner") [1, 2].forEach(i => sp.push({id: "sp" + i, src: cut("cdcspent"), w: w * .72, on: false})); return Object.assign({air, fresh: 1, sprites: sp, fish: [{sp: "trout", L, x: 0, y: -.5, z: -.3}]}, F); };
     /* Indikator: zweifarbige Kugel */
     const IND = (() => { const c = document.createElement("canvas"); c.width = c.height = 128; const g = c.getContext("2d"), a = g.createRadialGradient(46, 40, 6, 64, 64, 62); a.addColorStop(0, "#ffd9a8"); a.addColorStop(.35, "#ff7a1f"); a.addColorStop(1, "#b8410a"); g.fillStyle = a; g.beginPath(); g.arc(64, 64, 58, 0, 7); g.fill(); g.save(); g.clip(); const b = g.createLinearGradient(0, 70, 0, 128); b.addColorStop(0, "#fbfbf6"); b.addColorStop(1, "#b9beb6"); g.fillStyle = b; g.fillRect(0, 74, 128, 54); g.restore(); return c.toDataURL(); })();
-    function draw(fresh) { card(); if (fresh) { const o = opts(); if (!S) { S = stage(box, Object.assign(o, {frame, label: T("Fliege treibt zum Fisch: Anwurf, Drift, Biss, Anschlag", "Fly drifting to the fish: cast, drift, take, hook set")})); box._s = S; } else S.set(o); if (S.v) t0 = S.v.time - (S.v.run ? 0 : 3); } } /* angehalten: Bild mitten in der Drift */
+    function draw(fresh) { card(); if (fresh) { const o = opts(); if (!S) { S = stage(box, Object.assign(o, {frame, label: T("Fliege treibt zum Fisch: Anwurf, Drift, Biss, Anschlag", "Fly drifting to the fish: cast, drift, take, hook set")})); box._s = S; } else S.set(o); if (S.v) t0 = restart(S.v); } }
     host.addEventListener("click", e => {
       let b = e.target.closest("[data-ts]"); if (b) { st = b.dataset.ts; tr = 0; draw(true); return; }
       b = e.target.closest("[data-tf]"); if (b) { fl = b.dataset.tf; draw(true); return; }

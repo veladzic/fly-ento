@@ -423,7 +423,7 @@ const PREY = [
     $("#offBtn").addEventListener("click", async () => {
       const msg = $("#offMsg"), btn = $("#offBtn"); btn.disabled = true;
       const names = new Set();
-      ALL.forEach(g => g.img && names.add(g.img));
+      ALL.forEach(g => [g.img, g.fly].forEach(f => f && names.add(f))); /* Insekt und Fliegenmuster; beide stehen erst im geöffneten Fenster auf der Seite */
       Object.values(SUBPHOTO).forEach(v => names.add(v.f));
       document.querySelectorAll('img[src^="fotos/"]').forEach(i => names.add(i.getAttribute("src").replace(/^fotos\//, "")));
       ["fluss.webp", "fluss_a.webp", "fluss_b.webp", "fluss_k.webp"].forEach(f => names.add(f)); /* Fluss in „Gewässer lesen“ */

@@ -78,17 +78,17 @@
   }
   let pickTech = () => {};
   function startBench() {
-    const R = $("#tyBench"), q = s => R.querySelector(s), box = q(".cs-box"), stage = q(".tb-st"), sel = $("#tyTk"), rng = q(".spy-range"), I = CASTKIT.ICO, V_ = (document.querySelector('script[src*="tying.js"]')?.src.match(/v=(\d+)/) || [])[1] || "0"; let n = 0, k = 0, V = null, job = null, flat = false, seen = false, on = false;
+    const R = $("#tyBench"), q = s => R.querySelector(s), box = q(".cs-box"), stage = q(".tb-st"), sel = $("#tyTk"), rng = q(".spy-range"), I = CASTKIT.ICO, V_ = (document.querySelector('script[src*="tying.js"]')?.src.match(/v=(\d+)/) || [])[1] || "0"; let n = 0, k = 0, V = null, job = null, flat = false, on = false;
     const row = (lab, x, c = "") => x ? `<p class="cs-row${c}"><b>${esc(lab)}</b>${md(L(x))}</p>` : "", steps = () => TK[n].steps, nA = () => Math.min(steps().length, window.TIE3D ? TIE3D.steps(TK[n].k) : 99);
     const paint = () => { const s = steps(); q(".cs-step b").textContent = `${k + 1}/${s.length}`; q(".cs-step span").innerHTML = md(L(s[k])); q(".tb-card").querySelectorAll("ol>li").forEach((li, i) => { li.classList.toggle("on", i === k); i === k ? li.setAttribute("aria-current", "step") : li.removeAttribute("aria-current"); }); };
     const playIco = v => { on = v; const b = q('[data-tb="play"]'), t = v ? T("Pause", "Pause") : T("Abspielen", "Play"); b.innerHTML = v ? I.pause : I.play; b.title = t; b.setAttribute("aria-label", t); };
     const ticks = () => { const D_ = window.TIE3D ? TIE3D.marks(TK[n].k) : []; q(".cs-ticks").innerHTML = D_.map(v => `<i style="--p:${v.toFixed(4)}"></i>`).join(""); };
     const aria = () => T("Animation am Bindestock: ", "Animation at the vise: ") + L(TK[n].n);
-    const noGL = () => { flat = true; V = null; stage.classList.remove("load"); stage.classList.add("still"); q(".cs-bar").hidden = true; q(".cs-views").hidden = q(".cs-re").hidden = true; };
-    const load = () => job || (job = loadThree(V_).then(() => typeof FlyModel === "undefined" ? loadScript("fly-model.js?v=" + V_) : 0).then(() => window.FlyRender ? 0 : loadScript("fly-render.js?v=" + V_)).then(() => { if (!FlyRender.supported()) throw new Error("WebGL 2 fehlt"); return window.TIE3D ? 0 : loadScript("tie3d.js?v=" + V_); }).catch(e => { job = null; throw e; }));
+    const noGL = () => { flat = true; V = null; box.replaceChildren(); stage.classList.remove("load"); stage.classList.add("still"); q(".cs-bar").hidden = true; q(".cs-views").hidden = q(".cs-re").hidden = true; };
+    const load = () => job || (job = loadThree(V_).then(() => typeof FlyModel === "undefined" ? loadScript("fly-model.js?v=" + V_) : 0).then(() => window.FlyRender ? 0 : loadScript("fly-render.js?v=" + V_)).then(() => { if (!FlyRender.supported()) throw noWebGL(); return window.TIE3D ? 0 : loadScript("tie3d.js?v=" + V_); }).catch(e => { job = null; throw e; }));
     function start() {
-      if (V || flat || stage.classList.contains("load")) return; stage.classList.add("load");
-      load().then(() => { V = TIE3D.view(box, {onstep: s => { k = Math.min(s, steps().length - 1); paint(); }, ontime: u => { if (document.activeElement !== rng || on) rng.value = u; rng.style.setProperty("--p", u); }, onturn: v => { q(".cs-re").hidden = !v; }, onplay: playIco, onfail: noGL, onready: () => stage.classList.remove("load")}); q(".cs-views").hidden = false; V.speed(+q(".cs-sp").value); V.show(TK[n].k, aria()); ticks(); }).catch(noGL);
+      if (!flat) stage.classList.add("load");
+      return load().then(() => { flat = false; stage.classList.remove("still"); stage.classList.add("load"); q(".cs-bar").hidden = false; V = TIE3D.view(box, {onstep: s => { k = Math.min(s, steps().length - 1); paint(); }, ontime: u => { if (document.activeElement !== rng || on) rng.value = u; rng.style.setProperty("--p", u); }, onturn: v => { q(".cs-re").hidden = !v; }, onplay: playIco, onfail: noGL, onready: () => stage.classList.remove("load")}); q(".cs-views").hidden = false; V.speed(+q(".cs-sp").value); V.show(TK[n].k, aria()); ticks(); });
     }
     function show(i) {
       n = (i + TK.length) % TK.length; k = 0; const t = TK[n]; sel.value = n; $("#tyPos").src = tkPic(t.k);
@@ -103,7 +103,7 @@
     $("#tyTech").addEventListener("click", e => { const b = e.target.closest("[data-tk]"); if (b) pickTech(+b.dataset.tk, true); });
     sel.addEventListener("change", () => show(+sel.value)); rng.addEventListener("input", () => V && V.seek(+rng.value)); q(".cs-sp").addEventListener("change", e => V && V.speed(+e.target.value));
     /* erst laden, wenn der Bindestock zu sehen ist */
-    new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; if (seen) start(); }, {rootMargin: "60px"}).observe(stage); show(0);
+    lazy3D(stage, start, noGL); show(0);
   }
   function matCard(m) {
     const ex = m.ex ? `<p><b>${esc(T("Beispiele:", "Examples:"))}</b> ${exLinks(L(m.ex))}</p>` : "";
