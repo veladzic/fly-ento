@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de" data-v="160">
+<html lang="de" data-v="161">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,7 +13,7 @@ window.setTheme=function(v){try{if(v)localStorage.setItem("flyento.theme",v);v=l
 var d=v==="dark"||(v!=="light"&&m&&m.matches);var o=r.dataset.theme;r.dataset.theme=d?"dark":"light";if(o&&o!==r.dataset.theme)dispatchEvent(new Event("themechange"));var c=document.querySelector("meta[name=theme-color]");if(c)c.content=d?"#0B100D":"#1E5F74";return v||"auto"};
 setTheme();if(m&&m.addEventListener)m.addEventListener("change",function(){setTheme()})})();</script>
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=708cf896">
+<link rel="stylesheet" href="style.css?v=442e31f5">
 </head>
 <body>
 <a class="skip" href="#main" data-en="Skip to content">Zum Inhalt</a>
@@ -35,6 +35,7 @@ setTheme();if(m&&m.addEventListener)m.addEventListener("change",function(){setTh
 <section class="panel-sec hidden" id="tab-read" role="tabpanel"></section>
 <section class="panel-sec hidden" id="tab-drift" role="tabpanel"></section>
 <section class="panel-sec hidden" id="tab-drill" role="tabpanel"></section>
+<section class="panel-sec hidden" id="tab-huchen" role="tabpanel"></section>
 <section class="panel-sec hidden" id="tab-overhead" role="tabpanel"></section>
 <section class="panel-sec hidden" id="tab-spey" role="tabpanel"></section>
 <section class="panel-sec hidden" id="tab-eurocast" role="tabpanel"></section>
@@ -228,17 +229,18 @@ setTheme();if(m&&m.addEventListener)m.addEventListener("change",function(){setTh
 <!-- Beim Start laufen nur die Grundskripte unten. Was hier steht, holt LAZY (app.js) nach: zuerst die Skripte der geöffneten Seite (data-p, „dlg“ = Insekten-Fenster),
      danach nebenbei die übrigen, in dieser Reihenfolge. data-l="en": nur bei englischer Anzeige.
      Nach jeder Änderung build/version.py laufen lassen: setzt alle ?v= und trägt die Dateien in sw.js ein, sonst fehlen sie ohne Netz -->
-<script>/* Prüfsummen der Skripte, die erst bei Bedarf kommen (3D); trägt build/version.py ein */ const FV = {"bench3d.js":"08528fd0","cast3d.js":"3d3963e8","fly-model.js":"cda5c994","fly-render.js":"eca539c9","flywater.js":"3c2e4c69","knot-tight.js":"5a1625fe","knot3d.js":"a6a24996","leader-knots.js":"f2c46887","leader3d.js":"4fc3c1c4","lib/three.min.js":"7a7802bf","person3d.js":"e1ecb8b5","prop3d.js":"83758b11","river.js":"71fcb9cb","rod3d.js":"8f8ba219","tie3d.js":"11f0d504","uw.js":"5ad61be2"};</script>
+<script>/* Prüfsummen der Skripte, die erst bei Bedarf kommen (3D); trägt build/version.py ein */ const FV = {"bench3d.js":"08528fd0","cast3d.js":"3d3963e8","fly-model.js":"675aba80","fly-render.js":"e42cb9c7","flywater.js":"3c2e4c69","insect-model.js":"eebb8330","knot-tight.js":"5a1625fe","knot3d.js":"a6a24996","leader-knots.js":"f2c46887","leader3d.js":"4fc3c1c4","lib/three.min.js":"7a7802bf","person3d.js":"e1ecb8b5","prop3d.js":"83758b11","river.js":"71fcb9cb","rod3d.js":"8f8ba219","tie3d.js":"11f0d504","uw.js":"d3f4a23b"};</script>
 <template id="later">
 <script src="mapdata.js?v=0860f8ff" data-p="map"></script>
 <script src="key-art.js?v=c451a4f0" data-p="key"></script>
-<script src="deep.js?v=1987689b" data-p="tech probe prey mayfly caddis stone life drill drift"></script>
-<script src="wissen.js?v=ee260f20" data-p="read gloss tech probe prey mayfly caddis stone life drill drift"></script>
-<script src="quiz.js?v=26965ba6"></script>
-<script src="fish-data.js?v=d0b31784" data-p="now cal tree map key tip builder dlg tying tech probe prey mayfly caddis stone life drill drift"></script>
-<script src="neu.js?v=e1b44d29" data-p="now cal tree map key tip builder dlg tying tech probe prey mayfly caddis stone life drill drift"></script>
-<script src="wiki-data.js?v=355af34d" data-p="tree read tip tying tech probe prey mayfly caddis stone life drill drift"></script>
-<script src="wiki.js?v=98915860" data-p="tree read tip tying tech probe prey mayfly caddis stone life drill drift"></script>
+<script src="deep.js?v=eb230a22" data-p="tech probe prey mayfly caddis stone life drill drift huchen"></script>
+<script src="insect-view.js?v=63fefff4" data-p="mayfly"></script>
+<script src="wissen.js?v=c1f69e7a" data-p="read gloss tech probe prey mayfly caddis stone life drill drift huchen"></script>
+<script src="quiz.js?v=13aa8b06"></script>
+<script src="fish-data.js?v=ebbc283e" data-p="now cal tree map key tip builder dlg tying tech probe prey mayfly caddis stone life drill drift huchen"></script>
+<script src="neu.js?v=e1b44d29" data-p="now cal tree map key tip builder dlg tying tech probe prey mayfly caddis stone life drill drift huchen"></script>
+<script src="wiki-data.js?v=355af34d" data-p="tree read tip tying tech probe prey mayfly caddis stone life drill drift huchen"></script>
+<script src="wiki.js?v=98915860" data-p="tree read tip tying tech probe prey mayfly caddis stone life drill drift huchen"></script>
 <script src="knots-data.js?v=ba1dfb9e" data-p="knot"></script>
 <script src="cast-anim.js?v=0389c468" data-p="knot overhead spey eurocast castlex tying builder"></script>
 <script src="knot-art.js?v=6bdd5754" data-p="knot tip"></script>
@@ -258,12 +260,13 @@ setTheme();if(m&&m.addEventListener)m.addEventListener("change",function(){setTh
 <script src="taper.js?v=30b1270e" data-p="rod"></script>
 <script src="lineguide.js?v=862de3b0" data-p="rod"></script>
 <script src="gear.js?v=4c2e94f1" data-p="gear"></script>
-<script src="builder-data.js?v=fdc3bf07" data-p="now cal tree map key tip builder dlg tying tech probe prey mayfly caddis stone life drill drift"></script>
-<script src="builder-data-en.js?v=799ea531" data-p="now cal tree map key tip builder dlg tying tech probe prey mayfly caddis stone life drill drift" data-l="en"></script>
+<script src="builder-data.js?v=fdc3bf07" data-p="now cal tree map key tip builder dlg tying tech probe prey mayfly caddis stone life drill drift huchen"></script>
+<script src="builder-data-en.js?v=799ea531" data-p="now cal tree map key tip builder dlg tying tech probe prey mayfly caddis stone life drill drift huchen" data-l="en"></script>
 <script src="moves.js?v=65b7fa0d" data-p="builder"></script>
 <script src="builder.js?v=7c2c97c3" data-p="builder"></script>
-<script src="wasser.js?v=b7c84751" data-p="tech probe prey mayfly caddis stone life drill drift"></script>
-<script src="fuehren.js?v=7bad06f2" data-p="drill drift"></script>
+<script src="wasser.js?v=be8c11d6" data-p="tech probe prey mayfly caddis stone life drill drift huchen"></script>
+<script src="fuehren.js?v=7bad06f2" data-p="drill drift huchen"></script>
+<script src="huchen.js?v=0c517e69" data-p="huchen"></script>
 <script src="drift-sim.js?v=ecea13ae" data-p="drift"></script>
 <script src="drift-data.js?v=9509bff4" data-p="drift"></script>
 <script src="drift.js?v=a9ef8e52" data-p="drift"></script>
@@ -277,9 +280,9 @@ var k=document.createElement("link");k.rel="preload";k.as="script";k.href=s.getA
 <script src="data_extra.js?v=d3432085"></script>
 <script>/* Englische Texte nur, wenn sie gebraucht werden */ if (EN) document.write('<script src="data-en.js?v=7ec1857b"><\/script><script src="data_extra-en.js?v=0b2afb84"><\/script>');</script>
 <script src="subphotos.js?v=2a1658bd"></script>
-<script src="app.js?v=d1da82bd"></script>
+<script src="app.js?v=c2241807"></script>
 <script src="features.js?v=6f11dce9"></script>
 <script src="settings.js?v=0c78d368"></script>
-<script src="search.js?v=8840f78a"></script>
+<script src="search.js?v=4d06c82d"></script>
 </body>
 </html>

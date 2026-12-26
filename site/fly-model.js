@@ -665,5 +665,5 @@ const FlyModel = (function () {
     }
     return { batches: (F ? F.batches : []).concat(B.batches), solids: (F ? F.solids : []).concat(B.solids, joint), vise: F ? F.vise : { p: mv(B.vise.p[0], B.vise.p[1]) }, box, deep: Math.max(F ? F.deep : 0, B.deep * k), size: hk.size, flat: 0, strands: (F ? F.strands : 0) + B.strands, eye: F ? F.eye : B.eye, er: F ? F.er : B.er, pivot: { x: J[0], y: J[1], a: da, k }, lay: F && F.lay, rlay: B.lay && Object.assign({}, B.lay, { k, wire: B.lay.wire.map(p => mv(p[0], p[1]).concat(0)), P: p => { const q = B.lay.P(p), m = mv(q[0], q[1]); return [m[0], m[1], q[2] * k]; }, ang: x => B.lay.ang(x) + da }) };
   }
-  return { make, hookLine, gauge, floats, HOOKS: Object.keys(HOOK), lin, Rng, sweep, ball };
+  return { make, hookLine, gauge, floats, HOOKS: Object.keys(HOOK), lin, Rng, sweep, ball, Batch };
 })();

@@ -6,7 +6,7 @@ window.FlyRender = (function () {
   const T3 = THREE, FM = FlyModel, TAU = Math.PI * 2;
   /* je Fasermaterial: Glanz, Schärfe des Glanzes, Durchlicht, Farbschimmer (1 = Pfauengras, 2 = Flash, 3 = Glitzer-Dubbing: verdrehte, durchscheinende Folienfasern) */
   const FIB = { hackle: [0.38, 70, 0.75, 0], post: [0.35, 40, 0.8, 0], elk: [0.24, 45, 0.35, 0], fur: [0.2, 18, 0.4, 0], pt: [0.3, 30, 0.3, 0], herl: [0.38, 26, 0.08, 1], mara: [0.22, 22, 0.8, 0], chen: [0.3, 24, 0.45, 0], flash: [1.9, 34, 0.5, 2], ice: [0.9, 40, 1.7, 3], deer: [0.22, 22, 0.35, 0] };
-  const KIND = { metal: 0, thread: 1, varnish: 2, bead: 3, fur: 4, gloss: 5, floss: 6, tinsel: 7, foam: 8, rubber: 9, skin: 10, quill: 11, eye: 12, glass: 13 };
+  const KIND = { metal: 0, thread: 1, varnish: 2, bead: 3, fur: 4, gloss: 5, floss: 6, tinsel: 7, foam: 8, rubber: 9, skin: 10, quill: 11, eye: 12, glass: 13, cuti: 14, stone: 15, memb: 16 }; /* 14–16 nur für insect-model.js: Chitin, nasser Stein, dünne Haut (Kiemen, Flügel) mit Farbe je Punkt */
   const NOISE = `
     float h12(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
     float h13(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}
@@ -85,11 +85,41 @@ window.FlyRender = (function () {
         float oc=mix(.30,1.,sh)*(.25+.75*ao);c*=.60;c+=tn*env(reflect(-V,F),.03)*.27*oc;
         c+=(tn*1.3+.10)*uKeyCol*pow(max(dot(F,H),0.),90.)*13.*mix(.10,1.,sh);c+=(tn+.10)*vec3(.7,.85,1.)*pow(max(dot(F,normalize(RIM+V)),0.),80.)*6.*oc;}
       gl_FragColor=vec4(c,1.);}`;
-  const solVS = `attribute vec2 aU;varying vec3 vP,vN,vL;varying vec2 vU;${SWAY(false)}void main(){vec3 q=place(position,vH,vJ);vP=q;vL=position;vN=mat3(modelMatrix)*normal;if(uMi>.5)vN.y=-vN.y;vU=aU;gl_Position=projectionMatrix*viewMatrix*vec4(q,1.);}`;
+  /* Insekten: Farbe je Punkt (vC.rgb), vC.a = Glanz (Chitin) oder Deckkraft (Haut). Chitin ist nass, leicht durchscheinend und fein genarbt */
+  const PAINT = `float fb(vec3 p){p=mat3(.36,.48,-.8,-.8,.6,0.,.48,.64,.6)*p;float s=vn3(p);p=mat3(.6,0.,.8,.64,.6,-.48,-.48,.8,.36)*p*2.13+5.;return s*.62+vn3(p)*.38;}
+  vec3 paint(){vec3 V=normalize(cameraPosition-vP),N=normalize(vN);if(dot(N,V)<0.)N=-N;vec3 L=uKeyDir,a=vC.rgb,M;float gl=vC.a;
+    if(uKind==16&&h12(gl_FragCoord.xy+uSeed*6.3+7.)>vC.a)discard;
+    if(uKind==15){float n1=fb(vL*.028+3.),n2=fb(vL*.11+9.),n3=fb(vL*.42+5.),n4=fb(vL*1.5+1.),al=smoothstep(.40,.66,fb(vL*.035+21.)+.25*(n3-.5));a=mix(vec3(.070,.064,.052),vec3(.235,.212,.165),smoothstep(.25,.75,n1*.45+n2*.55));a*=.55+.9*n3;a*=.62+.76*n4;
+        a=mix(a,vec3(.33,.31,.26),smoothstep(.66,.76,fb(vL*.62+40.))*.5);a=mix(a,vec3(.022,.020,.017),smoothstep(.64,.76,fb(vL*.80+70.))*.65);a=mix(a,vec3(.060,.066,.020)*(.6+.9*n4),al*.78);
+        N=normalize(N+(vec3(n3,fb(vL*.42+27.),fb(vL*.42+35.))-.5)*1.0+(vec3(n4,fb(vL*1.5+7.),fb(vL*1.5+15.))-.5)*.75);gl=mix(.45,.20,al);}
+    if(uKind==14){float g=fb(vL*1.5),h=fb(vL*5.5+3.);a*=.52+.55*g+.42*h;a*=1.-.35*smoothstep(.60,.72,fb(vL*3.1+50.));M=normalize(N+(vec3(g,fb(vL*1.5+7.),fb(vL*1.5+15.))-.5)*.10);N=normalize(M+(vec3(h,fb(vL*5.5+27.),fb(vL*5.5+35.))-.5)*.26);}else M=N;
+    vec3 H=normalize(L+V),R=reflect(-V,M);float nv=max(dot(N,V),0.),fr=pow(1.-nv,5.),sh=shad(uKeyTex,uKeyMat,vP+N*.25,.30,uKind==16?.12:.35,.0011),ao=.72,oc=.8;
+    if(uAmbOn>.5){float as=shad(uAmbTex,uAmbMat,vP+N*.25,.30,.28,.0011);ao=as*max(dot(N,uAmbDir),0.)*2.;if(uKind==16)ao=as*(.35+.65*abs(dot(N,uAmbDir)))*1.3;oc=mix(.35,1.,shad(uAmbTex,uAmbMat,vP+N*.3,.3,.2,.002));}
+    if(uKind==15)sh*=kau(vP*vec3(2.4,1.,2.4));
+    float wr=uKind==16?.45:uKind==14?.20:.08,d=max(dot(N,L),0.)*(1.-wr)+max(dot(N,L)*.5+.5,0.)*wr;vec3 c=a*(uKeyCol*sh*d+irr(N)*ao);
+    float bt=pow(clamp(dot(-V,L)*.5+.5,0.,1.),2.);if(uKind==16)c+=a*sqrt(a)*uKeyCol*sh*(.30*max(-dot(N,L)*sign(dot(N,V)),0.)+.55*bt);if(uKind==14)c+=a*sqrt(a)*uKeyCol*(.10+.25*bt)*mix(.3,1.,sh)*(1.-nv*.6);
+    c+=env(R,uKind==15?.45:.16)*(.030+.55*fr)*oc*gl+uKeyCol*sh*(pow(max(dot(M,H),0.),uKind==15?28.:170.)*(uKind==15?.10:.62)+pow(max(dot(M,H),0.),24.)*.085)*gl;
+    c+=a*vec3(.5,.68,.95)*pow(max(0.,dot(N,RIM)),1.5)*.5*oc;return c;}`;
+  const solVS = `attribute vec2 aU;varying vec3 vP,vN,vL;varying vec2 vU;
+#ifdef PAINT
+attribute vec4 aC;varying vec4 vC;
+#endif
+${SWAY(false)}void main(){
+#ifdef PAINT
+vC=aC;
+#endif
+vec3 q=place(position,vH,vJ);vP=q;vL=position;vN=mat3(modelMatrix)*normal;if(uMi>.5)vN.y=-vN.y;vU=aU;gl_Position=projectionMatrix*viewMatrix*vec4(q,1.);}`;
   const solDepthVS = `varying vec4 vA;${SWAY(true)}void main(){vA=vec4(1.);gl_Position=projectionMatrix*viewMatrix*vec4(place(position,vH,vJ),1.);}`;
   const solFS = COMMON + `
     uniform vec3 uCol;uniform int uKind;uniform float uBig,uStripe;varying vec3 vP,vN,vL;varying vec2 vU;${CUT}
-    void main(){cut(vP);vec3 V=normalize(cameraPosition-vP),N=normalize(vN);if(dot(N,V)<0.)N=-N;vec3 L=uKeyDir;
+#ifdef PAINT
+varying vec4 vC;${PAINT}
+#endif
+    void main(){cut(vP);
+#ifdef PAINT
+if(uKind>13){gl_FragColor=vec4(paint(),1.);return;}
+#endif
+vec3 V=normalize(cameraPosition-vP),N=normalize(vN);if(dot(N,V)<0.)N=-N;vec3 L=uKeyDir;
       float st=uStripe>0.?fract(vU.x*uStripe):.5,gr=uStripe>0.?smoothstep(.0,.16,min(st,1.-st)):1.;
       if(uStripe>0.)N=normalize(N+vec3(1.,0.,0.)*(st-.5)*(uKind==7?.15:.75));
       if(uKind==8)N=normalize(N+(vec3(vn3(vL*3.1),vn3(vL*3.1+7.),vn3(vL*3.1+15.))-.5)*.34);
@@ -193,10 +223,13 @@ window.FlyRender = (function () {
     vec4 bok(vec2 p,float cs,float dens,vec2 rr,float sd){vec2 g=p/cs,ip=floor(g);vec4 o=vec4(0.);for(int yy=-1;yy<=1;yy++)for(int xx=-1;xx<=1;xx++){vec2 jd=ip+vec2(xx,yy),id=jd+sd+400.;if(hh(id+3.1)>dens)continue;float R=mix(rr.x,rr.y,hh(id+5.)),ds=length(g-jd-hh2(id+1.7)),m=smoothstep(R,R*.84,ds)*(.75+.25*smoothstep(R*.5,R*.95,ds));if(m>o.x)o=vec4(m,hh(id+9.),hh(id+17.),wn(jd*cs*vec2(11.,26.)+sd));}return o;}`;
   const bgFS = id => HEAD + `
     varying vec2 vUv;uniform mat4 uInvVP;` + BGN + `
-    void main(){vec4 q4=uInvVP*vec4(vUv*2.-1.,1.,1.);vec3 d=normalize(q4.xyz/q4.w-cameraPosition),c;float A=atan(d.x,-d.z),a=.15+asin(sin(A-.15)),y=d.y;` + (id === "calm" ? CALM : SCENES[id].fs) + `
+    void main(){vec4 q4=uInvVP*vec4(vUv*2.-1.,1.,1.);vec3 d=normalize(q4.xyz/q4.w-cameraPosition),c;float A=atan(d.x,-d.z),a=.15+asin(sin(A-.15)),y=d.y;` + (id === "calm" ? CALM : (HIDE[id] || SCENES[id]).fs) + `
       gl_FragColor=vec4(max(c,vec3(0.)),1.);}`;
   /* gewählter Hintergrund, gilt für alle Ansichten */
   let sceneId = "bench"; const bgMats = {};
+  /* Hintergründe, die nicht zur Auswahl stehen: „creek“ = unscharfer Bachgrund hinter den Insekten */
+  const HIDE = { creek: { tint: [0.95, 1.05, 0.98], fs: `float up=smoothstep(-.9,.55,y),n=vn3(d*2.1+4.),m=vn3(d*5.3+9.),k=vn3(d*11.+2.);c=mix(vec3(.030,.034,.024),vec3(.070,.105,.082),up);c*=.55+.9*n;c=mix(c,vec3(.120,.098,.058)*(.5+m),smoothstep(.50,.78,m)*.55*(1.-up));c=mix(c,vec3(.035,.060,.028),smoothstep(.55,.85,k)*.35);
+      c+=vec3(.16,.22,.17)*pow(clamp(1.-abs(vn3(d*3.4+1.)+vn3(d*5.1+7.)-1.),0.,1.),9.)*.55*(.4+.6*up);c+=vec3(.20,.29,.23)*pow(max(y,0.),1.4)*.7;` } };
   const bgMat = (id = sceneId) => bgMats[id] || (bgMats[id] = new T3.ShaderMaterial({ vertexShader: `varying vec2 vUv;void main(){vUv=position.xy*.5+.5;gl_Position=vec4(position.xy,.9999,1.);}`, fragmentShader: bgFS(id), uniforms: U, depthWrite: false, depthTest: false }));
   const outFS = HEAD + `varying vec2 vUv;uniform sampler2D uTex;uniform float uAsp;uniform vec3 uSh;
     vec3 aces(vec3 x){return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}vec3 srgb(vec3 c){return mix(12.92*c,1.055*pow(max(c,vec3(0.)),vec3(1./2.4))-.055,step(.0031308,c));}
@@ -238,6 +271,7 @@ window.FlyRender = (function () {
   }
   function geoOf(g) {
     const b = new T3.BufferGeometry(); b.setAttribute("position", new T3.Float32BufferAttribute(g.p, 3)); b.setIndex(g.i); b.setAttribute("aU", new T3.Float32BufferAttribute(g.u, 2));
+    if (g.c) b.setAttribute("aC", new T3.Float32BufferAttribute(g.c, 4));
     if (g.n) { b.setAttribute("normal", new T3.Float32BufferAttribute(g.n, 3)); return b; }
     b.computeVertexNormals();
     /* geschlossene Drehkörper: Naht oben glätten */
@@ -250,7 +284,7 @@ window.FlyRender = (function () {
   }
   function solidMesh(s, list, isBig) {
     const k = KIND[s.mat], col = Array.isArray(s.color) ? s.color : FM.lin(s.color), u = Object.assign({}, U, { uCol: { value: new T3.Vector3(...col) }, uKind: { value: k }, uBig: { value: isBig ? 1 : 0 }, uStripe: { value: s.stripe || 0 } });
-    const m = new T3.Mesh(geoOf(s.geo), new T3.ShaderMaterial({ vertexShader: solVS, fragmentShader: solFS, uniforms: u, side: T3.DoubleSide, transparent: k === 2, blending: k === 2 ? T3.AdditiveBlending : T3.NoBlending, depthWrite: k !== 2 })); m.frustumCulled = false;
+    const m = new T3.Mesh(geoOf(s.geo), new T3.ShaderMaterial({ vertexShader: solVS, fragmentShader: solFS, uniforms: u, defines: s.geo.c ? { PAINT: 1 } : {}, side: T3.DoubleSide, transparent: k === 2, blending: k === 2 ? T3.AdditiveBlending : T3.NoBlending, depthWrite: k !== 2 })); m.frustumCulled = false;
     if (k === 2) m.renderOrder = 5; else m.userData.depth = depthMats.solid || (depthMats.solid = depthMat(false)); list.push(m);
   }
   /* Bindestock: zwei Backen, Messingring, Spannzange */
@@ -265,7 +299,7 @@ window.FlyRender = (function () {
   const drop = F => { F.bg.geometry.dispose(); F.meshes.concat(F.vise).forEach(m => { m.geometry.dispose(); m.material.dispose(); if (m.userData.own) m.userData.depth.dispose(); }); };
   function fly(build, only) {
     const key = keyOf(build, only), old = cache.get(key); if (old) { cache.delete(key); cache.set(key, old); return old; }
-    const t0 = performance.now(), F = forge(FM.make(build, only), build, only);
+    const t0 = performance.now(), F = forge(build.make ? build.make() : FM.make(build, only), build, only); /* build.make = eigenes Modell (insect-model.js) */
     made = performance.now() - t0; cache.set(key, F); if (cache.size > 5) { const k = cache.keys().next().value; drop(cache.get(k)); cache.delete(k); }
     return F;
   }
@@ -280,10 +314,10 @@ window.FlyRender = (function () {
       g.setIndex(new T3.BufferAttribute(ix, 1)); g.userData = { full: z, cut, wide: Math.min(1.9, Math.pow(share, -0.5)) };
       meshes.push(fibMesh(g, b.name));
     }
-    m.solids.forEach(s => solidMesh(s, meshes)); viseOf(m.vise.p, vise);
+    m.solids.forEach(s => solidMesh(s, meshes)); if (m.vise) viseOf(m.vise.p, vise);
     const bg = new T3.Mesh(new T3.PlaneGeometry(2, 2), bgMat()); bg.frustumCulled = false; bg.renderOrder = -10;
     meshes.concat(vise, [bg]).forEach(x => scene.add(x));
-    return { pick: pickOf(m), scene, meshes, vise, bg, box, c: new T3.Vector3((box[0] + box[2]) / 2, (box[1] + box[3]) / 2, 0), r: Math.max(80, Math.hypot(box[2] - box[0], box[3] - box[1]) / 2), flat: all.flat, deep: all.deep, strands: m.strands };
+    return { pick: pickOf(m), scene, meshes, vise, bg, box, c: new T3.Vector3((box[0] + box[2]) / 2, (box[1] + box[3]) / 2, 0), r: Math.max(80, Math.hypot(box[2] - box[0], box[3] - box[1]) / 2), flat: all.flat, deep: all.deep, strands: m.strands, sc: m.scene, home: m.home, lim: m.lim };
   }
   /* ---------- Welches Bauteil liegt wo? ----------
      Punkte aller Fasern und Flächen in ein grobes Raster werfen: je Feld das vorderste Teil und eine Liste aller Teile dort */
@@ -321,7 +355,7 @@ window.FlyRender = (function () {
     F.meshes.forEach(m => { const d = m.geometry.userData; if (d && d.full) { m.geometry.setDrawRange(0, lo ? d.cut : d.full); m.material.uniforms.uWid.value = lo ? d.wide : 1; } });
     const kr = Math.sqrt(halton(n, 2)) * 0.08, ka = halton(n, 3) * TAU; U.uKeyDir.value.copy(KEY).addScaledVector(KA, Math.cos(ka) * kr).addScaledVector(KB, Math.sin(ka) * kr).normalize(); U.uKeyDir.value.z *= mir; const live = F.live; if (live) U.uKeyDir.value.copy(live.key); shadowPass(F, sm[0], U.uKeyMat.value, U.uKeyDir.value);
     { const y = -0.55 + 1.55 * Math.sqrt(halton(n, 5)), q = Math.sqrt(Math.max(0, 1 - y * y)), h = halton(n, 7) * TAU; U.uAmbDir.value.set(q * Math.cos(h), y, q * Math.sin(h)).normalize(); if (live) U.uAmbDir.value.copy(live.amb); shadowPass(F, sm[1], U.uAmbMat.value, U.uAmbDir.value); }
-    F.bg.material = F.flat0 || bgMat(F.calm && sceneId === "bench" ? "calm" : sceneId); U.uTint.value.set(...(live ? live.tint : SCENES[sceneId].tint));
+    F.bg.material = F.flat0 || bgMat(F.sc || (F.calm && sceneId === "bench" ? "calm" : sceneId)); U.uTint.value.set(...(live ? live.tint : (HIDE[F.sc] || SCENES[F.sc || sceneId]).tint));
     const c2 = cam.clone(); c2.setViewOffset(W, H, (halton(n, 11) - 0.5) * JIT, (halton(n, 13) - 0.5) * JIT, W, H);
     c2.updateMatrixWorld(); c2.matrixWorldInverse.copy(c2.matrixWorld).invert(); U.uInvVP.value.multiplyMatrices(c2.projectionMatrix, c2.matrixWorldInverse).invert(); U.uAsp.value = W / H; U.uPx.value = 2 * Math.tan(cam.fov * Math.PI / 360) / H * 0.35;
     ren.setRenderTarget(rt); ren.setClearColor(0x000000, 1); ren.clear(); ren.render(F.scene, c2);
@@ -333,13 +367,13 @@ window.FlyRender = (function () {
   const SHARP = 1;
   function show(sharp) { outMat.uniforms.uTex.value = rtA.texture; outMat.uniforms.uSh.value.set(1 / W, 1 / H, sharp || 0); quad.material = outMat; ren.setRenderTarget(null); ren.render(quadScene, quadCam); const gl = ren.getContext(); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px); }
   /* Bildausschnitt aus den Maßen der fertigen Fliege, auch in den Bindeschritten */
-  function camera(F, asp, yaw, pit, zoom) {
-    const b = F.box, bw = b[2] - b[0], bh = b[3] - b[1], lie = F.flat && pit > 0 ? 1.7 * F.deep * Math.sin(pit) : 0, h = Math.max(bh * 1.24 * (lie ? Math.cos(pit) : 1) + lie, bw * 1.2 / asp, 62) / (zoom || 1), cam = new T3.PerspectiveCamera(15, asp, 40, 4000), dist = h / 2 / Math.tan(7.5 * Math.PI / 180), x = (b[0] + b[2]) / 2 + bw * 0.012, y = (b[1] + b[3]) / 2 - bh * 0.02;
-    cam.near = Math.max(10, dist - 320); cam.position.set(x + Math.sin(yaw) * Math.cos(pit) * dist, y + Math.sin(pit) * dist, Math.cos(yaw) * Math.cos(pit) * dist); cam.lookAt(x, y, 0); cam.updateMatrixWorld(); cam.updateProjectionMatrix(); return cam;
+  function camera(F, asp, yaw, pit, zoom, look) {
+    const b = F.box, bw = b[2] - b[0], bh = b[3] - b[1], lie = F.flat && pit > 0 ? 1.7 * F.deep * Math.sin(pit) : 0, h = Math.max(bh * 1.24 * (lie ? Math.cos(pit) : 1) + lie, bw * 1.2 / asp, 62) / (zoom || 1), cam = new T3.PerspectiveCamera(15, asp, 40, 4000), dist = h / 2 / Math.tan(7.5 * Math.PI / 180), x = look ? look[0] : (b[0] + b[2]) / 2 + bw * 0.012, y = look ? look[1] : (b[1] + b[3]) / 2 - bh * 0.02, z = look ? look[2] : 0;
+    cam.near = Math.max(10, dist - 320); cam.position.set(x + Math.sin(yaw) * Math.cos(pit) * dist, y + Math.sin(pit) * dist, z + Math.cos(yaw) * Math.cos(pit) * dist); cam.lookAt(x, y, z); cam.updateMatrixWorld(); cam.updateProjectionMatrix(); return cam;
   }
   /* Blickwinkel einer Ansicht: die Seitenansicht hängt von der Fliege ab, erst beim Drehen wird sie zum eigenen Winkel */
   const angle = (v, F) => { if (v.home || !v.spin) { const s = side(F).slice(); if (v.flip) s[0] = Math.PI - s[0]; v.yaw = s[0]; v.pit = s[1]; return s; } return [v.yaw, v.pit]; };
-  const side = F => F.flat === 2 ? [-0.5, 0.74] : F.flat ? [-0.4, 0.36] : [-0.14, 0.06];
+  const side = F => F.home || F.flat === 2 ? [-0.5, 0.74] : F.flat ? [-0.4, 0.36] : [-0.14, 0.06];
 
   /* ---------- Ansichten auf der Seite: alle teilen sich eine Bühne ---------- */
   const views = []; let cur = null, raf = 0, mvS = 1, scl = 1, slow = 0, fast = 0, runs = 0, lame = 0; /* eco = Auflösung des stehenden Bilds, kleiner auf langsamen Geräten */
@@ -361,7 +395,7 @@ window.FlyRender = (function () {
   function step(v) {
     init(); const mv = moving(v), dpr = Math.min(mv ? 2 : 3, window.devicePixelRatio || 1), box = v.cv.getBoundingClientRect(), snap = (a, l) => Math.max(2, Math.round((a + l) * dpr) - Math.round(a * dpr)), pw = snap(box.left, box.width || v.host.clientWidth), ph = snap(box.top, box.height || v.host.clientHeight), k = Math.min(1, 1600 / pw) * (mv ? Math.min(scl, eco) : eco), w = Math.max(2, Math.round(pw * k)), h = Math.max(2, Math.round(ph * k));
     if (cur !== v || w !== v.w || h !== v.h || mv !== v.was) { cur = v; v.w = w; v.h = h; v.was = mv; v.n = 0; v.ms = 0; } if (mv) v.n = 0;
-    const t0 = performance.now(); size(w, h); mir = v.flip ? -1 : 1; const F = fly(v.build, v.only); if (v.F !== F) { v.F = F; if (v.onfly) v.onfly(); } const s = angle(v, F), cam = camera(F, w / h, s[0], s[1], v.spin ? v.zoom : 1), t1 = performance.now();
+    const t0 = performance.now(); size(w, h); mir = v.flip ? -1 : 1; const F = fly(v.build, v.only); if (v.F !== F) { v.F = F; if (v.onfly) v.onfly(); } const s = angle(v, F), cam = camera(F, w / h, s[0], s[1], v.spin ? v.zoom : 1, v.look), t1 = performance.now();
     if (mv) for (let i = 0; i < mvS; i++) pass(F, cam, ++v.n, true); else { const near = performance.now() - v.mv < 900 ? 9 : 16; let i = 0; do { pass(F, cam, ++v.n, false); sync(); i++; } while (v.n < v.N && i < 10 && performance.now() - t1 < near); }
     if (v.n > 3 || mv || v.drawn) { if (!mv && v.drawn && v.n < 8) return; show(mv ? 0 : SHARP); if (v.cv.width !== w || v.cv.height !== h) { v.cv.width = w; v.cv.height = h; } v.cv.getContext("2d").drawImage(ren.domElement, 0, 0); if (!v.drawn) { v.drawn = true; if (v.onready) v.onready(); } }
     const ms = performance.now() - t1;
@@ -377,7 +411,7 @@ window.FlyRender = (function () {
     const cv = document.createElement("canvas"), v = { host, cv, build: o.build, only: o.only || null, spin: !!o.spin, flip: !!o.flip, N: o.N || 160, yaw: 0.45, pit: 0.2, zoom: 1, home: !!o.side, mv: -1e9, n: 0, ms: 0, on: true, seen: !io, fin: false, cw: 0, ch: 0, onready: o.onready, onfail: o.onfail, onfly: o.onfly, F: null };
     const old = views.find(x => x.host === host); if (old) old.destroy(true);
     cv.className = v.spin ? "spin" : "still"; cv.setAttribute("role", "img"); if (o.label) cv.setAttribute("aria-label", o.label); host.appendChild(cv);
-    const lim = () => { v.pit = clamp(v.pit, -0.5, 1.3); v.zoom = clamp(v.zoom, 0.7, 5); v.mv = performance.now(); v.fin = false; v.grid = null; if (o.onmove) o.onmove(); kick(); };
+    const lim = () => { const m = (v.F && v.F.lim) || [-0.5, 1.3]; v.pit = clamp(v.pit, m[0], m[1]); v.zoom = clamp(v.zoom, 0.7, 5); v.mv = performance.now(); v.fin = false; v.grid = null; if (o.onmove) o.onmove(); kick(); };
     if (v.spin) {
       cv.tabIndex = 0; const pts = new Map(); let pd = 0, way = 0;
       cv.addEventListener("pointerdown", e => { cv.setPointerCapture(e.pointerId); pts.set(e.pointerId, [e.clientX, e.clientY]); pd = 0; way = pts.size > 1 ? 99 : 0; });
@@ -389,11 +423,14 @@ window.FlyRender = (function () {
     }
     v.turn = (yaw, pit) => { v.home = false; v.yaw += yaw; v.pit += pit || 0; lim(); };
     v.zoomBy = k => { v.zoom *= k; lim(); };
-    v.reset = () => { v.home = true; v.zoom = 1; lim(); };
+    v.reset = () => { v.home = true; v.zoom = 1; v.look = null; lim(); };
     /* Fliege, die gerade gezeigt wird, und ihr Weg ins Bild: pick = Fasern und Flächen je Teil, px(x, y, z) = Punkt im Rahmen */
-    v.space = () => { const w = host.clientWidth, h = host.clientHeight, F = v.F; if (!F || !w || !h) return null; const s = angle(v, F), c = camera(F, w / h, s[0], s[1], v.spin ? v.zoom : 1), q = new T3.Vector3(); return { pick: F.pick, build: v.build, w, h, px: (x, y, z) => { q.set(x, y, z || 0).project(c); return [(q.x + 1) / 2 * w, (1 - q.y) / 2 * h]; } }; };
+    v.space = () => { const w = host.clientWidth, h = host.clientHeight, F = v.F; if (!F || !w || !h) return null; const s = angle(v, F), c = camera(F, w / h, s[0], s[1], v.spin ? v.zoom : 1, v.look), q = new T3.Vector3(); return { pick: F.pick, build: v.build, w, h, px: (x, y, z) => { q.set(x, y, z || 0).project(c); return [(q.x + 1) / 2 * w, (1 - q.y) / 2 * h]; } }; };
     /* Raster der Teile für die jetzige Ansicht: bleibt, bis sich Blickwinkel, Größe oder Fliege ändern */
-    v.parts = () => { const w = host.clientWidth, h = host.clientHeight; if (!w || !h || !ren) return null; if (v.grid && v.grid.w === w && v.grid.h === h) return v.grid; const F = fly(v.build, v.only), s = angle(v, F); v.grid = Object.assign(rasterize(F.pick, camera(F, w / h, s[0], s[1], v.spin ? v.zoom : 1), w, h), { w, h }); return v.grid; };
+    v.parts = () => { const w = host.clientWidth, h = host.clientHeight; if (!w || !h || !ren) return null; if (v.grid && v.grid.w === w && v.grid.h === h) return v.grid; const F = fly(v.build, v.only), s = angle(v, F); v.grid = Object.assign(rasterize(F.pick, camera(F, w / h, s[0], s[1], v.spin ? v.zoom : 1, v.look), w, h), { w, h }); return v.grid; };
+    /* Blick auf eine Stelle (look = Punkt oder null für die Mitte), für geführte Fahrten zu einem Merkmal */
+    v.aim = (yaw, pit, zoom, look) => { v.home = false; v.yaw = yaw; v.pit = pit; v.zoom = zoom; v.look = look || null; lim(); };
+    v.pose = () => { const s = v.F ? angle(v, v.F) : [v.yaw, v.pit]; return { yaw: s[0], pit: s[1], zoom: v.zoom, look: v.look || null, box: v.F && v.F.box }; };
     /* Teile in der Nähe eines Punkts, das wahrscheinlichste zuerst */
     v.pickAt = (cx, cy) => { const g = v.parts(); if (!g) return []; const b = host.getBoundingClientRect(), x = (cx - b.left) / CELL, y = (cy - b.top) / CELL, sc = new Map(), R = 5; for (let j = -R; j <= R; j++) for (let i = -R; i <= R; i++) { const u = Math.floor(x) + i, q = Math.floor(y) + j, d = i * i + j * j; if (d > R * R || u < 0 || q < 0 || u >= g.gw || q >= g.gh) continue; const c = q * g.gw + u, f = 1 / (1 + d * 1.6); if (g.top[c] !== 255) sc.set(g.top[c], (sc.get(g.top[c]) || 0) + f); if (g.all[c] && d < 5) for (let n = 0; n < g.names.length; n++) if (g.all[c] >>> n & 1) sc.set(n, (sc.get(n) || 0) + f * 0.12); }
       return [...sc].sort((a, c) => c[1] - a[1]).map(e => g.names[e[0]]); };
@@ -401,13 +438,13 @@ window.FlyRender = (function () {
     v.update = (build, only) => { clearTimeout(wait); const b = { id: build.id, slots: build.slots.map(s => ({ ...s })) }; const now = performance.now(); if (!due) due = now + Math.max(180, made * 2.5); wait = setTimeout(() => { due = 0; v.build = b; v.only = only || null; v.n = 0; v.fin = false; v.grid = null; if (cur === v) cur = null; kick(); }, clamp(due - now, 0, 60)); };
     v.pause = p => { v.on = !p; if (!p) kick(); };
     v.destroy = keep => { v.F = null; clearTimeout(wait); const i = views.indexOf(v); if (i >= 0) views.splice(i, 1); if (cur === v) cur = null; if (io) io.unobserve(host); if (ro) ro.unobserve(host); if (!keep) cv.remove(); };
-    v.build = { id: o.build.id, slots: o.build.slots.map(s => ({ ...s })) }; views.push(v); if (io) io.observe(host); if (ro) ro.observe(host); kick(); return v;
+    v.build = { id: o.build.id, slots: (o.build.slots || []).map(s => ({ ...s })), make: o.build.make }; views.push(v); if (io) io.observe(host); if (ro) ro.observe(host); kick(); return v;
   }
   /* Hintergrund wechseln: alle Ansichten neu zeichnen; das alte Bild bleibt stehen, bis das neue ruhig genug ist */
   function scene(id) { if (!SCENES[id] || id === sceneId) return; sceneId = id; views.forEach(v => { v.n = 0; v.fin = false; }); cur = null; kick(); }
   /* Einzelbild ohne Seite, für die Vorschaubilder (build/fliegen_bilder.html) */
   async function shot(build, only, w, h, N, o) {
-    o = o || {}; mir = 1; sceneId = SCENES[o.scene] ? o.scene : "bench"; init(); size(w, h); const F = fly(build, only), s = side(F), all = F.meshes.concat(F.vise), cam = camera(F, w / h, o.yaw == null ? s[0] : o.yaw, o.pit == null ? s[1] : o.pit, o.zoom);
+    o = o || {}; mir = 1; sceneId = SCENES[o.scene] ? o.scene : "bench"; init(); size(w, h); const F = fly(build, only), s = side(F), all = F.meshes.concat(F.vise), cam = camera(F, w / h, o.yaw == null ? s[0] : o.yaw, o.pit == null ? s[1] : o.pit, o.zoom, o.look);
     if (o.bare) all.forEach(m => F.scene.remove(m));
     /* zum Freistellen: ohne Bindestock vor einer gleichmäßigen Fläche (o.flat = Helligkeit), Ausgabe ohne Bildanpassung */
     if (o.flat != null) { F.vise.forEach(m => F.scene.remove(m)); F.flat0 = new T3.ShaderMaterial({ vertexShader: `void main(){gl_Position=vec4(position.xy,.9999,1.);}`, fragmentShader: `void main(){gl_FragColor=vec4(vec3(${o.flat.toFixed(4)}),1.);}`, depthWrite: false, depthTest: false }); o.sharp = -1; }

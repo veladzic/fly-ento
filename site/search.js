@@ -25,7 +25,7 @@
   /* ---------- Index ---------- */
   let IDX = null;
   const add = (kind, t, sub, text, act) => IDX.push({kind, t, sub, text, ft: fold(t), fx: fold(t + " " + (sub || "") + " " + (text || "")), act});
-  const pageName = sec => txt(sec.querySelector(".page-head h2")) || sec.id.replace("tab-", "");
+  const pageName = sec => txt(sec.querySelector(".page-head h2")) || PAGE_NAME[sec.id.slice(4)] || sec.id.slice(4);
   /* Ziel anzeigen: Tab wechseln, Klappen öffnen, gewählten Wurf setzen, hinscrollen, kurz markieren */
   function reveal(tab, el, before) {
     showTab(tab);

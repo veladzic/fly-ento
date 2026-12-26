@@ -102,6 +102,7 @@ const COMPARE = {cols: [T("Merkmal", "Feature"), T("Eintagsfliegen", "Mayflies")
       <div class="deep-head"><img loading="lazy" src="${photo(d.icon)}" alt=""><div><h2>${esc2(d.title)}</h2><p class="mono">${EN ? "" : `${esc2(d.en)} · `}<i>${esc2(d.lat)}</i></p><p class="lead2">${esc2(d.lead)}</p></div></div>
       <div class="tiles facts">${d.facts.map(f => `<div><b>${esc2(f[1])}</b><span>${esc2(f[0])}</span></div>`).join("")}</div>
 
+      ${key === "mayfly" ? `<h3 class="sub">${T("In 3D: Merkmal antippen", "In 3D: tap a feature")}</h3><div id="in3-${key}"></div>` : ""}
       <h3 class="sub">${T("Lebenszyklus: Stadium antippen", "Life cycle: tap a stage")}</h3>
       <div id="stage-${key}"></div>
 
@@ -147,7 +148,7 @@ const COMPARE = {cols: [T("Merkmal", "Feature"), T("Eintagsfliegen", "Mayflies")
   function foldSections(key) {
     const root = document.getElementById("tab-" + key).querySelector(".deep"); if (!root) return;
     Array.from(root.querySelectorAll("h3.sub")).forEach((h, i) => {
-      const d = document.createElement("details"); d.className = "dsec"; if (i < 1) d.open = true;
+      const d = document.createElement("details"); d.className = "dsec"; if (i < 1 || h.nextElementSibling && h.nextElementSibling.id === "stage-" + key) d.open = true;
       const sm = document.createElement("summary"); sm.textContent = h.textContent;
       const nodes = []; let n = h.nextSibling;
       while (n && !(n.nodeType === 1 && n.matches("h3.sub"))) { nodes.push(n); n = n.nextSibling; }
