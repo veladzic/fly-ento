@@ -1,12 +1,12 @@
 "use strict";
-/* Vier Seiten mit der Unterwasser-Bühne (uw.js): Beute der Fische, Probe & Wasserqualität, Lebenszyklen (auch auf den Seiten der drei großen Ordnungen),
-   Technik nach Stadium. Hier stehen Ablauf, Bildpunkte und Karten; die Texte kommen aus neu.js (PREY), deep.js (DEEP), wissen.js (TECH, RISES)
+/* Vier Seiten mit der Unterwasser-Bühne (uw.js): Fischarten, Probe & Wasserqualität, Lebenszyklen (auch auf den Seiten der drei großen Ordnungen),
+   Technik nach Stadium. Hier stehen Ablauf, Bildpunkte und Karten; die Texte kommen aus fish-data.js (PREY), deep.js (DEEP), wissen.js (TECH, RISES)
    und data.js. uw.js und three.js laden erst, wenn eine Bühne ins Bild kommt; ohne WebGL 2 bleiben Bildpunkte und Texte. */
 (function waterPages() {
   const E = esc, VER = ((document.querySelector('script[src*="app.js"]') || {getAttribute: () => ""}).getAttribute("src").match(/v=(\d+)/) || [])[1] || "1";
   const load = () => loadThree(VER).then(() => window.UW || loadScript("uw.js?v=" + VER)).then(() => { if (!UW.supported()) throw noWebGL(); return UW.ready(); });
   const cut = id => flySrc(`uw_${id}.webp`);
-  window.uwPics = "adams adams_std beetle bwo caddis caddislarva caddispupa cdcemerger cdcspent czech daveshopper f_barbel f_chub f_grayling f_minnow f_rainbow f_trout foamant frenchie gammarusbead griffith hares kaufmannstone klinkhammer muddler peepingcaddis perdigon prince ptn rustyspinner sanjuan scud shuttlecock stimulator zebra t_baetis t_klammer t_kriecher t_koecher t_rhyaco t_stein t_gamm t_mueck t_assel k_netzb k_netzv k_bein".split(" "); /* zum Speichern für unterwegs (neu.js) */
+  window.uwPics = "adams adams_std beetle bwo caddis caddislarva caddispupa cdcemerger cdcspent czech daveshopper f_asp f_barbel f_char f_chub f_grayling f_huchen f_marble f_minnow f_pike f_rainbow f_trout foamant frenchie gammarusbead griffith hares kaufmannstone klinkhammer muddler peepingcaddis perdigon prince ptn rustyspinner sanjuan scud shuttlecock stimulator zebra t_baetis t_klammer t_kriecher t_koecher t_rhyaco t_stein t_gamm t_mueck t_assel k_netzb k_netzv k_bein".split(" "); /* zum Speichern für unterwegs (neu.js) */
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, u) => a + (b - a) * u, ease = u => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); };
   /* Freigestellte Fliegen: Öhr (x, y) und Wasserlinie, je als Anteil von Breite und Höhe */
   const ANCH = {ptn: [.015, .28, .4], hares: [.025, .39, .4], frenchie: [.02, .375, .4], perdigon: [.02, .38, .4], klinkhammer: [.21, .77, .60], cdcemerger: [.02, .62, .55], bwo: [.02, .615, .72], adams: [.10, .60, .60], adams_std: [.015, .555, .72], rustyspinner: [.025, .755, .62], cdcspent: [.12, .68, .62], caddis: [.025, .545, .62], griffith: [.02, .53, .62], foamant: [.02, .37, .42], daveshopper: [.015, .36, .5], stimulator: [.02, .42, .60], beetle: [.02, .35, .45], shuttlecock: [.36, .78, .50]};
@@ -38,8 +38,7 @@
   const place = (v, els) => els.forEach(({el, x, y, z}) => { const p = v.project([x * v.W / 2, y, z || 0]); const w = Math.max(34, (el.querySelector("span")?.offsetWidth || 0) / 2 + 6); el.style.left = clamp(p[0], w, v.box.clientWidth - w) + "px"; el.style.top = p[1] + "px"; });
 
 
-  /* ========== Beute der Fische ========== */
-  const FISHSP = {bachforelle: "trout", regenbogen: "rainbow", aesche: "grayling", barbe: "barbel", doebel: "chub"};
+  /* ========== Fischarten: Steckbrief, Beute auf der Bühne, Standplatz, Fliegen ========== */
   /* Beute: Insektengruppe, Name, Foto, wo sie im Bild sitzt, passende Fliege (freigestelltes Bild für die Bühne) */
   const P_ = {
     may: ["baetidae", T("Eintagsfliegen", "Mayflies"), "sub_g-siphlonurus-armatus.jpg", "drift", "ptn", "ptn"],
@@ -52,54 +51,84 @@
     ant: ["lasius", T("Ameisen", "Ants"), "ins_lasius.jpg", "film", "foamant", "foamant"],
     beetle: ["phyllopertha", T("Käfer", "Beetles"), "ins_phyllopertha.jpg", "film", "beetle", "beetle"],
     hopper: ["caelifera", T("Heuschrecken", "Grasshoppers"), "ins_grasshopper.jpg", "film", "daveshopper", "daveshopper"],
-    fish: ["", T("Kleine Fische", "Small fish"), "", "drift", "muddler", "muddler"]
+    stone: ["perlidae", T("Steinfliegenlarven", "Stonefly nymphs"), "sub_perla-bipunctata-grandis.jpg", "grund", "kaufmannstone", "kaufmannstone"]
   };
-  const DIET = {bachforelle: ["may", "midge", "scud", "fish", "ant"], regenbogen: ["midgep", "may", "scud", "fish", "hopper"], aesche: ["may", "caddis", "snail", "scud", "ant"], barbe: ["scud", "mayg", "midge", "caddis"], doebel: ["hopper", "beetle", "may", "scud", "fish"]};
+  /* Beutefische: Art auf der Bühne, Länge, Anzahl, Tiefe (Anteil), Name, Fliege, Text */
+  const B_ = {
+    fish: {sp: "minnow", L: .10, n: 4, y: .40, t: T("Kleine Fische", "Small fish"), fly: "muddler", d: T("Große Fische nehmen zunehmend Fische. Dazu passen Streamer.", "Large fish increasingly take fish. Streamers match them.")},
+    koppe: {sp: "minnow", L: .11, n: 3, y: .74, t: T("Kleine Fische", "Small fish"), fly: "dubsculpin", d: T("In vielen Gewässern sind Koppen die wichtigste Fischbeute, dazu kommen junge Äschen. Den Streamer dicht am Grund führen.", "In many waters sculpins are the most important fish prey, along with small grayling. Work the streamer close to the bottom.")},
+    weiss: {sp: "chub", L: .17, n: 4, y: .60, t: T("Weißfische", "Coarse fish"), fly: "huchennase", d: T("Die Nase ist die wichtigste Beute, dazu Schneider, Döbel und Barbe. Die Fliege darf groß sein.", "Nase are the most important prey, plus spirlin, chub and barbel. The fly can be big.")},
+    salmo: {sp: "grayling", L: .22, n: 2, y: .66, t: T("Äschen und Forellen", "Grayling and trout"), fly: "huchenaesche", d: T("Auch Äschen und Bachforellen gehören zur Beute. Ein gegliederter Streamer in ihren Farben bewegt sich wie ein ganzer Fisch.", "Grayling and brown trout are prey as well. An articulated streamer in their colours moves like one whole fish.")},
+    laube: {sp: "asp", L: .11, n: 6, y: .20, t: T("Lauben", "Bleak"), fly: "zonker", d: T("Der Schwarm steht dicht unter der Oberfläche, der Rapfen stößt von der Seite hinein.", "The shoal hangs just below the surface and the asp charges in from the side.")},
+    brut: {sp: "minnow", L: .055, n: 8, y: .14, t: T("Fischbrut", "Fish fry"), fly: "clouser", d: T("Im Frühsommer pickt er still einzelne Brütlinge auf. Kleine, helle Streamer bis 5 cm.", "In early summer it quietly picks off single fry. Small, pale streamers up to 5 cm.")},
+    rotauge: {sp: "chub", L: .15, n: 4, y: .42, t: T("Weißfische", "Coarse fish"), fly: "deceiver", d: T("Er wartet zwischen den Pflanzen, bis ein Fisch nah genug ist, und schießt dann vor.", "It waits among the weeds until a fish comes close enough, then shoots forward.")},
+    hechtl: {sp: "pike", L: .20, n: 1, y: .56, t: T("Junge Hechte", "Young pike"), fly: "hollowfleye", d: T("Hechte fressen auch Artgenossen. Junge brauchen deshalb Pflanzen als Versteck.", "Pike eat their own kind too. That is why young ones need weeds to hide in.")}
+  };
+  for (const k in B_) P_[k] = Object.assign(["", B_[k].t, "", "drift", B_[k].fly, ""], {bait: B_[k]});
+  const DIET = {bachforelle: ["may", "midge", "scud", "fish", "ant"], regenbogen: ["midgep", "may", "scud", "fish", "hopper"], aesche: ["may", "caddis", "snail", "scud", "ant"], barbe: ["scud", "mayg", "midge", "caddis"], doebel: ["hopper", "beetle", "may", "scud", "fish"],
+    bachsaibling: ["may", "scud", "caddis", "hopper", "fish"], marmorata: ["koppe", "stone", "caddis", "may"], huchen: ["weiss", "salmo"], rapfen: ["laube", "brut"], hecht: ["rotauge", "hechtl"]};
   /* Standplatz im Bild: x-Anteil, Tiefe als Anteil, Abschnitt */
   const LIE = {
     bachforelle: {h: [.10, .66], D: 1, flow: .38, rough: .016, weed: 46, stones: [[-.34, -.42, .20], [.72, -1.1, .26], [-.86, -1.2, .16], [.34, -1.9, .18]], seed: 21},
     regenbogen: {h: [.08, .46], D: 1, flow: .55, rough: .030, weed: 0, stones: [[-.70, -.8, .15], [.66, -.6, .12], [.2, -1.7, .22]], seed: 33},
     aesche: {h: [.10, .72], D: 1, flow: .42, rough: .012, weed: 20, stones: [[-.82, -1.0, .13], [.84, -.9, .10]], seed: 45},
     barbe: {h: [.12, .885], D: 1, flow: .60, rough: .024, weed: 0, stones: [[-.40, -.55, .17], [.80, -.7, .15], [-.85, -.9, .22], [.3, -1.5, .20]], seed: 57},
-    doebel: {h: [.12, .34], D: 1, flow: .22, rough: .007, weed: 70, lit: .72, stones: [[.76, -.9, .22], [-.7, -1.3, .16]], seed: 69}
+    doebel: {h: [.12, .34], D: 1, flow: .22, rough: .007, weed: 70, lit: .72, stones: [[.76, -.9, .22], [-.7, -1.3, .16]], seed: 69},
+    bachsaibling: {h: [.10, .62], D: 1, L: .42, flow: .34, rough: .018, weed: 8, stones: [[-.36, -.45, .22], [.76, -.8, .30], [-.88, -1.1, .20], [.26, -1.6, .24]], seed: 71},
+    marmorata: {h: [.10, .78], D: 1, L: .56, flow: .46, rough: .020, weed: 0, stones: [[.84, -1.15, .28], [-.84, -1.1, .26], [.1, -1.7, .30], [-.44, -.5, .13]], seed: 83},
+    huchen: {h: [.12, .76], D: 1, L: .72, flow: .42, rough: .014, weed: 0, stones: [[.92, -1.25, .34], [-.8, -1.4, .28], [-.2, -1.9, .24], [.5, -.45, .10]], seed: 95},
+    rapfen: {h: [.14, .36], D: 1, L: .52, flow: .62, rough: .030, weed: 0, stones: [[.80, -1.2, .30], [-.7, -1.5, .20]], seed: 101},
+    hecht: {h: [.20, .60], D: 1, L: .66, flow: .06, rough: .004, weed: 110, lit: .82, stones: [[-.8, -1.4, .14]], seed: 113}
   };
   (function prey() {
     const host = $("#tab-prey"); if (!host || typeof PREY === "undefined") return;
     let pk = "bachforelle", sel = 0, S = null, t0 = 0;
     const layY = (l, D) => l === "film" ? -.015 : l === "drift" ? -.40 * D : -D + .07;
-    host.innerHTML = `<div class="page-head"><h2>${T("Beute der Fische", "Fish prey")}</h2><p>${T("Fisch wählen, dann eine Beute antippen: Du siehst, wo er sie nimmt und welche Fliege passt.", "Pick a fish, then tap a prey item: you see where it takes it and which fly matches.")}</p></div>
-      <div class="fpick" role="tablist" aria-label="${T("Fischart", "Fish species")}">${PREY.map(p => `<button type="button" role="tab" data-pk="${p.k}"><img src="${cut("f_" + FISHSP[p.k])}" alt="" width="180" height="66"><b>${E(p.t).replace(/forelle$/, "&shy;forelle")}</b></button>`).join("")}</div>
+    host.innerHTML = `<div class="page-head"><h2>${T("Fischarten", "Fish species")}</h2><p>${T("Fisch wählen: Merkmale, Beute, Standplatz und passende Fliegen.", "Pick a fish: features, prey, holding water and matching flies.")}</p></div>
+      <div class="fpick" role="tablist" aria-label="${T("Fischart", "Fish species")}">${PREY.map(p => `<button type="button" role="tab" data-pk="${p.k}"><img src="${cut("f_" + p.sp)}" alt="" width="180" height="66"><b>${E(p.t).replace(/(forelle|saibling)$/, "&shy;$1")}</b></button>`).join("")}</div>
+      <div id="prId"></div>
+      <h3 class="sub" id="prHead"></h3>
       <div class="uw-g"><div><div class="uw" id="prStage"><div class="uw-ov"></div>${PAUSE}</div></div><div id="prInfo" aria-live="polite"></div></div>
       <div id="prCard"></div>
       <div class="flowhl">${T("<b>Grundregel:</b> Fische sind oft auf wenige Beutetypen fixiert. Zuerst herausfinden, was treibt oder im Netz ist (siehe Probe), dann Größe und Silhouette passend wählen.", "<b>Basic rule:</b> fish are often fixed on a few prey types. First find out what is drifting or in the net (see Sampling), then pick a matching size and silhouette.")}</div>`;
-    const box = $("#prStage"), ov = box.querySelector(".uw-ov"), items = () => DIET[pk].map(k => P_[k]);
+    const box = $("#prStage"), ov = box.querySelector(".uw-ov"), items = () => DIET[pk].map(k => P_[k]), fish = () => PREY.find(p => p.k === pk);
+    /* Bild einer Beute: Foto oder freigestellter Fisch */
+    const pimg = i => i.bait ? `<img class="ct" src="${cut("f_" + i.bait.sp)}" alt="">` : `<img src="${photo(i[2])}" alt="">`;
     /* Plätze der Bildpunkte je Schicht und Anzahl: x oder [x, Tiefe], damit mehrere den Fisch frei lassen */
     const spots = () => { const n = {film: [[.40], [-.62, .40]], drift: [[-.66], [-.70, .74], [-.72, [-.20, -.15], .74]], grund: [[-.58], [-.62, .66], [-.70, .02, .74], [-.76, [-.44, -.50], [.44, -.50], .78]]}, c = {}, L = LIE[pk]; items().forEach(i => { c[i[3]] = (c[i[3]] || 0) + 1; }); const u = {}; return items().map(i => { const l = i[3], k = u[l] = (u[l] || 0) + 1, [x, y] = [].concat(n[l][c[l] - 1][k - 1]); return {x, y: y != null ? y * L.D : l === "film" ? .13 : l === "drift" ? -.36 * L.D : -L.D + .10}; }); };
     let dots = [];
     function overlay() {
-      const sp = spots(); ov.innerHTML = items().map((i, n) => `<button type="button" class="uw-c" data-pi="${n}" aria-pressed="${n === sel}"><img src="${i[2] ? photo(i[2]) : cut("f_minnow")}" alt=""${i[2] ? "" : ' class="ct"'}><span>${E(i[1])}</span></button>`).join("");
+      const sp = spots(); ov.innerHTML = items().map((i, n) => `<button type="button" class="uw-c" data-pi="${n}" aria-pressed="${n === sel}">${pimg(i)}<span>${E(i[1])}</span></button>`).join("");
       dots = [...ov.children].map((el, n) => ({el, x: sp[n].x, y: sp[n].y})); if (S && S.v && S.v.W) place(S.v, dots); else dots.forEach(d => { d.el.style.left = (d.x + 1) * 50 + "%"; d.el.style.top = (.40 - d.y) / 1.53 * 100 + "%"; });
     }
     function info() {
-      const i = items()[sel], g = GROUP_BY_ID[i[0]], f = flyBtn(i[4]), wo = {film: T("Oberfläche", "Surface"), drift: T("Drift, Mittelwasser", "Drift, mid-water"), grund: T("Am Grund", "On the bottom")}[i[3]];
-      $("#prInfo").innerHTML = `<article class="lc"><div class="lc-h">${i[2] ? `<img src="${photo(i[2])}" alt="">` : `<img class="ct" src="${cut("f_minnow")}" alt="">`}<div><h3>${E(i[1])}</h3><span>${wo}</span></div></div>
-        ${g ? `<p>${E(g.info)}</p>` : `<p>${T("Große Fische nehmen zunehmend Fische. Dazu passen Streamer.", "Large fish increasingly take fish. Streamers match them.")}</p>`}
+      const i = items()[sel], g = GROUP_BY_ID[i[0]], f = flyBtn(i[4]), B = i.bait, wo = B ? (B.y < .25 ? T("Dicht unter der Oberfläche", "Just below the surface") : B.y < .58 ? T("Mittelwasser", "Mid-water") : T("Tief, nahe am Grund", "Deep, close to the bottom")) : {film: T("Oberfläche", "Surface"), drift: T("Drift, Mittelwasser", "Drift, mid-water"), grund: T("Am Grund", "On the bottom")}[i[3]];
+      $("#prInfo").innerHTML = `<article class="lc"><div class="lc-h">${pimg(i)}<div><h3>${E(i[1])}</h3><span>${wo}</span></div></div>
+        ${g ? `<p>${E(g.info)}</p>` : `<p>${E(B.d)}</p>`}
         ${f ? `<h4>${T("Passende Fliege", "Matching fly")}</h4><div class="fb">${f}</div>` : ""}
         ${g ? `<div class="nb-act"><button type="button" class="btn" data-open="${i[0]}">${T("Insekt ansehen", "View the insect")}</button></div>` : ""}</article>`;
     }
     function text() {
-      const p = PREY.find(x => x.k === pk), c = (h, t, w) => `<article class="card-s${w || ""}"><h4>${h}</h4><p>${E(t)}</p></article>`;
-      $("#prCard").innerHTML = `<h3 class="sub">${E(p.t)}</h3><p class="lead2">${E(p.lead)}</p><div class="cards2 pr-c">${c(T("Wo sie steht", "Where it holds"), p.stand)}${c(T("So nutzt du es", "How to use it"), p.tips, " hi")}${c(T("Was sie frisst", "What it eats"), p.food)}${c(T("Im Jahresverlauf", "Through the year"), p.season)}</div>`;
+      const p = fish(), c = (h, t, w) => `<article class="card-s${w || ""}"><h4>${h}</h4><p>${E(t)}</p></article>`, kv = (h, t) => t ? `<div><dt>${h}</dt><dd>${E(t)}</dd></div>` : "", m = p.img;
+      $("#prId").innerHTML = `<article class="fs-id"><figure class="ty-photo"><img src="${photo(m.f)}" alt="${E(p.t)}" width="640" height="440"><figcaption><span>${T("Foto", "Photo")}: <a href="${E(m.page)}" target="_blank" rel="noopener">${E(m.by)}, ${E(m.lic)}</a></span></figcaption></figure>
+        <div><h3>${E(p.t)}</h3><i>${E(p.lat)}</i><p>${E(p.lead)}</p><h4>${T("Merkmale", "Features")}</h4><ul class="lc-l">${p.look.map(x => `<li>${E(x)}</li>`).join("")}</ul><p class="fs-mix">${E(p.mix)}</p>
+        <dl class="fs-kv">${kv(T("Länge", "Length"), p.len)}${kv(T("Laichzeit", "Spawning"), p.spawn)}${kv(T("Rute", "Rod"), p.rod)}</dl></div></article>`;
+      $("#prHead").textContent = T("Beute antippen", "Tap a prey item");
+      $("#prCard").innerHTML = `<div class="cards2 pr-c">${c(T("Standplatz", "Holding water"), p.stand)}${c(T("So fischst du", "How to fish"), p.tips, " hi")}${c(T("Nahrung", "Food"), p.food)}${c(T("Im Jahresverlauf", "Through the year"), p.season)}</div>
+        <h3 class="sub">${T("Passende Fliegen", "Matching flies")}</h3><div class="fb">${p.fl.map(flyBtn).join("")}</div>
+        <div class="pillrow fs-go">${p.go.map(([id, t]) => `<button type="button" class="pill" data-go="${id}">${E(t)} →</button>`).join("")}</div>`;
     }
-    const opts = () => { const L = LIE[pk], fi = [{sp: FISHSP[pk], L: pk === "barbe" ? .52 : .46, x: 0, y: -L.D * L.h[1], z: -.34}]; if (DIET[pk].includes("fish")) for (let k = 0; k < 4; k++) fi.push({sp: "minnow", L: .10 + k * .012, x: -.5, y: -.4, z: -.3, k}); const list = items(); return Object.assign({air: .40, foot: .13, fresh: 1, sprites: list.filter(i => i[5]).map(i => ({id: i[5], src: cut(i[5]), w: .15, on: false})), fish: fi}, L); };
+    const opts = () => { const L = LIE[pk], fi = [{sp: fish().sp, L: L.L || (pk === "barbe" ? .52 : .46), x: 0, y: -L.D * L.h[1], z: -.34}], list = items(); list.forEach((i, j) => { const b = i.bait; if (b) for (let k = 0; k < b.n; k++) fi.push({sp: b.sp, L: b.L * (1 + k * .1 * (k % 2 ? 1 : -.6)), x: -.5, y: -b.y, z: -.3, k, j}); }); return Object.assign({air: .40, foot: .13, fresh: 1, sprites: list.filter(i => i[5]).map(i => ({id: i[5], src: cut(i[5]), w: .15, on: false})), fish: fi}, L); };
     const frame = (v, t, dt) => {
-      const L = LIE[pk], i = items()[sel], f = v.fish[0], home = [L.h[0] * v.W / 2, -L.D * L.h[1], -.34], P = 7.2, T0 = 3.3, tau = (t - t0) % P, y = layY(i[3], L.D), mx = i[3] === "grund" ? home[0] - f.L * .55 : home[0] - f.L * .45;
+      const o_ = S.o.fish.slice(1), L = LIE[pk], i = items()[sel], f = v.fish[0], home = [L.h[0] * v.W / 2, -L.D * L.h[1], -.34], P = 7.2, T0 = 3.3, tau = (t - t0) % P, y = layY(i[3], L.D), mx = i[3] === "grund" ? home[0] - f.L * .55 : home[0] - f.L * .45;
       for (const k in v.spr) v.spr[k].on = false;
-      const bx = mix(-v.W / 2 - .15, mx, tau / T0), eaten = tau > T0;
-      if (i[4] === "muddler") { v.fish.slice(1).forEach((m, k) => { m.on = !(eaten && k === 0) || tau > P - .1; const q = tau < T0 ? 0 : tau - T0; m.x = bx + (k ? .10 + k * .07 : 0) - q * (.5 + k * .1); m.y = y + (k ? Math.sin(t * 1.3 + k * 2) * .02 + (k - 2) * .035 : 0) + q * .04 * (k - 1.5); m.z = -.17 - k * .05; m.hz = 3.4 + Math.min(q, 1) * 3; m.amp = 1; m.pit = 0; }); }
-      else if (i[5]) { const s = v.spr[i[5]]; if (s) { const a = at(i[5]); s.on = !eaten; s.x = bx; s.z = -.16; s.rot = i[3] === "film" ? .03 * Math.sin(t * 2.3) : .22 * Math.sin(t * 1.7) + .1; s.y = i[3] === "film" ? v.wave(bx) + (a[2] - .5) * s.w * s.ar : y + .018 * Math.sin(t * 2.1); s.a = ease(tau / .5); } }
-      if (i[4] !== "muddler") v.fish.slice(1).forEach((m, k) => { m.on = true; const w = v.W / 2; m.x = w * .78 + Math.sin(t * .31 + k * 1.9) * .10; m.y = -.34 * L.D + Math.sin(t * .5 + k) * .03 + (k - 1.5) * .045; m.z = -.55 - k * .08; m.hz = 2.2; m.amp = .8; m.pit = 0; });
-      hunt(f, home, [mx, i[3] === "film" ? -.005 : y, -.16], tau, T0, dt, {lead: i[3] === "film" ? 1.5 : 1.2, pit: i[3] === "grund" ? -.30 : null});
+      const B = i.bait, by = B ? -B.y * L.D : y, bx = mix(-v.W / 2 - .15 - (B ? B.L : 0), mx, tau / T0), eaten = tau > T0;
+      /* Beutefische: der gewählte Schwarm treibt heran und stiebt nach dem Biss auseinander, der andere steht weiter hinten */
+      v.fish.slice(1).forEach((m, n) => { const o = o_[n], b = items()[o.j].bait, k = o.k, gap = b.L * 1.05;
+        if (o.j === sel) { m.on = !(eaten && k === 0) || tau > P - .1; const q = tau < T0 ? 0 : tau - T0; m.x = bx + (k ? gap * (.5 + Math.ceil(k / 2) * .75) * (k % 2 ? -1 : .8) : 0) - q * (.5 + k * .1); m.y = by + (k ? Math.sin(t * 1.3 + k * 2) * .02 + ((k % 3) - 1) * b.L * .42 : 0) + q * .04 * (k - 1.5); m.z = -.17 - k * .05; m.hz = 3.4 + Math.min(q, 1) * 3; m.amp = 1; m.pit = 0; }
+        else { m.on = b.L < .19 && o.k < 4; m.x = v.W / 2 * .70 + Math.sin(t * .31 + k * 1.9) * .10; m.y = -b.y * L.D * .85 + Math.sin(t * .5 + k) * .03 + (k - 1.5) * b.L * .4; m.z = -.75 - k * .08; m.hz = 2.2; m.amp = .8; m.pit = 0; } });
+      if (!B && i[5]) { const s = v.spr[i[5]]; if (s) { const a = at(i[5]); s.on = !eaten; s.x = bx; s.z = -.16; s.rot = i[3] === "film" ? .03 * Math.sin(t * 2.3) : .22 * Math.sin(t * 1.7) + .1; s.y = i[3] === "film" ? v.wave(bx) + (a[2] - .5) * s.w * s.ar : y + .018 * Math.sin(t * 2.1); s.a = ease(tau / .5); } }
+      hunt(f, home, [mx, i[3] === "film" ? -.005 : by, -.16], tau, T0, dt, {lead: i[3] === "film" ? 1.5 : 1.2, pit: i[3] === "grund" ? -.30 : null});
       if (i[3] === "film" && tau >= T0 && f.last < T0) v.ring(mx, .016); f.last = tau;
     };
     function draw(fresh) {
@@ -113,6 +142,9 @@
       const o = e.target.closest("[data-open]"); if (o) openGroup(o.dataset.open);
     });
     draw(true);
+    /* Art von außen öffnen (Suche, Quiz) */
+    window.openFish = k => { showTab("prey"); if (PREY.some(p => p.k === k)) { pk = k; sel = 0; draw(true); } };
+    (window.SX_LISTS = window.SX_LISTS || []).push({tab: "prey", skip: "#prId,#prCard,#prInfo", kind: "fish", items: () => PREY.map(p => ({t: p.t, sub: p.lat, text: [p.lat, p.lead, ...p.look, p.mix, p.stand, p.food, p.season, p.tips].join(" "), show: () => openFish(p.k)}))});
   })();
 
   /* ========== Lebenszyklen ========== */

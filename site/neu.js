@@ -1,5 +1,5 @@
 "use strict";
-/* Angaben zu den Mustern (Baukasten), Probe & Wasserqualität, Beute der Fische, Offline-Modus */
+/* Angaben zu den Mustern (Baukasten), Probe & Wasserqualität, Offline-Modus */
 
 /* ============ MUSTER: Vorbild, Haken, Einsatz (gezeigt in „Fliegen bauen“) ============ */
 const PATTERNS = [
@@ -76,40 +76,6 @@ const SAPRO = [
   ["III", T("stark verschmutzt", "heavily polluted"), T("2,7–3,2", "2.7–3.2"), [["assel", T("Wasserassel Asellus aquaticus 2,8", "Aquatic sowbug Asellus aquaticus 2.8")], ["", T("Eintags-, Stein- und Köcherfliegen fehlen meist", "Mayflies, stoneflies and caddisflies are usually absent")]]],
   ["III–IV", T("sehr stark verschmutzt", "very heavily polluted"), T("3,2–3,5", "3.2–3.5"), [["mueck", T("Rote Zuckmückenlarve Chironomus plumosus 3,4", "Red midge larva Chironomus plumosus 3.4")]]],
   ["IV", T("übermäßig verschmutzt", "excessively polluted"), T("3,5–4,0", "3.5–4.0"), []]
-];
-
-/* ============ BEUTE DER FISCHE ============ */
-const PREY = [
-  {k: "bachforelle", t: T("Bachforelle", "Brown trout"), lead: T("Opportunist: frisst, was in der Drift ankommt und mit wenig Aufwand zu fangen ist.", "Opportunist: eats whatever comes down in the drift and can be caught with little effort."),
-   stand: T("Strömungskanten, hinter Steinen, unter Ufern. Größere Fische stehen mit Deckung im Rücken.", "Current seams, behind rocks, under banks. Bigger fish hold with cover at their back."),
-   food: T("In nahrungsreichen Bächen stammt der Hauptteil der Beute aus dem Wasser: Eintagsfliegen, Zweiflügler (Zuckmücken und andere), Krebse. In Seen und Stauräumen spielen Fische und Krebse eine größere Rolle. Große Forellen fressen zunehmend Fische, Krebse und große Insekten.", "In food-rich streams most of the prey comes from the water: mayflies, true flies (midges and others), crustaceans. In lakes and reservoirs, fish and crustaceans play a bigger role. Large trout increasingly eat fish, crustaceans and large insects."),
-   season: T("Spätsommer: weniger Wasserinsekten, mehr Landinsekten (Ameisen, Käfer, Heuschrecken). Winter: Nymphen und Zuckmücken. Frühjahr und Herbst: Baetis und andere Eintagsfliegen.", "Late summer: fewer aquatic insects, more terrestrials (ants, beetles, grasshoppers). Winter: nymphs and midges. Spring and fall: Baetis and other mayflies."),
-   tips: T("Größe und Silhouette zuerst, dann Muster. Prüfe, was treibt, bevor du die Fliege wählst.", "Size and silhouette first, then pattern. Check what is drifting before you choose the fly."),
-   src: T("Quelle: allgemeine Fachliteratur; keine einzelne Studie geprüft", "Source: general technical literature; no single study checked")},
-  {k: "regenbogen", t: T("Regenbogenforelle", "Rainbow trout"), lead: T("In Mitteleuropa meist besetzt. Sehr aktiv, nimmt auch auffällige Fliegen.", "Mostly stocked in Central Europe. Very active, also takes flashy flies."),
-   stand: T("Schnelleres, freies Wasser, Strömungszungen, Pool-Einläufe.", "Faster, open water, current tongues, pool inlets."),
-   food: T("Wie die Bachforelle: Insektenlarven, Zuckmücken, Flohkrebse, Landinsekten, kleine Fische. Besetzte Fische nehmen nach dem Besatz zunächst oft alles Auffällige, später werden sie selektiver.", "Like the brown trout: insect larvae, midges, scuds, terrestrials, small fish. Right after stocking, stocked fish often take anything conspicuous; later they become more selective."),
-   season: T("Frühjahr: Nymphen, Streamer; Sommer: Trockenfliegen und Terrestrials; Herbst: Baetis.", "Spring: nymphs, streamers; summer: dry flies and terrestrials; fall: Baetis."),
-   tips: T("Gröberes Tippet und größere Muster sind eher möglich als bei Bachforelle oder Äsche.", "Heavier tippet and larger patterns are more feasible than with brown trout or grayling."),
-   src: T("Quelle: allgemeine Erfahrung; keine gewässerspezifische Studie geprüft", "Source: general experience; no water-specific study checked")},
-  {k: "aesche", t: T("Äsche", "Grayling"), lead: T("Feiner Fresser mit vielen kleinen Aufnahmen, steht oft im offenen Wasser.", "Delicate feeder taking many small items, often holds in open water."),
-   stand: T("Run und Pool, freie Strömung, tiefere Strecken. Steigt zum Futter senkrecht auf.", "Runs and pools, open current, deeper stretches. Rises vertically to food."),
-   food: T("Überwiegend Wasserinsekten. In Untersuchungen wurden aus der Drift vor allem Eintagsfliegen bevorzugt gefressen. Sie nimmt auch Bodentiere (Köcherfliegenlarven, Schnecken und Muscheln, Krebstiere). Landinsekten ergänzen die Nahrung, besonders im Spätsommer. Ein einzelner Fisch ist oft auf nur 2–3 Beutetypen fixiert.", "Mostly aquatic insects. In studies, mayflies were the preferred prey taken from the drift. It also takes bottom-dwelling animals (caddis larvae, snails and mussels, crustaceans). Terrestrials supplement the diet, especially in late summer. A single fish is often fixed on just 2–3 prey types."),
-   season: T("Ändert sich mit Saison, Alter und Fluss. Ältere Äschen fressen mehr am Boden.", "Changes with season, age and river. Older grayling feed more on the bottom."),
-   tips: T("Auf Eintagsfliegen-Schlupf und -Spinnerfall setzen. Kleine Fliegen, feines Tippet, sauber präsentieren. Wenn sie ablehnt: Größe und Silhouette prüfen.", "Focus on mayfly hatches and spinner falls. Small flies, fine tippet, clean presentation. If it refuses: check size and silhouette."),
-   src: T("Quelle: Nature Scientific Reports (2019) und weitere Arbeiten zur Äschenernährung", "Source: Nature Scientific Reports (2019) and further work on grayling diet")},
-  {k: "barbe", t: T("Barbe", "Barbel"), lead: T("Grundfresser mit unterständigem Maul, wühlt im Kies.", "Bottom feeder with an underslung mouth, roots through the gravel."),
-   stand: T("Schnelle Kiesbänke und Rinnen, hinter Steinen. Oft in Gruppen.", "Fast gravel bars and runs, behind rocks. Often in groups."),
-   food: T("Vorwiegend Bodentiere: kleine Krebse, Insektenlarven, Muscheln, Eintags- und Zuckmückenlarven. Junge Fische fressen viele Zuckmückenlarven und Kieselalgen.", "Mainly bottom-dwelling animals: small crustaceans, insect larvae, mussels, mayfly and midge larvae. Young fish eat many midge larvae and diatoms."),
-   season: T("Wärmere Monate: aktiv am Grund. Im Winter oft in großen Gruppen in ruhigeren Abschnitten.", "Warmer months: active on the bottom. In winter often in large groups in calmer sections."),
-   tips: T("Beschwerte Nymphe oder Streamer am Grund. Trockenfliegen spielen selten eine Rolle.", "Weighted nymph or streamer on the bottom. Dry flies rarely play a role."),
-   src: T("Quellen: FishBase, Wikipedia (Barbus barbus), Studien zu Barben", "Sources: FishBase, Wikipedia (Barbus barbus), studies on barbel")},
-  {k: "doebel", t: T("Döbel", "Chub"), lead: T("Allesfresser mit großem Maul, nimmt auch große Fliegen.", "Omnivore with a big mouth, also takes large flies."),
-   stand: T("Unter Überhängen und Bäumen, in Pool-Köpfen, im Schatten.", "Under overhangs and trees, at the heads of pools, in the shade."),
-   food: T("Wasser- und Landinsekten, Pflanzenteile, Fische und andere Kleintiere. Junge Fische fressen gemischt in flachen Uferzonen, große vor allem Flohkrebse und Kleinfische, gelegentlich Flusskrebse.", "Aquatic and terrestrial insects, plant matter, fish and other small animals. Young fish eat a mixed diet in shallow margins, large ones mainly scuds and small fish, occasionally crayfish."),
-   season: T("Spätsommer: Heuschrecken und Käfer wirken gut.", "Late summer: grasshoppers and beetles work well."),
-   tips: T("Hopper, Käfer, Nymphen, kleine Streamer. Vorsichtig anschleichen: Döbel sind scheu.", "Hoppers, beetles, nymphs, small streamers. Approach carefully: chub are wary."),
-   src: T("Quellen: Wikipedia (Squalius cephalus), Fachartikel zur Ernährung", "Sources: Wikipedia (Squalius cephalus), technical articles on diet")}
 ];
 
 (function neuPages() {
@@ -367,10 +333,7 @@ const PREY = [
 
   /* ---------- Beute und Probe: die Seiten selbst baut wasser.js ---------- */
   /* Nachweise im Quellen-Verzeichnis (Ressourcen): je Fisch die Grundlage, dazu die verlinkten Arbeiten */
-  addSrc("prey", PREY.map(x => [E(x.t) + ": " + E(x.src).replace(/^(Quellen?|Sources?):\s*/, "")]).concat([
-    [T("Nature Scientific Reports: Äschenernährung", "Nature Scientific Reports: grayling diet"), "https://www.nature.com/articles/s41598-019-55000-5"],
-    [T("FishBase: Barbe", "FishBase: barbel"), "https://fishbase.se/summary/4472"],
-    [T("Wikipedia: Döbel", "Wikipedia: chub"), "https://en.wikipedia.org/wiki/Squalius_cephalus"]]));
+  addSrc("prey", PREY.flatMap(x => x.src).concat(PREY.map(x => [T("Foto", "Photo") + ": " + x.t + ", " + x.img.by + ", " + x.img.lic, x.img.page])));
   /* ---------- Offline-Modus ---------- */
   /* Offline-Stand: welche Version gespeichert ist. Seiten legt der Service Worker als Cache „flyento-v<Nr>“ an,
      die Fotos speichert der Knopf; Version, Datum und Anzahl merkt sich das Gerät unter „flyento.offline“ */
@@ -428,6 +391,7 @@ const PREY = [
       document.querySelectorAll('img[src^="fotos/"]').forEach(i => names.add(i.getAttribute("src").replace(/^fotos\//, "")));
       ["fluss.webp", "fluss_a.webp", "fluss_b.webp", "fluss_k.webp"].forEach(f => names.add(f)); /* Fluss in „Gewässer lesen“ */
       ["ufer_kies.webp", "ufer_gras.webp", "ufer_baum.webp", "ufer_berge.webp"].forEach(f => names.add(f)); /* Wurf-Szene */
+      PREY.forEach(p => names.add(p.img.f)); /* Fischarten */
       const urls = [...names].map(photo).concat(FB.FLIES.flatMap(f => ["fliegen/" + f.id + ".webp", "fliegen/" + f.id + "_s.webp"]), (window.uwPics || []).map(k => "fliegen/uw_" + k + ".webp"), window.tyPics || [], window.gearPics || [], window.wikiPics || [], window.wordPics || []);
       try {
         /* Jedes Foto neu holen (ersetzte Fotos kommen so an); klappt das nicht, zählt eine schon gespeicherte Kopie. Gezählt wird nur, was wirklich da ist */
