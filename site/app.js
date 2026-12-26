@@ -348,6 +348,12 @@ function foldSections(root, open = [0]) {
   });
 }
 
+/* Vorschaubild je Wiki-Seite: Foto (fotos/), Bild aus dem Baukasten (fliegen/) oder Aufnahme aus der Seite selbst (fliegen/wk_, erzeugt mit build/wiki_bilder.html); c: = freigestellt */
+const WIKI_PIC = {tree: "ins_ephemeroptera.jpg", mayfly: "sub_ephemera-vulgata.jpg", caddis: "ins_trichoptera.jpg", stone: "sub_acroneuria.jpg", cal: "ins_palingenia.jpg", key: "sub_g-rhithrogena-semicolorata.jpg", starter: "st_pheasant-tail.jpg",
+  builder: "c:klinkhammer.webp", tying: "c:bt_dub.webp", gear: "c:ag_waders.webp", wiki: "c:ag_book.webp", gloss: "c:ag_lens.webp"};
+const wikiPic = id => { const p = WIKI_PIC[id] || "wk_" + id + ".webp", c = p.startsWith("c:"), f = c ? p.slice(2) : p; return `<img class="hub-p${/^ag_/.test(f) ? " cut" : ""}" src="${c || f.startsWith("wk_") ? flySrc(f) : photo(f)}" alt="" loading="lazy" decoding="async">`; };
+window.wikiPics = ["wk_life", "wk_map", "wk_prey", "wk_probe", "wk_read", "wk_tech", "wk_overhead", "wk_spey", "wk_castlex", "wk_rod", "ag_book", "ag_lens"].map(k => "fliegen/" + k + ".webp");
+
 /* Wiki-Übersicht als Fadenkreuz. Oben die Natur, unten die Praxis, jede Hälfte nach Wichtigkeit im Uhrzeigersinn:
    oben links Insekten (¼), oben rechts Bestimmen (¼); unten rechts Techniken (⅛) und Würfe (⅛), unten links Fliegen (⅙)
    und Ausrüstung (1/12). Nachschlagen (Artikel, Glossar) ist die Mitte. Außen ein Ring mit einem Segment je Seite. */
@@ -391,7 +397,7 @@ function foldSections(root, open = [0]) {
     const A = AREAS[n], sec = WIKI_MAP[A.i];
     root.querySelectorAll(".wx-area").forEach(g => g.classList.toggle("on", +g.dataset.n === n));
     root.querySelectorAll(".wx-page").forEach(g => g.classList.toggle("on", +g.dataset.n === n));
-    panel.innerHTML = `<h3>${esc(sec.t)} <span>${A.mid ? T("Mitte", "Centre") : frac(A.a1 - A.a0)}</span></h3><div class="hub-grid one">${sec.items.map(([id, t, d]) => `<button type="button" class="hub-tile" data-go="${id}"><b>${esc(t)}</b><span>${esc(d)}</span></button>`).join("")}</div>`;
+    panel.innerHTML = `<h3>${esc(sec.t)} <span>${A.mid ? T("Mitte", "Centre") : frac(A.a1 - A.a0)}</span></h3><div class="hub-grid one">${sec.items.map(([id, t, d]) => `<button type="button" class="hub-tile" data-go="${id}">${wikiPic(id)}<b>${esc(t)}</b><span>${esc(d)}</span></button>`).join("")}</div>`;
   };
   root.addEventListener("click", e => { const g = e.target.closest(".wx-area"); if (g) pick(+g.dataset.n); });
   root.addEventListener("keydown", e => { if (e.key !== "Enter" && e.key !== " ") return; const g = e.target.closest(".wx-area, .wx-page"); if (!g) return; e.preventDefault();

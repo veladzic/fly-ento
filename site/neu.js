@@ -428,7 +428,7 @@ const PREY = [
       document.querySelectorAll('img[src^="fotos/"]').forEach(i => names.add(i.getAttribute("src").replace(/^fotos\//, "")));
       ["fluss.webp", "fluss_a.webp", "fluss_b.webp", "fluss_k.webp"].forEach(f => names.add(f)); /* Fluss in „Gewässer lesen“ */
       ["ufer_kies.webp", "ufer_gras.webp", "ufer_baum.webp", "ufer_berge.webp"].forEach(f => names.add(f)); /* Wurf-Szene */
-      const urls = [...names].map(photo).concat(FB.FLIES.flatMap(f => ["fliegen/" + f.id + ".webp", "fliegen/" + f.id + "_s.webp"]), (window.uwPics || []).map(k => "fliegen/uw_" + k + ".webp"), window.tyPics || [], window.gearPics || []);
+      const urls = [...names].map(photo).concat(FB.FLIES.flatMap(f => ["fliegen/" + f.id + ".webp", "fliegen/" + f.id + "_s.webp"]), (window.uwPics || []).map(k => "fliegen/uw_" + k + ".webp"), window.tyPics || [], window.gearPics || [], window.wikiPics || []);
       try {
         /* Jedes Foto neu holen (ersetzte Fotos kommen so an); klappt das nicht, zählt eine schon gespeicherte Kopie. Gezählt wird nur, was wirklich da ist */
         const cache = await caches.open("flyento-photos-v1"); let n = 0, ok = 0;

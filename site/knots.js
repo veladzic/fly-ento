@@ -69,7 +69,12 @@
       load3().then(() => { if (!card.open) { box.classList.remove("load"); return; } V = KNOT3D.view(box, id, {label: name, onturn: on => { re.hidden = !on; }, onfail: flat}); hint.hidden = false; show(); }).catch(flat);
     }
     function stop() { if (V && V.destroy) V.destroy(); V = null; box.querySelector("svg")?.remove(); box.classList.remove("load"); re.hidden = hint.hidden = true; }
-    card.addEventListener("toggle", () => { if (!card.open) stop(); else if (W.ready) start(); });
+    card.addEventListener("toggle", () => {
+      if (!card.open) return stop();
+      if (W.ready) start();
+      /* zweispaltige Liste am Handy: der geöffnete Knoten rutscht in eine eigene Zeile, also nachrücken, wenn er sonst unten herausfällt */
+      if (matchMedia("(max-width:700px)").matches && card.getBoundingClientRect().top > innerHeight * .4) card.scrollIntoView({block: "start"});
+    });
     W.init = () => { if (CK.RM.matches) W.t = S[0].tg; if (card.open) start(); };
     W.draw = () => {
       if (!V) return;
