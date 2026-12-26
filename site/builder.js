@@ -843,7 +843,7 @@
   /* 3D nur rechnen, wenn man es sieht: ein anderer Reiter oder ein verstecktes Fenster pausiert die Zeichenschleife */
   let onBuilder = location.hash === "#builder";
   function sync3D() { const p = document.hidden || !onBuilder; if (window.FlyRender) FlyRender.views.forEach(v => v.pause(p || !!bench || !!st.water && !!stageV && v === stageV.v)); if (waterV && waterV.v) waterV.v.pause(p || !!bench); if (!p) wakeOn(); }
-  window.onTab = tab => { if (prev) prev(tab); onBuilder = tab === "builder"; if (onBuilder && !host.dataset.ready) { host.dataset.ready = "1"; draw(); } sync3D(); };
+  window.onTab = (tab, first) => { if (prev) prev(tab, first); onBuilder = tab === "builder"; if (onBuilder && !host.dataset.ready) { host.dataset.ready = "1"; draw(); } sync3D(); };
   document.addEventListener("visibilitychange", sync3D);
   if (location.hash === "#builder") { host.dataset.ready = "1"; draw(); }
 })();

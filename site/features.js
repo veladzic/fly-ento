@@ -368,9 +368,9 @@ const setSeg = (id, v) => { const inp = document.getElementById(id); inp.value =
   const chips = r => `<p class="nb-why">${r.why.map(w => `${esc(w[0])}: <b>${esc(w[1])}</b>`).join(" · ")}</p>`;
   function hero(r) {
     const g = r.g, l = fliesFor(g), f = l[Math.min(fly, l.length - 1)], hk = evenHook(g);
-    const pic = f ? `<img class="nb-fly" src="${flySrc(f.id + ".webp")}" alt="${esc(f.n)}" width="560" height="300">` : `<img class="nb-solo" src="${photo(g.fly || g.img)}" alt="${esc(g.fly ? g.flyName : g.de)}">`;
+    const pic = f ? `<img class="nb-fly" ${curTab === "now" ? 'fetchpriority="high"' : 'loading="lazy"'} src="${flySrc(f.id + ".webp")}" alt="${esc(f.n)}" width="560" height="300">` : `<img class="nb-solo" src="${photo(g.fly || g.img)}" alt="${esc(g.fly ? g.flyName : g.de)}">`;
     return `<article class="nb"><div class="nb-pic${f ? "" : " solo"}">${pic}<span class="nb-k">${pick ? T(`Kandidat ${pick + 1}`, `Candidate ${pick + 1}`) : T("Beste Wahl", "Best pick")}</span>
-        <button type="button" class="nb-ins" data-open="${g.id}" title="${T("Insekt zeigen", "Show the insect")}"><img src="${photo(g.img)}" alt=""><span>${esc(g.de)}</span></button></div>
+        <button type="button" class="nb-ins" data-open="${g.id}" title="${T("Insekt zeigen", "Show the insect")}"><img loading="lazy" src="${photo(g.img)}" alt=""><span>${esc(g.de)}</span></button></div>
       ${l.length > 1 ? `<div class="nb-th" role="group" aria-label="${T("Passende Muster", "Matching patterns")}">${l.map((x, i) => `<button type="button" data-nf="${i}" aria-pressed="${x === f}" title="${esc(x.n)}"><img src="${flySrc(x.id + "_s.webp")}" alt="${esc(x.n)}" loading="lazy"></button>`).join("")}</div>` : ""}
       <div class="nb-in"><h3>${esc(f ? f.n : g.flies[0])}</h3><p class="nb-sub">${T("für", "for")} <b>${esc(g.de)}</b> <i>${esc(g.lat)}</i></p>
         <dl class="nb-kv"><div><dt>${T("Haken", "Hook")}</dt><dd>${esc(hookTxt(g))}</dd></div><div><dt>Tippet</dt><dd>${xFor(hookMid(g))}X</dd></div><div><dt>${T("Beste Zeit", "Best time")}</dt><dd>${esc(g.day)}</dd></div></dl>
@@ -401,7 +401,7 @@ const setSeg = (id, v) => { const inp = document.getElementById(id); inp.value =
     const b = e.target.closest("[data-open]"); if (b) return openGroup(b.dataset.open);
     const t = e.target.closest("[data-tipcalc]"); if (t) { $("#tcHook").value = t.dataset.tipcalc; $("#tcHook").dispatchEvent(new Event("input", {bubbles: true})); showTab("tip"); }
   });
-  window._renderFinder = render; document.addEventListener("DOMContentLoaded", render);
+  window._renderFinder = render; LAZY.draw("now", render);
   const nowOn = id => { const b = document.querySelector(`.seg[data-input="${id}"] .on`); return b && b.dataset.v ? b.textContent : ""; }, nowSel = s => s.selectedOptions[0] ? s.selectedOptions[0].textContent : "";
   sideMenu({name: T("Bedingungen", "Conditions"), panel: $("#finder"), tags: () => [nowSel(f.m), nowOn("fWater"), {klar: T("Wasser klar", "Clear water"), leicht: T("Wasser getrübt", "Stained water"), trueb: T("Hochwasser", "High water")}[$("#cdColor").value], nowOn("fTime"), nowOn("fWeather"), f.h.value === "S" ? T("Südhalbkugel", "Southern hemisphere") : "", f.r.value ? nowSel(f.r) : ""]});
 })();
@@ -425,9 +425,8 @@ const recSrc = r => [r.vid && [T("Orvis-Bindevideo: ", "Orvis tying video: ") + 
     <div class="sb-h"><h3>${esc(r.name)}</h3><span class="hint">${esc(r.type)} · ${esc(r.hook)}</span></div>
     ${ids(r).length ? `<p class="sb-imit"><span>${T("Imitiert", "Imitates")}</span>${ids(r).map(id => `<button type="button" class="pill" data-open="${id}">${esc(GROUP_BY_ID[id].de)}</button>`).join("")}</p>` : ""}
     <div class="bc-foot"><button type="button" data-rec="${r.id}" aria-label="${esc(T("Binderezept: ", "Recipe: ") + r.name)}">${T("Binderezept", "Recipe")}</button>${r.bfly ? `<button type="button" data-bfly="${r.bfly}">${T("Bauen", "Build")}</button>` : ""}</div></article>`;
-  host.innerHTML = RECIPES.map(card).join("");
   const F = {type: "", q: ""}, fold = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""), gs = [...new Set(RECIPES.flatMap(ids))].sort((a, b) => GROUP_BY_ID[a].de.localeCompare(GROUP_BY_ID[b].de, LANG));
-  host.insertAdjacentHTML("beforebegin", `<div class="filterbar"><label class="sr" for="sbQ">${T("Muster suchen", "Search patterns")}</label><input type="search" id="sbQ" placeholder="${T("Muster oder Insekt suchen …", "Search pattern or insect …")}">
+  const bar = () => host.insertAdjacentHTML("beforebegin", `<div class="filterbar"><label class="sr" for="sbQ">${T("Muster suchen", "Search patterns")}</label><input type="search" id="sbQ" placeholder="${T("Muster oder Insekt suchen …", "Search pattern or insect …")}">
     <div class="chips" id="sbType">${[["", T("Alle", "All")]].concat([...new Set(RECIPES.map(kind))].map(t => [t, t])).map(([v, t]) => `<button type="button" class="chip-btn${v ? "" : " on"}" data-st="${esc(v)}">${esc(t)}</button>`).join("")}</div>
     <select id="sbGrp" aria-label="${T("Imitiert", "Imitates")}"><option value="">${T("alle Insekten", "all insects")}</option>${gs.map(g => `<option value="${g}">${esc(GROUP_BY_ID[g].de)}</option>`).join("")}</select></div><p class="hint" id="sbN" aria-live="polite"></p>`);
   const filter = () => { const q = fold($("#sbQ").value.trim()), g = $("#sbGrp").value; let n = 0;
@@ -435,9 +434,10 @@ const recSrc = r => [r.vid && [T("Orvis-Bindevideo: ", "Orvis tying video: ") + 
     RECIPES.forEach(r => { const on = (!F.type || kind(r) === F.type) && (!g || ids(r).includes(g)) && (!q || fold([r.name, r.type, r.hook, ...ids(r).map(id => GROUP_BY_ID[id].de)].join(" ")).includes(q)); document.getElementById("sb-" + r.id).classList.toggle("hidden", !on); n += on; });
     /* Am Handy stehen nur Bild und Name auf der Kachel, der Fotonachweis dann hier und im Rezept */
     $("#sbN").innerHTML = n ? T(`${n} Muster`, `${n} ${n === 1 ? "pattern" : "patterns"}`) + `<span class="sb-cr"> · ${T("Fotos", "Photos")}: <a href="https://www.fullingmill.com/" target="_blank" rel="noopener">Fulling Mill</a></span>` : T("Kein Muster passt dazu.", "No pattern matches."); };
+  LAZY.draw("starter", () => { host.innerHTML = RECIPES.map(card).join(""); bar();
   $("#sbType").addEventListener("click", e => { const b = e.target.closest("[data-st]"); if (b) { F.type = b.dataset.st; filter(); } });
   $("#sbGrp").addEventListener("change", filter); $("#sbQ").addEventListener("input", filter); filter();
-  sideMenu({search: $("#sbQ"), groups: [[T("Imitiert", "Imitates"), $("#sbGrp")], [T("Art", "Type"), $("#sbType")]], count: $("#sbN"), main: [host], old: page.querySelector(".filterbar")});
+  sideMenu({search: $("#sbQ"), groups: [[T("Imitiert", "Imitates"), $("#sbGrp")], [T("Art", "Type"), $("#sbType")]], count: $("#sbN"), main: [host], old: page.querySelector(".filterbar")}); });
   page.addEventListener("click", e => { const o = e.target.closest("[data-open]"); if (o) return openGroup(o.dataset.open);
     const b = e.target.closest("[data-bfly]"); if (b) openBuilder(b.dataset.bfly); });
   addSrc("starter", RECIPES.flatMap(recSrc));
@@ -784,7 +784,7 @@ const recSrc = r => [r.vid && [T("Orvis-Bindevideo: ", "Orvis tying video: ") + 
       args = [s, type, hook]; const W = host.clientWidth, vert = W < 560, flatDraw = () => { host.innerHTML = innerWidth < 700 ? svgV(s) : svg(s); };
       if (flat) { flatDraw(); return; }
       /* Reiter noch zu: Der Beobachter unten rechnet beim ersten Anzeigen noch einmal. Musterdaten kommen erst mit builder-data.js */
-      if (!W) return; if (typeof FB === "undefined") { addEventListener("load", calc, {once: true}); return; }
+      if (!W) return; if (typeof FB === "undefined") { LAZY.need("tip").then(calc); return; }
       sp = scene(s, type, hook, W, vert);
       if (!host.querySelector(".ld3")) host.innerHTML = `<div class="ld3 load"><div class="ld-lbs"></div></div><div class="ld-more"></div>`;
       const box = host.querySelector(".ld3"); box.style.height = sp.H + "px"; host.querySelector(".ld-more").innerHTML = bars(s);
@@ -862,8 +862,8 @@ const recSrc = r => [r.vid && [T("Orvis-Bindevideo: ", "Orvis tying video: ") + 
     $("#nowTips").innerHTML = card(T("Wasserfarbe", "Water color") + ": " + {klar: T("klar", "clear"), leicht: T("getrübt", "stained"), trueb: T("Hochwasser", "high water")}[color], COL[color], color) + card(T("Wetter", "Weather") + ": " + ({sonnig: T("sonnig", "sunny"), bewoelkt: T("bewölkt", "cloudy"), regen: T("Regen", "rain"), wind: "Wind"}[wx] || ""), WX[wx], wx);
     $("#nowIns").innerHTML = INS.map(([n, a, b, id]) => `<button type="button" class="ci-i${t >= a && t <= b ? "" : " off"}" data-open="${id}"><img src="${photo(GROUP_BY_ID[id].img)}" alt="" loading="lazy"><b>${esc(n)}</b><small>${a}–${b} °C</small></button>`).join("");
   }
-  $("#finder").addEventListener("input", render); TI.addEventListener("input", render); document.addEventListener("DOMContentLoaded", render);
+  $("#finder").addEventListener("input", render); TI.addEventListener("input", render); LAZY.draw("now", render);
 })();
 
 /* ---------- Tab-Hook ---------- */
-window.onTab = id => { if (id === "now" && window._renderFinder) _renderFinder(); };
+window.onTab = (id, first) => { if (id === "now" && !first && LAZY.ready("now")) _renderFinder(); };

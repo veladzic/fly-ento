@@ -87,7 +87,7 @@
     let pk = "bachforelle", sel = 0, S = null, t0 = 0;
     const layY = (l, D) => l === "film" ? -.015 : l === "drift" ? -.40 * D : -D + .07;
     host.innerHTML = `<div class="page-head"><h2>${T("Fischarten", "Fish species")}</h2><p>${T("Fisch wählen: Merkmale, Beute, Standplatz und passende Fliegen.", "Pick a fish: features, prey, holding water and matching flies.")}</p></div>
-      <div class="fpick" role="tablist" aria-label="${T("Fischart", "Fish species")}">${PREY.map(p => `<button type="button" role="tab" data-pk="${p.k}"><img src="${cut("f_" + p.sp)}" alt="" width="180" height="66"><b>${E(p.t).replace(/(forelle|saibling)$/, "&shy;$1")}</b></button>`).join("")}</div>
+      <div class="fpick" role="tablist" aria-label="${T("Fischart", "Fish species")}">${PREY.map(p => `<button type="button" role="tab" data-pk="${p.k}"><img loading="lazy" src="${cut("f_" + p.sp)}" alt="" width="180" height="66"><b>${E(p.t).replace(/(forelle|saibling)$/, "&shy;$1")}</b></button>`).join("")}</div>
       <div id="prId"></div>
       <h3 class="sub" id="prHead"></h3>
       <div class="uw-g"><div><div class="uw" id="prStage"><div class="uw-ov"></div>${PAUSE}</div></div><div id="prInfo" aria-live="polite"></div></div>
@@ -95,7 +95,7 @@
       <div class="flowhl">${T("<b>Grundregel:</b> Fische sind oft auf wenige Beutetypen fixiert. Zuerst herausfinden, was treibt oder im Netz ist (siehe Probe), dann Größe und Silhouette passend wählen.", "<b>Basic rule:</b> fish are often fixed on a few prey types. First find out what is drifting or in the net (see Sampling), then pick a matching size and silhouette.")}</div>`;
     const box = $("#prStage"), ov = box.querySelector(".uw-ov"), items = () => DIET[pk].map(k => P_[k]), fish = () => PREY.find(p => p.k === pk);
     /* Bild einer Beute: Foto oder freigestellter Fisch */
-    const pimg = i => i.bait ? `<img class="ct" src="${cut("f_" + i.bait.sp)}" alt="">` : `<img src="${photo(i[2])}" alt="">`;
+    const pimg = i => i.bait ? `<img loading="lazy" class="ct" src="${cut("f_" + i.bait.sp)}" alt="">` : `<img loading="lazy" src="${photo(i[2])}" alt="">`;
     /* Plätze der Bildpunkte je Schicht und Anzahl: x oder [x, Tiefe], damit mehrere den Fisch frei lassen */
     const spots = () => { const n = {film: [[.40], [-.62, .40]], drift: [[-.66], [-.70, .74], [-.72, [-.20, -.15], .74]], grund: [[-.58], [-.62, .66], [-.70, .02, .74], [-.76, [-.44, -.50], [.44, -.50], .78]]}, c = {}, L = LIE[pk]; items().forEach(i => { c[i[3]] = (c[i[3]] || 0) + 1; }); const u = {}; return items().map(i => { const l = i[3], k = u[l] = (u[l] || 0) + 1, [x, y] = [].concat(n[l][c[l] - 1][k - 1]); return {x, y: y != null ? y * L.D : l === "film" ? .13 : l === "drift" ? -.36 * L.D : -L.D + .10}; }); };
     let dots = [];
@@ -112,7 +112,7 @@
     }
     function text() {
       const p = fish(), c = (h, t, w) => `<article class="card-s${w || ""}"><h4>${h}</h4><p>${E(t)}</p></article>`, kv = (h, t) => t ? `<div><dt>${h}</dt><dd>${E(t)}</dd></div>` : "", m = p.img;
-      $("#prId").innerHTML = `<article class="fs-id"><figure class="ty-photo"><img src="${photo(m.f)}" alt="${E(p.t)}" width="640" height="440"><figcaption><span>${T("Foto", "Photo")}: <a href="${E(m.page)}" target="_blank" rel="noopener">${E(m.by)}, ${E(m.lic)}</a></span></figcaption></figure>
+      $("#prId").innerHTML = `<article class="fs-id"><figure class="ty-photo"><img loading="lazy" src="${photo(m.f)}" alt="${E(p.t)}" width="640" height="440"><figcaption><span>${T("Foto", "Photo")}: <a href="${E(m.page)}" target="_blank" rel="noopener">${E(m.by)}, ${E(m.lic)}</a></span></figcaption></figure>
         <div><h3>${E(p.t)}</h3><i>${E(p.lat)}</i><p>${E(p.lead)}</p><h4>${T("Merkmale", "Features")}</h4><ul class="lc-l">${p.look.map(x => `<li>${E(x)}</li>`).join("")}</ul><p class="fs-mix">${E(p.mix)}</p>
         <dl class="fs-kv">${kv(T("Länge", "Length"), p.len)}${kv(T("Laichzeit", "Spawning"), p.spawn)}${kv(T("Rute", "Rod"), p.rod)}</dl></div></article>`;
       $("#prHead").textContent = T("Beute antippen", "Tap a prey item");
@@ -165,7 +165,7 @@
       larve: [-.60, -.80, "ins_bloodworm.jpg", "sanjuan", "grund", ["sanjuan"]], puppe: [.02, -.40, "ins_midgepupa.jpg", "zebra", "auf", ["zebra", "shuttlecock"]], adult: [.60, .14, "ins_chironomidae.jpg", "griffith", "film", ["griffith", "cdcmidge"]]}}
   };
   const EGG = `<svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#F0D98A" stroke="#8a6f2c" stroke-width="1.200"><circle cx="17" cy="20" r="6"/><circle cx="29" cy="17" r="6"/><circle cx="23" cy="28" r="6"/><circle cx="34" cy="28" r="6"/><circle cx="14" cy="32" r="6"/><circle cx="27" cy="38" r="5"/></g></svg>`;
-  const pic = s => !s ? EGG : s.startsWith("c:") ? `<img class="ct" src="${cut(s.slice(2))}" alt="">` : `<img src="${photo(s)}" alt="">`;
+  const pic = s => !s ? EGG : s.startsWith("c:") ? `<img loading="lazy" class="ct" src="${cut(s.slice(2))}" alt="">` : `<img loading="lazy" src="${photo(s)}" alt="">`;
   /* host = Element, key = Ordnung */
   function life(host, key) {
     const data = key === "midge" ? midge() : DEEP[key], L = LIFE[key], ks = data.stages.map(s => s.k).filter(k => L.st[k]); let cur = ks.find(k => L.st[k][3]), S = null, t0 = 0, dots = [];
@@ -202,7 +202,7 @@
   window.lifeScene = life;
   (function lifePage() {
     const g = $("#lifeGrid"); if (!g) return; const KEYS = ["mayfly", "caddis", "stone", "midge"]; let k = "mayfly";
-    g.className = ""; g.innerHTML = `<div class="opick" role="tablist" aria-label="${T("Ordnung", "Order")}">${KEYS.map(id => { const o = findOrder(id); return `<button type="button" role="tab" data-lo="${id}"><img src="${photo(o.photo)}" alt=""><b>${E(o.de).replace(/(fliegen|mücken)$/, "&shy;$1")}</b></button>`; }).join("")}</div><div id="lifeBox"></div><p class="hint" id="lifeTip"></p>`;
+    g.className = ""; g.innerHTML = `<div class="opick" role="tablist" aria-label="${T("Ordnung", "Order")}">${KEYS.map(id => { const o = findOrder(id); return `<button type="button" role="tab" data-lo="${id}"><img loading="lazy" src="${photo(o.photo)}" alt=""><b>${E(o.de).replace(/(fliegen|mücken)$/, "&shy;$1")}</b></button>`; }).join("")}</div><div id="lifeBox"></div><p class="hint" id="lifeTip"></p>`;
     const draw = () => { const n = document.createElement("div"); n.id = "lifeBox"; $("#lifeBox").replaceWith(n); life(n, k); $("#lifeTip").innerHTML = `${E(findOrder(k).stageTip)}${DEEP[k] ? ` ${xref(k, T("Zur Seite ", "Go to ") + findOrder(k).de, "linkbtn")}` : ""}`; g.querySelectorAll("[data-lo]").forEach(b => b.setAttribute("aria-selected", b.dataset.lo === k)); };
     g.addEventListener("click", e => { const b = e.target.closest("[data-lo]"); if (b) { k = b.dataset.lo; draw(); } }); draw();
   })();
@@ -229,7 +229,7 @@
     const box = $("#pbStg"), cap = box.querySelector(".uw-cap"), steps = [...host.querySelectorAll(".kst details")];
     function card() {
       const k = KICK_MAP[sel], a = AMPEL[k[9]], fl = k[5].map(flyBtn).join(""); host.querySelectorAll(".tray [data-pt]").forEach(b => b.setAttribute("aria-selected", +b.dataset.pt === sel));
-      $("#pbCard").innerHTML = `<article class="lc"><div class="lc-h pb-p"><span class="pb-f">${k[7] ? `<img src="${photo(k[7])}" alt=""${k[8] === "z" ? ' class="z"' : k[8] ? ` style="object-position:${k[8]}"` : ""}>` : `<img class="ct" src="${tier(k[0])}" alt="">`}</span><div><h3>${E(k[3])}</h3><span class="tol a${k[9]}">${E(a[0])}</span></div></div>
+      $("#pbCard").innerHTML = `<article class="lc"><div class="lc-h pb-p"><span class="pb-f">${k[7] ? `<img loading="lazy" src="${photo(k[7])}" alt=""${k[8] === "z" ? ' class="z"' : k[8] ? ` style="object-position:${k[8]}"` : ""}>` : `<img loading="lazy" class="ct" src="${tier(k[0])}" alt="">`}</span><div><h3>${E(k[3])}</h3><span class="tol a${k[9]}">${E(a[0])}</span></div></div>
         <h4>${T("Das siehst du", "What you see")}</h4><p>${E(k[2])}</p><h4>${T("Das bietest du an", "What you fish")}</h4><p>${E(k[4])}</p>${fl ? `<div class="fb">${fl}</div>` : ""}
         ${GROUP_BY_ID[k[6]] ? `<div class="nb-act"><button type="button" class="btn" data-open="${k[6]}">${T("Insekt ansehen", "View the insect")}</button></div>` : ""}</article>`;
     }
@@ -282,7 +282,7 @@
     addSrc("tech", [["MidCurrent: When Should You Use an Emerger Instead of a Dry Fly?", "https://midcurrent.com/techniques/ask-midcurrent-when-should-you-use-an-emerger-instead-of-a-dry-fly/"], ["Orvis: Tips on Fishing Emergers", "https://howtoflyfish.orvis.com/how-to-articles/trout-fishing-articles/tips-on-fishing-emergers"], ["MidCurrent: 3 Dry-Fly Tandem Rigs", "https://midcurrent.com/techniques/double-up-3-dry-fly-tandem-rigs-to-help-you-help-catch-more-trout/"], ["Sports Illustrated: Fishing With Emerger Flies", "https://www.si.com/onsi/fishing/fly-fishing/how-to-fly-fish-fishing-with-emerger-flies"], ["Gink and Gasoline: 2 Scenarios for Greasing Your Leader", "https://www.ginkandgasoline.com/fly-fishing-tips-technique/2-scenarios-for-greasing-your-leader/"], ["Tackle Village: What Is an Emerger Fly?", "https://tacklevillage.com/what-is-an-emerger-fly/"]]);
     const P = 9.5, T1 = 1.3, T2 = 5.4, T3 = 6.6;
     host.innerHTML = `<div class="page-head"><h2>${T("Technik nach Stadium", "Technique by stage")}</h2><p>${T("Stadium und Strömung wählen und zusehen: Anwurf, Drift, Biss und Anschlag.", "Pick stage and current and watch: cast, drift, take and hook set.")}</p></div>
-      <div class="tpick" id="techStage" role="tablist" aria-label="${T("Stadium", "Stage")}">${TECH.map(x => `<button type="button" role="tab" data-ts="${x.k}"><img src="${cut(M[x.k].fly)}" alt=""><b>${E(TLAB[x.k])}</b></button>`).join("")}</div>
+      <div class="tpick" id="techStage" role="tablist" aria-label="${T("Stadium", "Stage")}">${TECH.map(x => `<button type="button" role="tab" data-ts="${x.k}"><img loading="lazy" src="${cut(M[x.k].fly)}" alt=""><b>${E(TLAB[x.k])}</b></button>`).join("")}</div>
       <div class="uw-g"><div><div class="uw" id="techStg"><div class="uw-cap" aria-hidden="true"></div><div class="uw-tri" id="techTri"></div>${PAUSE}</div>
         <div class="seg tflow" id="techFlow" role="tablist" aria-label="${T("Strömung", "Current")}">${FLOWS.map(([k, l]) => `<button type="button" role="tab" data-tf="${k}">${E(l)}</button>`).join("")}</div>
         <ol class="tst" id="techSteps"></ol></div><div id="techCard" aria-live="polite"></div></div>

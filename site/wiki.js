@@ -54,16 +54,16 @@
     const go = () => { const y = d.getBoundingClientRect().top - (typeof navBottom === "function" ? navBottom() : 0) - 70; if (Math.abs(y) > 3) scrollTo(0, scrollY + y); };
     go(); setTimeout(go, 250); setTimeout(go, 700);
   };
-  /* Insekten- und Fischen-Seiten sind schon gebaut: Artikel am Ende anhängen, mit Überschrift */
+  /* Insekten- und Fischen-Seiten: Artikel am Ende anhängen, mit Überschrift. Erst beim ersten Anzeigen, dann haben deren Skripte die Seite sicher gebaut */
   const PLACE = [
     ["mayfly", ["insekten/mayfly"], T("Steckbrief", "Fact sheet")], ["caddis", ["insekten/caddis"], T("Steckbrief", "Fact sheet")], ["stone", ["insekten/stonefly"], T("Steckbrief", "Fact sheet")],
     ["tree", ["insekten/midge"], T("Mücken", "Midges")], ["life", ["insekten/emerger"], "Emerger"],
     ["read", ["fischen/gewaesser"], T("Mehr zum Gewässer", "More on reading water")], ["tip", ["fischen/vorfach"], T("Mehr zu Vorfach und Tippet", "More on leader and tippet")],
     ["tech", ["fischen/praesentation", "fischen/euro"], T("Präsentation und Euro-Nymphing", "Presentation and Euro nymphing")]
   ];
-  PLACE.forEach(([tab, ids, head]) => { const host = document.getElementById("tab-" + tab); if (!host) return;
+  PLACE.forEach(([tab, ids, head]) => LAZY.draw(tab, () => { const host = document.getElementById("tab-" + tab); if (!host) return;
     const sec = document.createElement("section"); sec.className = "wk-moved";
-    sec.innerHTML = `<h3 class="sub">${esc(head)}</h3>${wikiFolds(ids)}`; host.append(sec); });
+    sec.innerHTML = `<h3 class="sub">${esc(head)}</h3>${wikiFolds(ids)}`; host.append(sec); }));
 
   /* Nachschlagen: nur noch die Ressourcen */
   const host = $("#tab-wiki");
@@ -91,5 +91,5 @@
         <ul class="src-list">${items}</ul><p class="src-go"><button type="button" class="linkbtn" data-go="${id}">${esc(T("Zur Seite", "Go to page"))} →</button></p></details>`;
     }).join("");
   };
-  document.addEventListener("DOMContentLoaded", () => drawSources());
+  LAZY.onAll(drawSources);
 })();

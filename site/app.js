@@ -20,6 +20,49 @@ function toast(t) {
   el.textContent = t; el.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove("on"), 2200);
 }
 
+/* ========== Nachladen: Skripte der Seiten ==========
+   index.html nennt in <template id="later"> alle Skripte außer den Grundskripten, mit den Seiten, die sie brauchen.
+   need(Seite): lädt, was dieser Seite noch fehlt. all(): alles, danach laufen die mit onAll gemeldeten Funktionen einmal.
+   draw(Seite, fn): fn zeichnet eine Seite erst beim ersten Anzeigen (oder nebenbei, wenn alles geladen ist).
+   In der Einzeldatei (build/standalone.py) gibt es das Template nicht, dort sind die Skripte schon da. */
+const LAZY = (() => {
+  const tpl = document.getElementById("later"), WHOLE = new Set(["quiz", "wiki", ""]); /* Quiz und Quellen-Verzeichnis brauchen alle Seiten */
+  const list = tpl ? [...tpl.content.querySelectorAll("script")].filter(s => s.dataset.l !== "en" || EN).map(s => ({src: s.getAttribute("src"), pages: (s.dataset.p || "").split(" "), got: null, run: null, done: false})) : [];
+  let coreDone = false, end = false, allJob = null, hooks = [];
+  const draws = {}, core = new Promise(r => { const go = () => { coreDone = true; r(); }; document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", go) : go(); });
+  const again = (fn, n) => { let t = 0; const go = () => { clearTimeout(t); removeEventListener("online", go); fn(); }; t = setTimeout(go, Math.min(15000, 800 * 2 ** n)); addEventListener("online", go); };
+  /* Erst ganz herunterladen, dann ausführen: so läuft nie ein Skript, dem ein früheres fehlt. Im Funkloch wird es weiter versucht */
+  const get = (x, low) => x.got || (x.got = new Promise(ok => { let n = 0; const go = () => { const l = document.createElement("link"); if (!l.relList || !l.relList.supports || !l.relList.supports("preload")) return ok();
+    l.rel = "preload"; l.as = "script"; if (low) l.fetchPriority = "low"; l.onload = () => ok(); l.onerror = () => { l.remove(); again(go, n++); }; l.href = x.src; document.head.append(l); }; go(); }));
+  const put = x => x.run || (x.run = new Promise(ok => { let n = 0; const go = () => { const s = document.createElement("script"); s.async = false; s.onload = () => { x.done = true; ok(); }; s.onerror = () => { s.remove(); again(go, n++); }; s.src = x.src; document.body.append(s); }; go(); }));
+  const run = async l => { await core; l.forEach(x => get(x)); for (const x of l) { await get(x); put(x); } await Promise.all(l.map(put)); };
+  const of = id => list.filter(x => x.pages.includes(id));
+  const ready = id => coreDone && (WHOLE.has(id) ? end : of(id).every(x => x.done));
+  const finish = () => { if (end) return; end = true; const h = hooks; hooks = []; h.forEach(f => { try { f(); } catch (e) { console.error(e); } }); };
+  const all = () => allJob || (allJob = run(list).then(finish));
+  const need = id => WHOLE.has(id) ? all() : run(of(id));
+  const paint = id => { const l = draws[id]; if (!l) return false; delete draws[id]; l.forEach(f => f()); return true; };
+  const idle = () => new Promise(r => window.requestIdleCallback ? requestIdleCallback(() => r(), {timeout: 1200}) : setTimeout(r, 80));
+  /* Nebenbei: wenn die geöffnete Seite steht, die übrigen Skripte einzeln ausführen und die noch leeren Seiten zeichnen */
+  async function rest() {
+    await core; await need(curTab); if (document.readyState !== "complete") await new Promise(r => addEventListener("load", r, {once: true}));
+    /* erst die sichtbaren Bilder der Seite, höchstens 3 Sekunden */
+    await Promise.race([new Promise(r => setTimeout(r, 3000)), new Promise(r => setTimeout(r, 60)).then(() => Promise.all([...document.querySelectorAll(".panel-sec:not(.hidden) img")].filter(i => !i.complete && i.getBoundingClientRect().top < innerHeight).map(i => new Promise(r => { i.onload = i.onerror = r; }))))]);
+    await idle(); list.forEach(x => get(x, true));
+    for (const x of list) { await get(x, true); if (!x.done) { await idle(); await put(x); } }
+    await all(); for (const id of Object.keys(draws)) { await idle(); paint(id); }
+  }
+  return {need, ready, all, paint, rest, onAll: f => { end ? f() : hooks.push(f); }, draw: (id, f) => { (draws[id] = draws[id] || []).push(f); }, paintAll: () => Object.keys(draws).forEach(paint)};
+})();
+/* Knöpfe, deren Ziel in einem noch fehlenden Skript steht: erst laden, dann den Klick wiederholen. Leer = braucht alles */
+const HOLD = {wk: "", src: "", quiz: "", gear: "gear", rec: "builder", sheet: "builder", bopen: "builder", atfind: "builder", bfly: "builder", knot: "knot", drift: "drift", open: "dlg"};
+document.addEventListener("click", function hold(e) {
+  const b = e.target.closest && e.target.closest(Object.keys(HOLD).map(k => `[data-${k}]`).join()); if (!b) return;
+  const p = HOLD[Object.keys(HOLD).find(k => k in b.dataset)]; if (LAZY.ready(p)) return;
+  e.preventDefault(); e.stopImmediatePropagation(); if (b.classList.contains("busy")) return; b.classList.add("busy");
+  LAZY.need(p).then(() => { b.classList.remove("busy"); if (b.isConnected) b.click(); });
+}, true);
+
 /* ========== Navigation ========== */
 /* Wiki-Übersicht: jede Seite des Wiki mit Ziel und kurzer Erklärung , nach Wichtigkeit sortiert:
    erst die Natur (Insekten mit Schlupfkalender und Weltkarte, Bestimmen), dann die Praxis (Techniken, Würfe, Fliegen, Ausrüstung), dann Nachschlagen. */
@@ -224,11 +267,11 @@ function addSee(id) {
     nav.innerHTML = `<h3>${T("Siehe auch", "See also")}</h3><div class="see-row">${list.map(([to, why, lab]) => `<button type="button" class="see-card" ${xattr(to)}><b>${esc(lab || PAGE_NAME[to] || to)}</b><span>${esc(why)}</span></button>`).join("")}</div>`;
     p.append(nav);
   }
-  const n = SOURCES[id] ? SOURCES[id].size : 0;
-  if (n && !nav.querySelector(".see-src")) nav.insertAdjacentHTML("beforeend", `<p class="see-src"><button type="button" class="linkbtn" data-src="${id}">${esc(T(`Quellen zu dieser Seite (${n})`, `Sources for this page (${n})`))} →</button></p>`);
+  const n = SOURCES[id] ? SOURCES[id].size : 0, s = nav.querySelector(".see-src button"), t = T(`Quellen zu dieser Seite (${n})`, `Sources for this page (${n})`) + " →";
+  if (s) s.textContent = t; else if (n) nav.insertAdjacentHTML("beforeend", `<p class="see-src"><button type="button" class="linkbtn" data-src="${id}">${esc(t)}</button></p>`);
 }
-/* Erst wenn alle Skripte ihre Seiten gebaut haben; Seiten, die sich beim Anzeigen neu aufbauen, bekommen ihn in showTab wieder */
-document.addEventListener("DOMContentLoaded", () => Object.keys(SEE).forEach(addSee));
+/* Erst wenn alle Skripte ihre Seiten gebaut haben; die geöffnete Seite und Seiten, die sich beim Anzeigen neu aufbauen, bekommen ihn in showTab */
+LAZY.onAll(() => Object.keys(SEE).forEach(addSee));
 const ICON = {
   water: '<path d="M2 9c3 0 3-2 5-2s3 2 5 2 3-2 5-2 3 2 5 2M2 15c3 0 3-2 5-2s3 2 5 2 3-2 5-2 3 2 5 2"/>',
   ins: '<ellipse cx="12" cy="14" rx="4" ry="6"/><path d="M12 8V4M9 5l3 3 3-3M8 12H3M8 16l-4 3M16 12h5M16 16l4 3"/>',
@@ -248,6 +291,7 @@ Object.assign(ICON, {
 });
 const tabIco = k => `<svg class="ti" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k]}</svg>`;
 $("#tabs").innerHTML = GROUPS.map(g => `<button role="tab" data-group="${g.k}" aria-selected="false">${tabIco(g.k)}<span>${esc(g.short || g.t)}</span></button>`).join("");
+let curTab = "now";
 function showTab(id) {
   if (id === "spot") id = "read"; /* „Wasserarten“ ist in „Gewässer lesen“ aufgegangen */
   if (id === "rec") id = "starter"; /* die Binderezepte stehen jetzt in der Starter-Box */
@@ -265,11 +309,22 @@ function showTab(id) {
   clusterSeg(id);
   $$(".panel-sec").forEach(s => s.classList.toggle("hidden", s.id !== "tab-" + id));
   const act = sn.querySelector("[aria-selected=true]"); if (act) act.scrollIntoView({inline: "center", block: "nearest"});
-  if (id === "map") renderMap();
-  if (window.onTab) window.onTab(id);
-  addSee(id);
+  curTab = id;
+  if (LAZY.ready(id)) fillTab(id);
+  else {
+    if (window.onTab) window.onTab(id); /* 3D der verlassenen Seite anhalten */
+    const p = $("#tab-" + id); p.classList.add("wait");
+    LAZY.need(id).then(() => { p.classList.remove("wait"); if (curTab !== id) return; clusterSeg(id); fillTab(id); });
+  }
   history.replaceState(null, "", "#" + id);
   window.scrollTo({top: 0});
+}
+/* Inhalt einer Seite, deren Skripte da sind */
+function fillTab(id) {
+  const first = LAZY.paint(id);
+  if (id === "map") renderMap();
+  if (window.onTab) window.onTab(id, first);
+  addSee(id);
 }
 $("#tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { const g = GROUPS.find(x => x.k === b.dataset.group), here = b.getAttribute("aria-selected") === "true"; showTab(here ? g.tabs[0][0] : lastTab[g.k] || g.tabs[0][0]); } });
 $("#subnav").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; /* noch einmal auf den offenen Reiter: zurück zur Musterliste */ if (b.dataset.tab === "builder" && b.getAttribute("aria-selected") === "true" && window.showCatalog) showCatalog(); showTab(b.dataset.tab); });
@@ -284,7 +339,9 @@ const navBottom = () => { const sn = $("#subnav"); return sn.offsetHeight ? (par
 /* ☰ Inhaltsmenü für lange Seiten: klebt unter der Navigation und springt zu Abschnitten und Einträgen.
    items (oder Funktion, die sie liefert): [{t, el, go, sub: [{t, el, go}]}]; el = Ziel (details wird geöffnet), go = Aktion vorher */
 /* three.js nur bei Bedarf laden, einmal für alle 3D-Ansichten (Fliegen-Baukasten, Ruten-Konfigurator) */
-function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
+/* ?v= ist die Prüfsumme der Datei aus index.html: unveränderte Skripte kommen nach einem Update aus dem Speicher */
+const fileUrl = src => { const f = src.split("?")[0]; return typeof FV !== "undefined" && FV[f] ? f + "?v=" + FV[f] : src; };
+function loadScript(src) { return new Promise((res, rej) => { const s = document.createElement("script"); s.src = fileUrl(src); s.onload = res; s.onerror = rej; document.head.appendChild(s); }); }
 let threeJob = null;
 function loadThree(v) {
   if (window.THREE) return Promise.resolve();
@@ -470,7 +527,7 @@ $("#branchFilter").addEventListener("click", e => {
   state.filter = b.dataset.f; $$("#branchFilter button").forEach(x => x.classList.toggle("on", x === b)); renderTree();
 });
 sideMenu({search: $("#q"), groups: [[T("Bereich", "Section"), $("#branchFilter")], [T("Aktiv im", "Active in"), $("#treeMonth")]], count: $("#treeHint"), main: [$("#treeBox"), $("#treeEmpty")], old: $("#tab-tree .filterbar")});
-renderTree();
+LAZY.draw("tree", renderTree);
 $("#treeBox").addEventListener("click", e => {
   const op = e.target.closest("[data-open]"); if (op) return openGroup(op.dataset.open);
   const o = e.target.closest("[data-ord]"); if (!o) return;
@@ -708,7 +765,7 @@ $("#calBox").addEventListener("click", e => {
   if (b) { calState.m = +b.dataset.m; calState.all = false; } else calState.all = true;
   renderCal(); if (b) $(`#calBox [data-m="${b.dataset.m}"]`).focus({preventScroll: true});
 });
-renderCal(); addEventListener("load", renderCal); /* noch einmal, wenn der Baukasten mit den Fliegen da ist */
+LAZY.draw("cal", renderCal);
 
 /* ========== Lebenszyklen: die Bühne baut wasser.js, hier steht die Vergleichstabelle ========== */
 (function life() {
@@ -770,7 +827,7 @@ $("#keyBox").addEventListener("click", e => {
   const d = e.target.closest("[data-open]"); if (d) openGroup(d.dataset.open);
 });
 $("#keyMode").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; keyState.mode = b.dataset.m; keyState.path = ["start"]; keyState.labels = []; keyState.arts = []; $$("#keyMode button").forEach(x => x.classList.toggle("on", x === b)); renderKey(); });
-renderKey();
+LAZY.draw("key", renderKey);
 
 /* ========== Praxis ========== */
 /* Hakengröße → [Körperlänge Eintagsfliege (Troutnut-Schlüssel), Beispiele mit der Hakengröße, die die Quelle nennt; Quellen im Hinweis unter der Tabelle] */
@@ -806,5 +863,4 @@ $("#tips").innerHTML = [
 /* ========== Start ========== */
 const start = location.hash.slice(1);
 showTab(start || "now");
-/* Spätere Skripte (Insekten-Details, Wiki, Baukasten) zeichnen ihre Seiten neu: danach Menüleiste der ersten Seite erneut setzen */
-addEventListener("DOMContentLoaded", () => clusterSeg(TAB_ALIAS[location.hash.slice(1)] ? location.hash.slice(1) : ""));
+if (!window.LAZY_HOLD) LAZY.rest(); /* LAZY_HOLD: nur zum Prüfen, ob jede Seite mit ihren eigenen Skripten auskommt */

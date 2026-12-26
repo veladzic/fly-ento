@@ -99,7 +99,7 @@ const COMPARE = {cols: [T("Merkmal", "Feature"), T("Eintagsfliegen", "Mayflies")
   function render(key) {
     const d = DEEP[key], o = ORDER_OF(d.orderId), groups = o.groups, el = document.getElementById("tab-" + key);
     el.innerHTML = `<div class="deep water">
-      <div class="deep-head"><img src="${photo(d.icon)}" alt=""><div><h2>${esc2(d.title)}</h2><p class="mono">${EN ? "" : `${esc2(d.en)} · `}<i>${esc2(d.lat)}</i></p><p class="lead2">${esc2(d.lead)}</p></div></div>
+      <div class="deep-head"><img loading="lazy" src="${photo(d.icon)}" alt=""><div><h2>${esc2(d.title)}</h2><p class="mono">${EN ? "" : `${esc2(d.en)} · `}<i>${esc2(d.lat)}</i></p><p class="lead2">${esc2(d.lead)}</p></div></div>
       <div class="tiles facts">${d.facts.map(f => `<div><b>${esc2(f[1])}</b><span>${esc2(f[0])}</span></div>`).join("")}</div>
 
       <h3 class="sub">${T("Lebenszyklus: Stadium antippen", "Life cycle: tap a stage")}</h3>

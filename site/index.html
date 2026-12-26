@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de">
+<html lang="de" data-v="160">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,7 +13,7 @@ window.setTheme=function(v){try{if(v)localStorage.setItem("flyento.theme",v);v=l
 var d=v==="dark"||(v!=="light"&&m&&m.matches);var o=r.dataset.theme;r.dataset.theme=d?"dark":"light";if(o&&o!==r.dataset.theme)dispatchEvent(new Event("themechange"));var c=document.querySelector("meta[name=theme-color]");if(c)c.content=d?"#0B100D":"#1E5F74";return v||"auto"};
 setTheme();if(m&&m.addEventListener)m.addEventListener("change",function(){setTheme()})})();</script>
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=159">
+<link rel="stylesheet" href="style.css?v=708cf896">
 </head>
 <body>
 <a class="skip" href="#main" data-en="Skip to content">Zum Inhalt</a>
@@ -225,51 +225,61 @@ setTheme();if(m&&m.addEventListener)m.addEventListener("change",function(){setTh
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Bildansicht" data-en-aria-label="Image view"><img alt=""><p></p></div>
 
-<script src="i18n.js?v=159"></script>
-<script src="data.js?v=159"></script>
-<script src="data_extra.js?v=159"></script>
-<script src="data-en.js?v=159"></script>
-<script src="data_extra-en.js?v=159"></script>
-<script src="subphotos.js?v=159"></script>
-<script src="mapdata.js?v=159"></script>
-<script src="key-art.js?v=159"></script>
-<script src="app.js?v=159"></script>
-<script src="features.js?v=159"></script>
-<script src="deep.js?v=159"></script>
-<script src="wissen.js?v=159"></script>
-<script src="quiz.js?v=159"></script>
-<script src="fish-data.js?v=159"></script>
-<script src="neu.js?v=159"></script>
-<script src="wiki-data.js?v=159"></script>
-<script src="wiki.js?v=159"></script>
-<script src="knots-data.js?v=159"></script>
-<script src="cast-anim.js?v=159"></script>
-<script src="knot-art.js?v=159"></script>
-<script src="knots.js?v=159"></script>
-<script src="overhead-data.js?v=159"></script>
-<script src="overhead.js?v=159"></script>
-<script src="spey-data.js?v=159"></script>
-<script src="spey.js?v=159"></script>
-<script src="euro-data.js?v=159"></script>
-<script src="euro.js?v=159"></script>
-<script src="castlex-data.js?v=159"></script>
-<script src="castlex.js?v=159"></script>
-<script src="tying-data.js?v=159"></script>
-<script src="tying.js?v=159"></script>
-<script src="rod.js?v=159"></script>
-<script src="line-data.js?v=159"></script>
-<script src="taper.js?v=159"></script>
-<script src="lineguide.js?v=159"></script>
-<script src="gear.js?v=159"></script>
-<script src="builder-data.js?v=159"></script>
-<script src="builder-data-en.js?v=159"></script>
-<script src="moves.js?v=159"></script>
-<script src="builder.js?v=159"></script>
-<script src="wasser.js?v=159"></script>
-<script src="fuehren.js?v=159"></script>
-<script src="drift-sim.js?v=159"></script>
-<script src="drift-data.js?v=159"></script>
-<script src="drift.js?v=159"></script>
-<script src="search.js?v=159"></script>
+<!-- Beim Start laufen nur die Grundskripte unten. Was hier steht, holt LAZY (app.js) nach: zuerst die Skripte der geöffneten Seite (data-p, „dlg“ = Insekten-Fenster),
+     danach nebenbei die übrigen, in dieser Reihenfolge. data-l="en": nur bei englischer Anzeige.
+     Nach jeder Änderung build/version.py laufen lassen: setzt alle ?v= und trägt die Dateien in sw.js ein, sonst fehlen sie ohne Netz -->
+<script>/* Prüfsummen der Skripte, die erst bei Bedarf kommen (3D); trägt build/version.py ein */ const FV = {"bench3d.js":"08528fd0","cast3d.js":"3d3963e8","fly-model.js":"cda5c994","fly-render.js":"eca539c9","flywater.js":"3c2e4c69","knot-tight.js":"5a1625fe","knot3d.js":"a6a24996","leader-knots.js":"f2c46887","leader3d.js":"4fc3c1c4","lib/three.min.js":"7a7802bf","person3d.js":"e1ecb8b5","prop3d.js":"83758b11","river.js":"71fcb9cb","rod3d.js":"8f8ba219","tie3d.js":"11f0d504","uw.js":"5ad61be2"};</script>
+<template id="later">
+<script src="mapdata.js?v=0860f8ff" data-p="map"></script>
+<script src="key-art.js?v=c451a4f0" data-p="key"></script>
+<script src="deep.js?v=1987689b" data-p="tech probe prey mayfly caddis stone life drill drift"></script>
+<script src="wissen.js?v=ee260f20" data-p="read gloss tech probe prey mayfly caddis stone life drill drift"></script>
+<script src="quiz.js?v=26965ba6"></script>
+<script src="fish-data.js?v=d0b31784" data-p="now cal tree map key tip builder dlg tying tech probe prey mayfly caddis stone life drill drift"></script>
+<script src="neu.js?v=e1b44d29" data-p="now cal tree map key tip builder dlg tying tech probe prey mayfly caddis stone life drill drift"></script>
+<script src="wiki-data.js?v=355af34d" data-p="tree read tip tying tech probe prey mayfly caddis stone life drill drift"></script>
+<script src="wiki.js?v=98915860" data-p="tree read tip tying tech probe prey mayfly caddis stone life drill drift"></script>
+<script src="knots-data.js?v=ba1dfb9e" data-p="knot"></script>
+<script src="cast-anim.js?v=0389c468" data-p="knot overhead spey eurocast castlex tying builder"></script>
+<script src="knot-art.js?v=6bdd5754" data-p="knot tip"></script>
+<script src="knots.js?v=86ab9270" data-p="knot"></script>
+<script src="overhead-data.js?v=425ad585" data-p="overhead eurocast castlex"></script>
+<script src="overhead.js?v=8877eadb" data-p="overhead"></script>
+<script src="spey-data.js?v=45de3e4c" data-p="spey"></script>
+<script src="spey.js?v=0f0543d5" data-p="spey"></script>
+<script src="euro-data.js?v=acdff73e" data-p="eurocast"></script>
+<script src="euro.js?v=df628a1b" data-p="eurocast"></script>
+<script src="castlex-data.js?v=4561d5fd" data-p="castlex"></script>
+<script src="castlex.js?v=7420a9e7" data-p="castlex"></script>
+<script src="tying-data.js?v=eaf8343d" data-p="tying builder"></script>
+<script src="tying.js?v=737f4688" data-p="tying"></script>
+<script src="rod.js?v=064343c5" data-p="rod"></script>
+<script src="line-data.js?v=90fffeac" data-p="rod"></script>
+<script src="taper.js?v=30b1270e" data-p="rod"></script>
+<script src="lineguide.js?v=862de3b0" data-p="rod"></script>
+<script src="gear.js?v=4c2e94f1" data-p="gear"></script>
+<script src="builder-data.js?v=fdc3bf07" data-p="now cal tree map key tip builder dlg tying tech probe prey mayfly caddis stone life drill drift"></script>
+<script src="builder-data-en.js?v=799ea531" data-p="now cal tree map key tip builder dlg tying tech probe prey mayfly caddis stone life drill drift" data-l="en"></script>
+<script src="moves.js?v=65b7fa0d" data-p="builder"></script>
+<script src="builder.js?v=7c2c97c3" data-p="builder"></script>
+<script src="wasser.js?v=b7c84751" data-p="tech probe prey mayfly caddis stone life drill drift"></script>
+<script src="fuehren.js?v=7bad06f2" data-p="drill drift"></script>
+<script src="drift-sim.js?v=ecea13ae" data-p="drift"></script>
+<script src="drift-data.js?v=9509bff4" data-p="drift"></script>
+<script src="drift.js?v=a9ef8e52" data-p="drift"></script>
+</template>
+<script>/* Die Skripte der geöffneten Seite schon laden, während die Grundskripte laufen */
+(function(){var p=location.hash.slice(1)||"now",l;try{l=localStorage.getItem("flyento-lang")}catch(e){}l=(l||navigator.language||"").slice(0,2);
+document.getElementById("later").content.querySelectorAll("script").forEach(function(s){if((" "+(s.dataset.p||"")+" ").indexOf(" "+p+" ")<0||s.dataset.l&&l==="de")return;
+var k=document.createElement("link");k.rel="preload";k.as="script";k.href=s.getAttribute("src");document.head.append(k)})})();</script>
+<script src="i18n.js?v=0676b192"></script>
+<script src="data.js?v=64d45fc8"></script>
+<script src="data_extra.js?v=d3432085"></script>
+<script>/* Englische Texte nur, wenn sie gebraucht werden */ if (EN) document.write('<script src="data-en.js?v=7ec1857b"><\/script><script src="data_extra-en.js?v=0b2afb84"><\/script>');</script>
+<script src="subphotos.js?v=2a1658bd"></script>
+<script src="app.js?v=d1da82bd"></script>
+<script src="features.js?v=6f11dce9"></script>
+<script src="settings.js?v=0c78d368"></script>
+<script src="search.js?v=8840f78a"></script>
 </body>
 </html>

@@ -297,7 +297,7 @@
     let k = "dry", tab = "how", K = null; const cur = () => D.find(x => x.k === k);
     const TABS = [["how", T("So geht’s", "How to")], ["err", T("Fehler", "Mistakes")]];
     host.innerHTML = `<div><div class="page-head"><h2>${T("Anhieb, Drill & Landung", "Hook set, fight & landing")}</h2><p>${T("Vom Biss bis zum Zurücksetzen: oben du mit der Rute, darunter der Fisch im selben Moment.", "From the take to the release: you and the rod on top, the fish at the same moment below.")}</p></div>
-      <div class="tpick fz-p six" role="tablist" aria-label="${T("Abschnitt", "Section")}">${D.map(x => `<button type="button" role="tab" data-dr="${x.k}"><img src="${x.img}" alt=""><b>${x.g ? `<small>${T("Anhieb", "Hook set")}</small> ` : ""}${E(x.t)}</b></button>`).join("")}</div>
+      <div class="tpick fz-p six" role="tablist" aria-label="${T("Abschnitt", "Section")}">${D.map(x => `<button type="button" role="tab" data-dr="${x.k}"><img loading="lazy" src="${x.img}" alt=""><b>${x.g ? `<small>${T("Anhieb", "Hook set")}</small> ` : ""}${E(x.t)}</b></button>`).join("")}</div>
       <div class="uw-g"><div>${frames("dr", T("Angler beim Anhieb, Drill und Landen", "Angler setting the hook, fighting and landing the fish"))}
         <ol class="tst" id="drSteps"></ol></div><div id="drCard" aria-live="polite"></div></div>
       <h3 class="sub">${T("Anhieb im Vergleich", "Hook sets compared")}</h3>

@@ -126,10 +126,13 @@
     const f = fold(raw); let i = -1; for (const w of ws) { i = f.indexOf(w); if (i >= 0) break; }
     if (i < 0) return raw.slice(0, 110) + (raw.length > 110 ? " …" : "");
     const a = Math.max(0, i - 40), part = raw.slice(a, a + 130); return (a ? "… " : "") + mark(part, ws) + (a + 130 < raw.length ? " …" : ""); };
+  let wait = null;
   function run() {
     const q = fold(inp.value.trim()), ws = q.split(/\s+/).filter(Boolean);
     if (!ws.length || (ws.length === 1 && ws[0].length < 2)) { hits = []; res.innerHTML = ""; info.textContent = T("Mindestens zwei Buchstaben eingeben. Pfeiltasten wählen, Enter öffnet.", "Type at least two letters. Arrow keys select, Enter opens."); return; }
-    if (!IDX) build();
+    /* Gesucht wird in allen Seiten: fehlen noch Skripte, läuft die Suche, sobald sie da sind */
+    if (!LAZY.ready("")) { hits = []; res.innerHTML = ""; info.textContent = T("Suche wird vorbereitet …", "Preparing the search …"); if (!wait) wait = LAZY.all().then(() => { if (!box.hidden) run(); }); return; }
+    if (!IDX) { LAZY.paintAll(); build(); }
     const seen = new Set();
     hits = IDX.map(e => [score(e, ws), e]).filter(x => x[0] > 0).sort((a, b) => b[0] - a[0] || a[1].t.length - b[1].t.length)
       .filter(([, e]) => { const k = e.kind + "|" + e.ft + "|" + fold(e.sub); if (seen.has(k)) return false; seen.add(k); return true; }).slice(0, 40).map(x => x[1]);

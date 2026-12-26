@@ -11,6 +11,7 @@
   const hasArt = id => typeof KNOT_ART !== "undefined" && KNOT_ART[id];
   /* Vorschau: der fertige, festgezogene Knoten (site/knoten, erzeugt mit build/knoten_bilder.html) */
   const knotPic = f => "knoten/" + f;
+  window.knotPics = KNOTS.filter(k => hasArt(k.id)).map(k => knotPic(k.id + ".webp")); /* für „Offline speichern“ */
   const fig = k => hasArt(k.id) ? `<figure class="kfig" data-kid="${k.id}"></figure>` : "";
   /* Nachweise stehen im Quellen-Verzeichnis (Ressourcen); am Knoten bleibt nur der Link zur Animation */
   KNOTS.forEach(k => addSrc("knot", k.src || []));

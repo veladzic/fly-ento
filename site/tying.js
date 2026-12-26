@@ -67,7 +67,7 @@
     TK.forEach(t => cite(t.src)); const I = CASTKIT.ICO, ib = (act, i, t, x = "") => `<button type="button" class="cs-ib" data-tb="${act}" title="${esc(t)}" aria-label="${esc(t)}"${x}>${i}</button>`;
     return `<div class="cs-page tb" id="tyBench"><div class="cs-left"><div class="spy-w cs">
       <div class="cs-nav"><button type="button" data-tb="tech" data-d="-1" aria-label="${esc(T("Vorherige Technik", "Previous technique"))}">‹</button><select id="tyTk" aria-label="${esc(T("Technik wählen", "Choose a technique"))}">${TK.map((t, i) => `<option value="${i}">${esc(L(t.n))}</option>`).join("")}</select><button type="button" data-tb="tech" data-d="1" aria-label="${esc(T("Nächste Technik", "Next technique"))}">›</button></div>
-      <div class="cs-stage tb-st"><img alt="" id="tyPos"><div class="cs-box"></div>
+      <div class="cs-stage tb-st"><img loading="lazy" alt="" id="tyPos"><div class="cs-box"></div>
         <div class="cs-views" role="group" aria-label="${esc(T("Bindehand", "Tying hand"))}" hidden>${[[0, T("Rechtshand", "Right hand")], [1, T("Linkshand", "Left hand")]].map(([v, x]) => `<button type="button" data-tb="hand" data-v="${v}" aria-pressed="${!v}">${esc(x)}</button>`).join("")}</div>
         <button type="button" class="cs-re" data-tb="home" hidden>${esc(T("Zurücksetzen", "Reset"))}</button></div>
       <div class="cs-bar">${ib("play", I.play, T("Abspielen", "Play"), " data-ico")}<div class="cs-time"><div class="cs-ticks" aria-hidden="true"></div><input type="range" class="spy-range" min="0" max="1" step="0.001" value="0" aria-label="${esc(T("Zeitleiste", "Timeline"))}"></div>
@@ -165,7 +165,7 @@
   foldSections(host.firstElementChild, [0, 5]);
   startBench();
 
-  document.addEventListener("DOMContentLoaded", () => { PN = null; drawMats(); });
+  LAZY.need("tying").then(() => { PN = null; drawMats(); });
   host.addEventListener("click", e => {
     const w = e.target.closest("[data-wiki]"), c = e.target.closest("#tyCats [data-c]");
     if (w && window.openWiki) openWiki(w.dataset.wiki);

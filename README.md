@@ -30,7 +30,7 @@ Sprache: Englisch (Standard) und Deutsch, umschaltbar oben im Menü und in der F
 - `.github/workflows/pages.yml` – Syntaxprüfung und Deployment auf GitHub Pages
 
 Generierte Dateien in `site/` nicht von Hand ändern, sondern die Quelle in `build/` und dann das Skript ausführen.
-Nach jeder Änderung die Cache-Version (`?v=` in `index.html`, `VERSION` und `CORE` in `sw.js`) erhöhen.
+Vor jedem Hochladen `python -X utf8 build/version.py` laufen lassen: erhöht die Versionsnummer, setzt die Prüfsummen der Dateien (`?v=` in `index.html`, `FILES` in `sw.js`) und schreibt `site/bilder.json`. Skripte einer Seite stehen in `index.html` in `<template id="later">` und werden erst mit dieser Seite geladen.
 
 Lokal testen: `python -m http.server --directory site 8000`
 

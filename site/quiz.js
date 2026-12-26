@@ -265,7 +265,7 @@
   });
   /* erst beginnen, wenn die Seite aufgeht: dann sind auch die Daten aller Seiten geladen */
   let begun = false; const begin = () => { if (!begun) { begun = true; round(); } };
-  new IntersectionObserver((l, ob) => { if (l.some(x => x.isIntersecting)) { ob.disconnect(); begin(); } }).observe(box);
+  LAZY.draw("quiz", () => new IntersectionObserver((l, ob) => { if (l.some(x => x.isIntersecting)) { ob.disconnect(); begin(); } }).observe(box)); /* Fragen erst bauen, wenn alle Seiten geladen sind */
   /* Von anderen Seiten: Quiz zu einem Thema */
   window.openQuiz = top => { if (!GEN[top]) top = "mix"; showTab("quiz"); if (begun && st.top === top) return; begun = true; st.top = $("#qzTop").value = top; round(); };
 })();

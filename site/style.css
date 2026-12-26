@@ -1805,3 +1805,8 @@ h3.sub.pb-h{margin-top:2px}#pbCard h3{font-size:20px}#pbStg+.hint{margin:6px 0 0
 .df-p button{align-content:start}.df-p.n4,.df-p.n5{grid-template-columns:repeat(2,minmax(0,1fr))}.df-p.n5 button:last-child{grid-column:1/-1}
 @media(max-width:899px){.df-p.n4 button,.df-p.n5 button{grid-template-columns:auto minmax(0,1fr);align-items:center;justify-items:start;gap:8px;padding:6px 9px}.df-p.n4 b,.df-p.n5 b{text-align:left;font-size:13px}.df-p.n4 svg,.df-p.n5 svg{width:52px;height:28px}.df-g button{padding:0 4px;font-size:13.5px}}
 @media(min-width:900px){.tpick.df-p.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.tpick.df-p.n4{grid-template-columns:repeat(4,minmax(0,1fr))}.tpick.df-p.n5{grid-template-columns:repeat(5,minmax(0,1fr))}.tpick.df-p.n6{grid-template-columns:repeat(6,minmax(0,1fr))}.df-p.n5 button:last-child{grid-column:auto}.df-g{max-width:620px}}
+/* Seite, deren Skripte noch laden: Ladekreis, aber erst nach einem Moment, damit nichts flackert */
+.panel-sec.wait{min-height:60vh}.panel-sec.wait::after{content:"";display:block;width:34px;height:34px;margin:72px auto;border:3px solid var(--border);border-top-color:var(--water);border-radius:50%;opacity:0;animation:pgspin .9s linear infinite,pgshow .2s .25s forwards}
+@keyframes pgspin{to{transform:rotate(1turn)}}@keyframes pgshow{to{opacity:1}}
+.busy{opacity:.55;cursor:progress}
+@media(prefers-reduced-motion:reduce){.panel-sec.wait::after{animation:pgshow 0s .25s forwards}}
