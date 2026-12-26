@@ -67,6 +67,7 @@
     ["fluss.webp", "fluss_a.webp", "fluss_b.webp", "fluss_k.webp"].forEach(f => names.add(f)); /* Fluss in „Gewässer lesen“ */
     ["ufer_kies.webp", "ufer_gras.webp", "ufer_baum.webp", "ufer_berge.webp"].forEach(f => names.add(f)); /* Wurf-Szene */
     PREY.forEach(p => names.add(p.img.f)); /* Fischarten */
+    Object.values(window.INSECTS3D || {}).forEach(d => names.add(d.pic)); /* Insekten in 3D: auf der Seite steht nur das gewählte */
     Object.values(DEEP).forEach(d => d.stages.forEach(x => x.pics.forEach(f => names.add(f)))); /* Stadien der Insektenseiten, erst beim Antippen zu sehen */
     const urls = [...new Set([...names].map(photo).concat(FB.FLIES.flatMap(f => ["fliegen/" + f.id + ".webp", "fliegen/" + f.id + "_s.webp"]), (window.uwPics || []).map(k => "fliegen/uw_" + k + ".webp"), window.tyPics || [], window.gearPics || [], window.wikiPics || [], window.wordPics || [], window.knotPics || []))];
     const sums = await fetch("bilder.json?v=" + CUR_V).then(r => r.json()).catch(() => ({})), cache = await caches.open("flyento-photos-v1"), sub = window.crypto && crypto.subtle;

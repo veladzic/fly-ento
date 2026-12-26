@@ -59,7 +59,9 @@
         why: P(s.behavior), img: photo(d.icon), go: ["tab", k]}); },
     /* Merkmale der 3D-Tiere */
     trait: () => { const I = window.INSECTS3D; if (!I) return null; const id = one(Object.keys(I)), D = I[id], x = one(D.m.filter(m => m[2].length > 40)), o = m => [m[1]];
-      return make("ins", "trait:" + x[0], o(x), shuf(D.m.filter(m => m !== x)).map(o), {q: T(`Welches Merkmal ist gemeint: ${D.t}?`, `Which feature is meant: ${D.t}?`), quote: veil(x[2], x[1]), pic: photo(D.pic), alt: D.t, why: P(x[3] || D.s), img: photo(D.pic), go: ["list", "mayfly", x[1] + " (" + D.t + ")"]}); },
+      return make("ins", "trait:" + x[0], o(x), shuf(D.m.filter(m => m !== x)).map(o), {q: T(`Welches Merkmal ist gemeint: ${D.t}?`, `Which feature is meant: ${D.t}?`), quote: veil(x[2], x[1]), pic: photo(D.pic), alt: D.t, why: P(x[3] || D.s), img: photo(D.pic), go: ["list", D.page, x[1] + " (" + D.t + ")"]}); },
+    animal: () => { const I = window.INSECTS3D; if (!I) return null; const id = one(Object.keys(I)), D = I[id], o = k => [I[k].t, hard() ? I[k].lat : ""], vs = D.m.filter(m => m[3]);
+      return make("ins", "in3:" + id, o(id), near(Object.keys(I).filter(k => k !== id), k => I[k].page === D.page).map(o), {q: T("Welches Tier ist das?", "Which animal is this?"), pic: photo(D.pic), alt: T("3D-Bild des gesuchten Tiers", "3D picture of the animal in question"), why: `<ul>${(vs.length ? vs : D.m).slice(0, 3).map(m => `<li><b>${esc(m[1])}:</b> ${esc(m[2])}</li>`).join("")}</ul>`, img: photo(D.pic), go: ["list", D.page, D.t]}); },
     month: () => { const m = Math.random() * 12 | 0, act = shuf(ALL.filter(g => g.season[m] === 3)), off = shuf(ALL.filter(g => g.season[m] === 0)), o = g => [g.de, "", photo(g.img)]; if (!act.length) return null;
       return make("ins", "month:" + m, o(act[0]), off.map(o), {q: T(`Welches Tier hat im ${MONTHS_LONG[m]} Hochsaison?`, `Which animal is at its peak in ${MONTHS_LONG[m]}?`), sub: T("gerechnet für Mitteleuropa", "for central Europe"), why: P(T("Beste Zeit: ", "Best time: ") + act[0].day + "."), img: photo(act[0].img), attr: `data-open="${act[0].id}"`}); },
     place: () => { const r = one(REGIONS.filter(r => ALL.some(g => g.geo[r.k] === 0))), o = g => [g.de, "", photo(g.img)], no = one(ALL.filter(g => g.geo[r.k] === 0)), top = REGIONS.filter(x => no.geo[x.k] === 3).map(x => x.de);
@@ -191,7 +193,7 @@
 
   /* Thema → Fragearten mit Gewicht */
   const GEN = {
-    ins: [[7, INS.photo], [1, INS.stage], [1, INS.trait], [1, INS.month], [1, INS.place]], fish: [[4, FISH.photo], [2, FISH.look], [2, FISH.fly], [1, FISH.spawn]], read: [[3, READ.pic], [3, READ.look], [2, READ.fish], [2, READ.water]],
+    ins: [[7, INS.photo], [1, INS.stage], [2, INS.trait], [2, INS.animal], [1, INS.month], [1, INS.place]], fish: [[4, FISH.photo], [2, FISH.look], [2, FISH.fly], [1, FISH.spawn]], read: [[3, READ.pic], [3, READ.look], [2, READ.fish], [2, READ.water]],
     tech: [[2, TECHQ.when], [2, TECHQ.strip], [3, TECHQ.drift], [2, TECHQ.drill], [2, TECHQ.water], [2, TECHQ.rise], [3, TECHQ.word]], cast: [[4, CASTQ.anim], [3, CASTQ.use], [1, CASTQ.wind], [2, CASTQ.fault], [2, CASTQ.lex]], fly: [[4, FLYQ.pic], [2, FLYQ.imit], [2, FLYQ.find]],
     tie: [[3, TIEQ.pic], [2, TIEQ.text], [3, TIEQ.tech], [2, TIEQ.tool]], knot: [[3, KNOTQ.pic], [2, KNOTQ.use]], gear: [[3, GEARQ.pic], [3, GEARQ.text], [2, GEARQ.taper]], gloss: [[1, GLOSS.word]]
   };

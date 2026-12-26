@@ -1,11 +1,12 @@
 "use strict";
-/* Insekt in 3D auf den Insektenseiten: drehbares Tier aus insect-model.js mit Punkten an den Merkmalen. Punkt oder Pfeil fährt hin, darunter steht, woran man es erkennt */
+/* Insekt in 3D auf den Insektenseiten: drehbares Tier aus insect-model.js und insect-nymphs.js mit Punkten an den Merkmalen. Punkt oder Pfeil fährt hin, darunter steht, woran man es erkennt */
 (function () {
   const V = document.documentElement.dataset.v || "1", ICO = p => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${p}"/></svg>`, still = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
-  /* Merkmale: Schlüssel aus InsectModel.marks, Name, Text, Vergleich */
+  const ONE = T("Steinfliegen haben zwei Krallen pro Fuß.", "Stoneflies have two claws per foot."), TWO = T("Nymphen der Eintagsfliegen haben nur eine Kralle.", "Mayfly nymphs have only one claw.");
+  /* b = Knopf in der Auswahl, m = Merkmale: Schlüssel aus InsectModel.marks, Name, Text, Vergleich. Das erste Tier einer Seite steht beim Öffnen da */
   const TIERE = {
     clinger: {
-      t: T("Nymphe der Klammerer", "Clinger nymph"), lat: "Heptageniidae, Ecdyonurus", group: "heptageniidae", pic: "in3_clinger.webp",
+      page: "mayfly", b: T("Klammerer", "Clinger"), t: T("Nymphe der Klammerer", "Clinger nymph"), lat: "Heptageniidae, Ecdyonurus", pic: "in3_clinger.webp",
       s: T("Vorbild für die March Brown. Die Nymphe sitzt auf Steinen in schneller Strömung und schabt dort Algen ab. Sie schwimmt schlecht.", "The natural behind the March Brown. The nymph sits on stones in fast current and scrapes off algae. It is a poor swimmer."),
       m: [
         ["head", T("Kopf", "Head"), T("Flach und breit. Mit Kopf und Körper liegt sie so dicht am Stein, dass sie sich in schneller Strömung hält und in enge Spalten passt.", "Flat and broad. With head and body it lies so close to the stone that it holds on in fast current and fits into narrow gaps."), ""],
@@ -14,12 +15,98 @@
         ["wings", T("Flügelscheiden", "Wing pads"), T("Hier wachsen die Flügel. Die Scheiden werden mit jeder Häutung größer. Im letzten Stadium sieht man die Flügel durch die Haut.", "The wings grow in here. The pads get bigger with every molt. In the last stage you can see the wings through the skin."), ""],
         ["gills", T("Kiemen", "Gills"), T("Bis zu sieben Paar am Hinterleib, jedes aus einem Blatt und einem Büschel feiner Fäden. Sie treiben frisches Wasser am Körper vorbei.", "Up to seven pairs on the abdomen, each a plate with a tuft of fine threads. They drive fresh water past the body."), T("Kiemenblätter am Hinterleib: Eintagsfliege.", "Gill plates on the abdomen: mayfly.")],
         ["legs", T("Schenkel", "Femora"), T("Breit, flach und gefleckt. Sie liegen seitlich am Körper und halten das Tier unten am Stein.", "Broad, flat and mottled. They lie out to the sides and keep the animal down on the stone."), ""],
-        ["claw", T("Kralle", "Claw"), T("An jedem Fuß sitzt nur eine Kralle.", "Each foot has only one claw."), T("Steinfliegen haben zwei Krallen pro Fuß.", "Stoneflies have two claws per foot.")],
+        ["claw", T("Kralle", "Claw"), T("An jedem Fuß sitzt nur eine Kralle.", "Each foot has only one claw."), ONE],
         ["tails", T("Schwanzfäden", "Tails"), T("Drei sehr lange, geringelte Fäden.", "Three very long, banded tails."), T("Steinfliegen haben immer nur zwei. Vorsicht: Bei der Klammerer-Gattung Epeorus sind es auch zwei.", "Stoneflies always have two. Careful: the clinger genus Epeorus also has two.")]]
+    },
+    swimmer: {
+      page: "mayfly", b: T("Schwimmer", "Swimmer"), t: T("Nymphe der Schwimmer", "Swimmer nymph"), lat: "Baetidae, Baetis", pic: "in3_swimmer.webp",
+      s: T("Vorbild für die Pheasant Tail. Die Nymphe wird 3 bis 12 mm lang und schwimmt sehr gut: Mit Schlägen des Hinterleibs schnellt sie davon. Sie frisst Algen und feine Pflanzenreste.", "The natural behind the Pheasant Tail. The nymph grows to 3–12 mm and swims very well: it darts off with strokes of the abdomen. It eats algae and fine plant debris."),
+      m: [
+        ["head", T("Kopf", "Head"), T("Er steht senkrecht zum Körper, die Augen sitzen an den Seiten.", "It is held at a right angle to the body, with the eyes on the sides."), T("Kopf flach, Augen oben: Klammerer.", "Flat head, eyes on top: clinger.")],
+        ["antennae", T("Fühler", "Antennae"), T("Lang, mindestens zwei- bis dreimal so lang wie der Kopf breit ist.", "Long, at least two to three times as long as the head is wide."), ""],
+        ["thorax", T("Brust", "Thorax"), T("Hoch gewölbt. Der ganze Körper ist schlank und nicht abgeflacht.", "Strongly arched. The whole body is slender and not flattened."), T("Klammerer sind flach und breit.", "Clingers are flat and broad.")],
+        ["wings", T("Flügelscheiden", "Wing pads"), T("Hier wachsen die Flügel. Sind die Scheiden groß und dunkel, steht der Schlupf bald bevor.", "The wings grow in here. When the pads are large and dark, the hatch is close."), ""],
+        ["gills", T("Kiemen", "Gills"), T("Sieben Paar einfache, ovale Blättchen an den Seiten des Hinterleibs.", "Seven pairs of simple oval plates along the sides of the abdomen."), T("Klammerer haben unter jedem Blatt noch ein Büschel feiner Fäden.", "Clingers have an extra tuft of fine threads under each plate.")],
+        ["legs", T("Beine", "Legs"), T("Schlank, mit nur einer Kralle an jedem Fuß.", "Slender, with only one claw on each foot."), ONE],
+        ["tails", T("Schwanzfäden", "Tails"), T("Meist drei. Der mittlere ist auf beiden Seiten behaart, die äußeren nur innen. Zusammen schieben sie das Tier beim Schwimmen an.", "Usually three. The middle one is fringed on both sides, the outer ones only on the inside. Together they push the animal along as it swims."), ""]]
+    },
+    crawler: {
+      page: "mayfly", b: T("Kriecher", "Crawler"), t: T("Nymphe der Kriecher", "Crawler nymph"), lat: "Ephemerellidae, Serratella ignita", pic: "in3_crawler.webp",
+      s: T("Die Nymphe der europäischen Blue-Winged Olive, passend dazu die Hare’s Ear. Sie wird 5,5 bis 12 mm lang, klettert zwischen Pflanzen, Moos und Steinen umher und schwimmt schlecht.", "The nymph of Europe’s Blue-Winged Olive; the Hare’s Ear is a good match. It grows to 5.5–12 mm, clambers about among plants, moss and stones and is a poor swimmer."),
+      m: [
+        ["pronotum", T("Körper", "Body"), T("Gedrungen und nur leicht abgeflacht, deutlich kräftiger als bei den Schwimmern.", "Compact and only slightly flattened, clearly sturdier than in the swimmers."), ""],
+        ["gills", T("Kiemen", "Gills"), T("Sie liegen oben auf dem Rücken in Vertiefungen des Hinterleibs. Von fünf Paaren sieht man nur vier.", "They lie on top of the back in hollows of the abdomen. Of five pairs you can only see four."), T("Bei Schwimmern und Klammerern sitzen die Kiemen an den Seiten.", "In swimmers and clingers the gills sit along the sides.")],
+        ["spines", T("Dornen", "Spines"), T("Zwei Längsreihen kleiner Dornen laufen über den Hinterleib.", "Two lengthwise rows of small spines run along the abdomen."), ""],
+        ["legs", T("Beine", "Legs"), T("Hell und dunkel geringelt. Damit hält sie sich an Moos, Pflanzen und Steinen fest.", "Banded light and dark. With them it holds on to moss, plants and stones."), ""],
+        ["claw", T("Kralle", "Claw"), T("An jedem Fuß sitzt nur eine Kralle.", "Each foot has only one claw."), ONE],
+        ["tails", T("Schwanzfäden", "Tails"), T("Drei geringelte Fäden mit vielen feinen Borsten. Wird sie gestört, stellt sie die Fäden nach vorn über den Kopf.", "Three banded tails with many fine bristles. When disturbed, it raises them forward over its head."), ""]]
+    },
+    burrower: {
+      page: "mayfly", b: T("Grabende", "Burrower"), t: T("Nymphe der Grabenden", "Burrower nymph"), lat: "Ephemeridae, Ephemera danica", pic: "in3_burrower.webp",
+      s: T("Die Nymphe der Maifliege, Vorbild für die Danica Nymph. Sie wird rund 30 mm lang, lebt in Sand und Schlamm in einer U-förmigen Röhre und frisst feine Reste, die das Wasser hereinträgt. Bis zum Schlupf dauert es ein bis drei Jahre.", "The nymph of the Mayfly (Ephemera danica), the natural behind the Danica Nymph. It grows to about 30 mm, lives in a U-shaped tunnel in sand and silt and eats fine debris carried in by the water. It takes one to three years to hatch."),
+      m: [
+        ["tusks", T("Grabzähne", "Tusks"), T("Zwei lange Kieferzähne ragen vor den Kopf. Man sieht sie auch von oben.", "Two long jaw tusks stick out in front of the head. You can see them from above too."), T("Grabzähne vor dem Kopf: Grabende.", "Tusks in front of the head: burrower.")],
+        ["dig", T("Vorderbeine", "Front legs"), T("Zum Graben umgebaut. Damit legt sie ihre Röhre an, die an beiden Enden offen ist.", "Modified for digging. With them it builds its tunnel, which is open at both ends."), ""],
+        ["gills", T("Kiemen", "Gills"), T("Zweiästig und fedrig, über den Rücken gelegt. Mit ihren Schlägen treiben sie frisches Wasser durch die Röhre.", "Two-branched and feathery, held over the back. Their beating drives fresh water through the tunnel."), T("Einfache Blättchen statt Federn: Schwimmer.", "Simple plates instead of feathers: swimmer.")],
+        ["body", T("Körper", "Body"), T("Schmal und walzenförmig, gelblich bis hellbraun.", "Narrow and cylindrical, yellowish to light brown."), ""],
+        ["legs", T("Hinterbeine", "Hind legs"), T("Die Schiene, das Glied vor dem Fuß, läuft in eine Spitze aus.", "The tibia, the section before the foot, ends in a point."), ""],
+        ["tails", T("Schwanzfäden", "Tails"), T("Drei Fäden, etwa ein Drittel so lang wie der Körper.", "Three tails, about a third as long as the body."), T("Steinfliegen haben immer nur zwei.", "Stoneflies always have two.")]]
+    },
+    limnephilid: {
+      page: "caddis", b: T("Köcherbauer", "Case builder"), t: T("Larve der Köcherbauer", "Case-builder larva"), lat: "Limnephilidae", pic: "in3_limnephilid.webp",
+      s: T("Vorbild für die Peeping Caddis. Die Larve wird 6 bis 30 mm lang, schleppt ihren Köcher überallhin mit und frisst Laub und Algenbelag.", "The natural behind the Peeping Caddis. The larva grows to 6–30 mm, drags its case along wherever it goes and eats leaves and algae."),
+      m: [
+        ["case", T("Köcher", "Case"), T("Eine Röhre aus Steinchen oder Pflanzenteilen. Vorn baut die Larve an, wenn sie wächst, das hintere Ende beißt sie oft ab.", "A tube of small stones or plant pieces. The larva adds to the front as it grows and often bites off the rear end."), T("Kein Köcher: freilebende Larve oder Netzbauer.", "No case: free-living larva or net spinner.")],
+        ["head", T("Kopf", "Head"), T("Dunkel und hart. Die winzigen Fühler sitzen zwischen Auge und Kiefer.", "Dark and hard. The tiny antennae sit between the eye and the jaw."), ""],
+        ["nota", T("Brustplatten", "Thoracic plates"), T("Die ersten beiden Brustringe tragen harte Platten. Dahinter, im Köcher verborgen, stützt sich die Larve mit ein bis drei Höckern ab.", "The first two thoracic segments carry hard plates. Behind them, hidden in the case, the larva braces itself with one to three humps."), T("Bei Netzbauern sind alle drei Ringe hart.", "In net spinners all three segments are hard.")],
+        ["legs", T("Beine", "Legs"), T("Die mittleren und hinteren Beine sind deutlich länger als die vorderen.", "The middle and hind legs are clearly longer than the front ones."), ""],
+        ["rear", T("Hinteres Ende", "Rear end"), T("Hier hält sich die Larve innen mit zwei Haken fest. Sie verpuppt sich im Köcher, und die fertige Puppe schneidet sich frei.", "Inside, the larva holds on here with two hooks. It pupates in the case, and the mature pupa cuts itself free."), ""]]
+    },
+    hydropsyche: {
+      page: "caddis", b: T("Netzbauer", "Net spinner"), t: T("Larve der Netzbauer", "Net-spinner larva"), lat: "Hydropsychidae, Hydropsyche", pic: "in3_hydropsyche.webp",
+      s: T("Vorbild für die Czech Nymph. Sie spinnt ein Netz quer zur Strömung, wohnt daneben in einem festen Versteck und frisst feine Reste, Algen und kleine Tiere.", "The natural behind the Czech Nymph. It spins a net across the current, lives beside it in a fixed retreat and eats fine debris, algae and small animals."),
+      m: [
+        ["nota", T("Brustplatten", "Thoracic plates"), T("Alle drei Brustringe tragen oben eine harte, dunkle Platte.", "All three thoracic segments carry a hard, dark plate on top."), T("Nur der erste Ring hart: freilebende Larve.", "Only the first segment hard: free-living larva.")],
+        ["gills", T("Kiemen", "Gills"), T("Reihen verzweigter, weißer Büschel auf der Bauchseite.", "Rows of branched white tufts along the underside."), T("Weiße Büschel am Bauch und kein Köcher: Netzbauer.", "White tufts on the belly and no case: net spinner.")],
+        ["body", T("Hinterleib", "Abdomen"), T("Oliv bis bräunlich mit kurzen, dunklen Haaren. Der Körper ist meist gebogen wie ein C.", "Olive to brownish with short dark hairs. The body is usually curved like a C."), ""],
+        ["head", T("Kopf", "Head"), T("An der Unterseite sitzt eine Art Feile. Reibt die Larve mit den Vorderbeinen darüber, entsteht ein Warnlaut.", "There is a kind of file on the underside. When the larva scrapes its front legs over it, it makes a warning sound."), ""],
+        ["fan", T("Haarfächer", "Hair fan"), T("Jeder Nachschieber trägt einen Fächer aus langen Haaren und dahinter einen Haken zum Festhalten.", "Each proleg carries a fan of long hairs, followed by a hook for holding on."), ""]]
+    },
+    rhyacophila: {
+      page: "caddis", b: T("Freilebend", "Free-living"), t: T("Freilebende Larve", "Free-living larva"), lat: "Rhyacophilidae, Rhyacophila", pic: "in3_rhyacophila.webp",
+      s: T("Vorbild für die Green Caddis Larva. Sie wird bis zu 25 mm lang, baut keinen Köcher und jagt am Grund. In der Strömung sichert sie sich mit einem Seidenfaden. Erst zur Verpuppung baut sie sich ein Versteck aus Steinchen.", "The natural behind the Green Caddis Larva. It grows up to 25 mm, builds no case and hunts along the bottom. In the current it secures itself with a silk thread. Only to pupate does it build a shelter of small stones."),
+      m: [
+        ["body", T("Hinterleib", "Abdomen"), T("Oft grün und zwischen den Ringen tief eingeschnürt, fast wie eine Perlenkette.", "Often green and deeply constricted between the segments, almost like a string of beads."), T("Mit weißen Büscheln am Bauch: Netzbauer.", "With white tufts on the belly: net spinner.")],
+        ["pronotum", T("Halsschild", "Pronotum"), T("Nur der erste Brustring trägt eine harte Platte. Die beiden dahinter sind weich.", "Only the first thoracic segment carries a hard plate. The two behind it are soft."), T("Alle drei Ringe hart: Netzbauer.", "All three segments hard: net spinner.")],
+        ["head", T("Kiefer", "Jaws"), T("Ein Räuber: Er packt andere Wassertiere und verschlingt sie.", "A predator: it grabs other aquatic animals and swallows them."), ""],
+        ["legs", T("Beine", "Legs"), T("Drei Paar, alle vorn an der Brust. Der lange Hinterleib trägt keine Beine.", "Three pairs, all up front on the thorax. The long abdomen has no legs."), ""],
+        ["prolegs", T("Nachschieber", "Prolegs"), T("Zwei Stummel mit kräftigen Haken am Hinterende. Damit hält sich die Larve am Stein fest.", "Two stubs with strong hooks at the rear end. The larva uses them to hold on to the stone."), T("Haken statt Schwanzfäden: Köcherfliegenlarve.", "Hooks instead of tails: caddis larva.")]]
+    },
+    perla: {
+      page: "stone", b: T("Große Steinfliege", "Large stonefly"), t: T("Nymphe der großen Steinfliegen", "Large stonefly nymph"), lat: "Perlidae, Perla", pic: "in3_perla.webp",
+      s: T("Vorbild für die Golden Stone Nymph. Sie wird 15 bis 34 mm lang, lebt ein bis drei Jahre im Bach und jagt andere Wassertiere. Zum Schlupf kriecht sie auf Steine am Ufer.", "The natural behind the Golden Stone Nymph. It grows to 15–34 mm, lives in the stream for one to three years and hunts other aquatic animals. To hatch it crawls out onto stones on the bank."),
+      m: [
+        ["tails", T("Schwanzfäden", "Tails"), T("Zwei lange Fäden, innen mit einem dichten Saum aus Haaren.", "Two long tails with a dense fringe of hairs on the inside."), T("Eine Steinfliege hat nie einen dritten Faden.", "A stonefly never has a third tail.")],
+        ["claw", T("Krallen", "Claws"), T("An jedem Fuß sitzen zwei Krallen.", "Each foot has two claws."), TWO],
+        ["gills", T("Kiemen", "Gills"), T("Verzweigte Büschel an der Brust, bei den Ansätzen der Beine. Wird der Sauerstoff knapp, macht das Tier Liegestütze und pumpt so Wasser an ihnen vorbei.", "Branched tufts on the thorax, at the bases of the legs. When oxygen runs low, the animal does push-ups and so pumps water past them."), T("Kiemen am Hinterleib: Eintagsfliege.", "Gills on the abdomen: mayfly.")],
+        ["pronotum", T("Zeichnung", "Markings"), T("Gelb und dunkelbraun gemustert, am Kopf, auf der Brust und am Hinterleib.", "Patterned yellow and dark brown on the head, thorax and abdomen."), ""],
+        ["head", T("Kopf", "Head"), T("Zwischen den Augen läuft ein dunkles Band, dort sitzen drei Punktaugen. Die Fühler sind lang.", "A dark band runs between the eyes, with three simple eyes in it. The antennae are long."), ""],
+        ["wings", T("Flügelscheiden", "Wing pads"), T("Hier wachsen die Flügel. Sind die Scheiden groß und dunkel, steht der Schlupf bald bevor.", "The wings grow in here. When the pads are large and dark, the hatch is close."), ""],
+        ["legs", T("Beine", "Legs"), T("Kräftig, mit einem Saum aus langen Borsten. Die Nymphe läuft gut, schwimmt aber schlecht.", "Strong, with a fringe of long bristles. The nymph walks well but is a poor swimmer."), ""]]
+    },
+    leuctra: {
+      page: "stone", b: T("Nadelfliege", "Needle fly"), t: T("Nymphe der Nadelfliegen", "Needle fly nymph"), lat: "Leuctridae, Leuctra", pic: "in3_leuctra.webp",
+      s: T("Eine der kleinen, dunklen Steinfliegen. Die Nymphe lebt in schnellem, flachem Wasser und zwischen angeschwemmtem Laub, das sie auch frisst.", "One of the small, dark stoneflies. The nymph lives in fast, shallow water and among packs of drifted leaves, which it also eats."),
+      m: [
+        ["body", T("Körper", "Body"), T("Lang, schlank und fast walzenförmig.", "Long, slender and almost cylindrical."), T("Große Steinfliegen sind breit und flach.", "Large stoneflies are broad and flat.")],
+        ["wings", T("Flügelscheiden", "Wing pads"), T("Die hinteren liegen gerade am Körper an und sind länger als breit.", "The rear ones lie straight along the body and are longer than wide."), T("Stehen sie schräg nach außen: Perlodiden, zum Beispiel die Yellow Sally.", "If they angle outward: perlodids, such as the Yellow Sally.")],
+        ["legs", T("Beine", "Legs"), T("Kurz: Ausgestreckt reichen die Hinterbeine nicht bis zum Ende des Hinterleibs.", "Short: stretched back, the hind legs do not reach the end of the abdomen."), ""],
+        ["claw", T("Krallen", "Claws"), T("An jedem Fuß sitzen zwei Krallen.", "Each foot has two claws."), TWO],
+        ["tails", T("Schwanzfäden", "Tails"), T("Zwei dünne Fäden, wie bei allen Steinfliegen.", "Two thin tails, as in all stoneflies."), T("Eintagsfliegen haben meist drei.", "Mayflies usually have three.")]]
     }
   };
   let job = null, noGL = false;
-  const load = () => job || (job = loadThree(V).then(() => typeof FlyModel === "undefined" ? loadScript("fly-model.js?v=" + V) : 0).then(() => window.FlyRender ? 0 : loadScript("fly-render.js?v=" + V)).then(() => typeof InsectModel === "undefined" ? loadScript("insect-model.js?v=" + V) : 0).then(() => { if (!FlyRender.supported()) { noGL = true; throw noWebGL(); } }).catch(e => { job = null; throw e; }));
+  const load = () => job || (job = loadThree(V).then(() => typeof FlyModel === "undefined" ? loadScript("fly-model.js?v=" + V) : 0).then(() => window.FlyRender ? 0 : loadScript("fly-render.js?v=" + V)).then(() => typeof InsectModel === "undefined" ? loadScript("insect-model.js?v=" + V) : 0).then(() => InsectModel.has("swimmer") ? 0 : loadScript("insect-nymphs.js?v=" + V)).then(() => { if (!FlyRender.supported()) { noGL = true; throw noWebGL(); } }).catch(e => { job = null; throw e; }));
 
   function insect3D(host, id) {
     const D = TIERE[id], M = D.m, n = M.length; let v = null, at = -1, run = 0, pins = [];
@@ -61,11 +148,20 @@
     return { go, get v() { return v; } };
   }
   window.insect3D = insect3D; window.INSECTS3D = TIERE; /* auch fürs Quiz */
-  /* Platz auf der Seite, dazu jedes Merkmal in der Suche */
-  function mount(tab, id) {
-    const h = document.getElementById("in3-" + tab); if (!h) return; const D = TIERE[id]; h._in3 = insect3D(h, id);
-    (window.SX_LISTS = window.SX_LISTS || []).push({tab, skip: "#in3-" + tab, items: () => D.m.map((m, i) => ({t: m[1] + " (" + D.t + ")", sub: T("Merkmal in 3D", "Feature in 3D"), text: m[2] + " " + m[3], show: () => { const d = h.closest("details"); if (d) d.open = true; h._in3.go(i); return h; }}))});
+  /* Platz auf der Seite: Auswahl der Tiere, darunter das gewählte, dazu jedes Merkmal in der Suche */
+  const SHOW = {};
+  for (const tab of ["mayfly", "caddis", "stone"]) {
+    const h = document.getElementById("in3-" + tab); if (!h) continue; const ids = Object.keys(TIERE).filter(k => TIERE[k].page === tab); let cur = "", box = null, I = null;
+    h.innerHTML = `<div class="seg in3-g" role="tablist" aria-label="${T("Tier wählen", "Choose an animal")}">${ids.map(k => `<button type="button" role="tab" data-an="${k}">${esc(TIERE[k].b)}</button>`).join("")}</div>`;
+    const pick = id => { if (id !== cur) { cur = id; h.querySelectorAll("[data-an]").forEach(b => { b.classList.toggle("on", b.dataset.an === id); b.setAttribute("aria-selected", b.dataset.an === id); }); if (box) box.remove(); box = document.createElement("div"); h.append(box); I = insect3D(box, id); } return I; };
+    h.addEventListener("click", e => { const b = e.target.closest("[data-an]"); if (b) pick(b.dataset.an); }); pick(ids[0]); ids.forEach(k => { SHOW[k] = () => { pick(k); return h; }; });
+    (window.SX_LISTS = window.SX_LISTS || []).push({tab, skip: "#in3-" + tab, items: () => ids.flatMap(k => { const D = TIERE[k]; return [{t: D.t, sub: T("in 3D", "in 3D"), text: D.lat + " " + D.s, show: SHOW[k]}].concat(D.m.map((m, i) => ({t: m[1] + " (" + D.t + ")", sub: T("Merkmal in 3D", "Feature in 3D"), text: m[2] + " " + m[3], show: () => { pick(k).go(i); return h; }}))); })});
   }
-  mount("mayfly", "clinger");
-  addSrc("mayfly", [["DCRT: Mayfly Identification", "https://dcrt.org.uk/wp-content/uploads/2026/01/Mayfly-Identification-DCRT-Paul-Hancock-pdf.pdf"], ["Macroinvertebrates.org: Heptageniidae", "https://www.macroinvertebrates.org/taxa-info/ephemeroptera-larva/heptageniidae"], ["Wikipedia: Heptageniidae (EN)", "https://en.wikipedia.org/wiki/Heptageniidae"], ["Wikipedia: Mayfly (EN)", "https://en.wikipedia.org/wiki/Mayfly"], [T("Wikipedia: Eintagsfliegen", "Wikipedia: Eintagsfliegen (German)"), "https://de.wikipedia.org/wiki/Eintagsfliegen"], ["Missouri Department of Conservation: Mayfly Larvae", "https://mdc.mo.gov/discover-nature/field-guide/mayfly-larvae"]]);
+  /* Knopf „In 3D ansehen“ im Insekten-Fenster */
+  document.addEventListener("click", e => { const b = e.target.closest("[data-in3]"); if (!b) return; const id = b.dataset.in3; closeDlg(); siteOpen.at(TIERE[id].page, SHOW[id]); });
+  const MI = "https://www.macroinvertebrates.org/taxa-info/", DE = T("", " (German)");
+  addSrc("mayfly", [["DCRT: Mayfly Identification", "https://dcrt.org.uk/wp-content/uploads/2026/01/Mayfly-Identification-DCRT-Paul-Hancock-pdf.pdf"], ["Macroinvertebrates.org: Heptageniidae", "https://www.macroinvertebrates.org/taxa-info/ephemeroptera-larva/heptageniidae"], ["Wikipedia: Heptageniidae (EN)", "https://en.wikipedia.org/wiki/Heptageniidae"], ["Wikipedia: Mayfly (EN)", "https://en.wikipedia.org/wiki/Mayfly"], [T("Wikipedia: Eintagsfliegen", "Wikipedia: Eintagsfliegen (German)"), "https://de.wikipedia.org/wiki/Eintagsfliegen"], ["Missouri Department of Conservation: Mayfly Larvae", "https://mdc.mo.gov/discover-nature/field-guide/mayfly-larvae"],
+    ["Macroinvertebrates.org: Baetis", MI + "ephemeroptera-larva/baetidae/baetis/dorsal"], ["Macroinvertebrates.org: Ephemerellidae", MI + "ephemeroptera-larva/ephemerellidae"], ["Macroinvertebrates.org: Ephemeridae", MI + "ephemeroptera-larva/ephemeridae"], ["Wikipedia: Baetis" + DE, "https://de.wikipedia.org/wiki/Baetis"], ["Wikipedia: Ephemerella ignita" + DE, "https://de.wikipedia.org/wiki/Ephemerella_ignita"], ["Wikipedia: Ephemera danica" + DE, "https://de.wikipedia.org/wiki/Ephemera_danica"], ["Wikipedia: Ephemera danica (EN)", "https://en.wikipedia.org/wiki/Ephemera_danica"], ["Life in Freshwater: Mayfly nymphs", "https://lifeinfreshwater.net/mayfly-nymphs-ephemeroptera/"]]);
+  addSrc("caddis", [["Macroinvertebrates.org: Rhyacophilidae", MI + "trichoptera-larva/rhyacophilidae"], ["Macroinvertebrates.org: Hydropsyche", MI + "trichoptera-larva/hydropsychidae/hydropsyche/lateral"], ["Macroinvertebrates.org: Limnephilidae", MI + "trichoptera-larva/limnephilidae"], ["Wikipedia: Köcherfliegen" + DE, "https://de.wikipedia.org/wiki/K%C3%B6cherfliegen"], ["Wikipedia: Caddisfly (EN)", "https://en.wikipedia.org/wiki/Caddisfly"], ["Wikipedia: Limnephilidae (EN)", "https://en.wikipedia.org/wiki/Limnephilidae"], ["Missouri Department of Conservation: Caddisfly Larvae", "https://mdc.mo.gov/discover-nature/field-guide/caddisfly-larvae"], ["Life in Freshwater: Caddisfly larvae", "https://lifeinfreshwater.net/caddisfly-larvae-trichoptera/"]]);
+  addSrc("stone", [["Macroinvertebrates.org: Perlidae", MI + "plecoptera-larva/perlidae"], ["Macroinvertebrates.org: Leuctridae", MI + "plecoptera-larva/leuctridae"], ["Macroinvertebrates.org: Perlodidae", MI + "plecoptera-larva/perlodidae"], ["Wikipedia: Steinfliegen" + DE, "https://de.wikipedia.org/wiki/Steinfliegen"], ["Wikipedia: Perla marginata" + DE, "https://de.wikipedia.org/wiki/Perla_marginata"], ["Wikipedia: Perlidae (EN)", "https://en.wikipedia.org/wiki/Perlidae"], ["Wikipedia: Leuctridae (EN)", "https://en.wikipedia.org/wiki/Leuctridae"], ["Missouri Department of Conservation: Stonefly Larvae", "https://mdc.mo.gov/discover-nature/field-guide/stonefly-larvae"]]);
 })();

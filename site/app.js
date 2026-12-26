@@ -55,7 +55,7 @@ const LAZY = (() => {
   return {need, ready, all, paint, rest, onAll: f => { end ? f() : hooks.push(f); }, draw: (id, f) => { (draws[id] = draws[id] || []).push(f); }, paintAll: () => Object.keys(draws).forEach(paint)};
 })();
 /* Knöpfe, deren Ziel in einem noch fehlenden Skript steht: erst laden, dann den Klick wiederholen. Leer = braucht alles */
-const HOLD = {wk: "", src: "", quiz: "", gear: "gear", rec: "builder", sheet: "builder", bopen: "builder", atfind: "builder", bfly: "builder", knot: "knot", drift: "drift", open: "dlg"};
+const HOLD = {wk: "", src: "", quiz: "", gear: "gear", rec: "builder", sheet: "builder", bopen: "builder", atfind: "builder", bfly: "builder", knot: "knot", drift: "drift", in3: "mayfly", open: "dlg"};
 document.addEventListener("click", function hold(e) {
   const b = e.target.closest && e.target.closest(Object.keys(HOLD).map(k => `[data-${k}]`).join()); if (!b) return;
   const p = HOLD[Object.keys(HOLD).find(k => k in b.dataset)]; if (LAZY.ready(p)) return;
@@ -563,6 +563,8 @@ function hookBar(g) {
   return `<div class="hookbar" role="img" aria-label="${T("Hakengrößen", "Hook sizes")} ${hookTxt(g)}"><i style="left:${pos(b)}%;width:${pos(a) - pos(b)}%"></i></div>
   <div class="hooklbl"><span>${T("#26 winzig", "#26 tiny")}</span><span>${T("#4 groß", "#4 large")}</span></div>`;
 }
+/* Gruppen, deren Nymphe oder Larve es in 3D gibt (insect-view.js) */
+const IN3 = {heptageniidae: "clinger", baetidae: "swimmer", ephemerellidae: "crawler", ephemeridae: "burrower", limnephilidae: "limnephilid", hydropsychidae: "hydropsyche", rhyacophilidae: "rhyacophila", perlidae: "perla", leuctridae: "leuctra"};
 function openGroup(id) {
   const g = ALL.find(x => x.id === id), bk = DATA.find(b => b.key === g.branch);
   const regs = REGIONS.map(r => `<div class="rb"><span>${esc(r.de)}</span><div class="bar2"><i style="width:${g.geo[r.k] / 3 * 100}%"></i></div></div>`).join("");
@@ -578,7 +580,7 @@ function openGroup(id) {
    ${g.sub.length ? `<h4>${T("Untergruppen &amp; wichtige Arten", "Subgroups &amp; key species")}</h4><ul class="subs">${g.sub.map(subLi).join("")}</ul>${["mayfly", "caddis", "stone"].includes(g.order || g.orderId) ? `<div class="pillrow"><button type="button" class="pill" data-go="${g.order || g.orderId}">${esc(g.orderDe)} ${T("im Detail: Lebenszyklus, Arten, Muster →", "in detail: life cycle, species, patterns →")}</button></div>` : ""}` : ""}
    <h4>${T("Saison (Mitteleuropa)", "Season (Central Europe)")}</h4>${seasonBar(g)}<p class="hint">${T("Hochsaison", "Peak season")}: ${esc(peakM.slice(0, 4).join(", "))}${peakM.length > 4 ? " …" : ""}</p>
    <h4>${T("Verbreitung", "Distribution")}</h4><div class="regbars">${regs}</div><p class="hint">${esc(g.geoNote)}</p>
-   <div class="actions"><button class="btn" type="button" data-map="${g.id}">${T("Auf Weltkarte zeigen", "Show on world map")}</button><button class="btn" type="button" data-cal="${g.id}">${T("Im Kalender", "Show in calendar")}</button></div></div></div></div>`;
+   <div class="actions">${IN3[g.id] ? `<button class="btn" type="button" data-in3="${IN3[g.id]}">${T("In 3D ansehen", "View in 3D")}</button>` : ""}<button class="btn" type="button" data-map="${g.id}">${T("Auf Weltkarte zeigen", "Show on world map")}</button><button class="btn" type="button" data-cal="${g.id}">${T("Im Kalender", "Show in calendar")}</button></div></div></div></div>`;
   $("#dlg").classList.remove("hidden"); lockBody();
   $("#dlg").scrollTop = 0;
   $("#dlgX").focus({ preventScroll: true });

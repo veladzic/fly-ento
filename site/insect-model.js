@@ -178,5 +178,7 @@ const InsectModel = (function () {
   }
   /* Vorlage für FlyRender.view */
   const build = id => ({ id: "insekt:" + id, slots: [], make: () => make(id) });
-  return { build, make, marks: id => SET[id].marks, home: id => SET[id].home, list: Object.keys(SET), ground };
+  /* weitere Tiere stehen in insect-nymphs.js: Werkzeug und Anmeldung */
+  const TOOL = { lin, sweep, PI, TAU, clamp, mix, sm, add, sub, cross, len, norm, vmix, gauss, curve, noise, sheet, tube, kit, stone, ground };
+  return { build, make, marks: id => SET[id].marks, home: id => SET[id].home, has: id => !!SET[id], enlist: (id, def) => { SET[id] = def; }, TOOL, ground };
 })();

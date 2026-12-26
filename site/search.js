@@ -46,6 +46,7 @@
   /* Einträge von anderer Stelle öffnen (Quiz): aus den Listen der Seiten, Knoten, Würfe oder eine Überschrift */
   window.siteOpen = {
     list: (tab, t) => { const it = (window.SX_LISTS || []).filter(L => L.tab === tab).flatMap(L => L.items()).find(x => x.t === t); if (it) reveal(tab, () => it.show()); else showTab(tab); },
+    at: (tab, fn) => reveal(tab, fn),
     knot: id => fakeClick(document.body, "data-knot", id),
     cast: (tab, id) => { const sec = document.getElementById("tab-" + tab); reveal(tab, sec.querySelector("[data-pick]"), pickCast(sec, id)); },
     find: (tab, t) => reveal(tab, [...document.querySelectorAll(`#tab-${tab} :is(summary, h3, h4)`)].find(x => txt(x).startsWith(t)))
