@@ -419,12 +419,12 @@ const recSrc = r => [r.vid && [T("Orvis-Bindevideo: ", "Orvis tying video: ") + 
 
 /* ---------- Starter-Box: alle Muster mit Foto, Rezept, Insekt und 3D-Muster in einer Liste ---------- */
 (function starterBox() {
-  const host = $("#starter"), page = $("#tab-starter"); if (!host) return;
+  const host = $("#sbList"), page = $("#tab-starter"); if (!host) return;
   const kind = r => /^Emerger/.test(r.type) ? "Emerger" : r.type, ids = r => r.main ? [r.main, ...r.groups.filter(g => g !== r.main)] : r.groups;
   const card = r => `<article class="sb" id="sb-${r.id}">${recPhoto(r)}
     <div class="sb-h"><h3>${esc(r.name)}</h3><span class="hint">${esc(r.type)} · ${esc(r.hook)}</span></div>
     ${ids(r).length ? `<p class="sb-imit"><span>${T("Imitiert", "Imitates")}</span>${ids(r).map(id => `<button type="button" class="pill" data-open="${id}">${esc(GROUP_BY_ID[id].de)}</button>`).join("")}</p>` : ""}
-    <div class="bc-foot"><button type="button" data-rec="${r.id}">${T("Binderezept", "Recipe")}</button>${r.bfly ? `<button type="button" data-bfly="${r.bfly}">${T("Bauen", "Build")}</button>` : ""}</div></article>`;
+    <div class="bc-foot"><button type="button" data-rec="${r.id}" aria-label="${esc(T("Binderezept: ", "Recipe: ") + r.name)}">${T("Binderezept", "Recipe")}</button>${r.bfly ? `<button type="button" data-bfly="${r.bfly}">${T("Bauen", "Build")}</button>` : ""}</div></article>`;
   host.innerHTML = RECIPES.map(card).join("");
   const F = {type: "", q: ""}, fold = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, ""), gs = [...new Set(RECIPES.flatMap(ids))].sort((a, b) => GROUP_BY_ID[a].de.localeCompare(GROUP_BY_ID[b].de, LANG));
   host.insertAdjacentHTML("beforebegin", `<div class="filterbar"><label class="sr" for="sbQ">${T("Muster suchen", "Search patterns")}</label><input type="search" id="sbQ" placeholder="${T("Muster oder Insekt suchen …", "Search pattern or insect …")}">
@@ -433,7 +433,8 @@ const recSrc = r => [r.vid && [T("Orvis-Bindevideo: ", "Orvis tying video: ") + 
   const filter = () => { const q = fold($("#sbQ").value.trim()), g = $("#sbGrp").value; let n = 0;
     $$("#sbType [data-st]").forEach(b => b.classList.toggle("on", b.dataset.st === F.type));
     RECIPES.forEach(r => { const on = (!F.type || kind(r) === F.type) && (!g || ids(r).includes(g)) && (!q || fold([r.name, r.type, r.hook, ...ids(r).map(id => GROUP_BY_ID[id].de)].join(" ")).includes(q)); document.getElementById("sb-" + r.id).classList.toggle("hidden", !on); n += on; });
-    $("#sbN").textContent = n ? T(`${n} Muster`, `${n} ${n === 1 ? "pattern" : "patterns"}`) : T("Kein Muster passt dazu.", "No pattern matches."); };
+    /* Am Handy stehen nur Bild und Name auf der Kachel, der Fotonachweis dann hier und im Rezept */
+    $("#sbN").innerHTML = n ? T(`${n} Muster`, `${n} ${n === 1 ? "pattern" : "patterns"}`) + `<span class="sb-cr"> · ${T("Fotos", "Photos")}: <a href="https://www.fullingmill.com/" target="_blank" rel="noopener">Fulling Mill</a></span>` : T("Kein Muster passt dazu.", "No pattern matches."); };
   $("#sbType").addEventListener("click", e => { const b = e.target.closest("[data-st]"); if (b) { F.type = b.dataset.st; filter(); } });
   $("#sbGrp").addEventListener("change", filter); $("#sbQ").addEventListener("input", filter); filter();
   sideMenu({search: $("#sbQ"), groups: [[T("Imitiert", "Imitates"), $("#sbGrp")], [T("Art", "Type"), $("#sbType")]], count: $("#sbN"), main: [host], old: page.querySelector(".filterbar")});
@@ -443,7 +444,7 @@ const recSrc = r => [r.vid && [T("Orvis-Bindevideo: ", "Orvis tying video: ") + 
   const reveal = id => { const el = document.getElementById("sb-" + id); if (el && el.classList.contains("hidden")) { F.type = ""; $("#sbGrp").value = ""; $("#sbQ").value = ""; filter(); } return el; };
   /* Karte zeigen (aus der Suche): Filter lösen und hinscrollen */
   window.starterShow = id => { showTab("starter"); const el = reveal(id); if (el) { el.scrollIntoView({block: "start"}); el.classList.add("flash"); setTimeout(() => el.classList.remove("flash"), 1800); } };
-  (window.SX_LISTS = window.SX_LISTS || []).push({tab: "starter", skip: "#starter", items: () => RECIPES.map(r => ({t: r.name, text: [r.type, r.hook, ...r.groups.map(id => GROUP_BY_ID[id].de)].join(" "), show: () => reveal(r.id)}))});
+  (window.SX_LISTS = window.SX_LISTS || []).push({tab: "starter", skip: "#sbList", items: () => RECIPES.map(r => ({t: r.name, text: [r.type, r.hook, ...r.groups.map(id => GROUP_BY_ID[id].de)].join(" "), show: () => reveal(r.id)}))});
   /* Insekten-Dialog: Rezepte für diese Gruppe */
   const _og = openGroup;
   openGroup = function (id) {

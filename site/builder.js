@@ -78,7 +78,9 @@
   const colorSet = type => COLSETS[type === "head" ? "thread" : type] || ALL;
 
   /* ---------- Zustand ---------- */
-  let st = { view: "catalog", f: { type: [], era: [], kind: [], diff: [] }, grp: "", q: "", menu: false, lim: 24, y: 0, flyId: null, build: null, name: "", step: 0, sel: "body", cf: "color", tab: "about", undo: [], redo: [], toast: "", water: false, wcam: "side", wmove: "" };
+  /* Wie viele Muster auf einmal: am Handy volle Dreierreihen, die erste Kachel ist „Eigene Fliege bauen“ */
+  const MEHR = 24, LIM = matchMedia("(max-width:700px)").matches ? 23 : MEHR;
+  let st = { view: "catalog", f: { type: [], era: [], kind: [], diff: [] }, grp: "", q: "", menu: false, lim: LIM, y: 0, flyId: null, build: null, name: "", step: 0, sel: "body", cf: "color", tab: "about", undo: [], redo: [], toast: "", water: false, wcam: "side", wmove: "" };
   const bySlot = (a, b) => FB.SLOT_ORDER.indexOf(a.type) - FB.SLOT_ORDER.indexOf(b.type);
   /* Teile zum Vergleichen: ohne Angaben, die nur den Normalfall wiederholen */
   const plain = l => JSON.stringify(l.map(s => { const o = { ...s }; if (o.enabled === true) delete o.enabled; if (o.style && o.style === defStyle(o)) delete o.style; if (o.hackLen === "med") delete o.hackLen; return o; }));
@@ -270,9 +272,9 @@
     const list = hits(), tag = (k, v, n) => `<button type="button" class="bf-tag" data-fx="${k}" data-v="${E(v)}" aria-label="${T(`Filter ${E(n)} entfernen`, `Remove filter ${E(n)}`)}">${E(n)}${ICON.x}</button>`;
     const act = (st.grp ? tag("grp", st.grp, GROUP_BY_ID[st.grp].de) : "") + sect().map(([k, , l]) => l.filter(o => st.f[k].includes(o[0])).map(o => tag(k, o[0], o[1])).join("")).join("");
     const cards = list.slice(0, st.lim).map(r => { const { f, p } = r, c = TYPE_COL[f.type]; return `<article class="bcard"><button type="button" class="bc-main" data-fly="${f.id}"><span class="bthumb" data-thumb="${f.id}"></span><span class="bname">${E(f.name)}</span><span class="bmeta"><span class="btag" style="--tb:${c[0]};--tc:${c[1]}">${E(p[1])}</span><span class="btag era" title="${E(ERA_TXT[f.era])}">${ERA[f.era]}</span><span class="bdiff">${E(p[3])}</span></span><span class="bsub">${E(p[2])}</span></button>
-      <span class="bc-foot"><button type="button" data-sheet="${f.id}">${T("Binderezept", "Recipe")}</button><button type="button" data-fly="${f.id}">${T("Bauen", "Build")}</button></span></article>`; }).join("");
+      <span class="bc-foot"><button type="button" data-sheet="${f.id}" aria-label="${T("Binderezept: ", "Recipe: ")}${E(f.name)}">${T("Binderezept", "Recipe")}</button><button type="button" data-fly="${f.id}">${T("Bauen", "Build")}</button></span></article>`; }).join("");
     return `<div class="bf-act"><span class="hint" role="status">${list.length ? nPat(list.length) : T("Kein Muster passt dazu.", "No pattern matches.")}</span>${act}${act || st.q ? `<button type="button" class="linkbtn" data-breset="1">${T("Alle zeigen", "Show all")}</button>` : ""}</div>
-      <div class="bgrid"><button type="button" class="bcard bnew" data-new="1"><span class="bplus">+</span><span class="bname">${T("Eigene Fliege bauen", "Build your own fly")}</span><span class="bsub">${T("Starte bei null und setze Haken, Körper, Hechel und Flügel selbst zusammen.", "Start from scratch and put together hook, body, hackle and wing yourself.")}</span></button>${cards}</div>${list.length > st.lim ? `<button type="button" class="btn more-btn" data-bmore="1">${T(`Weitere ${Math.min(24, list.length - st.lim)} Muster anzeigen (${list.length - st.lim} übrig)`, `Show ${Math.min(24, list.length - st.lim)} more patterns (${list.length - st.lim} left)`)}</button>` : ""}
+      <div class="bgrid bmus"><button type="button" class="bcard bnew" data-new="1"><span class="bplus">+</span><span class="bname">${T("Eigene Fliege bauen", "Build your own fly")}</span><span class="bsub">${T("Starte bei null und setze Haken, Körper, Hechel und Flügel selbst zusammen.", "Start from scratch and put together hook, body, hackle and wing yourself.")}</span></button>${cards}</div>${list.length > st.lim ? `<button type="button" class="btn more-btn" data-bmore="1">${T(`Weitere ${Math.min(MEHR, list.length - st.lim)} Muster anzeigen (${list.length - st.lim} übrig)`, `Show ${Math.min(MEHR, list.length - st.lim)} more patterns (${list.length - st.lim} left)`)}</button>` : ""}
       <p class="hint">${T("Hakengrößen sind Richtwerte. Als Orientierung: Größe und Silhouette zuerst, Farbe danach.", "Hook sizes are guidelines. As a rule of thumb: size and silhouette first, color second.")}</p>`;
   }
 
@@ -747,9 +749,9 @@
     let b;
     if ((b = t.closest("[data-view]"))) { const back = b.dataset.view === "catalog" && st.view === "build"; st.view = b.dataset.view; draw(); scrollTo({ top: back ? st.y : 0, behavior: "instant" }); return; }
     if ((b = t.closest("[data-bmenu]"))) { menu(b.dataset.bmenu === "1" && !st.menu, true); return; }
-    if (t.closest("[data-breset]")) { Object.assign(st, { q: "", grp: "", f: NOF(), lim: 24 }); $("#bQ").value = ""; paintCat(); return; }
-    if ((b = t.closest("[data-fx]"))) { const k = b.dataset.fx; if (k === "grp") st.grp = ""; else st.f[k] = st.f[k].filter(v => v !== b.dataset.v); st.lim = 24; paintCat(); $("#bMenu").focus({ preventScroll: true }); return; }
-    if (t.closest("[data-bmore]")) { st.lim += 24; paintCat(); return; }
+    if (t.closest("[data-breset]")) { Object.assign(st, { q: "", grp: "", f: NOF(), lim: LIM }); $("#bQ").value = ""; paintCat(); return; }
+    if ((b = t.closest("[data-fx]"))) { const k = b.dataset.fx; if (k === "grp") st.grp = ""; else st.f[k] = st.f[k].filter(v => v !== b.dataset.v); st.lim = LIM; paintCat(); $("#bMenu").focus({ preventScroll: true }); return; }
+    if (t.closest("[data-bmore]")) { st.lim += MEHR; paintCat(); return; }
     if ((b = t.closest("[data-fly]"))) { st.y = scrollY; st.water = false; openFly(b.dataset.fly); scrollTo({ top: 0, behavior: "instant" }); return; }
     if (t.closest("[data-new]")) { st.water = false; openScratch(); host.scrollIntoView({ block: "start" }); return; }
     if ((b = t.closest("[data-oset]"))) { const s = saved.find(x => x.sid === b.dataset.oset); if (!s) return; st.water = false; st.flyId = s.flyId && FLY(s.flyId) ? s.flyId : null; st.build = { id: s.flyId || "scratch", custom: !!s.custom, slots: s.slots.map(x => ({ ...x })) }; st.name = s.name; st.view = "build"; fresh(); draw(); return; }
@@ -788,15 +790,15 @@
   });
   host.addEventListener("input", e => {
     const t = e.target;
-    if (t.id === "bQ") { st.q = t.value; st.lim = 24; paintCat(); return; }
+    if (t.id === "bQ") { st.q = t.value; st.lim = LIM; paintCat(); return; }
     if (t.id === "bName") { st.name = t.value; persistScratch(); return; }
     if (t.matches(".cp-hex")) { const m = /^#?([0-9a-f]{6}|[0-9a-f]{3})$/i.exec(t.value.trim()); t.classList.toggle("bad", !m); if (!m) return; const h = "#" + (m[1].length === 3 ? m[1].replace(/./g, "$&$&") : m[1]).toLowerCase(); snap(); setHsv(h); const s = slotOf(st.build, st.sel), cf = s && curField(s); if (cf) { s[cf] = h; paintPicker(); persistScratch(); refresh(); } return; }
     if (t.matches('input[type="range"][data-f]')) { if (!t._snap) { t._snap = 1; snap(); } setField(t.dataset.t, t.dataset.f, t.value); persistScratch(); const sw = t.closest(".wi-f").querySelector("[data-sw]"); if (sw) sw.textContent = t.value + "°"; refresh(); }
   });
   host.addEventListener("change", e => {
     const t = e.target;
-    if (t.id === "bGrp") { st.grp = t.value; st.lim = 24; paintCat(); return; }
-    if (t.dataset.ff) { const k = t.dataset.ff; st.f[k] = st.f[k].filter(v => v !== t.value).concat(t.checked ? [t.value] : []); st.lim = 24; paintCat(); return; }
+    if (t.id === "bGrp") { st.grp = t.value; st.lim = LIM; paintCat(); return; }
+    if (t.dataset.ff) { const k = t.dataset.ff; st.f[k] = st.f[k].filter(v => v !== t.value).concat(t.checked ? [t.value] : []); st.lim = LIM; paintCat(); return; }
     if (t.matches("select[data-f]")) { edit(() => setField(t.dataset.t, t.dataset.f, t.value)); return; }
     if (t.matches(".cp-hex") || t.matches('input[type="range"][data-f]')) { t._snap = 0; renderUI(true); return; }
     if (t.matches('input[data-act="load"]')) { const file = t.files && t.files[0]; if (!file) return; const r = new FileReader(); r.onload = () => { try { const p = fromYaml(String(r.result)); st.flyId = p.base && FLY(p.base) ? p.base : null; st.build = { id: st.flyId || "scratch", custom: !st.flyId, slots: p.slots }; st.name = p.name; fresh(); persistScratch(); st.view = "build"; draw(); note(T("Fliege aus der Datei geladen.", "Fly loaded from the file.")); } catch (err) { note(err.message || T("Datei nicht lesbar.", "File not readable.")); } }; r.readAsText(file); t.value = ""; }
@@ -820,9 +822,9 @@
   /* ---------- Einstiege von außen ---------- */
   window.openBuilder = function (id) { showTab("builder"); if (id && FLY(id)) { openFly(id); } else if (!host.dataset.ready) draw(); host.dataset.ready = "1"; };
   /* zur ganzen Musterliste (Reiter „Fliegen“, Verweise von anderen Seiten) */
-  window.showCatalog = () => { Object.assign(st, { view: "catalog", q: "", grp: "", f: NOF(), lim: 24, y: 0 }); if (host.dataset.ready) draw(); };
+  window.showCatalog = () => { Object.assign(st, { view: "catalog", q: "", grp: "", f: NOF(), lim: LIM, y: 0 }); if (host.dataset.ready) draw(); };
   /* Muster nach Namen: Liste danach filtern, bei genauem Namen gleich das Rezeptblatt dazu */
-  window.atlasFind = name => { st.q = name || ""; st.f = NOF(); st.grp = ""; st.lim = 24; st.view = "catalog"; showTab("builder"); host.dataset.ready = "1"; draw(); const q = fold(st.q.trim()), r = q && rows().find(r => fold(r.f.name) === q || r.p[8] && fold(r.p[8]) === q); if (r) openSheet(r.f.id); };
+  window.atlasFind = name => { st.q = name || ""; st.f = NOF(); st.grp = ""; st.lim = LIM; st.view = "catalog"; showTab("builder"); host.dataset.ready = "1"; draw(); const q = fold(st.q.trim()), r = q && rows().find(r => fold(r.f.name) === q || r.p[8] && fold(r.p[8]) === q); if (r) openSheet(r.f.id); };
   /* im Wasser öffnen, von der Suche aus */
   const openWater = (id, cam) => { st.water = true; st.wcam = cam; st.wmove = ""; openBuilder(id); };
   (window.SX_LISTS = window.SX_LISTS || []).push({ tab: "builder", skip: "#tab-builder", items: () => [
