@@ -351,7 +351,8 @@ function foldSections(root, open = [0]) {
 /* Vorschaubild je Wiki-Seite: Foto (fotos/), Bild aus dem Baukasten (fliegen/) oder Aufnahme aus der Seite selbst (fliegen/wk_, erzeugt mit build/wiki_bilder.html); c: = freigestellt */
 const WIKI_PIC = {tree: "ins_ephemeroptera.jpg", mayfly: "sub_ephemera-vulgata.jpg", caddis: "ins_trichoptera.jpg", stone: "sub_acroneuria.jpg", cal: "ins_palingenia.jpg", key: "sub_g-rhithrogena-semicolorata.jpg", starter: "st_pheasant-tail.jpg",
   builder: "c:klinkhammer.webp", tying: "c:bt_dub.webp", gear: "c:ag_waders.webp", wiki: "c:ag_book.webp", gloss: "c:ag_lens.webp"};
-const wikiPic = id => { const p = WIKI_PIC[id] || "wk_" + id + ".webp", c = p.startsWith("c:"), f = c ? p.slice(2) : p; return `<img class="hub-p${/^ag_/.test(f) ? " cut" : ""}" src="${c || f.startsWith("wk_") ? flySrc(f) : photo(f)}" alt="" loading="lazy" decoding="async">`; };
+const picCut = p => /^c:ag_/.test(p), picFly = p => /^(c:|wk_)/.test(p), picName = p => p.replace(/^c:/, ""), picSrc = p => picFly(p) ? flySrc(picName(p)) : photo(p), picPath = p => (picFly(p) ? "fliegen/" : "fotos/") + picName(p);
+const wikiPic = id => { const p = WIKI_PIC[id] || "wk_" + id + ".webp"; return `<img class="hub-p${picCut(p) ? " cut" : ""}" src="${picSrc(p)}" alt="" loading="lazy" decoding="async">`; };
 window.wikiPics = ["wk_life", "wk_map", "wk_prey", "wk_probe", "wk_read", "wk_tech", "wk_overhead", "wk_spey", "wk_castlex", "wk_rod", "ag_book", "ag_lens"].map(k => "fliegen/" + k + ".webp");
 
 /* Wiki-Übersicht als Fadenkreuz. Oben die Natur, unten die Praxis, jede Hälfte nach Wichtigkeit im Uhrzeigersinn:
