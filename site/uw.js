@@ -4,7 +4,6 @@
    Welt in Metern: x mit der Strömung nach rechts, y nach oben (0 = Oberfläche, -D = Grund), z vom Betrachter weg negativ (0 = Schnittfläche).
    Fische schauen nach links, gegen die Strömung. Fische sind gerechnete Körper mit gemalter Haut, Kies und Bäume kommen aus fotos/ufer_*.webp,
    Fliegen sind freigestellte Bilder aus dem Baukasten (fliegen/uw_*.webp, build/fliegen_bilder.html).
-   o.bed = [[x-Anteil, Höhe über dem tiefsten Punkt], …] macht aus dem ebenen Grund ein Längsprofil (Gumpen); v.bed(x) = Höhe des Grunds an der Stelle x.
    UW.view(box, o) → {fish, spr, set(o), project(p), ring(x, a), line(punkte), box, W} · o.frame(v, t, dt) bewegt alles */
 window.UW = (function () {
   const X = window.THREE, PI = Math.PI, TAU = PI * 2, RM = matchMedia("(prefers-reduced-motion: reduce)");
@@ -14,15 +13,12 @@ window.UW = (function () {
   const supported = () => { if (ok == null) { const g = document.createElement("canvas").getContext("webgl2"); ok = !!g; const x = g && g.getExtension("WEBGL_lose_context"); if (x) x.loseContext(); } return ok; };
 
   /* ---------- Gemeinsame Formeln ---------- */
-  const U = {t: {value: 0}, uD: {value: 1}, uFlow: {value: 0.4}, uRough: {value: 0.01}, uMurk: {value: 0.32}, uCam: {value: new X.Vector3()}, uWa: {value: new X.Vector3()}, uWb: {value: new X.Vector3()}, uRing: {value: [0, 1, 2].map(() => new X.Vector4(0, 99, 0, 0))}, tN: {value: null}, tK: {value: null}, tP: {value: null}, uHW: {value: 2}, uLit: {value: 1}, uAir: {value: new X.Vector4(1, 1, 1, 0)}, uBn: {value: 0}, uBed: {value: Array.from({length: 10}, () => new X.Vector2())}};
+  const U = {t: {value: 0}, uD: {value: 1}, uFlow: {value: 0.4}, uRough: {value: 0.01}, uMurk: {value: 0.32}, uCam: {value: new X.Vector3()}, uWa: {value: new X.Vector3()}, uWb: {value: new X.Vector3()}, uRing: {value: [0, 1, 2].map(() => new X.Vector4(0, 99, 0, 0))}, tN: {value: null}, tK: {value: null}, tP: {value: null}, uHW: {value: 2}, uLit: {value: 1}};
   const GL = `
     uniform float t,uD,uFlow,uRough,uMurk,uHW,uLit;uniform vec3 uCam,uWa,uWb;uniform vec4 uRing[3];uniform sampler2D tN;
     /* Wellen: treiben mit der Strömung; dazu Ringe, wo ein Fisch steigt (x, Alter, Stärke) */
     float wav(float x,float z){float f=uFlow*t;return((texture2D(tN,vec2((x-f)*.21,z*.19+t*.017)).b-.5)*1.5+(texture2D(tN,vec2((x-f*1.06)*.83,z*.71-t*.03)).b-.5)*.62)*uRough;}
     float ring(float x){float s=0.;for(int i=0;i<3;i++){vec4 r=uRing[i];float a=r.y,d=abs(x-r.x-uFlow*a*.8);s+=r.z*exp(-a*1.5)*cos((d-a*.42)*34.)*exp(-pow((d-a*.42)/.11,2.));}return s;}
-    /* Längsprofil des Grunds: Höhe über -uD, glatt zwischen den Stützpunkten */
-    uniform float uBn;uniform vec2 uBed[10];
-    float bd(float x){if(uBn<.5)return 0.;float y=uBed[0].y;for(int i=0;i<9;i++){if(float(i)+1.5>uBn)break;vec2 a=uBed[i],b=uBed[i+1];y=mix(y,b.y,smoothstep(a.x,b.x,x));}return y;}
     vec3 wc(float y){float d=clamp(-y/max(uD,.6),0.,1.);return mix(uWa,uWb,smoothstep(-.06,1.,d));}
     float caus(vec2 q){float a=texture2D(tN,q*.62+vec2(t*.021,t*.013)).a,b=texture2D(tN,q*.55+vec2(-t*.017,t*.019)+.37).a;return pow(min(a,b)*1.28,2.6);}
     float glass(vec3 p){return length(p-uCam)*max(-p.z,0.)/max(uCam.z-p.z,.01);}
@@ -30,20 +26,15 @@ window.UW = (function () {
     vec3 murk(vec3 c,vec3 p,float L){return mix(dim(c,p,L),wc(p.y),1.-exp(-L*uMurk));}`;
   const VS2 = `varying vec2 vP;uniform vec4 uRect;void main(){vP=mix(uRect.xy,uRect.zw,position.xy*.5+.5);gl_Position=vec4(position.xy,.9999,1.);}`;
   const BG = GL + `
-    varying vec2 vP;uniform sampler2D tK,tP;uniform vec4 uAir;
+    varying vec2 vP;uniform sampler2D tK,tP;
     vec3 stones(vec2 q){float m=smoothstep(.35,.65,texture2D(tN,q*.11).b);vec3 a=texture2D(tK,q*.92).rgb,b=texture2D(tK,mat2(.8,.6,-.6,.8)*q*.71+.31).rgb;return mix(a,b,m);}
     void main(){float h=wav(vP.x,0.)+ring(vP.x);
-      if(vP.y>h){vec3 d=vec3(vP-uCam.xy,-uCam.z);float k=9./uCam.z;vec2 q=uCam.xy+d.xy*(1.+k);vec3 c=texture2D(tP,vec2(q.x/17.+.5,clamp(q.y/6.4,.002,.998)),2.2).rgb*mix(.94,1.04,uLit);gl_FragColor=vec4(mix(c,vec3(dot(c,vec3(.3,.6,.1))),uAir.w)*uAir.rgb,1.);return;}
-      float yb=-uD+bd(vP.x)+(texture2D(tN,vec2(vP.x*.9,.3)).b-.5)*.05+(texture2D(tN,vec2(vP.x*3.1,.7)).b-.5)*.03;
-      if(vP.y<yb){float e=yb-vP.y;vec3 c=texture2D(tK,vP*1.35+.2).rgb;c*=(uBn>.5?mix(.74,.30,smoothstep(0.,.45,e)):mix(.72,.20,smoothstep(0.,.16,e)))*vec3(1.,.93,.80);c*=smoothstep(-.004,.012,e)*.6+.4;gl_FragColor=vec4(c,1.);return;}
-      vec3 o=vec3(vP,0.),d=normalize(o-uCam),c;float K=-1.,sl=1.;
-      /* Grund mit Gefälle: am Sehstrahl entlang bis zum Boden tasten, dann genau eingrenzen */
-      if(uBn>.5){float a=0.,b=0.;for(int i=1;i<=30;i++){b=11.*pow(float(i)/30.,1.8);vec3 p=o+d*b;float wob=(texture2D(tN,p.xz*.35).b-.5)*.10*min(1.,b);if(p.y<-uD+bd(p.x+wob*1.6)+wob){K=b;break;}a=b;}
-        if(K>0.){for(int i=0;i<6;i++){float m=(a+b)*.5;vec3 p=o+d*m;float wob=(texture2D(tN,p.xz*.35).b-.5)*.10*min(1.,m);if(p.y<-uD+bd(p.x+wob*1.6)+wob)b=m;else a=m;}K=b;float x=o.x+d.x*K,g=(bd(x+.03)-bd(x-.03))/.06;sl=clamp(dot(normalize(vec3(-g,1.,0.)),vec3(.35,.94,0.)),.25,1.);}
-        else if(d.y<-.0005)K=11.;}
-      else if(d.y<-.0005)K=(yb-vP.y)/d.y;
-      if(K>=0.){float k=K;vec3 p=o+d*k;vec2 q=p.xz;float al=texture2D(tN,q*.23+.6).b;vec3 g=stones(q)*mix(vec3(1.),vec3(.80,.86,.52),smoothstep(.42,.74,al)*.75);
-        g*=sl*(.92+uLit*(.16+1.25*caus(q*1.25)*exp(-k*.55)));float f=1.-exp(-k*uMurk);if(uBn>.5)f=max(f,pow(smoothstep(.4,6.5,k),.8));c=mix(dim(g,p,min(k,9.)),wc(vP.y),f);}
+      if(vP.y>h){vec3 d=vec3(vP-uCam.xy,-uCam.z);float k=9./uCam.z;vec2 q=uCam.xy+d.xy*(1.+k);gl_FragColor=vec4(texture2D(tP,vec2(q.x/17.+.5,clamp(q.y/6.4,.002,.998)),2.2).rgb*mix(.94,1.04,uLit),1.);return;}
+      float yb=-uD+(texture2D(tN,vec2(vP.x*.9,.3)).b-.5)*.05+(texture2D(tN,vec2(vP.x*3.1,.7)).b-.5)*.03;
+      if(vP.y<yb){float e=yb-vP.y;vec3 c=texture2D(tK,vP*1.35+.2).rgb;c*=mix(.72,.20,smoothstep(0.,.16,e))*vec3(1.,.93,.80);c*=smoothstep(-.004,.012,e)*.6+.4;gl_FragColor=vec4(c,1.);return;}
+      vec3 o=vec3(vP,0.),d=normalize(o-uCam),c;
+      if(d.y<-.0005){float k=(yb-vP.y)/d.y;vec3 p=o+d*k;vec2 q=p.xz;float al=texture2D(tN,q*.23+.6).b;vec3 g=stones(q)*mix(vec3(1.),vec3(.80,.86,.52),smoothstep(.42,.74,al)*.75);
+        g*=.92+uLit*(.16+1.25*caus(q*1.25)*exp(-k*.55));c=mix(dim(g,p,min(k,9.)),wc(vP.y),1.-exp(-k*uMurk));}
       else{float k=-vP.y/max(d.y,.0005);k=min(k,60.);vec3 p=o+d*k;vec2 q=vec2(p.x-uFlow*t,p.z);vec3 n=vec3(texture2D(tN,q*.33).rg*2.-1.+(texture2D(tN,q*1.27+t*.02).rg*2.-1.)*.7,0.);n.xy*=.25+uRough*13.;
         float w=clamp(d.y*1.5+n.x*.55+n.y*.40,0.,1.);vec3 refl=mix(wc(vP.y),wc(-uD*.45),.35)*1.06;c=mix(refl,vec3(.80,.92,.90),smoothstep(.22,.62,w));c+=vec3(.9,1.,.92)*pow(clamp(n.x*n.y*2.2+.1,0.,1.),3.)*uLit;float f=1.-exp(-k*uMurk*1.1);c=mix(c,wc(vP.y),f);}
       /* Lichtbahnen schräg von oben */
@@ -258,12 +249,12 @@ window.UW = (function () {
   /* Flussgrund für diesen Abschnitt: große Steine (o.stones: [x-Anteil, z, Größe]), Kiesel, Pflanzen, Teilchen */
   function bed(v) {
     const g = S.set, o = v.o, r = rng(o.seed || 21); drop(g); const HW = v.W / 2, D = v.D, m4 = new X.Matrix4(), q = new X.Quaternion(), e = new X.Euler(), c3 = new X.Color(), PAL = ["#8a8478", "#6f7370", "#9a8f7a", "#77695a", "#a39d92", "#5f625f", "#8f7a62"];
-    const gy = v.bed, put = (geo, L) => { if (!L.length) return; const m = new X.InstancedMesh(geo, mat(RV, RF), L.length); m.instanceMatrix.needsUpdate = true; m.frustumCulled = false; L.forEach((s, i) => { e.set(s[4], s[5], s[6]); q.setFromEuler(e); m4.compose(new X.Vector3(s[0], s[1], s[2]), q, new X.Vector3(...s[3])); m.setMatrixAt(i, m4); m.setColorAt(i, c3.set(s[7])); }); g.add(m); };
-    const big = (o.stones || []).map(([x, z, R], i) => [x * HW, gy(x * HW) + R * .30, z, [R * (1.05 + r() * .3), R * (.70 + r() * .15), R * (.9 + r() * .2)], r() * .4 - .2, r() * TAU, r() * .4 - .2, PAL[(i * 3 + 1) % 7]]);
+    const put = (geo, L) => { if (!L.length) return; const m = new X.InstancedMesh(geo, mat(RV, RF), L.length); m.instanceMatrix.needsUpdate = true; m.frustumCulled = false; L.forEach((s, i) => { e.set(s[4], s[5], s[6]); q.setFromEuler(e); m4.compose(new X.Vector3(s[0], s[1], s[2]), q, new X.Vector3(...s[3])); m.setMatrixAt(i, m4); m.setColorAt(i, c3.set(s[7])); }); g.add(m); };
+    const big = (o.stones || []).map(([x, z, R], i) => [x * HW, -D + R * .30, z, [R * (1.05 + r() * .3), R * (.70 + r() * .15), R * (.9 + r() * .2)], r() * .4 - .2, r() * TAU, r() * .4 - .2, PAL[(i * 3 + 1) % 7]]);
     S.rock.forEach((geo, k) => put(geo, big.filter((_, i) => i % 4 === k)));
-    const small = []; for (let i = 0; i < 150; i++) { const z = -Math.pow(r(), 1.5) * 2.2 - .01, R = .009 + Math.pow(r(), 3) * .042, x = (r() * 2 - 1) * (HW * 1.15 - z * .5); small.push([x, gy(x) + R * .22, z, [R * (1 + r() * .5), R * (.5 + r() * .3), R * (.8 + r() * .4)], r() * .5 - .25, r() * TAU, r() * .5 - .25, PAL[Math.floor(r() * 7)]]); }
+    const small = []; for (let i = 0; i < 150; i++) { const z = -Math.pow(r(), 1.5) * 2.2 - .01, R = .009 + Math.pow(r(), 3) * .042, x = (r() * 2 - 1) * (HW * 1.15 - z * .5); small.push([x, -D + R * .22, z, [R * (1 + r() * .5), R * (.5 + r() * .3), R * (.8 + r() * .4)], r() * .5 - .25, r() * TAU, r() * .5 - .25, PAL[Math.floor(r() * 7)]]); }
     S.peb.forEach((geo, k) => put(geo, small.filter((_, i) => i % 3 === k)));
-    const sh = new X.PlaneGeometry(1, 1); sh.rotateX(-PI / 2); big.forEach(b => { const m = new X.Mesh(sh, mat(SV, BF, {uA: {value: .75}}, {transparent: true, depthWrite: false})); m.position.set(b[0] + b[3][0] * .15, gy(b[0]) + .012, b[2]); m.scale.set(b[3][0] * 3.1, 1, b[3][2] * 2.9); m.renderOrder = 1; g.add(m); });
+    const sh = new X.PlaneGeometry(1, 1); sh.rotateX(-PI / 2); big.forEach(b => { const m = new X.Mesh(sh, mat(SV, BF, {uA: {value: .75}}, {transparent: true, depthWrite: false})); m.position.set(b[0] + b[3][0] * .15, -D + .012, b[2]); m.scale.set(b[3][0] * 3.1, 1, b[3][2] * 2.9); m.renderOrder = 1; g.add(m); });
     const n = o.weed || 0; if (n) { const G = new X.InstancedBufferGeometry(), pl = new X.PlaneGeometry(1, 1, 1, 14); G.index = pl.index; G.setAttribute("position", pl.attributes.position); G.setAttribute("uv", pl.attributes.uv); const B = [], cl = Array.from({length: Math.ceil(n / 26)}, () => { const x = r() * 2 - 1, z = -.25 - r() * 1.5; /* vorne nur am Rand, damit der Fisch frei steht */ return [(z > -.85 ? Math.sign(x) * (.66 + Math.abs(x) * .4) : x * 1.1) * HW, z]; }); for (let i = 0; i < n; i++) { const c = cl[i % cl.length]; B.push(c[0] + (r() - .5) * .22, c[1] + (r() - .5) * .16, Math.min(D * .62, .20 + r() * .42), r()); } G.setAttribute("aB", new X.InstancedBufferAttribute(new Float32Array(B), 4)); G.instanceCount = n; const m = new X.Mesh(G, mat(WV, WF, null, {side: X.DoubleSide})); m.frustumCulled = false; m.userData.own = 1; g.add(m); }
     { const G = new X.InstancedBufferGeometry(), pl = new X.PlaneGeometry(2, 2); G.index = pl.index; G.setAttribute("position", pl.attributes.position); const B = [], k = 190; for (let i = 0; i < k; i++) B.push(r(), .03 + r() * .94, r(), r()); G.setAttribute("aB", new X.InstancedBufferAttribute(new Float32Array(B), 4)); G.instanceCount = k; const m = new X.Mesh(G, mat(PV, PF, null, {transparent: true, depthWrite: false})); m.frustumCulled = false; m.userData.own = 1; m.renderOrder = 4; g.add(m); }
     v.fish = (o.fish || []).map(f => { const geo = S.geo[f.sp] || (S.geo[f.sp] = fishGeo(f.sp)), tx = S.skins[f.sp] || (S.skins[f.sp] = skin(f.sp)), un = {tS: {value: tx}, uAmp: {value: .02}, uPh: {value: r() * 9}, uMo: {value: 0}, uFlap: {value: 1}, uGl: {value: SP[f.sp].gl}};
@@ -290,12 +281,12 @@ window.UW = (function () {
     v.H = H; v.px = H / h; v.y1 = A; v.y0 = -o.D - B; if (Math.abs((v.W || 0) - W) > .001 || v.D !== o.D) { v.W = W; v.D = o.D; bed(v); v.nb = true; }
     const d = H * 1.18, cy = -o.D * .20, n = .05, c = S.cam; U.uCam.value.set(0, cy, d); S.rect.value.set(-W / 2, v.y0, W / 2, v.y1); c.position.set(0, cy, d); c.rotation.set(0, 0, 0); c.updateMatrixWorld(); c.near = n; c.far = 60;
     c.projectionMatrix.makePerspective(-W / 2 * n / d, W / 2 * n / d, (v.y1 - cy) * n / d, (v.y0 - cy) * n / d, n, 60); c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
-    U.uD.value = o.D; U.uFlow.value = o.flow; U.uRough.value = o.rough; U.uMurk.value = o.murk == null ? .30 : o.murk; U.uLit.value = o.lit == null ? 1 : o.lit; U.uAir.value.set(...(o.sky || [1, 1, 1, 0])); U.uWa.value.set(...col(o.wa || "#8fb8a4")); U.uWb.value.set(...col(o.wb || "#24504a")); U.uHW.value = W / 2; U.uBn.value = o.bed ? o.bed.length : 0; if (o.bed) o.bed.forEach((p, i) => U.uBed.value[i].set(p[0] * W / 2, p[1])); c.matrixWorldInverse.copy(c.matrixWorld).invert(); if (v.nb) { v.nb = false; if (o.build) o.build(v); } return true;
+    U.uD.value = o.D; U.uFlow.value = o.flow; U.uRough.value = o.rough; U.uMurk.value = o.murk == null ? .30 : o.murk; U.uLit.value = o.lit == null ? 1 : o.lit; U.uWa.value.set(...col(o.wa || "#8fb8a4")); U.uWb.value.set(...col(o.wb || "#24504a")); U.uHW.value = W / 2; c.matrixWorldInverse.copy(c.matrixWorld).invert(); if (v.nb) { v.nb = false; if (o.build) o.build(v); } return true;
   }
   function paint(v, t, dt) {
     if (!frameIt(v)) return; U.t.value = t; v.t = t; v.rings.forEach((r, i) => { r.age += dt; U.uRing.value[i].set(r.x, r.age, r.a, 0); });
     if (v.o.frame) v.o.frame(v, t, dt);
-    v.fish.forEach(f => { const m = f.m; f.un.uPh.value += dt * TAU * f.hz; f.un.uAmp.value = .034 * f.amp; f.un.uMo.value = f.mo * .030; m.visible = f.on !== false; m.position.set(f.x, f.y, f.z); m.rotation.set(0, f.yaw, -f.pit, "YXZ"); m.scale.setScalar(f.L / 1.18); const h = f.y - v.bed(f.x); f.sh.visible = m.visible; f.sh.position.set(f.x + h * .22, v.bed(f.x + h * .22) + .014, f.z); f.sh.scale.set(f.L * 1.25, 1, f.L * .5); f.sh.material.uniforms.uA.value = .55 * Math.exp(-h * 2.4); });
+    v.fish.forEach(f => { const m = f.m; f.un.uPh.value += dt * TAU * f.hz; f.un.uAmp.value = .034 * f.amp; f.un.uMo.value = f.mo * .030; m.visible = f.on !== false; m.position.set(f.x, f.y, f.z); m.rotation.set(0, f.yaw, -f.pit, "YXZ"); m.scale.setScalar(f.L / 1.18); const h = f.y + v.D; f.sh.visible = m.visible; f.sh.position.set(f.x + h * .22, -v.D + .014, f.z); f.sh.scale.set(f.L * 1.25, 1, f.L * .5); f.sh.material.uniforms.uA.value = .55 * Math.exp(-h * 2.4); });
     for (const k in v.spr) { const s = v.spr[k]; s.m.visible = !!(s.on && s.ok && s.a > .01); if (!s.m.visible) continue; s.m.position.set(s.x, s.y, s.z); s.m.rotation.set(0, s.flip ? PI : 0, s.flip ? -s.rot : s.rot); const q = s.soft ? 1.4 : 1; s.m.scale.set(s.w * q, s.w * s.ar * q * (s.inv ? -1 : 1), 1); s.un.uA.value = s.a; if (s.soft) { const m = s.un.uMv.value; m.x = s.flare || 0; m.y = s.amp || 0; m.z = s.ph || 0; } }
     S.ren.render(S.sc, S.cam);
   }
@@ -321,8 +312,6 @@ window.UW = (function () {
     v.play = p => { v.run = p; last = 0; kick(); }; v.kick = kick; v.paint = dt => { if (S && V === v) paint(v, v.time += dt, dt); return S && S.ren.domElement; };
     v.ring = (x, a) => { v.rings[v.nr] = {x, age: 0, a: a || .012}; v.nr = (v.nr + 1) % 3; };
     v.line = (k, pts, w, c, a) => line(v, k, pts, w, c, a);
-    /* Höhe des Grunds an der Stelle x, wie bd() im Shader */
-    v.bed = x => { const b = v.o.bed; if (!b) return -v.o.D; const u = x / ((v.W || 2) / 2); let y = b[0][1]; for (let i = 0; i < b.length - 1; i++) y = mix(y, b[i + 1][1], ease((u - b[i][0]) / (b[i + 1][0] - b[i][0]))); return y - v.o.D; };
     v.wave = x => { const f = v.o.flow * v.time; return Math.sin((x - f) * 5.1) * v.o.rough * .22 + Math.sin((x - f) * 11.3 + 1) * v.o.rough * .12; };
     /* Weltpunkt → Bildpunkt im Rahmen */
     v.project = p => { if (!S) return [-99, -99]; const q = new X.Vector3(p[0], p[1], p[2] || 0).applyMatrix4(S.cam.matrixWorldInverse).applyMatrix4(S.cam.projectionMatrix); return [(q.x + 1) / 2 * v.box.clientWidth, (1 - q.y) / 2 * v.box.clientHeight]; };
