@@ -216,7 +216,12 @@ window.UW = (function () {
   const PF = GL + `varying float vA;varying vec3 vW;varying vec2 vQ;void main(){float a=vA*(1.-smoothstep(.3,1.,length(vQ)))*exp(-glass(vW)*.5);gl_FragColor=vec4(vec3(.93,.97,.86),a);}`;
   /* Bilder (Fliegen), Schatten, Schnur */
   const SV = `varying vec2 vU;varying vec3 vW;void main(){vU=uv;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}`;
-  const SF = GL + `varying vec2 vU;varying vec3 vW;uniform sampler2D tS;uniform float uA;void main(){vec4 c=texture2D(tS,vU,-.6);if(c.a<.02)discard;vec3 r=c.rgb/max(c.a,.001);if(vW.y<0.){r*=.92+.4*caus(vW.xz+vW.y*.4);r=mix(r,wc(vW.y),.06);}gl_FragColor=vec4(r,c.a*uA);}`;
+  /* uSoft: weiches Material (Marabou, Fell) am Bild: ab x weich, Ende des Hakens, Mittellinie, Hakenlinie; uMv: Aufgehen, Ausschlag, Phase, Rand um das Bild */
+  const SF = GL + `varying vec2 vU;varying vec3 vW;uniform sampler2D tS;uniform float uA;uniform vec4 uSoft,uMv;void main(){vec2 u=vU;
+    if(uMv.w>1.){u=(u-.5)*uMv.w+.5;float s=smoothstep(uSoft.x,1.,u.x),k=1.-(1.-smoothstep(uSoft.y-.05,uSoft.y+.05,u.x))*smoothstep(uSoft.w+.05,uSoft.w-.05,u.y);s*=k;
+      float w=uMv.y*(s*s*.75+s*.25)*sin(u.x*6.5-uMv.z)+uMv.y*.35*s*sin(u.x*15.-uMv.z*1.7);u.y=uSoft.z+(u.y-uSoft.z-w)/(1.+uMv.x*s);u.x+=.04*s*uMv.x*step(0.,uMv.x);
+      if(u.x<0.||u.x>1.||u.y<0.||u.y>1.)discard;}
+    vec4 c=texture2D(tS,u,-.6);if(c.a<.02)discard;vec3 r=c.rgb/max(c.a,.001);if(vW.y<0.){r*=.92+.4*caus(vW.xz+vW.y*.4);r=mix(r,wc(vW.y),.06);}gl_FragColor=vec4(r,c.a*uA);}`;
   const BF = `varying vec2 vU;varying vec3 vW;uniform float uA;void main(){float d=length(vU-.5)*2.;gl_FragColor=vec4(.02,.05,.04,uA*pow(max(1.-d,0.),1.4));}`;
   const CF = GL + `varying vec2 vU;varying vec3 vW;uniform vec3 uC;uniform float uA;void main(){float e=abs(vU.y-.5)*2.;vec3 c=uC*(1.12-.45*e);if(vW.y<0.)c=mix(c,wc(vW.y),.18);gl_FragColor=vec4(c,uA*(1.-smoothstep(.72,1.,e)));}`;
 
@@ -255,7 +260,7 @@ window.UW = (function () {
     v.fish = (o.fish || []).map(f => { const geo = S.geo[f.sp] || (S.geo[f.sp] = fishGeo(f.sp)), tx = S.skins[f.sp] || (S.skins[f.sp] = skin(f.sp)), un = {tS: {value: tx}, uAmp: {value: .02}, uPh: {value: r() * 9}, uMo: {value: 0}, uFlap: {value: 1}, uGl: {value: SP[f.sp].gl}};
       const m = new X.Mesh(geo, mat(FV, FF, un, {side: X.DoubleSide, transparent: true})); m.frustumCulled = false; m.renderOrder = 2; g.add(m); const s = new X.Mesh(sh, mat(SV, BF, {uA: {value: .5}}, {transparent: true, depthWrite: false})); s.renderOrder = 1; g.add(s);
       return Object.assign({x: 0, y: -D * .7, z: -.5, L: .35, yaw: 0, pit: 0, amp: 1, mo: 0, hz: 1.6, m, un, sh: s}, f); });
-    v.spr = {}; (o.sprites || []).forEach(s => { const un = {tS: {value: null}, uA: {value: 1}}, m = new X.Mesh(new X.PlaneGeometry(1, 1), mat(SV, SF, un, {transparent: true, depthWrite: false, side: X.DoubleSide})); m.userData.own = 1; m.visible = false; m.renderOrder = s.order || 6; g.add(m); const it = Object.assign({x: 0, y: 0, z: -.12, w: .16, rot: 0, a: 1, on: true, m, un, ar: 1}, s); v.spr[s.id] = it;
+    v.spr = {}; (o.sprites || []).forEach(s => { const un = {tS: {value: null}, uA: {value: 1}, uSoft: {value: new X.Vector4(...(s.soft || [2, 2, .5, 0]))}, uMv: {value: new X.Vector4(0, 0, 0, s.soft ? 1.4 : 1)}}, m = new X.Mesh(new X.PlaneGeometry(1, 1), mat(SV, SF, un, {transparent: true, depthWrite: false, side: X.DoubleSide})); m.userData.own = 1; m.visible = false; m.renderOrder = s.order || 6; g.add(m); const it = Object.assign({x: 0, y: 0, z: -.12, w: .16, rot: 0, a: 1, on: true, m, un, ar: 1}, s); v.spr[s.id] = it;
       /* angehalten folgt kein weiteres Bild von selbst: nach dem Laden einmal zeichnen. Schlägt es fehl, noch ein paar Mal versuchen, solange die Szene steht */
       const need = n => tex(s.src).then(T => { un.tS.value = T; it.ar = T.image.height / T.image.width; it.ok = true; if (V === v && !v.run) kick(); }, () => { if (n < 6) setTimeout(() => { if (S && v.spr[s.id] === it) need(n + 1); }, 3000 * 2 ** n); }); need(0); });
     v.lines = [];
@@ -282,7 +287,7 @@ window.UW = (function () {
     if (!frameIt(v)) return; U.t.value = t; v.t = t; v.rings.forEach((r, i) => { r.age += dt; U.uRing.value[i].set(r.x, r.age, r.a, 0); });
     if (v.o.frame) v.o.frame(v, t, dt);
     v.fish.forEach(f => { const m = f.m; f.un.uPh.value += dt * TAU * f.hz; f.un.uAmp.value = .034 * f.amp; f.un.uMo.value = f.mo * .030; m.visible = f.on !== false; m.position.set(f.x, f.y, f.z); m.rotation.set(0, f.yaw, -f.pit, "YXZ"); m.scale.setScalar(f.L / 1.18); const h = f.y + v.D; f.sh.visible = m.visible; f.sh.position.set(f.x + h * .22, -v.D + .014, f.z); f.sh.scale.set(f.L * 1.25, 1, f.L * .5); f.sh.material.uniforms.uA.value = .55 * Math.exp(-h * 2.4); });
-    for (const k in v.spr) { const s = v.spr[k]; s.m.visible = !!(s.on && s.ok && s.a > .01); if (!s.m.visible) continue; s.m.position.set(s.x, s.y, s.z); s.m.rotation.set(0, s.flip ? PI : 0, s.flip ? -s.rot : s.rot); s.m.scale.set(s.w, s.w * s.ar, 1); s.un.uA.value = s.a; }
+    for (const k in v.spr) { const s = v.spr[k]; s.m.visible = !!(s.on && s.ok && s.a > .01); if (!s.m.visible) continue; s.m.position.set(s.x, s.y, s.z); s.m.rotation.set(0, s.flip ? PI : 0, s.flip ? -s.rot : s.rot); const q = s.soft ? 1.4 : 1; s.m.scale.set(s.w * q, s.w * s.ar * q * (s.inv ? -1 : 1), 1); s.un.uA.value = s.a; if (s.soft) { const m = s.un.uMv.value; m.x = s.flare || 0; m.y = s.amp || 0; m.z = s.ph || 0; } }
     S.ren.render(S.sc, S.cam);
   }
   const vis = v => v && v.box.isConnected && v.seen && !document.hidden && v.box.clientWidth > 0;
@@ -304,7 +309,7 @@ window.UW = (function () {
   function view(box, o) {
     const v = {box, o: Object.assign({D: 1, air: .4, flow: .4, rough: .012}, o), fish: [], spr: {}, lines: [], time: o.t0 || 3, run: !RM.matches, seen: true, rings: [0, 1, 2].map(() => ({x: 0, age: 99, a: 0})), nr: 0};
     v.set = n => { const keep = v.o.D === n.D && !n.fresh; Object.assign(v.o, n); if (!keep || n.fresh) v.W = 0; kick(); };
-    v.play = p => { v.run = p; last = 0; kick(); }; v.kick = kick;
+    v.play = p => { v.run = p; last = 0; kick(); }; v.kick = kick; v.paint = dt => { if (S && V === v) paint(v, v.time += dt, dt); return S && S.ren.domElement; };
     v.ring = (x, a) => { v.rings[v.nr] = {x, age: 0, a: a || .012}; v.nr = (v.nr + 1) % 3; };
     v.line = (k, pts, w, c, a) => line(v, k, pts, w, c, a);
     v.wave = x => { const f = v.o.flow * v.time; return Math.sin((x - f) * 5.1) * v.o.rough * .22 + Math.sin((x - f) * 11.3 + 1) * v.o.rough * .12; };

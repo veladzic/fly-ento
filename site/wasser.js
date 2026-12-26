@@ -6,7 +6,7 @@
   const E = esc, VER = ((document.querySelector('script[src*="app.js"]') || {getAttribute: () => ""}).getAttribute("src").match(/v=(\d+)/) || [])[1] || "1";
   const load = () => loadThree(VER).then(() => window.UW || loadScript("uw.js?v=" + VER)).then(() => { if (!UW.supported()) throw noWebGL(); return UW.ready(); });
   const cut = id => flySrc(`uw_${id}.webp`);
-  window.uwPics = "adams adams_std beetle bwo caddis caddislarva caddispupa cdcemerger cdcspent czech daveshopper f_asp f_barbel f_char f_chub f_grayling f_huchen f_marble f_minnow f_pike f_rainbow f_trout foamant frenchie gammarusbead griffith hares kaufmannstone klinkhammer muddler peepingcaddis perdigon prince ptn rustyspinner sanjuan scud shuttlecock stimulator zebra t_baetis t_klammer t_kriecher t_koecher t_rhyaco t_stein t_gamm t_mueck t_assel k_netzb k_netzv k_bein".split(" "); /* zum Speichern für unterwegs (neu.js) */
+  window.uwPics = "adams adams_std beetle bunnyleech bwo caddis caddislarva caddispupa cdcemerger cdcjigstreamer cdcspent czech daveshopper dubsculpin f_asp f_barbel f_char f_chub f_grayling f_huchen f_marble f_minnow f_pike f_rainbow f_trout foamant frenchie gammarusbead griffith gulpsculp hares huchenkanin k_bein k_netzb k_netzv kaufmannstone klinkhammer maraboumuddler muddler peepingcaddis perdigon prince ptn rustyspinner sanjuan scud shuttlecock stimulator t_assel t_baetis t_gamm t_klammer t_koecher t_kriecher t_mueck t_rhyaco t_stein woolly zebra zonker".split(" "); /* zum Speichern für unterwegs (neu.js) */
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), mix = (a, b, u) => a + (b - a) * u, ease = u => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); };
   /* Freigestellte Fliegen: Öhr (x, y) und Wasserlinie, je als Anteil von Breite und Höhe */
   const ANCH = {ptn: [.015, .28, .4], hares: [.025, .39, .4], frenchie: [.02, .375, .4], perdigon: [.02, .38, .4], klinkhammer: [.21, .77, .60], cdcemerger: [.02, .62, .55], bwo: [.02, .615, .72], adams: [.10, .60, .60], adams_std: [.015, .555, .72], rustyspinner: [.025, .755, .62], cdcspent: [.12, .68, .62], caddis: [.025, .545, .62], griffith: [.02, .53, .62], foamant: [.02, .37, .42], daveshopper: [.015, .36, .5], stimulator: [.02, .42, .60], beetle: [.02, .35, .45], shuttlecock: [.36, .78, .50]};
@@ -35,6 +35,8 @@
   const PAUSE = `<button type="button" class="uw-p" aria-pressed="false" aria-label="${T("Bewegung anhalten", "Pause the motion")}"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pa" d="M6 4v12M14 4v12"/><path class="pl" d="M6 3.500l10 6.500-10 6.500z"/></svg></button>`;
   document.addEventListener("click", e => { const b = e.target.closest(".uw-p"); if (!b) return; const s = b.closest(".uw")._s; if (!s || !s.v) return; const p = s.v.run; s.v.play(!p); b.setAttribute("aria-pressed", p); });
   /* Bildpunkt auf der Bühne: x von -1 bis 1, y in Metern */
+  /* auch für „Streamer führen“ und „Anhieb, Drill & Landung“ (fuehren.js) */
+  window.UWK = {VER, stage, restart, hunt, rest, PAUSE, cut, at, ANCH};
   const place = (v, els) => els.forEach(({el, x, y, z}) => { const p = v.project([x * v.W / 2, y, z || 0]); const w = Math.max(34, (el.querySelector("span")?.offsetWidth || 0) / 2 + 6); el.style.left = clamp(p[0], w, v.box.clientWidth - w) + "px"; el.style.top = p[1] + "px"; });
 
 

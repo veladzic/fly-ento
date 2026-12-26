@@ -94,6 +94,9 @@
   const TECHQ = {
     when: () => { const t = one(TECH); return make("tech", "when:" + t.k, [t.t], shuf(TECH.filter(x => x !== t)).map(x => [x.t]), {q: T("Welche Technik passt?", "Which technique fits?"), quote: veil(cut(t.when, 260), t.t), why: P(t.idea), img: flySrc("wk_tech.webp"), go: ["tab", "tech"]}); },
     rise: () => { const i = Math.random() * RISES.length | 0, r = RISES[i], c = Math.random() < .6 ? 1 : 2; return make("tech", "rise:" + i, [r[c]], shuf(RISES.filter((x, j) => j !== i && !same(RAMB, i, j))).map(x => [x[c]]), {q: c === 1 ? T("Du siehst das am Wasser. Was frisst der Fisch?", "You see this on the water. What is the fish eating?") : T("Du siehst das am Wasser. Was bietest du an?", "You see this on the water. What do you present?"), quote: esc(r[0]), name: T("Steigform", "Rise form"), why: P(r[c === 1 ? 2 : 1] + "."), img: flySrc("wk_g_bulge.webp"), go: ["tab", "tech"]}); },
+    strip: () => { const D = window.FUEHREN && FUEHREN.strip; if (!D) return null; const i = Math.random() * D.length | 0, x = D[i], o = {img: flySrc("wk_strip.webp"), go: ["list", "strip", x.t]};
+      if (Math.random() < .5) return make("tech", "strip:" + x.k, [x.t], shuf(D.filter(y => y !== x && !same([["pause", "dead"]], x.k, y.k))).map(y => [y.t]), {q: T("Wie führst du den Streamer hier?", "How do you work the streamer here?"), quote: veil(cut(x.w, 260), x.t), why: P(x.d[2]), ...o});
+      return make("tech", "take:" + x.k, [FUEHREN.stripTake[i]], shuf(FUEHREN.stripTake.filter((y, j) => j !== i && !same([[0, 1]], i, j))).map(y => [y]), {q: T("Wann kommt der Biss?", "When does the take come?"), quote: `<b>${T("Streamer: ", "Streamer: ") + esc(x.t)}</b><br>${esc(x.s)}`, why: P(x.d[4]), ...o}); },
     word: () => { const l = WORDS.filter(w => w[1] === "Technik"); return wordQ("tech", one(l), hard() ? l : WORDS); }
   };
 
@@ -162,7 +165,7 @@
   /* Thema → Fragearten mit Gewicht */
   const GEN = {
     ins: [[7, INS.photo], [1, INS.stage], [1, INS.month], [1, INS.place]], fish: [[4, FISH.photo], [2, FISH.look], [2, FISH.fly], [1, FISH.spawn]], read: [[3, READ.pic], [3, READ.look], [2, READ.fish], [2, READ.water]],
-    tech: [[2, TECHQ.when], [2, TECHQ.rise], [3, TECHQ.word]], cast: [[4, CASTQ.anim], [3, CASTQ.use], [1, CASTQ.wind], [2, CASTQ.fault], [2, CASTQ.lex]], fly: [[4, FLYQ.pic], [2, FLYQ.imit], [2, FLYQ.find]],
+    tech: [[2, TECHQ.when], [2, TECHQ.strip], [2, TECHQ.rise], [3, TECHQ.word]], cast: [[4, CASTQ.anim], [3, CASTQ.use], [1, CASTQ.wind], [2, CASTQ.fault], [2, CASTQ.lex]], fly: [[4, FLYQ.pic], [2, FLYQ.imit], [2, FLYQ.find]],
     tie: [[3, TIEQ.pic], [2, TIEQ.text], [3, TIEQ.tech], [2, TIEQ.tool]], knot: [[3, KNOTQ.pic], [2, KNOTQ.use]], gear: [[3, GEARQ.pic], [3, GEARQ.text], [2, GEARQ.taper]], gloss: [[1, GLOSS.word]]
   };
   const base = id => id.split(":").pop();

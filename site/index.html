@@ -13,7 +13,7 @@ window.setTheme=function(v){try{if(v)localStorage.setItem("flyento.theme",v);v=l
 var d=v==="dark"||(v!=="light"&&m&&m.matches);var o=r.dataset.theme;r.dataset.theme=d?"dark":"light";if(o&&o!==r.dataset.theme)dispatchEvent(new Event("themechange"));var c=document.querySelector("meta[name=theme-color]");if(c)c.content=d?"#0B100D":"#1E5F74";return v||"auto"};
 setTheme();if(m&&m.addEventListener)m.addEventListener("change",function(){setTheme()})})();</script>
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=153">
+<link rel="stylesheet" href="style.css?v=154">
 </head>
 <body>
 <a class="skip" href="#main" data-en="Skip to content">Zum Inhalt</a>
@@ -33,6 +33,8 @@ setTheme();if(m&&m.addEventListener)m.addEventListener("change",function(){setTh
 <h1 class="sr" data-en="Fly Lexikon, the fly fishing reference">Fly Lexikon, Nachschlagewerk für Fliegenfischer</h1>
 <section class="panel-sec hidden" id="tab-tech" role="tabpanel"></section>
 <section class="panel-sec hidden" id="tab-read" role="tabpanel"></section>
+<section class="panel-sec hidden" id="tab-strip" role="tabpanel"></section>
+<section class="panel-sec hidden" id="tab-drill" role="tabpanel"></section>
 <section class="panel-sec hidden" id="tab-overhead" role="tabpanel"></section>
 <section class="panel-sec hidden" id="tab-spey" role="tabpanel"></section>
 <section class="panel-sec hidden" id="tab-eurocast" role="tabpanel"></section>
@@ -223,47 +225,48 @@ setTheme();if(m&&m.addEventListener)m.addEventListener("change",function(){setTh
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Bildansicht" data-en-aria-label="Image view"><img alt=""><p></p></div>
 
-<script src="i18n.js?v=153"></script>
-<script src="data.js?v=153"></script>
-<script src="data_extra.js?v=153"></script>
-<script src="data-en.js?v=153"></script>
-<script src="data_extra-en.js?v=153"></script>
-<script src="subphotos.js?v=153"></script>
-<script src="mapdata.js?v=153"></script>
-<script src="key-art.js?v=153"></script>
-<script src="app.js?v=153"></script>
-<script src="features.js?v=153"></script>
-<script src="deep.js?v=153"></script>
-<script src="wissen.js?v=153"></script>
-<script src="quiz.js?v=153"></script>
-<script src="fish-data.js?v=153"></script>
-<script src="neu.js?v=153"></script>
-<script src="wiki-data.js?v=153"></script>
-<script src="wiki.js?v=153"></script>
-<script src="knots-data.js?v=153"></script>
-<script src="cast-anim.js?v=153"></script>
-<script src="knot-art.js?v=153"></script>
-<script src="knots.js?v=153"></script>
-<script src="overhead-data.js?v=153"></script>
-<script src="overhead.js?v=153"></script>
-<script src="spey-data.js?v=153"></script>
-<script src="spey.js?v=153"></script>
-<script src="euro-data.js?v=153"></script>
-<script src="euro.js?v=153"></script>
-<script src="castlex-data.js?v=153"></script>
-<script src="castlex.js?v=153"></script>
-<script src="tying-data.js?v=153"></script>
-<script src="tying.js?v=153"></script>
-<script src="rod.js?v=153"></script>
-<script src="line-data.js?v=153"></script>
-<script src="taper.js?v=153"></script>
-<script src="lineguide.js?v=153"></script>
-<script src="gear.js?v=153"></script>
-<script src="builder-data.js?v=153"></script>
-<script src="builder-data-en.js?v=153"></script>
-<script src="moves.js?v=153"></script>
-<script src="builder.js?v=153"></script>
-<script src="wasser.js?v=153"></script>
-<script src="search.js?v=153"></script>
+<script src="i18n.js?v=154"></script>
+<script src="data.js?v=154"></script>
+<script src="data_extra.js?v=154"></script>
+<script src="data-en.js?v=154"></script>
+<script src="data_extra-en.js?v=154"></script>
+<script src="subphotos.js?v=154"></script>
+<script src="mapdata.js?v=154"></script>
+<script src="key-art.js?v=154"></script>
+<script src="app.js?v=154"></script>
+<script src="features.js?v=154"></script>
+<script src="deep.js?v=154"></script>
+<script src="wissen.js?v=154"></script>
+<script src="quiz.js?v=154"></script>
+<script src="fish-data.js?v=154"></script>
+<script src="neu.js?v=154"></script>
+<script src="wiki-data.js?v=154"></script>
+<script src="wiki.js?v=154"></script>
+<script src="knots-data.js?v=154"></script>
+<script src="cast-anim.js?v=154"></script>
+<script src="knot-art.js?v=154"></script>
+<script src="knots.js?v=154"></script>
+<script src="overhead-data.js?v=154"></script>
+<script src="overhead.js?v=154"></script>
+<script src="spey-data.js?v=154"></script>
+<script src="spey.js?v=154"></script>
+<script src="euro-data.js?v=154"></script>
+<script src="euro.js?v=154"></script>
+<script src="castlex-data.js?v=154"></script>
+<script src="castlex.js?v=154"></script>
+<script src="tying-data.js?v=154"></script>
+<script src="tying.js?v=154"></script>
+<script src="rod.js?v=154"></script>
+<script src="line-data.js?v=154"></script>
+<script src="taper.js?v=154"></script>
+<script src="lineguide.js?v=154"></script>
+<script src="gear.js?v=154"></script>
+<script src="builder-data.js?v=154"></script>
+<script src="builder-data-en.js?v=154"></script>
+<script src="moves.js?v=154"></script>
+<script src="builder.js?v=154"></script>
+<script src="wasser.js?v=154"></script>
+<script src="fuehren.js?v=154"></script>
+<script src="search.js?v=154"></script>
 </body>
 </html>
