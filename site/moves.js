@@ -42,18 +42,27 @@ window.MOVES = (function () {
     function hackle(t, n) {
       const s = S(t), m = s.material, st = q.style(s), k = hx(s), o = {k, bar: barOf(s), b: bodyHex};
       if (/beard/.test(st)) return tie(t, n); if (fix.loop === bare(t) || m === "fur") return [loop(t, n)];
-      if (st === "vee") return tie(t, T("CDC-Büschel hinter und vor dem Pfosten einbinden", "tie in CDC bunches behind and in front of the post")); if (st === "stacker" || /\.up$/.test(t)) return [mv(t, n)];
+      if (st === "vee") return tie(t, T("CDC-Büschel hinter und vor dem Pfosten einbinden", "tie in CDC bunches behind and in front of the post")).map(m => Object.assign(m, LAG.lay2)); if (st === "stacker" || /\.up$/.test(t)) return [mv(t, n)];
       if (st === "palmered") return fix.front ? [mv(t, n)] : [mv(t, T("Hechel in offener Spirale nach vorn wickeln", "wind the hackle forward in an open spiral"), "palmer", [[2, 0, 1]], Object.assign(o, {t: hx(q.slot("tail"))}))];
       if (st === "parachute") return m === "cdc" ? [loop(t, T("CDC in die Fadenschlaufe einlegen und zudrehen", "place the CDC in a thread loop and spin it"), [[0, 0, 1], [1, 0, 1], [2, 0, .34]]), mv(t, n, "para", [[2, 0, 1]], Object.assign(o, {p: hx(W)}))] : [mv(t, n, "para", [[2, 0, 1]], Object.assign(o, {p: hx(W)}))];
       if (/^(hen|partridge|mallard|cdc|marabou)$/.test(m)) return [mv(t, n, "soft", null, o)];
       const up = wingUp(W) && t !== "hackle2" && at("wing") <= at(t); return [mv(t, n, "collar", up ? null : [[0, 0, 1], [1, 0, 1], [2, 0, 1], [3, 0, 1], [4, 0, 1]], Object.assign(o, {t: hx(q.slot("tail"))}, up ? {p: hx(W)} : {nowing: 1}), up ? {} : {swap: {3: ["Mehrere Windungen Kiel an Kiel nach vorne.", "Several wraps forward with the stems touching."]}})];
     }
+    /* mehrere Büschel nacheinander: eigener Ablauf in bench3d.js (lag), eigener Text je Abschnitt */
+    const LAG = {
+      lay2: {lag: "lay2", own: 1, txt: [["Das erste Büschel hinter dem Pfosten auflegen und festbinden, es zeigt nach hinten.", "Lay the first bunch behind the post and tie it down; it points to the rear."], ["Das zweite Büschel davor einbinden, es zeigt nach vorn. Zusammen bilden sie ein V.", "Tie the second bunch in front; it points forward. Together they form a V."]]},
+      lay3: {lag: "lay3", own: 1, txt: [["Die unterste, dünne Lage auflegen und festbinden.", "Lay on the lowest, thin layer and tie it down."], ["Die nächste Lage genau darüber einbinden.", "Tie in the next layer right on top."], ["Die oberste Lage darauf, dann alle Enden abschneiden.", "Add the top layer, then trim all the butts."]]},
+      altern: {lag: "altern", own: 1, txt: [["Am Bogen beginnen: ein Büschel unter den Schenkel binden.", "Start at the bend: tie one bunch below the shank."], ["Ein Büschel an derselben Stelle oben einbinden.", "Tie one bunch in on top at the same spot."], ["Immer abwechselnd unten und oben nach vorn arbeiten, jedes Büschel einzeln festbinden.", "Work forward, alternating below and on top, and tie down each bunch on its own."]]},
+      hollow: {lag: "hollow", own: 1, txt: [["Das Büschel mit den Spitzen nach vorn einbinden und rund um den Schenkel verteilen.", "Tie in the bunch with the tips pointing forward and spread it around the shank."], ["Das Haar nach hinten streichen und davor einen Wall aus Faden wickeln.", "Sweep the hair back and build a dam of thread in front of it."], ["Weiter vorn wiederholen, jedes Büschel etwas kürzer.", "Repeat farther forward, each bunch a little shorter."]]},
+      fwd: {lag: "fwd", own: 1, txt: [["Das erste Büschel oben auf den Schenkel binden, die Spitzen zeigen über das Öhr nach vorn.", "Tie the first bunch on top of the shank with the tips pointing forward past the eye."], ["Das zweite Büschel genauso unter den Schenkel binden.", "Tie the second bunch in below the shank in the same way."]]}
+    };
+    const HAIR = /^(bucktail|calftail|elk|deer|moose|ep|nayat|craftfur|fox|snowshoe)$/;
     function wing(t, n) {
       const s = S(t), st = q.style(s), k = hx(s);
       if (B && q.style(B) === "hump") return [mv(t, T("Haar als Buckel nach vorn legen, Spitzen aufrichten und teilen", "fold the hair forward as a hump, stand the tips up and divide them"), null, null, null, {fold: "shell"})];
       if (/^(loop|bubble)$/.test(st)) return (fix.wing != null ? [] : tie(t, T("CDC einbinden", "tie in the CDC"), {dx: 40})).concat(mv(t, T("CDC locker nach vorn legen und festbinden", "fold the CDC forward loosely and tie it down"), null, null, null, {fold: 1}));
       if (st === "post" || wingUp(s) && STACK.test(s.material)) return (STACK.test(s.material) ? [mv(t, T("Haar stacken", "stack the hair"), "stack", null, {k})] : []).concat(mv(t, st === "post" ? T("Pfosten einbinden und aufrichten", "tie in the post and stand it up") : T("Flügel einbinden und aufrichten", "tie in the wing and stand it up"), "para", [[0, 0, 1]], {p: k}, st === "post" ? {} : {tn: "wing"}));
-      return tie(t, n);
+      const hair = HAIR.test(s.material), g = st === "hollow" && hair ? "hollow" : st === "profile" && hair ? "altern" : st === "streamer" && hair && (S("head") || {}).material === "reversed" ? "fwd" : st === "streamer" && hair && s.color2 && (S("weight") || {}).material !== "dumbbell" ? "lay3" : "", l = tie(t, n); if (g) Object.assign(l[l.length - 1], LAG[g]); return l;
     }
     /* Kopf: Haar, Dubbing oder Schlaufe formen, dann der Abschlussknoten */
     const whip = (t, n) => mv(t, n || T("Kopf formen und mit dem Abschlussknoten sichern", "form the head and secure it with a whip finish"), "whip", null, {b: hx(q.slot("thorax")) || bodyHex});
@@ -85,6 +94,8 @@ window.MOVES = (function () {
         /* Clouser: Bucktail am Bauch, in den Bauteilen steht dafür Glitzer am Schwanz */
         if (fix.belly && b === "tail") { push([mv("", T("Bucktail als Bauch hinter den Augen einbinden", "tie in the bucktail belly behind the eyes"), "pinch", null, {look: "hair", k: hx(S(t))})], t); return; } if (fix.belly && b === "body") return;
         if (b === "body" || b === "thorax") {
+          /* zwei Haken: ein kurzes Büschel deckt zuerst das Gelenk ab */
+          const jn = S("rear"), tl = S("tail"); if (b === "body" && !r && jn && q.style(jn) !== "bare" && tl) { const wi = S("wing"), cw = wi && /^(hollow|profile)$/.test(q.style(wi)) ? wi.material : tl.material, cm = /^(craftfur|bucktail|fox|ep|nayat)$/.test(cw) ? cw : "marabou"; /* wie coverOf in fly-model.js */ push([mv("tail", T("Gelenk mit einem kurzen Büschel abdecken", "cover the joint with a short bunch"), "pinch", null, {look: pinchOf(cm), k: hx(tl)}, {cover: cm})], "tail"); }
           const rs = fix.band ? null : S(r + "rib"), rl = P.flat().includes(r + "rib") ? rs : null, body = b === "body";
           if (body && rl && fix.rib == null && at(r + "rib") >= i) push([mv(r + "rib", T("Rippung einbinden und hängen lassen", "tie in the rib and leave it hanging"), "tiein", null, Object.assign({k: hx(rl)}, L_(rl.material)[0]))]);
           if (body && B.shell && /^(scud|isopod)$/.test(q.style(B)) && fix.shell == null) push([mv(t, T("Folie für den Rücken einbinden", "tie in the shellback"), "tiein", null, Object.assign({k: hx(B, "shell")}, foil[0]), {hang: "shell"})]);

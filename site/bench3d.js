@@ -21,9 +21,9 @@ window.BENCH3D = (function () {
   }
   const inBag = (m, e) => { const s = m.bag[(e.b ? e.b.name : "=") + e.o]; return !!s && s.has(e.g); };
   /* Bereich eines Bauteils auf dem Schenkel: a vorn, b hinten, m Mitte der Wurzeln */
-  function range(m, o, shell) {
-    const R = m.R || (m.R = {}), k = o + (shell ? ":" : ""); if (R[k]) return R[k]; const l = [], q = [];
-    for (const e of m.E) { if (e.o !== o || !!e.u !== !!shell) continue; if (e.b) l.push(e.b.r[e.v0 * 3]); else if (e.s.mat !== "thread") { const r = e.s.r; let a = 1e9, b = -1e9; for (let i = 0; i < r.length; i += 3) { if (r[i] < a) a = r[i]; if (r[i] > b) b = r[i]; } q.push(a, b); } }
+  function range(m, o, shell, all) {
+    const R = m.R || (m.R = {}), k = o + (shell ? ":" : "") + (all ? "+" : ""); if (R[k]) return R[k]; const l = [], q = [];
+    for (const e of m.E) { if (e.o !== o || !!e.u !== !!shell) continue; if (e.b) l.push(e.b.r[e.v0 * 3]); else if (all || e.s.mat !== "thread") { const r = e.s.r; let a = 1e9, b = -1e9; for (let i = 0; i < r.length; i += 3) { if (r[i] < a) a = r[i]; if (r[i] > b) b = r[i]; } q.push(a, b); } }
     const s = l.length ? l : q; s.sort((a, b) => a - b); return R[k] = s.length ? {a: s[Math.floor(s.length * .03)], b: s[Math.min(s.length - 1, Math.floor(s.length * .97))], m: s[s.length >> 1], n: l.length} : null;
   }
 
@@ -81,8 +81,10 @@ window.BENCH3D = (function () {
   const go = (a, b, R) => Math.abs(a - b) < 1.2 ? [] : [[a, b, Math.max(1, Math.round(Math.abs(a - b) / 8)), R]], cnt = W => W.reduce((a, w) => a + w[2], 0);
 
   /* ---------- Handgriffe erkennen ---------- */
+  /* Büschel nacheinander (moves.js: lag): lay2 zwei Büschel, lay3 Farblagen, altern abwechselnd unten und oben, hollow rückwärts eingebunden mit Fadenwall, fwd Spitzen nach vorn */
+  const LAY = /^(lay|lay2|lay3|altern|hollow|fwd)$/;
   function kindOf(m) {
-    const s = m.segs && m.segs[0] ? m.segs[0][0] : 0, t = bare(m.t || "");
+    if (m.lag) return m.lag; const s = m.segs && m.segs[0] ? m.segs[0][0] : 0, t = bare(m.t || "");
     switch (m.tech) { case "bead": return s ? "lead" : "bead"; case "tiein": case "pinch": return m.add.length ? "lay" : "hang"; case "rib": return s ? "rib" : "wind"; case "palmer": return s === 2 ? "palmer" : "hang"; case "para": return s === 2 ? "para" : s === 1 ? "hang" : "post"; case "loop": return m.add.length || t === "head" ? "loop" : "twist"; case null: break; default: return m.tech; }
     if (m.fold) return "fold"; if (m.back) return "back"; if (m.resin || t === "coat") return "coat"; if (t === "eyes") return "stick"; if (t === "rear") return "rear"; if (/\.up$/.test(m.t)) return "up"; if (t === "hackle" && m.add.length) return "over"; if (t === "body" || t === "rib") return "wind"; return "lay";
   }
@@ -99,31 +101,36 @@ window.BENCH3D = (function () {
     /* Rückenschild und Haarbuckel gehören zum Körper, werden aber erst später umgelegt */
     const fs = list.findIndex(x => x.fold === "shell"), shell = e => fs >= 0 && e.u === "shell", dumb = c.dumb = (() => { const w = slot("weight"); return !!w && w.enabled !== false && w.material === "dumbbell"; })();
     const fix = [], neu = []; for (const e of M1.E) { if (shell(e) && i <= fs) { if (i === fs) neu.push(e); continue; } if (M0 !== M1 && !inBag(M0, e) && !(kind === "start" && bare(e.o) === "hook")) neu.push(e); else fix.push(e); }
+    /* Haar mit den Spitzen nach vorn (fwd) bleibt so, bis der Kopf umgeklappt wird: Flügel und Kopfhaar sind dann ein Büschel */
+    const wf = list.findIndex(x => x.lag === "fwd" && side(x.t) === rear), bk = list.findIndex((x, n) => n > wf && x.back && bare(x.t) === "head"); c.fwd = null;
+    if (wf >= 0 && bk > wf && i >= wf && i <= bk) { const wk = key("wing"), hk = key("head"), hair = e => !!e.b && (e.o === wk || e.o === hk); c.fwd = MF.E.filter(hair); for (const l of [fix, neu]) for (let k = l.length - 1; k >= 0; k--) if (hair(l[k])) l.splice(k, 1); }
     c.neu = neu; c.gone = M0 === M1 || rear !== side((list[i - 1] || m).t) ? [] : M0.E.filter(e => !shell(e) && !inBag(M1, e));
     /* Halbmesser der Fliege an der Stelle x mit den Teilen in s */
-    const RA = s => x => { let r = L.w * .72 + .15; const h = t => s.has(pre + t); if (h("weight") && L.wt && x > L.xF + 5 && x < 83) r = 3.2; if (h("body") && x >= L.xF - .5 && x <= L.xR + .5 && !/^(worm|ball)$/.test(L.shp)) r = Math.max(r, Math.min(12, L.rAt(clamp(x, L.xF, L.xR)))); if (h("thorax")) r = Math.max(r, L.rT(x)); return r; };
+    const RA = s => x => { let r = L.w * .72 + .15; const h = t => s.has(pre + t); if (h("weight") && L.wt && x > L.xF + 5 && x < 83) r = 3.2; if (h("body") && x >= L.xF - .5 && x <= L.xR + .5 && !/^(worm|ball|foam)$/.test(L.shp)) r = Math.max(r, Math.min(12, L.rAt(clamp(x, L.xF, L.xR)))); if (h("thorax")) r = Math.max(r, L.rT(x)); return r; };
     c.R = x => RA(S[i].old)(x) + c.tw / 2; c.R1 = x => RA(S[i].only)(x) + c.tw / 2;
     const rng = c.rng = (t, sh) => range(MF, t, sh);
     /* Stelle, an der ein Bauteil eingebunden wird, und wie dick das Büschel dort ist */
-    const zone = c.zone = x => { const t = bare(x.t || "tail"), k = key(x.t || "tail"), r = rng(k); if (x.hang === "shell") return L.xR - 3; if (/^(tail|shuck)$/.test(t)) return L.xR - 3; if (kindOf(x) === "hang") { if (t === "hackle" && x.tech === "para") return L.xP; if (/^(body|rib|hackle)$/.test(t)) return L.xR - 4; if (t === "thorax" && L.xT) return L.xT[1] - 2; if (t === "case") return L.xC[1] + 1; } if (t === "flash" && r && r.m > 90) return L.xR - 4; if (t === "wing" && L.xW != null && !/^(loop|bubble)$/.test(L.wst || "")) return L.xW + 1; return r ? r.m : 50; };
+    c.arch = r => L.wst === "loop" && L.xT ? L.xT[1] - 1 : r.b - 1;
+    const zone = c.zone = x => { const t = bare(x.t || "tail"), k = key(x.t || "tail"), r = rng(k); if (x.hang === "shell") return L.xR - 3; if (/^(tail|shuck)$/.test(t)) return L.xR - 3; if (t === "body" && L.shp === "worm") return L.xF + 6; if (t === "wing" && kindOf(x) === "hang" && r) return c.arch(r); if (t === "legs" && r && (slot("legs") || {}).style === "knot") return r.a; if (kindOf(x) === "hang") { if (t === "hackle" && x.tech === "para") return L.xP; if (/^(body|rib|hackle)$/.test(t)) return L.xR - 4; if (t === "thorax" && L.xT) return L.xT[1] - 2; if (t === "case") return L.xC[1] + 1; } if (t === "flash" && r && r.m > 90) return L.xR - 4; if (t === "wing" && L.xW != null && !/^(loop|bubble)$/.test(L.wst || "")) return L.xW + 1; return r ? r.m : 50; };
     const thick = c.thick = x => { const s = slot(x.t || "tail"), mt = s ? s.material : "", t = bare(x.t || ""); return t === "rib" ? .4 : /^(hacklefib|cdl|microfib|biot|krystal|flashabou|wire|tinsel|pearl|floss|quill|tippet|pheasant)$/.test(mt) ? .7 : t === "wing" ? 1.7 : /^(chenille|crystal|peacock|ostrich)$/.test(mt) ? .8 : 1.2; };
     /* Wo der Faden nach dem Handgriff j hängt */
-    const rest = c.rest = j => { for (; j >= 0; j--) { const x = list[j], k = kindOf(x), r = rng(key(x.t || "tail")); if (side(x.t) !== rear) return 95; if (k === "start") return 95; if (/^(bead|stack|coat|stick)$/.test(k)) continue; if (/^(lay|hang|post|lead|eyes|back|twist)$/.test(k)) return k === "lead" ? 92 : k === "post" ? L.xW - 5 : k === "hang" && bare(x.t) === "hackle" && x.tech === "para" ? L.xW - 5 : Math.max(L.xHead[0] + 1, zone(x) - 5); if (k === "fold") return Math.max(L.xHead[0] + 1, c.front(x) - 2); if (r) return Math.max(L.xHead[0] + 1, (k === "para" ? L.xP - 5 : r.a) - 1.6); } return 95; };
+    const rest = c.rest = j => { for (; j >= 0; j--) { const x = list[j], k = kindOf(x), r = rng(key(x.t || "tail")) || range(MF, key(x.t || "tail"), false, true); if (side(x.t) !== rear) return 95; if (k === "start") return 95; if (/^(bead|stack|coat|stick)$/.test(k)) continue; if (LAY.test(k) || /^(hang|post|lead|eyes|back|twist)$/.test(k)) return k === "lead" ? 92 : k === "post" ? L.xW - 5 : k === "hang" && bare(x.t) === "hackle" && x.tech === "para" ? L.xW - 5 : Math.max(L.xHead[0] + 1, zone(x) - 5); if (k === "fold") return Math.max(L.xHead[0] + 1, c.front(x) - 2); if (r) return Math.max(L.xHead[0] + 1, (k === "para" ? L.xP - 5 : r.a) - 1.6); } return 95; };
     c.front = x => x.fold === "shell" ? L.xF - 1 : bare(x.t) === "case" ? L.xC[0] : L.xC[0] - .5;
     c.x0 = rest(i - 1);
     /* Fadenwindungen früherer Handgriffe, solange nichts darüberliegt, und Material, das noch wartet */
     c.marks = []; c.pend = []; const now = c.R;
-    for (let j = 0; j < i; j++) { const x = list[j], k = kindOf(x); if (side(x.t) !== rear || !/^(lay|hang|post)$/.test(k)) continue; const z = zone(x), r0 = RA(S[j].old)(z) + c.tw / 2, a = bare(x.t || "tail"); if (x.tech !== "para" && now(z) < r0 + .8) c.marks.push(wrapsAt(c, z, r0, thick(x)));
+    for (let j = 0; j < i; j++) { const x = list[j], k = kindOf(x); if (side(x.t) !== rear || !/^(lay|lay2|lay3|hang|post)$/.test(k)) continue; const z = zone(x), r0 = RA(S[j].old)(z) + c.tw / 2, a = bare(x.t || "tail"); if (x.tech !== "para" && now(z) < r0 + .8) c.marks.push(wrapsAt(c, z, r0, thick(x)));
       if (k !== "hang") continue; let e = list.findIndex((y, n) => n > j && (x.hang === "shell" ? y.fold === "shell" : key(y.t || "") === key(x.t) && (y.fold || y.add.includes(key(x.t)) || y.add.includes(x.t) || a === "body" && kindOf(y) === "wind"))); if (e < 0) e = list.length; if (e > i) c.pend.push(hung(c, x)); }
     c.th = q.hex((slot("thread") || {}).color) || "#222222"; const l = lin(c.th); c.o.th = l[0] + l[1] + l[2] < .09 ? "#5a5b63" : c.th;
     /* Ausschnitt: ganze Fliege bis hierher, während der Arbeit näher heran */
     const boxOf = es => { const xs = [], ys = []; for (const e of es) { if (e.b) { const p = e.b.p; for (const v of [e.v0, e.v0 + e.v1 >> 1, e.v1 - 1]) { xs.push(p[v * 3]); ys.push(p[v * 3 + 1]); } } else { const p = e.s.geo.p; for (let v = 0; v < p.length; v += 90) { xs.push(p[v]); ys.push(p[v + 1]); } } } if (!xs.length) return null; const f = a => { a.sort((x, y) => x - y); return [a[Math.floor(a.length * .008)], a[Math.min(a.length - 1, Math.floor(a.length * .992))]]; }, a = f(xs), b = f(ys); return [a[0], b[0], a[1], b[1]]; };
     const uni = (a, b) => a && b ? [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.max(a[2], b[2]), Math.max(a[3], b[3])] : a || b, view = (b, w0) => [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2, Math.max(w0 || 118, (b[2] - b[0]) * 1.17, (b[3] - b[1]) * 1.12 / .7)], hk = L.wire, hkB = [Math.min(...hk.map(p => p[0])) - 6, -46, Math.max(...hk.map(p => p[0])) + 4, 26];
     const state = E => { const b = boxOf(E.filter(e => bare(e.o) !== "hook")); return view(uni(hkB, b && [b[0], Math.max(b[1], -70), b[2], b[3]])); }; c.near = (a, b, y0, y1) => { const p = L.P([a, 0, 0]), r = L.P([b, 0, 0]); return [Math.min(p[0], r[0]), Math.min(p[1], r[1]) + (y0 == null ? -44 : y0), Math.max(p[0], r[0]), Math.max(p[1], r[1]) + (y1 == null ? 26 : y1)]; }; c.boxOf = boxOf; c.uni = uni; c.wire = m => { const x = hk.map(p => p[0]), y = hk.map(p => p[1]); return [Math.min(...x) - m, Math.min(...y) - m, Math.max(...x) + m, Math.max(...y) + m]; };
-    const cam0 = state(M0 === M1 ? fix : M0.E.filter(e => !shell(e))), cam1 = i === list.length - 1 ? view(uni(boxOf(M1.E), [-10, -30, 90, 20]), 100) : state(fix.concat(neu));
+    const cam0 = state(M0 === M1 ? fix : M0.E.filter(e => !shell(e))), fb = c.fwd ? (() => { const b = boxOf(c.fwd), e = L.P([L.xHead[0] + 1, 0, 0])[0]; return [2 * e - b[2], b[1] * .5, e, b[3] * .5]; })() : null, wide = v => fb ? view(uni([v[0] - v[2] * .42, v[1] - 20, v[0] + v[2] * .42, v[1] + 20], fb)) : v, cam1 = i === list.length - 1 ? view(uni(boxOf(M1.E), [-10, -30, 90, 20]), 100) : c.fwd && i === bk ? state(fix.concat(neu, c.fwd)) : wide(state(fix.concat(neu)));
+    if (c.fwd && i > wf) { const v = wide(cam0); cam0.splice(0, 3, ...v); }
     let d = null; const scn = {
       hook: "", yaw: -.2, pit: .15, o: c.o, kind,
-      init(sc) { c.sc = sc; still(sc, fix); const v = []; FR.KIT.vise(M1.vise.p, v); c.vise = v; v.forEach(x => { x.matrixAutoUpdate = false; sc.add(x); }); c.pend.forEach(x => x.init && x.init(c)); d = KIND[kind](c); scn.dur = d.dur; scn.work = d.box ? view(d.box, d.w) : cam1; },
+      init(sc) { c.sc = sc; still(sc, fix); const v = []; FR.KIT.vise(M1.vise.p, v); c.vise = v; v.forEach(x => { x.matrixAutoUpdate = false; sc.add(x); }); c.pend.forEach(x => x.init && x.init(c)); if (c.fwd) forward(c, i > wf); d = KIND[kind](c); scn.dur = d.dur; scn.work = d.box ? view(d.box, d.w) : cam1; },
       cam(p) { const n = d.dur.length, T = d.dur.reduce((a, b) => a + b, 0), k = Math.min(n - 1, Math.floor(p)), t = d.dur.slice(0, k).reduce((a, b) => a + b, 0) + (p - k) * d.dur[k], a = ease(t / 1.1), b = ease((t - T + 1) / .9), w = vmix(cam0, scn.work, a); return vmix(w, cam1, b); },
       draw(G, p) { const g = wrap(G, L); c.marks.forEach(W => cord(G, wind(W, cnt(W)).pts.map(L.P), c.tw)); c.pend.forEach(x => x.draw(G, g, 1, 0)); const k = Math.min(d.dur.length - 1, Math.floor(p)); d.draw(G, g, p, k, p - k); },
       pre(lo) { c.grps.forEach(x => x.pre(lo)); }
@@ -166,8 +173,10 @@ window.BENCH3D = (function () {
   const barbLen = (c, t) => { const l = []; for (const e of c.MF.E) if (e.b && e.o === t && (l.length < 400)) { const p = e.b.p, a = e.v0 * 3, z = e.v1 * 3 - 3; l.push(Math.hypot(p[a] - p[z], p[a + 1] - p[z + 1], p[a + 2] - p[z + 2])); } l.sort((a, b) => a - b); return l.length ? clamp(l[Math.floor(l.length * .7)], 8, 62) : 28; };
   /* Umlegen: Gruppe hinten verankert, q = 0 liegt nach hinten, 1 = fertig nach vorn gelegt */
   function folder(c, x) {
-    const t = c.t0 || (c.rear ? "r." : "") + bare(x.t), sh = x.hang === "shell" || x.fold === "shell", es = c.MF.E.filter(e => e.o === (sh ? (c.rear ? "r." : "") + "body" : t) && (sh ? e.u === "shell" : true) && !(e.s && e.s.mat === "thread")), L = c.L, r = c.rng(t), a = sh ? L.xR : bare(x.t) === "case" ? L.xC[1] + 2 : r ? r.m : 40, b = c.front({fold: sh ? "shell" : 1, t: x.t}), A = c.P([a, 1.8, 0]), B = c.P([b, 1.8, 0]), D = norm(sub(B, A)), F = [D, norm(cross(Z, D)).map(v => -v), Z]; if (F[1][1] < 0) F[1] = mul(F[1], -1); F[2] = cross(F[0], F[1]); const g = new Grp(c, es);
-    return {g, a, set(q, up) { pose(g.M, A, {w: -(1 - q) * 2.86, D, F, s: [1, mix(.3, 1, ease(q * 1.5 - .5)), mix(.6, 1, q)], off: up ? [4 * up, 44 * up, 26 * up] : null}); }};
+    const t = c.t0 || (c.rear ? "r." : "") + bare(x.t), sh = x.hang === "shell" || x.fold === "shell", es = c.MF.E.filter(e => e.o === (sh ? (c.rear ? "r." : "") + "body" : t) && (sh ? e.u === "shell" : true) && !(e.s && e.s.mat === "thread")), L = c.L, r = c.rng(t), a = sh ? L.shp === "foam" ? 106 : L.xR : bare(x.t) === "case" ? L.xC[1] + 2 : bare(x.t) === "wing" && r ? c.arch(r) : r ? r.m : 40, b = c.front({fold: sh ? "shell" : 1, t: x.t}), A = c.P([a, 1.8, 0]), B = c.P([b, 1.8, 0]), D = norm(sub(B, A)), F = [D, norm(cross(Z, D)).map(v => -v), Z]; if (F[1][1] < 0) F[1] = mul(F[1], -1); F[2] = cross(F[0], F[1]); const g = new Grp(c, es);
+    /* CDC-Blase und Schaumstoff reichen hinter den Bindepunkt: das kurze Ende liegt so lange nach vorn oben auf dem Körper */
+    const long = bare(x.t) === "wing" || sh && L.shp === "foam", lift = long ? sh ? 0 : Math.max(0, c.R1(a) - 1) : 0;
+    return {g, a, set(q, up) { pose(g.M, A, {w: -(1 - q) * (long ? 3.02 : 2.86), D, F, s: [long && !sh ? mix(.62, 1, q) : 1, mix(.3, 1, ease(q * 1.5 - .5)), mix(.6, 1, q)], off: up || lift ? [4 * (up || 0), 44 * (up || 0) + lift * (1 - q), 26 * (up || 0)] : null}); }};
   }
   function hung(c, x) {
     const t = bare(x.t), z = c.zone(x), geo = x.hang === "shell" || GEO[t]; if (geo) return {init(c) { this.f = folder(c, x); }, draw(G, g, on) { this.f.set(0, 1 - on); }};
@@ -178,7 +187,7 @@ window.BENCH3D = (function () {
 
   /* ---------- Die Handgriffe ----------
      Jeder liefert {dur Sekunden je Textschritt, box Ausschnitt bei der Arbeit, draw(G, g, p, k, f)}: G zeichnet in der Welt, g auf dem geraden Schenkel, p = Schritt mit Fortschritt */
-  const DUR = {start: [2, 3, 4.6], bead: [5.5], lead: [5, 5], lay: [2.4, 3, 4], hang: [2.4, 3, 3.6], post: [8], wind: [8], dub: [2.4, 2.6, 7.5], loop: [2.6, 2.6, 8.5], twist: [2.6, 2.6, 3], rib: [7], palmer: [8], collar: [2.4, 2.4, 3.4, 7, 3.8], soft: [3.6, 5, 4], para: [8], spin: [2.8, 4.6, 6, 5.4], eyes: [2.8, 6, 4], whip: [3, 6.5, 5], fold: [5.6], back: [5], coat: [6], stick: [4.6], rear: [6], up: [7], over: [5.6]};
+  const DUR = {start: [2, 3, 4.6], bead: [5.5], lead: [5, 5], lay: [2.4, 3, 4], lay2: [4.4, 4.6], lay3: [3.6, 3.4, 4], altern: [2.8, 2.6, 11], hollow: [3.4, 3.4, 12], fwd: [4.4, 4.6], hang: [2.4, 3, 3.6], post: [8], wind: [8], dub: [2.4, 2.6, 7.5], loop: [2.6, 2.6, 8.5], twist: [2.6, 2.6, 3], rib: [7], palmer: [8], collar: [2.4, 2.4, 3.4, 7, 3.8], soft: [3.6, 5, 4], para: [8], spin: [2.8, 4.6, 6, 5.4], eyes: [2.8, 6, 4], whip: [3, 6.5, 5], fold: [5.6], back: [5], coat: [6], stick: [4.6], rear: [6], up: [7], over: [5.6]};
   const KIND = {};
   /* Aufteilung in Büschel: linke und rechte Seite, hintereinanderliegende Lagen */
   function bunches(es, sided) {
@@ -188,27 +197,70 @@ window.BENCH3D = (function () {
   /* Mitte der Wurzeln und mittlere Richtung (Welt) */
   function axis(es) { let C0 = [0, 0, 0], D = [0, 0, 0], n = 0, x = 0; for (const e of es) { const p = e.b ? e.b.p : e.s.geo.p, r = e.b ? e.b.r : e.s.r, a = e.b ? e.v0 * 3 : 0, z = e.b ? e.v1 * 3 - 3 : p.length - 3, A = [p[a], p[a + 1], p[a + 2]], d = sub([p[z], p[z + 1], p[z + 2]], A), l = len(d), w = e.b ? 1 : 40; if (e.b && l < 6 && es.length > 60) continue; C0 = add(C0, A, w); D = add(D, d, w / (l || 1)); x += r[a] * w; n += w; } n = n || 1; return {C: mul(C0, 1 / n), D: norm(D), k: len(D) / n, x: x / n}; }
 
+  /* Fasern eines Büschels schirmartig umlegen: gedreht wird um den Bindepunkt A, quer zur Richtung U; q = 0 Spitzen nach vorn, 1 = fertig nach hinten, k = wie eng das Bündel vorn ist */
+  const m4b = new T3.Matrix4();
+  function flip(M, A, D, U, q, k, off, fan, dx) {
+    const V = cross(D, U), th = PI * (1 - q); M.identity(); if (off) M.multiply(m4.makeTranslation(off[0], off[1], off[2])); m4b.makeBasis(v3(D), v3(U), v3(V)); M.multiply(m4.makeTranslation(A[0], A[1], A[2])).multiply(m4b).multiply(m4.makeRotationZ(th)).multiply(m4.makeScale(1, mix(-k, 1, q), mix(k, 1, q) + (fan || 0) * Math.sin(PI * q))); if (dx) M.multiply(m4.makeTranslation(-dx * (1 - q), 0, 0)); M.multiply(m4b.transpose()).multiply(m4.makeTranslation(-A[0], -A[1], -A[2])); return M;
+  }
+  /* Achse des Schenkels an der Stelle x: Punkt, Richtung nach hinten, oben, seitlich */
+  function shaft(c, x) { const A = c.P([x, 0, 0]), D = norm(sub(c.P([x + 6, 0, 0]), c.P([x - 6, 0, 0]))), N = norm(add(Y, D, -dot(Y, D))); return {A, D, N, S: cross(D, N)}; }
+  const rootAt = e => { const r = e.b.r, a = e.v0 * 3; return [r[a], r[a + 1], r[a + 2]]; };
+  /* Thunder Creek: oben und unten je ein Büschel, das bis zum Umklappen über das Öhr nach vorn zeigt */
+  function forward(c, on) {
+    const x = c.L.xHead[0] + 1, a = shaft(c, x), mid = e => { const p = e.b.p, v = ((e.v0 + e.v1) >> 1) * 3; return dot(sub([p[v], p[v + 1], p[v + 2]], a.A), a.N); }; const hk = (c.rear ? "r." : "") + "head", hd = c.fwd.filter(e => e.o === hk), wg = c.fwd.filter(e => e.o !== hk), far = hd.map(e => e.b.r[e.v1 * 3 - 3]).sort((p, q) => p - q), near = wg.map(e => rootAt(e)[0]).sort((p, q) => p - q), gap = hd.length && wg.length ? Math.max(0, near[near.length >> 1] - far[Math.floor(far.length * .6)] + 3) : 0;
+    c.fw = [1, -1].map(s => ({s, U: mul(a.N, s), g: [hd, wg].map(l => new Grp(c, l.filter(e => (mid(e) >= 0) === (s > 0))))})); c.fa = a; c.fx = x;
+    c.lean = (b, q, k, off) => b.g.forEach((g, j) => flip(g.M, a.A, a.D, b.U, q, k, off, .4, j ? gap : 0)); c.fw.forEach(b => { b.g.forEach(g => { g.on = on; }); c.lean(b, 0, .5); });
+  }
+  KIND.fwd = c => {
+    const x = c.fx + 2.6, w = c.tw / 2, r = c.R(x) - w, W = []; let at = c.x0; const n0 = [], n1 = []; [1, -1].forEach((s, j) => { W.push(...go(at, x + 2.4, c.R)); n0.push(cnt(W)); W.push([x + 2.4, x - 2.2, 5, y => r + w + (j ? 1.7 : .9)]); n1.push(cnt(W)); at = x - 2.2; });
+    const b = c.boxOf(c.fwd), e = c.fa.A[0]; return {dur: DUR.fwd, box: [2 * e - b[2], -44, e + 60, 40], draw(G, g, p) { let n = 0; c.fw.forEach((f, j) => { const u = clamp(p - j, 0, 1), on = P_(u, .02, .42), up = 1 - on; f.g.forEach(g => { g.on = u > 0; }); if (u > 0) { c.lean(f, 0, mix(.2, .5, P_(u, .7, .95)), [-10 * up, 46 * f.s * up, 26 * up]); n = (j ? n1[0] : 0) + (n0[j] - (j ? n1[0] : 0)) * L_(u, .36, .46) + 5 * L_(u, .46, .86); } }); thr(c, G, W, n); }};
+  };
+  /* rückwärts eingebundene Lagen: Spitzen nach vorn, umlegen, Fadenwall davor; dann weiter vorn die nächste */
+  KIND.hollow = c => {
+    const th = c.neu.filter(e => e.s && e.s.mat === "thread"), es = c.neu.filter(e => e.b), rest = c.neu.filter(e => e.s && !th.includes(e)), K = 8, w = c.tw / 2, lays = bunches(es).map(l => { const x = l.reduce((a, e) => a + rootAt(e)[0], 0) / l.length, a = shaft(c, x), G_ = Array.from({length: K}, () => []); l.forEach(e => { const q = rootAt(e); G_[Math.floor(((Math.atan2(q[2], q[1]) / TAU + 1 + .5 / K) % 1) * K) % K].push(e); }); return {x, a, es: l, sec: G_.map((s, i) => { const f = i / K * TAU; return {g: s.length ? new Grp(c, s) : null, U: norm(add(mul(a.N, Math.cos(f)), a.S, Math.sin(f)))}; })}; }), N = lays.length, W = []; let at = c.x0;
+    const dam = th.map(e => { const r = e.s.r; let x = 0, n = 0; for (let k = 0; k < r.length; k += 30) { x += r[k]; n++; } return {x: x / (n || 1), g: new Grp(c, [e], (x, y, z, u) => x == null ? u : .5)}; }), g3 = rest.length ? new Grp(c, rest) : null;
+    lays.forEach(l => { const r = c.R(l.x) - w; W.push(...go(at, l.x + 2.2, y => c.R(y) + .2)); l.n0 = cnt(W); W.push([l.x + 2.2, l.x - 1.6, 5, y => r + w + 1.1]); l.n1 = cnt(W); W.push([l.x - 1.6, l.x - 4.2, 2, y => r + w + .9], [l.x - 4.2, l.x - .4, 4, y => r + w + 1.3], [l.x - .4, l.x - 4, 4, y => r + w + 1.7]); l.n2 = cnt(W); at = l.x - 4; });
+    /* so weit nach vorn reichen die Spitzen */
+    const ext = Math.min(0, ...lays.map(l => { const b = c.boxOf(l.es); return b ? 2 * l.a.A[0] - b[2] : 0; })), B = c.boxOf(es) || [-10, -30, 120, 30];
+    return {dur: DUR.hollow, box: c.uni([Math.min(ext * .35, B[0]), Math.min(B[1], -40), B[2], Math.max(B[3], 34)], c.near(-10, 100)), draw(G, g, p) {
+      let n = 0; if (g3) g3.on = p > 2.9; lays.forEach((l, j) => {
+        /* t = 0…3: auflegen, festbinden, umlegen mit Wall */
+        const t = j === 0 ? p * 1.5 : clamp((p - 2) * (N - 1) - (j - 1), 0, 1) * 3, on = P_(t, .02, .7), up = 1 - on, q = P_(t, 1.55, 2.25), sp = mix(.12, .5, P_(t, 1.05, 1.5)); l.sec.forEach(s => { if (!s.g) return; s.g.on = t > 0; if (t > 0) flip(s.g.M, l.a.A, l.a.D, s.U, q, sp, up > 0 ? [-14 * up, 50 * up, 28 * up] : null, 3.2); });
+        if (t > 0) { const p0 = j ? lays[j - 1].n2 : 0; n = p0 + (l.n0 - p0) * L_(t, .5, .8) + (l.n1 - l.n0) * L_(t, .8, 1.5) + (l.n2 - l.n1) * L_(t, 2.15, 2.95); }
+        dam.forEach(d => { if (lays.reduce((a, b) => Math.abs(b.x - d.x) < Math.abs(a.x - d.x) ? b : a) === l) { d.g.N = L_(t, 2.5, 2.98); d.g.on = d.g.N > 0; } });
+      }); thr(c, G, W, n);
+    }};
+  };
+  /* Büschel, die nacheinander eingebunden werden: hinten beginnen, unten vor oben; Farblagen von unten nach oben */
+  function rows2(es, kind) {
+    const it = es.map(e => ({e, r: e.b ? rootAt(e) : [e.s.r[0], e.s.r[1], 0], t: e.b ? e.b.r[e.v1 * 3 - 2] : e.s.r[1]})), ys = it.map(q => q.r[1]).sort((a, b) => a - b), xs = it.map(q => q.r[0]).sort((a, b) => a - b), y0 = ys[Math.floor(ys.length * .01)], y1 = ys[Math.floor(ys.length * .99)], x0 = xs[Math.floor(xs.length * .02)], x1 = xs[Math.floor(xs.length * .98)], out = [];
+    if (kind === "lay3") for (let k = 0; k < 3; k++) out.push(it.filter(q => clamp(Math.floor((q.r[1] - y0) / ((y1 - y0) || 1) * 3), 0, 2) === k)); else if (kind === "altern") for (let k = 3; k >= 0; k--) for (const s of [-1, 1]) out.push(it.filter(q => clamp(Math.floor((q.r[0] - x0) / ((x1 - x0) || 1) * 4), 0, 3) === k && (q.t >= 0) === (s > 0)));
+    return out.filter(l => l.length).map(l => l.map(q => q.e));
+  }
+
   KIND.lay = (c, one) => {
-    const t = bare(c.m.t || ""), th = c.neu.filter(e => e.s && e.s.mat === "thread"), es = c.neu.filter(e => !(e.s && e.s.mat === "thread")), own = es.filter(e => e.o === c.t), rest = own.length ? es.filter(e => e.o !== c.t) : [], B = bunches(own.length ? own : es, t === "legs" && !/^(knot)$/.test((c.slot("legs") || {}).style || "")).map(l => { const a = axis(l), up = a.D[1] > .72 && a.k > .6; return Object.assign(a, {g: new Grp(c, l), up, hair: l.filter(e => e.b), F: frameOf(a.D)}); });
+    const t = bare(c.m.t || ""), th = c.neu.filter(e => e.s && e.s.mat === "thread"), es = c.neu.filter(e => !(e.s && e.s.mat === "thread")), own = es.filter(e => e.o === c.t), rest = own.length ? es.filter(e => e.o !== c.t) : [], seq = /^(lay2|lay3|altern)$/.test(c.kind), solo = t === "wing" && !seq && c.L.xW != null && !/^(loop|bubble|hollow|profile)$/.test(c.L.wst || ""), fluffy = solo && /^(cdc|marabou|hackletip)$/.test((c.slot("wing") || {}).material), ball = t === "body" && c.L.shp === "ball", knot = t === "legs" && (c.slot("legs") || {}).style === "knot", B = (solo || ball || knot ? [own.length ? own : es] : /^(lay3|altern)$/.test(c.kind) ? rows2(own.length ? own : es, c.kind) : bunches(own.length ? own : es, t === "legs" && !/^(knot)$/.test((c.slot("legs") || {}).style || ""))).map(l => { const a = axis(l), up = a.D[1] > .72 && a.k > .6, g = new Grp(c, l); /* ein Büschel am Bindepunkt: die Äste einer Feder sitzen am Kiel verteilt, gebunden wird nur unten */ if (solo) a.x = c.L.xW + 1; if (knot) { a.x = c.zone(c.m); a.C = c.P([a.x, c.R(a.x), 0]); l = l.filter(e => !e.b || Math.abs(rootAt(e)[0] - a.x) < 4); } if (fluffy) a.C = c.P([c.L.xW, c.R(c.L.xW), 0]); if (ball) { a.C = c.P([a.x, 0, 0]); a.D = norm(sub(c.P([a.x + 5, 0, 0]), c.P([a.x - 5, 0, 0]))); } return Object.assign(a, {g, up: up && !ball, hair: l.filter(e => e.b), F: frameOf(a.D)}); });
     const extra = rest.length ? new Grp(c, rest, (x, y, z, u) => x == null ? u : (x % 7) / 7) : null, tg = th.length ? new Grp(c, th, (x, y, z, u) => x == null ? u : .5) : null, hb = c.thick(c.m), w = c.tw / 2, W = []; let at = c.x0;
-    B.forEach(b => { const z = clamp(t === "tail" || t === "shuck" ? c.zone(c.m) : b.x, c.L.xHead[0] + 3, 97), r = c.R(z) - w; b.z = z; b.n0 = cnt(W); W.push(...go(at, z + 2.4, c.R)); b.n1 = cnt(W); W.push([z + 2.4, z - 2.6, 5, over1(r, hb, w)]); b.n2 = cnt(W); at = z - 2.6; });
-    const N = B.length, cs = B.map(b => { const l = b.hair.length > 90 ? b.hair.filter((e, k) => k % Math.ceil(b.hair.length / 90) === 0) : b.hair; return /^(tail|wing|legs|shuck|hackle|hackle2|gills)$/.test(t) && l.length > 6 ? l.map(e => { const p = e.b.p, q = e.b.c, a = e.v0 * 3; return {p: [p[a], p[a + 1], p[a + 2]], c: [q[a], q[a + 1], q[a + 2]], n: e.b.name}; }) : []; }), wide = t === "tail" || t === "shuck";
+    B.forEach(b => { b.s = c.kind === "altern" && b.C[1] + b.D[1] * 20 < c.P([b.x, 0, 0])[1] ? -1 : 1; });
+    B.forEach(b => { const z = clamp(t === "tail" || t === "shuck" ? c.zone(c.m) : b.x, c.L.xHead[0] + 3, 97), r = c.R(z) - w; b.z = z; b.n0 = cnt(W); W.push(...go(at, z + 2.4, c.R)); b.n1 = cnt(W); W.push([z + 2.4, z - 2.6, 5, b.s < 0 || ball ? x => r + w + (ball ? 5.6 : hb * .8) : over1(r, hb, w)]); b.n2 = cnt(W); at = z - 2.6; });
+    /* wo im Ablauf das Büschel j steht: 0…3 = auflegen, festbinden, aufstellen und abschneiden */
+    const N0 = B.length, N = seq ? 1 : N0, own3 = (p, j) => clamp((p <= 2 || N0 < 4 ? p * (c.kind === "lay2" ? N0 / 2 : c.kind === "lay3" ? N0 / 3 : 1) : 2 + (p - 2) * (N0 - 2)) - j, 0, 1) * 3, cs = B.map(b => { if (fluffy) return b.hair.slice(0, 40).map((e, k) => { const q = e.b.c, a = e.v0 * 3; return {p: add(b.C, [(k % 5) * .3 - .6, (k % 4) * .5, ((k * 7) % 9) * .4 - 1.6]), c: [q[a], q[a + 1], q[a + 2]], n: e.b.name}; }); const l = b.hair.length > 90 ? b.hair.filter((e, k) => k % Math.ceil(b.hair.length / 90) === 0) : b.hair; return /^(tail|wing|legs|shuck|hackle|hackle2|gills)$/.test(t) && l.length > 6 ? l.map(e => { const p = e.b.p, q = e.b.c, a = e.v0 * 3; return {p: [p[a], p[a + 1], p[a + 2]], c: [q[a], q[a + 1], q[a + 2]], n: e.b.name}; }) : []; }), wide = t === "tail" || t === "shuck";
     const nb = c.boxOf(es), box = c.uni(nb, c.near(c.zone(c.m) - 26, c.zone(c.m) + 20)), post = one && (c.slot("wing") || {}).style === "post";
-    return {dur: one ? DUR.post : DUR.lay, box, draw(G, g, p) {
-      if (one) p *= 3; const M = [];
+    return {dur: one ? DUR.post : DUR[c.kind] || DUR.lay, box, draw(G, g, p0) {
+      let p = one ? p0 * 3 : p0; const M = [];
       /* mehrere Büschel nacheinander: jedes hat seinen Abschnitt, die Windungen laufen durch */
       let n = 0; B.forEach((b, j) => {
-        const u = N === 1 ? p : p < 1 ? clamp(p * N - j, 0, 1) : clamp((p - 1) / 1.8 * N - j, 0, 1) * 1.8 + 1, m1 = N === 1 ? P_(p, 0, .85) : Math.max(P_(p, j / N * .9, (j + 1) / N * .9)), tie = N === 1 ? L_(p, .92, 1.08) * (b.n1 - b.n0) + L_(p, 1.12, 1.85) + 4 * L_(p, 2.05, 2.5) : L_(u, 1, 1.3) * (b.n1 - b.n0) + 5 * L_(u, 1.3, 2.4), fl = N === 1 ? P_(p, 2.05, 2.5) : P_(u, 1.6, 2.5), st = b.up ? N === 1 ? P_(p, 2.5, 2.8) : P_(u, 2.2, 2.8) : 1;
-        n = b.n0 + tie > n && (j === 0 || u > 1) ? b.n0 + tie : n; const up = 1 - m1, sq = b.k > .5 ? mix(.42, 1, b.up ? Math.max(fl * .3, st) : fl) : 1, lie = b.up ? (1 - st) * Math.max(0, b.C[1] - c.P([b.z, c.R(b.z) + .6, 0])[1]) : 0, off = [mix(6, 0, m1), 48 * up - lie, 30 * up]; b.g.on = m1 > 0 || j === 0; pose(b.g.M, b.C, {off, w: b.up ? (1 - st) * 1.36 : 0, D: b.D, F: b.F, s: [1, sq, sq]}); M.push(off);
+        if (seq) p = own3(p0, j); const u = N === 1 ? p : p < 1 ? clamp(p * N - j, 0, 1) : clamp((p - 1) / 1.8 * N - j, 0, 1) * 1.8 + 1, m1 = N === 1 ? P_(p, 0, .85) : Math.max(P_(p, j / N * .9, (j + 1) / N * .9)), tie = N === 1 ? L_(p, .92, 1.08) * (b.n1 - b.n0) + L_(p, 1.12, 1.85) + 4 * L_(p, 2.05, 2.5) : L_(u, 1, 1.3) * (b.n1 - b.n0) + 5 * L_(u, 1.3, 2.4), fl = N === 1 ? P_(p, 2.05, 2.5) : P_(u, 1.6, 2.5), st = b.up ? N === 1 ? P_(p, 2.5, 2.8) : P_(u, 2.2, 2.8) : 1;
+        n = seq ? p > .92 ? (j ? B[j - 1].n2 : 0) + (b.n0 - (j ? B[j - 1].n2 : 0)) * L_(p, .92, 1) + (tie - 0) : n : b.n0 + tie > n && (j === 0 || u > 1) ? b.n0 + tie : n; const up = 1 - m1, sq = b.k > .5 ? mix(fluffy ? .78 : .42, 1, b.up ? Math.max(fl * .3, st) : fl) : 1, lie = b.up ? (1 - st) * Math.max(0, b.C[1] - c.P([b.z, c.R(b.z) + .6, 0])[1]) : 0, off = [mix(6, 0, m1), 48 * up * b.s - lie, 30 * up]; b.g.on = seq ? p > 0 : m1 > 0 || j === 0; pose(b.g.M, b.C, {off, w: b.up ? (1 - st) * 1.36 : 0, D: b.D, F: b.F, s: ball ? /* Garn liegt als Bündel am Haken, erst nach dem Schneiden wird es zur Kugel */ [mix(1.3, 1, P_(p, 2.5, 2.92)), ...[1, 1].map(() => mix(.2, 1, P_(p, 2.5, 2.92)))] : [1, sq, sq]}); M.push(off);
         /* überstehende Enden vorn, bis sie abgeschnitten werden */
-        const cu = N === 1 ? P_(p, 2.72, 2.96) : P_(u, 2.4, 2.8), l0 = wide ? 13 : 10; if (cu < 1 && b.g.on) cs[j].forEach((q, k) => { const r1 = (k * 7 % 11) / 11, r2 = (k * 5 % 13) / 13, o = add(add(b.C, sub(q.p, b.C), .7), off), d = norm([(b.up ? 1 : -1), .10 + .5 * r1 * fl + .1, (r2 - .5) * (.3 + .8 * fl)]), L = Math.min(l0 * (.8 + .4 * r1), Math.max(3, b.z - c.L.xHead[0] + 2) + (b.up ? 6 : 0)), f = add([cu * -10 * r2, -90 * cu * cu, 12 * cu * r1], [0, 0, 0]); G.f(q.n).add([add(o, f), add(add(o, d, L * .5), f), add(add(o, d, L), f)], .8, mul(q.c, .9), .8, r1); });
+        const cu = N === 1 ? P_(p, 2.72, 2.96) : P_(u, 2.4, 2.8), l0 = wide ? 13 : 10; if (cu < 1 && b.g.on) cs[j].forEach((q, k) => { const r1 = (k * 7 % 11) / 11, r2 = (k * 5 % 13) / 13, o = add(add(b.C, sub(q.p, b.C), .7), off), d = norm([(b.up ? 1 : -1), (.10 + .5 * r1 * fl + .1) * b.s, (r2 - .5) * (.3 + .8 * fl)]), L = Math.min(l0 * (.8 + .4 * r1), Math.max(3, b.z - c.L.xHead[0] + 2) + (b.up ? 6 : 0)), f = add([cu * -10 * r2, -90 * cu * cu, 12 * cu * r1], [0, 0, 0]); G.f(q.n).add([add(o, f), add(add(o, d, L * .5), f), add(add(o, d, L), f)], .8, mul(q.c, .9), .8, r1); });
       });
-      const last = B[N - 1]; if (N === 1 ? p > 2.5 : p > 2.8) n = last ? last.n2 : 0; if (tg) tg.N = post ? P_(p, 2.72, 2.96) : clamp((N === 1 ? L_(p, 2.05, 2.5) : L_(p, 1.2, 2.8)), 0, 1); if (tg) tg.on = tg.N > 0; if (extra) { extra.N = L_(p, 2.5, 2.9); extra.on = extra.N > 0; }
+      const last = B[N0 - 1]; if (N === 1 ? p > 2.5 : p > 2.8) n = last ? last.n2 : 0; if (tg) tg.N = post ? P_(p, 2.72, 2.96) : clamp((N === 1 ? L_(p, 2.05, 2.5) : L_(p, 1.2, 2.8)), 0, 1); if (tg) tg.on = tg.N > 0; if (extra) { extra.N = L_(p, 2.5, 2.9); extra.on = extra.N > 0; }
       if (post && p > 2.72) { /* Sockel: der Faden läuft waagerecht um den Pfosten */ cord(G, wind(W, n).pts.map(c.P), c.tw); const V = [[4, 9.6, 6, 2.9]], q = 6 * L_(p, 2.72, 2.94); if (q < 6) { thr(c, G, V, q, {ax: [[c.L.xW, 0, 0], Y, X, Z]}); return; } }
       thr(c, G, W, n);
     }};
   };
-  KIND.post = c => KIND.lay(c, true);
+  KIND.post = c => KIND.lay(c, true); KIND.lay2 = KIND.lay3 = KIND.altern = c => KIND.lay(c);
 
   KIND.hang = c => {
     const h = hung(c, c.m), z = c.zone(c.m), post = c.m.tech === "para", two = c.m.tech === "palmer"; if (h.init) h.init(c); const w = c.tw / 2, r = c.R(z) - w, W = post ? [] : go(c.x0, z + 2.4, c.R).concat([[z + 2.4, z - 2.6, 5, over1(r, c.thick(c.m), w)]]), n0 = cnt(W) - 5, V = post ? [[4, 11, 5, 2.9], [11, 4.6, 4, 3.4]] : null, dur = post ? [6] : two ? [2.6, 5] : DUR.hang;
@@ -355,7 +407,7 @@ window.BENCH3D = (function () {
 
   KIND.back = c => {
     const th = c.neu.filter(e => e.s && e.s.mat === "thread"), es = c.neu.filter(e => !th.includes(e)), a = axis(es.filter(e => e.b).length ? es.filter(e => e.b) : es), hd = bare(c.m.t) === "head", hr = es.filter(e => e.b), so = es.filter(e => e.s), A = hd ? c.P([c.L.xHead[0] + 1, 0, 0]) : a.C, g0 = new Grp(c, hd ? hr : es), g2 = hd ? new Grp(c, so, (x, y, z, u) => x == null ? u : clamp(x / 40, 0, 1)) : null, g1 = new Grp(c, th, (x, y, z, u) => x == null ? u : .5), r = c.rng(c.t), z = hd ? (r ? r.b : 26) - 2 : c.zone(c.m), W = go(c.x0, z + 1.5, c.R1).concat([[z + 1.5, z - 1.5, 5, x => c.R1(x) + (hd ? 3 : 1)]]), n = cnt(W), D = norm(sub(c.P([30, 0, 0]), c.P([0, 0, 0]))), F = frameOf(D);
-    return {dur: DUR.back, box: c.uni(c.boxOf(c.neu), c.near(-30, 60)), draw(G, g, f) { const q = P_(f, .1, .55), k = L_(f, .58, .88); /* wie ein Schirm, der umklappt: Spitzen zeigen erst nach vorn, dann nach hinten */ if (hd) pose(g0.M, A, {D, F, s: [mix(-1.05, 1, q), 1 + 1.5 * Math.sin(q * PI), 1 + 1.5 * Math.sin(q * PI)]}); else pose(g0.M, A, {w: (1 - q) * 2.6, D: a.D, F: frameOf(a.D), s: [1, mix(.5, 1, q), mix(.5, 1, q)]}); if (g2) { g2.N = L_(f, .7, .95); g2.on = f > .7; } g1.N = k; g1.on = k > 0; thr(c, G, W, (n - 5) * L_(f, .02, .1) + 5 * k); }};
+    return {dur: DUR.back, box: c.fw ? c.near(-70, 90, -60, 66) : c.uni(c.boxOf(c.neu), c.near(-30, 60)), draw(G, g, f) { const q = P_(f, .1, .55), k = L_(f, .58, .88); if (c.fw) c.fw.forEach(b => c.lean(b, q, .5)); /* wie ein Schirm, der umklappt: Spitzen zeigen erst nach vorn, dann nach hinten */ if (hd) pose(g0.M, A, {D, F, s: [mix(-1.05, 1, q), 1 + 1.5 * Math.sin(q * PI), 1 + 1.5 * Math.sin(q * PI)]}); else pose(g0.M, A, {w: (1 - q) * 2.6, D: a.D, F: frameOf(a.D), s: [1, mix(.5, 1, q), mix(.5, 1, q)]}); if (g2) { g2.N = L_(f, .7, .95); g2.on = f > .7; } g1.N = k; g1.on = k > 0; thr(c, G, W, (n - 5) * L_(f, .02, .1) + 5 * k); }};
   };
 
   /* Harz oder Lack: ein Tropfen läuft an der Nadel entlang über das Teil */
