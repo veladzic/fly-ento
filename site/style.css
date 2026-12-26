@@ -752,6 +752,22 @@ button.bcard{cursor:pointer}.bcard:hover{border-color:var(--water-e);box-shadow:
 .wb-tab{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:14px}
 .wb-steps{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:18px;align-items:start}
 .ws-nav{display:flex;align-items:center;justify-content:space-between;margin-top:4px;font-size:14px;font-weight:600;color:var(--soft)}
+.ws-go{width:100%;margin-top:8px}
+/* Bindemodus: immer dunkel wie der Bindetisch */
+.bb{position:fixed;inset:0;z-index:90;color-scheme:dark;display:grid;grid-template:"h" auto "s" minmax(0,1.15fr) "p" minmax(0,1fr) "n" auto/minmax(0,1fr);background:#1D1916;color:#F6F1E7;overscroll-behavior:contain}
+.bb-h{grid-area:h;display:flex;align-items:center;gap:10px;padding:6px 14px 6px 6px;min-width:0}.bb-h>div{min-width:0;line-height:1.25}.bb-h b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:17px}
+.bb button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}.bb button:focus-visible{outline:2px solid #BEE8F6;outline-offset:-3px}.bb-i{flex:none;width:46px;height:46px;display:grid;place-items:center;border-radius:12px}.bb-i:hover{background:rgba(255,255,255,.1)}
+.bb-w{display:flex;align-items:center;gap:6px;min-height:17px;font-size:13px;color:#C9C2B4}.bb-w:not(:empty)::before{content:"";width:9px;height:9px;border-radius:50%;background:#6FCB8B}.bb-w.off::before{background:#E0A03C}
+.bb-s{grid-area:s;position:relative;min-height:0;overflow:hidden;background:radial-gradient(ellipse at 45% 30%,#3D342F,#2B2521 75%)}.bb-v{position:absolute;inset:0}.bb-v>canvas,.bb-v>img{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:contain;display:block}.bb-v>canvas{touch-action:none;cursor:grab}
+.bb-l{position:absolute;inset:0;margin:0;padding:20px;display:grid;place-items:center;text-align:center;color:#EADFCB}.bb-hint{position:absolute;left:12px;right:12px;bottom:8px;margin:0;text-align:center;font-size:13px;color:rgba(255,255,255,.75);text-shadow:0 1px 3px rgba(0,0,0,.7);pointer-events:none}
+#bbM{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .35s;filter:blur(1.2px) drop-shadow(0 0 8px rgba(150,220,245,.8))}#bbM.on{opacity:1}
+.bb-p{grid-area:p;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#5A5048 transparent;padding:0 18px 14px;touch-action:pan-y}.bb-bar{position:sticky;top:0;display:flex;gap:4px;margin:0 -4px;padding:0 4px;background:#1D1916}.bb-bar button{flex:1;min-width:18px;height:32px;padding:0;display:grid;align-items:center}.bb-bar i{height:6px;border-radius:4px;background:#453C35}.bb-bar .done i{background:#5E8FA3}.bb-bar .on i{background:#BEE8F6}
+#bbX small{font-size:14px;color:#C9C2B4;font-weight:600}#bbX p{margin:3px 0 12px;font-size:clamp(20px,5.6vw,27px);line-height:1.32;font-weight:600;text-wrap:pretty}#bbX .bb-tip{font-size:16px;font-weight:400;color:#DDD5C6}
+#bbX ul{list-style:none;margin:0 0 12px;padding:0;display:grid;gap:7px;font-size:16px;line-height:1.35;color:#DDD5C6}#bbX li{display:flex;gap:10px;align-items:flex-start}#bbX li i{flex:none;width:18px;height:18px;margin-top:2px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}#bbX li b{color:#F6F1E7}
+.bb-n{grid-area:n;display:grid;grid-template-columns:1fr 2fr;gap:10px;padding:8px 14px calc(12px + env(safe-area-inset-bottom))}.bb-n button{min-height:66px;border-radius:16px;background:#362E28;display:flex;align-items:center;justify-content:center;gap:8px;font-size:18px;font-weight:700}.bb-n button:disabled{opacity:.35;cursor:default}.bb-n .go{background:#2C7C99;color:#fff}.bb-n .go svg{transform:scaleX(-1)}.bb-n .end{background:#2F7F4C}.bb-n .end svg{display:none}
+@media(min-width:700px) and (min-aspect-ratio:1/1){.bb{grid-template:"h h" auto "s p" minmax(0,1fr) "s n" auto/minmax(0,1.5fr) minmax(300px,1fr)}.bb-p{padding-top:6px}}
+@media(max-height:480px){.bb-n button{min-height:52px}.bb-h{padding-block:2px}#bbX p{font-size:19px}}
+@media(prefers-reduced-motion:reduce){#bbM{transition:none}}
 .ws-list{list-style:none;margin:0;padding:0;display:grid;gap:2px}
 .ws-list button{display:flex;gap:10px;align-items:baseline;width:100%;text-align:left;border:0;background:none;border-radius:10px;padding:8px 10px;font-size:15px;cursor:pointer}
 .ws-list button:hover{background:var(--s1)}

@@ -287,7 +287,7 @@
     const r = rowOf(id); if (!r) return false; const { f, p } = r, c = recipeOf(r), dlg = $("#dlg");
     $("#dlgBody").innerHTML = `<div class="fs"><div class="dh"><div class="eb mono">${E(p[1])} · ${ERA[f.era]} · ${FB.DIFF[f.diff]}</div><h2 id="dlgTitle">${E(f.name)}</h2><div class="s">${E(f.tag)}</div></div>
       <div class="db"><div><div class="bthumb fs-pic">${picHtml(f.id, true, f.name)}</div>${c ? recPhoto(c) : ""}${factsHtml(r)}</div>
-      <div>${recipeHtml(r)}<div class="actions"><button type="button" class="btn pri" data-bopen="${f.id}">${T("Im Baukasten öffnen", "Open in the builder")}</button><button type="button" class="btn" data-bopen="${f.id}" data-to="steps">${T("Schritte in 3D", "Steps in 3D")}</button></div></div></div></div>`;
+      <div>${recipeHtml(r)}<div class="actions"><button type="button" class="btn pri" data-bopen="${f.id}">${T("Im Baukasten öffnen", "Open in the builder")}</button><button type="button" class="btn" data-bopen="${f.id}" data-to="bench">${T("Bindemodus", "Tying mode")}</button></div></div></div></div>`;
     dlg.classList.remove("hidden"); lockBody(); dlg.scrollTop = 0; $("#dlgX").focus({ preventScroll: true }); return true;
   }
   let thumbObs = null;
@@ -403,14 +403,15 @@
   function stepViewHtml() {
     const { steps, parts, i } = stepsHtml(), last = i === steps.length - 1;
     const mats = k => (parts[k] || []).map(t0 => { const t = slotName(t0), s = t0 === "r.hook" ? backHook() : slotOf(st.build, t); return s && isOn(s) ? `<li><b>${E(t0 === "r.hook" ? T("Haken hinten", "Rear hook") : short(FB.SLOT_DEFS[t].n))}:</b> ${E(partText(s))}</li>` : ""; }).join("");
-    return `<div class="wb-steps"><div class="ws-l"><div class="bstage sm" id="bStepStage"></div><div class="ws-nav"><button type="button" class="wb-ib" data-step="-1" ${i === 0 ? "disabled" : ""} aria-label="${T("Schritt zurück", "Previous step")}">${ICON.back}</button><span>${T(`Schritt ${i + 1} von ${steps.length}`, `Step ${i + 1} of ${steps.length}`)}</span><button type="button" class="wb-ib flip" data-step="1" ${last ? "disabled" : ""} aria-label="${T("Schritt weiter", "Next step")}">${ICON.back}</button></div></div>
+    return `<div class="wb-steps"><div class="ws-l"><div class="bstage sm" id="bStepStage"></div><div class="ws-nav"><button type="button" class="wb-ib" data-step="-1" ${i === 0 ? "disabled" : ""} aria-label="${T("Schritt zurück", "Previous step")}">${ICON.back}</button><span>${T(`Schritt ${i + 1} von ${steps.length}`, `Step ${i + 1} of ${steps.length}`)}</span><button type="button" class="wb-ib flip" data-step="1" ${last ? "disabled" : ""} aria-label="${T("Schritt weiter", "Next step")}">${ICON.back}</button></div><button type="button" class="btn pri ws-go" data-bench="1">${T("Bindemodus im Vollbild", "Full-screen tying mode")}</button></div>
       <ol class="ws-list">${steps.map((t, k) => `<li class="${k === i ? "on" : ""}"><button type="button" data-gostep="${k}" ${k === i ? 'aria-current="step"' : ""}><i>${k + 1}</i><span>${E(t)}</span></button>${k === i ? `<ul>${mats(k)}</ul>` : ""}</li>`).join("")}</ol></div>`;
   }
 
+  const uptoStep = (parts, i) => new Set(parts.slice(0, i + 1).flat());
   function paintStep() {
     const el = $("#bStepStage"); if (!el) return;
-    const { steps, parts, i } = stepsHtml(), set = new Set(); for (let k = 0; k <= i; k++) (parts[k] || []).forEach(t => set.add(t));
-    paintFly(el, st.flyId, st.build.slots.map(s => ({ ...s })), { only: i === steps.length - 1 ? null : set, big: true, N: 72, label: steps[i] });
+    const { steps, parts, i } = stepsHtml();
+    paintFly(el, st.flyId, st.build.slots.map(s => ({ ...s })), { only: i === steps.length - 1 ? null : uptoStep(parts, i), big: true, N: 72, label: steps[i] });
   }
   function aboutHtml() {
     const r = st.flyId && rowOf(st.flyId); if (!r) return ""; const c = recipeOf(r);
@@ -434,6 +435,69 @@
       <div id="bWarn"></div></div>
       <div class="wb-tabs" role="group">${tabsOf().map(([k, n]) => `<button type="button" class="${st.tab === k ? "on" : ""}" aria-pressed="${st.tab === k}" data-tab="${k}">${n}</button>`).join("")}</div><div class="wb-tab" id="bTab"></div>`;
   }
+
+  /* ---------- Bindemodus: ein Schritt groß über den ganzen Bildschirm, das Display bleibt an ---------- */
+  let bench = null; /* {el, v, only, wl, t} */
+  const newIn = i => new Set((stepsHtml().parts[i] || []).map(slotName));
+  function openBench() {
+    if (bench || !st.build) return; const el = document.createElement("div"), me = bench = { el, v: null, only: null, wl: null, t: 0 };
+    el.className = "bb"; el.setAttribute("role", "dialog"); el.setAttribute("aria-modal", "true"); el.setAttribute("aria-labelledby", "bbT");
+    el.innerHTML = `<header class="bb-h"><button type="button" class="bb-i" data-bb="x" aria-label="${T("Bindemodus schließen", "Close tying mode")}">${ICON.x}</button><div><b id="bbT">${E(st.name)}</b><span class="bb-w" id="bbW" role="status"></span></div></header>
+      <div class="bb-s"><div class="bb-v" id="bbV"><p class="bb-l">${T("Ansicht wird geladen …", "Loading view …")}</p></div><canvas id="bbM" aria-hidden="true"></canvas><p class="bb-hint" id="bbH"></p></div>
+      <div class="bb-p" id="bbP"><div class="bb-bar" id="bbB"></div><div id="bbX" aria-live="polite"></div></div>
+      <div class="bb-n"><button type="button" data-bb="-1" id="bbPrev">${ICON.back}<span>${T("Zurück", "Back")}</span></button><button type="button" class="go" data-bb="1" id="bbNext"><span></span>${ICON.back}</button></div>`;
+    /* eigener Eintrag im Verlauf: die Zurück-Taste am Handy schließt den Bindemodus und verlässt nicht die Seite */
+    history.pushState({ bench: 1 }, ""); lockBody(); document.body.appendChild(el); benchStep(); $("#bbNext").focus({ preventScroll: true }); sync3D(); wakeOn();
+    el.addEventListener("click", e => { const b = e.target.closest("[data-bb]"); if (!b) return; if (b.dataset.bb === "x") closeBench(); else if (b.dataset.bb === "go") { st.step = +b.dataset.k; benchStep(); } else turnBench(+b.dataset.bb); });
+    /* wischen auf dem Text blättert, auf dem Bild dreht es die Fliege */
+    const p = $("#bbP"); let sx = 0, sy = 0; p.addEventListener("pointerdown", e => { sx = e.clientX; sy = e.clientY; }); p.addEventListener("pointerup", e => { const x = e.clientX - sx, y = e.clientY - sy; if (Math.abs(x) > 50 && Math.abs(x) > 1.6 * Math.abs(y)) turnBench(x < 0 ? 1 : -1, true); });
+    const flat = () => { const v = $("#bbV"); if (bench !== me || !v) return; const f = st.flyId && FLY(st.flyId); v.innerHTML = f ? picHtml(f.id, true, f.name) : `<p class="bb-l">${T("Die 3D-Ansicht läuft auf diesem Gerät gerade nicht. Die Schritte kannst du trotzdem lesen.", "The 3D view is not running on this device right now. You can still read the steps.")}</p>`; $("#bbH").textContent = f ? T("Fertige Fliege, die 3D-Ansicht läuft hier gerade nicht", "Finished fly, the 3D view is not running here right now") : ""; };
+    if (noGL) { flat(); return; }
+    loadFly().then(() => {
+      if (bench !== me) return; const v = $("#bbV");
+      me.v = FlyRender.view(v, { build: st.build, only: me.only, spin: true, side: true, label: st.name, onready: () => { [...v.children].forEach(x => { if (x !== me.v.cv) x.remove(); }); $("#bbH").textContent = T("Wischen dreht, Tippen zeigt das Neue", "Swipe to rotate, tap to see what is new"); }, onpick: glow, onmove: unglow, onfail: () => { noGL = true; me.v = null; flat(); } }); sync3D(); glow();
+    }).catch(flat);
+  }
+  function benchStep() {
+    const { steps, parts, i } = stepsHtml(), last = i === steps.length - 1, r = st.flyId && rowOf(st.flyId), c = r && recipeOf(r), me = bench; if (!me) return; st.step = i;
+    const mats = (parts[i] || []).map(t0 => { const t = slotName(t0), s = t0 === "r.hook" ? backHook() : slotOf(st.build, t); return s && isOn(s) ? `<li><i style="background:${dotBg(s)}"></i><span><b>${E(t0 === "r.hook" ? T("Haken hinten", "Rear hook") : short(FB.SLOT_DEFS[t].n))}</b> ${E(partText(s))}</span></li>` : ""; }).join("");
+    $("#bbB").innerHTML = steps.map((x, k) => `<button type="button" data-bb="go" data-k="${k}" class="${k < i ? "done" : k === i ? "on" : ""}" aria-label="${T(`Schritt ${k + 1}`, `Step ${k + 1}`)}"${k === i ? ' aria-current="step"' : ""}><i></i></button>`).join("");
+    $("#bbX").innerHTML = `<small>${T(`Schritt ${i + 1} von ${steps.length}`, `Step ${i + 1} of ${steps.length}`)}</small><p>${E(steps[i])}</p>${mats ? `<ul>${mats}</ul>` : ""}${last && c && c.tip ? `<p class="bb-tip"><b>${T("Tipp", "Tip")}:</b> ${E(c.tip)}</p>` : ""}`;
+    $("#bbP").scrollTop = 0; $("#bbPrev").disabled = !i; $("#bbNext").classList.toggle("end", last); $("#bbNext span").textContent = last ? T("Fertig", "Done") : T("Weiter", "Next");
+    const l = $("#bbB .on"); if (l && l.scrollIntoView) $("#bbB").scrollLeft = l.offsetLeft - 60;
+    me.only = last ? null : uptoStep(parts, i); if (me.v) { me.v.update(st.build, me.only); me.v.cv.setAttribute("aria-label", steps[i]); glow(); }
+  }
+  function turnBench(d, swipe) { const n = stepsHtml().steps.length; if (d > 0 && st.step >= n - 1) { if (!swipe) closeBench(); return; } st.step = Math.max(0, st.step + d); benchStep(); }
+  const unglow = () => { if (!bench) return; clearTimeout(bench.t); const m = $("#bbM"); if (m) m.classList.remove("on"); };
+  /* kurz aufleuchten lassen, was in diesem Schritt dazukommt: Raster dieses Schritts minus Raster des vorigen */
+  function glow() {
+    unglow(); const me = bench; if (!me || !me.v || !st.step) return; let n = 0;
+    const go = () => {
+      const v = me.v; if (bench !== me || !v) return; if (!v.drawn || v.only !== me.only || v.n < 4) { if (++n < 60) me.t = setTimeout(go, 90); return; }
+      const names = newIn(st.step), now = v.parts(); if (!now) return; const keep = v.only; v.only = uptoStep(stepsHtml().parts, st.step - 1); v.grid = null; const old = v.parts(); v.only = keep; v.grid = null;
+      const bits = g => g.names.reduce((s, x, k) => names.has(x) ? s | 1 << k : s, 0), a = bits(now), b = bits(old), m = $("#bbM"); if (!drawMask(m, now.gw, now.gh, k => now.all[k] & a && !(old.all[k] & b))) return;
+      m.classList.add("on"); me.t = setTimeout(unglow, 1700);
+    };
+    me.t = setTimeout(go, 160);
+  }
+  function closeBench() { if (history.state && history.state.bench) history.back(); else shutBench(); }
+  function shutBench() {
+    const me = bench; if (!me) return; clearTimeout(me.t); if (me.v) me.v.destroy(); if (me.wl) me.wl.release().catch(() => {}); bench = null; me.el.remove(); unlockBody(); sync3D(); if (st.view === "build") paintSide();
+    const b = host.querySelector("[data-bench]"); if (b) b.focus({ preventScroll: true });
+  }
+  addEventListener("popstate", shutBench);
+  /* Display wach halten; das Gerät hebt die Sperre auf, sobald die Seite im Hintergrund ist, danach neu anfordern */
+  async function wakeOn() {
+    const me = bench; if (!me || me.wl || document.hidden) return; let ok = false;
+    try { const l = await navigator.wakeLock.request("screen"); if (bench !== me) { l.release(); return; } me.wl = l; ok = true; l.addEventListener("release", () => { if (me.wl === l) me.wl = null; }); } catch (e) { /* zu alt oder Akkusparmodus: unten steht, dass es ausgehen kann */ }
+    const w = $("#bbW"); if (bench === me && w) { w.textContent = ok ? T("Display bleibt an", "Screen stays on") : T("Display kann ausgehen", "Screen may turn off"); w.classList.toggle("off", !ok); }
+  }
+  document.addEventListener("keydown", e => {
+    if (!bench) return; const k = e.key, d = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[k];
+    if (k === "Escape") { e.stopPropagation(); closeBench(); return; }
+    if (d && !e.ctrlKey && !e.altKey && !e.metaKey) { e.preventDefault(); e.stopPropagation(); turnBench(d, true); return; }
+    if (k === "Tab") { const l = [...bench.el.querySelectorAll("button:not(:disabled),canvas[tabindex]")], a = l[0], z = l[l.length - 1], out = !bench.el.contains(document.activeElement); if (out || (e.shiftKey ? document.activeElement === a : document.activeElement === z)) { e.preventDefault(); (e.shiftKey ? z : a).focus(); } }
+  }, true);
 
   function shopText() {
     const b = st.build, L = [T(`Einkaufsliste: ${st.name}`, `Shopping list: ${st.name}`), `${FB.TYPES[flyType()]}`, ""];
@@ -488,13 +552,18 @@
   /* Umriss und leichter Schein über dem Teil; x, y = Mauszeiger, sonst sitzt der Name über dem Teil */
   function showMask(t, x, y) {
     const cv = $("#bMask"), tip = $("#bTip"), v = stageV && stageV.v, g = v && v.drawn ? v.parts() : null, n = g ? g.names.indexOf(t) : -1; clearTimeout(maskT); if (n < 0) { hideMask(); return; }
-    const W = g.gw, H = g.gh, inn = new Uint8Array(W * H), grow = (a, r, want) => { const o = new Uint8Array(W * H); for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { let hit = want ? 0 : 1; for (let q = -r; q <= r; q++) for (let p = -r; p <= r; p++) { const u = i + p, w = j + q, k = u < 0 || w < 0 || u >= W || w >= H ? 0 : a[w * W + u]; if (want ? k : !k) { hit = want ? 1 : 0; q = p = 9; } } o[j * W + i] = hit; } return o; };
-    let sx = 0, sy = H, m = 0; for (let k = 0; k < inn.length; k++) if (g.all[k] >>> n & 1) { inn[k] = 1; m++; sx += k % W; sy = Math.min(sy, k / W | 0); }
-    if (!m) { hideMask(); return; }
+    const W = g.gw, H = g.gh, c = drawMask(cv, W, H, k => g.all[k] >>> n & 1); if (!c) { hideMask(); return; }
+    cv.classList.add("on");
+    tip.textContent = short(FB.SLOT_DEFS[t].n); tip.hidden = false; const px = x == null ? c[0] / W * g.w : x, py = x == null ? c[1] / H * g.h - 8 : y - 14; tip.style.left = Math.max(50, Math.min(g.w - 50, px)) + "px"; tip.style.top = Math.max(26, py) + "px";
+  }
+  /* Umriss und Schein aller Felder, für die on(k) gilt; liefert Mitte und oberen Rand */
+  function drawMask(cv, W, H, on) {
+    const inn = new Uint8Array(W * H), grow = (a, r, want) => { const o = new Uint8Array(W * H); for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { let hit = want ? 0 : 1; for (let q = -r; q <= r; q++) for (let p = -r; p <= r; p++) { const u = i + p, w = j + q, k = u < 0 || w < 0 || u >= W || w >= H ? 0 : a[w * W + u]; if (want ? k : !k) { hit = want ? 1 : 0; q = p = 9; } } o[j * W + i] = hit; } return o; };
+    let sx = 0, sy = H, m = 0; for (let k = 0; k < inn.length; k++) if (on(k)) { inn[k] = 1; m++; sx += k % W; sy = Math.min(sy, k / W | 0); }
+    if (!m) return null;
     const full = grow(grow(inn, 2, true), 1, false), core = grow(full, 1, false); cv.width = W; cv.height = H; const cx = cv.getContext("2d"), im = cx.createImageData(W, H);
     for (let k = 0; k < full.length; k++) if (full[k]) { im.data[k * 4] = 190; im.data[k * 4 + 1] = 232; im.data[k * 4 + 2] = 246; im.data[k * 4 + 3] = core[k] ? 46 : 225; }
-    cx.putImageData(im, 0, 0); cv.classList.add("on");
-    tip.textContent = short(FB.SLOT_DEFS[t].n); tip.hidden = false; const px = x == null ? sx / m / W * g.w : x, py = x == null ? sy / H * g.h - 8 : y - 14; tip.style.left = Math.max(50, Math.min(g.w - 50, px)) + "px"; tip.style.top = Math.max(26, py) + "px";
+    cx.putImageData(im, 0, 0); return [sx / m, sy];
   }
   const near2 = (x, y) => { const v = stageV && stageV.v; return v && v.drawn ? v.pickAt(x, y).filter(t => isOn(slotOf(st.build, t))) : []; };
   /* zweiter Klick auf dieselbe Stelle: das Teil darunter */
@@ -620,6 +689,7 @@
     if ((b = t.closest("[data-add]"))) { const ty = b.dataset.add; edit(() => { let s = slotOf(st.build, ty); if (s) delete s.enabled; else { s = defaultSlot(ty, flyType()); st.build.slots.push(s); st.build.slots.sort(bySlot); } if (ty === "rear") { const l = FB.SIZES, h = slotOf(st.build, "hook"); s.size = l[Math.min(l.length - 1, l.indexOf(h.size) + 1)]; } st.sel = ty; st.cf = "color"; if (ty === "hackle" && /^(parachute|vee)$/.test(s.style)) addPost(); }); $("#bInsp").scrollTop = 0; return; }
     if ((b = t.closest("[data-tab]"))) { st.tab = b.dataset.tab; host.querySelectorAll("[data-tab]").forEach(x => { x.classList.toggle("on", x === b); x.setAttribute("aria-pressed", x === b); }); const m = $("#bTab"); if (m) m.innerHTML = ""; paintSide(); return; }
     if ((b = t.closest("[data-step]"))) { st.step = Math.max(0, st.step + parseInt(b.dataset.step, 10)); paintSide(); return; }
+    if (t.closest("[data-bench]")) { openBench(); return; }
     if ((b = t.closest("[data-gostep]"))) { st.step = parseInt(b.dataset.gostep, 10); paintSide(); return; }
     if ((b = t.closest("[data-open]"))) { openGroup(b.dataset.open); return; }
     if ((b = t.closest("[data-act]"))) {
@@ -676,12 +746,13 @@
   document.addEventListener("click", e => {
     let b = e.target.closest("[data-sheet]"); if (b) { openSheet(b.dataset.sheet); return; }
     b = e.target.closest("[data-bopen]"); if (!b) return; if (onBuilder && st.view === "catalog") st.y = pageY(); openBuilder(b.dataset.bopen);
+    if (b.dataset.to === "bench") { openBench(); return; }
     if (b.dataset.to) { st.tab = b.dataset.to; draw(); const n = host.querySelector(".wb-tabs"); if (n) scrollTo({ top: n.getBoundingClientRect().top + scrollY - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--pmt")) || 60) - 8, behavior: "instant" }); }
   });
   const prev = window.onTab;
   /* 3D nur rechnen, wenn man es sieht: ein anderer Reiter oder ein verstecktes Fenster pausiert die Zeichenschleife */
   let onBuilder = location.hash === "#builder";
-  function sync3D() { const p = document.hidden || !onBuilder; if (window.FlyRender) FlyRender.views.forEach(v => v.pause(p)); }
+  function sync3D() { const p = document.hidden || !onBuilder; if (window.FlyRender) FlyRender.views.forEach(v => v.pause(p || !!bench && v !== bench.v)); if (!p) wakeOn(); }
   window.onTab = tab => { if (prev) prev(tab); onBuilder = tab === "builder"; if (onBuilder && !host.dataset.ready) { host.dataset.ready = "1"; draw(); } sync3D(); };
   document.addEventListener("visibilitychange", sync3D);
   if (location.hash === "#builder") { host.dataset.ready = "1"; draw(); }
