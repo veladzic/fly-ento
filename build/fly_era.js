@@ -19,6 +19,7 @@ const ERA = {
 };
 module.exports = flies => {
   const of = {}; for (const k in ERA) ERA[k].forEach(id => { if (of[id]) throw new Error("Zeitstil doppelt: " + id); of[id] = k; });
+  require("./insect_flies.js").NEW2.forEach(f => { of[f.id] = f.era0; });
   flies.forEach(f => { if (!of[f.id]) throw new Error("Zeitstil fehlt: " + f.id); f.era = of[f.id]; });
   Object.keys(of).forEach(id => { if (!flies.some(f => f.id === id)) throw new Error("Zeitstil ohne Muster: " + id); });
 };

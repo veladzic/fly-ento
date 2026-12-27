@@ -12,16 +12,16 @@ const FUR = M("fur", "Fellhaare in der Dubbingschlaufe", "Fur in a dubbing loop"
 /* neue Materialien, immer am Ende der Liste: builder-data-en.js zählt nach Position */
 const MATS = {
   tail: [M("biot", "Biots (gegabelt)", "Biots (forked)"), M("moose", "Moose-Haar", "Moose hair"), M("elk", "Elkhaar (Wapiti)", "Elk hair"), M("bucktail", "Bucktail", "Bucktail"), WOODDUCK, M("microfib", "Microfibetts (gespreizt)", "Microfibetts (split)"), M("rabbit", "Kaninchenstreifen", "Rabbit strip"), RUBBER, M("zelon", "Zelon (Schuck)", "Zelon (shuck)"),
-    M("cdl", "Coq de León (gesprenkelt)", "Coq de León (speckled)"), M("tippet", "Goldfasan-Tippets", "Golden pheasant tippets"), M("yarn", "Wolle / Garn", "Wool / yarn"), PARTRIDGE, CDC, MALLARD, CALFTAIL, CRAFTFUR, FOX, DEER, FLASHABOU, EP, NAYAT],
+    M("cdl", "Coq de León (gesprenkelt)", "Coq de León (speckled)"), M("tippet", "Goldfasan-Tippets", "Golden pheasant tippets"), M("yarn", "Wolle / Garn", "Wool / yarn"), PARTRIDGE, CDC, MALLARD, CALFTAIL, CRAFTFUR, FOX, DEER, FLASHABOU, EP, NAYAT, OSTRICH],
   body: [M("thread", "Bindefaden", "Tying thread"), M("wire", "Draht", "Wire"), M("quill", "Gestreifter Pfauenkiel", "Stripped peacock quill"), M("deerhair", "Rehhaar (gesponnen, geschnitten)", "Deer hair (spun, trimmed)"), M("crystal", "Crystal-Chenille", "Crystal chenille"), M("brush", "Glitzer-Dubbing (Schlaufe)", "Flash dubbing (loop)"), M("rabbit", "Kaninchenstreifen (gewickelt)", "Rabbit strip (wrapped)"), M("mop", "Mopp-Chenille", "Mop chenille"), M("yarn", "Eigarn (Glo-Bug-Garn)", "Egg yarn (Glo Bug yarn)"), M("pearl", "Perlmutt-Tinsel", "Pearl tinsel"), BODYBIOT, ICEDUB, SEALFUR, OSTRICH, BODYCDC, VINYL],
   rib: [M("pearl", "Perlmutt-Tinsel", "Pearl tinsel"), M("krystal", "Krystal Flash", "Krystal Flash"), M("thread", "Bindefaden", "Tying thread")],
   thorax: [ICEDUB, SEALFUR, OSTRICH, BODYCDC, PHEASANT, M("chenille", "Chenille", "Chenille"), M("crystal", "Crystal-Chenille", "Crystal chenille"), M("brush", "Glitzer-Dubbing (Schlaufe)", "Flash dubbing (loop)"), M("rabbit", "Kaninchenstreifen (gewickelt)", "Rabbit strip (wrapped)"), BODYBIOT, M("thread", "Bindefaden", "Tying thread"), M("wire", "Draht", "Wire"), VINYL, M("pearl", "Perlmutt-Tinsel", "Pearl tinsel"), M("yarn", "Wolle / Garn", "Wool / yarn"), M("foam", "Schaumstoff", "Foam")],
   hackle: [PARTRIDGE, MALLARD, FUR, MARABOU],
   head: [M("wool", "Gebürsteter Kopf (Wolle, Dubbing)", "Brushed head (wool, dubbing)"), M("resin", "Harzkopf (UV-Harz, Epoxid)", "Resin head (UV resin, epoxy)"), M("foam", "Schaumstoffkopf (Popper)", "Foam head (popper)"), M("brush", "Kopf aus der Dubbingschlaufe (ausgebürstet)", "Dubbing-loop head (brushed out)"), M("reversed", "Rückwärts gebundenes Haar, lackiert (Thunder Creek)", "Reversed hair, varnished (Thunder Creek)")],
   wing: [M("marabou", "Marabou", "Marabou"), M("rabbit", "Kaninchenstreifen (Zonker)", "Rabbit strip (zonker)"), M("squirrel", "Pine-Squirrel-Streifen", "Pine squirrel strip"), BIOT, WOODDUCK, TURKEY, M("poly", "Polygarn", "Poly yarn"),
-    M("snowshoe", "Schneeschuhhase", "Snowshoe rabbit"), DEER, ZELON, MALLARD, PARTRIDGE, M("foam", "Schaumstoff", "Foam"), FOX, CRAFTFUR, FLASHABOU, EP, NAYAT],
+    M("snowshoe", "Schneeschuhhase", "Snowshoe rabbit"), DEER, ZELON, MALLARD, PARTRIDGE, M("foam", "Schaumstoff", "Foam"), FOX, CRAFTFUR, FLASHABOU, EP, NAYAT, M("jungle", "Jungle Cock (Augenfeder)", "Jungle cock (eyed feather)")],
   case: [PHEASANT, HACKLEFIB, TURKEY, M("flash", "Flash", "Flash"), M("epoxy", "Flash unter Epoxid", "Flash under epoxy"), M("foam", "Schaumstoff", "Foam"), CDC, M("skin", "Scud-Folie / Latex", "Scud film / latex")],
-  legs: [PHEASANT, HACKLEFIB, RUBBER, CDC, PARTRIDGE],
+  legs: [PHEASANT, HACKLEFIB, RUBBER, CDC, PARTRIDGE, M("biot", "Biots", "Biots")],
   hackle2: [M("rooster", "Hahnenhechel (Premium)", "Rooster hackle (premium)"), M("hen", "Hennenhechel (weich)", "Hen hackle (soft)"), M("cdc", "CDC", "CDC"), M("synthetic", "Synthetisch", "Synthetic"), PARTRIDGE, MALLARD, FUR, MARABOU, BUCKTAIL, EP, NAYAT],
   coat: [M("uv", "UV-Harz", "UV resin"), M("epoxy", "Epoxid", "Epoxy")],
   hotspot: [M("thread", "Leuchtfaden", "Fluorescent thread"), M("dubbing", "Dubbing", "Dubbing"), ICEDUB],
@@ -55,7 +55,7 @@ const ORDER = ["bead", "hook", "rear", "thread", "weight", "eyes", "tail", "shuc
 
 /* neue Farben, am Ende der Liste */
 const COLORS = [{ id: "dun", de: "Khaki-Grau (natürliches CDC)", en: "Khaki gray (natural CDC)", hex: "#978974" }, { id: "ginger", de: "Hellbraun (Ginger)", en: "Ginger", hex: "#bb8145" }, { id: "purple", de: "Violett", en: "Purple", hex: "#5c3d8e" }, { id: "blue", de: "Blau", en: "Blue", hex: "#2f629f" },
-  { id: "uvbrown", de: "UV-Braun (schimmert pink)", en: "UV brown (pink sheen)", hex: "#8a3a66" }];
+  { id: "uvbrown", de: "UV-Braun (schimmert pink)", en: "UV brown (pink sheen)", hex: "#8a3a66" }, { id: "claret", de: "Weinrot (Claret)", en: "Claret", hex: "#5f1c2b" }, { id: "green", de: "Grün", en: "Green", hex: "#3d7a30" }];
 
 /* Teil setzen; step = Nummer des Bindeschritts (ab 1), in dem es dazukommt, sonst der Schritt des Teils „bei“ */
 const put = (f, type, patch, at) => {

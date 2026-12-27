@@ -575,7 +575,7 @@ function openGroup(id) {
    <h4>${T("Hakengrößen-Bereich", "Hook size range")}</h4>${hookBar(g)}</div>
   <div><p>${esc(g.info)}</p>
    <h4>${T("Fischen mit …", "Fishing it …")}</h4><p>${esc(g.tip)}</p>
-   <h4>${T("Muster", "Patterns")}</h4><div class="pillrow">${g.flies.map(f => inAtlas(f) ? `<button type="button" class="pill" data-atfind="${esc(f)}">${esc(f)}</button>` : `<span class="pill plain">${esc(f)}</span>`).join("")}</div>
+   <h4>${T("Muster", "Patterns")}</h4><div class="fb">${g.flies.map(f => `<button type="button" class="fb-c" data-sheet="${PAT[f]}"><img src="${flySrc(PAT[f] + "_s.webp")}" alt="" loading="lazy" width="448" height="240"><span>${esc(f)}</span></button>`).join("")}</div>
    ${g.sub.length ? `<h4>${T("Untergruppen &amp; wichtige Arten", "Subgroups &amp; key species")}</h4><ul class="subs">${g.sub.map(subLi).join("")}</ul>${["mayfly", "caddis", "stone", "midge"].includes(g.order || g.orderId) ? `<div class="pillrow"><button type="button" class="pill" data-go="${g.order || g.orderId}">${esc(g.orderDe)} ${T("im Detail: Lebenszyklus, Arten, Muster →", "in detail: life cycle, species, patterns →")}</button></div>` : ""}` : ""}
    <h4>${T("Saison (Mitteleuropa)", "Season (Central Europe)")}</h4>${seasonBar(g)}<p class="hint">${T("Hochsaison", "Peak season")}: ${esc(peakM.slice(0, 4).join(", "))}${peakM.length > 4 ? " …" : ""}</p>
    <h4>${T("Verbreitung", "Distribution")}</h4><div class="regbars">${regs}</div><p class="hint">${esc(g.geoNote)}</p>

@@ -19,57 +19,57 @@
   add("mayfly", {id:"isonychiidae", de:"Slate Drakes", en:"Slate Drake · Isonychia", lat:"Isonychiidae", hook:[10,12],
     info:"Kräftige, dunkelgraue Eintagsfliegen mit schwimmstarken Larven, die zum Schlupf zum Ufer krabbeln. Vor allem Nordamerika (Isonychia bicolor im Osten), außerdem Teile Asiens. In Europa nur eine sehr seltene Art (Isonychia ignota), in Deutschland verschollen.",
     tip:"Nymphen im Spätsommer und Frühherbst in schnellem Wasser, beim Schlupf Slate-Drake-Dun (dunkelgrau, #10–12) an Strömungskanten.",
-    flies:["Slate Drake","Isonychia Nymph"], img:"ins_isonychia.jpg", fly:null, flyName:"",
+    flies:["Isonychia Parachute","Isonychia Nymph"], img:"ins_isonychia.jpg", fly:null, flyName:"",
     season:S("5-6:2,7-9:3,10:1"), day:"Abend", water:"Fließgewässer", geo:R("NA3 MA1 SA1 EU1 ME1 AS2"), geoNote:"Vor allem Nordamerika und Asien; in Europa und der Türkei nur Isonychia ignota, sehr selten."});
   add("caddis", {id:"glossosomatidae", de:"Sattel-Köcherfliegen", en:"Saddle-case Caddis", lat:"Glossosomatidae", hook:[16,18],
     info:"Die Larven bauen kuppelförmige Steinköcher („Schildkröten“) auf Steinen in schnellem Wasser. Vor der Verpuppung beißt die Larve die Unterseite des Köchers weg und klebt ihn mit Seide an den Stein.",
     tip:"Kleine rosa, hellbraune oder gelbliche Larven oder Puppen nahe am Grund; Puppen steigen in der Strömung zur Oberfläche.",
-    flies:["Green Caddis Larva","Soft Hackle"], img:"ins_glossosoma.jpg", fly:null, flyName:"",
+    flies:["Green Rockworm","Soft Hackle"], img:"ins_glossosoma.jpg", fly:null, flyName:"",
     season:S("4-5:2,6-8:3,9:1"), day:"Abend", water:"Fließgewässer", geo:R("NA3 MA1 EU3 NAS2 ME1 AS2"), geoNote:"Weltweit verbreitet; bei uns in Gebirgsbächen und schnellen Rinnen."});
   add("caddis", {id:"polycentropodidae", de:"Trichternetz-Köcherfliegen", en:"Trumpet-net Caddis", lat:"Polycentropodidae", hook:[12,16],
     info:"Larven spinnen trichterförmige Fangnetze in ruhigerem Wasser und in Seen. Köcherlose Larven, räuberisch.",
     tip:"In Seen und langsamen Rinnen kleine, braune Puppen- oder Adult-Muster am Abend.",
-    flies:["Brown Sedge","Caddis Pupa"], img:"ins_polycentropus.jpg", fly:null, flyName:"",
+    flies:["Cinnamon Sedge","Caddis Pupa"], img:"ins_polycentropus.jpg", fly:null, flyName:"",
     season:S("5:1,6-8:3,9:2"), day:"Abend", water:"beides", geo:R("NA3 MA2 SA1 EU3 NAS2 ME2 AF2 AS3 OC1"), geoNote:"Weit verbreitet."});
   add("stone", {id:"capniidae", de:"Winter-Steinfliegen", en:"Winter Stones", lat:"Capniidae", hook:[18,20],
     info:"Kleine, schwarze, schlanke Steinfliegen, die im Winter schlüpfen und oft auf Schnee und Eis umherlaufen. Oft die ersten Steinfliegen des Jahres.",
     tip:"Nur in sonnigen Pausen im Januar bis März: kleine schwarze Nymphe oder Trockenfliege (#18–20) nahe der Strömungskante.",
-    flies:["Little Black Stone","Winter Stone"], img:"ins_capnia.jpg", fly:null, flyName:"",
+    flies:["Little Black Stonefly","Little Black Stonefly Nymph"], img:"ins_capnia.jpg", fly:null, flyName:"",
     season:S("12:1,1-3:3,4:1"), day:"Mittag", water:"Fließgewässer", geo:R("NA3 EU3 NAS3 ME1 AS2"), geoNote:"Nordhalbkugel; in Gebirgsbächen."});
   add("midge", {id:"chaoboridae", de:"Büschelmücken", en:"Phantom Midge · Glassworm", lat:"Chaoboridae", hook:[12,16],
     info:"Nahe Verwandte der Stechmücken, den Zuckmücken äußerlich ähnlich. Die glasklaren Larven („Glassworms“) leben schwebend im Freiwasser von Seen und steigen nachts auf; Stechen können sie nicht.",
     tip:"Klare, transparente Larven- und Puppen-Muster (Clear Buzzer) im Freiwasser. Wirkt vor allem an Seen mit wenig Kraut.",
-    flies:["Glassworm","Clear Buzzer"], img:"ins_chaoborus.jpg", fly:null, flyName:"",
+    flies:["Phantom Larva","Buzzer"], img:"ins_chaoborus.jpg", fly:null, flyName:"",
     season:S("4:1,5-9:3,10:1"), day:"Dämmerung bis Nacht", water:"Stillwasser", geo:R("NA3 MA2 SA2 EU3 NAS3 ME2 AF3 AS3 OC2"), geoNote:"Weltweit in Seen."});
   add("beetles", {id:"cantharidae", de:"Weichkäfer", en:"Soldier Beetle", lat:"Cantharidae", hook:[12,14],
     info:"Schmale, weich wirkende Käfer mit rot-schwarzer oder braun-roter Färbung. Sie sitzen auf Doldenblüten am Ufer und fallen bei Wind ins Wasser. Rhagonycha fulva (Roter Weichkäfer) ist die häufigste Art; in der englischen Angelliteratur heißt auch Cantharis livida „Soldier Beetle“.",
     tip:"Schlanke, rot-schwarze Käfer-Muster im Juni bis August an blühenden Ufern; leise ablegen.",
-    flies:["Soldier Beetle","Red Beetle"], img:"ins_cantharis.jpg", fly:null, flyName:"",
+    flies:["Soldier Palmer"], img:"ins_cantharis.jpg", fly:null, flyName:"",
     season:S("5:1,6-8:3,9:1"), day:"Tag, windig", water:"Fließgewässer", geo:R("NA3 EU3 NAS2 ME1 AS2"), geoNote:"Weltweit; Schwerpunkt in den Tropen."});
   add("beetles", {id:"chrysomelidae", de:"Blatt-, Rüssel- & Schnellkäfer", en:"Leaf beetles, weevils & click beetles", lat:"Chrysomelidae · Curculionidae · Elateridae", hook:[14,18],
     info:"Kleine, oft metallisch glänzende Käfer von Ufergebüsch und Bäumen. Besonders Weiden- und Erlenblattkäfer fallen in Mengen.",
     tip:"Kleine, schwarze oder metallisch grüne Foam-Beetles; zart landen lassen, Fische sind bei kleinen Käfern wählerisch.",
-    flies:["Black Beetle","Foam Beetle","Peacock Beetle"], img:"ins_chrysomelidae.jpg", fly:null, flyName:"",
+    flies:["Foam Beetle","Eric’s Beetle"], img:"ins_chrysomelidae.jpg", fly:null, flyName:"",
     season:S("5:1,6-8:3,9:1"), day:"Tag", water:"Fließgewässer", geo:R("NA3 MA3 SA3 EU3 NAS3 ME2 AF3 AS3 OC3"), geoNote:"Weltweit."});
   add("flies", {id:"muscidae", de:"Echte Fliegen", en:"House Flies, Blowflies, Dung Flies", lat:"Muscidae · Calliphoridae · Scathophagidae", hook:[10,16],
     info:"Stubenfliegen, Schmeißfliegen und Dungfliegen, die von Weiden und Stallungen zum Wasser kommen. Gelbe Dungfliegen sind auf Rinderweiden häufig und kommen so an Weidebäche.",
     tip:"Kompakte, dunkle oder goldgelbe Fliegen im Oberflächenfilm, besonders an Wiesenbächen.",
-    flies:["House Fly","Dung Fly","Blow Fly"], img:"ins_muscidae.jpg", fly:null, flyName:"",
+    flies:["House Fly","Cowdung","Blue Bottle"], img:"ins_muscidae.jpg", fly:null, flyName:"",
     season:S("5:1,6-9:3,10:1"), day:"Tag", water:"Fließgewässer", geo:R("NA3 MA3 SA3 EU3 NAS3 ME3 AF3 AS3 OC3"), geoNote:"Weltweit."});
   add("landother", {id:"isoptera", de:"Termiten", en:"Termites · Flying Termites", lat:"Isoptera (Blattodea)", hook:[12,16],
     info:"Geflügelte Termiten schwärmen nach Regenfällen massenhaft aus und landen oft auf dem Wasser. In Afrika, Südamerika, Asien und Australien ein regionaler Schlupf-Ersatz.",
     tip:"Hellbraune bis schwarze Alate-Muster im Film; Fische fressen sie in Massen am Abend nach dem Regen.",
-    flies:["Flying Termite","Alate Termite"], img:"ins_termite.jpg", fly:null, flyName:"",
+    flies:["Termite"], img:"ins_termite.jpg", fly:null, flyName:"",
     season:S("1-12:1"), day:"Abend nach Regen", water:"beides", geo:R("NA2 MA3 SA3 EU1 ME2 AF3 AS3 OC3"), geoNote:"Hauptsächlich Tropen und Subtropen; Südeuropa und Südstaaten der USA am Rand."});
   add("landother", {id:"pentatomidae", de:"Wanzen", en:"Stink Bugs · Shield Bugs", lat:"Pentatomidae · Heteroptera", hook:[10,14],
     info:"Baumwanzen mit grünem oder braunem Schild; im Spätsommer und Herbst häufig auf Ufergebüsch. Die Marmorierte Baumwanze (Halyomorpha halys) ist eingeschleppt.",
     tip:"Grüne bis bräunliche Foam-Wanzen; selten, aber bei Wind am Ufer wirksam.",
-    flies:["Stink Bug","Foam Bug"], img:"ins_pentatomidae.jpg", fly:null, flyName:"",
+    flies:["Green Foam Beetle"], img:"ins_pentatomidae.jpg", fly:null, flyName:"",
     season:S("6-10:3"), day:"Tag", water:"Fließgewässer", geo:R("NA3 MA3 SA3 EU3 NAS2 ME2 AF3 AS3 OC2"), geoNote:"Weltweit."});
   add("landother", {id:"araneae", de:"Spinnen", en:"Spiders", lat:"Araneae (keine Insekten)", hook:[10,16],
     info:"Jagdspinnen leben am Wasser, Radnetzspinnen werden vom Ufer verweht und Wolfsspinnen laufen über den Boden zum Ufer. Spinnen sind zahlreich in Herbstmonaten.",
     tip:"Dunkle Spinnenmuster mit Gummibeinen; nach Wind und im Herbst unter Ufergebüsch.",
-    flies:["Foam Spider","Spider"], img:"ins_spider.jpg", fly:null, flyName:"",
+    flies:["Foam Spider"], img:"ins_spider.jpg", fly:null, flyName:"",
     season:S("6:1,7-10:3,11:1"), day:"Tag", water:"Fließgewässer", geo:R("NA3 MA3 SA3 EU3 NAS3 ME3 AF3 AS3 OC3"), geoNote:"Weltweit."});
 
   /* ----- Untergruppen ----- */
@@ -148,3 +148,5 @@
   };
   ALL.forEach(g => { g.sub = SUBS[g.id] || []; });
 })();
+/* Name eines Musters bei den Insekten -> Muster im Baukasten (geprüft mit build/check_patterns.js) */
+const PAT = {"Pheasant Tail Nymph": "ptn", "CDC Olive Dun": "cdcolivedun", "BWO Parachute": "bwopara", "Hare’s Ear": "hares", "Sparkle Dun": "sparkledun", "Klinkhamer": "klinkhammer", "March Brown Nymph": "marchbrownnymph", "Comparadun": "comparadun", "Soft Hackle": "partridgeorange", "Danica Nymph": "danicanymph", "Spent Gnat": "danicaspent", "Grey Wulff": "greywulff", "CDC Caenis": "cdccaenis", "Caenis Spinner": "caenisspinner", "Trico Spinner": "trico", "CDC Trico Dun": "cdctrico", "Trico Cripple": "tricocripple", "Claret Dun": "claretdun", "Black Quill Nymph": "sepianymph", "Gray Drake Spinner": "graydrake", "White Fly": "whitefly", "Peeping Caddis": "peepingcaddis", "Cased Caddis": "casedcaddis", "G&H Sedge": "goddard", "Czech Nymph": "czech", "Caddis Larva": "caddislarva", "Deep Sparkle Pupa": "deepsparklepupa", "Green Rockworm": "greenrockworm", "Elk Hair Caddis": "caddis", "CDC Caddis": "cdccaddis", "Goddard Caddis": "goddard", "Micro Caddis Pupa": "microcaddispupa", "Micro Caddis Fuzzball": "cdcmicrosedge", "Murrough": "murrough", "Deer Hair Sedge": "deerhairsedge", "Caddis Pupa": "caddispupa", "Longhorn Sedge": "longhornsedge", "Longhorn Caddis Pupa": "silverhornpupa", "Black Sedge": "blacksilverhorns", "Golden Stone Nymph": "goldenstone", "Stimulator": "stimulator", "Yellow Sally": "yellowsally", "Yellow Stimulator": "stimulator", "Pat’s Rubber Legs": "rubberlegs", "Chubby Chernobyl": "chubby", "Nemoura Stone Flymph": "brownstonenymph", "Little Brown Stone": "littlebrownstone", "Early Brown": "earlybrown", "February Red": "februaryred", "Dark Spanish Needle": "darkneedle", "Small Stimulator": "stimulator", "Bloodworm": "bloodworm", "San Juan Worm": "sanjuan", "Buzzer": "buzzer", "Zebra Midge": "zebra", "Shipman’s Buzzer": "shipmans", "Griffith’s Gnat": "griffith", "Shuttlecock": "shuttlecock", "CDC Midge": "cdcmidge", "Damsel Nymph": "damsel", "Blue Damsel": "damseldry", "Dragon Nymph": "dragonnymph", "Woolly Bugger": "woolly", "Corixa": "corixa", "Foam Corixa": "plastazotecorixa", "Backswimmer": "backswimmer", "Black Fly Larva": "blackflylarva", "Black Gnat": "blackgnat", "Alder": "alderdry", "Alder Larva": "alderlarva", "Hellgrammite": "hellgrammite", "Diving Beetle": "divingbeetle", "Foam Beetle": "beetle", "Foam Ant": "foamant", "Parachute Ant": "parachuteant", "Cinnamon Ant": "cinnamonant", "Chernobyl Ant": "chernobyl", "Flying Ant": "flyingant", "CDC Ant": "cdcant", "Coch-y-bonddu": "cochybonddu", "Brown Foam Beetle": "cockchafer", "Foam Ladybird": "ladybird", "Dave’s Hopper": "daveshopper", "Morrish Hopper": "morrishhopper", "Letort Cricket": "cricket", "Green Foam Hopper": "greenhopper", "Foam Hopper": "stimiduo", "Daddy Longlegs": "daddylonglegs", "Hawthorn Fly": "hawthorn", "Foam Wasp": "wasp", "Foam Bee": "bee", "Jassid": "jassid", "Red & Black Beetle": "redblackbeetle", "Foam Cicada": "cicada", "CDC Aphid": "greenfly", "Foam Caterpillar": "inchworm", "Squirmy Worm": "squirmy", "White Moth": "deerhairmoth", "Pink Scud": "pinkscud", "Gammarus Shrimp": "gammarusbead", "Sowbug": "sowbug", "Black & Peacock Spider": "blackpeacockspider", "Floating Snail": "floatingsnail", "Marabou Leech": "marabouleech", "Isonychia Parachute": "slatedrake", "Isonychia Nymph": "isonychianymph", "Cinnamon Sedge": "brownsedge", "Little Black Stonefly": "littleblackstone", "Little Black Stonefly Nymph": "blackstonenymph", "Phantom Larva": "glassworm", "Soldier Palmer": "soldierbeetle", "Eric’s Beetle": "peacockbeetle", "House Fly": "housefly", "Cowdung": "dungfly", "Blue Bottle": "bluebottle", "Termite": "termite", "Green Foam Beetle": "shieldbug", "Foam Spider": "foamspider"};

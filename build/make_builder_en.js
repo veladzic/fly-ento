@@ -1,7 +1,7 @@
 /* Englisch für die Einträge aus fly_parts.js, cdc_flies.js und streamer_flies.js: hängt an site/builder-data-en.js einen erzeugten Block an.
    Nach make_builder_data.js aufrufen: node build/make_builder_en.js */
 const fs = require("fs"), path = require("path"), vm = require("vm");
-const p = require("./fly_parts.js"), { CDC } = require("./cdc_flies.js"), { REDO, NEW } = require("./streamer_flies.js"), site = f => path.join(__dirname, "..", "site", f);
+const p = require("./fly_parts.js"), { CDC } = require("./cdc_flies.js"), { REDO, NEW: NEW1 } = require("./streamer_flies.js"), NEW = NEW1.concat(require("./insect_flies.js").NEW2), site = f => path.join(__dirname, "..", "site", f);
 const c = vm.createContext({}); vm.runInContext(fs.readFileSync(site("builder-data.js"), "utf8") + ";globalThis.FB=FB", c);
 const FB = c.FB, l = [], add = (q, de, en) => { if (en && de !== en) l.push([q, de, en]); };
 p.COLORS.forEach(x => add(["COLORS", FB.COLORS.findIndex(y => y.id === x.id), "n"], x.de, x.en));

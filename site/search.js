@@ -66,7 +66,8 @@
     if (typeof FB !== "undefined" && FB.FLIES) FB.FLIES.forEach(f => addPat(f.name));
     /* Gibt es den Namen im Baukasten nicht, führt der Treffer zum Insekt, bei dem das Muster steht */
     pats.forEach(name => { const gr = typeof ALL !== "undefined" ? ALL.filter(g => (g.flies || []).some(f => fold(f) === fold(name))) : [], gs = gr.map(g => g.de);
-      add("pat", name, gs.length ? T("imitiert ", "imitates ") + gs.slice(0, 3).join(", ") : "", gs.join(" "), () => { if (gr.length && !inAtlas(name)) { showTab("tree"); openGroup(gr[0].id); } else if (window.atlasFind) atlasFind(name); else showTab("builder"); }); });
+      const pid = typeof PAT !== "undefined" && Object.keys(PAT).find(n => fold(n) === fold(name));
+      add("pat", name, gs.length ? T("imitiert ", "imitates ") + gs.slice(0, 3).join(", ") : "", gs.join(" "), () => { if (pid) return fakeClick(document.body, "data-sheet", PAT[pid]); if (gr.length && !inAtlas(name)) { showTab("tree"); openGroup(gr[0].id); } else if (window.atlasFind) atlasFind(name); else showTab("builder"); }); });
     add("page", T("Fliegen bauen", "Build flies"), "", T("Muster-Atlas: alle Muster mit Vorbild, Hakengröße, Einsatz, Binderezept und Einkaufsliste, im 3D-Baukasten zum Umbauen", "Pattern atlas: all patterns with what they imitate, hook size, use, tying recipe and shopping list, customizable in the 3D fly builder"), () => showTab("atlas"));
     /* Wiki-Artikel stehen als aufklappbare Abschnitte auf ihren Themenseiten und werden unten mit erfasst */
     /* Knoten */
