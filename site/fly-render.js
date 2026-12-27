@@ -388,7 +388,7 @@ vec3 V=normalize(cameraPosition-vP),N=normalize(vN);if(dot(N,V)<0.)N=-N;vec3 L=u
     jaw(1); jaw(-1); tube(60, 66, () => 15.5, 4, "#5b5e64"); tube(62, 190, t => 15 + 3 * t, 20, "#2c2e33"); tube(66, 72, () => 16.4, 4, "#b08a4a");
   }
   /* ---------- Dasselbe Tier in Bewegung (insect-hatch.js) ----------
-     m.tracks = Spuren: at(t) = Stelle in der Liste der Haltungen, lin = nur zwischen zweien mischen, mat(t) = [x, y, z, Winkel, Größe] für das Ganze. Jede Fläche und jedes Faserbündel nennt seine Spur
+     m.tracks = Spuren: at(t) = Stelle in der Liste der Haltungen, lin = nur zwischen zweien mischen, mat(t) = [x, y, z, Winkel, Größe] oder 16 Zahlen für das Ganze. Jede Fläche und jedes Faserbündel nennt seine Spur
      und bringt keys = Orte und Richtungen je Haltung mit. t läuft von 0 bis 1 */
   function rig(m, meshes) {
     const T = {}, fa = (a, n, u) => new T3.BufferAttribute(a, n, u); for (const k in m.tracks) T[k] = { ...m.tracks[k], uK: { value: new T3.Vector3(0, 1, 0) }, i: -1, L: [] };
@@ -401,10 +401,10 @@ vec3 V=normalize(cameraPosition-vP),N=normalize(vN);if(dot(N,V)<0.)N=-N;vec3 L=u
     for (const k in F.tracks) { const q = F.tracks[k], n = q.L.length ? q.L[0].K.length : 1, x = clamp(q.at(t), 0, n - 1), i = q.lin ? Math.max(0, Math.min(n - 2, Math.floor(x))) : Math.round(x), f = x - i;
       if (n < 2) q.uK.value.set(0, 1, 0); else if (q.lin) q.uK.value.set(0, 1 - f, f); else q.uK.value.set(0.5 * (0.5 - f) * (0.5 - f), 0.75 - f * f, 0.5 * (0.5 + f) * (0.5 + f)); const mt = q.mat && q.mat(t), a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1);
       for (const o of q.L) { if (q.i !== i) { const N = o.n === "aT" ? ["aT", "aTa", "aTb"] : ["normal", "aNa", "aNb"]; [i, a, b].forEach((j, z) => { o.g.setAttribute(["position", "aPa", "aPb"][z], o.K[j].P); o.g.setAttribute(N[z], o.K[j].N); }); }
-        if (mt) { o.me.matrixAutoUpdate = false; o.me.matrix.compose(V.set(mt[0], mt[1], mt[2]), Q.setFromAxisAngle(Z, mt[3]), new T3.Vector3(mt[4], mt[4], mt[4])); o.me.matrixWorldNeedsUpdate = true; }
+        if (mt) { o.me.matrixAutoUpdate = false; if (mt.length > 5) o.me.matrix.fromArray(mt); else o.me.matrix.compose(V.set(mt[0], mt[1], mt[2]), Q.setFromAxisAngle(Z, mt[3]), new T3.Vector3(mt[4], mt[4], mt[4])); o.me.matrixWorldNeedsUpdate = true; }
         if (o.tune) { const c = o.tune(t), u = o.me.material.uniforms; u.uCol.value.set(c[0], c[1], c[2]); if (c[3] != null) u.uStripe.value = c[3]; } if (o.tint) o.me.material.uniforms.uNeu.value.set(...o.tint(t)); }
       q.i = i; }
-    if (F.frontAt) F.front = F.frontAt(t);
+    if (F.frontAt) F.front = F.frontAt(t); if (F.homeAt) F.home = F.homeAt(t);
     if (F.boxAt) { const b = F.box = F.boxAt(t); F.c.set((b[0] + b[2]) / 2, (b[1] + b[3]) / 2, 0); }
   }
   const keyOf = (b, only) => JSON.stringify([b.id || "", b.slots, only ? [...only].sort() : 0]);
@@ -429,7 +429,7 @@ vec3 V=normalize(cameraPosition-vP),N=normalize(vN);if(dot(N,V)<0.)N=-N;vec3 L=u
     if (!tracks) m.solids.forEach(s => solidMesh(s, meshes)); if (m.vise) viseOf(m.vise.p, vise);
     const bg = new T3.Mesh(new T3.PlaneGeometry(2, 2), bgMat()); bg.frustumCulled = false; bg.renderOrder = -10;
     meshes.concat(vise, [bg]).forEach(x => scene.add(x));
-    return { pick: tracks ? null : pickOf(m), tracks, boxAt: m.boxAt, frontAt: m.frontAt, t: -1, tw: 0, skip: 0, scene, meshes, vise, bg, box, c: new T3.Vector3((box[0] + box[2]) / 2, (box[1] + box[3]) / 2, 0), r: m.reach || Math.max(80, Math.hypot(box[2] - box[0], box[3] - box[1]) / 2), flat: all.flat, deep: all.deep, strands: m.strands, sc: m.scene, home: m.home, lim: m.lim };
+    return { pick: tracks ? null : pickOf(m), tracks, boxAt: m.boxAt, frontAt: m.frontAt, homeAt: m.homeAt, t: -1, tw: 0, skip: 0, scene, meshes, vise, bg, box, c: new T3.Vector3((box[0] + box[2]) / 2, (box[1] + box[3]) / 2, 0), r: m.reach || Math.max(80, Math.hypot(box[2] - box[0], box[3] - box[1]) / 2), flat: all.flat, deep: all.deep, strands: m.strands, sc: m.scene, home: m.home, lim: m.lim };
   }
   /* ---------- Welches Bauteil liegt wo? ----------
      Punkte aller Fasern und Flächen in ein grobes Raster werfen: je Feld das vorderste Teil und eine Liste aller Teile dort */

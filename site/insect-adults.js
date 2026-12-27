@@ -54,7 +54,7 @@
   function mayWings(K, o, L, fore, hind) {
     const M = 0.80, f1 = near(0.026, M), f2 = near(0.050, M), spot = (s, m) => max(gauss(s, 0.60, 0.030) * gauss(m, 0.075, 0.018), gauss(s, 0.565, 0.034) * gauss(m, 0.150, 0.030), gauss(s, 0.545, 0.026) * gauss(m, 0.225, 0.028), gauss(s, 0.60, 0.028) * gauss(m, 0.305, 0.030), gauss(s, 0.63, 0.025) * gauss(m, 0.375, 0.024), 0.95 * gauss(s, 0.31, 0.030) * gauss(m, 0.33, 0.045), 0.7 * gauss(s, 0.34, 0.025) * gauss(m, 0.52, 0.03));
     const stain = (s, m) => sm(0.26, 0.44, spot(s, m) + 0.26 * (noise(s * 34, m * 34, 3) - 0.5)), v = (n, k, r0, r1) => ({ n, k, r: [r0 * (o.vr || 1), (r1 || 0.12) * (o.vr || 1)] }), vein = (s, m, r) => { const q = vmix(o.v0, o.v1, clamp(m * 1.5 + 0.10 * noise(s * 9, m * 9, 1), 0, 1)); return vmix(q, o.v0, 0.8 * stain(s, m)); };
-    for (const s of [1, -1]) {
+    for (const s of o.sides || [1, -1]) {
       K.own("wings");
       wing(K, { ...FORE, rs: o.rs, map: fore(s), root: [1.5, vmix(o.v0, o.edge, 0.3)], look: o.look, nu: 92, nv: 96, vc: vein,
         skin: (t, m, a, b) => { const e = stain(t, m), ed = 1 - sm(0.02, 0.09, m * t); return [vmix(vmix(vmix(o.m0, o.m1, sm(0.2, 1, t) * 0.7 + 0.3 * noise(t * 7, m * 9, 6)), o.edge, 0.65 * ed), o.spot, pow(e, 0.3)), o.al + (0.96 - o.al) * e * 0.9 + (o.spent ? 0.16 * ed : 0)]; },
@@ -126,16 +126,20 @@
   InsectModel.enlist("dun", { make: dun, box: [-42, -14, 150, 112], home: [-0.34, 0.16], lim: [-0.04, 1.30], scene: "bank", deep: 40,
     marks: { wings: [76, 60, 5, 0.05, 0.10, 1.5], hind: [56, 29, 6, 0.0, 0.15, 2.6], eyes: [3.2, 21.5, 5.5, -0.8, 0.3, 4.5], antennae: [-5, 27, 4.5, -0.7, 0.25, 4], front: [-14, 19.5, 9, -0.45, 0.35, 2.0], body: [83, 12, 3.5, 0.1, 0.55, 2.4], tails: [127, 15, 6, 0.15, 0.5, 2.0] } });
 
-  function spinner() {
-    const D = lin("#120d09"), M = lin("#2c1e13"), A = lin("#7a6038"), P = lin("#d8ccaa"), L = 104;
+  /* pose (insect-eggs.js): andere Haltung ohne Flügel; pose.wing = nur die Flügel einer Seite, liegend (flat) oder in der Luft gebogen (bend) */
+  function spinner(pose) {
+    const D = lin("#120d09"), M = lin("#2c1e13"), A = lin("#7a6038"), P = lin("#d8ccaa"), L = 104, W = { spent: true, vr: 1.35, al: 0.045, m0: lin("#c9c8b4"), m1: lin("#b7b8a6"), edge: lin("#7c5a2c"), spot: lin("#2f1a0c"), v0: lin("#1c110a"), v1: lin("#4a3a26"), look: [0.42, 0.70, 0.26] };
+    if (pose && pose.wing) { const K = smooth(kit(67)), q = pose, lie = q.flat, B = q.bend || 0; mayWings(K, { ...W, sides: [q.wing] }, L,
+      s => { const y0 = s > 0 ? 0.10 : 0.02, c = cos(y0), g = sin(y0); return (a, b, t, m) => { const x = a * L, y = b * L; return [21.5 - g * x + c * y, mix(8.0 + 2.2 * sin(clamp(a, 0, 1) * PI) * (1 - 2 * abs(b)) + B * 21 * a * a - 7 * b * a, 0.55 + 8.2 * pow(1 - sm(0, 0.34, a), 1.5) + 0.5 * sin(a * 7 + b * 5) * sm(0.3, 0.6, a) * 0.6, lie) + 0.17 * (1 + cos(m * 13 * TAU)) * sm(0.15, 0.5, t), s * (6.0 + c * x + g * y)]; }; },
+      s => { const y0 = -0.62, c = cos(y0), g = sin(y0); return (a, b, t, m) => { const x = a * 42, y = b * 42; return [31 - g * x + c * y, mix(6.6 + 1.2 * sin(clamp(a, 0, 1) * PI) + B * 4 * a * a - 3 * b * a, 0.40 + 5.6 * pow(1 - sm(0, 0.6, a), 1.5), lie) + 0.2 * (1 + cos(m * 8 * TAU)) * t, s * (5.6 + c * x + g * y)]; }; }); return { K }; }
     return mayfly({ seed: 67, spent: true, gl: 0.62, w: [7.6, 4.5], gnd: () => 0.05, floor: K => pond(K, [[24, 0, 20, 13, 1.5], [68, 0, 34, 11, 1.2], [-26, 19, 4, 4, 0.8], [-26, -19, 4, 4, 0.8], [62, 27, 4, 4, 0.8], [62, -27, 4, 4, 0.8]]),
       ax: [[0, 5.0, 0], [10, 5.0, 0], [24, 4.4, 0], [40, 3.0, 0], [58, 2.4, 0.6], [78, 2.4, 1.2], [100, 3.6, 0.4]], c: { D, M, A, P, eye: lin("#0b0907"), bone: lin("#8c7850"), tail: lin("#20150d") }, eye: [3.0, 3.5, 2.5, 1.5, 4.5],
       abd: danica(lin("#e3d9ba"), lin("#c5b58a"), lin("#2a150a"), lin("#6b3d1c")), tho: (x, c, sn) => { const n = noise(x * 0.32, c * 3 + sn * 4, 5), q = vmix(D, M, n); return vmix(q, vmix(P, A, 0.55), 0.6 * sm(0.60, 0.72, noise(x * 0.30, sn * 4 + c, 12)) * (sn < 0.5 ? 1 : 0.2)); },
       back: (u, c) => { const v = abs(c); let q = vmix(D, M, 0.2 + 0.5 * noise(u * 6, c * 6, 4)); return vmix(q, A, 0.55 * gauss(v, 0.42 + 0.12 * u, 0.05) + 0.3 * gauss(v, 0, 0.04)); },
       lc: { f: t => vmix(M, D, 0.3 + 0.6 * sm(0.75, 0.95, t)), t: t => vmix(vmix(A, M, 0.45), D, 0.75 * max(1 - sm(0.03, 0.12, t), sm(0.78, 0.92, t))), s: t => vmix(vmix(A, M, 0.4), D, 0.35 + 0.55 * pow(0.5 + 0.5 * cos(t * 5 * TAU), 2)) },
       legs: [{ hip: [11, 1.5, 6], knee: [0, 5.2, 10.5], ank: [-15, 0, 14.5], toe: [-29, 0, 19.5], wf: 1.9 }, { hip: [21, 1.0, 8], knee: [15.5, 5.0, 20], ank: [7, 0, 29], toe: [-1, 0, 35] }, { hip: [31, 1.0, 7.6], knee: [42, 4.6, 16], ank: [54, 0, 23], toe: [63, 0, 28] }],
-      tail: [92, 30, -0.4, 0.4],
-      wings: (K, ax) => mayWings(K, { spent: true, vr: 1.35, al: 0.045, m0: lin("#c9c8b4"), m1: lin("#b7b8a6"), edge: lin("#7c5a2c"), spot: lin("#2f1a0c"), v0: lin("#1c110a"), v1: lin("#4a3a26"), look: [0.42, 0.70, 0.26] }, L,
+      tail: [92, 30, -0.4, 0.4], ...pose,
+      wings: (K, ax) => pose ? 0 : mayWings(K, W, L,
         s => { const y0 = s > 0 ? 0.10 : 0.02, c = cos(y0), q = sin(y0); return (a, b, t, m) => { const x = a * L, y = b * L; return [21.5 - q * x + c * y, 0.55 + 8.2 * pow(1 - sm(0, 0.34, a), 1.5) + 0.17 * (1 + cos(m * 13 * TAU)) * sm(0.15, 0.5, t) + 0.5 * sin(a * 7 + b * 5) * sm(0.3, 0.6, a) * 0.6, s * (6.0 + c * x + q * y)]; }; },
         s => { const y0 = -0.62, c = cos(y0), q = sin(y0); return (a, b, t, m) => { const x = a * 42, y = b * 42; return [31 - q * x + c * y, 0.40 + 5.6 * pow(1 - sm(0, 0.6, a), 1.5) + 0.2 * (1 + cos(m * 8 * TAU)) * t, s * (5.6 + c * x + q * y)]; }; }) });
   }
@@ -290,5 +294,5 @@
   InsectModel.enlist("chironomus", { make: midge, box: [-52, -6, 98, 36], home: [-0.50, 0.40], lim: [0.0, 1.40], scene: "bank", deep: 60,
     marks: { antennae: [-16, 18.5, 6.5, -0.55, 0.35, 2.6], thorax: [14, 27, 1.5, -0.25, 0.45, 2.8], head: [0.6, 11.2, 3.4, -0.95, 0.12, 5.2], front: [-34, 18, 17, -0.40, 0.40, 1.5], wings: [50, 20, 9, 0.0, 0.70, 2.0], halteres: [34, 18.6, 7.6, 0.45, 0.50, 5.6], rear: [97, 14, 1.5, 0.75, 0.45, 3.0] } });
 
-  InsectModel.MADE = Object.assign(InsectModel.MADE || {}, { dun, stoneAdult, sedge, midge, FORE, HIND, smooth, leaf, leafY, wing, join, pond });
+  InsectModel.MADE = Object.assign(InsectModel.MADE || {}, { dun, spinner, stoneAdult, sedge, midge, FORE, HIND, smooth, leaf, leafY, wing, join, pond });
 })();

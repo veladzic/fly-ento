@@ -335,12 +335,12 @@
   /* rechnet alle Haltungen, in kleinen Stücken, damit die Seite bedienbar bleibt; tell(0–1) meldet den Fortschritt */
   function prepare(id, tell) {
     if (done.has(id)) return done.get(id); const job = (async () => {
-      const D = SET[id](), out = { solids: [], batches: [] }, LOD = 0.72, names = Object.keys(D.make), cnt = n => D.count && D.count[n] || D.N, all = names.reduce((a, n) => a + cnt(n), 3); let z = 0; const run = async (f, q, full) => { let K; mode(LOD, q); try { K = f(); } finally { mode(1, false); } const p = pack(K.K || K, full); z++; if (tell) tell(z / all); await rest(); return p; }, join = c => { out.solids.push(...c.solids); out.batches.push(...c.batches); };
-      const S = D.skin(), P = []; for (let k = 0; k < S.length; k++) P.push(await run(S[k], false, k === 0)); join(collect("skin", P));
+      const D = SET[id](), out = { solids: [], batches: [] }, LOD = 0.72, names = Object.keys(D.make), cnt = n => D.count && D.count[n] || D.N, S = D.skin ? D.skin() : [], all = names.reduce((a, n) => a + cnt(n), S.length); let z = 0; const run = async (f, q, full) => { let K; mode(LOD, q); try { K = f(); } finally { mode(1, false); } const p = pack(K.K || K, full); z++; if (tell) tell(z / all); await rest(); return p; }, join = c => { out.solids.push(...c.solids); out.batches.push(...c.batches); };
+      if (S.length) { const P = []; for (let k = 0; k < S.length; k++) P.push(await run(S[k], false, k === 0)); join(collect("skin", P)); }
       for (const n of names) { const P = []; for (let k = 0; k < cnt(n); k++) P.push(await run(() => D.make[n](k), k > 0, k === 0)); join(collect(n, P)); }
-      for (const s of out.solids) { const own = s.track !== "skin"; if (D.tune[s.mat] && (own || s.mat !== "cuti")) s.tune = D.tune[s.mat]; if (own && (s.mat === "cuti" || s.mat === "wing")) { s.rest = s.keys.length - 1; s.tint = D.tint && D.tint[s.mat]; } }
-      return { ...out, tracks: D.tracks, box: D.box(1), boxAt: D.box, frontAt: D.front && (t => D.front(t)[0]), reach: D.reach, home: D.home, lim: D.lim, scene: D.scene, flat: 0, deep: 40, strands: 0 };
+      for (const s of out.solids) { const own = s.track !== "skin"; if (D.tune && D.tune[s.mat] && (own || s.mat !== "cuti")) s.tune = D.tune[s.mat]; if (own && (s.mat === "cuti" || s.mat === "wing")) { s.rest = s.keys.length - 1; s.tint = D.tint && D.tint[s.mat]; } }
+      return { ...out, tracks: D.tracks, box: D.box(1), boxAt: D.box, frontAt: D.front && (t => D.front(t)[0]), homeAt: D.homeAt, reach: D.reach, home: D.home, lim: D.lim, scene: D.scene, flat: 0, deep: 40, strands: 0 };
     })(); done.set(id, job); job.catch(() => done.delete(id)); return job;
   }
-  window.InsectHatch = { prepare, has: id => !!SET[id], build: async (id, tell) => { const m = await prepare(id, tell); return { id: "schlupf:" + id, slots: [], make: () => m }; } };
+  window.InsectHatch = { TOOL: { flow, walk, knee, pool, pleat, unfold }, enlist: (id, f) => { SET[id] = f; }, prepare, has: id => !!SET[id], build: async (id, tell) => { const m = await prepare(id, tell); return { id: "schlupf:" + id, slots: [], make: () => m }; } };
 })();
