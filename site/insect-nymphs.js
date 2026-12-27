@@ -84,7 +84,13 @@
     for (const s of K.done()) for (let i = 0; i < s.p.length; i += 3) { const q = b.at(s.p[i] / X), n = at([s.p[i], s.p[i + 1], s.p[i + 2]]), t = [s.t[i], s.t[i + 1], s.t[i + 2]]; for (let k = 0; k < 3; k++) { s.p[i + k] = n[k]; s.t[i + k] = q.d[k] * t[0] + q.u[k] * t[1] + q.z[k] * t[2]; } }
     return at;
   }
-  InsectModel.KIT = { UP, vmix, axis, put, cut, dome, trunk, saddle, blob, bar, hairs, leg, whip, eye, pin, rebend }; /* auch für insect-adults.js */
+  /* Gliedmaße aus einzelnen Gliedern: P Gelenke, w(i) = [Anfang, Mitte, Ende] halbe Breite, col(i, t, quer, oben); flach = Dicke zu Breite; o.up = Richtung der Plattenfläche */
+  function limb(K, P, w, col, o) {
+    o = o || {}; const F = [];
+    for (let i = 0; i < P.length - 1; i++) { const [a, b, c] = w[i], f = o.flat || 0.62; F.push(bar(K, o.arc ? [P[i], add(vmix(P[i], P[i + 1], 0.5), o.arc, len(sub(P[i + 1], P[i])) * 0.10), P[i + 1]] : [P[i], P[i + 1]], { w: t => t < 0.5 ? mix(a, b, sin(t * PI)) : mix(c, b, sin(t * PI)), t: t => (t < 0.5 ? mix(a, b, sin(t * PI)) : mix(c, b, sin(t * PI))) * f, nu: o.nu || 16, nv: o.nv || 12, up: o.up || [0, 0, 1], col: (t, x, y) => col(i, t, x, y), gl: o.gl })); if (i) { const q = min(a, w[i - 1][2]) * 0.96; blob(K, P[i], [q, q, q * (o.flat || 0.62) * 1.05], (y, x) => col(i, 0.5, x, y), o.gl == null ? 0.7 : o.gl, 0, 8); } }
+    return F;
+  }
+  InsectModel.KIT = { UP, vmix, axis, put, cut, dome, trunk, saddle, blob, bar, hairs, leg, whip, eye, pin, rebend, limb }; /* auch für insect-adults.js */
 
   /* ========== Schwimmer (Baetidae, Gattung Baetis): schlanker Fisch mit gewölbter Brust, Kopf nach unten, sieben Paar einfache Kiemenblätter ========== */
   function swimmer() {
