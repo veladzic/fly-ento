@@ -1644,8 +1644,11 @@ body.sx-open{overflow:hidden}
 .fb{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
 .fb-c{display:flex;flex-direction:column;padding:0;border:1px solid var(--border);border-radius:12px;background:var(--card);color:var(--ink);overflow:hidden;cursor:pointer;text-align:left}.fb-c:hover{border-color:var(--water-e)}
 .fb-c img{width:100%;height:auto;aspect-ratio:448/240;object-fit:cover;background:#2B2521}.fb-c span{padding:5px 9px 7px;font-size:13px;font-weight:700;line-height:1.2}
-.rise-s{display:none}
-@media(max-width:700px){.rise-s{display:block;width:100%;min-height:46px;margin:0 0 8px;padding:6px 12px;border:1px solid var(--border);border-radius:11px;background-color:var(--card);font-size:16px;font-weight:600}#riseT tr:not(.on){display:none}.lc-i{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important;align-items:start}.lc-i span{font-size:12px;hyphens:auto;overflow-wrap:anywhere}}
+.rise-s{display:block;width:100%;max-width:420px;min-height:46px;margin:0 0 10px;padding:6px 12px;border:1px solid var(--border);border-radius:11px;background-color:var(--card);font-size:16px;font-weight:600}
+.rs-l{position:absolute;left:10px;z-index:2;padding:3px 9px;border-radius:99px;background:rgba(10,22,18,.62);color:#fff;font-size:11.5px;font-weight:700}.rs-l.a{top:calc(47% - 30px)}.rs-l.b{bottom:10px}.uw.rs::after{content:"";position:absolute;left:0;right:0;top:47%;height:3px;margin-top:-1.5px;background:var(--bg);z-index:1}
+.rs-z{position:absolute;right:10px;bottom:10px;z-index:3;min-height:36px;padding:0 13px;border:0;border-radius:99px;background:rgba(10,22,18,.68);color:#fff;font-size:13px;font-weight:700;cursor:pointer}.rs-z[aria-pressed=true]{background:#FFB547;color:#241A08}.uw.flat .rs-z{display:none}#riseStg.flat{display:none}
+.uw.rs{aspect-ratio:1/1.12}@media(min-width:900px){.uw.rs{aspect-ratio:1/1}}.rs-d{margin:10px 0}.rs-d>summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:24px}
+@media(max-width:700px){.rise-s{max-width:none}.lc-i{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important;align-items:start}.lc-i span{font-size:12px;hyphens:auto;overflow-wrap:anywhere}}
 .lc-i{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}.lc-i button{padding:0;border:0;background:none;color:var(--ink);text-align:left;cursor:pointer;font-size:12.5px;font-weight:600;line-height:1.2}.lc-i img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:11px;margin-bottom:4px}.lc-i button:hover span{text-decoration:underline}
 /* Auswahlreihen mit Bild: Fischart, Ordnung, Stadium */
 .fpick,.opick,.tpick{display:grid;gap:6px}

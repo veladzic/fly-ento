@@ -13,12 +13,12 @@ window.UW = (function () {
   const supported = () => { if (ok == null) { const g = document.createElement("canvas").getContext("webgl2"); ok = !!g; const x = g && g.getExtension("WEBGL_lose_context"); if (x) x.loseContext(); } return ok; };
 
   /* ---------- Gemeinsame Formeln ---------- */
-  const U = {t: {value: 0}, uD: {value: 1}, uFlow: {value: 0.4}, uRough: {value: 0.01}, uMurk: {value: 0.32}, uCam: {value: new X.Vector3()}, uWa: {value: new X.Vector3()}, uWb: {value: new X.Vector3()}, uRing: {value: [0, 1, 2].map(() => new X.Vector4(0, 99, 0, 0))}, tN: {value: null}, tK: {value: null}, tP: {value: null}, uHW: {value: 2}, uLit: {value: 1}};
+  const U = {t: {value: 0}, uD: {value: 1}, uFlow: {value: 0.4}, uRough: {value: 0.01}, uMurk: {value: 0.32}, uCam: {value: new X.Vector3()}, uWa: {value: new X.Vector3()}, uWb: {value: new X.Vector3()}, uRing: {value: [0, 1, 2].map(() => new X.Vector4(0, 99, 0, 0))}, uMound: {value: new X.Vector3(0, 1, 0)}, tN: {value: null}, tK: {value: null}, tP: {value: null}, uHW: {value: 2}, uLit: {value: 1}};
   const GL = `
-    uniform float t,uD,uFlow,uRough,uMurk,uHW,uLit;uniform vec3 uCam,uWa,uWb;uniform vec4 uRing[3];uniform sampler2D tN;
-    /* Wellen: treiben mit der Strömung; dazu Ringe, wo ein Fisch steigt (x, Alter, Stärke) */
+    uniform float t,uD,uFlow,uRough,uMurk,uHW,uLit;uniform vec3 uCam,uWa,uWb;uniform vec4 uRing[3];uniform vec3 uMound;uniform sampler2D tN;
+    /* Wellen: treiben mit der Strömung; dazu Ringe, wo ein Fisch steigt (x, Alter, Stärke), und eine Wölbung über seinem Rücken (x, Breite, Höhe) */
     float wav(float x,float z){float f=uFlow*t;return((texture2D(tN,vec2((x-f)*.21,z*.19+t*.017)).b-.5)*1.5+(texture2D(tN,vec2((x-f*1.06)*.83,z*.71-t*.03)).b-.5)*.62)*uRough;}
-    float ring(float x){float s=0.;for(int i=0;i<3;i++){vec4 r=uRing[i];float a=r.y,d=abs(x-r.x-uFlow*a*.8);s+=r.z*exp(-a*1.5)*cos((d-a*.42)*34.)*exp(-pow((d-a*.42)/.11,2.));}return s;}
+    float ring(float x){float s=0.;for(int i=0;i<3;i++){vec4 r=uRing[i];float a=r.y,d=abs(x-r.x-uFlow*a*.8);s+=r.z*exp(-a*1.5)*cos((d-a*.42)*34.)*exp(-pow((d-a*.42)/.11,2.));}return s+uMound.z*exp(-pow((x-uMound.x)/uMound.y,2.));}
     vec3 wc(float y){float d=clamp(-y/max(uD,.6),0.,1.);return mix(uWa,uWb,smoothstep(-.06,1.,d));}
     float caus(vec2 q){float a=texture2D(tN,q*.62+vec2(t*.021,t*.013)).a,b=texture2D(tN,q*.55+vec2(-t*.017,t*.019)+.37).a;return pow(min(a,b)*1.28,2.6);}
     float glass(vec3 p){return length(p-uCam)*max(-p.z,0.)/max(uCam.z-p.z,.01);}
@@ -89,12 +89,15 @@ window.UW = (function () {
   }
   /* Netz und Haut einer Art holen; nach einem Verlust des Grafikspeichers neu anlegen */
   const kin = sp => { const M = S.kin; return M[sp] || (M[sp] = Promise.all([window.UWF && UWF[sp] || UWKIN[sp](), img(photo("uw_haut_" + sp + ".webp"))]).then(([, i]) => { const T = new X.Texture(i); T.generateMipmaps = true; T.minFilter = X.LinearMipmapLinearFilter; T.anisotropy = 4; T.flipY = false; T.needsUpdate = true; return M[sp].q = {geo: fishGeo(sp), tex: T}; }).catch(e => { delete M[sp]; throw e; })); };
-  const FV = `varying vec2 vU;varying vec3 vN,vW;varying vec2 vK;attribute vec4 aux;uniform float uAmp,uPh,uMo,uFlap;uniform vec2 uJaw;
+  const FV = `varying vec2 vU;varying vec3 vN,vW;varying vec2 vK;attribute vec4 aux;uniform float uAmp,uPh,uMo,uFlap,uArc;uniform vec2 uJaw;
     void main(){vec3 p=position,n=normal;float s=clamp(p.x+${HEAD},0.,1.3),k=mix(.06,1.,s*s),q=s*5.6-uPh;float z=uAmp*k*sin(q),dz=uAmp*(k*5.6*cos(q)+2.*s*sin(q));
       /* Unterkiefer klappt um das Kiefergelenk nach unten */
       float a=uMo*.62*aux.z;if(a>0.){vec2 d=p.xy-uJaw;p.xy=uJaw+vec2(d.x*cos(a)-d.y*sin(a),d.x*sin(a)+d.y*cos(a));}
       if(aux.x>1.5&&aux.x<2.5){float g=aux.y*uFlap;p.z+=sign(p.z)*g*.020*(sin(uPh*.7+s*3.)+.25);p.y+=g*.016*cos(uPh*.7+s*3.+step(0.,p.z)*.8);}else if(aux.x>.5&&aux.x<1.5)p.z+=aux.y*aux.y*.007*sin(uPh*1.2-s*8.+uv.y*20.);
-      p.z+=z;n=normalize(vec3(n.x-dz*n.z,n.y,n.z+dz*n.x));vec4 w=modelMatrix*vec4(p,1.);vW=w.xyz;vN=normalize(mat3(modelMatrix)*n);vU=uv;vK=aux.xw;gl_Position=projectionMatrix*viewMatrix*w;}`;
+      p.z+=z;n=normalize(vec3(n.x-dz*n.z,n.y,n.z+dz*n.x));
+      /* Rücken krumm, wenn er durch die Oberfläche rollt: Kopf und Schwanz tiefer */
+      if(uArc!=0.){float b=2.*uArc*p.x;p.y-=uArc*p.x*p.x;n=normalize(vec3(n.x+b*n.y,n.y-b*n.x,n.z));}
+      vec4 w=modelMatrix*vec4(p,1.);vW=w.xyz;vN=normalize(mat3(modelMatrix)*n);vU=uv;vK=aux.xw;gl_Position=projectionMatrix*viewMatrix*w;}`;
   const FF = GL + LIT + `varying vec2 vU;varying vec3 vN,vW;varying vec2 vK;uniform sampler2D tS;uniform float uGl;void main(){float k=floor(vK.x+.5);bool fin=k>.5&&k<2.5;vec4 c=texture2D(tS,vU);if(c.a<.05)discard;vec3 n=normalize(vN);
       if(k==3.){gl_FragColor=vec4(lit(c.rgb,n,vW,0.,0.),1.);return;}
       /* silberne Flanken spiegeln das Wasser: oben hell, unten dunkel */
@@ -161,7 +164,7 @@ window.UW = (function () {
     const sh = new X.PlaneGeometry(1, 1); sh.rotateX(-PI / 2); big.forEach(b => { const m = new X.Mesh(sh, mat(SV, BF, {uA: {value: .75}}, {transparent: true, depthWrite: false})); m.position.set(b[0] + b[3][0] * .15, -D + .012, b[2]); m.scale.set(b[3][0] * 3.1, 1, b[3][2] * 2.9); m.renderOrder = 1; g.add(m); });
     const n = o.weed || 0; if (n) { const G = new X.InstancedBufferGeometry(), pl = new X.PlaneGeometry(1, 1, 1, 14); G.index = pl.index; G.setAttribute("position", pl.attributes.position); G.setAttribute("uv", pl.attributes.uv); const B = [], cl = Array.from({length: Math.ceil(n / 26)}, () => { const x = r() * 2 - 1, z = -.25 - r() * 1.5; /* vorne nur am Rand, damit der Fisch frei steht */ return [(z > -.85 ? Math.sign(x) * (.66 + Math.abs(x) * .4) : x * 1.1) * HW, z]; }); for (let i = 0; i < n; i++) { const c = cl[i % cl.length]; B.push(c[0] + (r() - .5) * .22, c[1] + (r() - .5) * .16, Math.min(D * .62, .20 + r() * .42), r()); } G.setAttribute("aB", new X.InstancedBufferAttribute(new Float32Array(B), 4)); G.instanceCount = n; const m = new X.Mesh(G, mat(WV, WF, null, {side: X.DoubleSide})); m.frustumCulled = false; m.userData.own = 1; g.add(m); }
     { const G = new X.InstancedBufferGeometry(), pl = new X.PlaneGeometry(2, 2); G.index = pl.index; G.setAttribute("position", pl.attributes.position); const B = [], k = 190; for (let i = 0; i < k; i++) B.push(r(), .03 + r() * .94, r(), r()); G.setAttribute("aB", new X.InstancedBufferAttribute(new Float32Array(B), 4)); G.instanceCount = k; const m = new X.Mesh(G, mat(PV, PF, null, {transparent: true, depthWrite: false})); m.frustumCulled = false; m.userData.own = 1; m.renderOrder = 4; g.add(m); }
-    v.fish = (o.fish || []).map(f => { const un = {tS: {value: null}, uAmp: {value: .02}, uPh: {value: r() * 9}, uMo: {value: 0}, uFlap: {value: 1}, uGl: {value: GLOSS[f.sp]}, uJaw: {value: new X.Vector2()}};
+    v.fish = (o.fish || []).map(f => { const un = {tS: {value: null}, uAmp: {value: .02}, uPh: {value: r() * 9}, uMo: {value: 0}, uFlap: {value: 1}, uArc: {value: 0}, uGl: {value: GLOSS[f.sp]}, uJaw: {value: new X.Vector2()}};
       const m = new X.Mesh(none, mat(FV, FF, un, {side: X.DoubleSide, transparent: true})); m.frustumCulled = false; m.renderOrder = 2; g.add(m); const s = new X.Mesh(sh, mat(SV, BF, {uA: {value: .5}}, {transparent: true, depthWrite: false})); s.renderOrder = 1; g.add(s);
       const it = Object.assign({x: 0, y: -D * .7, z: -.5, L: .35, yaw: 0, pit: 0, amp: 1, mo: 0, hz: 1.6, m, un, sh: s, ok: false}, f), wear = q => { m.geometry = q.geo; un.tS.value = q.tex; un.uJaw.value.copy(q.geo.jaw); it.ok = true; };
       /* noch nicht geladen: der Fisch erscheint, sobald Netz und Haut da sind; ohne Empfang noch ein paar Mal versuchen */
@@ -181,28 +184,30 @@ window.UW = (function () {
     const cr = new X.CatmullRomCurve3(pts.map(p => new X.Vector3(p[0], p[1], p[2] == null ? -.1 : p[2])), false, "centripetal"), P = L.G.attributes.position, h = (w || 1.6) * v.px / 2; const Q = Array.from({length: N}, (_, i) => cr.getPoint(i / (N - 1)));
     for (let i = 0; i < N; i++) { const a0 = Q[Math.max(0, i - 1)], b0 = Q[Math.min(N - 1, i + 1)], dx = b0.x - a0.x, dy = b0.y - a0.y, l = Math.hypot(dx, dy) || 1, p = Q[i]; P.setXYZ(i * 2, p.x - dy / l * h, p.y + dx / l * h, p.z); P.setXYZ(i * 2 + 1, p.x + dy / l * h, p.y - dx / l * h, p.z); } P.needsUpdate = true;
   }
-  /* Ausschnitt: Höhe aus Luft, Tiefe und Grundstreifen, Breite aus dem Rahmen */
+  /* Ausschnitt: Höhe aus Luft, Tiefe und Grundstreifen, Breite aus dem Rahmen. o.top = Anteil oben für ein zweites Bild derselben Szene (steigen.js), gezeichnet von o.over */
   function frameIt(v) {
-    const w = v.box.clientWidth, h = v.box.clientHeight; if (!w || !h) return false; const o = v.o, A = o.air, B = o.foot == null ? .10 * o.D + .03 : o.foot, H = A + o.D + B, W = H * w / h;
-    if (S.W !== w || S.H !== h || S.pr !== S.dpr) { S.ren.setPixelRatio(S.dpr); S.ren.setSize(w, h, false); S.W = w; S.H = h; S.pr = S.dpr; }
+    const w = v.box.clientWidth, h0 = v.box.clientHeight; if (!w || !h0) return false; const o = v.o, h = v.hb = Math.round(h0 * (1 - (o.top || 0))), A = o.air, B = o.foot == null ? .10 * o.D + .03 : o.foot, H = A + o.D + B, W = H * w / h;
+    if (S.W !== w || S.H !== h0 || S.pr !== S.dpr) { S.ren.setPixelRatio(S.dpr); S.ren.setSize(w, h0, false); S.W = w; S.H = h0; S.pr = S.dpr; }
     v.H = H; v.px = H / h; v.y1 = A; v.y0 = -o.D - B; if (Math.abs((v.W || 0) - W) > .001 || v.D !== o.D) { v.W = W; v.D = o.D; bed(v); v.nb = true; }
     const d = H * 1.18, cy = -o.D * .20, n = .05, c = S.cam; U.uCam.value.set(0, cy, d); S.rect.value.set(-W / 2, v.y0, W / 2, v.y1); c.position.set(0, cy, d); c.rotation.set(0, 0, 0); c.updateMatrixWorld(); c.near = n; c.far = 60;
     c.projectionMatrix.makePerspective(-W / 2 * n / d, W / 2 * n / d, (v.y1 - cy) * n / d, (v.y0 - cy) * n / d, n, 60); c.projectionMatrixInverse.copy(c.projectionMatrix).invert();
     U.uD.value = o.D; U.uFlow.value = o.flow; U.uRough.value = o.rough; U.uMurk.value = o.murk == null ? .30 : o.murk; U.uLit.value = o.lit == null ? 1 : o.lit; U.uWa.value.set(...col(o.wa || "#8fb8a4")); U.uWb.value.set(...col(o.wb || "#24504a")); U.uHW.value = W / 2; c.matrixWorldInverse.copy(c.matrixWorld).invert(); if (v.nb) { v.nb = false; if (o.build) o.build(v); } return true;
   }
   function paint(v, t, dt) {
-    if (!frameIt(v)) return; U.t.value = t; v.t = t; v.rings.forEach((r, i) => { r.age += dt; U.uRing.value[i].set(r.x, r.age, r.a, 0); });
+    if (!frameIt(v)) return; U.t.value = t; v.t = t; v.rings.forEach(r => { r.age += dt; });
     if (v.o.frame) v.o.frame(v, t, dt);
-    v.fish.forEach(f => { const m = f.m; f.un.uPh.value += dt * TAU * f.hz; f.un.uAmp.value = .034 * f.amp; f.un.uMo.value = f.mo; m.visible = f.ok && f.on !== false; m.position.set(f.x, f.y, f.z); m.rotation.set(0, f.yaw, -f.pit, "YXZ"); m.scale.setScalar(f.L / 1.18); const h = f.y + v.D; f.sh.visible = m.visible; f.sh.position.set(f.x + h * .22, -v.D + .014, f.z); f.sh.scale.set(f.L * 1.25, 1, f.L * .5); f.sh.material.uniforms.uA.value = .55 * Math.exp(-h * 2.4); });
+    v.rings.forEach((r, i) => U.uRing.value[i].set(r.x, r.age, r.a, 0)); U.uMound.value.set(...(v.mound || [0, 1, 0]));
+    v.fish.forEach(f => { const m = f.m; f.un.uPh.value += dt * TAU * f.hz; f.un.uAmp.value = .034 * f.amp; f.un.uMo.value = f.mo; f.un.uArc.value = f.arc || 0; m.visible = f.ok && f.on !== false; m.position.set(f.x, f.y, f.z); m.rotation.set(0, f.yaw, -f.pit, "YXZ"); m.scale.setScalar(f.L / 1.18); const h = f.y + v.D; f.sh.visible = m.visible; f.sh.position.set(f.x + h * .22, -v.D + .014, f.z); f.sh.scale.set(f.L * 1.25, 1, f.L * .5); f.sh.material.uniforms.uA.value = .55 * Math.exp(-h * 2.4); });
     for (const k in v.spr) { const s = v.spr[k]; s.m.visible = !!(s.on && s.ok && s.a > .01); if (!s.m.visible) continue; s.m.position.set(s.x, s.y, s.z); s.m.rotation.set(0, s.flip ? PI : 0, s.flip ? -s.rot : s.rot); const q = s.soft ? 1.4 : 1; s.m.scale.set(s.w * q, s.w * s.ar * q * (s.inv ? -1 : 1), 1); s.un.uA.value = s.a; if (s.soft) { const m = s.un.uMv.value; m.x = s.flare || 0; m.y = s.amp || 0; m.z = s.ph || 0; } }
-    S.ren.render(S.sc, S.cam);
+    const R = S.ren; if (!v.o.top) { R.setViewport(0, 0, S.W, S.H); R.render(S.sc, S.cam); return; }
+    R.setScissorTest(true); R.setViewport(0, 0, S.W, v.hb); R.setScissor(0, 0, S.W, v.hb); R.render(S.sc, S.cam); R.setViewport(0, v.hb, S.W, S.H - v.hb); R.setScissor(0, v.hb, S.W, S.H - v.hb); v.o.over(v, R, t, dt); R.setScissorTest(false);
   }
   const vis = v => v && v.box.isConnected && v.seen && !document.hidden && v.box.clientWidth > 0;
   function tick(now) {
     raf = 0; const v = V; if (!v || !S) return; if (!vis(v)) { last = 0; return; }
     const dt = last ? Math.min(.05, (now - last) / 1000) : .016, raw = last ? now - last : 16; last = now;
     if (S.ren.domElement.parentNode !== v.box) v.box.prepend(S.ren.domElement);
-    if (v.run) v.time += dt; paint(v, v.time, v.run ? dt : 0); if (!v.up) { v.up = true; v.box.classList.add("on"); if (v.o.ready) v.o.ready(v); }
+    const d = v.run ? dt * (v.rate || 1) : 0; v.time += d; paint(v, v.time, d); if (v.still) { v.still.remove(); v.still = null; } if (!v.up) { v.up = true; v.box.classList.add("on"); if (v.o.ready) v.o.ready(v); if (all.length > 1) setTimeout(choose, 80); }
     /* zu langsam: Auflösung senken; läuft es wieder flüssig, zurück nach oben, nach jedem Rückfall mit doppelter Wartezeit. 30 Bilder je Sekunde gelten als flüssig (Stromsparmodus) */
     if (v.run) {
       S.slow = raw > 40 ? S.slow + 1 : Math.max(0, S.slow - .25); S.fast = raw < 37 ? S.fast + 1 : Math.max(0, S.fast - 4);
@@ -212,23 +217,27 @@ window.UW = (function () {
     if (v.run) kick();
   }
   const kick = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  /* Es gibt nur eine Zeichenfläche. Stehen zwei Bühnen zugleich im Bild, läuft die, von der mehr zu sehen ist; die andere behält ihr letztes Bild */
+  const all = [], area = v => v && v.seen && v.box.isConnected ? 1 + (v.vis || 0) : 0;
+  function choose() { const b = all.reduce((a, v) => area(v) > area(a) ? v : a, null); if (!b) return; const n = V && all.find(v => v !== V && !v.up && area(v)); /* noch nie gezeichnet: ein Bild lang vor, danach entscheidet wieder die Größe */ if (n) { n.go(); return; } if (b === V) { last = 0; kick(); } else if (area(b) > area(V) * 1.15) b.go(); else if (V && area(V)) { last = 0; kick(); } }
+  function freeze(v) { if (!S || !v || !v.up || v.still || !v.box.clientWidth || !v.box.isConnected || S.ren.domElement.parentNode !== v.box) return; paint(v, v.time, 0); const c = document.createElement("canvas"), d = S.ren.domElement; c.width = d.width; c.height = d.height; c.getContext("2d").drawImage(d, 0, 0); c.className = "uw-cv"; c.setAttribute("aria-hidden", "true"); v.box.prepend(v.still = c); }
   document.addEventListener("visibilitychange", () => { last = 0; if (!V || document.hidden) return; if (S) kick(); else V.go(); });
   function view(box, o) {
-    const v = {box, o: Object.assign({D: 1, air: .4, flow: .4, rough: .012}, o), fish: [], spr: {}, lines: [], time: o.t0 || 3, run: !RM.matches, seen: true, rings: [0, 1, 2].map(() => ({x: 0, age: 99, a: 0})), nr: 0};
+    const v = {box, o: Object.assign({D: 1, air: .4, flow: .4, rough: .012}, o), fish: [], spr: {}, lines: [], time: o.t0 || 3, run: !RM.matches, seen: false, vis: 0, rings: [0, 1, 2].map(() => ({x: 0, age: 99, a: 0})), nr: 0};
     v.set = n => { const keep = v.o.D === n.D && !n.fresh; Object.assign(v.o, n); if (!keep || n.fresh) v.W = 0; kick(); };
     v.play = p => { v.run = p; last = 0; kick(); }; v.kick = kick; v.paint = dt => { if (S && V === v) paint(v, v.time += dt, dt); return S && S.ren.domElement; };
     v.ring = (x, a) => { v.rings[v.nr] = {x, age: 0, a: a || .012}; v.nr = (v.nr + 1) % 3; };
     v.line = (k, pts, w, c, a) => line(v, k, pts, w, c, a);
     v.wave = x => { const f = v.o.flow * v.time; return Math.sin((x - f) * 5.1) * v.o.rough * .22 + Math.sin((x - f) * 11.3 + 1) * v.o.rough * .12; };
     /* Weltpunkt → Bildpunkt im Rahmen */
-    v.project = p => { if (!S) return [-99, -99]; const q = new X.Vector3(p[0], p[1], p[2] || 0).applyMatrix4(S.cam.matrixWorldInverse).applyMatrix4(S.cam.projectionMatrix); return [(q.x + 1) / 2 * v.box.clientWidth, (1 - q.y) / 2 * v.box.clientHeight]; };
-    v.go = () => { clearTimeout(wake); const me = ++turn; return ready().then(() => Promise.race([Promise.all((v.o.fish || []).map(f => kin(f.sp))).catch(() => {}), new Promise(r => setTimeout(r, 4000))])).then(() => { if (me !== turn) return; V = v; v.W = 0; last = 0; v.box.classList.remove("flat"); S.ren.domElement.setAttribute("aria-label", v.o.label || ""); kick(); }, () => { v.box.classList.add("flat"); wake = setTimeout(() => { if (v.box.isConnected) v.go(); }, 8000); }); };
-    if ("IntersectionObserver" in window) new IntersectionObserver(es => { v.seen = es[es.length - 1].isIntersecting; if (!v.seen) return; if (V === v) { last = 0; kick(); } else v.go(); }, {rootMargin: "60px"}).observe(box); else v.go();
+    v.project = p => { if (!S) return [-99, -99]; const q = new X.Vector3(p[0], p[1], p[2] || 0).applyMatrix4(S.cam.matrixWorldInverse).applyMatrix4(S.cam.projectionMatrix); return [(q.x + 1) / 2 * v.box.clientWidth, v.box.clientHeight - (q.y + 1) / 2 * v.hb]; };
+    v.go = () => { clearTimeout(wake); const me = ++turn; return ready().then(() => Promise.race([Promise.all((v.o.fish || []).map(f => kin(f.sp))).catch(() => {}), new Promise(r => setTimeout(r, 4000))])).then(() => { if (me !== turn) return; if (V && V !== v) freeze(V); V = v; v.W = 0; last = 0; v.box.classList.remove("flat"); S.ren.domElement.setAttribute("aria-label", v.o.label || ""); kick(); }, () => { v.box.classList.add("flat"); wake = setTimeout(() => { if (v.box.isConnected) v.go(); }, 8000); }); };
+    if ("IntersectionObserver" in window) { all.push(v); new IntersectionObserver(es => { const q = es[es.length - 1]; v.seen = q.isIntersecting; v.vis = q.intersectionRect.width * q.intersectionRect.height; choose(); }, {rootMargin: "60px", threshold: [0, .15, .3, .45, .6, .75, .9, 1]}).observe(box); } else { v.seen = true; v.go(); }
     if ("ResizeObserver" in window) new ResizeObserver(() => { if (V === v) kick(); }).observe(box);
     return v;
   }
   /* für eigene Körper in der Bühne (Kescher, Hände) und den Fisch am Angler (cast3d.js) */
   const solid = (hex, o) => mat(`varying vec3 vN,vW;void main(){vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;vN=normalize(mat3(modelMatrix)*normal);gl_Position=projectionMatrix*viewMatrix*w;}`, GL + LIT + `varying vec3 vN,vW;uniform vec3 uC;void main(){vec3 n=normalize(vN);if(!gl_FrontFacing)n=-n;gl_FragColor=vec4(lit(uC,n,vW,.10,0.),1.);}`, {uC: {value: new X.Vector3(...col(hex))}}, Object.assign({side: X.DoubleSide}, o));
   const fish = sp => ready().then(() => kin(sp));
-  return {supported, view, ready, solid, fish, SPECIES: Object.keys(GLOSS), ease, mix, clamp, get state() { return {S, V, lost}; }};
+  return {parts: {U, GL, LIT, FV, SV, SF, mat, kin, tex, col, rng, HEAD}, supported, view, ready, solid, fish, SPECIES: Object.keys(GLOSS), ease, mix, clamp, get state() { return {S, V, lost}; }};
 })();
