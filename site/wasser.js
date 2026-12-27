@@ -35,7 +35,7 @@
   const rest = (f, home, dt) => hunt(f, home, home, 0, 99, dt);
   /* Knopf für die Bewegung */
   const PAUSE = `<button type="button" class="uw-p" aria-pressed="false" aria-label="${T("Bewegung anhalten", "Pause the motion")}"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="pa" d="M6 4v12M14 4v12"/><path class="pl" d="M6 3.500l10 6.500-10 6.500z"/></svg></button>`;
-  document.addEventListener("click", e => { const b = e.target.closest(".uw-p"); if (!b) return; const s = b.closest(".uw")._s; if (!s || !s.v) return; const p = s.v.run; s.v.play(!p); b.setAttribute("aria-pressed", p); });
+  document.addEventListener("click", e => { const b = e.target.closest(".uw-p"); if (!b) return; const s = b.closest(".uw")?._s; if (!s || !s.v) return; const p = s.v.run; s.v.play(!p); b.setAttribute("aria-pressed", p); });
   /* Bildpunkt auf der Bühne: x von -1 bis 1, y in Metern */
   /* auch für „Drift“ und „Anhieb, Drill & Landung“ (fuehren.js) */
   window.UWK = {VER, stage, restart, hunt, rest, PAUSE, cut, at, ANCH};
