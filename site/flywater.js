@@ -157,7 +157,7 @@ window.FLYWATER = (function () {
       lvl = turn([q[0], q[1] + (/^(forward|stub)$/.test(w.style) ? 9 : 5)]);
       if (/^(forward|stub)$/.test(w.style)) lvl = q[0] * Math.sin(pit) + (q[1] + 2) * Math.cos(pit) + 1;
     } else {
-      const s = FM.gauge(hk.material).at(50); pit = -.05; const y = hs && /^(parachute|vee)$/.test(hs.style) ? quant(C.fib.filter(p => p[3] === "hackle" && p[4]).map(p => p[1]), .4) - 1.5 : foam ? 4.5 : 1; lvl = s.x * Math.sin(pit) + (hs && /^(parachute|vee)$/.test(hs.style) ? y : s.y + y) * Math.cos(pit); const bd = C.fib.filter(p => p[3] === "body"); if (bd.length > 8 && !(hs && /^(parachute|vee)$/.test(hs.style))) lvl = Math.max(lvl - 3, quant(bd.map(turn), foam ? .5 : .6));
+      const s = FM.gauge(hk.material).at(50); pit = -.05; const y = hs && hs.style === "parachute" ? quant(C.fib.filter(p => p[3] === "hackle" && p[4]).map(p => p[1]), .4) - 1.5 : foam ? 4.5 : 1; lvl = s.x * Math.sin(pit) + (hs && hs.style === "parachute" ? y : s.y + y) * Math.cos(pit); const bd = C.fib.filter(p => p[3] === "body"); if (bd.length > 8 && !(hs && hs.style === "parachute")) lvl = Math.max(lvl - 3, quant(bd.map(turn), foam ? .5 : .6));
     }
     return { pit, lvl, stand: !!stand, hang: !!(curved && w && !stand) };
   }
