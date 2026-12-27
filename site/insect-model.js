@@ -12,7 +12,9 @@ const InsectModel = (function () {
   /* Rauschen, 0 bis 1 */
   const TB = new Float32Array(4096); { const q = Rng(77); for (let i = 0; i < 4096; i++) TB[i] = q(); }
   const { floor, imul } = Math, X1 = 73856093, Y1 = 19349663, Z1 = 83492791;
-  const noise = (x, y, z) => { z = z || 0; const a = x * 0.8 + y * 0.6, b = -x * 0.6 + y * 0.8; return noise1(a, b, z) * 0.64 + noise1(b * 2.1 + 3.7, a * 2.1 - 1.3, z * 1.7 + 5) * 0.36; };
+  /* Für die Bewegung (insect-hatch.js) wird ein Tier in vielen Haltungen gerechnet: lod = feiner oder gröber rundherum, quick = ohne Rauschen, die Farben stehen dann schon fest */
+  let lod = 1, quick = false; const mode = (l, q) => { lod = l || 1; quick = !!q; }, few = n => lod === 1 ? n : Math.max(5, Math.round(n * lod));
+  const noise = (x, y, z) => { if (quick) return 0.5; z = z || 0; const a = x * 0.8 + y * 0.6, b = -x * 0.6 + y * 0.8; return noise1(a, b, z) * 0.64 + noise1(b * 2.1 + 3.7, a * 2.1 - 1.3, z * 1.7 + 5) * 0.36; };
   function noise1(x, y, z) {
     const i = floor(x), j = floor(y), k = floor(z), f = x - i, g = y - j, h = z - k, u = f * f * (3 - 2 * f), v = g * g * (3 - 2 * g), w = h * h * (3 - 2 * h), n = imul(i, X1) + imul(j, Y1) + imul(k, Z1) | 0;
     const a = TB[n >>> 7 & 4095], b = TB[n + Y1 >>> 7 & 4095], c = a + (TB[n + X1 >>> 7 & 4095] - a) * u, d = b + (TB[n + X1 + Y1 >>> 7 & 4095] - b) * u, m = c + (d - c) * v; if (w === 0) return m;
@@ -20,13 +22,13 @@ const InsectModel = (function () {
   }
   /* Fläche aus nu mal nv Punkten: f(u, v) gibt [Ort, Farbe, Glanz oder Deckkraft]; ring = v ist geschlossen */
   function sheet(nu, nv, f, ring) {
-    const p = [], u = [], c = [], i = [], w = nv + 1;
+    nv = few(nv); const p = [], u = [], c = [], i = [], w = nv + 1;
     for (let a = 0; a <= nu; a++) for (let b = 0; b <= nv; b++) { const q = f(a / nu, b / nv); p.push(q[0][0], q[0][1], q[0][2]); u.push(a / nu, b / nv); c.push(q[1][0], q[1][1], q[1][2], q[2] == null ? 1 : q[2]); }
     for (let a = 0; a < nu; a++) for (let b = 0; b < nv; b++) { const m = a * w + b, n = m + w; i.push(m, n, m + 1, n, n + 1, m + 1); }
     const g = { p, u, c, i }; if (ring) g.w = w; return g;
   }
   /* Rohr entlang einer Linie mit Farbe je Stelle: col(t, Winkel 0–1) */
-  function tube(pts, rad, sides, col, gl) { const g = sweep(pts, rad, sides), c = []; for (let k = 0; k < g.u.length; k += 2) { const q = col(g.u[k], g.u[k + 1]); c.push(q[0], q[1], q[2], gl == null ? 0.8 : gl); } g.c = c; return g; }
+  function tube(pts, rad, sides, col, gl) { const g = sweep(pts, rad, few(sides)), c = []; for (let k = 0; k < g.u.length; k += 2) { const q = col(g.u[k], g.u[k + 1]); c.push(q[0], q[1], q[2], gl == null ? 0.8 : gl); } g.c = c; return g; }
 
   /* Sammelstelle eines Tiers */
   function kit(seed) {
@@ -179,6 +181,6 @@ const InsectModel = (function () {
   /* Vorlage für FlyRender.view */
   const build = id => ({ id: "insekt:" + id, slots: [], make: () => make(id) });
   /* weitere Tiere stehen in insect-nymphs.js und insect-adults.js: Werkzeug und Anmeldung */
-  const TOOL = { lin, sweep, PI, TAU, clamp, mix, sm, add, sub, cross, len, norm, vmix, gauss, curve, noise, sheet, tube, kit, stone, ground };
+  const TOOL = { mode, lin, sweep, PI, TAU, clamp, mix, sm, add, sub, cross, len, norm, vmix, gauss, curve, noise, sheet, tube, kit, stone, ground };
   return { build, make, marks: id => SET[id].marks, home: id => SET[id].home, has: id => !!SET[id], enlist: (id, def) => { SET[id] = def; }, TOOL, ground };
 })();

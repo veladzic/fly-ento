@@ -16,7 +16,7 @@
     K.solid(sheet(o.nu || 72, o.nv || 60, (s, m) => { const p = P(s, m), k = o.skin(s, m, p[0], p[1]); return [o.map(p[0], p[1], s, m), k[0], clamp(k[1], 0, 1)]; }), "wing", o.look, K.wings = (K.wings || 0) + 1);
     /* Längsadern */
     const V = {}, T = [], col = o.vc; for (const v of o.veins) { const k = v.k, s0 = v.s0 == null ? k[0][0] : v.s0, s1 = v.s1 == null ? k[k.length - 1][0] : v.s1, f = v.f || (() => { const c = curve(k.map(q => [q[0], q[1], 0]), 10); return s => { let i = 0; while (i < c.length - 2 && c[i + 1][0] < s) i++; return mix(c[i][1], c[i + 1][1], clamp((s - c[i][0]) / (c[i + 1][0] - c[i][0] || 1), 0, 1)); }; })();
-      V[v.n] = { f, s0, s1 }; const n = max(3, Math.ceil((s1 - s0) * 30)), L = []; for (let i = 0; i <= n; i++) { const s = mix(s0, s1, i / n); L.push(at(s, f(s))); } T.push(tube(L, t => mix(v.r[0], v.r[1], pow(t, 0.8)), v.r[0] > 0.3 ? 8 : 6, t => col(mix(s0, s1, t), f(mix(s0, s1, t)), v.r[0]), 0.55)); }
+      V[v.n] = { f, s0, s1 }; const n = max(3, Math.ceil((s1 - s0) * 30)), L = []; for (let i = 0; i <= n; i++) { const s = mix(s0, s1, i / n); L.push(at(s, f(s))); } T.push(tube(L, t => mix(v.r[0], v.r[1], pow(t, 0.8)), v.r[0] * (o.rs || 1) > 0.3 ? 8 : 6, t => col(mix(s0, s1, t), f(mix(s0, s1, t)), v.r[0]), 0.55)); }
     /* Queradern: einzeln (o.bars) oder als Netz zwischen allen Nachbarn (o.web) */
     const link = (a, b, s, d, r) => { const L = []; for (let i = 0; i <= 4; i++) { const t = i / 4; L.push(at(s + d * t + 0.006 * sin(t * PI), mix(a.f(s), b.f(s + d), t))); } T.push(tube(L, () => r, 5, () => col(s, a.f(s), r), 0.5)); };
     for (const [a, b, S, d, r] of o.bars || []) for (const s of S) link(V[a], V[b], s, d || 0, r || 0.14);
@@ -56,7 +56,7 @@
     const stain = (s, m) => sm(0.26, 0.44, spot(s, m) + 0.26 * (noise(s * 34, m * 34, 3) - 0.5)), v = (n, k, r0, r1) => ({ n, k, r: [r0 * (o.vr || 1), (r1 || 0.12) * (o.vr || 1)] }), vein = (s, m, r) => { const q = vmix(o.v0, o.v1, clamp(m * 1.5 + 0.10 * noise(s * 9, m * 9, 1), 0, 1)); return vmix(q, o.v0, 0.8 * stain(s, m)); };
     for (const s of [1, -1]) {
       K.own("wings");
-      wing(K, { ...FORE, map: fore(s), root: [1.5, vmix(o.v0, o.edge, 0.3)], look: o.look, nu: 92, nv: 96, vc: vein,
+      wing(K, { ...FORE, rs: o.rs, map: fore(s), root: [1.5, vmix(o.v0, o.edge, 0.3)], look: o.look, nu: 92, nv: 96, vc: vein,
         skin: (t, m, a, b) => { const e = stain(t, m), ed = 1 - sm(0.02, 0.09, m * t); return [vmix(vmix(vmix(o.m0, o.m1, sm(0.2, 1, t) * 0.7 + 0.3 * noise(t * 7, m * 9, 6)), o.edge, 0.65 * ed), o.spot, pow(e, 0.3)), o.al + (0.96 - o.al) * e * 0.9 + (o.spent ? 0.16 * ed : 0)]; },
         veins: [v("C", [[0, 0], [0.5, 0], [1, 0]], 0.74, 0.30), { n: "Sc", s0: 0.02, s1: 0.95, f: f1, r: [0.46 * (o.vr || 1), 0.18] }, { n: "R1", s0: 0.03, s1: 0.975, f: f2, r: [0.48 * (o.vr || 1), 0.18] },
           v("Rs", [[0.05, 0.36], [0.12, 0.27], [0.24, 0.205]], 0.34, 0.26), v("R2", [[0.24, 0.205], [0.34, 0.165], [0.60, 0.125], [1, 0.105]], 0.26), v("IR2", [[0.36, 0.170], [0.55, 0.155], [1, 0.145]], 0.20), v("R3a", [[0.46, 0.160], [0.62, 0.180], [1, 0.180]], 0.18), v("R3b", [[0.24, 0.205], [0.40, 0.215], [1, 0.220]], 0.24), v("IR3", [[0.52, 0.222], [0.70, 0.245], [1, 0.250]], 0.17), v("R4", [[0.27, 0.212], [0.38, 0.260], [1, 0.283]], 0.24), v("I1", [[0.68, 0.300], [1, 0.312]], 0.15),
@@ -66,19 +66,19 @@
           v("CuP", [[0.03, 0.74], [0.20, 0.800], [0.5, 0.838], [1, 0.835]], 0.27), v("i5", [[0.42, 0.862], [1, 0.880]], 0.14), v("A1", [[0.03, 0.84], [0.25, 0.900], [1, 0.922]], 0.24), v("A2", [[0.03, 0.93], [0.30, 0.962], [1, 0.965]], 0.20), v("rim", [[0.02, 1], [1, 1]], 0.20)],
         web: { from: 0.07, to: 0.965, step: 0.046, r: 0.145 * (o.vr || 1), dark: stain, p: (t, m) => m < 0.10 ? 1 : m < 0.60 ? 0.80 * sm(0.10, 0.22, t) : 0.36 * sm(0.2, 0.4, t) } });
       /* Außenrand als dünne Kante */
-      K.own("hind"); wing(K, { ...HIND, map: hind(s), look: o.look, nu: 40, nv: 44, vc: (t, m) => vein(t, 0.35 + m * 0.4), kc: 1.4,
+      K.own("hind"); wing(K, { ...HIND, rs: o.rs, map: hind(s), look: o.look, nu: 40, nv: 44, vc: (t, m) => vein(t, 0.35 + m * 0.4), kc: 1.4,
         skin: (t, m) => { const e = 0.8 * gauss(t, 0.52, 0.06) * gauss(m, 0.34, 0.06); return [vmix(vmix(o.m0, o.m1, 0.4 + 0.5 * noise(t * 5, m * 7, 9)), o.spot, pow(e, 0.4)), o.al * 0.96 + 0.5 * e]; },
         veins: [v("C", [[0, 0], [1, 0]], 0.42, 0.22), v("Sc", [[0.03, 0.12], [0.4, 0.07], [0.94, 0.03]], 0.28), v("R", [[0.03, 0.2], [0.5, 0.14], [1, 0.12]], 0.25), v("R3", [[0.35, 0.175], [0.7, 0.22], [1, 0.21]], 0.18), v("R4", [[0.10, 0.25], [0.5, 0.29], [1, 0.30]], 0.22), v("j1", [[0.6, 0.35], [1, 0.36]], 0.14), v("MA", [[0.03, 0.4], [0.5, 0.42], [1, 0.43]], 0.23), v("j2", [[0.62, 0.48], [1, 0.49]], 0.14), v("MP", [[0.03, 0.5], [0.5, 0.55], [1, 0.56]], 0.22), v("j3", [[0.55, 0.62], [1, 0.63]], 0.14), v("Cu", [[0.03, 0.62], [0.5, 0.70], [1, 0.71]], 0.21), v("A1", [[0.03, 0.76], [0.6, 0.82], [1, 0.83]], 0.18), v("A2", [[0.03, 0.88], [0.6, 0.92], [1, 0.92]], 0.16)],
         web: { from: 0.18, to: 0.94, step: 0.115, r: 0.12 * (o.vr || 1), p: (t, m) => m < 0.7 ? 0.85 : 0.3 } });
     }
   }
-  function mayfly(o) {
-    const K = smooth(kit(o.seed)), { r, own, solid } = K, { D, M, A, P } = o.c, X = x => x / 100, ax = axis(o.ax), up = (x, y, z, d) => put(ax.at(X(x)), y, z, d); o.floor(K);
+  function mayfly(o) { /* beim Schlupf (insect-hatch.js): o.fat = Dicke je Körperstelle, tail.path = eigener Weg der Schwanzfäden, legs als Funktion von Seite und Achse */
+    const K = smooth(kit(o.seed)), { r, own, solid } = K, { D, M, A, P } = o.c, X = x => x / 100, ax = axis(o.ax), up = (x, y, z, d) => put(ax.at(X(x)), y, z, d), fat = o.fat || (() => 1); o.floor(K);
     /* Hinterleib: zehn Ringe */
-    own("body"); const XA = 39, sg = k => XA + (99.4 - XA) * (k - 0.03 * k * (k - 10) / 10) / 10, wA = x => mix(o.w[0], o.w[1], pow(sm(XA, 101, x), 1.25)) + 0.35 * gauss(x, 62, 12), tA = x => wA(x) * 0.97;
+    own("body"); const XA = 39, sg = k => XA + (99.4 - XA) * (k - 0.03 * k * (k - 10) / 10) / 10, wa = x => mix(o.w[0], o.w[1], pow(sm(XA, 101, x), 1.25)) + 0.35 * gauss(x, 62, 12), wA = x => wa(x) * fat(x), tA = x => wA(x) * 0.97;
     trunk(K, ax, { b: Array.from({ length: 11 }, (_, k) => X(sg(k))), over: 0.005, per: 14, nv: 88, k: 2.05, pw: 0.52, c1: 0.5, gl: o.gl, W: f => wA(f * 100), T: f => tA(f * 100), B: f => tA(f * 100) * 0.92, prof: (s, k) => 0.94 + 0.065 * pow(s, 1.6) + 0.02 * sin(s * PI), col: o.abd });
     /* Brust */
-    own("thorax"); const wT = x => 9.4 * pow(sm(5, 21, x), 0.55) * mix(1, wA(XA) / 9.4, sm(26, 41, x)), tT = x => 9.8 * pow(sm(6, 20, x), 0.6) * mix(1, tA(XA) / 9.8, sm(27, 42, x)), bT = x => 9.0 * pow(sm(4, 20, x), 0.5) * mix(1, tA(XA) * 0.92 / 9.0, sm(28, 42, x));
+    own("thorax"); const aX = wa(XA), wT = x => 9.4 * pow(sm(5, 21, x), 0.55) * mix(1, aX / 9.4, sm(26, 41, x)) * fat(x), tT = x => 9.8 * pow(sm(6, 20, x), 0.6) * mix(1, aX * 0.97 / 9.8, sm(27, 42, x)) * fat(x), bT = x => 9.0 * pow(sm(4, 20, x), 0.5) * mix(1, aX * 0.97 * 0.92 / 9.0, sm(28, 42, x)) * fat(x);
     trunk(K, ax, { b: [X(7), X(41)], per: 70, nv: 84, k: 2.05, pw: 0.52, gl: o.gl, W: f => wT(f * 100), T: f => tT(f * 100), B: f => bT(f * 100), col: (k, s, c, sn, f) => o.tho(f * 100, c, sn) });
     /* Rückenschild der Mittelbrust: glatt, mit zwei Längsfurchen, dahinter das Schildchen */
     saddle(K, ax, { f0: X(11.5), f1: X(31.5), span: 1.12, W: f => wT(f * 100), T: f => tT(f * 100), k: 2.05, pw: 0.52, lift: 1.0, nu: 60, nv: 80, gl: o.gl + 0.25, dy: (u, c) => -0.55 * gauss(abs(c), 0.40 + 0.12 * u, 0.045) - 0.4 * gauss(c, 0, 0.03) + 0.7 * sin(u * PI) * gauss(abs(c), 0.18, 0.16), col: o.back });
@@ -95,11 +95,11 @@
     /* Fühler: kurz und borstig */
     own("antennae"); for (const s of [1, -1]) { const q0 = hp(-3.6, 0.6, s * 2.2), e = add(q0, [-1.7, 1.2, s * 0.6]); solid(tube([q0, add(q0, [-0.8, 0.5, s * 0.25]), e], f => 0.62 - 0.18 * f, 10, () => vmix(A, M, 0.4)), "cuti"); whip(K, [e, add(e, [-2.6, 2.6, s * 0.9]), add(e, [-5.4, 6.2, s * 1.9]), add(e, [-7.4, 9.8, s * 2.7])], { r: 0.30, N: 20, m: 14, e: 0.8, col: () => vmix(M, D, 0.6) }); }
     /* Beine */
-    for (const s of [1, -1]) o.legs.forEach((q, n) => leg(K, { s, n, seg: 5, claws: 2, cl: 1.7, wf: 2.0, tf: 1.45, rt: 0.98, rs: 0.72, bow: 0.5, wob: 1.4, kn: 0.86, floor: o.gnd, ...q, cox: [q.hip[0] + 1.2, q.hip[1] + 1.8, q.hip[2] - 2.2], col: o.lc, hair: { f: 26, t: 40, l: 0.9, lt: 0.9, c: k => vmix(D, A, k), w: 0.06 } }));
+    for (const s of [1, -1]) (typeof o.legs === "function" ? o.legs(s, ax) : o.legs).forEach((q, n) => leg(K, { s, n, seg: 5, claws: 2, cl: 1.7, wf: 2.0, tf: 1.45, rt: 0.98, rs: 0.72, bow: 0.5, wob: 1.4, kn: 0.86, floor: o.gnd, ...q, cox: q.cox || [q.hip[0] + 1.2, q.hip[1] + 1.8, q.hip[2] - 2.2], col: o.lc, hair: { f: 26, t: 40, l: 0.9, lt: 0.9, c: k => vmix(D, A, k), w: 0.06 } }));
     /* drei Schwanzfäden */
-    own("tails"); const e = ax.at(0.988), N = 70; for (const s of [0, 1, -1]) { const t = o.tail, L = t[0] * (s < 0 ? 0.96 : 1), z = t[1] * (s < 0 ? 1.12 : 1), P0 = [[0, 0.8, 0.9], [0.18, 1.2, 0.16], [0.45, t[2] * 0.4, 0.45], [0.75, t[2] * 0.75, 0.78], [1, t[2], 1]].map(([f, y, q]) => put(e, y, s ? s * (1.5 + z * (f ? q : 0)) : 0.02 * z * f, f * L)); const w = whip(K, t[3] ? P0.map(p => [p[0], max(p[1], t[3]), p[2]]) : P0, { r: 0.86, N, col: f => vmix(o.c.tail, A, 0.45 * pow(0.5 + 0.5 * cos(f * N * TAU), 8) * (1 - f)) }); hairs(K, 260, (q, i) => { const f = 0.02 + 0.93 * (i + q()) / 260, g = w(f), k = i % 2 ? 1 : -1; return [g.p, norm(add(add(g.d, g.s, k * 0.8), UP, 0.8 * (q() - 0.5))), 1.1 * (1 - 0.4 * f)]; }, vmix(o.c.tail, A, 0.3), 0.055); }
+    own("tails"); const e = ax.at(0.988), N = 70; for (const s of [0, 1, -1]) { const t = o.tail, L = t[0] * (s < 0 ? 0.96 : 1), z = t[1] * (s < 0 ? 1.12 : 1), P0 = [[0, 0.8, 0.9], [0.18, 1.2, 0.16], [0.45, t[2] * 0.4, 0.45], [0.75, t[2] * 0.75, 0.78], [1, t[2], 1]].map(([f, y, q]) => put(e, y, s ? s * (1.5 + z * (f ? q : 0)) : 0.02 * z * f, f * L)); const w = whip(K, o.tailPath ? o.tailPath(s, e, L) : t[3] ? P0.map(p => [p[0], max(p[1], t[3]), p[2]]) : P0, { r: o.tailR || 0.86, N, col: f => vmix(o.c.tail, A, 0.45 * pow(0.5 + 0.5 * cos(f * N * TAU), 8) * (1 - f)) }); hairs(K, 260, (q, i) => { const f = 0.02 + 0.93 * (i + q()) / 260, g = w(f), k = i % 2 ? 1 : -1; return [g.p, norm(add(add(g.d, g.s, k * 0.8), UP, 0.8 * (q() - 0.5))), 1.1 * (1 - 0.4 * f)]; }, vmix(o.c.tail, A, 0.3), 0.055); }
     /* Männchen: Haltezangen unter dem Hinterleibsende */
-    if (o.male) { own("clasp"); for (const s of [1, -1]) solid(tube(curve([put(e, -2.0, s * 1.8, -0.5), put(e, -3.8, s * 3.0, 2.2), put(e, -4.8, s * 2.6, 5.4), put(e, -4.6, s * 1.0, 7.8)], 9), f => 0.62 * (1 - 0.5 * f), 9, f => vmix(P, M, 0.3 + 0.5 * f)), "cuti"); }
+    if (o.male) { own("clasp"); const q = o.clasp == null ? 1 : o.clasp; for (const s of [1, -1]) solid(tube(curve([put(e, -2.0 * q, s * 1.8 * q, -0.5), put(e, -3.8 * q, s * 3.0 * q, 2.2 * q), put(e, -4.8 * q, s * 2.6 * q, 5.4 * q), put(e, -4.6 * q, s * q, 7.8 * q)], 9), f => 0.62 * (1 - 0.5 * f), 9, f => vmix(P, M, 0.3 + 0.5 * f)), "cuti"); }
     o.wings(K, ax); return { K };
   }
 
@@ -110,7 +110,7 @@
     q = vmix(q, D, clamp(1.15 * big, 0, 1) * sm(0.30, 0.6, gauss(v, w, 0.060 + 0.10 * big * (1 - s)) * sm(0.05, 0.22, s) * (1 - sm(0.68, 0.86, s)) + 0.2 * (n - 0.5))); q = vmix(q, D, 0.75 * (0.35 + 0.65 * big) * sm(0.35, 0.7, gauss(v, 0.90, 0.09) * sm(0.05, 0.3, s) * (1 - sm(0.7, 0.92, s))));
     q = vmix(q, D, 0.40 * sm(0.86, 0.94, s) * (1 - sm(0.95, 0.975, s)) * (0.4 + 0.6 * big)); return vmix(q, P0, 0.75 * sm(0.955, 0.985, s));
   };
-  function dun() {
+  function dun(pose) {
     const D = lin("#22150b"), M = lin("#5a3517"), A = lin("#8d6a34"), P = lin("#cbb06a"), O = lin("#a45a22"), base = [27.5, 23.5], th = 0.90, ce = cos(th), se = sin(th), L = 99;
     return mayfly({ seed: 61, male: true, gl: 0.42, w: [6.9, 4.0], floor: leaf, gnd: leafY,
       ax: [[0, 19.5, 0], [10, 18.8, 0], [24, 17.2, 0], [40, 12.6, 0.2], [58, 9.0, 0.4], [78, 8.0, 0], [100, 10.6, -0.8]], c: { D, M, A, P, eye: lin("#0d0a07"), bone: lin("#c4a35c"), tail: lin("#1d140d") }, eye: [3.9, 4.6, 3.3, 1.2, 4.1],
@@ -118,10 +118,10 @@
       back: (u, c) => { const v = abs(c), n = noise(u * 6, c * 6, 4); let q = vmix(vmix(M, D, 0.25 + 0.3 * n), O, 0.30 * sm(0.45, 0.7, n)); q = vmix(q, P, 0.60 * gauss(v, 0.42 + 0.12 * u, 0.05) + 0.35 * gauss(v, 0, 0.05) * (1 - u) + 0.55 * gauss(v, 0.97, 0.09)); return vmix(q, D, 0.55 * gauss(v, 0.20, 0.09) * sin(u * PI) + 0.45 * gauss(v, 0.70, 0.10)); },
       lc: { f: (t, a, u) => vmix(vmix(P, A, 0.4 + 0.4 * noise(t * 8, a * 3, 1)), D, 0.75 * sm(0.80, 0.95, t) + 0.35 * gauss(t, 0.45, 0.15)), t: t => vmix(vmix(A, M, 0.35), D, 0.75 * max(1 - sm(0.03, 0.12, t), sm(0.78, 0.92, t))), s: t => vmix(vmix(A, M, 0.4), D, 0.35 + 0.55 * pow(0.5 + 0.5 * cos(t * 5 * TAU), 2)) },
       legs: [{ hip: [11.5, 11.0, 5.6], knee: [-2.5, 16.5, 9.4], ank: [-20, 20.5, 8.6], toe: [-45, 23.0, 7.2], free: true, wf: 2.1, rs: 0.80 }, { hip: [21, 8.6, 7.4], knee: [15, 11.5, 21], ank: [8, 0, 29.5], toe: [0, 0, 34.5] }, { hip: [30.5, 7.6, 7.2], knee: [38, 12.5, 21], ank: [50, 0, 30], toe: [59, 0, 35.5] }],
-      tail: [58, 10, 9],
-      wings: (K, ax) => mayWings(K, { spent: false, al: 0.90, m0: lin("#b3a63a"), m1: lin("#94913f"), edge: lin("#7d6a34"), spot: lin("#4a2a14"), v0: lin("#3b2412"), v1: lin("#6d5a2a"), look: [0.12, 0.55, 0.22] }, L,
-        s => (a, b, t, m) => { const x = a * L, y = b * L, out = 1.0 + 3.2 * sm(0, 0.12, 0.13 - a) + 7.5 * a * a + 1.6 * sin(clamp(a, 0, 1) * PI) + 1.5 * b + 0.30 * cos(m * 13 * TAU) * sm(0.12, 0.5, t); return [base[0] + ce * x + se * y, base[1] + se * x - ce * y, s * out]; },
-        s => (a, b, t, m) => { const x = a * 41, y = b * 41, w = 0.60, c = cos(w), q = sin(w), out = 3.0 + 4.0 * a * a + 1.4 * sin(clamp(a, 0, 1) * PI) + 0.4 * cos(m * 8 * TAU) * t; return [32.5 + c * x + q * y, 19.8 + q * x - c * y, s * out]; }) });
+      tail: [58, 10, 9], ...pose,
+      wings: (K, ax) => mayWings(K, { spent: false, vr: pose && pose.vr, rs: pose && pose.vr ? 1 / pose.vr : 1, al: 0.90, m0: lin("#b3a63a"), m1: lin("#94913f"), edge: lin("#7d6a34"), spot: lin("#4a2a14"), v0: lin("#3b2412"), v1: lin("#6d5a2a"), look: [0.12, 0.55, 0.22] }, L,
+        pose && pose.fore ? pose.fore(ax) : s => (a, b, t, m) => { const x = a * L, y = b * L, out = 1.0 + 3.2 * sm(0, 0.12, 0.13 - a) + 7.5 * a * a + 1.6 * sin(clamp(a, 0, 1) * PI) + 1.5 * b + 0.30 * cos(m * 13 * TAU) * sm(0.12, 0.5, t); return [base[0] + ce * x + se * y, base[1] + se * x - ce * y, s * out]; },
+        pose && pose.hind ? pose.hind(ax) : s => (a, b, t, m) => { const x = a * 41, y = b * 41, w = 0.60, c = cos(w), q = sin(w), out = 3.0 + 4.0 * a * a + 1.4 * sin(clamp(a, 0, 1) * PI) + 0.4 * cos(m * 8 * TAU) * t; return [32.5 + c * x + q * y, 19.8 + q * x - c * y, s * out]; }) });
   }
   InsectModel.enlist("dun", { make: dun, box: [-42, -14, 150, 112], home: [-0.34, 0.16], lim: [-0.04, 1.30], scene: "bank", deep: 40,
     marks: { wings: [76, 60, 5, 0.05, 0.10, 1.5], hind: [56, 29, 6, 0.0, 0.15, 2.6], eyes: [3.2, 21.5, 5.5, -0.8, 0.3, 4.5], antennae: [-5, 27, 4.5, -0.7, 0.25, 4], front: [-14, 19.5, 9, -0.45, 0.35, 2.0], body: [83, 12, 3.5, 0.1, 0.55, 2.4], tails: [127, 15, 6, 0.15, 0.5, 2.0] } });
@@ -236,4 +236,5 @@
   }
   InsectModel.enlist("perlaimago", { make: stoneAdult, box: [-44, -20, 160, 30], home: [-0.44, 0.72], lim: [0.02, 1.45], scene: "bank", deep: 64,
     marks: { wings: [90, 8, 6, 0.1, 1.0, 1.8], veins: [62, 8.5, 15, 0.05, 1.05, 3.6], head: [8.5, 7, 0.8, -0.4, 0.95, 3.6], pronotum: [20, 7.5, 3, -0.2, 1.05, 3.6], antennae: [-28, 6, 20, -0.3, 0.75, 2.1], feet: [88, 1, 47.5, 0.6, 0.5, 5.6], tails: [150, 2, 14, 0.15, 0.75, 2.2] } });
+  InsectModel.MADE = Object.assign(InsectModel.MADE || {}, { dun, FORE, HIND });
 })();

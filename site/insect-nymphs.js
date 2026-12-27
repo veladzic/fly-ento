@@ -198,8 +198,8 @@
   }
 
   /* ========== Grabende (Ephemeridae, Ephemera danica): runder Körper, Stoßzähne, Schaufelbeine, gefiederte Kiemen über dem Rücken ========== */
-  function burrower() {
-    const K = kit(31), { r, own, solid } = K, D = lin("#24170d"), M = lin("#5a4128"), O = lin("#80663f"), A = lin("#a58c62"), P = lin("#cbbd98"), floorY = sandY; sand(K);
+  function burrower(o) { /* o.bare = ohne Sandboden, für die Haut beim Schlupf */
+    const K = kit(31), { r, own, solid } = K, D = lin("#24170d"), M = lin("#5a4128"), O = lin("#80663f"), A = lin("#a58c62"), P = lin("#cbbd98"), floorY = sandY; if (!o || !o.bare) sand(K);
     const ax = axis([[6, 0.6, 0], [22, 0.8, 0], [40, 0.4, 0.3], [58, -0.6, 0.2], [78, -1.6, -0.6], [100, -1.4, -0.2]]), X = x => (x - 6) / 94, x_ = f => 6 + f * 94;
     const XA = 48, XE = 99.6, SB = [0, 0.065, 0.145, 0.230, 0.315, 0.400, 0.485, 0.580, 0.715, 0.860, 1], sg = k => XA + (XE - XA) * SB[k], wA = x => mix(7.0, 3.2, pow(sm(66, 101, x), 1.2)) + 0.3 * gauss(x, 62, 10), tA = x => mix(5.9, 2.9, sm(60, 100, x)), bA = x => mix(5.2, 2.6, sm(60, 100, x));
     own("body");
@@ -421,4 +421,5 @@
   }
   InsectModel.enlist("limnephilid", { make: limnephilid, box: [-12, -30, 106, 22], home: [-0.62, 0.42], lim: [0.0, 1.45], scene: "creek", deep: 42,
     marks: { case: [62, 12.5, 4, -0.1, 0.55, 2.0], head: [5, 5, 4, -0.85, 0.45, 4.0], nota: [18, 11, 3, -0.35, 0.85, 3.6], legs: [18, 3, 24, -0.35, 0.55, 2.5], rear: [102, 1.5, 3, 1.05, 0.25, 3.6] } });
+  InsectModel.MADE = Object.assign(InsectModel.MADE || {}, { burrower });
 })();

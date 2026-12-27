@@ -173,11 +173,11 @@
     const lay = v => { place(v, dots); const P = dots.map(d => [parseFloat(d.el.style.left), parseFloat(d.el.style.top)]), w = box.clientWidth, h = box.clientHeight; way.setAttribute("viewBox", `0 0 ${w} ${h}`);
       let d = ""; P.forEach((p, i) => { const q = P[(i + 1) % P.length], back = i === P.length - 1; if (back && P.length < 4) return; const mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2, dx = q[0] - p[0], dy = q[1] - p[1], b = back ? .22 : -.16, l = Math.hypot(dx, dy), c = [mx + dy * b, my - dx * b], u = 34 / l, pt = t => [(1 - t) * (1 - t) * p[0] + 2 * t * (1 - t) * c[0] + t * t * q[0], (1 - t) * (1 - t) * p[1] + 2 * t * (1 - t) * c[1] + t * t * q[1]], a = Array.from({length: 13}, (_, j) => pt(mix(u, 1 - u * 1.08, j / 12))), e = a[12], f = a[11], an = Math.atan2(e[1] - f[1], e[0] - f[0]), ar = s => `L${(e[0] - 9 * Math.cos(an + s)).toFixed(1)} ${(e[1] - 9 * Math.sin(an + s)).toFixed(1)}`; if (l > 78) d += "M" + a.map(z => z.map(n => n.toFixed(1)).join(" ")).join("L") + `M${e[0].toFixed(1)} ${e[1].toFixed(1)}${ar(.5)}M${e[0].toFixed(1)} ${e[1].toFixed(1)}${ar(-.5)}`; }); way.innerHTML = `<path d="${d}"/>`; };
     function card() {
-      const s = by(cur), l = L.st[cur], f = s.fish;
+      const s = by(cur), l = L.st[cur], f = s.fish, H = window.HATCH3D || {}, H3 = Object.keys(H).find(k => H[k].page === key && H[k].st === cur);
       host.querySelector(".lc-w").innerHTML = `<article class="lc"><div class="lc-h">${l[2] ? pic(l[2]) : `<span class="lc-e">${EGG}</span>`}<div><h3>${E(s.t)}</h3><span>${E(s.when)}</span></div></div>
         ${s.look.length ? `<ul class="lc-l">${s.look.map(x => `<li>${E(x)}</li>`).join("")}</ul>` : ""}<p>${E(s.behavior)}</p>
         <div class="lc-f"><h4>${T("So fischst du es", "How to fish it")}</h4><p>${E(f.how)}</p>${f.hook !== "–" ? `<dl class="nb-kv"><div><dt>${T("Haken", "Hook")}</dt><dd>${E(f.hook)}</dd></div><div><dt>${T("Tiefe", "Depth")}</dt><dd>${E(f.depth)}</dd></div></dl>` : ""}
-        ${l[5].length ? `<div class="fb">${l[5].map(flyBtn).join("")}</div>` : ""}</div></article>`;
+        ${l[5].length ? `<div class="fb">${l[5].map(flyBtn).join("")}</div>` : ""}</div>${H3 ? `<div class="actions"><button type="button" class="btn" data-in3="${H3}">${T("Schlupf in 3D ansehen", "See the hatch in 3D")}</button></div>` : ""}</article>`;
       ks.forEach((k, i) => ov.children[i].setAttribute("aria-pressed", k === cur));
     }
     const frame = (v, t, dt) => {

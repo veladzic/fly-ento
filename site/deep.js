@@ -126,7 +126,7 @@ const CHANGE = {
       <div class="deep-head"><img loading="lazy" src="${photo(d.icon)}" alt=""><div><h2>${esc2(d.title)}</h2><p class="mono">${EN ? "" : `${esc2(d.en)} · `}<i>${esc2(d.lat)}</i></p><p class="lead2">${esc2(d.lead)}</p></div></div>
       <div class="tiles facts">${d.facts.map(f => `<div><b>${esc2(f[1])}</b><span>${esc2(f[0])}</span></div>`).join("")}</div>
 
-      ${key === "midge" ? "" : `<h3 class="sub">${T("In 3D: Merkmal antippen", "In 3D: tap a feature")}</h3><div id="in3-${key}"></div>`}
+      ${key === "midge" ? "" : `<h3 class="sub">${key === "mayfly" ? T("In 3D: Nymphe, Schlupf und Dun", "In 3D: nymph, hatch and dun") : T("In 3D: Merkmal antippen", "In 3D: tap a feature")}</h3><div id="in3-${key}"></div>`}
       <h3 class="sub">${T("Lebenszyklus: Stadium antippen", "Life cycle: tap a stage")}</h3>
       <div id="stage-${key}"></div><p class="lc-tip">${CHANGE[key]} ${esc2(o.stageTip)}</p>
 
