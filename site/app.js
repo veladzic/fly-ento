@@ -507,7 +507,7 @@ const nGroups = n => `${n} ${n === 1 ? T("Gruppe", "group") : T("Gruppen", "grou
 const ordPanel = o => `<div class="op"><div class="op-h"><h4>${esc(o.de)}</h4><small><i>${esc(o.lat)}</i> · ${esc(o.en)}</small></div><p>${esc(o.blurb)}</p>
   <div class="ig">${o.groups.map(g => insCard(g, g.lat)).join("")}</div>
   <details class="op-d"><summary>${T("Erkennungsmerkmale und Lebensstadien", "Identifying features and life stages")}</summary><ul>${o.id_features.map(f => `<li>${esc(f)}</li>`).join("")}</ul><div class="stages">${o.stages.map((x, i) => (i ? "<i>→</i>" : "") + `<span>${esc(x)}</span>`).join("")}</div><p>${esc(o.stageTip)}</p></details>
-  ${["mayfly", "caddis", "stone", "midge"].includes(o.id) ? `<button type="button" class="btn" data-go="${o.id}">${esc(o.de)} ${T("im Detail", "in detail")}</button>` : ""}</div>`;
+  ${["mayfly", "caddis", "stone", "midge"].includes(o.id) ? `<button type="button" class="btn" data-go="${o.id}">${esc(o.de)} ${T("im Detail", "in detail")}</button>` : IN3O[o.id] ? `<button type="button" class="btn" data-in3="${IN3O[o.id][0]}">${esc(IN3O[o.id][1])} ${T("in 3D ansehen", "in 3D")}</button>` : ""}</div>`;
 function renderTree() {
   const q = state.q.trim().toLowerCase(), m = state.month === "" ? null : +state.month, bs = DATA.filter(b => state.filter === "all" || state.filter === b.key);
   const gs = bs.flatMap(b => b.orders.flatMap(o => o.groups)).filter(g => (!q || SEEK[g.id].includes(q)) && (m === null || g.season[m] > 0));
@@ -563,7 +563,7 @@ function hookBar(g) {
   <div class="hooklbl"><span>${T("#26 winzig", "#26 tiny")}</span><span>${T("#4 groß", "#4 large")}</span></div>`;
 }
 /* Gruppen, deren Nymphe oder Larve es in 3D gibt (insect-view.js) */
-const IN3 = {heptageniidae: "clinger", baetidae: "swimmer", ephemerellidae: "crawler", ephemeridae: "burrower", limnephilidae: "limnephilid", hydropsychidae: "hydropsyche", rhyacophilidae: "rhyacophila", perlidae: "perla", leuctridae: "leuctra", midge_larva: "bloodworm", midge_pupa: "midgehatch", midge_adult: "chironomus"};
+const IN3 = {heptageniidae: "clinger", baetidae: "swimmer", ephemerellidae: "crawler", ephemeridae: "burrower", limnephilidae: "limnephilid", hydropsychidae: "hydropsyche", rhyacophilidae: "rhyacophila", perlidae: "perla", leuctridae: "leuctra", midge_larva: "bloodworm", midge_pupa: "midgehatch", midge_adult: "chironomus", gammarus: "shrimp", camponotus: "ant", caelifera: "hopper"}, IN3O = {crust: ["shrimp", T("Flohkrebs", "Shrimp")], ants: ["ant", T("Ameise", "Ant")], hoppers: ["hopper", T("Grashüpfer", "Grasshopper")]};
 function openGroup(id) {
   const g = ALL.find(x => x.id === id), bk = DATA.find(b => b.key === g.branch);
   const regs = REGIONS.map(r => `<div class="rb"><span>${esc(r.de)}</span><div class="bar2"><i style="width:${g.geo[r.k] / 3 * 100}%"></i></div></div>`).join("");

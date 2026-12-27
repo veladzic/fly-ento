@@ -290,5 +290,5 @@
   InsectModel.enlist("chironomus", { make: midge, box: [-52, -6, 98, 36], home: [-0.50, 0.40], lim: [0.0, 1.40], scene: "bank", deep: 60,
     marks: { antennae: [-16, 18.5, 6.5, -0.55, 0.35, 2.6], thorax: [14, 27, 1.5, -0.25, 0.45, 2.8], head: [0.6, 11.2, 3.4, -0.95, 0.12, 5.2], front: [-34, 18, 17, -0.40, 0.40, 1.5], wings: [50, 20, 9, 0.0, 0.70, 2.0], halteres: [34, 18.6, 7.6, 0.45, 0.50, 5.6], rear: [97, 14, 1.5, 0.75, 0.45, 3.0] } });
 
-  InsectModel.MADE = Object.assign(InsectModel.MADE || {}, { dun, stoneAdult, sedge, midge, FORE, HIND });
+  InsectModel.MADE = Object.assign(InsectModel.MADE || {}, { dun, stoneAdult, sedge, midge, FORE, HIND, smooth, leaf, leafY, wing, join, pond });
 })();
