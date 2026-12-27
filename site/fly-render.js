@@ -6,7 +6,7 @@ window.FlyRender = (function () {
   const T3 = THREE, FM = FlyModel, TAU = Math.PI * 2;
   /* je Fasermaterial: Glanz, Schärfe des Glanzes, Durchlicht, Farbschimmer (1 = Pfauengras, 2 = Flash, 3 = Glitzer-Dubbing: verdrehte, durchscheinende Folienfasern) */
   const FIB = { hackle: [0.38, 70, 0.75, 0], post: [0.35, 40, 0.8, 0], elk: [0.24, 45, 0.35, 0], fur: [0.2, 18, 0.4, 0], pt: [0.3, 30, 0.3, 0], herl: [0.38, 26, 0.08, 1], mara: [0.22, 22, 0.8, 0], chen: [0.3, 24, 0.45, 0], flash: [1.9, 34, 0.5, 2], ice: [0.9, 40, 1.7, 3], deer: [0.22, 22, 0.35, 0] };
-  const KIND = { metal: 0, thread: 1, varnish: 2, bead: 3, fur: 4, gloss: 5, floss: 6, tinsel: 7, foam: 8, rubber: 9, skin: 10, quill: 11, eye: 12, glass: 13, cuti: 14, stone: 15, memb: 16, water: 17, wing: 18, film: 19 }; /* 14–18 nur für insect-model.js, mit Farbe je Punkt: Chitin, Stein, dünne Haut (Kiemen), Wasserspiegel, Insektenflügel */
+  const KIND = { metal: 0, thread: 1, varnish: 2, bead: 3, fur: 4, gloss: 5, floss: 6, tinsel: 7, foam: 8, rubber: 9, skin: 10, quill: 11, eye: 12, glass: 13, cuti: 14, stone: 15, memb: 16, water: 17, wing: 18, film: 19, fish: 20 }; /* 14–18 nur für insect-model.js, mit Farbe je Punkt: Chitin, Stein, dünne Haut (Kiemen), Wasserspiegel, Insektenflügel */
   const NOISE = `
     float h12(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
     float h13(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}
@@ -149,16 +149,25 @@ ${fib ? `attribute vec3 aT;
     else if(uKind==15){float n1=fb(vL*.028+3.),n2=fb(vL*.11+9.),n3=fb(vL*.42+5.),n4=fb(vL*1.5+1.),al=smoothstep(.40,.66,fb(vL*.035+21.)+.25*(n3-.5));a=mix(vec3(.070,.064,.052),vec3(.235,.212,.165),smoothstep(.25,.75,n1*.45+n2*.55));a*=.55+.9*n3;a*=.62+.76*n4;
         a=mix(a,vec3(.33,.31,.26),smoothstep(.66,.76,fb(vL*.62+40.))*.5);a=mix(a,vec3(.022,.020,.017),smoothstep(.64,.76,fb(vL*.80+70.))*.65);a=mix(a,vec3(.060,.066,.020)*(.6+.9*n4),al*.78);
         N=normalize(N+(vec3(n3,fb(vL*.42+27.),fb(vL*.42+35.))-.5)*1.0+(vec3(n4,fb(vL*1.5+7.),fb(vL*1.5+15.))-.5)*.75);dry=step(1.5,vC.a);a=mix(a,a*1.25+.035,dry);gl=mix(.45,.20,al)*(1.-.75*dry);}
+    /* Fischhaut (fish-model.js): vC.a = Silberglanz, uStripe = Stärke der Schuppen, uCol = Schuppen längs, rundherum und ab welcher Stelle (vU.x) sie beginnen. Jede Schuppe liegt über der nächsten, ihr Hinterrand steht etwas ab */
+    float sil=0.,wet=1.;
+    if(uKind==20){sil=vC.a;gl=1.;float g=fb(vL*1.1),h=fb(vL*4.3+3.),k=uStripe*smoothstep(uCol.z,uCol.z+.05,vU.x);a*=.80+.40*fb(vL*2.3+11.);
+      if(k>0.){vec2 q=vU*uCol.xy,d=vec2(0.),id=vec2(0.);float e=1.;for(int i=0;i<2;i++){float c=floor(q.x)+float(i),o=mod(c,2.)*.5,r=floor(q.y-o)+.5+o;d=vec2((q.x-c)*.62,q.y-r);float l=length(d)/.56;if(l<1.){e=l;id=vec2(c,r);break;}}
+        k*=1.-smoothstep(.30,.85,max(fwidth(q.x),min(fwidth(q.y),1.)));vec3 X=normalize(vec3(1.,0.,0.)-N*N.x+1e-4),B=cross(N,X);vec2 z=h22(id+.5)-.5;float ed=smoothstep(.72,1.,e)*step(0.,d.x);
+        N=normalize(N+(X*(d.x*.30+z.x*.22)+B*(d.y*.34+z.y*.22))*k);a*=1.+k*(.30*(h12(id+7.)-.5)-.34*ed);sil*=1.+k*(.7*(h12(id+3.)-.5)-.45*ed);wet=1.-.35*k*ed;}
+      else N=normalize(N+(vec3(h,fb(vL*4.3+27.),fb(vL*4.3+35.))-.5)*.16);
+      M=normalize(N+(vec3(g,fb(vL*1.1+7.),fb(vL*1.1+15.))-.5)*.08);}
     bool horn=uKind==14;
 #ifdef MORPH
     horn=horn||uKind==16;
 #endif
-    if(horn){float g=fb(vL*1.5),h=fb(vL*5.5+3.),gn=uCol.x>.9?.38:1.;a*=mix(1.,.52+.55*g+.42*h,gn);a*=1.-.35*gn*smoothstep(.60,.72,fb(vL*3.1+50.));M=normalize(N+(vec3(g,fb(vL*1.5+7.),fb(vL*1.5+15.))-.5)*.10);N=normalize(M+(vec3(h,fb(vL*5.5+27.),fb(vL*5.5+35.))-.5)*.26*gn);}else M=N;
+    if(horn){float g=fb(vL*1.5),h=fb(vL*5.5+3.),gn=uCol.x>.9?.38:1.;a*=mix(1.,.52+.55*g+.42*h,gn);a*=1.-.35*gn*smoothstep(.60,.72,fb(vL*3.1+50.));M=normalize(N+(vec3(g,fb(vL*1.5+7.),fb(vL*1.5+15.))-.5)*.10);N=normalize(M+(vec3(h,fb(vL*5.5+27.),fb(vL*5.5+35.))-.5)*.26*gn);}else if(uKind!=20)M=N;
     vec3 H=normalize(L+V),R=reflect(-V,M);float nv=max(dot(N,V),0.),fr=pow(1.-nv,5.),sh=shad(uKeyTex,uKeyMat,vP+N*.25,.30,uKind==16?.12:.35,.0011),ao=.72,oc=.8;
     if(uAmbOn>.5){float as=shad(uAmbTex,uAmbMat,vP+N*.25,.30,.28,.0011);ao=as*max(dot(N,uAmbDir),0.)*2.;if(uKind==16)ao=as*(.35+.65*abs(dot(N,uAmbDir)))*1.3;if(uLo>.5)ao=(.45+.55*as)*(uKind==16?.9:.53+.48*N.y);oc=mix(.35,1.,shad(uAmbTex,uAmbMat,vP+N*.3,.3,.2,.002));}
-    if(uFo.x>.5&&vP.y<0.)sh*=kau(vP);if(uKind==15)sh*=mix(.92,kau(vP*vec3(2.4,1.,2.4)),dry>.5?0.:vC.a<.5?.45:1.);
-    float wr=uKind==16?.45:uKind==14?.20:.08,d=max(dot(N,L),0.)*(1.-wr)+max(dot(N,L)*.5+.5,0.)*wr;vec3 c=a*(uKeyCol*sh*d+irr(N)*ao);
+    if(uFo.x>.5&&vP.y<0.)sh*=kau(vP);if(uKind==15)sh*=mix(.92,kau(vP*vec3(2.4,1.,2.4)),dry>.5?0.:vC.a<.5?.45:1.);if(uKind==20)sh*=mix(1.,kau(vP*vec3(2.1,1.,2.1)),.45);
+    float wr=uKind==16?.45:uKind==14?.20:uKind==20?.16:.08,d=max(dot(N,L),0.)*(1.-wr)+max(dot(N,L)*.5+.5,0.)*wr;vec3 c=a*(uKeyCol*sh*d+irr(N)*ao);
     float bt=pow(clamp(dot(-V,L)*.5+.5,0.,1.),2.);if(uKind==16)c+=a*sqrt(a)*uKeyCol*sh*(.30*max(-dot(N,L)*sign(dot(N,V)),0.)+.55*bt);if(uKind==14)c+=a*sqrt(a)*uKeyCol*(.10+.25*bt)*mix(.3,1.,sh)*(1.-nv*.6);
+    if(uKind==20){vec3 si=mix(vec3(.86,.92,.95),a/max(.06,max(a.r,max(a.g,a.b))),.55);c=c*(1.-.45*sil)+si*(env(R,.55)*oc*.42+uKeyCol*sh*pow(max(dot(N,H),0.),9.)*.16+irr(N)*ao*.55)*sil;gl=.62*wet;}
     c+=env(R,uKind==15?.45:.16)*(.030+.55*fr)*oc*gl+uKeyCol*sh*(pow(max(dot(M,H),0.),uKind==15?28.:170.)*(uKind==15?.10:.62)+pow(max(dot(M,H),0.),24.)*.085)*gl;
     c+=a*vec3(.5,.68,.95)*pow(max(0.,dot(N,RIM)),1.5)*.5*oc;if(gas>0.)c+=mix(vec3(.10,.115,.10),env(R,.10),.5)*vec3(.92,1.,1.04)*gas*(.10+.55*pow(1.-nv,2.))*mix(.5,1.,sh);
     if(uFo.x>.5&&vP.y<0.)c=tauch(c,vP);return c;}`;
