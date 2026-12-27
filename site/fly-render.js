@@ -114,7 +114,7 @@ ${fib ? `attribute vec3 aT;
   float gA=1.; /* Deckkraft: Wasserspiegel, und in Bewegung (uLo = 1) auch Haut und Flügel */
   vec3 wing(vec3 V,vec3 N){vec3 L=uKeyDir,a=vC.rgb;float dk=vC.a;
 #ifdef MORPH
-    a=mix(a,uNeu.rgb*1.05,uNeu.w);dk=mix(dk,.94,uNeu.w);
+    a=mix(a,uNeu.rgb,uNeu.w);dk=mix(dk,.94,uNeu.w);
 #endif
     float n1=vn3(vL*.16+4.),n2=vn3(vL*.9+9.);vec3 M=normalize(N+(vec3(n1,vn3(vL*.16+21.),vn3(vL*.16+37.))-.5)*uCol.z+(vec3(n2,vn3(vL*.9+23.),vn3(vL*.9+41.))-.5)*uCol.z*.35);if(dot(M,V)<.02)M=N;
     float nv=max(dot(M,V),0.),F=min(1.,(.05+.95*pow(1.-nv,5.))*1.7),sh=shad(uKeyTex,uKeyMat,vP+N*.25,.30,.12,.0011),as=uAmbOn>.5?shad(uAmbTex,uAmbMat,vP+N*.25,.30,.28,.0011):.6,bt=pow(clamp(dot(-V,L)*.5+.5,0.,1.),2.);
@@ -140,7 +140,7 @@ ${fib ? `attribute vec3 aT;
     /* Nymphenhaut beim Schlupf: uCol = Kopf und Beine leer (0–1), bis wohin der Körper noch drinsteckt, Körperlänge des weichen Übergangs; uStripe = Gasschicht unter der Haut, unter null: feste Haut, die kaum aufhellt. Leere Haut ist hell und durchsichtig */
     if(uKind==16){float leer=max(smoothstep(-uCol.z,uCol.z,vL.x-uCol.y),uCol.x*max(1.-smoothstep(18.,30.,vL.x),smoothstep(8.5,12.,abs(vL.z))));float dk=mix(.985,vC.a,leer),h=h12(gl_FragCoord.xy+uSeed*6.3+7.);if(uLo>.5)gA=dk+(h-.5)*.24*leer;else if(h>dk)discard;a=mix(a,mix(a,a*1.35+vec3(.105,.070,.034),1.+min(uStripe,0.)),leer);gas=max(uStripe,0.)*(1.-leer);gl=.55;}
     /* frisch geschlüpft: uNeu = blasse Farbe und wie viel davon, die Zeichnung scheint noch schwach durch */
-    if(uKind==14&&gl<1.5)a=mix(a,uNeu.rgb*(.62+.38*smoothstep(.0,.16,dot(a,vec3(.3,.55,.15)))),uNeu.w);
+    if(uKind==14&&gl<1.5)a=mix(a,uNeu.rgb*(.60+.40*smoothstep(.0,.13,dot(a,vec3(.3,.55,.15)))),uNeu.w);
 #else
     if(uKind==16&&h12(gl_FragCoord.xy+uSeed*6.3+7.)>vC.a)discard;
 #endif
