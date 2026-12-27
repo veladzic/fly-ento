@@ -339,7 +339,7 @@
       if (S.length) { const P = []; for (let k = 0; k < S.length; k++) P.push(await run(S[k], false, k === 0)); join(collect("skin", P)); }
       for (const n of names) { const P = []; for (let k = 0; k < cnt(n); k++) P.push(await run(() => D.make[n](k), k > 0, k === 0)); join(collect(n, P)); }
       for (const s of out.solids) { const own = s.track !== "skin"; if (D.tune && D.tune[s.mat] && (own || s.mat !== "cuti")) s.tune = D.tune[s.mat]; if (own && (s.mat === "cuti" || s.mat === "wing")) { s.rest = s.keys.length - 1; s.tint = D.tint && D.tint[s.mat]; } }
-      return { ...out, tracks: D.tracks, box: D.box(1), boxAt: D.box, frontAt: D.front && (t => D.front(t)[0]), homeAt: D.homeAt, reach: D.reach, home: D.home, lim: D.lim, scene: D.scene, flat: 0, deep: 40, strands: 0 };
+      return { ...out, tracks: D.tracks, box: D.box(1), boxAt: D.box, frontAt: D.front && (t => D.front(t)[0]), homeAt: D.homeAt, clearAt: D.clearAt, reach: D.reach, home: D.home, lim: D.lim, scene: D.scene, flat: 0, deep: 40, strands: 0 };
     })(); done.set(id, job); job.catch(() => done.delete(id)); return job;
   }
   window.InsectHatch = { TOOL: { flow, walk, knee, pool, pleat, unfold }, enlist: (id, f) => { SET[id] = f; }, prepare, has: id => !!SET[id], build: async (id, tell) => { const m = await prepare(id, tell); return { id: "schlupf:" + id, slots: [], make: () => m }; } };

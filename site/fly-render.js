@@ -29,14 +29,15 @@ window.FlyRender = (function () {
     float kau(vec3 p){vec2 q=p.xz*.011+p.y*vec2(.005,.003);float n=1.-abs(vn(q+vec2(uTw*.21,uTw*.13))+vn(q*1.6+vec2(5.-uTw*.17,uTw*.19))-1.);return .66+1.25*pow(n,11.);}
     float shad(sampler2D tx,mat4 m,vec3 p,float bias,float k,float spread){vec4 q=m*vec4(p,1.);vec3 c=q.xyz*.5+.5;if(c.x<0.||c.y<0.||c.x>1.||c.y>1.)return 1.;float s=0.,a=6.283*h12(gl_FragCoord.xy+uSeed*17.3);
       for(int i=0;i<4;i++){float r=(float(i)+.5)/4.;vec2 o=vec2(cos(a),sin(a))*sqrt(r)*spread;a+=2.4;float d=texture2DLodEXT(tx,c.xy+o,0.).r;float df=(c.z-d)*600.-bias;s+=df<=0.?1.:exp(-df*k);}return s*.25;}`;
-  /* Schnitt durch den Wasserspiegel (Schlupf, insect-hatch.js): uFm = Mitte und waagrechte Blickrichtung zur Kamera, uFo = an, Abstand der vorderen Schnittkante, Helligkeit.
+  /* Schnitt durch den Wasserspiegel (Schlupf, insect-hatch.js): uFm = Mitte und waagrechte Blickrichtung zur Kamera, uFo = an, Abstand der vorderen Schnittkante, Klarheit des Wassers beim Abtauchen (0–1).
      Unter y = 0 ist Wasser, darüber Luft. ufer(d) = unscharfes Ufer in Richtung d, auch als Spiegelbild auf der Oberfläche; tief(y) = Farbe des Wassers in der Tiefe */
   const FILM = `uniform vec4 uFm;uniform vec3 uFo;
     vec3 ufer(vec3 d){float a=atan(d.x,-d.z),y=d.y,n=vn3(vec3(a*7.,y*9.,2.)),m=vn3(vec3(a*17.,y*21.,5.)),k=vn3(vec3(a*4.1,1.,9.));vec3 c=mix(vec3(.022,.040,.016),vec3(.070,.110,.036),smoothstep(.0,.16,y))*(.5+n);c=mix(c,vec3(.170,.215,.070)*(.5+m),smoothstep(.45,.85,m)*.5*smoothstep(.0,.08,y));
       return mix(c,mix(vec3(.62,.78,.80),vec3(1.05,1.22,1.30),smoothstep(.15,.6,y)),smoothstep(.08,.24,y+.13*(k-.5)+.04*(m-.5)));}
-    vec3 tief(vec3 p){float t=clamp(-p.y/90.,0.,1.),n=vn3(p*.013+3.),m=vn3(p*.034+9.),s=vn(vec2(p.x*.030-p.y*.012+p.z*.03,4.)),q=vn(vec2(p.x*.081-p.y*.032+p.z*.08,8.));vec3 c=mix(vec3(.085,.190,.150),vec3(.008,.026,.026),pow(t,.50));
+    vec3 tief(vec3 p){float t=clamp(-p.y/90.,0.,1.)*(1.-.45*uFo.z),n=vn3(p*.013+3.),m=vn3(p*.034+9.),s=vn(vec2(p.x*.030-p.y*.012+p.z*.03,4.)),q=vn(vec2(p.x*.081-p.y*.032+p.z*.08,8.));vec3 c=mix(vec3(.085,.190,.150),vec3(.008,.026,.026),pow(t,.50));
       c+=vec3(.10,.19,.15)*pow(s*.65+q*.35,2.6)*exp(-t*2.6)*1.5;return c*(.70+.45*n+.18*m);}
-    vec3 tauch(vec3 c,vec3 p){float t=max(-p.y,0.);return mix(c*mix(vec3(1.),vec3(.70,.94,.84),min(1.,.35+t*.02)),tief(p),1.-exp(-t*.0042));}`;
+    vec3 unten(float w){return mix(vec3(.030,.085,.070),vec3(.20,.36,.31),smoothstep(.38,.68,w));}
+    vec3 tauch(vec3 c,vec3 p){float t=max(-p.y,0.);return mix(c*mix(vec3(1.),vec3(.70,.94,.84),min(1.,.35+t*.02)),tief(p),1.-exp(-t*.0042*(1.-.62*uFo.z)));}`;
   const HEAD = `precision highp float;precision highp sampler2D;` + NOISE, COMMON = HEAD + ENV + LIGHT + FILM;
   /* Bewegung im Wasser (nur in flywater.js, sonst ist uSw.x = 0): aR = Bindestelle am Haken, aF = Weichheit, eigener Takt, hinterer Haken.
      uFl = Strömung an der Fliege: sie drückt weiche Teile nach hinten; uWv = Schlängeln quer und hoch, Länge der Welle, Spreizen in der Pause.
@@ -128,17 +129,19 @@ ${fib ? `attribute vec3 aT;
     float sky=smoothstep(.52,.86,R.y+.34*(vn3(R*4.+3.)-.5)+.10*(vn3(R*11.)-.5));vec3 e=mix(vec3(.10,.15,.07),vec3(1.9,2.3,2.5),sky);float sh=shad(uKeyTex,uKeyMat,vP+vec3(0.,.2,0.),.3,.35,.0011),as=uAmbOn>.5?shad(uAmbTex,uAmbMat,vP+vec3(0.,.3,0.),.3,.28,.0011):1.;
     return c*(1.-F)+e*F*mix(.35,1.,as)+uKeyCol*sh*pow(max(dot(N,normalize(uKeyDir+V)),0.),520.)*2.6;}
   /* Wasserspiegel im Schnitt: spiegelt Ufer und Himmel, bei flachem Blick stark, von oben kaum; sonst sieht man hindurch. Vorn hört er an der Schnittkante auf, dort leuchtet ein schmaler Rand */
-  vec3 film(vec3 V,vec3 N){vec2 q=vP.xz-uFm.xy;float st=1./max(V.y,.05),e=dot(q,uFm.zw)-uFo.y+(vn(vec2(dot(q,vec2(-uFm.w,uFm.z))*.021,uTw*.5+3.))*1.5+vn(vec2(dot(q,vec2(-uFm.w,uFm.z))*.060,9.-uTw*.6))*.7-1.1)*st;if(e>0.)discard;float R1=length(q),am=exp(-R1*.0011);
+  vec3 film(vec3 V,vec3 N){vec2 q=vP.xz-uFm.xy;float st=1./max(abs(V.y),.05),e=dot(q,uFm.zw)-uFo.y+(vn(vec2(dot(q,vec2(-uFm.w,uFm.z))*.021,uTw*.5+3.))*1.5+vn(vec2(dot(q,vec2(-uFm.w,uFm.z))*.060,9.-uTw*.6))*.7-1.1)*st;if(e>0.)discard;float R1=length(q),am=exp(-R1*.0011);
     vec2 u=vP.xz;float w1=vn3(vec3(u*.014,uTw*.25)),w2=vn3(vec3(u.yx*.037+7.,uTw*.4)),w3=vn3(vec3(u*.014+31.,uTw*.25)),w4=vn3(vec3(u.yx*.037+57.,uTw*.4)),w5=vn3(vec3(u*.11+17.,uTw*.8));N=normalize(N+vec3((w1-.5)*.10+(w2-.5)*.07+(w5-.5)*.018,0.,(w3-.5)*.12+(w4-.5)*.09+(w5-.5)*.03)*am);
     float nv=max(dot(N,V),.02),F=.02+.98*pow(1.-nv,5.);vec3 R=reflect(-V,N);R.y=abs(R.y);float sh=shad(uKeyTex,uKeyMat,vP+vec3(0.,.2,0.),.3,.35,.0011),as=uAmbOn>.5?shad(uAmbTex,uAmbMat,vP+vec3(0.,.3,0.),.3,.28,.0011):1.;
     vec3 c=ufer(R)*.62*mix(.35,1.,uLo>.5?.6+.4*as:as),g=uKeyCol*sh*pow(max(dot(N,normalize(uKeyDir+V)),0.),420.)*1.6;gA=F;
+    /* Kamera unter Wasser: die Unterseite spiegelt */if(cameraPosition.y<0.){g=vec3(0.);c=mix(unten(w1*.45+w2*.35+w5*.2),tief(vec3(vP.x,-12.,vP.z)),1.-exp(-R1*.0016));gA=1.;}
     /* Rand an der Schnittkante: oben hell, darunter ein dunkler Strich */
     float z=-e/st,hl=smoothstep(2.3,1.5,z)*smoothstep(.55,1.05,z),dk=smoothstep(.75,.35,z);c=mix(c,vec3(.55,.74,.68),hl*.75);gA=mix(gA,.85,hl);c=mix(c,vec3(.010,.030,.026),dk);gA=mix(gA,.80,dk);
     float t=max(g.r,max(g.g,g.b));c+=g/max(gA,.05);gA=clamp(gA+t*.2,0.,1.);return c;}
   vec3 paint(){vec3 V=normalize(cameraPosition-vP),N=normalize(vN);if(dot(N,V)<0.)N=-N;if(uKind==19)return film(V,N);if(uKind==18)return wing(V,N);if(uKind==17)return water(V,N);vec3 L=uKeyDir,a=vC.rgb,M;float gl=vC.a,dry=0.,gas=0.;
 #ifdef MORPH
     /* Nymphenhaut beim Schlupf: uCol = Kopf und Beine leer (0–1), bis wohin der Körper noch drinsteckt, Körperlänge des weichen Übergangs; uStripe = Gasschicht unter der Haut, unter null: feste Haut, die kaum aufhellt. Leere Haut ist hell und durchsichtig */
-    if(uKind==16){float leer=max(smoothstep(-uCol.z,uCol.z,vL.x-uCol.y),uCol.x*max(1.-smoothstep(18.,30.,vL.x),smoothstep(8.5,12.,abs(vL.z))));float dk=mix(.985,vC.a,leer),h=h12(gl_FragCoord.xy+uSeed*6.3+7.);if(uLo>.5)gA=dk+(h-.5)*.24*leer;else if(h>dk)discard;a=mix(a,mix(a,a*1.35+vec3(.105,.070,.034),1.+min(uStripe,0.)),leer);gas=max(uStripe,0.)*(1.-leer);gl=.55;}
+    if(uKind==16&&uStripe>1.){/* Luftfilm um ein getauchtes Tier: nur unter Wasser, am Rand spiegelnd, in der Mitte klar */if(vP.y>0.)discard;float k=pow(1.-max(dot(N,V),0.),1.6),dk=(.07+.46*k)*(uStripe-1.),h=h12(gl_FragCoord.xy+uSeed*6.3+7.);if(uLo>.5)gA=dk+(h-.5)*.2;else if(h>dk)discard;a=vec3(.62,.70,.70);gas=1.5;gl=1.;}
+    else if(uKind==16){float leer=max(smoothstep(-uCol.z,uCol.z,vL.x-uCol.y),uCol.x*max(1.-smoothstep(18.,30.,vL.x),smoothstep(8.5,12.,abs(vL.z))));float dk=mix(.985,vC.a,leer),h=h12(gl_FragCoord.xy+uSeed*6.3+7.);if(uLo>.5)gA=dk+(h-.5)*.24*leer;else if(h>dk)discard;a=mix(a,mix(a,a*1.35+vec3(.105,.070,.034),1.+min(uStripe,0.)),leer);gas=max(uStripe,0.)*(1.-leer);gl=.55;}
     /* frisch geschlüpft: uNeu = blasse Farbe und wie viel davon, die Zeichnung scheint noch schwach durch */
     if(uKind==14&&gl<1.5)a=mix(a,uNeu.rgb*(.60+.40*smoothstep(.0,.13,dot(a,vec3(.3,.55,.15)))),uNeu.w);
 #else
@@ -318,7 +321,7 @@ vec3 V=normalize(cameraPosition-vP),N=normalize(vN);if(dot(N,V)<0.)N=-N;vec3 L=u
   /* gewählter Hintergrund, gilt für alle Ansichten */
   let sceneId = "bench"; const bgMats = {};
   /* Hintergründe, die nicht zur Auswahl stehen: „creek“ = unscharfer Bachgrund hinter den Insekten */
-  const HIDE = { film: { tint: [0.96, 1.05, 0.95], fs: `if(y>0.)c=ufer(d);else{vec3 o=cameraPosition;float a=dot(uFm.xy-o.xz,-uFm.zw),b=max(1e-3,dot(d.xz,-uFm.zw)),t=a/b;vec3 p=o+d*t,q=o+d*(o.y/max(-y,1e-4));bool on=o.y+d.y*(a-uFo.y)/b>0.;vec2 w=abs(o.xz+d.xz*(o.y/max(-y,1e-4))-uFm.xy);c=mix(on?mix(vec3(.052,.118,.088),vec3(.016,.046,.040),smoothstep(.0,.55,-y))*(.62+.76*vn(q.xz*.011+4.)):tief(p),ufer(vec3(d.x,-d.y,d.z))*.62,smoothstep(2900.,3380.,max(w.x,w.y))*(.02+.98*pow(1.+y,5.)));}` },
+  const HIDE = { film: { tint: [0.96, 1.05, 0.95], fs: `if(cameraPosition.y<0.){vec3 o=cameraPosition;float a=dot(uFm.xy-o.xz,-uFm.zw),b=max(1e-3,dot(d.xz,-uFm.zw));vec3 p=o+d*(a/b);if(o.y+y*(a-uFo.y)/b>0.)c=ufer(d);else{p.y=min(p.y,-12.);c=tief(p);}}else if(y>0.)c=ufer(d);else{vec3 o=cameraPosition;float a=dot(uFm.xy-o.xz,-uFm.zw),b=max(1e-3,dot(d.xz,-uFm.zw)),t=a/b;vec3 p=o+d*t,q=o+d*(o.y/max(-y,1e-4));bool on=o.y+d.y*(a-uFo.y)/b>0.;vec2 w=abs(o.xz+d.xz*(o.y/max(-y,1e-4))-uFm.xy);c=mix(on?mix(vec3(.052,.118,.088),vec3(.016,.046,.040),smoothstep(.0,.55,-y))*(.62+.76*vn(q.xz*.011+4.)):tief(p),ufer(vec3(d.x,-d.y,d.z))*.62,smoothstep(2900.,3380.,max(w.x,w.y))*(.02+.98*pow(1.+y,5.)));}` },
     bank: { tint: [1.0, 1.06, 0.92], fs: `float up=smoothstep(-.75,.45,y),n=vn3(d*2.3+4.),m=vn3(d*4.7+9.),k=vn3(d*vec3(9.,3.,9.)+2.);c=mix(vec3(.018,.024,.012),vec3(.085,.120,.045),up);c*=.45+1.1*n;c=mix(c,vec3(.150,.185,.060)*(.5+m),smoothstep(.50,.80,m)*.50*(.35+.65*up));c=mix(c,vec3(.030,.052,.018),smoothstep(.52,.80,k)*.5);
       c+=vec3(.30,.36,.17)*pow(clamp(1.-abs(vn3(d*2.9+1.)+vn3(d*4.3+7.)-1.),0.,1.),12.)*.35*up;c+=vec3(.34,.40,.26)*pow(max(y,0.),1.3)*.8;` }, creek: { tint: [0.95, 1.05, 0.98], fs: `float up=smoothstep(-.9,.55,y),n=vn3(d*2.1+4.),m=vn3(d*5.3+9.),k=vn3(d*11.+2.);c=mix(vec3(.030,.034,.024),vec3(.070,.105,.082),up);c*=.55+.9*n;c=mix(c,vec3(.120,.098,.058)*(.5+m),smoothstep(.50,.78,m)*.55*(1.-up));c=mix(c,vec3(.035,.060,.028),smoothstep(.55,.85,k)*.35);
       c+=vec3(.16,.22,.17)*pow(clamp(1.-abs(vn3(d*3.4+1.)+vn3(d*5.1+7.)-1.),0.,1.),9.)*.55*(.4+.6*up);c+=vec3(.20,.29,.23)*pow(max(y,0.),1.4)*.7;` } };
@@ -404,7 +407,7 @@ vec3 V=normalize(cameraPosition-vP),N=normalize(vN);if(dot(N,V)<0.)N=-N;vec3 L=u
         if (mt) { o.me.matrixAutoUpdate = false; if (mt.length > 5) o.me.matrix.fromArray(mt); else o.me.matrix.compose(V.set(mt[0], mt[1], mt[2]), Q.setFromAxisAngle(Z, mt[3]), new T3.Vector3(mt[4], mt[4], mt[4])); o.me.matrixWorldNeedsUpdate = true; }
         if (o.tune) { const c = o.tune(t), u = o.me.material.uniforms; u.uCol.value.set(c[0], c[1], c[2]); if (c[3] != null) u.uStripe.value = c[3]; } if (o.tint) o.me.material.uniforms.uNeu.value.set(...o.tint(t)); }
       q.i = i; }
-    if (F.frontAt) F.front = F.frontAt(t); if (F.homeAt) F.home = F.homeAt(t);
+    if (F.frontAt) F.front = F.frontAt(t); if (F.homeAt) F.home = F.homeAt(t); if (F.clearAt) F.clear = F.clearAt(t);
     if (F.boxAt) { const b = F.box = F.boxAt(t); F.c.set((b[0] + b[2]) / 2, (b[1] + b[3]) / 2, 0); }
   }
   const keyOf = (b, only) => JSON.stringify([b.id || "", b.slots, only ? [...only].sort() : 0]);
@@ -429,7 +432,7 @@ vec3 V=normalize(cameraPosition-vP),N=normalize(vN);if(dot(N,V)<0.)N=-N;vec3 L=u
     if (!tracks) m.solids.forEach(s => solidMesh(s, meshes)); if (m.vise) viseOf(m.vise.p, vise);
     const bg = new T3.Mesh(new T3.PlaneGeometry(2, 2), bgMat()); bg.frustumCulled = false; bg.renderOrder = -10;
     meshes.concat(vise, [bg]).forEach(x => scene.add(x));
-    return { pick: tracks ? null : pickOf(m), tracks, boxAt: m.boxAt, frontAt: m.frontAt, homeAt: m.homeAt, t: -1, tw: 0, skip: 0, scene, meshes, vise, bg, box, c: new T3.Vector3((box[0] + box[2]) / 2, (box[1] + box[3]) / 2, 0), r: m.reach || Math.max(80, Math.hypot(box[2] - box[0], box[3] - box[1]) / 2), flat: all.flat, deep: all.deep, strands: m.strands, sc: m.scene, home: m.home, lim: m.lim };
+    return { pick: tracks ? null : pickOf(m), tracks, boxAt: m.boxAt, frontAt: m.frontAt, homeAt: m.homeAt, clearAt: m.clearAt, t: -1, tw: 0, skip: 0, scene, meshes, vise, bg, box, c: new T3.Vector3((box[0] + box[2]) / 2, (box[1] + box[3]) / 2, 0), r: m.reach || Math.max(80, Math.hypot(box[2] - box[0], box[3] - box[1]) / 2), flat: all.flat, deep: all.deep, strands: m.strands, sc: m.scene, home: m.home, lim: m.lim };
   }
   /* ---------- Welches Bauteil liegt wo? ----------
      Punkte aller Fasern und Flächen in ein grobes Raster werfen: je Feld das vorderste Teil und eine Liste aller Teile dort */
@@ -469,7 +472,7 @@ vec3 V=normalize(cameraPosition-vP),N=normalize(vN);if(dot(N,V)<0.)N=-N;vec3 L=u
   /* Ein Teilbild; n = laufende Nummer, lo = beim Drehen */
   function pass(F, cam, n, lo) {
     /* Schnitt durch den Wasserspiegel: die vordere Kante steht quer zum Blick. Von oben gibt es keinen Schnitt, dann reicht das Wasser bis vorn */
-    const film = F.sc === "film", tw = U.uTw.value; U.uFo.value.x = film ? 1 : 0; if (film) { const p = cam.position, dx = p.x - F.c.x, dz = p.z, l = Math.hypot(dx, dz) || 1, e = clamp((Math.atan2(p.y, l) - 0.34) / 0.4, 0, 1); U.uFm.value.set(F.c.x, 0, dx / l, dz / l); U.uFo.value.y = (F.front || 47) + 600 * e * e; U.uTw.value = F.tw; }
+    const film = F.sc === "film", tw = U.uTw.value; U.uFo.value.x = film ? 1 : 0; if (film) { const p = cam.position, dx = p.x - F.c.x, dz = p.z, l = Math.hypot(dx, dz) || 1, e = clamp((Math.atan2(p.y, l) - 0.34) / 0.4, 0, 1); U.uFm.value.set(F.c.x, 0, dx / l, dz / l); U.uFo.value.y = (F.front || 47) + 600 * e * e; U.uFo.value.z = F.clear || 0; U.uTw.value = F.tw; }
     const sm = lo ? small : big, rt = lo ? rtM : rtP; U.uKeyTex.value = sm[0].depthTexture; U.uAmbTex.value = sm[1].depthTexture; U.uSeed.value = n % 997;
     F.meshes.forEach(m => { const d = m.geometry.userData; if (d && d.full) { m.geometry.setDrawRange(0, lo ? d.cut : d.full); m.material.uniforms.uWid.value = lo ? d.wide : 1; } });
     const kr = Math.sqrt(halton(n, 2)) * 0.08, ka = halton(n, 3) * TAU; U.uKeyDir.value.copy(KEY).addScaledVector(KA, Math.cos(ka) * kr).addScaledVector(KB, Math.sin(ka) * kr).normalize(); U.uKeyDir.value.z *= mir; const live = F.live; if (live) U.uKeyDir.value.copy(live.key);

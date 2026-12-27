@@ -147,7 +147,7 @@
     marks: { wings: [30, 1.5, 64, 0.0, 1.05, 2.2], eyes: [3.2, 7, 5, -0.7, 0.6, 5.4], front: [-10, 2, 13, -0.4, 0.7, 3.0], body: [84, 6, 2.5, 0.1, 0.8, 3.0], eggs: [98, 6, 1.5, 0.6, 0.6, 4.6], tails: [135, 3.5, 14, 0.1, 0.8, 2.0] } });
 
   /* ========== Köcherfliege (Limnephilidae, Halesus): behaarte Flügel wie ein Dach über dem Hinterleib, lange Fühler, Sporne an den Schienen, keine Schwanzfäden ========== */
-  function sedge(o) { /* beim Schlupf: o.ax = Haltung, o.fat = Dicke, ant/legs/lay = eigene Wege für Fühler, Beine und Flügel, hl/hn = Länge und Zahl der Härchen */
+  function sedge(o) { /* beim Schlupf: o.ax = Haltung, o.fat = Dicke, ant/legs/lay = eigene Wege für Fühler, Beine und Flügel, fan = Hinterflügel, hl/hn = Länge und Zahl der Härchen */
     o = o || {}; const nh = n => floor(n * (o.hn || 1)), HL = o.hl == null ? 1 : o.hl, tuft = (K, n, at, c, w) => hairs(K, nh(n), z => { const q = at(z); q[2] *= HL; return q; }, c, w);
     const K = smooth(kit(71)), { r, own, solid } = K, D = lin("#1b120b"), M = lin("#4a2e18"), O = lin("#7a4c26"), A = lin("#957348"), P = lin("#c4aa80"), X = x => x / 88, ax = axis([[0, 14.5, 0], [10, 15.6, 0], [24, 15.4, 0], [40, 12.6, 0], [62, 10.4, 0.4], [88, 9.6, 0]]); if (!o.ax) leaf(K);
     /* Hinterleib, meist unter den Flügeln verborgen */
@@ -193,7 +193,7 @@
       const VN = Object.values(W.V); tuft(K, 520, z => { const q = VN[floor(z() * VN.length)], t = mix(q.s0, min(0.98, q.s1), z()), m = q.f(t); return [W.at(t, m), norm(add(dir(t, m), n3(t, m), 0.9 + 0.5 * z())), 1.8 + 1.4 * z()]; }, k => vmix(O, D, 0.7 * k), 0.07);
       tuft(K, 420, z => { const m = z(), p = W.at(1, m); return [p, norm(add(sub(p, W.at(0.96, m)), [0, 0, 0])), 1.5 + 0.9 * z()]; }, k => vmix(A, M, k), 0.06);
       /* Hinterflügel: kürzer, breit und durchscheinend, gefaltet unter dem Vorderflügel */
-      own("hind"); solid(sheet(40, 30, (u, c) => { const a = 0.18 + u * 0.60, t = 4 + c * 24 * sm(0, 0.3, u) * (1 - 0.5 * sm(0.75, 1, u)); if (o.lay) return [lay(s, -1.3)(a, bR(a) - t / L, 0.5, 0.3 + 0.4 * c), vmix(P, A, 0.4), 0.4]; const z = 0.6 + t * 0.40, y = 20.5 + 11.5 * sm(0, 0.8, a) - t * 0.86; return [[14.5 + a * L, y, s * z], vmix(P, A, 0.4), 0.4]; }), "wing", [0.4, 0.8, 0.3], 8 + s);
+      own("hind"); solid(sheet(40, o.fan ? 80 : 30, (u, c) => { const a = 0.18 + u * 0.60, t = 4 + c * 24 * sm(0, 0.3, u) * (1 - 0.5 * sm(0.75, 1, u)); if (o.fan) { const w = pow(0.5 + 0.5 * cos((c * 8 + 0.3 * u) * TAU), 7) * sm(0.02, 0.2, u) * 0.75 + 0.6 * sm(0.955, 1, u) + 0.5 * (sm(0.05, 0, c) + sm(0.95, 1, c)); return [o.fan(s, u, c), vmix(vmix(P, A, 0.4), M, clamp(w, 0, 0.85)), 0.26 + 0.5 * clamp(w, 0, 1)]; } if (o.lay) return [lay(s, -1.3)(a, bR(a) - t / L, 0.5, 0.3 + 0.4 * c), vmix(P, A, 0.4), 0.4]; const z = 0.6 + t * 0.40, y = 20.5 + 11.5 * sm(0, 0.8, a) - t * 0.86; return [[14.5 + a * L, y, s * z], vmix(P, A, 0.4), 0.4]; }), "wing", [0.4, 0.8, 0.3], 8 + s);
     }
     return { K };
   }
