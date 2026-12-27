@@ -111,7 +111,7 @@
       else q = vmix(q, D, (S.llD || 0.32) * gauss(y, S.ll(x), 0.13) * a * (0.55 + 0.45 * sm(0.2, 0.6, 0.5 + 0.5 * cos(x * TAU / 0.8))));
       { const j = sm(xE - 4.2, xE - 0.4, x + 1.4 * abs(y) / 5 + 0.9 * (noise(x * 1.6, y * 2.2, 31) - 0.5)); q = vmix(q, S.tailC.map(v => v * 1.55), 0.85 * j); sil *= 1 - 0.5 * j; }
       return [q, clamp(sil, 0, 1)]; };
-    own("body"); const F = body(K, ax, { x0: 0, x1: xE, T, B, W, k: S.k || (x => 2.05), rings: [[0.5, 12], [S.op[0] + 3, 190], [xE - 5, Math.round(170 * (S.rg || 1))], [xE, 26]], nv: S.nv || 220, push, col, end: (x, y, z) => { const k = sm(xE - 7, xE, x), v = y / T(xE - 2); return k * (1.5 * v * v - 0.9 + 0.9 * (noise(y * 1.5, z > 0 ? 3 : 9, 33) - 0.5) + 0.45 * (noise(y * 4.2, z > 0 ? 5 : 11, 34) - 0.5)); }, sc: [S.scale || 0.8, S.sc[0], S.sc[1], S.op[0] - 0.6] });
+    own("body"); const F = body(K, ax, { x0: 0, x1: xE, T, B, W, k: S.k || (x => 2.05), rings: [[0.5, 12], [S.op[0] + 3, 190], [xE - 5, Math.round(170 * (S.rg || 1) * (InsectModel.FINE || 1))], [xE, 26]], nv: S.nv || 220, /* FINE: nur beim Backen der Unterwasserfische, build/uw_fische.cjs */ push, col, end: (x, y, z) => { const k = sm(xE - 7, xE, x), v = y / T(xE - 2); return k * (1.5 * v * v - 0.9 + 0.9 * (noise(y * 1.5, z > 0 ? 3 : 9, 33) - 0.5) + 0.45 * (noise(y * 4.2, z > 0 ? 5 : 11, 34) - 0.5)); }, sc: [S.scale || 0.8, S.sc[0], S.sc[1], S.op[0] - 0.6] });
     /* Augen liegen flach in der Seite */
     for (const s of [1, -1]) { const h = Math.asin(clamp(ey / T(ex), -1, 1)), c = F.at(ex, s > 0 ? h : PI - h, -er * 0.52), d = norm([-0.10, 0.10, s]); eye(K, c, d, er * 1.02, { flat: 0.74, pupil: 0.50, side: -s, ...S.iris }); }
     /* Flossen */
@@ -123,7 +123,7 @@
     /* Fettflosse: kleiner fester Lappen ohne Strahlen */
     if (f.adipose) { const q = f.adipose, e = ax.at(F.X(q.x)), b = T(q.x) - 0.5; own("adipose"); K.solid(sheet(40, 48, (u, v) => { const h = v * TAU, w = q.w * (1 + 0.30 * sin(u * PI)) * sqrt(max(0, 1 - pow(u, 3.2))) * mix(1.25, 0.95, sm(0, 0.25, u)), y = q.h * u, x = q.back * pow(u, 1.25) + cos(h) * w, th = 0.34 * (1 - 0.55 * u) * sqrt(max(0, 1 - pow(u, 5))); return [put(e, b + y, sin(h) * th, x), q.col(u, cos(h)), 0.12]; }, true), "fish", [1, 1, 1], 0); }
     if (S.more) S.more(K, F, { T, B, W, at, own });
-    return { K, F };
+    return { K, F, S };
   }
   /* Flecken auf der Haut: L = nahe Punkte, R = Bogenlänge je Winkel; gibt [Stärke, Hof] */
   const TH = 8, speck = (near, x, th, R, size, shape) => { let a = 0, b = 0; for (const e of near(x, th * TH)) { const dx = x - e[0], ds = (th - e[1] / TH) * R, r = size(e), l = hypot(dx, ds), g = atan2(ds, dx), d = l * (shape ? shape(g, e) : 1 + 0.09 * sin(2 * g + e[3] * 6) + 0.05 * sin(3 * g + e[4] * 6)); a = max(a, sm(r * 1.18, r * 0.72, d)); b = max(b, gauss(d, r * 1.5, r * 0.36)); } return [a, b]; };
