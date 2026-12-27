@@ -152,12 +152,12 @@ ${fib ? `attribute vec3 aT;
     else if(uKind==15){float n1=fb(vL*.028+3.),n2=fb(vL*.11+9.),n3=fb(vL*.42+5.),n4=fb(vL*1.5+1.),al=smoothstep(.40,.66,fb(vL*.035+21.)+.25*(n3-.5));a=mix(vec3(.070,.064,.052),vec3(.235,.212,.165),smoothstep(.25,.75,n1*.45+n2*.55));a*=.55+.9*n3;a*=.62+.76*n4;
         a=mix(a,vec3(.33,.31,.26),smoothstep(.66,.76,fb(vL*.62+40.))*.5);a=mix(a,vec3(.022,.020,.017),smoothstep(.64,.76,fb(vL*.80+70.))*.65);a=mix(a,vec3(.060,.066,.020)*(.6+.9*n4),al*.78);
         N=normalize(N+(vec3(n3,fb(vL*.42+27.),fb(vL*.42+35.))-.5)*1.0+(vec3(n4,fb(vL*1.5+7.),fb(vL*1.5+15.))-.5)*.75);dry=step(1.5,vC.a);a=mix(a,a*1.25+.035,dry);gl=mix(.45,.20,al)*(1.-.75*dry);}
-    /* Fischhaut (fish-model.js): vC.a = Silberglanz, uStripe = Stärke der Schuppen, uCol = Schuppen längs, rundherum und ab welcher Stelle (vU.x) sie beginnen. Jede Schuppe liegt über der nächsten, ihr Hinterrand steht etwas ab */
+    /* Fischhaut (fish-model.js): vC.a = Silberglanz, uStripe = Stärke der Schuppen (über 1: dunkler Rand, beim Döbel ein Netz), uCol = Schuppen längs, rundherum und ab welcher Stelle (vU.x) sie beginnen. Jede Schuppe liegt über der nächsten, ihr Hinterrand steht etwas ab */
     float sil=0.,wet=1.;
-    if(uKind==20){sil=vC.a;gl=1.;float g=fb(vL*1.1),h=fb(vL*4.3+3.),k=uStripe*smoothstep(uCol.z,uCol.z+.05,vU.x);a*=.80+.40*fb(vL*2.3+11.);
+    if(uKind==20){sil=vC.a;gl=1.;float g=fb(vL*1.1),h=fb(vL*4.3+3.),k=min(uStripe,1.)*smoothstep(uCol.z,uCol.z+.05,vU.x),nz=max(uStripe-1.,0.);a*=.80+.40*fb(vL*2.3+11.);
       if(k>0.){vec2 q=vU*uCol.xy,d=vec2(0.),id=vec2(0.);float e=1.;for(int i=0;i<2;i++){float c=floor(q.x)+float(i),o=mod(c,2.)*.5,r=floor(q.y-o)+.5+o;d=vec2((q.x-c)*.62,q.y-r);float l=length(d)/.56;if(l<1.){e=l;id=vec2(c,r);break;}}
         k*=1.-smoothstep(.30,.85,max(fwidth(q.x),min(fwidth(q.y),1.)));vec3 X=normalize(vec3(1.,0.,0.)-N*N.x+1e-4),B=cross(N,X);vec2 z=h22(id+.5)-.5;float ed=smoothstep(.72,1.,e)*step(0.,d.x);
-        N=normalize(N+(X*(d.x*.30+z.x*.22)+B*(d.y*.34+z.y*.22))*k);a*=1.+k*(.30*(h12(id+7.)-.5)-.34*ed);sil*=1.+k*(.7*(h12(id+3.)-.5)-.45*ed);wet=1.-.35*k*ed;}
+        N=normalize(N+(X*(d.x*.30+z.x*.22)+B*(d.y*.34+z.y*.22))*k);a*=1.+k*(.30*(h12(id+7.)-.5)-.34*ed);a*=1.-k*nz*smoothstep(.60,.86,e);sil*=1.+k*(.7*(h12(id+3.)-.5)-.45*ed);wet=1.-.35*k*ed;}
       else N=normalize(N+(vec3(h,fb(vL*4.3+27.),fb(vL*4.3+35.))-.5)*.16);
       M=normalize(N+(vec3(g,fb(vL*1.1+7.),fb(vL*1.1+15.))-.5)*.08);}
     bool horn=uKind==14;

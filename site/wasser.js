@@ -122,7 +122,7 @@
     }
     const opts = () => { const L = LIE[pk], fi = [{sp: fish().sp, L: L.L || (pk === "barbe" ? .52 : .46), x: 0, y: -L.D * L.h[1], z: -.34}], list = items(); list.forEach((i, j) => { const b = i.bait; if (b) for (let k = 0; k < b.n; k++) fi.push({sp: b.sp, L: b.L * (1 + k * .1 * (k % 2 ? 1 : -.6)), x: -.5, y: -b.y, z: -.3, k, j}); }); return Object.assign({air: .40, foot: .13, fresh: 1, sprites: list.filter(i => i[5]).map(i => ({id: i[5], src: cut(i[5]), w: .15, on: false})), fish: fi}, L); };
     /* dieselbe Art in 3D mit Punkten an den Merkmalen (insect-view.js) */
-    const F3 = {bachforelle: "browntrout", regenbogen: "rainbowtrout", aesche: "graylingfish", huchen: "huchenfish"}, H3 = $("#pr3"); let cur3 = "", I3 = null;
+    const F3 = {bachforelle: "browntrout", regenbogen: "rainbowtrout", aesche: "graylingfish", huchen: "huchenfish", bachsaibling: "charfish", marmorata: "marblefish", barbe: "barbelfish", doebel: "chubfish", rapfen: "aspfish", hecht: "pikefish"}, H3 = $("#pr3"); let cur3 = "", I3 = null;
     const show3 = () => { const id = window.insect3D && F3[pk]; H3.hidden = !id; if (!id || id === cur3) return I3; cur3 = id; const b = H3.lastElementChild, n = document.createElement("div"); b.replaceChildren(n); return I3 = insect3D(n, id); };
     const frame = (v, t, dt) => {
       const o_ = S.o.fish.slice(1), L = LIE[pk], i = items()[sel], f = v.fish[0], home = [L.h[0] * v.W / 2, -L.D * L.h[1], -.34], P = 7.2, T0 = 3.3, tau = (t - t0) % P, y = layY(i[3], L.D), mx = i[3] === "grund" ? home[0] - f.L * .55 : home[0] - f.L * .45;
