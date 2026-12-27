@@ -189,10 +189,10 @@
 
   /* Sandgrund für die Grabenden: flache Mulde mit Körnern und kleinen Kieseln */
   const sandY = (x, z) => -7.4 + 1.5 * (noise(x * 0.045 + 3, z * 0.05 + 9, 2) - 0.5) + 0.8 * (noise(x * 0.16, z * 0.16, 5) - 0.5) + 2.6 * sm(9, 19, abs(z - 1)) * (0.6 + 0.4 * noise(x * 0.06, 4, z > 0 ? 1 : 7)) * sm(-16, 4, x) * (1 - 0.6 * sm(90, 130, x)) - 34 * pow(sm(62, 190, Math.hypot((x - 50) * 0.92, z * 1.08)), 1.6);
-  function sand(K) {
+  function sand(K, mud) { /* mud = dunkler Schlamm statt Sand */
     K.own("stone"); const R0 = 176, r = K.r;
-    K.solid(sheet(170, 190, (u, v) => { const q = pow(u, 0.72), a = v * TAU, x = 50 + q * R0 * cos(a), z = q * R0 * 0.80 * sin(a), y = sandY(x, z), n = noise(x * 1.7, z * 1.7, 3), c = vmix(lin("#6a5a41"), lin("#94815c"), 0.2 + 0.6 * noise(x * 0.07, z * 0.07, 8)); return [[x, y + 0.35 * (n - 0.5), z], c, 0.3]; }, true), "stone");
-    pebbles(K, Array.from({ length: 170 }, (_, i) => { const a = r() * TAU, q = 0.08 + 0.72 * sqrt(r()), x = 50 + q * R0 * cos(a), z = q * R0 * 0.80 * sin(a), R = i < 16 ? 3.5 + 5 * r() : 0.8 + 2.0 * r() * r(); return abs(z) < 13 + R && x > -16 && x < 124 ? null : { p: [x, sandY(x, z) + R * 0.22, z], r: R, n: UP }; }).filter(Boolean));
+    K.solid(sheet(170, 190, (u, v) => { const q = pow(u, 0.72), a = v * TAU, x = 50 + q * R0 * cos(a), z = q * R0 * 0.80 * sin(a), y = sandY(x, z), n = noise(x * 1.7, z * 1.7, 3), c = mud ? vmix(vmix(lin("#2e281b"), lin("#5a4d33"), 0.1 + 0.8 * noise(x * 0.06, z * 0.06, 8)), lin("#3f4a26"), 0.5 * sm(0.5, 0.75, noise(x * 0.035 + 7, z * 0.035, 3))) : vmix(lin("#6a5a41"), lin("#94815c"), 0.2 + 0.6 * noise(x * 0.07, z * 0.07, 8)); return [[x, y + 0.35 * (n - 0.5), z], c, 0.3]; }, true), "stone");
+    pebbles(K, Array.from({ length: mud ? 46 : 170 }, (_, i) => { const a = r() * TAU, q = 0.08 + 0.72 * sqrt(r()), x = 50 + q * R0 * cos(a), z = q * R0 * 0.80 * sin(a), R = i < (mud ? 3 : 16) ? 3.5 + 5 * r() : 0.8 + 2.0 * r() * r(); return abs(z) < 13 + R && x > -16 && x < 124 ? null : { p: [x, sandY(x, z) + R * 0.22, z], r: R, n: UP }; }).filter(Boolean));
   }
   /* viele kleine Steine als eine Fläche: p Ort, r Größe, n Normale (flache Seite nach außen) */
   const STONES = ["#6f6656", "#8f8468", "#4b463c", "#a3967a", "#5d5145", "#7a6a4c", "#38342e", "#8a7f74", "#b7a98a", "#6a4f3a"].map(lin);
@@ -428,5 +428,44 @@
   }
   InsectModel.enlist("limnephilid", { make: limnephilid, box: [-12, -30, 106, 22], home: [-0.62, 0.42], lim: [0.0, 1.45], scene: "creek", deep: 42,
     marks: { case: [62, 12.5, 4, -0.1, 0.55, 2.0], head: [5, 5, 4, -0.85, 0.45, 4.0], nota: [18, 11, 3, -0.35, 0.85, 3.6], legs: [18, 3, 24, -0.35, 0.55, 2.5], rear: [102, 1.5, 3, 1.05, 0.25, 3.6] } });
+  /* ========== Zuckmücke: rote Larve (Chironomus) ==========
+     zwölf weiche Ringe, kleine harte Kopfkapsel, vorn und hinten je ein Paar Stummelfüße mit Häkchen, am vorletzten Ring vier Schläuche, dahinter ihre Röhre aus Seide und Schlamm */
+  function bloodworm() {
+    const K = kit(97), { r, own, solid } = K, R = lin("#700a0a"), H = lin("#a01a14"), T = lin("#380405"), Q = lin("#bf5638"), G = lin("#2c0d0b"), D = lin("#1c0d07"), A = lin("#6e3516"), P = lin("#a8683a"); sand(K, true);
+    const gy = (x, z) => sandY(x, z), ax = axis([[1, 0.4, 7.5], [9, 1.0, 6.2], [20, -0.6, 2.4], [34, -1.8, -3.0], [50, -2.2, -5.2], [66, -2.0, -2.0], [80, -1.4, 3.4], [91, -0.4, 6.0], [98, 0.8, 6.4]]);
+    /* drei Brustringe, neun am Hinterleib */
+    const b = [0.062, 0.125, 0.185, 0.25, 0.335, 0.42, 0.505, 0.59, 0.675, 0.76, 0.845, 0.92, 0.972], w0 = f => mix(3.3, 4.3, sm(0.05, 0.22, f)) * mix(1, 0.80, sm(0.78, 0.98, f));
+    own("body");
+    trunk(K, ax, { b, per: 20, nv: 72, k: 2, gl: 1.25, W: w0, T: f => w0(f) * 0.98, B: f => w0(f) * 0.98, c0: 0.22, c1: 0.45, prof: (s, k) => (k < 3 ? 0.80 + 0.20 * pow(sin(PI * clamp(0.05 + 0.90 * s, 0, 1)), 0.7) : 0.84 + 0.16 * pow(sin(PI * clamp(0.05 + 0.90 * s, 0, 1)), 0.55)) + 0.02 * sin(s * TAU * 2),
+      col: (k, s, c, sn) => { const v = abs(c), n = noise(k * 1.7 + s * 2.6, c * 4, sn > 0 ? 3 : 9); let q = vmix(R, H, 0.18 + 0.55 * n + 0.18 * gauss(s, 0.5, 0.3)); q = vmix(q, G, 0.55 * gauss(v, 0, 0.16) * (sn > 0 ? 1 : 0.4) * sm(2, 4, k)); q = vmix(q, T, 0.45 * gauss(v, 0.34, 0.09) * (sn > 0 ? 1 : 0)); return vmix(q, Q, (0.30 * (1 - sm(0.02, 0.10, s)) + 0.42 * sm(0.90, 0.985, s)) * (0.6 + 0.6 * n)); } });
+    /* Kopfkapsel: klein, hart und braun, mit je zwei schwarzen Augenflecken */
+    capsule(K, ax, -0.006, 0.076, 3.1, 2.75, 2.5, (a, c, sn) => { const v = abs(c); let q = vmix(A, P, 0.25 + 0.5 * noise(a * 5, c * 5, 7)); q = vmix(q, D, 0.75 * sm(0.90, 0.98, a) + 0.45 * (1 - sm(0.03, 0.16, a)) + 0.30 * gauss(v, 0, 0.10) * (sn > 0 ? 1 : 0)); return q; }, 1.1);
+    for (const s of [1, -1]) { dot(K, ax.at(0.030), 1.15, s * 2.72, 0, 0.60); dot(K, ax.at(0.040), 0.30, s * 2.98, 0, 0.42); own("head"); solid(tube(curve([put(ax.at(0.004), 0.9, s * 1.5), put(ax.at(0.004), 1.2, s * 1.8, -1.1), put(ax.at(0.004), 1.3, s * 2.0, -2.2)], 6), t => 0.24 * (1 - 0.75 * t) + 0.03, 8, t => vmix(P, D, 0.5 * t), 1), "cuti"); }
+    jaws(K, ax, 0.004, -1.1, 1.0, 1.5, 0.62);
+    /* vorderes Paar Stummelfüße mit einem Kranz feiner Häkchen */
+    const foot = (q, y, z, dir, L, W, n, c1) => { own("prolegs"); const p0 = put(q, y, z), e = norm(dir), p1 = add(p0, e, L); bar(K, [add(p0, e, -1.2), add(p0, e, L * 0.45), p1], { w: t => W * (1.08 - 0.30 * t), nu: 22, nv: 20, gl: 1.2, col: (t, c) => vmix(vmix(R, H, 0.45 + 0.4 * noise(t * 5, c * 3, n)), Q, 0.65 * sm(0.55, 0.95, t)) }); const sd = norm(cross(e, UP)), up = norm(cross(sd, e)); own("hooks"); for (let i = 0; i < c1; i++) { const h = i / c1 * TAU, o = add(sd.map(v => v * cos(h)), up, sin(h)), g = add(add(p1, o, W * 0.52), e, -0.15); solid(tube(curve([g, add(add(g, e, 0.75), o, 0.28), add(add(g, e, 0.95), o, 0.95)], 5), t => 0.20 * (1 - 0.8 * t) + 0.02, 6, t => vmix(lin("#7a4316"), D, t), 1.4), "cuti"); } return p1; };
+    for (const s of [1, -1]) foot(ax.at(0.098), -2.4, s * 1.5, add(add(ax.at(0.098).u.map(v => -v), ax.at(0.098).d, -0.55), ax.at(0.098).z, s * 0.38), 2.7, 1.25, 3, 14);
+    /* hinteres Paar */
+    for (const s of [1, -1]) foot(ax.at(0.955), -1.5, s * 1.7, add(add(ax.at(0.955).d, ax.at(0.955).u, -0.75), ax.at(0.955).z, s * 0.35), 4.6, 1.35, 5, 13);
+    /* Schläuche: vier am elften Ring unten, ein kurzes Paar am zehnten, vier kleine am Ende */
+    const hose = (q, y, z, dir, L, W, sag) => { const p = put(q, y, z), e = norm(dir), m = add(add(p, e, L * 0.5), [0, 0, 0]), t2 = add(add(p, norm(add(e, ax.at(0.9).d, 0.55)), L), [0, sag, 0]); const g = gy(t2[0], t2[2]) + W; t2[1] = max(t2[1], g); m[1] = max(m[1], gy(m[0], m[2]) + W); solid(tube(curve([add(p, e, -1), add(p, e, L * 0.2), m, t2], 9), t => W * (1.02 - 0.30 * t) * sqrt(max(0.02, 1 - pow(t, 9))), 12, t => vmix(vmix(R, H, 0.7), Q, 0.10 + 0.35 * t), 1.2), "cuti"); };
+    own("tubes"); { const q = ax.at(0.885), q2 = ax.at(0.905), q3 = ax.at(0.80), o = (q, d, u, z) => add(add(q.d.map(v => v * d), q.u, u), q.z, z); for (const s of [1, -1]) { hose(q, -2.0, s * 2.7, o(q, -0.45, -0.35, s * 1.0), 10.5, 0.78, -1.6); hose(q2, -1.8, s * 2.7, o(q2, 0.75, -0.30, s * 1.0), 9.2, 0.74, -1.2); hose(q3, -1.5, s * 3.6, o(q3, 0.25, -0.35, s), 2.6, 0.62, -0.4); } }
+    own("anal"); { const q = ax.at(0.968); for (const s of [1, -1]) for (const y of [0.3, 1.7]) hose(q, y, s * 1.0, add(add(q.d.map(v => v), q.u, y > 1 ? 0.55 : 0.05), q.z, s * 0.45), 2.9, 0.62, 0); }
+    /* Borstenpinsel am Rücken des letzten Rings */
+    own("tuft"); { const q = ax.at(0.945); for (const s of [1, -1]) { const p = put(q, 3.1, s * 1.1); solid(tube([p, add(p, q.u, 1.0)], () => 0.42, 9, () => A, 1), "cuti"); hairs(K, 9, z => [add(p, q.u, 0.9), norm(add(add(q.u, q.d, 0.35 + 1.1 * z()), q.z, s * (z() - 0.35))), 5 + 2.5 * z()], k => vmix(D, A, k), 0.09); } }
+    hairs(K, 60, (z, i) => { const k = 3 + i % 9, f = mix(b[k], b[k + 1], 0.3 + 0.5 * z()), h = PI * z(), q = ax.at(f), w = w0(f) * 0.97; return [put(q, w * sin(h), w * cos(h)), norm(add(q.u.map(v => v * sin(h)), q.z, cos(h))), 0.9 + 1.0 * z()]; }, k => vmix(Q, A, k), 0.045);
+    /* Röhre aus Seide und Schlamm: offen, rau, halb im Grund */
+    own("tube"); { const C = curve([[112, -5.6, -13], [96, -4.8, -21], [74, -4.6, -25.5], [48, -5.0, -26], [22, -9.5, -22], [8, -19, -18]], 20), n = C.length - 1, m0 = lin("#4a3f2c"), m1 = lin("#756647"), m2 = lin("#241c12");
+      const at = t => { const x = clamp(t, 0, 1) * n, i = min(n - 1, floor(x)); return { p: vmix(C[i], C[i + 1], x - i), d: norm(sub(C[min(n, i + 2)], C[max(0, i - 1)])) }; };
+      const wall = (R0, gl, inn) => sheet(150, 64, (u, v) => { const q = at(u), sd = norm(cross(q.d, UP)), up = norm(cross(sd, q.d)), h = v * TAU, g = noise(u * 26, cos(h) * 2.4, sin(h) * 2.4), g2 = noise(u * 70, cos(h) * 6, sin(h) * 6), W = R0 * (1 + (inn ? 0 : 0.30 * (g - 0.5) + 0.16 * (g2 - 0.5))) * (1 - 0.15 * u); let c = inn ? m2 : vmix(vmix(m0, m1, g * 1.2 - 0.1), m2, 0.55 * sm(0.55, 0.75, g2)); return [add(add(q.p, sd, W * cos(h)), up, W * sin(h)), c, 0.1]; }, true);
+      solid(wall(6.4, 0.1, false), "stone"); { const g = wall(5.4, 0.1, true); for (let k = 0; k < g.i.length; k += 3) { const t = g.i[k]; g.i[k] = g.i[k + 1]; g.i[k + 1] = t; } solid(g, "stone"); }
+      /* Rand der Öffnung */
+      const q = at(0), sd = norm(cross(q.d, UP)), up = norm(cross(sd, q.d)), L = []; for (let i = 0; i <= 40; i++) { const h = i / 40 * TAU; L.push(add(add(q.p, sd, 5.9 * cos(h)), up, 5.9 * sin(h))); } solid(tube(L, f => 0.75 + 0.35 * (noise(f * 18, 2, 5) - 0.5), 9, f => vmix(m0, m1, noise(f * 14, 1, 1)), 0.1), "stone");
+      pebbles(K, Array.from({ length: 90 }, () => { const u = 0.02 + 0.96 * r(), h = PI * (0.02 + 0.96 * r()), q = at(u), sd = norm(cross(q.d, UP)), up = norm(cross(sd, q.d)), n = add(sd.map(v => v * cos(h)), up, sin(h)); return { p: add(q.p, n, 6.3 * (1 - 0.15 * u)), r: 0.45 + 0.85 * r() * r(), n }; }), { nu: 6, nv: 8 }); }
+    return { K };
+  }
+  InsectModel.enlist("bloodworm", { make: bloodworm, box: [-4, -15, 110, 15], home: [-0.40, 0.62], lim: [0.06, 1.45], scene: "creek", deep: 46,
+    marks: { head: [3, 1, 7.6, -0.9, 0.45, 5.0], prolegs: [8, -3, 8.6, -0.55, 0.22, 5.0], body: [50, 2.4, -4.4, 0.0, 0.62, 2.0], tubes: [84, -3, 12, 0.10, 0.60, 3.8], rear: [100, -2, 9, 0.65, 0.40, 4.2], tube: [70, 1.2, -24, -0.10, 0.62, 2.0] } });
+
   InsectModel.MADE = Object.assign(InsectModel.MADE || {}, { burrower, perla });
 })();

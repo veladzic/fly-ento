@@ -563,7 +563,7 @@ function hookBar(g) {
   <div class="hooklbl"><span>${T("#26 winzig", "#26 tiny")}</span><span>${T("#4 groß", "#4 large")}</span></div>`;
 }
 /* Gruppen, deren Nymphe oder Larve es in 3D gibt (insect-view.js) */
-const IN3 = {heptageniidae: "clinger", baetidae: "swimmer", ephemerellidae: "crawler", ephemeridae: "burrower", limnephilidae: "limnephilid", hydropsychidae: "hydropsyche", rhyacophilidae: "rhyacophila", perlidae: "perla", leuctridae: "leuctra"};
+const IN3 = {heptageniidae: "clinger", baetidae: "swimmer", ephemerellidae: "crawler", ephemeridae: "burrower", limnephilidae: "limnephilid", hydropsychidae: "hydropsyche", rhyacophilidae: "rhyacophila", perlidae: "perla", leuctridae: "leuctra", midge_larva: "bloodworm", midge_pupa: "midgehatch", midge_adult: "chironomus"};
 function openGroup(id) {
   const g = ALL.find(x => x.id === id), bk = DATA.find(b => b.key === g.branch);
   const regs = REGIONS.map(r => `<div class="rb"><span>${esc(r.de)}</span><div class="bar2"><i style="width:${g.geo[r.k] / 3 * 100}%"></i></div></div>`).join("");
