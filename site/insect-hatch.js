@@ -2,7 +2,7 @@
 /* Schlupf der Insekten in 3D: dasselbe Tier in vielen Haltungen, fly-render.js blendet dazwischen weich über (tracks). Körper aus insect-nymphs.js und insect-adults.js.
    Gleiche Achsen: x = Körper, y nach oben, z zum Betrachter. Bei Eintags- und Köcherfliege ist y = 0 der Wasserspiegel, die Steinfliege sitzt auf trockenem Fels. t läuft von 0 (Schlupfbereit) bis 1 (fertig) */
 (function () {
-  const { mode, lin, PI, TAU, clamp, mix, sm, add, sub, cross, len, norm, gauss, curve, sheet, kit } = InsectModel.TOOL, { vmix, put } = InsectModel.KIT, MADE = InsectModel.MADE, { abs, cos, sin, pow, max, min, sqrt, floor, sign, hypot } = Math;
+  const { mode, lin, PI, TAU, clamp, mix, sm, add, sub, cross, len, norm, gauss, curve, noise, sheet, tube, kit } = InsectModel.TOOL, { UP, vmix, axis, put, trunk, blob, hairs, leg, whip } = InsectModel.KIT, MADE = InsectModel.MADE, { abs, cos, sin, pow, max, min, sqrt, floor, sign, hypot } = Math;
 
   /* ---------- Werkzeug ---------- */
   /* Verlauf durch Stützwerte [t, a, b, …], weich und ohne Überschwingen */
@@ -69,7 +69,7 @@
   const wob = (x, y) => (sin(x * 5.1 + y * 3.3) + 0.6 * sin(x * 11.7 - y * 6.1 + 1.3) + 0.4 * sin(y * 13.1 + 2.1)) / 2, zig = x => { const f = x - floor(x), t = f < 0.5 ? f * 4 - 1 : 3 - f * 4; return t * (1.5 - 0.5 * t * t); };
   function pleat(o) {
     const ra = o.ra == null ? 1 : o.ra, rb = o.rb || 1, zg = o.soft ? x => sin(x * TAU) : zig, M = 80, len0 = [0], ga = a => sm(0, 1, clamp(o.E * 1.75 - 0.75 * a, 0, 1)), gb = a => sm(0, 1, clamp(o.E * 1.5 - 0.5 * a, 0, 1)), ka = a => mix(o.k0, 1, ga(a)), kb = a => mix(o.k1, 1, gb(a)); for (let i = 1; i <= M; i++) len0.push(len0[i - 1] + ka((i - 0.5) / M) / M);
-    const along = a => { if (a <= 0) return a * ka(0); const x = min(a, 1) * M, i = min(M - 1, floor(x)); return mix(len0[i], len0[i + 1], x - i) + max(0, a - 1); }, at = s => (a, b, m) => { const A = ka(a), B = kb(a); return { x: o.L * along(a), y: o.L * b * B, g: gb(a), fold: 0.5 * o.pack * (ra * o.L / (2 * o.na) * sqrt(max(0, 1 - A * A)) * zg(a * o.na + 0.42 * wob(a * 2 + s, b * 6)) * (0.75 + 0.35 * wob(b * 9 + 2, a * 5)) * sm(0, 0.06, a) + rb * o.w1 / (2 * o.nb) * sqrt(max(0, 1 - B * B)) * zg(m * o.nb + 0.38 * wob(a * 5, m * 2 + s)) * (0.75 + 0.35 * wob(a * 8, m * 4 + 1))) }; }; return at;
+    const along = a => { if (a <= 0) return a * ka(0); const x = min(a, 1) * M, i = min(M - 1, floor(x)); return mix(len0[i], len0[i + 1], x - i) + max(0, a - 1); }, at = s => (a, b, m) => { const A = ka(a), B = kb(a); return { x: o.L * along(a), y: o.L * b * B, B, g: gb(a), fold: 0.5 * o.pack * (ra * o.L / (2 * o.na) * sqrt(max(0, 1 - A * A)) * zg(a * o.na + 0.42 * wob(a * 2 + s, b * 6)) * (0.75 + 0.35 * wob(b * 9 + 2, a * 5)) * sm(0, 0.06, a) + rb * o.w1 / (2 * o.nb) * sqrt(max(0, 1 - B * B)) * zg(m * o.nb + 0.38 * wob(a * 5, m * 2 + s)) * (0.75 + 0.35 * wob(a * 8, m * 4 + 1))) }; }; return at;
   }
   function unfold(ax, o) {
     const q = ax.at(o.root[0] / 100), P = pleat(o), ca = cos(o.ang), sa = sin(o.ang), r = o.roll, v = norm([mix(-sa, 0, r), mix(ca, -0.42, r), mix(0, 0.90, r)]), n = norm([0, mix(0, 0.90, r), mix(1, 0.42, r)]);
@@ -176,8 +176,83 @@
       box: flow([[0, -32, -52, 150, 22], [0.12, -26, -44, 126, 24], [0.30, -20, -34, 100, 44], [0.48, -56, -30, 88, 50], [0.62, -96, -26, 72, 44], [0.76, -134, -22, 60, 40], [1, -140, -22, 72, 40]]), reach: 175, home: [-0.52, 0.52], lim: [0.02, 1.35], scene: "bank" };
   }
 
+  /* ========== Köcherfliege: die reife Puppe schwimmt nach oben und schlüpft an der Oberfläche ==========
+     Puppe: starke Kiefer (mit ihnen hat sie den Köcher aufgeschnitten), Flügelscheiden bis zur Mitte des Hinterleibs, Fühler nach hinten gelegt, Mittelbeine als Ruder mit Haarsaum. Körperstellen wie bei der fertigen Fliege.
+     oar = Stellung der Ruderbeine (0 vorn, 1 hinten) */
+  const PUP = [[-3, -0.4], [10, 1.0], [24, 0.8], [38, 0.2], [54, -0.9], [70, -1.7], [84, -1.2], [97, 0.8]], ANT = [[0.4, 5.6, 2.6], [6, 9.2, 5.4], [16, 10.4, 7.8], [34, 9.2, 9.2], [54, 6.4, 8.8], [74, 3.2, 7.8], [92, 2.0, 6.0]];
+  function pupa(oar) {
+    const K = kit(83), { r, own, solid } = K, D = lin("#22150b"), A = lin("#9a6a30"), G = lin("#75863c"), P = lin("#d6cb9f"), W = lin("#4b3826"), ax = axis(PUP.map(p => [p[0], p[1], 0])), X = x => (x + 3) / 100.6, S = 1.0;
+    own("body"); const sg = k => 34 + 62.5 * k / 9, wA = x => mix(8.6, 5.0, sm(40, 97, x));
+    trunk(K, ax, { b: Array.from({ length: 10 }, (_, k) => X(sg(k))), over: 0.004, per: 12, nv: 60, k: 2.05, pw: 0.52, c1: 0.5, gl: 0.55, W: f => wA(f * 100.6 - 3), T: f => wA(f * 100.6 - 3) * 0.95, B: f => wA(f * 100.6 - 3) * 1.02, prof: s => 0.93 + 0.075 * pow(sin(PI * clamp(s, 0, 1)), 0.6), col: (k, s, c, sn) => vmix(vmix(vmix(G, P, 0.30 + 0.25 * noise(k + s * 3, c * 4, 2)), A, sn > 0 ? 0.25 : 0), P, 0.6 * (sm(0.90, 0.99, s) + 1 - sm(0.01, 0.10, s))) });
+    /* Häkchenplatten auf dem Rücken und Haarsaum an den Seiten */
+    for (const k of [2, 3, 4, 5]) for (const s of [1, -1]) blob(K, put(ax.at(X(sg(k) + 1.6)), wA(sg(k)) * 0.93, s * 1.9), [0.9, 0.35, 0.8], D, 0.6, 0, 8);
+    own("thorax"); const wT = x => 10.0 * pow(sm(2, 17, x), 0.5) * mix(1, 0.86, sm(26, 39, x)), tT = x => 9.7 * pow(sm(2, 16, x), 0.5) * mix(1, 0.84, sm(26, 39, x)), xf = f => f * 100.6 - 3;
+    trunk(K, ax, { b: [X(5), X(38)], per: 60, nv: 72, k: 2.05, pw: 0.52, gl: 0.6, W: f => wT(xf(f)), T: f => tT(xf(f)), B: f => tT(xf(f)) * 0.98, col: (k, s, c, sn, f) => vmix(vmix(A, W, 0.25 + 0.5 * noise(f * 30, c * 3 + sn * 3, 5)), P, 0.5 * gauss(abs(c), 0, 0.05) * (sn > 0 ? 1 : 0)) });
+    own("head"); const hc = put(ax.at(X(2.4)), 0, 0); blob(K, hc, [6.2, 6.1, 6.6], (y, x, z) => vmix(vmix(A, W, 0.2 + 0.4 * noise(y * 3, z * 3, 4)), P, 0.4 * sm(0.2, -0.6, x) * sm(0.4, -0.4, y)), 0.6, 0, 34); own("eyes"); for (const s of [1, -1]) blob(K, [hc[0] - 0.6, hc[1] + 0.9, s * 4.9], [3.3, 3.6, 2.4], lin("#0d0907"), 1.4, s * 0.22, 20);
+    /* Oberlippe, gekreuzte Kiefer und Taster */
+    own("jaws"); blob(K, [hc[0] - 5.4, hc[1] - 1.6, 0], [1.7, 1.5, 2.4], () => vmix(A, W, 0.4), 0.5, 0, 14);
+    for (const s of [1, -1]) { const J = curve([[hc[0] - 3.6, hc[1] - 3.2, s * 3.6], [hc[0] - 7.0, hc[1] - 3.8 + s * 0.35, s * 3.9], [hc[0] - 10.0, hc[1] - 3.6 + s * 0.5, s * 1.9], [hc[0] - 11.6, hc[1] - 3.2 + s * 0.6, -s * 1.4]], 10), c = f => vmix(lin("#4c1f0a"), lin("#170803"), f); solid(tube(J, f => 1.25 * (1 - 0.82 * f) + 0.08, 12, c, 1.4), "cuti"); for (const i of [0.52, 0.66, 0.80]) { const q = J[Math.round(i * (J.length - 1))]; solid(tube([q, add(q, [0.7, 0, -s * 0.9])], f => 0.42 * (1 - 0.85 * f) + 0.03, 7, () => c(0.8), 1.4), "cuti"); }
+      solid(tube(curve([[hc[0] - 2.6, hc[1] - 4.2, s * 2.2], [hc[0] - 4.4, hc[1] - 6.8, s * 3.0], [hc[0] - 2.2, hc[1] - 9.6, s * 3.4], [hc[0] + 2.4, hc[1] - 11.2, s * 3.2]], 9), f => 1.15 - 0.4 * f, 10, () => vmix(A, P, 0.35), 0.5), "cuti"); }
+    /* Fühlerscheiden: vom Kopf über den Rücken nach hinten */
+    own("antennae"); for (const s of [1, -1]) whip(K, [[-2.4, 3.0, s * 2.0], [-2.2, 5.0, s * 2.2], ...ANT.map(p => [p[0], p[1], s * p[2]])], { r: 1.35, N: 60, m: 46, e: 0.35, col: f => vmix(vmix(A, P, 0.3), W, 0.5 * pow(0.5 + 0.5 * cos(f * 60 * TAU), 4)) });
+    /* Flügelscheiden: zwei Paar an den Seiten, dunkel kurz vor dem Schlupf */
+    own("wings"); for (const s of [1, -1]) for (const [x0, l, m0, m1, w, R] of [[23, 33, 1.62, 1.95, 0.50, 11.0], [15, 40, 1.30, 1.72, 0.72, 11.5]]) {
+      const pt = (u, c) => { const th = mix(m0, m1, u) + c * w * pow(max(0, 1 - pow(u, 2.6)), 0.55) * sm(-0.35, 0.25, u), x = x0 + l * u, q = ax.at(X(x)), k = mix(R, wA(x) + 1.7, sm(0.35, 1, u)) - 0.9 * pow(abs(c), 4); return put(q, cos(th) * k, s * sin(th) * k); };
+      solid(sheet(44, 34, (u, c0) => { const c = c0 * 2 - 1, vn = pow(0.5 + 0.5 * cos(c * 4.5 * TAU + u * 2), 10) * sm(0.05, 0.3, u); return [pt(u, c), vmix(vmix(W, A, 0.25 + 0.35 * noise(u * 8, c * 4, 3)), D, 0.6 * vn + 0.5 * sm(0.9, 1, abs(c)) + 0.4 * sm(0.92, 1, u)), 0.6]; }), "cuti"); }
+    /* Beine: vorn und hinten angelegt, die Mittelbeine lang, flach und mit Schwimmhaaren besetzt */
+    const c = { f: (t, a) => vmix(vmix(A, P, 0.35), W, 0.2 + 0.2 * noise(t * 8, a * 3, 1)), t: () => vmix(A, P, 0.35), s: t => vmix(vmix(A, P, 0.4), W, 0.45 * pow(0.5 + 0.5 * cos(t * 5 * TAU), 3)) }, L0 = { free: true, wob: 0, bow: 0.2, claws: 2, cl: 1.5, col: c };
+    const dr = (a, y, l) => { const d = norm([sin(a), y, cos(a)]); return d.map(v => v * l); }, a = oar, h2 = [21, -6.4, 7.0], k2 = add(h2, dr(mix(-0.50, 0.42, a), -0.28, 16)), n2 = add(k2, dr(mix(-1.02, 1.02, a), -0.10, 20)), t2 = add(n2, dr(mix(-0.86, 1.42, a), -0.02, 16));
+    for (const s of [1, -1]) { leg(K, { ...L0, s, n: 0, seg: 5, wf: 2.2, tf: 1.8, rt: 1.35, rs: 1.05, cox: [13, -5.6, 5], hip: [12, -7.6, 6.0], knee: [4.5, -11.4, 8.4], ank: [13, -14.2, 7.4], toe: [25, -13.2, 6.4] }); leg(K, { ...L0, s, n: 2, seg: 5, wf: 2.2, tf: 1.8, rt: 1.25, rs: 1.05, cox: [30, -5.4, 6], hip: [31, -7.4, 6.8], knee: [46, -10.6, 8.4], ank: [66, -9.6, 7.4], toe: [82, -7.8, 6.2] });
+      const tw = (a, u, k) => norm(add(a.map(v => v * k * 0.80), u, k * 0.60)), l = leg(K, { ...L0, s, n: 1, seg: 5, wf: 2.4, tf: 1.7, rt: 1.7, tt: 1.0, rs: 1.35, cox: [21, -4.8, 6], hip: h2, knee: k2, ank: n2, toe: t2 }), A2 = [n2[0], n2[1], s * n2[2]], T2 = [t2[0], t2[1], s * t2[2]], dt = norm(sub(T2, A2)), sd = norm(cross(dt, UP)); own("swim"); /* Haarsaum */
+      for (const k of [1, -1]) { hairs(K, 70, z => { const t = 0.30 + 0.70 * z(), e = l.S(t); return [add(e.p, e.s, k * 1.3), norm(add(tw(e.s, e.u, k), e.d, 0.9)), 7.4 * (0.7 + 0.5 * z())]; }, () => vmix(P, A, 0.25), 0.17); hairs(K, 96, z => { const t = z(); return [add(vmix(A2, T2, t), sd, k * 1.0), norm(add(tw(sd, norm(cross(sd, dt)), k), dt, 0.9)), 9.4 * (0.7 + 0.5 * z()) * (1 - 0.35 * t)]; }, () => vmix(P, A, 0.25), 0.17); } }
+    own("tails"); const e = ax.at(X(96)); for (const s of [1, -1]) solid(tube(curve([put(e, 0.4, s * 2.0, -1), put(e, 1.4, s * 2.6, 4), put(e, 3.0, s * 3.0, 9)], 8), f => 1.05 * (1 - 0.7 * f), 9, () => vmix(A, W, 0.4), 0.6), "cuti");
+    hairs(K, 130, z => { const x = 66 + 28 * z(), s = z() < 0.5 ? 1 : -1, q = ax.at(X(x)); return [put(q, -0.6 - z(), s * wA(x) * 0.97), norm([0.8, -0.5 + 0.7 * z(), s * 0.9]), 3.0 + 2.0 * z()]; }, () => vmix(W, A, 0.4), 0.09);
+    return K;
+  }
+  function caddis() {
+    const piv = [21, 9.4], sx = flow([[0, 66], [0.76, 66], [1, 98]]), sy = flow([[0, -40], [0.05, -27], [0.11, -7], [0.16, -0.8], [0.3, -0.4], [0.7, 0.2], [1, 0.4]]), tilt = flow([[0, 0.70], [0.10, 0.52], [0.18, 0.40], [0.36, 0.34], [0.60, 0.20], [0.80, 0.09], [1, 0.07]]);
+    const shuck = t => { const h = tilt(t)[0], c = cos(h), s = sin(h); return { c, s, h, x: sx(t)[0] - (piv[0] * c + piv[1] * s), y: sy(t)[0] - (-piv[0] * s + piv[1] * c), z: -17 * sm(0.74, 1, t) }; }, M = (H, x, y, z) => [H.x + x * H.c + y * H.s, H.y - x * H.s + y * H.c, H.z + (z || 0)];
+    /* Brust: Ort der Körperstelle 24, Neigung (Kopf hoch), Beugung des Kopfs. Vor 0,16 steckt alles in der Haut */
+    const T = flow([[0.16, 66, -8, 0.42, 0.02], [0.22, 66, 0, 0.50, 0.42], [0.29, 63, 9, 0.70, 0.80], [0.36, 57, 16.4, 0.84, 0.66], [0.43, 48, 20, 0.78, 0.38], [0.50, 36, 21, 0.60, 0.22], [0.57, 20, 20.4, 0.42, 0.12], [0.64, 2, 19, 0.28, 0.06], [0.71, -14, 17.6, 0.15, 0.03], [0.78, -23, 16.4, 0.06, 0], [0.86, -26, 15.8, 0.01, 0], [1, -27, 15.6, 0, 0]]), dir = (a, l) => [cos(a) * l, sin(a) * l, 0], SK = PUP.slice(4);
+    function body(t) {
+      const H = shuck(t), inn = 1 - sm(0.15, 0.21, t), w = T(max(0.16, t)), p24 = vmix([w[0], w[1], 0], M(H, 24, 0.8), inn), ph = mix(w[2], H.h, inn), hd = w[3] * (1 - inn), kap = mix(0.17, 0.04, inn), p10 = add(p24, dir(-ph, -14)), p0 = add(p10, dir(-ph + hd + 0.11, -10)), p40 = add(p24, dir(-ph - kap, 16.2));
+      const x0 = (p40[0] - H.x) * H.c - (p40[1] - H.y) * H.s, tail = add(p40, dir(-ph - kap, 5)), P = [p40]; if (x0 < 36) P.push(vmix(tail, M(H, 42, 3.0), 0.35)); for (const [x, y] of [[44, 0.2], ...SK]) if (x > x0 + 6) P.push(M(H, x, y)); const W = walk(P), S = x0 < 36 ? walk(P.slice(0, 3)).L : 0;
+      const q = [p40]; for (const l of [11, 11, 13, 13]) q.push(add(q[q.length - 1], dir(-ph - 0.10 + 0.02 * q.length, l))); const rel = sm(0.66, 0.76, t);
+      return { H, ph, S, P, x0, rel, t, p24, ax: [p0, p10, p24, p40, ...[11, 22, 35, 48].map((l, i) => vmix(W.at(l), q[i + 1], rel))] };
+    }
+    const E = t => sm(0.50, 0.88, t), LEG = [{ x: 12, y: -8.6, z: 6.2, L: [13.1, 18.4, 13.3], go: [0.30, 0.42] }, { x: 21.5, y: -9.3, z: 7.6, L: [19.5, 20.4, 12], go: [0.36, 0.48] }, { x: 31, y: -8.1, z: 7.4, L: [24.3, 30.5, 23.5], go: [0.42, 0.56] }];
+    function legs(B, toes) {
+      const t = B.t; return (s, ax) => LEG.map((l, n) => {
+        const q = ax.at(l.x / 88), k = mix(0.74, 1, sm(0.18, 0.32, t)), hip = put(q, l.y * k, s * l.z * k), cox = put(q, l.y * k + 5, s * (l.z * k - 1)), w = sm(l.go[0], l.go[1], t), fr = (d, y, z) => norm(add(add(q.d.map(x => x * d), q.u, y), [0, 0, 1], z * s));
+        const fold = [fr(0.98, 0.05, 0.0), fr(0.99, 0.09, -0.04), fr(0.99, 0.09, -0.05)], ln = mix(n === 2 ? 0.42 : 0.5, 1, sm(l.go[0] - 0.06, l.go[0] + 0.09, t)), sw = sin(t * TAU * 3.4 + n * 2.1 + (s > 0 ? 0 : 2.6)) * sm(0.48, 0.54, t) * (1 - sm(0.76, 0.84, t));
+        const toe = [B.p24[0] + [-46, 5, 60][n] + [5, 7, 6][n] * sw, 0.15, s * [23, 47, 40][n]], h = norm([toe[0] - hip[0], 0, toe[2] - hip[2]]), dt = norm([h[0], -0.16, h[2]]), an = add(toe, dt, -l.L[2]), [kn, ak] = knee(hip, an, l.L[0], l.L[1], [h[0] * 0.25, 1, h[2] * 0.35]), st = [norm(sub(kn, hip)), norm(sub(ak, kn)), dt];
+        const D = fold.map((d, i) => norm(add(vmix(d, st[i], w), n === 2 ? [-0.1, -0.1, 1.0 * s] : [-0.15, -0.9, 0.5 * s], 1.6 * w * (1 - w)))), a = add(hip, D[0], l.L[0] * ln), b = add(a, D[1], l.L[1] * ln), e = add(b, D[2], l.L[2] * ln), m = p => [p[0], p[1], p[2] * s]; if (toes && w > 0.7 && e[1] < 2.2 && e[1] > -3) toes.push([e[0], e[2], 4.6, 4.6, 1.7 * sm(0.7, 1, w) * (1 - sm(0.4, 2.2, e[1]))]);
+        return { hip: m(hip), cox: m(cox), knee: m(a), ank: m(b), toe: m(e), free: true, wob: 0, bow: 0.4 * w };
+      });
+    }
+    function adult(t) {
+      const B = body(t), ex = sm(0.17, 0.32, t), e = E(t), big = clamp(e * 1.4, 0, 1), rk = sm(0.22, 0.38, t), H = B.H, fat = x => { if (B.rel === 1) return 1; const d = x - 40 - B.S, a = mix(1, 0.86, sm(-3, 9, d)) - 0.07 * gauss(d, 0, 5) * ex; return mix(mix(0.80, 1, ex), mix(a, 1, B.rel), sm(34, 44, x)); };
+      return MADE.sedge({ ax: B.ax, fat, legs: legs(B, null), hl: mix(0.2, 1, sm(0.2, 0.75, t)), hn: 0.30, vr: mix(0.45, 1, sm(0.1, 0.8, e)), wr: mix(0.45, 1, rk), ar: mix(0.62, 1, sm(0.40, 0.60, t)),
+        ant: (s, ax, q0) => { const g = s > 0 ? 1 : 1.2, h = ax.at(0.05), n = sm(0.30, 0.50, t), W = walk([q0, M(H, -1.6, 5.0, s * 2.2), ...ANT.filter(p => M(H, p[0], p[1])[0] > q0[0] - 2).map(p => M(H, p[0], p[1], s * p[2]))], 10);
+          return [[1.9, 0.8, 0.5], [3.8, 1.5, 1.1], [17.8, 5.3, 6.1 * g], [45.8, 8.1, 17 * g], [79.8, 6.0, 26 * g], [107.8, -1, 31 * g]].map(([l, y, z]) => { const a = W.at(l * mix(0.80, 1, sm(0.3, 0.5, t))), b = put(h, (q0[1] - h.p[1]) * 0 + 2.8 + y, s * (1.7 + z), -5 - l), k = sm(0, 1, clamp(n * 1.5 - 0.5 * l / 108, 0, 1)); return add(add(vmix(a, b, k), [0, 1, 0], 26 * k * (1 - k) * l / 108), [0, 0, s], 14 * k * (1 - k) * l / 108); }); },
+        lay: (ax, bR, L) => { const q = ax.at(14.5 / 88), P = pleat({ L, na: 6, nb: 5, soft: true, ra: 0.22, rb: 1.0, k0: mix(0.27, 0.32, ex), k1: mix(0.30, 0.34, ex), w1: 44, E: e, pack: rk * mix(0.45, 0.9, big) }), th = 1.12, R = mix(8.9, 10.2, ex);
+          return (s, lift) => { const f = P(s); return (a, b, u, m) => { const { x, g, fold, B: kb } = f(a, b, m), v = max(0, bR(a) - b) * L * kb, bg = 1.9 * sin(clamp(v / 40, 0, 1) * PI), fi = 0.66 + v / R; /* Dach und angelegt an der Seite */
+            const y1 = 7.0 + 12.5 * sm(0, 0.8, a) - v * sin(th) + bg * cos(th) + 0.72 * Math.exp(-v / 2.2) - 0.9 * Math.exp(-v / 1.6) + lift, z1 = 0.5 + (s > 0 ? 0.3 : 0) + v * cos(th) + bg * sin(th) * 1.25, w = sm(0, 1, g), ny = mix(cos(fi), cos(th), w), nz = mix(sin(fi), sin(th), w), o = fold + 0.4 * lift * (1 - w);
+            const p = put(q, mix(R * cos(fi) - 0.6, y1, w) + o * ny, s * max(0.3, mix(R * sin(fi), z1, w) + o * nz), x); if (t > 0.62 && p[1] < 2.4) p[1] = mix(p[1], 0.3 + 2.1 * Math.exp((p[1] - 2.4) / 2.1), sm(0.62, 0.74, t)); /* der Unterrand liegt auf dem Wasser auf */ return p; }; }; } });
+    }
+    const N = 24, at = t => t * (N - 1), tip = t => { if (t < 0.16) return 118; const B = body(t), n = B.ax[B.ax.length - 1], x = (n[0] - B.H.x) * B.H.c - (n[1] - B.H.y) * B.H.s; return t < 0.7 ? max(36, min(118, x + 3)) : mix(max(36, x + 3), -40, sm(0.70, 0.80, t)); };
+    const o = { x0: -4, x1: 37, hy: 1.4, cut: ["thorax", "head"], fix: ["legs", "claw", "jaws", "body"], dense: [0.30, 0.34], gape: x => 1.18 * sm(-5, 9, x) * (1 - sm(28, 38, x)), hinge: x => x < 12 ? mix(5.4, 9.2, sm(4, 12, x)) : wTh(x) }, wTh = x => 9.4 * mix(1, 0.88, sm(26, 39, x));
+    const oar = t => { const u = t / 0.17; return u >= 1 ? 2 : 1 - cos(u * TAU * 2.5); };
+    return { N, front: flow([[0, 40], [0.2, 48], [0.42, 70], [1, 72]]), tracks: { adult: { at }, water: { at }, skin: { at: t => t < 0.17 ? oar(t) : 2 + 2 * flow([[0.17, 0], [0.20, 0.20], [0.29, 0.95], [0.4, 1], [0.7, 1], [0.9, 0.70], [1, 0.66]])(t)[0], lin: true, mat: t => { const H = shuck(t); return [H.x, H.y, H.z, -H.h, 1]; } } },
+      make: { adult: k => adult(k / (N - 1)), water: k => { const toes = [], B = body(k / (N - 1)), f = legs(B, toes), ax = InsectModel.KIT.axis(B.ax); f(1, ax); f(-1, ax); return pool(0, toes); } },
+      skin: () => { let f; return [0, 0.5].map(a => () => skin(pupa(a), o)(0)).concat([0, 0.5, 1].map(a => () => (f = f || skin(pupa(1), o))(a))); },
+      tune: { memb: t => [sm(0.18, 0.30, t), tip(t), 5, sm(0, 0.05, t) * (1 - sm(0.20, 0.42, t))], wing: t => [0.12, mix(0.26, 0.16, E(t)) + 0.10 * gauss(t, 0.74, 0.08), mix(0.36, 0.42, E(t))] },
+      tint: { cuti: t => [0.37, 0.29, 0.115, 0.62 * (1 - 0.97 * sm(0.70, 1.0, t))], wing: t => [mix(0.44, 0.50, E(t)), mix(0.34, 0.42, E(t)), mix(0.16, 0.25, E(t)), 0.80 * (1 - 0.6 * sm(0.62, 0.82, t)) * (1 - 0.95 * sm(0.84, 1.0, t))] },
+      box: flow([[0, 14, -84, 170, 14], [0.10, 8, -66, 156, 26], [0.19, 2, -46, 122, 34], [0.33, -10, -42, 112, 48], [0.46, -46, -32, 92, 58], [0.60, -84, -26, 84, 56], [0.74, -104, -20, 92, 52], [1, -116, -20, 112, 52]]), reach: 170, home: [-0.36, 0.16], lim: [0.02, 0.80], scene: "film" };
+  }
+
   /* ---------- Anmeldung ---------- */
-  const SET = { dun: mayfly, perlaimago: stonefly }, done = new Map();
+  const SET = { dun: mayfly, perlaimago: stonefly, sedge: caddis }, done = new Map();
   const rest = () => new Promise(r => { const c = new MessageChannel(); c.port1.onmessage = r; c.port2.postMessage(0); });
   /* rechnet alle Haltungen, in kleinen Stücken, damit die Seite bedienbar bleibt; tell(0–1) meldet den Fortschritt */
   function prepare(id, tell) {
