@@ -1,6 +1,6 @@
 "use strict";
-/* Vier Seiten mit der Unterwasser-Bühne (uw.js): Fischarten, Probe & Wasserqualität, Lebenszyklen (auch auf den Seiten der drei großen Ordnungen),
-   Technik nach Stadium. Hier stehen Ablauf, Bildpunkte und Karten; die Texte kommen aus fish-data.js (PREY), deep.js (DEEP), wissen.js (TECH, RISES)
+/* Drei Seiten mit der Unterwasser-Bühne (uw.js): Fischarten, Probe & Wasserqualität,
+   Technik nach Stadium. Hier stehen Ablauf, Bildpunkte und Karten; die Texte kommen aus fish-data.js (PREY), wissen.js (TECH, RISES)
    und data.js. uw.js und three.js laden erst, wenn eine Bühne ins Bild kommt; ohne WebGL 2 bleiben Bildpunkte und Texte. */
 (function waterPages() {
   const E = esc, VER = ((document.querySelector('script[src*="app.js"]') || {getAttribute: () => ""}).getAttribute("src").match(/v=(\d+)/) || [])[1] || "1";
@@ -155,55 +155,6 @@
       SX_LISTS.push({tab: "prey", skip: "#pr3", items: () => Object.keys(F3).flatMap(k => { const D = INSECTS3D[F3[k]]; return D.m.map((m, i) => ({t: m[1] + " (" + D.t + ")", sub: T("Merkmal in 3D", "Feature in 3D"), text: m[2] + " " + m[3], show: () => { openFish(k); I3.go(i); return H3; }})); })}); };
     if (window.insect3D) fish3D();
   })();
-
-  /* ========== Lebenszyklen ========== */
-  /* je Ordnung: Abschnitt und je Stadium Platz im Bild (x-Anteil, Höhe in m), Foto oder freigestellte Fliege, Fliege auf der Bühne, Bewegung, passende Muster */
-  const LIFE = {
-    mayfly: {D: .92, flow: .34, rough: .010, weed: 40, stones: [[-.62, -.55, .17], [.44, -1.0, .22], [.9, -.6, .12]], st: {
-      ei: [-.80, -.42, "", "", "", []], nymph: [-.40, -.80, "sub_g-siphlonurus-armatus.jpg", "ptn", "grund", ["ptn", "hares"]], aufstieg: [.16, -.36, "c:cdcemerger", "cdcemerger", "auf", ["klinkhammer", "partridgeorange", "cdcemerger"]], dun: [.66, .10, "sub_ephemera-danica.jpg", "bwo", "film", ["adams_std", "bwo", "comparadun"]], spinner: [-.14, .43, "sub_ephemera-vulgata.jpg", "rustyspinner", "luft", ["cdcspent", "rustyspinner"]]}},
-    caddis: {D: .92, flow: .40, rough: .014, weed: 0, stones: [[-.50, -.5, .19], [.30, -.9, .24], [.88, -.5, .13], [-.1, -1.6, .2]], st: {
-      ei: [-.82, -.36, "", "", "", []], larve: [-.42, -.80, "sub_cheumatopsyche.jpg", "caddislarva", "grund", ["peepingcaddis", "czech", "caddislarva"]], puppe: [.18, -.36, "c:caddispupa", "caddispupa", "auf", ["caddispupa", "partridgeorange"]], adult: [.62, .16, "sub_phryganea-grandis.jpg", "caddis", "lauf", ["caddis", "goddard"]]}},
-    stone: {D: .80, flow: .48, rough: .022, weed: 0, stones: [[.94, -.55, .86], [-.60, -.5, .18], [.10, -1.0, .22], [.52, -.5, .14]], st: {
-      ei: [-.82, -.30, "", "", "", []], nymph: [-.36, -.68, "sub_perla-bipunctata-grandis.jpg", "kaufmannstone", "grund", ["rubberlegs", "kaufmannstone", "goldenstone"]], wanderung: [.40, -.40, "sub_acroneuria.jpg", "prince", "ufer", ["kaufmannstone", "prince"]], adult: [.66, .24, "ins_pteronarcys.jpg", "stimulator", "film", ["stimulator", "yellowsally"]]}},
-    midge: {D: .92, flow: .10, rough: .004, weed: 60, stones: [[-.7, -.9, .14], [.6, -1.3, .18]], st: {
-      ei: [-.82, -.30, "", "", "", []], larve: [-.46, -.80, "ins_bloodworm.jpg", "sanjuan", "grund", ["sanjuan"]], puppe: [.02, -.40, "ins_midgepupa.jpg", "zebra", "auf", ["zebra", "shuttlecock"]], adult: [.60, .14, "ins_chironomidae.jpg", "griffith", "film", ["griffith", "cdcmidge"]]}}
-  };
-  const EGG = `<svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#F0D98A" stroke="#8a6f2c" stroke-width="1.200"><circle cx="17" cy="20" r="6"/><circle cx="29" cy="17" r="6"/><circle cx="23" cy="28" r="6"/><circle cx="34" cy="28" r="6"/><circle cx="14" cy="32" r="6"/><circle cx="27" cy="38" r="5"/></g></svg>`;
-  const pic = s => !s ? EGG : s.startsWith("c:") ? `<img loading="lazy" class="ct" src="${cut(s.slice(2))}" alt="">` : `<img loading="lazy" src="${photo(s)}" alt="">`;
-  /* host = Element, key = Ordnung */
-  function life(host, key) {
-    const data = DEEP[key], L = LIFE[key], ks = data.stages.map(s => s.k).filter(k => L.st[k]); let cur = ks.find(k => L.st[k][3]), S = null, t0 = 0, dots = [];
-    host.innerHTML = `<div class="uw-g"><div><div class="uw life"><svg class="uw-w" aria-hidden="true"></svg><div class="uw-ov"></div>${PAUSE}</div></div><div class="lc-w" aria-live="polite"></div></div>`;
-    const box = host.querySelector(".uw"), ov = host.querySelector(".uw-ov"), way = host.querySelector(".uw-w"), by = k => data.stages.find(s => s.k === k);
-    ov.innerHTML = ks.map(k => `<button type="button" class="uw-c" data-ls="${k}">${L.st[k][2] ? pic(L.st[k][2]) : EGG}<span>${E(by(k).t)}</span></button>`).join("");
-    dots = ks.map((k, i) => ({el: ov.children[i], x: L.st[k][0], y: L.st[k][1]}));
-    const lay = v => { place(v, dots); const P = dots.map(d => [parseFloat(d.el.style.left), parseFloat(d.el.style.top)]), w = box.clientWidth, h = box.clientHeight; way.setAttribute("viewBox", `0 0 ${w} ${h}`);
-      let d = ""; P.forEach((p, i) => { const q = P[(i + 1) % P.length], back = i === P.length - 1; if (back && P.length < 4) return; const mx = (p[0] + q[0]) / 2, my = (p[1] + q[1]) / 2, dx = q[0] - p[0], dy = q[1] - p[1], b = back ? .22 : -.16, l = Math.hypot(dx, dy), c = [mx + dy * b, my - dx * b], u = 34 / l, pt = t => [(1 - t) * (1 - t) * p[0] + 2 * t * (1 - t) * c[0] + t * t * q[0], (1 - t) * (1 - t) * p[1] + 2 * t * (1 - t) * c[1] + t * t * q[1]], a = Array.from({length: 13}, (_, j) => pt(mix(u, 1 - u * 1.08, j / 12))), e = a[12], f = a[11], an = Math.atan2(e[1] - f[1], e[0] - f[0]), ar = s => `L${(e[0] - 9 * Math.cos(an + s)).toFixed(1)} ${(e[1] - 9 * Math.sin(an + s)).toFixed(1)}`; if (l > 78) d += "M" + a.map(z => z.map(n => n.toFixed(1)).join(" ")).join("L") + `M${e[0].toFixed(1)} ${e[1].toFixed(1)}${ar(.5)}M${e[0].toFixed(1)} ${e[1].toFixed(1)}${ar(-.5)}`; }); way.innerHTML = `<path d="${d}"/>`; };
-    function card() {
-      const s = by(cur), l = L.st[cur], f = s.fish, H = window.HATCH3D || {}, H3 = Object.keys(H).find(k => H[k].page === key && (H[k].st === cur || H[k].st2 === cur));
-      host.querySelector(".lc-w").innerHTML = `<article class="lc"><div class="lc-h">${l[2] ? pic(l[2]) : `<span class="lc-e">${EGG}</span>`}<div><h3>${E(s.t)}</h3><span>${E(s.when)}</span></div></div>
-        ${s.look.length ? `<ul class="lc-l">${s.look.map(x => `<li>${E(x)}</li>`).join("")}</ul>` : ""}<p>${E(s.behavior)}</p>
-        <div class="lc-f"><h4>${T("So fischst du es", "How to fish it")}</h4><p>${E(f.how)}</p>${f.hook !== "–" ? `<dl class="nb-kv"><div><dt>${T("Haken", "Hook")}</dt><dd>${E(f.hook)}</dd></div><div><dt>${T("Tiefe", "Depth")}</dt><dd>${E(f.depth)}</dd></div></dl>` : ""}
-        ${l[5].length ? `<div class="fb">${l[5].map(flyBtn).join("")}</div>` : ""}</div>${H3 ? `<div class="actions"><button type="button" class="btn" data-in3="${H3}">${H[H3].lay ? T("Eiablage in 3D ansehen", "See the egg laying in 3D") : T("Schlupf in 3D ansehen", "See the hatch in 3D")}</button></div>` : ""}</article>`;
-      ks.forEach((k, i) => ov.children[i].setAttribute("aria-pressed", k === cur));
-    }
-    const frame = (v, t, dt) => {
-      const l = L.st[cur], D = L.D, f = v.fish[0], W = v.W / 2, k = l[3], m = l[4], home = [W * .10, -D * .66, -.42]; for (const i in v.spr) v.spr[i].on = false;
-      if (!k || !v.spr[k]) { rest(f, home, dt); return; }
-      const s = v.spr[k], a = at(k), P = 8, T0 = 4.2, tau = (t - t0) % P, film = y => y + (a[2] - .5) * s.w * s.ar; let x, y, rot = 0, meet, o = {};
-      if (m === "grund") { meet = [W * .10 - f.L * .5, -D + .08, -.16]; x = mix(-W * .9, meet[0], tau / T0); y = -D + .075 + .012 * Math.sin(t * 2.2); rot = .12 * Math.sin(t * 1.9); o.pit = -.30; }
-      if (m === "ufer") { x = mix(-W * .3, W * .62, tau / P); y = -D + .08 + Math.max(0, x / W - .35) * .9; rot = -.45 * ease((x / W - .3) * 4); meet = null; s.flip = true; }
-      if (m === "auf") { meet = [W * .10 - f.L * .35, -.12, -.16]; const q = tau / T0; x = mix(-W * .72, meet[0], q); y = mix(-D + .08, meet[1], ease(q * 1.02)); rot = -.65 * Math.sin(Math.min(1, q) * Math.PI) + .08 * Math.sin(t * 5); }
-      if (m === "film" || m === "lauf") { meet = [W * .10 - f.L * .35, -.004, -.16]; const j = m === "lauf" ? .05 * Math.sin(tau * 5.2) : 0; x = mix(-W - .12, meet[0], tau / T0) + j * (1 - ease((tau - T0 + .6) / .6)); y = film(v.wave(x)) + (m === "lauf" ? Math.abs(Math.sin(tau * 5.2)) * .035 * (1 - ease((tau - T0 + .5) / .5)) : 0); rot = .04 * Math.sin(t * 2.4); }
-      if (m === "luft") { meet = [W * .10 - f.L * .35, -.004, -.16]; const d = 2.4; if (tau < d) { x = mix(-W * .75, -W * .35, tau / d); y = .30 + .11 * Math.sin(tau * 5.4); rot = .5 * Math.cos(tau * 5.4); } else { const q = (tau - d) / (T0 - d); x = mix(-W * .35, meet[0], q); y = Math.max(film(v.wave(x)), .30 - (tau - d) * 1.1); rot = 0; } }
-      s.x = x; s.y = y; s.z = -.16; s.rot = rot; s.on = !meet || tau < T0; s.a = ease(tau / .5) * (meet ? 1 : 1 - ease((tau - P + .6) / .6));
-      if (meet) { hunt(f, home, meet, tau, T0, dt, o); if (meet[1] > -.05 && tau >= T0 && f.last < T0) v.ring(meet[0], m === "lauf" ? .026 : .015); f.last = tau; } else rest(f, home, dt);
-    };
-    host.addEventListener("click", e => { const b = e.target.closest("[data-ls]"); if (!b) return; cur = b.dataset.ls; if (S.v) { t0 = restart(S.v); for (const i in S.v.spr) S.v.spr[i].flip = false; } card(); });
-    card(); dots.forEach(d => { d.el.style.left = (d.x + 1) * 50 + "%"; d.el.style.top = (.62 - d.y) / (.62 + L.D + .12) * 100 + "%"; });
-    S = stage(box, Object.assign({air: .62, foot: .12, frame, build: lay, label: T("Lebenszyklus im Fluss, vom Grund bis in die Luft", "Life cycle in the river, from the bottom to the air"), fish: [{sp: "trout", L: .44, x: 0, y: -.6, z: -.42}], sprites: ks.map(k => L.st[k][3]).filter(Boolean).map(i => ({id: i, src: cut(i), w: .17, on: false}))}, L)); box._s = S;
-  }
-  Object.keys(DEEP).forEach(k => { const n = document.getElementById("stage-" + k); if (n) life(n, k); });
 
   /* ========== Probe & Wasserqualität ========== */
   (function probe() {

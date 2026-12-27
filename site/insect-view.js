@@ -107,7 +107,7 @@
         ["tails", T("Schwanzfäden", "Tails"), T("Zwei dünne Fäden, wie bei allen Steinfliegen.", "Two thin tails, as in all stoneflies."), T("Eintagsfliegen haben meist drei.", "Mayflies usually have three.")]]
     },
     dun: {
-      page: "mayfly", ad: true, b: "Dun", t: T("Maifliege als Dun", "Mayfly dun"), lat: "Ephemera danica, Subimago", pic: "in3_dun.webp",
+      page: "mayfly", ad: true, st: "dun", b: "Dun", t: T("Maifliege als Dun", "Mayfly dun"), lat: "Ephemera danica, Subimago", pic: "in3_dun.webp",
       s: T("Das erste Stadium mit Flügeln und Vorbild für die Green Drake. Der Dun fliegt vom Wasser in die Ufervegetation und häutet sich dort nach ein bis zwei Tagen noch einmal. Der Körper ist 15 bis 25 mm lang. Hier sitzt ein Männchen.", "The first stage with wings and the natural behind the Green Drake. The dun flies from the water into the bankside vegetation and molts once more there after one or two days. The body is 15–25 mm long. This one is a male."),
       m: [
         ["wings", T("Vorderflügel", "Forewings"), T("Groß und in Ruhe aufrecht wie ein Segel. Beim Dun sind sie trüb und matt gelblich, mit braunen Adern und dunklen Flecken.", "Large and held upright like a sail at rest. In the dun they are cloudy and dull yellowish, with brown veins and dark spots."), T("Klare, glänzende Flügel: Spinner.", "Clear, shiny wings: spinner.")],
@@ -119,7 +119,7 @@
         ["tails", T("Schwanzfäden", "Tails"), T("Drei dunkle Fäden, beim Dun noch deutlich kürzer als beim Spinner.", "Three dark tails, in the dun still clearly shorter than in the spinner."), T("Steinfliegen haben zwei, Köcherfliegen gar keine.", "Stoneflies have two, caddisflies none at all.")]]
     },
     spinner: {
-      page: "mayfly", ad: true, b: "Spinner", t: T("Maifliege als Spinner", "Mayfly spinner"), lat: "Ephemera danica, Imago", pic: "in3_spinner.webp",
+      page: "mayfly", ad: true, st: "spinner", b: "Spinner", t: T("Maifliege als Spinner", "Mayfly spinner"), lat: "Ephemera danica, Imago", pic: "in3_spinner.webp",
       s: T("Das letzte Stadium. Eintagsfliegen sind die einzigen Insekten, die sich mit fertigen Flügeln noch einmal häuten. Dieses Weibchen liegt nach der Eiablage ermattet auf dem Wasser. Vorbild für den CDC Spent Spinner.", "The final stage. Mayflies are the only insects that molt once more when their wings are already complete. This female lies spent on the water after laying her eggs. The natural behind the CDC Spent Spinner."),
       m: [
         ["wings", T("Flügel", "Wings"), T("Klar und glänzend, mit fast schwarzen Adern und dunklen Flecken. Nach der Eiablage liegen sie flach ausgebreitet auf dem Wasser.", "Clear and shiny, with almost black veins and dark spots. After egg laying they lie spread flat on the water."), T("Trübe, matte Flügel: Dun.", "Cloudy, dull wings: dun.")],
@@ -271,7 +271,7 @@
         ["tails", T("Schwanzfäden", "Tails"), T("Immer zwei. Bei dieser Art ragen sie hinter den Flügeln heraus.", "Always two. In this species they stick out behind the wings."), T("Bei kleinen Arten sind sie kurz und kaum zu sehen.", "In small species they are short and barely visible.")]]
     }
   };
-  /* Schlupf (insect-hatch.js): h = Ablauf dort, st = Stadium im Lebenszyklus, das hierher führt, p = Stelle im Vorschaubild, ms = Dauer von Anfang bis Ende, m = Schritte: Ende auf der Zeitleiste, Name, Text, zum Fischen, Fliegen */
+  /* Schlupf (insect-hatch.js): h = Ablauf dort, st = Stadium in deep.js, dessen Karte darunter steht, p = Stelle im Vorschaubild, ms = Dauer von Anfang bis Ende, m = Schritte: Ende auf der Zeitleiste, Name, Text, zum Fischen, Fliegen */
   const SCHLUPF = {
     dunhatch: {
       page: "mayfly", h: "dun", st: "aufstieg", b: T("Schlupf", "Hatch"), t: T("So schlüpft die Maifliege", "How the mayfly hatches"), lat: "Ephemera danica", pic: "in3_dunhatch.webp", p: .46, ms: 34000,
@@ -322,7 +322,7 @@
         [1, T("Bereit zum Abflug", "Ready for takeoff"), T("Die Vorderbeine zeigen nach vorn, beim Männchen sind die Fühler jetzt buschig. Gleich fliegt die Mücke davon.", "The front legs point forward, and in the male the antennae are now bushy. The midge is about to fly off."), T("Treiben mehrere Mücken als Klumpen zusammen, passt die Griffith’s Gnat.", "When several midges drift together in a cluster, the Griffith’s Gnat fits."), ["griffith"]]]
     },
     maylay: {
-      page: "mayfly", h: "danicalay", lay: true, st: "ei", st2: "spinner", b: T("Eiablage", "Egg laying"), t: T("Eiablage und Spinnerfall der Maifliege", "Mayfly egg laying and spinner fall"), lat: "Ephemera danica", pic: "in3_maylay.webp", p: .384, ms: 36000,
+      page: "mayfly", h: "danicalay", lay: true, st: "ei", b: T("Eiablage", "Egg laying"), t: T("Eiablage und Spinnerfall der Maifliege", "Mayfly egg laying and spinner fall"), lat: "Ephemera danica", pic: "in3_maylay.webp", p: .384, ms: 36000,
       s: T("Das Weibchen tupft seine Eier aufs Wasser und fällt danach erschöpft hinein. Der Flügelschlag läuft hier stark verlangsamt. Drück auf Abspielen oder geh mit den Pfeilen Schritt für Schritt durch.", "The female dabs her eggs onto the water and then falls onto it, exhausted. The wingbeat is slowed down a lot here. Press play or use the arrows to go through it step by step."),
       m: [
         [.115, T("Hochzeitsflug", "Mating flight"), T("Die Männchen tanzen in Säulen nahe am Wasser: Sie steigen und lassen sich wieder fallen. Fliegt ein Weibchen hinein, paaren sich die beiden.", "The males dance in columns near the water, climbing and dropping again. When a female flies in, the two mate."), T("Noch liegt keine Fliege auf dem Wasser. Halte jetzt schon einen Spinner bereit.", "No fly is on the water yet. Have a spinner pattern ready now."), []],
@@ -333,7 +333,7 @@
         [1, T("Spent", "Spent"), T("Die Flügel liegen flach ausgebreitet auf dem Wasser, die Fliege treibt mit der Strömung davon. Fliegenfischer nennen sie jetzt Spent.", "The wings lie spread flat on the water and the fly drifts away with the current. Anglers now call it spent."), T("Fisch den Spinner flach im Film und ohne Zug, am besten in Rinnen, im Kehrwasser und am Ende des Pools.", "Fish the spinner flat in the film without drag, best in seams, eddies and the tail of the pool."), ["cdcspent", "rustyspinner"]]]
     },
     caddislay: {
-      page: "caddis", h: "caddislay", lay: true, st: "ei", st2: "adult", b: T("Eiablage", "Egg laying"), t: T("Die Köcherfliege taucht zur Eiablage", "The caddisfly dives to lay her eggs"), lat: "Trichoptera, Hydropsychidae", pic: "in3_caddislay.webp", p: .64, ms: 38000,
+      page: "caddis", h: "caddislay", lay: true, st: "ei", b: T("Eiablage", "Egg laying"), t: T("Die Köcherfliege taucht zur Eiablage", "The caddisfly dives to lay her eggs"), lat: "Trichoptera, Hydropsychidae", pic: "in3_caddislay.webp", p: .64, ms: 38000,
       s: T("Bei den Köcherfliegen mit Fangnetz tauchen die Weibchen meist bis zum Grund und kleben ihre Eier an Steine. Andere Arten legen an der Oberfläche oder außerhalb des Wassers ab. Drück auf Abspielen oder geh mit den Pfeilen Schritt für Schritt durch.", "In the net-spinning caddisflies the females usually dive to the bottom and glue their eggs to stones. Other species lay at the surface or out of the water. Press play or use the arrows to go through it step by step."),
       m: [
         [.05, T("Auf dem Wasser", "On the water"), T("Das Weibchen kommt meist in der Dämmerung oder nachts zu Rieseln und Rinnen zurück und setzt sich aufs Wasser.", "The female usually returns to riffles and runs at dusk or at night and settles on the water."), T("Viele Köcherfliegen in der Luft sagen noch wenig. Wichtig sind die Weibchen, die zur Eiablage ins Wasser gehen.", "Many caddisflies in the air tell you little. What matters are the females that enter the water to lay their eggs."), []],
@@ -344,7 +344,7 @@
         [1, T("Spent", "Spent"), T("Oben muss das Weibchen noch durch den Oberflächenfilm. Danach treibt es erschöpft davon, oft mit allen vier Flügeln flach ausgebreitet.", "At the top the female still has to get through the surface film. Then she drifts away exhausted, often with all four wings spread flat."), T("Nimm ein Muster, das flach im Film liegt, und fisch es ohne Zug.", "Use a pattern that lies flat in the film and fish it without drag."), ["xcaddis"]]]
     },
     stonelay: {
-      page: "stone", h: "stonelay", lay: true, st: "ei", st2: "adult", b: T("Eiablage", "Egg laying"), t: T("So legt die Steinfliege ihre Eier ab", "How the stonefly lays her eggs"), lat: "Plecoptera, Perlidae", pic: "in3_stonelay.webp", p: .3, ms: 36000,
+      page: "stone", h: "stonelay", lay: true, st: "ei", b: T("Eiablage", "Egg laying"), t: T("So legt die Steinfliege ihre Eier ab", "How the stonefly lays her eggs"), lat: "Plecoptera, Perlidae", pic: "in3_stonelay.webp", p: .3, ms: 36000,
       s: T("Das Weibchen bringt ein dunkles Paket mit Eiern zum Wasser und bleibt danach oft erschöpft liegen. Der Flügelschlag läuft hier stark verlangsamt. Drück auf Abspielen oder geh mit den Pfeilen Schritt für Schritt durch.", "The female brings a dark clump of eggs to the water and often stays there exhausted afterwards. The wingbeat is slowed down a lot here. Press play or use the arrows to go through it step by step."),
       m: [
         [.095, T("Mit Eipaket unterwegs", "Carrying the eggs"), T("Das Weibchen trägt seine Eier einige Tage lang als Klumpen am Hinterleib. Steinfliegen fliegen schwerfällig und meist nur kurz.", "The female carries her eggs as a clump on her abdomen for several days. Stoneflies are clumsy fliers and usually fly only briefly."), "", []],
@@ -359,7 +359,7 @@
   const load = () => job || (job = loadThree(V).then(() => typeof FlyModel === "undefined" ? loadScript("fly-model.js?v=" + V) : 0).then(() => window.FlyRender ? 0 : loadScript("fly-render.js?v=" + V)).then(() => typeof InsectModel === "undefined" ? loadScript("insect-model.js?v=" + V) : 0).then(() => InsectModel.has("swimmer") ? 0 : loadScript("insect-nymphs.js?v=" + V)).then(() => InsectModel.has("dun") ? 0 : loadScript("insect-adults.js?v=" + V)).then(() => { if (!FlyRender.supported()) { noGL = true; throw noWebGL(); } }).catch(e => { job = null; throw e; }));
 
   function insect3D(host, id) {
-    const D = TIERE[id], M = D.m, n = M.length; let v = null, at = -1, run = 0, pins = [];
+    const D = TIERE[id], M = D.m, n = M.length; let v = null, at = -1, run = 0, pins = [], ok; const ready = new Promise(r => ok = r);
     host.innerHTML = `<div class="uw-g in3"><div class="in3-s"><img src="${photo(D.pic)}" alt="${esc(D.t)}" loading="lazy"><div class="in3-p"></div><button type="button" class="uw-p in3-r" hidden aria-label="${T("Ganzes Tier zeigen", "Show the whole animal")}" title="${T("Ganzes Tier zeigen", "Show the whole animal")}">${ICO("M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5")}</button></div>
       <article class="lc in3-c"><div class="in3-n"><button type="button" data-in="-1" aria-label="${T("Voriges Merkmal", "Previous feature")}">${ICO("M15 5l-7 7 7 7")}</button><div aria-live="polite"></div><button type="button" data-in="1" aria-label="${T("Nächstes Merkmal", "Next feature")}">${ICO("M9 5l7 7-7 7")}</button></div><div class="in3-x"></div></article></div>`;
     const S = host.querySelector(".in3-s"), P = host.querySelector(".in3-p"), R = host.querySelector(".in3-r"), head = host.querySelector(".in3-n div"), txt = host.querySelector(".in3-x");
@@ -390,19 +390,19 @@
     lazy3D(S, () => load().then(() => InsectModel.has(id) ? 0 : D.f()).then(() => new Promise(done => {
       P.innerHTML = M.map((m, i) => `<button type="button" data-pin="${i}" aria-pressed="false" hidden><span>${esc(m[1])}</span></button>`).join(""); pins = [...P.children];
       v = FlyRender.view(S, { build: InsectModel.build(id), spin: true, side: true, N: 96, label: D.t + ", " + T("drehbare 3D-Ansicht", "rotatable 3D view"),
-        onready: () => { S.classList.add("on"); place(); card(); if (at >= 0) go(at); done(); },
+        onready: () => { S.classList.add("on"); place(); card(); if (at >= 0) go(at); ok(true); done(); },
         onmove: () => { place(); if (!v || v.own) return; run++; if (!v.home && !v.off) { v.off = true; card(); } },
-        onfail: () => { v = null; pins = []; P.innerHTML = ""; S.classList.remove("on"); card(); done(); } });
+        onfail: () => { v = null; pins = []; P.innerHTML = ""; S.classList.remove("on"); card(); ok(false); done(); } });
       if (window.ResizeObserver) new ResizeObserver(place).observe(S);
     })), () => {});
-    return { go, get v() { return v; } };
+    return { go, ready, get v() { return v; } };
   }
   /* Schlupf: Bild mit Zeitleiste, daneben der Schritt, der gerade läuft */
   let hjob = null; const hload = () => hjob || (hjob = load().then(() => window.InsectHatch ? 0 : loadScript("insect-hatch.js?v=" + V)).catch(e => { hjob = null; throw e; }));
   let ejob = null; const eload = () => ejob || (ejob = hload().then(() => InsectHatch.has("danicalay") ? 0 : loadScript("insect-eggs.js?v=" + V)).catch(e => { ejob = null; throw e; })); /* Eiablage */
   const PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>', HALT = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg>', AGAIN = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.6 4.7l1.9.7A5 5 0 1 0 12 7v3.2L7.4 6 12 1.8z"/></svg>';
   function hatch3D(host, id) {
-    const D = SCHLUPF[id], M = D.m, n = M.length; let v = null, at = -1, want = null, wait = false;
+    const D = SCHLUPF[id], M = D.m, n = M.length; let v = null, at = -1, want = null, wait = false, ok; const ready = new Promise(r => ok = r);
     host.innerHTML = `<div class="uw-g in3"><div class="in3-hc"><div class="in3-s"><img src="${photo(D.pic)}" alt="${esc(D.t)}" loading="lazy"><button type="button" class="uw-p in3-r" hidden aria-label="${T("Ansicht zurücksetzen", "Reset view")}" title="${T("Ansicht zurücksetzen", "Reset view")}">${ICO("M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5")}</button><div class="in3-l" role="status" hidden><span>${D.lay ? T("Eiablage wird vorbereitet", "Preparing the egg laying") : T("Schlupf wird vorbereitet", "Preparing the hatch")}</span><i></i></div></div>
       <div class="cs-bar"><button type="button" class="cs-ib" data-ico data-hp></button><div class="cs-time"><div class="cs-ticks" aria-hidden="true">${M.map(m => `<i style="--p:${m[0]}"></i>`).join("")}</div><input type="range" class="spy-range" min="0" max="1" step="0.001" value="${D.p}" disabled aria-label="${T("Zeitleiste", "Timeline")}"></div></div></div>
       <article class="lc in3-c"><div class="in3-n"><button type="button" data-in="-1" aria-label="${T("Voriger Schritt", "Previous step")}">${ICO("M15 5l-7 7 7 7")}</button><div aria-live="polite"></div><button type="button" data-in="1" aria-label="${T("Nächster Schritt", "Next step")}">${ICO("M9 5l7 7-7 7")}</button></div><div class="in3-x"></div></article></div>`;
@@ -422,22 +422,56 @@
       if (!host.isConnected) { done(); return; }
       v = FlyRender.view(S, { build: b, spin: true, side: true, N: 72, time: D.p, label: D.t + ", " + T("drehbare 3D-Ansicht", "rotatable 3D view"),
         ontime: t => { Z.value = t; show(idx(t)); knob(); }, onmove: () => { if (v) knob(); },
-        onready: () => { L.hidden = true; S.classList.add("on"); Z.disabled = false; if (want) want(); else if (wait) { wait = false; play(); } want = null; wait = false; knob(); done(); },
-        onfail: () => { v = null; L.hidden = true; Z.disabled = true; S.classList.remove("on"); knob(); done(); } });
+        onready: () => { L.hidden = true; S.classList.add("on"); Z.disabled = false; if (want) want(); else if (wait) { wait = false; play(); } want = null; wait = false; knob(); ok(true); done(); },
+        onfail: () => { v = null; L.hidden = true; Z.disabled = true; S.classList.remove("on"); knob(); ok(false); done(); } });
     })), () => { L.hidden = true; });
-    return { go: i => go(i, true), get v() { return v; } };
+    return { go: i => go(i, true), ready, all: k => { show(0); v.seek(0); v.play(1, D.ms * k); knob(); }, get v() { return v; } };
   }
   window.insect3D = insect3D; window.INSECTS3D = TIERE; window.HATCH3D = SCHLUPF; /* auch fürs Quiz */
   /* Platz auf der Seite: Auswahl der Tiere, darunter das gewählte, dazu jedes Merkmal in der Suche */
   const SHOW = window.SHOW3D = {}; /* die Fische trägt wasser.js ein */
+  /* ganzer Zyklus: ein Tier je Stadium, möglichst dieselbe Art */
+  const ZYK = {mayfly: ["burrower", "dunhatch", "dun", "maylay"], caddis: ["hydropsyche", "caddishatch", "sedge", "caddislay"], stone: ["perla", "stonehatch", "perlaimago", "stonelay"], midge: ["bloodworm", "midgehatch", "chironomus"]};
+  const nap = ms => new Promise(r => setTimeout(r, ms));
   for (const tab of ["mayfly", "caddis", "stone", "midge", "tree"]) {
-    const h = document.getElementById("in3-" + tab); if (!h) continue; const ids = Object.keys(TIERE).filter(k => TIERE[k].page === tab), hs = Object.keys(SCHLUPF).filter(k => SCHLUPF[k].page === tab); let cur = "", box = null, I = null;
+    const h = document.getElementById("in3-" + tab); if (!h) continue; const ids = Object.keys(TIERE).filter(k => TIERE[k].page === tab), hs = Object.keys(SCHLUPF).filter(k => SCHLUPF[k].page === tab), DP = typeof DEEP !== "undefined" && DEEP[tab], Z = ZYK[tab]; let cur = "", box = null, I = null, run = null;
     const grp = [ids.filter(k => !TIERE[k].ad), hs.filter(k => !SCHLUPF[k].lay), ids.filter(k => TIERE[k].ad), hs.filter(k => SCHLUPF[k].lay)], one = grp.filter(g => g.length).length < 2, stOf = k => SCHLUPF[k] ? SCHLUPF[k].lay ? 3 : 1 : TIERE[k].ad ? 2 : 0, seg = (l, b) => `<div class="seg in3-g" role="tablist" aria-label="${l}">${b}</div>`;
-    /* oben Nymphe, Schlupf, Erwachsen oder Eiablage, darunter die Tiere, wenn es mehr als eines gibt */
-    h.innerHTML = seg(T("Stadium wählen", "Choose a stage"), [tab === "caddis" || tab === "midge" ? T("Larve", "Larva") : T("Nymphe", "Nymph"), T("Schlupf", "Hatch"), T("Erwachsen", "Adult"), T("Eiablage", "Egg laying")].map((t, i) => !grp[i].length || one ? "" : `<button type="button" role="tab" data-st="${i}">${t}</button>`).join("")) + grp.map(g => seg(T("Tier wählen", "Choose an animal"), g.map(k => `<button type="button" role="tab" data-an="${k}">${esc((TIERE[k] || SCHLUPF[k]).b)}</button>`).join(""))).join(""); const rows = [...h.querySelectorAll(".in3-g")], last = grp.map(g => g[0]);
-    const pick = id => { if (id !== cur) { cur = id; const a = stOf(id); last[a] = id; rows[0].hidden = one; grp.forEach((g, i) => { rows[i + 1].hidden = i !== a || g.length < 2; }); h.querySelectorAll("[data-an],[data-st]").forEach(b => { const on = b.dataset.an ? b.dataset.an === id : +b.dataset.st === a; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); }); if (box) box.remove(); box = document.createElement("div"); h.append(box); I = a % 2 ? hatch3D(box, id) : insect3D(box, id); } return I; };
-    h.addEventListener("click", e => { const b = e.target.closest("[data-an],[data-st]"); if (b) pick(b.dataset.an || last[+b.dataset.st]); }); pick(ids[0]); ids.concat(hs).forEach(k => { SHOW[k] = () => { pick(k); return h; }; });
-    (window.SX_LISTS = window.SX_LISTS || []).push({tab, skip: "#in3-" + tab, items: () => ids.flatMap(k => { const D = TIERE[k]; return [{t: D.t, sub: T("in 3D", "in 3D"), text: D.lat + " " + D.s, show: SHOW[k]}].concat(D.m.map((m, i) => ({t: m[1] + " (" + D.t + ")", sub: T("Merkmal in 3D", "Feature in 3D"), text: m[2] + " " + m[3], show: () => { pick(k).go(i); return h; }}))); }).concat(hs.flatMap(k => { const D = SCHLUPF[k], sub = D.lay ? T("Eiablage in 3D", "Egg laying in 3D") : T("Schlupf in 3D", "Hatch in 3D"); return [{t: D.t, sub, text: D.lat + " " + D.s + (D.lay ? T(" Spinnerfall Spent Eier Paarung", " spinner fall spent eggs mating") : T(" Emerger Häutung", " emerger molt")), show: SHOW[k]}].concat(D.m.map((m, i) => ({t: m[1] + " (" + D.t + ")", sub, text: m[2] + " " + m[3], show: () => { pick(k).go(i); return h; }}))); }))});
+    /* oben Nymphe, Schlupf, Erwachsen oder Eiablage, darunter die Tiere, wenn es mehr als eines gibt, dann der Knopf für den ganzen Zyklus */
+    h.innerHTML = seg(T("Stadium wählen", "Choose a stage"), [tab === "caddis" || tab === "midge" ? T("Larve", "Larva") : T("Nymphe", "Nymph"), T("Schlupf", "Hatch"), T("Erwachsen", "Adult"), T("Eiablage", "Egg laying")].map((t, i) => !grp[i].length || one ? "" : `<button type="button" role="tab" data-st="${i}">${t}</button>`).join("")) + grp.map(g => seg(T("Tier wählen", "Choose an animal"), g.map(k => `<button type="button" role="tab" data-an="${k}">${esc((TIERE[k] || SCHLUPF[k]).b)}</button>`).join(""))).join("") + (Z ? `<button type="button" class="btn in3-cy" data-cy></button>` : ""); const rows = [...h.querySelectorAll(".in3-g")], cy = h.querySelector("[data-cy]"), last = grp.map(g => g[0]), card = DP ? document.createElement("article") : null;
+    if (card) card.className = "lc in3-f";
+    /* Karte zum Stadium: wann, was dazu wichtig ist und wie man es fischt. Muster, die schon bei den Schritten stehen, lässt sie weg */
+    function stage(id) {
+      const D = TIERE[id] || SCHLUPF[id], by = k => DP.stages.find(x => x.k === k), s = by(D.st || (D.ad ? "adult" : DP.stages[1].k)), f = s.fish, hot = SCHLUPF[id] ? D.m.flatMap(m => m[4]) : [], fb = (s.fb || []).filter(k => !hot.includes(k)), ei = D.ad && !grp[3].length && by("ei");
+      card.innerHTML = `<div class="in3-fa"><div class="lc-t"><h3>${esc(s.t)}</h3><span>${esc(s.when)}</span></div><p>${esc(s.behavior)}</p>${ei ? `<h4>${T("Eiablage", "Egg laying")}</h4><p>${esc(ei.behavior)}</p>` : ""}</div>
+        <div class="lc-f"><h4>${T("So fischst du es", "How to fish it")}</h4><p>${esc(f.how)}</p>${f.hook !== "–" ? `<dl class="nb-kv"><div><dt>${T("Haken", "Hook")}</dt><dd>${esc(f.hook)}</dd></div><div><dt>${T("Tiefe", "Depth")}</dt><dd>${esc(f.depth)}</dd></div></dl>` : ""}${fb.length ? `<div class="fb">${fb.map(flyBtn).join("")}</div>` : ""}</div>`;
+    }
+    /* veil = das letzte Bild bleibt stehen, bis das nächste Tier fertig gezeichnet ist */
+    const pick = (id, veil) => { if (id !== cur) { cur = id; const a = stOf(id), old = veil && box && box.querySelector(".in3-s.on>canvas"); let o = null; if (old && old.width) { o = document.createElement("canvas"); o.className = "in3-o"; o.width = old.width; o.height = old.height; o.getContext("2d").drawImage(old, 0, 0); }
+      last[a] = id; rows[0].hidden = one; grp.forEach((g, i) => { rows[i + 1].hidden = i !== a || g.length < 2 || !!run; }); h.querySelectorAll("[data-an],[data-st]").forEach(b => { const on = b.dataset.an ? b.dataset.an === id : +b.dataset.st === a; b.classList.toggle("on", on); b.setAttribute("aria-selected", on); });
+      if (box) box.remove(); box = document.createElement("div"); h.append(box); I = a % 2 ? hatch3D(box, id) : insect3D(box, id); if (card) { stage(id); const g = box.firstElementChild; g.classList.add("in3-3"); g.append(card); }
+      if (o) { box.querySelector(".in3-s").append(o); I.ready.then(() => { o.classList.add("go"); setTimeout(() => o.remove(), 900); }); } } return I; };
+    /* Lauf durch alle Stadien: Tiere mit zwei Merkmalen, Schlupf und Eiablage als Film. Jeder andere Griff beendet ihn */
+    const knob = end => { if (cy) { cy.innerHTML = run ? HALT + T("Zyklus anhalten", "Stop the cycle") : (end ? AGAIN : PLAY) + (end ? T("Zyklus noch einmal", "Play the cycle again") : T("Ganzen Zyklus abspielen", "Play the whole cycle")); cy.classList.toggle("on", !!run); } };
+    const stop = end => { if (!run) return; run = null; h.classList.remove("cy"); if (I && I.v && I.v.run) I.v.halt(); const a = stOf(cur); rows[a + 1].hidden = grp[a].length < 2; knob(end); };
+    async function cycle() {
+      const me = run = {}, live = () => run === me && h.isConnected && h.offsetParent; h.classList.add("cy"); knob();
+      /* die Filme schon vorrechnen, während das erste Tier zu sehen ist */
+      const soon = Z.filter(k => SCHLUPF[k]); (async () => { for (const k of soon) { await (SCHLUPF[k].lay ? eload : hload)(); if (run === me) await InsectHatch.prepare(SCHLUPF[k].h); } })().catch(() => {});
+      for (const k of Z) {
+        const film = !!SCHLUPF[k], X = pick(k, true); if (k === Z[0]) { /* Bild und Schritt ganz ins Fenster holen */ const r = box.querySelector(".in3-s").getBoundingClientRect(), top = r.top - (typeof navBottom === "function" ? navBottom() : 0) - 70, by = Math.min(top, r.bottom + 330 - innerHeight); if (by > 0) scrollBy({top: by, behavior: still() ? "auto" : "smooth"}); }
+        const ok = await Promise.race([X.ready, nap(30000)]); if (!live()) break; if (!film) X.go(-1); 
+        if (film && ok && !still()) { X.all(.8); for (let z = 0; live() && X.v && X.v.time < .999 && z < 9; ) { const t = X.v.time; await nap(300); z = X.v && X.v.time === t && !document.hidden && X.v.seen ? z + 1 : 0; } await nap(1600); }
+        else { const m = (TIERE[k] || SCHLUPF[k]).m, L = film ? m.map((_, i) => i) : [-1, 0, 1]; for (const i of L) { if (!live()) break; if (i >= 0 || film) X.go(i); await nap(5200); } }
+        if (!live()) break;
+      }
+      if (run !== me) return; const fin = live() && cur === Z[Z.length - 1]; stop(fin);
+      if (fin) { const p = document.createElement("p"); p.className = "flowhl in3-e"; p.textContent = tab === "caddis" || tab === "midge" ? T("Aus den Eiern schlüpfen neue Larven, und der Kreislauf beginnt von vorn.", "New larvae hatch from the eggs, and the cycle starts over.") : T("Aus den Eiern schlüpfen neue Nymphen, und der Kreislauf beginnt von vorn.", "New nymphs hatch from the eggs, and the cycle starts over."); box.querySelector(".in3-x").append(p); }
+    }
+    h.addEventListener("click", e => { const b = e.target.closest("[data-an],[data-st]"); if (e.target.closest("[data-cy]")) { if (run) stop(); else { cur = ""; cycle(); } return; } if (e.target.closest("button")) stop(); if (b) pick(b.dataset.an || last[+b.dataset.st]); });
+    h.addEventListener("input", () => stop()); h.addEventListener("pointerdown", e => { if (e.target.matches("canvas")) stop(); });
+    pick(ids[0]); knob(); if (card) LAZY.draw(tab, () => stage(cur)); /* die Muster kommen aus builder-data.js, das später lädt */
+    ids.concat(hs).forEach(k => { SHOW[k] = () => { stop(); pick(k); return h; }; });
+    (window.SX_LISTS = window.SX_LISTS || []).push({tab, skip: "#in3-" + tab, items: () => (DP ? DP.stages.map(x => { const D = k => TIERE[k] || SCHLUPF[k], k = ids.concat(hs).find(k => D(k).st === x.k) || ids.find(k => !D(k).st && (x.k === "ei" || x.k === "adult" ? D(k).ad : !D(k).ad)); return {t: x.t + " (" + DP.title + ")", sub: T("Stadium im Lebenszyklus", "Stage of the life cycle"), text: [x.when, x.behavior, x.fish.how].join(" "), show: SHOW[k]}; }) : []).concat(ids.flatMap(k => { const D = TIERE[k]; return [{t: D.t, sub: T("in 3D", "in 3D"), text: D.lat + " " + D.s, show: SHOW[k]}].concat(D.m.map((m, i) => ({t: m[1] + " (" + D.t + ")", sub: T("Merkmal in 3D", "Feature in 3D"), text: m[2] + " " + m[3], show: () => { SHOW[k](); I.go(i); return h; }}))); }), hs.flatMap(k => { const D = SCHLUPF[k], sub = D.lay ? T("Eiablage in 3D", "Egg laying in 3D") : T("Schlupf in 3D", "Hatch in 3D"); return [{t: D.t, sub, text: D.lat + " " + D.s + (D.lay ? T(" Spinnerfall Spent Eier Paarung", " spinner fall spent eggs mating") : T(" Emerger Häutung", " emerger molt")), show: SHOW[k]}].concat(D.m.map((m, i) => ({t: m[1] + " (" + D.t + ")", sub, text: m[2] + " " + m[3], show: () => { SHOW[k](); I.go(i); return h; }}))); }))});
   }
   /* Knopf „In 3D ansehen“ im Insekten-Fenster */
   document.addEventListener("click", e => { const b = e.target.closest("[data-in3]"); if (!b) return; const id = b.dataset.in3; if (!$("#dlg").classList.contains("hidden")) closeDlg(); siteOpen.at((TIERE[id] || SCHLUPF[id]).page, SHOW[id]); });

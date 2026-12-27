@@ -55,44 +55,6 @@
      },
      {
       "heading": {
-       "de": "Lebenszyklus",
-       "en": "Life cycle"
-      },
-      "rows": [
-       {
-        "term": {
-         "de": "Stadien",
-         "en": "Stages"
-        },
-        "text": {
-         "de": "Ei → Nymphe (meist 1 Jahr; Baetis mehrere Generationen pro Jahr, große Arten 2–3 Jahre) → Dun (Subimago) → Spinner (Imago). Einziges Insekt mit zwei Flügelstadien.",
-         "en": "Egg → nymph (usually 1 year; Baetis several generations per year, large species 2–3 years) → dun (subimago) → spinner (imago). The only insect with two winged stages."
-        }
-       },
-       {
-        "term": {
-         "de": "Schlupf",
-         "en": "Hatch"
-        },
-        "text": {
-         "de": "Nymphe steigt auf, die Dun bricht aus der Hülle und verweilt kurz flugunfähig im Oberflächenfilm — idealer Moment für Fische.",
-         "en": "Nymph ascends, dun emerges from shuck and drifts briefly unable to fly in surface film — ideal moment for fish."
-        }
-       },
-       {
-        "term": {
-         "de": "Spinner-Fall",
-         "en": "Spinner fall"
-        },
-        "text": {
-         "de": "Nach dem Paarungsflug fallen die Spinner (Imagines) tot mit ausgebreiteten Flügeln auf die Oberfläche (Spent Spinner).",
-         "en": "After mating flight, spinners (imagines) fall dead with wings spread on the surface (spent spinner)."
-        }
-       }
-      ]
-     },
-     {
-      "heading": {
        "de": "Wichtige Arten & Muster",
        "en": "Key species & patterns"
       },
@@ -190,44 +152,6 @@
      },
      {
       "heading": {
-       "de": "Lebenszyklus & Verhalten",
-       "en": "Life cycle & behaviour"
-      },
-      "rows": [
-       {
-        "term": {
-         "de": "Larve & Köcher",
-         "en": "Larva & case"
-        },
-        "text": {
-         "de": "Larven bauen Köcher (Gehäuse) aus Sand, Steinchen, Pflanzenmaterial. Hydropsychidae bauen Netze statt Köcher.",
-         "en": "Larvae build portable cases from sand, pebbles, plant material. Hydropsychidae spin nets instead."
-        }
-       },
-       {
-        "term": {
-         "de": "Puppe",
-         "en": "Pupa"
-        },
-        "text": {
-         "de": "Puppe schneidet Köcher auf, schwimmt zur Oberfläche. Oft in der Puppenphase gefressen — Sparkle Pupa imitiert das.",
-         "en": "Pupa cuts open case, swims to surface. Often taken in pupal stage — Sparkle Pupa imitates this."
-        }
-       },
-       {
-        "term": {
-         "de": "Adulte",
-         "en": "Adults"
-        },
-        "text": {
-         "de": "Adulte skattern aktiv über Wasser und legen Eier ab. Aggressive Bisse auf skatternde Trockenfliegen.",
-         "en": "Adults skitter actively over water and lay eggs. Aggressive takes on skating dry flies."
-        }
-       }
-      ]
-     },
-     {
-      "heading": {
        "de": "Muster",
        "en": "Patterns"
       },
@@ -305,34 +229,6 @@
      },
      {
       "heading": {
-       "de": "Lebenszyklus",
-       "en": "Life cycle"
-      },
-      "rows": [
-       {
-        "term": {
-         "de": "Kein Puppenstadium",
-         "en": "No pupal stage"
-        },
-        "text": {
-         "de": "Hemimetabole Entwicklung — kein Puppenstadium. Nymphen krabbeln zum Schlupf ans Ufer und schlüpfen auf Steinen (Exuvien!)",
-         "en": "Hemimetabolous development — no pupal stage. Nymphs crawl to shore to hatch and emerge on rocks (exuviae!)"
-        }
-       },
-       {
-        "term": {
-         "de": "Entwicklungszeit",
-         "en": "Development time"
-        },
-        "text": {
-         "de": "1–4 Jahre als Nymphe, je nach Art. Erwachsene leben nur wenige Wochen.",
-         "en": "1–4 years as a nymph, depending on species. Adults live only a few weeks."
-        }
-       }
-      ]
-     },
-     {
-      "heading": {
        "de": "Muster",
        "en": "Patterns"
       },
@@ -400,34 +296,6 @@
      },
      {
       "heading": {
-       "de": "Verhalten",
-       "en": "Behaviour"
-      },
-      "rows": [
-       {
-        "term": {
-         "de": "Schlupf",
-         "en": "Hatch"
-        },
-        "text": {
-         "de": "Massenphänomen, einzelne Arten schlüpfen auch im Winter. Vor dem Schlupf hängt die Puppe im Oberflächenfilm.",
-         "en": "Mass phenomenon; some species also hatch in winter. Before hatching, the pupa hangs in the surface film."
-        }
-       },
-       {
-        "term": {
-         "de": "Bedeutung",
-         "en": "Importance"
-        },
-        "text": {
-         "de": "Bei Stillwasser und Tailwaters oft die wichtigste Nahrungsquelle. Besonders in klaren Seen.",
-         "en": "In stillwater and tailwaters often the most important food source. Especially in clear lakes."
-        }
-       }
-      ]
-     },
-     {
-      "heading": {
        "de": "Muster",
        "en": "Patterns"
       },
@@ -465,44 +333,6 @@
     },
     "svgId": "",
     "sections": [
-     {
-      "heading": {
-       "de": "Was ist ein Emerger?",
-       "en": "What is an Emerger?"
-      },
-      "rows": [
-       {
-        "term": {
-         "de": "Definition",
-         "en": "Definition"
-        },
-        "text": {
-         "de": "Ein Emerger ist ein Insekt im Schlupfmoment — halb im Wasser, halb in der Luft. Der alte Schuck klebt noch am Hinterleib.",
-         "en": "An emerger is an insect in the act of hatching — half in water, half in air. The old shuck still clings to the abdomen."
-        }
-       },
-       {
-        "term": {
-         "de": "Warum so wichtig?",
-         "en": "Why so important?"
-        },
-        "text": {
-         "de": "Fische fressen selektiv Emerger — das Insekt ist verwundbar, langsam und im Oberflächenfilm gefangen.",
-         "en": "Fish feed selectively on emergers — the insect is vulnerable, slow and trapped in the surface film."
-        }
-       },
-       {
-        "term": {
-         "de": "Schlupffilm",
-         "en": "Surface film"
-        },
-        "text": {
-         "de": "Der Oberflächenfilm ist eine physikalische Barriere. Insekten brauchen Sekunden zum Durchbrechen — diese Zeit nutzen Fische.",
-         "en": "The surface film is a physical barrier. Insects need seconds to break through — fish exploit this critical time."
-        }
-       }
-      ]
-     },
      {
       "heading": {
        "de": "Klassische Emerger-Muster",
