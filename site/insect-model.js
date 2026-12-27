@@ -32,17 +32,17 @@ const InsectModel = (function () {
   function kit(seed) {
     const G = {}, solids = [], r = Rng(seed); let part = "body";
     const B = n => { const b = G[n] || (G[n] = new Batch(n)); b.o = part; return b; };
-    return { r, B, own: p => { part = p; }, solid: (geo, mat, color) => solids.push({ geo, mat, part, color: color || [0.5, 0.5, 0.5] }), solids, done: () => Object.values(G).filter(b => b.n) };
+    return { r, B, own: p => { part = p; }, solid: (geo, mat, color, stripe) => solids.push({ geo, mat, part, color: color || [0.5, 0.5, 0.5], stripe }), solids, done: () => Object.values(G).filter(b => b.n) };
   }
 
   /* ---------- Stein ---------- */
   const STONE = { c: [46, -46.3, 4], r: [128, 40, 84] };
   const lump = (x, z) => (noise(x * 0.035 + 9, z * 0.035 + 3, 1) - 0.5) * 3.4 + (noise(x * 0.11 + 4, z * 0.11 + 8, 2) - 0.5) * 1.1;
   const ground = (x, z) => { const a = (x - STONE.c[0]) / STONE.r[0], b = (z - STONE.c[2]) / STONE.r[2], q = 1 - a * a - b * b; return q > 0 ? STONE.c[1] + STONE.r[1] * Math.pow(q, 0.42) + lump(x, z) * Math.min(1, q * 3) : -99; };
-  function stone(K) {
+  function stone(K, dry) {
     K.own("stone");
     K.solid(sheet(96, 150, (u, v) => { const e = Math.pow(u, 0.86), h = v * TAU, k = Math.sin(Math.min(e, 1) * PI * 0.62), a = Math.min(1, k / Math.sin(PI * 0.5)), rr = e < 0.806 ? a : 1 - (e - 0.806) * 0.25, x = STONE.c[0] + STONE.r[0] * rr * Math.cos(h), z = STONE.c[2] + STONE.r[2] * rr * Math.sin(h), q = Math.max(0, 1 - rr * rr);
-      const y = e < 0.806 ? STONE.c[1] + STONE.r[1] * Math.pow(q, 0.42) + lump(x, z) * Math.min(1, q * 3) : STONE.c[1] - (e - 0.806) * 170; return [[x, y, z], [0.3, 0.3, 0.3], 1]; }, true), "stone");
+      const y = e < 0.806 ? STONE.c[1] + STONE.r[1] * Math.pow(q, 0.42) + lump(x, z) * Math.min(1, q * 3) : STONE.c[1] - (e - 0.806) * 170; return [[x, y, z], [0.3, 0.3, 0.3], dry ? 2 : 1]; }, true), "stone");
   }
 
   /* ========== Eintagsfliege: Nymphe der Klammerer (Heptageniidae, Gattung Ecdyonurus) ==========
@@ -178,7 +178,7 @@ const InsectModel = (function () {
   }
   /* Vorlage für FlyRender.view */
   const build = id => ({ id: "insekt:" + id, slots: [], make: () => make(id) });
-  /* weitere Tiere stehen in insect-nymphs.js: Werkzeug und Anmeldung */
+  /* weitere Tiere stehen in insect-nymphs.js und insect-adults.js: Werkzeug und Anmeldung */
   const TOOL = { lin, sweep, PI, TAU, clamp, mix, sm, add, sub, cross, len, norm, vmix, gauss, curve, noise, sheet, tube, kit, stone, ground };
   return { build, make, marks: id => SET[id].marks, home: id => SET[id].home, has: id => !!SET[id], enlist: (id, def) => { SET[id] = def; }, TOOL, ground };
 })();

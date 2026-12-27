@@ -1,5 +1,5 @@
 <!doctype html><meta charset=utf-8><title>Insekten prüfen</title><body style="margin:0;background:#334">
 <!-- Einzelbilder der Insekten aus site/insect-model.js: await bild("clinger", {yaw, pit, zoom, look}, Breite, Höhe, Teilbilder) gibt ein JPEG als Daten-URL -->
 <script>const errs=[];const ce=console.error;console.error=(...a)=>{errs.push(a.map(String).join(" ").slice(0,3000));ce(...a)};window.onerror=(m,s,l,c)=>errs.push(m+" "+l+":"+c)</script>
-<script src="/site/lib/three.min.js"></script><script>["fly-model","fly-render","insect-model","insect-nymphs"].forEach(f=>document.write(`<script src="/site/${f}.js?t=${Date.now()}"><\/script>`))</script>
+<script src="/site/lib/three.min.js"></script><script>["fly-model","fly-render","insect-model","insect-nymphs","insect-adults"].forEach(f=>document.write(`<script src="/site/${f}.js?t=${Date.now()}"><\/script>`))</script>
 <script>async function bild(id,o,w,h,N){const t=performance.now(),c=await FlyRender.shot(InsectModel.build(id),null,w,h,N||48,o||{});const u=c.toDataURL("image/jpeg",.9);window.dauer=performance.now()-t;return u}</script>

@@ -6,7 +6,7 @@ window.FlyRender = (function () {
   const T3 = THREE, FM = FlyModel, TAU = Math.PI * 2;
   /* je Fasermaterial: Glanz, Schärfe des Glanzes, Durchlicht, Farbschimmer (1 = Pfauengras, 2 = Flash, 3 = Glitzer-Dubbing: verdrehte, durchscheinende Folienfasern) */
   const FIB = { hackle: [0.38, 70, 0.75, 0], post: [0.35, 40, 0.8, 0], elk: [0.24, 45, 0.35, 0], fur: [0.2, 18, 0.4, 0], pt: [0.3, 30, 0.3, 0], herl: [0.38, 26, 0.08, 1], mara: [0.22, 22, 0.8, 0], chen: [0.3, 24, 0.45, 0], flash: [1.9, 34, 0.5, 2], ice: [0.9, 40, 1.7, 3], deer: [0.22, 22, 0.35, 0] };
-  const KIND = { metal: 0, thread: 1, varnish: 2, bead: 3, fur: 4, gloss: 5, floss: 6, tinsel: 7, foam: 8, rubber: 9, skin: 10, quill: 11, eye: 12, glass: 13, cuti: 14, stone: 15, memb: 16 }; /* 14–16 nur für insect-model.js: Chitin, nasser Stein, dünne Haut (Kiemen, Flügel) mit Farbe je Punkt */
+  const KIND = { metal: 0, thread: 1, varnish: 2, bead: 3, fur: 4, gloss: 5, floss: 6, tinsel: 7, foam: 8, rubber: 9, skin: 10, quill: 11, eye: 12, glass: 13, cuti: 14, stone: 15, memb: 16, water: 17, wing: 18 }; /* 14–18 nur für insect-model.js, mit Farbe je Punkt: Chitin, Stein, dünne Haut (Kiemen), Wasserspiegel, Insektenflügel */
   const NOISE = `
     float h12(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
     float h13(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}
@@ -85,19 +85,32 @@ window.FlyRender = (function () {
         float oc=mix(.30,1.,sh)*(.25+.75*ao);c*=.60;c+=tn*env(reflect(-V,F),.03)*.27*oc;
         c+=(tn*1.3+.10)*uKeyCol*pow(max(dot(F,H),0.),90.)*13.*mix(.10,1.,sh);c+=(tn+.10)*vec3(.7,.85,1.)*pow(max(dot(F,normalize(RIM+V)),0.),80.)*6.*oc;}
       gl_FragColor=vec4(c,1.);}`;
-  /* Insekten: Farbe je Punkt (vC.rgb), vC.a = Glanz (Chitin) oder Deckkraft (Haut). Chitin ist nass, leicht durchscheinend und fein genarbt */
+  /* Insekten: Farbe je Punkt (vC.rgb), vC.a = Glanz (Chitin) oder Deckkraft (Haut, Flügel), beim Stein 2 = trocken. Chitin ist nass, leicht durchscheinend und fein genarbt, mit uCol.x = 1 glatter.
+     Flügel: dünne Haut, die auch dort spiegelt, wo sie klar ist, mit zartem Farbschimmer; uCol = Schimmer, Glanz, Faltentiefe, uStripe = Nummer (jeder Flügel würfelt für sich).
+     Wasser: Spiegel mit Wellen, darunter unscharf der Grund, auf den das Tier seinen Schatten wirft */
   const PAINT = `float fb(vec3 p){p=mat3(.36,.48,-.8,-.8,.6,0.,.48,.64,.6)*p;float s=vn3(p);p=mat3(.6,0.,.8,.64,.6,-.48,-.48,.8,.36)*p*2.13+5.;return s*.62+vn3(p)*.38;}
-  vec3 paint(){vec3 V=normalize(cameraPosition-vP),N=normalize(vN);if(dot(N,V)<0.)N=-N;vec3 L=uKeyDir,a=vC.rgb,M;float gl=vC.a;
+  vec3 wing(vec3 V,vec3 N){vec3 L=uKeyDir,a=vC.rgb;float n1=vn3(vL*.16+4.),n2=vn3(vL*.9+9.);vec3 M=normalize(N+(vec3(n1,vn3(vL*.16+21.),vn3(vL*.16+37.))-.5)*uCol.z+(vec3(n2,vn3(vL*.9+23.),vn3(vL*.9+41.))-.5)*uCol.z*.35);if(dot(M,V)<.02)M=N;
+    float nv=max(dot(M,V),0.),F=min(1.,(.05+.95*pow(1.-nv,5.))*1.7),sh=shad(uKeyTex,uKeyMat,vP+N*.25,.30,.12,.0011),as=uAmbOn>.5?shad(uAmbTex,uAmbMat,vP+N*.25,.30,.28,.0011):.6,bt=pow(clamp(dot(-V,L)*.5+.5,0.,1.),2.);
+    vec3 ir=.5+.5*cos(6.283*((.55+n1*1.1+n2*.18)*(.55+nv)*1.25+vec3(0.,.33,.67))),R=env(reflect(-V,M),.05)*F*.55*uCol.y+uKeyCol*sh*pow(max(dot(M,normalize(L+V)),0.),110.)*.75*uCol.y;R*=mix(vec3(1.),ir*1.8,uCol.x);
+    vec3 D=a*(uKeyCol*sh*(max(dot(N,L),0.)*.62+.16)+irr(N)*as*(.35+.65*abs(dot(N,uAmbDir)))*1.3)+a*sqrt(a)*uKeyCol*sh*(.42*max(-dot(N,L),0.)+.45*bt);
+    float op=1.-(1.-vC.a)*(1.-min(.92,max(R.r,max(R.g,R.b))));if(fract(h12(gl_FragCoord.xy+7.+uStripe*13.)+uSeed*(.618034+uStripe*.0917))>op)discard;return (D*vC.a+R)/max(op,.02);}
+  vec3 water(vec3 V,vec3 N){vec3 p=vL*.021,q=vL*.060;float r=length(vL.xz-vec2(45.,0.));vec2 rg=(vL.xz-vec2(45.,0.))/max(r,1.);N=normalize(N+vec3(fb(p+3.)-.5,0.,fb(p+20.)-.5)*.20+vec3(fb(q+7.)-.5,0.,fb(q+31.)-.5)*.07+vec3(rg.x,0.,rg.y)*.035*sin(r*.17)*exp(-r*.0055));float nv=max(dot(N,V),0.),F=.02+.98*pow(1.-nv,5.);
+    vec3 T=refract(-V,N,.75),b=vP+T*(52./max(.2,-T.y));float g=vn3(vec3(b.xz*.0085,1.)),h=vn3(vec3(b.xz*.019,5.)),k=smoothstep(.25,.80,h);vec3 a=mix(vec3(.022,.027,.015),vec3(.098,.090,.050),k*.65+g*.35)*(.45+1.*g);
+    float s0=0.;for(int i=0;i<4;i++){float t=6.283*(h12(gl_FragCoord.xy+uSeed*3.1)+float(i)*.25);s0+=shad(uKeyTex,uKeyMat,b+vec3(cos(t),0.,sin(t))*(2.5+2.*float(i)),.3,.3,.006);}
+    vec3 c=a*(uKeyCol*(s0*.25)*.40+irr(vec3(0.,1.,0.))*.9)*vec3(.82,1.,.86),R=reflect(-V,N);
+    float sky=smoothstep(.52,.86,R.y+.34*(vn3(R*4.+3.)-.5)+.10*(vn3(R*11.)-.5));vec3 e=mix(vec3(.10,.15,.07),vec3(1.9,2.3,2.5),sky);float sh=shad(uKeyTex,uKeyMat,vP+vec3(0.,.2,0.),.3,.35,.0011),as=uAmbOn>.5?shad(uAmbTex,uAmbMat,vP+vec3(0.,.3,0.),.3,.28,.0011):1.;
+    return c*(1.-F)+e*F*mix(.35,1.,as)+uKeyCol*sh*pow(max(dot(N,normalize(uKeyDir+V)),0.),520.)*2.6;}
+  vec3 paint(){vec3 V=normalize(cameraPosition-vP),N=normalize(vN);if(dot(N,V)<0.)N=-N;if(uKind==18)return wing(V,N);if(uKind==17)return water(V,N);vec3 L=uKeyDir,a=vC.rgb,M;float gl=vC.a,dry=0.;
     if(uKind==16&&h12(gl_FragCoord.xy+uSeed*6.3+7.)>vC.a)discard;
     if(uKind==15&&gl<.5){float s=step(.2,gl),n1=fb(vL*mix(.30,.10,s)+3.),n2=fb(vL*mix(1.1,1.9,s)+9.),n3=vn3(vL*mix(2.6,3.4,s)+5.),n4=vn3(vL*mix(5.,6.5,s)+1.);a*=(.55+.9*n1)*(.60+.8*n2);a=mix(a,a*2.1+.03,smoothstep(.70,.80,n3)*mix(.35,.8,s));a=mix(a,a*.30,smoothstep(.70,.80,n4)*mix(.5,.75,s));a=mix(a,a*vec3(1.35,.95,.70),s*smoothstep(.62,.72,vn3(vL*2.7+40.))*.7);
         N=normalize(N+(vec3(n2,fb(vL*mix(1.1,1.9,s)+27.),fb(vL*mix(1.1,1.9,s)+35.))-.5)*mix(.55,1.,s)+(vec3(n3,vn3(vL*3.4+27.),vn3(vL*3.4+35.))-.5)*mix(.25,.9,s));gl=mix(.42,.16,s);}
     else if(uKind==15){float n1=fb(vL*.028+3.),n2=fb(vL*.11+9.),n3=fb(vL*.42+5.),n4=fb(vL*1.5+1.),al=smoothstep(.40,.66,fb(vL*.035+21.)+.25*(n3-.5));a=mix(vec3(.070,.064,.052),vec3(.235,.212,.165),smoothstep(.25,.75,n1*.45+n2*.55));a*=.55+.9*n3;a*=.62+.76*n4;
         a=mix(a,vec3(.33,.31,.26),smoothstep(.66,.76,fb(vL*.62+40.))*.5);a=mix(a,vec3(.022,.020,.017),smoothstep(.64,.76,fb(vL*.80+70.))*.65);a=mix(a,vec3(.060,.066,.020)*(.6+.9*n4),al*.78);
-        N=normalize(N+(vec3(n3,fb(vL*.42+27.),fb(vL*.42+35.))-.5)*1.0+(vec3(n4,fb(vL*1.5+7.),fb(vL*1.5+15.))-.5)*.75);gl=mix(.45,.20,al);}
-    if(uKind==14){float g=fb(vL*1.5),h=fb(vL*5.5+3.);a*=.52+.55*g+.42*h;a*=1.-.35*smoothstep(.60,.72,fb(vL*3.1+50.));M=normalize(N+(vec3(g,fb(vL*1.5+7.),fb(vL*1.5+15.))-.5)*.10);N=normalize(M+(vec3(h,fb(vL*5.5+27.),fb(vL*5.5+35.))-.5)*.26);}else M=N;
+        N=normalize(N+(vec3(n3,fb(vL*.42+27.),fb(vL*.42+35.))-.5)*1.0+(vec3(n4,fb(vL*1.5+7.),fb(vL*1.5+15.))-.5)*.75);dry=step(1.5,vC.a);a=mix(a,a*1.25+.035,dry);gl=mix(.45,.20,al)*(1.-.75*dry);}
+    if(uKind==14){float g=fb(vL*1.5),h=fb(vL*5.5+3.),gn=uCol.x>.9?.38:1.;a*=mix(1.,.52+.55*g+.42*h,gn);a*=1.-.35*gn*smoothstep(.60,.72,fb(vL*3.1+50.));M=normalize(N+(vec3(g,fb(vL*1.5+7.),fb(vL*1.5+15.))-.5)*.10);N=normalize(M+(vec3(h,fb(vL*5.5+27.),fb(vL*5.5+35.))-.5)*.26*gn);}else M=N;
     vec3 H=normalize(L+V),R=reflect(-V,M);float nv=max(dot(N,V),0.),fr=pow(1.-nv,5.),sh=shad(uKeyTex,uKeyMat,vP+N*.25,.30,uKind==16?.12:.35,.0011),ao=.72,oc=.8;
     if(uAmbOn>.5){float as=shad(uAmbTex,uAmbMat,vP+N*.25,.30,.28,.0011);ao=as*max(dot(N,uAmbDir),0.)*2.;if(uKind==16)ao=as*(.35+.65*abs(dot(N,uAmbDir)))*1.3;oc=mix(.35,1.,shad(uAmbTex,uAmbMat,vP+N*.3,.3,.2,.002));}
-    if(uKind==15)sh*=mix(.92,kau(vP*vec3(2.4,1.,2.4)),vC.a<.5?.45:1.);
+    if(uKind==15)sh*=mix(.92,kau(vP*vec3(2.4,1.,2.4)),dry>.5?0.:vC.a<.5?.45:1.);
     float wr=uKind==16?.45:uKind==14?.20:.08,d=max(dot(N,L),0.)*(1.-wr)+max(dot(N,L)*.5+.5,0.)*wr;vec3 c=a*(uKeyCol*sh*d+irr(N)*ao);
     float bt=pow(clamp(dot(-V,L)*.5+.5,0.,1.),2.);if(uKind==16)c+=a*sqrt(a)*uKeyCol*sh*(.30*max(-dot(N,L)*sign(dot(N,V)),0.)+.55*bt);if(uKind==14)c+=a*sqrt(a)*uKeyCol*(.10+.25*bt)*mix(.3,1.,sh)*(1.-nv*.6);
     c+=env(R,uKind==15?.45:.16)*(.030+.55*fr)*oc*gl+uKeyCol*sh*(pow(max(dot(M,H),0.),uKind==15?28.:170.)*(uKind==15?.10:.62)+pow(max(dot(M,H),0.),24.)*.085)*gl;
@@ -112,6 +125,7 @@ vC=aC;
 #endif
 vec3 q=place(position,vH,vJ);vP=q;vL=position;vN=mat3(modelMatrix)*normal;if(uMi>.5)vN.y=-vN.y;vU=aU;gl_Position=projectionMatrix*viewMatrix*vec4(q,1.);}`;
   const solDepthVS = `varying vec4 vA;${SWAY(true)}void main(){vA=vec4(1.);gl_Position=projectionMatrix*viewMatrix*vec4(place(position,vH,vJ),1.);}`;
+  const wingDepthVS = `attribute vec4 aC;varying vec4 vA;${SWAY(true)}void main(){vA=vec4(0.,0.,0.,.10+.80*aC.a);gl_Position=projectionMatrix*viewMatrix*vec4(place(position,vH,vJ),1.);}`;
   const solFS = COMMON + `
     uniform vec3 uCol;uniform int uKind;uniform float uBig,uStripe;varying vec3 vP,vN,vL;varying vec2 vU;${CUT}
 #ifdef PAINT
@@ -230,7 +244,8 @@ vec3 V=normalize(cameraPosition-vP),N=normalize(vN);if(dot(N,V)<0.)N=-N;vec3 L=u
   /* gewählter Hintergrund, gilt für alle Ansichten */
   let sceneId = "bench"; const bgMats = {};
   /* Hintergründe, die nicht zur Auswahl stehen: „creek“ = unscharfer Bachgrund hinter den Insekten */
-  const HIDE = { creek: { tint: [0.95, 1.05, 0.98], fs: `float up=smoothstep(-.9,.55,y),n=vn3(d*2.1+4.),m=vn3(d*5.3+9.),k=vn3(d*11.+2.);c=mix(vec3(.030,.034,.024),vec3(.070,.105,.082),up);c*=.55+.9*n;c=mix(c,vec3(.120,.098,.058)*(.5+m),smoothstep(.50,.78,m)*.55*(1.-up));c=mix(c,vec3(.035,.060,.028),smoothstep(.55,.85,k)*.35);
+  const HIDE = { bank: { tint: [1.0, 1.06, 0.92], fs: `float up=smoothstep(-.75,.45,y),n=vn3(d*2.3+4.),m=vn3(d*4.7+9.),k=vn3(d*vec3(9.,3.,9.)+2.);c=mix(vec3(.018,.024,.012),vec3(.085,.120,.045),up);c*=.45+1.1*n;c=mix(c,vec3(.150,.185,.060)*(.5+m),smoothstep(.50,.80,m)*.50*(.35+.65*up));c=mix(c,vec3(.030,.052,.018),smoothstep(.52,.80,k)*.5);
+      c+=vec3(.30,.36,.17)*pow(clamp(1.-abs(vn3(d*2.9+1.)+vn3(d*4.3+7.)-1.),0.,1.),12.)*.35*up;c+=vec3(.34,.40,.26)*pow(max(y,0.),1.3)*.8;` }, creek: { tint: [0.95, 1.05, 0.98], fs: `float up=smoothstep(-.9,.55,y),n=vn3(d*2.1+4.),m=vn3(d*5.3+9.),k=vn3(d*11.+2.);c=mix(vec3(.030,.034,.024),vec3(.070,.105,.082),up);c*=.55+.9*n;c=mix(c,vec3(.120,.098,.058)*(.5+m),smoothstep(.50,.78,m)*.55*(1.-up));c=mix(c,vec3(.035,.060,.028),smoothstep(.55,.85,k)*.35);
       c+=vec3(.16,.22,.17)*pow(clamp(1.-abs(vn3(d*3.4+1.)+vn3(d*5.1+7.)-1.),0.,1.),9.)*.55*(.4+.6*up);c+=vec3(.20,.29,.23)*pow(max(y,0.),1.4)*.7;` } };
   const bgMat = (id = sceneId) => bgMats[id] || (bgMats[id] = new T3.ShaderMaterial({ vertexShader: `varying vec2 vUv;void main(){vUv=position.xy*.5+.5;gl_Position=vec4(position.xy,.9999,1.);}`, fragmentShader: bgFS(id), uniforms: U, depthWrite: false, depthTest: false }));
   const outFS = HEAD + `varying vec2 vUv;uniform sampler2D uTex;uniform float uAsp;uniform vec3 uSh;
@@ -280,14 +295,14 @@ vec3 V=normalize(cameraPosition-vP),N=normalize(vN);if(dot(N,V)<0.)N=-N;vec3 L=u
     if (g.w) { const n = b.attributes.normal.array, p = g.p; for (let k = 0; k < p.length / 3; k += g.w) { const i = k * 3, j = (k + g.w - 1) * 3; if (Math.abs(p[i] - p[j]) + Math.abs(p[i + 1] - p[j + 1]) + Math.abs(p[i + 2] - p[j + 2]) > 1e-3) continue; for (let q = 0; q < 3; q++) n[i + q] = n[j + q] = (n[i + q] + n[j + q]) / 2; } }
     return b;
   }
-  function depthMat(fib, ice) { return new T3.ShaderMaterial({ vertexShader: fib ? fibVS(true) : solDepthVS, fragmentShader: depthFS, uniforms: Object.assign({ uSeed: U.uSeed, uFib: { value: ice ? 2 : fib ? 1 : 0 }, uSunDir: sunDir, uPx: shPx, uWid: { value: 1 } }, moveU), side: T3.DoubleSide, colorWrite: false }); }
+  function depthMat(fib, ice, wing) { return new T3.ShaderMaterial({ vertexShader: wing ? wingDepthVS : fib ? fibVS(true) : solDepthVS, fragmentShader: depthFS, uniforms: Object.assign({ uSeed: U.uSeed, uFib: { value: ice ? 2 : fib || wing ? 1 : 0 }, uSunDir: sunDir, uPx: shPx, uWid: { value: 1 } }, moveU), side: T3.DoubleSide, colorWrite: false }); }
   function fibMesh(g, name) {
     const me = new T3.Mesh(g, new T3.ShaderMaterial({ vertexShader: fibVS(false), fragmentShader: fibFS, uniforms: Object.assign({}, U, { uMat: { value: new T3.Vector4(...(FIB[name] || FIB.fur)) }, uWid: { value: 1 } }), side: T3.DoubleSide })); me.frustumCulled = false; const d = depthMat(true, name === "ice"); d.uniforms.uWid = me.material.uniforms.uWid; me.userData = { depth: d, own: true }; return me;
   }
   function solidMesh(s, list, isBig) {
     const k = KIND[s.mat], col = Array.isArray(s.color) ? s.color : FM.lin(s.color), u = Object.assign({}, U, { uCol: { value: new T3.Vector3(...col) }, uKind: { value: k }, uBig: { value: isBig ? 1 : 0 }, uStripe: { value: s.stripe || 0 } });
     const m = new T3.Mesh(geoOf(s.geo), new T3.ShaderMaterial({ vertexShader: solVS, fragmentShader: solFS, uniforms: u, defines: s.geo.c ? { PAINT: 1 } : {}, side: T3.DoubleSide, transparent: k === 2, blending: k === 2 ? T3.AdditiveBlending : T3.NoBlending, depthWrite: k !== 2 })); m.frustumCulled = false;
-    if (k === 2) m.renderOrder = 5; else m.userData.depth = depthMats.solid || (depthMats.solid = depthMat(false)); list.push(m);
+    if (k === 2) m.renderOrder = 5; else if (k === 18) m.userData.depth = depthMats.wing || (depthMats.wing = depthMat(false, false, true)); else if (k !== 17) m.userData.depth = depthMats.solid || (depthMats.solid = depthMat(false)); list.push(m);
   }
   /* Bindestock: zwei Backen, Messingring, Spannzange */
   function viseOf(p0, list) {

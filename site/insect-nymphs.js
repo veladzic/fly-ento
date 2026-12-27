@@ -49,16 +49,16 @@
   }
   /* Härchen: at(i) gibt [Ort, Richtung, Länge], Biegung in Richtung bend */
   function hairs(K, n, at, col, w, bend, mat) { const b = K.B(mat || "hackle"), r = K.r; for (let i = 0; i < n; i++) { const [p, d, l] = at(r, i), e = add(add(p, d, l), bend || [0, 0, 0], l * 0.2); b.strand([p, add(p, d, l * 0.5), e], f => (w || 0.09) * (1 - 0.8 * f), typeof col === "function" ? col(r()) : col, 1, r()); } }
-  /* Bein: Hüfte, Knie, Schienenende und Fußspitze; Füße stehen auf dem Boden. o.s = Seite, o.n = Nummer */
+  /* Bein: Hüfte, Knie, Schienenende und Fußspitze; Füße stehen auf dem Boden (o.free: Bein frei in der Luft). o.s = Seite, o.n = Nummer */
   function leg(K, o) {
     const { r, own } = K, s = o.s, j = o.n * 2.3 + (s > 0 ? 0 : 1.7), G = o.floor || ground, w = k => s > 0 ? 0 : (o.wob == null ? 1.6 : o.wob) * sin(j + k * 2.1), at = (p, k) => [p[0] + w(k), p[1], s * (p[2] + w(k + 4) * 0.7)];
-    const hip = [o.hip[0], o.hip[1], s * o.hip[2]], knee = at(o.knee, 1), ank = at(o.ank, 2), toe = at(o.toe, 3); toe[1] = G(toe[0], toe[2]) + o.rs * 0.9; ank[1] = max(G(ank[0], ank[2]) + o.rt, toe[1] + (o.heel || 0)); knee[1] = max(knee[1], G(knee[0], knee[2]) + o.wf * 0.7);
+    const hip = [o.hip[0], o.hip[1], s * o.hip[2]], knee = at(o.knee, 1), ank = at(o.ank, 2), toe = at(o.toe, 3); if (!o.free) { toe[1] = G(toe[0], toe[2]) + o.rs * 0.9; ank[1] = max(G(ank[0], ank[2]) + o.rt, toe[1] + (o.heel || 0)); knee[1] = max(knee[1], G(knee[0], knee[2]) + o.wf * 0.7); }
     own("legs"); const c = o.col;
     /* Hüfte und Schenkelring */
     if (o.cox) bar(K, [[o.cox[0], o.cox[1], s * o.cox[2]], hip], { w: t => mix(o.wf * 0.72, o.wf * 0.5, t), t: t => mix(o.tf * 1.25, o.tf * 0.9, t), nu: 12, nv: 18, col: (t, a, b) => c.cox ? c.cox(t, a, b) : c.f(0.05, a, b) });
     const F = bar(K, [hip, knee], { w: t => o.wf * (o.pf ? o.pf(t) : pow(max(0, sin(PI * (0.10 + 0.80 * pow(t, 0.9)))), 0.55)), t: t => o.tf * pow(max(0, sin(PI * (0.14 + 0.72 * t))), 0.5), nu: 46, nv: 30, col: c.f, up: o.up });
     const mid = add(vmix(knee, ank, 0.5), [0, o.bow == null ? 0.8 : o.bow, 0]), d0 = norm(sub(knee, hip)), tib = [add(knee, d0, -0.4), add(vmix(knee, ank, 0.14), [0, 0.3, 0]), mid, ank], S = bar(K, tib, { w: t => o.rt * (o.pt ? o.pt(t) : 1.12 - 0.26 * t + 0.16 * gauss(t, 0, 0.07)), t: t => (o.tt || o.rt) * (1.1 - 0.26 * t), nu: 34, nv: 16, col: c.t, up: o.up });
-    blob(K, knee, [o.rt * 1.18, o.rt * 1.12, o.rt * 1.18], c.knee || c.t(0, 0, 1), 0.85, 0, 10);
+    { const k = o.kn || 1; blob(K, knee, [o.rt * 1.18 * k, o.rt * 1.12 * k, o.rt * 1.18 * k], c.knee || c.t(0, 0, 1), 0.85, 0, 10); }
     const dir = norm(sub(toe, ank)), N = o.seg || 1, rs = o.rs; blob(K, ank, [rs * 1.12, rs * 1.08, rs * 1.12], c.s(0, 0, 1), 0.85, 0, 8);
     bar(K, [ank, add(vmix(ank, toe, 0.5), [0, o.heel ? 0.1 : 0.25, 0]), toe], { w: t => { const x = t < 0.36 ? t / 0.18 % 1 : (t - 0.36) / 0.64; return rs * (N > 1 ? 0.86 + 0.2 * pow(x, 2) : 1.05 - 0.16 * t); }, nu: 30, nv: 14, col: c.s });
     own("claw"); const cl = c.c || (f => vmix(lin("#6b3d14"), lin("#1a0f06"), f)), sd = norm(cross(dir, UP)), CL = o.cl || 2.8, CR = o.cr || rs * 0.62;
@@ -77,6 +77,7 @@
   /* Facettenauge, nass und dunkel, mit hellem Saum */
   const eye = (K, c, r, yaw, dark, ring) => { K.own("eyes"); blob(K, c, r, (y, x, z) => vmix(dark || lin("#0c0907"), lin("#3a2614"), 0.35 * noise(x * 7 + 3, y * 7, z * 7) * sm(-1, 1, y)), 2.6, yaw, 26); if (ring) { const L = []; for (let i = 0; i <= 30; i++) { const h = i / 30 * TAU, a = [cos(h) * r[0] * 1.02, 0, sin(h) * r[2] * 1.02]; L.push([c[0] + cos(yaw) * a[0] - sin(yaw) * a[2], c[1] + ring.y, c[2] + sin(yaw) * a[0] + cos(yaw) * a[2]]); } K.solid(tube(L, () => ring.r, 7, () => ring.c), "cuti"); } };
   const pin = (x, z, r, n) => { /* Fleckenmuster */ return sm(0.5, 0.72, noise(x * r, z * r, n)); };
+  InsectModel.KIT = { UP, vmix, axis, put, cut, dome, trunk, saddle, blob, bar, hairs, leg, whip, eye, pin }; /* auch für insect-adults.js */
 
   /* ========== Schwimmer (Baetidae, Gattung Baetis): schlanker Fisch mit gewölbter Brust, Kopf nach unten, sieben Paar einfache Kiemenblätter ========== */
   function swimmer() {
