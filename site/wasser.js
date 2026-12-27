@@ -88,7 +88,7 @@
     const layY = (l, D) => l === "film" ? -.015 : l === "drift" ? -.40 * D : -D + .07;
     host.innerHTML = `<div class="page-head"><h2>${T("Fischarten", "Fish species")}</h2><p>${T("Fisch wählen: Merkmale, Beute, Standplatz und passende Fliegen.", "Pick a fish: features, prey, holding water and matching flies.")}</p></div>
       <div class="fpick" role="tablist" aria-label="${T("Fischart", "Fish species")}">${PREY.map(p => `<button type="button" role="tab" data-pk="${p.k}"><img loading="lazy" src="${cut("f_" + p.sp)}" alt="" width="180" height="66"><b>${E(p.t).replace(/(forelle|saibling)$/, "&shy;$1")}</b></button>`).join("")}</div>
-      <div id="prId"></div>
+      <div id="prId"></div><div id="pr3" hidden><h3 class="sub">${T("In 3D: Merkmale antippen", "In 3D: tap a feature")}</h3><div></div></div>
       <h3 class="sub" id="prHead"></h3>
       <div class="uw-g"><div><div class="uw" id="prStage"><div class="uw-ov"></div>${PAUSE}</div></div><div id="prInfo" aria-live="polite"></div></div>
       <div id="prCard"></div>
@@ -121,6 +121,9 @@
         <div class="pillrow fs-go">${p.go.map(([id, t]) => `<button type="button" class="pill" data-go="${id}">${E(t)} →</button>`).join("")}</div>`;
     }
     const opts = () => { const L = LIE[pk], fi = [{sp: fish().sp, L: L.L || (pk === "barbe" ? .52 : .46), x: 0, y: -L.D * L.h[1], z: -.34}], list = items(); list.forEach((i, j) => { const b = i.bait; if (b) for (let k = 0; k < b.n; k++) fi.push({sp: b.sp, L: b.L * (1 + k * .1 * (k % 2 ? 1 : -.6)), x: -.5, y: -b.y, z: -.3, k, j}); }); return Object.assign({air: .40, foot: .13, fresh: 1, sprites: list.filter(i => i[5]).map(i => ({id: i[5], src: cut(i[5]), w: .15, on: false})), fish: fi}, L); };
+    /* dieselbe Art in 3D mit Punkten an den Merkmalen (insect-view.js) */
+    const F3 = {bachforelle: "browntrout", regenbogen: "rainbowtrout", aesche: "graylingfish", huchen: "huchenfish"}, H3 = $("#pr3"); let cur3 = "", I3 = null;
+    const show3 = () => { const id = window.insect3D && F3[pk]; H3.hidden = !id; if (!id || id === cur3) return I3; cur3 = id; const b = H3.lastElementChild, n = document.createElement("div"); b.replaceChildren(n); return I3 = insect3D(n, id); };
     const frame = (v, t, dt) => {
       const o_ = S.o.fish.slice(1), L = LIE[pk], i = items()[sel], f = v.fish[0], home = [L.h[0] * v.W / 2, -L.D * L.h[1], -.34], P = 7.2, T0 = 3.3, tau = (t - t0) % P, y = layY(i[3], L.D), mx = i[3] === "grund" ? home[0] - f.L * .55 : home[0] - f.L * .45;
       for (const k in v.spr) v.spr[k].on = false;
@@ -134,7 +137,7 @@
       if (i[3] === "film" && tau >= T0 && f.last < T0) v.ring(mx, .016); f.last = tau;
     };
     function draw(fresh) {
-      host.querySelectorAll("[data-pk]").forEach(b => b.setAttribute("aria-selected", b.dataset.pk === pk)); overlay(); info(); text();
+      host.querySelectorAll("[data-pk]").forEach(b => b.setAttribute("aria-selected", b.dataset.pk === pk)); overlay(); info(); text(); show3();
       if (fresh) { const o = opts(); if (!S) { S = stage(box, Object.assign(o, {label: T("Fisch und seine Beute im Fluss", "Fish and its prey in the river"), frame, build: v => place(v, dots)})); box._s = S; } else S.set(o); }
       if (S.v) t0 = restart(S.v);
     }
@@ -147,6 +150,10 @@
     /* Art von außen öffnen (Suche, Quiz) */
     window.openFish = k => { showTab("prey"); if (PREY.some(p => p.k === k)) { pk = k; sel = 0; draw(true); } };
     (window.SX_LISTS = window.SX_LISTS || []).push({tab: "prey", skip: "#prId,#prCard,#prInfo", kind: "fish", items: () => PREY.map(p => ({t: p.t, sub: p.lat, text: [p.lat, p.lead, ...p.look, p.mix, p.stand, p.food, p.season, p.tips].join(" "), show: () => openFish(p.k)}))});
+    /* insect-view.js kann vor oder nach dieser Datei geladen sein und ruft dann selbst an */
+    window.fish3D = () => { delete window.fish3D; show3(); for (const k in F3) SHOW3D[F3[k]] = () => { openFish(k); return H3; };
+      SX_LISTS.push({tab: "prey", skip: "#pr3", items: () => Object.keys(F3).flatMap(k => { const D = INSECTS3D[F3[k]]; return D.m.map((m, i) => ({t: m[1] + " (" + D.t + ")", sub: T("Merkmal in 3D", "Feature in 3D"), text: m[2] + " " + m[3], show: () => { openFish(k); I3.go(i); return H3; }})); })}); };
+    if (window.insect3D) fish3D();
   })();
 
   /* ========== Lebenszyklen ========== */

@@ -75,6 +75,8 @@
     ["stonelay", 0, T("Wo trägt die Steinfliege ihre Eier, bevor sie sie ablegt?", "Where does the stonefly carry her eggs before laying them?"), T("Als Klumpen am Hinterleib", "In a clump on her abdomen"), T("Unter den Flügeln", "Under her wings"), T("Zwischen den Vorderbeinen", "Between her front legs"), T("In einem Köcher aus Sand", "In a case made of sand")],
     ["stonelay", 3, T("Was hält die Eier der Steinfliege am Grund fest?", "What holds stonefly eggs in place on the bottom?"), T("Eine klebrige Hülle", "A sticky coating"), T("Ein Netz aus Seide", "A silk net"), T("Kleine Krallen", "Tiny claws"), T("Die Beine des Weibchens", "The legs of the female")],
     ["stonelay", 5, T("Wo suchst du ermattete Steinfliegen nach der Eiablage?", "Where do you look for spent stoneflies after egg laying?"), T("In Kehrwassern und ruhigen Ecken", "In eddies and slack water"), T("Mitten in der schnellsten Strömung", "In the middle of the fastest current"), T("In den Baumkronen am Ufer", "In the treetops on the bank"), T("Unter Steinen am Grund", "Under stones on the bottom")]];
+  /* 3D-Tiere: Insekten und andere Beute oder die Fische der Seite Fischarten */
+  const in3 = top => Object.keys(INSECTS3D).filter(k => (INSECTS3D[k].page === "prey") === (top === "fish"));
   const INS = {
     photo: used => { const c = {}; used.forEach(q => { const o = orderOf[q.id]; if (o) c[o] = (c[o] || 0) + 1; }); const land = Math.random() < .3; return insPhoto(mix(ALL.filter(g => (g.branch === "land") === land && (c[g.order] || 0) < 2))[0] || one(ALL)); },
     stage: () => { const k = one(Object.keys(DEEP)), d = DEEP[k], s = one(d.stages.filter(x => x.k !== "ei")), all = Object.values(DEEP).flatMap(x => x.stages.map(y => [x.title, y])), t = (o, x) => o + ": " + x.t;
@@ -84,11 +86,11 @@
     four: () => { const F = window.ORDERS4; if (!F) return null; const i = Math.random() * 4 | 0, r = shuf(F.rows.filter(r => r.slice(1).filter(x => x === r[i + 1]).length === 1)).slice(0, hard() ? 1 : 2);
       return make("ins", "four:" + F.ids[i] + r[0][0], [F.cols[i]], shuf(F.cols.filter((_, j) => j !== i)).map(x => [x]), {q: T("Welche Gruppe ist gemeint?", "Which group is meant?"), quote: r.map(x => `<b>${esc(x[0])}:</b> ${esc(x[i + 1])}`).join("<br>"),
         why: `<ul>${F.rows.filter(x => !r.includes(x) && x[i + 1].length > 5).slice(0, 3).map(x => `<li><b>${esc(x[0])}:</b> ${esc(x[i + 1])}</li>`).join("")}</ul>`, img: photo(DEEP[F.ids[i]].icon), go: ["tab", F.ids[i]]}); },
-    /* Merkmale der 3D-Tiere */
-    trait: () => { const I = window.INSECTS3D; if (!I) return null; const id = one(Object.keys(I)), D = I[id], x = one(D.m.filter(m => m[2].length > 40)), o = m => [m[1]];
-      return make("ins", "trait:" + x[0], o(x), shuf(D.m.filter(m => m !== x)).map(o), {q: T(`Welches Merkmal ist gemeint: ${D.t}?`, `Which feature is meant: ${D.t}?`), quote: veil(x[2], x[1]), pic: photo(D.pic), alt: D.t, why: P(x[3] || D.s), img: photo(D.pic), go: ["list", D.page, x[1] + " (" + D.t + ")"]}); },
-    animal: () => { const I = window.INSECTS3D; if (!I) return null; const id = one(Object.keys(I)), D = I[id], o = k => [I[k].t, hard() ? I[k].lat : ""], vs = D.m.filter(m => m[3]);
-      return make("ins", "in3:" + id, o(id), near(Object.keys(I).filter(k => k !== id), k => I[k].page === D.page).map(o), {q: T("Welches Tier ist das?", "Which animal is this?"), pic: photo(D.pic), alt: T("3D-Bild des gesuchten Tiers", "3D picture of the animal in question"), why: `<ul>${(vs.length ? vs : D.m).slice(0, 3).map(m => `<li><b>${esc(m[1])}:</b> ${esc(m[2])}</li>`).join("")}</ul>`, img: photo(D.pic), go: ["list", D.page, D.t]}); },
+    /* Merkmale der 3D-Tiere, top = "fish" für die Fische */
+    trait: top => { const I = window.INSECTS3D; if (!I) return null; const id = one(in3(top)), D = I[id], x = one(D.m.filter(m => m[2].length > 40)), o = m => [m[1]];
+      return make(top, "trait:" + id + x[0], o(x), shuf(D.m.filter(m => m !== x)).map(o), {q: T(`Welches Merkmal ist gemeint: ${D.t}?`, `Which feature is meant: ${D.t}?`), quote: veil(x[2], x[1]), pic: photo(D.pic), alt: D.t, why: P(x[3] || D.s), img: photo(D.pic), go: ["list", D.page, x[1] + " (" + D.t + ")"]}); },
+    animal: top => { const I = window.INSECTS3D; if (!I) return null; const id = one(in3(top)), D = I[id], o = k => [I[k].t, hard() ? I[k].lat : ""], vs = D.m.filter(m => m[3]);
+      return make(top, "in3:" + id, o(id), near(in3(top).filter(k => k !== id), k => I[k].page === D.page).map(o), {q: top === "fish" ? T("Welcher Fisch ist das?", "Which fish is this?") : T("Welches Tier ist das?", "Which animal is this?"), pic: photo(D.pic), alt: top === "fish" ? T("3D-Bild des gesuchten Fischs", "3D picture of the fish in question") : T("3D-Bild des gesuchten Tiers", "3D picture of the animal in question"), why: `<ul>${(vs.length ? vs : D.m).slice(0, 3).map(m => `<li><b>${esc(m[1])}:</b> ${esc(m[2])}</li>`).join("")}</ul>`, img: photo(D.pic), go: ["list", D.page, D.t]}); },
     /* Schlupf in 3D: welcher Schritt, dazu Fragen zum Ablauf [Tier, Schritt, Frage, richtig, falsch …] */
     hatch: () => { const H = window.HATCH3D; if (!H) return null; const id = one(Object.keys(H)), D = H[id], x = one(D.m), o = m => [m[1]];
       return make("ins", "hatch:" + id + D.m.indexOf(x), o(x), shuf(D.m.filter(m => m !== x)).map(o), {q: T(`${D.t}: Welcher Schritt ist gemeint?`, `${D.t}: which step is meant?`), quote: veil(x[2], x[1]), why: P(x[3] || x[2]), img: photo(D.pic), go: ["list", D.page, x[1] + " (" + D.t + ")"]}); },
@@ -224,7 +226,7 @@
 
   /* Thema → Fragearten mit Gewicht */
   const GEN = {
-    ins: [[7, INS.photo], [2, INS.stage], [2, INS.four], [2, INS.trait], [2, INS.animal], [2, INS.hatch], [1, INS.hfact], [1, INS.month], [1, INS.place]], fish: [[4, FISH.photo], [2, FISH.look], [2, FISH.fly], [1, FISH.spawn]], read: [[3, READ.pic], [3, READ.look], [2, READ.fish], [2, READ.water]],
+    ins: [[7, INS.photo], [2, INS.stage], [2, INS.four], [2, () => INS.trait("ins")], [2, () => INS.animal("ins")], [2, INS.hatch], [1, INS.hfact], [1, INS.month], [1, INS.place]], fish: [[4, FISH.photo], [2, FISH.look], [2, FISH.fly], [1, FISH.spawn], [1, () => INS.animal("fish")], [2, () => INS.trait("fish")]], read: [[3, READ.pic], [3, READ.look], [2, READ.fish], [2, READ.water]],
     tech: [[2, TECHQ.when], [2, TECHQ.strip], [3, TECHQ.drift], [2, TECHQ.drill], [2, TECHQ.water], [2, TECHQ.rise], [3, TECHQ.word]], cast: [[4, CASTQ.anim], [3, CASTQ.use], [1, CASTQ.wind], [2, CASTQ.fault], [2, CASTQ.lex]], fly: [[4, FLYQ.pic], [2, FLYQ.imit], [2, FLYQ.find]],
     tie: [[3, TIEQ.pic], [2, TIEQ.text], [3, TIEQ.tech], [2, TIEQ.tool]], knot: [[3, KNOTQ.pic], [2, KNOTQ.use]], gear: [[3, GEARQ.pic], [3, GEARQ.text], [2, GEARQ.taper]], gloss: [[1, GLOSS.word]]
   };

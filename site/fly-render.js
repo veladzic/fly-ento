@@ -170,7 +170,7 @@ ${fib ? `attribute vec3 aT;
     if(uFo.x>.5&&vP.y<0.)sh*=kau(vP);if(uKind==15)sh*=mix(.92,kau(vP*vec3(2.4,1.,2.4)),dry>.5?0.:vC.a<.5?.45:1.);if(uKind==20)sh*=mix(1.,kau(vP*vec3(2.1,1.,2.1)),.45);
     float wr=uKind==16?.45:uKind==14?.20:uKind==20?.16:.08,d=max(dot(N,L),0.)*(1.-wr)+max(dot(N,L)*.5+.5,0.)*wr;vec3 c=a*(uKeyCol*sh*d+irr(N)*ao);
     float bt=pow(clamp(dot(-V,L)*.5+.5,0.,1.),2.);if(uKind==16)c+=a*sqrt(a)*uKeyCol*sh*(.30*max(-dot(N,L)*sign(dot(N,V)),0.)+.55*bt);if(uKind==14)c+=a*sqrt(a)*uKeyCol*(.10+.25*bt)*mix(.3,1.,sh)*(1.-nv*.6);
-    if(uKind==20){vec3 si=mix(vec3(.86,.92,.95),a/max(.06,max(a.r,max(a.g,a.b))),.55);c=c*(1.-.45*sil)+si*(env(R,.55)*oc*.42+uKeyCol*sh*pow(max(dot(N,H),0.),9.)*.16+irr(N)*ao*.55)*sil;gl=.62*wet;}
+    if(uKind==20){c+=a*vec3(.34,.40,.34)*max(-N.y,0.)*.55;vec3 si=mix(vec3(.86,.92,.95),a/max(.06,max(a.r,max(a.g,a.b))),.55);c=c*(1.-.45*sil)+si*(min(env(R,.55),vec3(.9))*oc*.42+uKeyCol*sh*pow(max(dot(N,H),0.),9.)*.16+irr(N)*ao*.55)*sil;gl=.62*wet;}
     c+=env(R,uKind==15?.45:.16)*(.030+.55*fr)*oc*gl+uKeyCol*sh*(pow(max(dot(M,H),0.),uKind==15?28.:170.)*(uKind==15?.10:.62)+pow(max(dot(M,H),0.),24.)*.085)*gl;
     c+=a*vec3(.5,.68,.95)*pow(max(0.,dot(N,RIM)),1.5)*.5*oc;if(gas>0.)c+=mix(vec3(.10,.115,.10),env(R,.10),.5)*vec3(.92,1.,1.04)*gas*(.10+.55*pow(1.-nv,2.))*mix(.5,1.,sh);
     if(uFo.x>.5&&vP.y<0.)c=tauch(c,vP);return c;}`;
