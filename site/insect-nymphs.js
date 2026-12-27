@@ -77,7 +77,14 @@
   /* Facettenauge, nass und dunkel, mit hellem Saum */
   const eye = (K, c, r, yaw, dark, ring) => { K.own("eyes"); blob(K, c, r, (y, x, z) => vmix(dark || lin("#0c0907"), lin("#3a2614"), 0.35 * noise(x * 7 + 3, y * 7, z * 7) * sm(-1, 1, y)), 2.6, yaw, 26); if (ring) { const L = []; for (let i = 0; i <= 30; i++) { const h = i / 30 * TAU, a = [cos(h) * r[0] * 1.02, 0, sin(h) * r[2] * 1.02]; L.push([c[0] + cos(yaw) * a[0] - sin(yaw) * a[2], c[1] + ring.y, c[2] + sin(yaw) * a[0] + cos(yaw) * a[2]]); } K.solid(tube(L, () => ring.r, 7, () => ring.c), "cuti"); } };
   const pin = (x, z, r, n) => { /* Fleckenmuster */ return sm(0.5, 0.72, noise(x * r, z * r, n)); };
-  InsectModel.KIT = { UP, vmix, axis, put, cut, dome, trunk, saddle, blob, bar, hairs, leg, whip, eye, pin }; /* auch für insect-adults.js */
+  /* Haltung ändern (insect-hatch.js): alles bisher Gebaute von der Achse a auf die Achse b umlegen. X = Körperlänge der Achsen, fat(x) = Dicke je Körperstelle. Gibt die Umrechnung für weitere Punkte zurück */
+  function rebend(K, a, b, X, fat) {
+    const at = p => { const x = p[0], f = fat ? fat(x) : 1; return put(b.at(x / X), (p[1] - a.at(x / X).p[1]) * f, p[2] * f); };
+    for (const s of K.solids) { const p = s.geo.p; for (let i = 0; i < p.length; i += 3) { const q = at([p[i], p[i + 1], p[i + 2]]); p[i] = q[0]; p[i + 1] = q[1]; p[i + 2] = q[2]; } delete s.geo.n; }
+    for (const s of K.done()) for (let i = 0; i < s.p.length; i += 3) { const q = b.at(s.p[i] / X), n = at([s.p[i], s.p[i + 1], s.p[i + 2]]), t = [s.t[i], s.t[i + 1], s.t[i + 2]]; for (let k = 0; k < 3; k++) { s.p[i + k] = n[k]; s.t[i + k] = q.d[k] * t[0] + q.u[k] * t[1] + q.z[k] * t[2]; } }
+    return at;
+  }
+  InsectModel.KIT = { UP, vmix, axis, put, cut, dome, trunk, saddle, blob, bar, hairs, leg, whip, eye, pin, rebend }; /* auch für insect-adults.js */
 
   /* ========== Schwimmer (Baetidae, Gattung Baetis): schlanker Fisch mit gewölbter Brust, Kopf nach unten, sieben Paar einfache Kiemenblätter ========== */
   function swimmer() {
@@ -251,7 +258,7 @@
   /* ========== Steinfliegen: zwei Schwanzfäden, zwei Krallen je Fuß, drei Brustplatten mit Flügelscheiden ==========
      o = Maße und Farben, damit die große Perla und die schlanke Leuctra aus einem Bauplan kommen */
   function stonefly(o) {
-    const K = kit(o.seed), { r, own, solid } = K, { D, M, A, P } = o.c, [H1, P1, N1, M1] = o.x, wb = o.wander || 0; stone(K);
+    const K = kit(o.seed), { r, own, solid } = K, { D, M, A, P } = o.c, [H1, P1, N1, M1] = o.x, wb = o.wander || 0; if (!o.bare) stone(K);
     const ax = axis([[0, o.y, 0], [20, o.y + 0.3, 0], [44, o.y + 0.3, wb * 0.3], [66, o.y, wb], [84, o.y - 0.2, wb * 0.6], [100, o.y + 0.2, -wb * 0.4]]), X = x => x / 100, T0 = o.T, zc = x => ax.at(X(x)).p[2];
     const XA = M1 - 2, XE = 99.6, sg = k => XA + (XE - XA) * (k - 0.02 * k * (k - 10) / 10) / 10, wA = x => mix(o.aw[0], o.aw[1], pow(sm(M1 + 4, 101, x), 1.2)), tA = x => mix(o.aw[2], o.aw[3], sm(M1, 100, x));
     own("body");
@@ -277,7 +284,7 @@
     /* Fühler: viele Glieder */
     own("antennae"); for (const s of [1, -1]) { const q0 = [hx * 0.36, o.y + 1.0, s * hW(hx * 0.36) * 0.80]; blob(K, q0, [o.an[1] * 1.7, o.an[1] * 1.5, o.an[1] * 1.6], vmix(M, A, 0.4), 0.6, 0, 10); const L = o.an[0], dz = s > 0 ? 1 : 1.12; whip(K, [q0, add(q0, [-L * 0.16, 1.2, s * L * 0.12 * dz]), add(q0, [-L * 0.42, 4.2, s * L * 0.34 * dz]), add(q0, [-L * 0.68, 4.8, s * L * 0.50 * dz]), add(q0, [-L * 0.92, 2.2, s * L * 0.58 * dz])], { r: o.an[1], N: 58, col: f => vmix(vmix(A, P, 0.4), M, 0.55 * pow(0.5 + 0.5 * cos(f * 58 * TAU), 4)) }); }
     /* Beine */
-    for (const s of [1, -1]) o.legs.forEach((q, n) => leg(K, { ...q, s, n, ...o.leg, wf: o.leg.wf * (0.9 + 0.1 * n), seg: 3, claws: 2, col: o.lc, hair: { ...o.hair, c: k => vmix(A, P, k) } }));
+    for (const s of [1, -1]) o.legs.forEach((q, n) => leg(K, { ...q, s, n, ...o.leg, floor: o.floor, wf: o.leg.wf * (0.9 + 0.1 * n), seg: 3, claws: 2, col: o.lc, hair: { ...o.hair, c: k => vmix(A, P, k) } }));
     /* Kiemen: weiße Fadenbüschel an den Beinansätzen, nur an der Brust */
     if (o.gills) for (const s of [1, -1]) for (const x of o.gills) { own("gills"); const O0 = [x, o.y - 1.2, s * o.nw * 0.84]; for (let m = 0; m < 5; m++) { const a0 = (m - 2) * 0.42 + 0.35, st = norm([sin(a0), 0.40 + 0.18 * (m % 2), s * cos(a0)]), e = add(O0, st, 2.4); solid(tube([O0, add(O0, st, 1.2), e], f => 0.52 - 0.22 * f, 7, () => lin("#a89a82")), "cuti"); const b = K.B("mara"); for (let i = 0; i < 40; i++) { const g = norm(add(add(st, [r() - 0.5, r() - 0.35, r() - 0.5], 1.7), [0.35, 0, 0], 0.6)), l = 2.2 + 2.6 * r(), w = [(r() - 0.3) * 1.6, -0.5 - r(), (r() - 0.5) * 1.6], p = add(O0, st, 0.8 + 1.7 * r()); b.strand([p, add(p, g, l * 0.4), add(add(p, g, l * 0.75), w, 0.35), add(add(p, g, l), w, 1)], f => 0.19 * (1 - 0.5 * f), vmix(lin("#d8cdb8"), lin("#93836d"), r()), f => 0.6 + 0.4 * f, r()); } } }
     /* zwei Schwanzfäden mit Borstenkränzen und innen einem Haarsaum */
@@ -288,7 +295,7 @@
     return { K };
   }
   /* große Steinfliege (Perlidae, Gattung Perla): breit, flach, gelb und dunkelbraun gezeichnet, Kiemen an den Beinen */
-  function perla() {
+  function perla(pose) {
     const D = lin("#140d08"), M = lin("#33221a"), A = lin("#7d6240"), P = lin("#bda67a"), Y = lin("#ab8a52"), L = (x, y, cx, cy, sx, sy) => gauss(x, cx, sx) * gauss(y, cy, sy);
     /* helle Felder auf dunklem Grund: hell 0 bis 1, die Ränder ausgefranst */
     const base = (a, b, n) => vmix(Y, A, 0.10 + 0.65 * noise(a, b, n)), patch = (light, a, b, n) => { const e = light + 0.42 * (noise(a * 11, b * 11, n) - 0.5) + 0.2 * (noise(a * 26, b * 26, n + 3) - 0.5), k = sm(0.36, 0.60, e); return vmix(vmix(M, D, 0.25 + 0.6 * noise(a * 5, b * 6, n + 1)), base(a * 6, b * 6, n), k); };
@@ -304,7 +311,7 @@
       legs: [{ cox: [25, -2.6, 9.5], hip: [22.5, -3.2, 13], knee: [11.5, 0.4, 27.5], ank: [-3.5, -4, 31], toe: [-12, 0, 30.5] }, { cox: [38, -2.6, 10.5], hip: [38, -3.2, 14.4], knee: [35, 0.8, 33.5], ank: [23.5, -4, 45.5], toe: [16, 0, 49.5] }, { cox: [51.5, -2.6, 10.2], hip: [53.5, -3.2, 14], knee: [70.5, 0.9, 30.5], ank: [75, -4, 46.5], toe: [77.5, 0, 55] }],
       leg: { wf: 4.7, tf: 1.9, rt: 1.5, rs: 1.0, heel: 0.3, cl: 2.6, cr: 0.52, bow: 0.8 }, hair: { f: 70, t: 130, l: 2.2, lt: 3.6, w: 0.075 },
       lc: { f: (t, c, u) => u < -0.3 ? vmix(P, A, 0.3) : patch(0.95 - 0.95 * L(t, c, 0.50, 0.0, 0.20, 0.62) - 0.95 * sm(0.88, 0.96, t), t * 1.2, c * 0.5, 9), t: t => vmix(vmix(Y, P, 0.35), M, 0.9 * gauss(t, 0.15, 0.06) + 0.45 * sm(0.88, 1, t)), s: t => vmix(vmix(Y, P, 0.25), M, 0.8 * sm(0.5, 0.95, t)) },
-      gills: [24, 36.5, 50.5], an: [48, 1.0], ce: [62, 1.35, 52, 26], fringe: true });
+      gills: [24, 36.5, 50.5], an: [48, 1.0], ce: [62, 1.35, 52, 26], fringe: true, ...pose });
   }
   InsectModel.enlist("perla", { make: perla, box: [-34, -18, 150, 22], home: [-0.45, 0.74], lim: [0.02, 1.45], scene: "creek", deep: 64,
     marks: { head: [8, 3, 3, -0.45, 0.95, 2.7], pronotum: [25, 4, 5, -0.2, 1.05, 2.7], wings: [57, 3.2, 11, 0.1, 0.95, 2.6], gills: [30, -1.5, 15.5, -0.25, 0.55, 3.6], legs: [60, 1.5, 24, 0.05, 0.95, 2.0], claw: [77.5, -13, 55, 1.0, 0.45, 6], body: [80, 3, 2, 0.15, 0.9, 2.7], tails: [128, 2.5, 14, 0.1, 0.75, 1.7] } });
@@ -421,5 +428,5 @@
   }
   InsectModel.enlist("limnephilid", { make: limnephilid, box: [-12, -30, 106, 22], home: [-0.62, 0.42], lim: [0.0, 1.45], scene: "creek", deep: 42,
     marks: { case: [62, 12.5, 4, -0.1, 0.55, 2.0], head: [5, 5, 4, -0.85, 0.45, 4.0], nota: [18, 11, 3, -0.35, 0.85, 3.6], legs: [18, 3, 24, -0.35, 0.55, 2.5], rear: [102, 1.5, 3, 1.05, 0.25, 3.6] } });
-  InsectModel.MADE = Object.assign(InsectModel.MADE || {}, { burrower });
+  InsectModel.MADE = Object.assign(InsectModel.MADE || {}, { burrower, perla });
 })();

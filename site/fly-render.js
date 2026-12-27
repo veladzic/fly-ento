@@ -23,7 +23,7 @@ window.FlyRender = (function () {
       c+=vec3(.55,.36,.2)*box(d,normalize(vec3(.4,-.5,.75)),vec3(1,0,0),vec2(.6,.2),e);return c;}
     vec3 irr(vec3 n){return mix(vec3(.046,.037,.030),vec3(.165,.17,.185),n.y*.5+.5)*uTint;}`;
   const LIGHT = `
-    uniform vec3 uKeyDir,uKeyCol,uAmbDir;uniform mat4 uKeyMat,uAmbMat;uniform sampler2D uKeyTex,uAmbTex;uniform float uAmbOn,uSeed;
+    uniform vec3 uKeyDir,uKeyCol,uAmbDir;uniform mat4 uKeyMat,uAmbMat;uniform sampler2D uKeyTex,uAmbTex;uniform float uAmbOn,uSeed,uLo;
     uniform vec4 uSw;uniform float uTw;
     /* Lichtnetz unter Wasser (nur in der Wasser-Ansicht, flywater.js) */
     float kau(vec3 p){vec2 q=p.xz*.011+p.y*vec2(.005,.003);float n=1.-abs(vn(q+vec2(uTw*.21,uTw*.13))+vn(q*1.6+vec2(5.-uTw*.17,uTw*.19))-1.);return .66+1.25*pow(n,11.);}
@@ -75,16 +75,17 @@ ${fib ? `attribute vec3 aT;
 #endif
 `;
   /* Fasern sind schmale Bänder, die sich zur Kamera drehen und wie runde Haare beleuchtet werden */
+  const FVAR = "centroid varying vec3 vP,vT,vB,vC;centroid varying vec4 vA;centroid varying float vO;"; /* centroid: an schmalen Kanten sonst Werte von außerhalb der Faser, das gibt grelle Punkte */
   const fibVS = depth => `
     ${MORPH(true)}attribute vec4 aA;attribute float aO;attribute vec3 aC;uniform float uPx,uWid;uniform vec3 uSunDir;${SWAY(depth)}
-    varying vec3 vP,vT,vB,vC;varying vec4 vA;varying float vO;
+    ${depth ? "varying vec3 vP,vT,vB,vC;varying vec4 vA;varying float vO;" : FVAR}
     void main(){float h1,j1;vec3 wp=place(POS,vH,vJ),tg=normalize(uSw.x>.5?place(POS+TAN*.8,h1,j1)-wp:mat3(modelMatrix)*TAN);${depth ? "vec3 V=uSunDir;float mw=uPx;" : "vec3 V=normalize(cameraPosition-wp);float mw=uPx*length(cameraPosition-wp);"}
       vec3 b=cross(tg,V);float l=length(b);b=l>1e-4?b/l:normalize(cross(tg,V+vec3(.01,.02,.03)));float tw=aA.y*uWid,w=max(tw,mw);
       wp+=b*aA.x*w*.5;vP=wp;vT=tg;vB=b;vA=vec4(aA.x,aA.z,aA.w,tw/w);vC=aC;vO=aO;gl_Position=projectionMatrix*viewMatrix*vec4(wp,1.);}`;
   const depthFS = HEAD + `varying vec4 vA;uniform float uSeed,uFib;void main(){if(uFib>.5&&h12(gl_FragCoord.xy+uSeed*3.7)>vA.w*(uFib>1.5?.38:1.))discard;gl_FragColor=vec4(1.);}`;
   const fibFS = COMMON + `
-    uniform vec4 uMat;varying vec3 vP,vT,vB,vC;varying vec4 vA;varying float vO;
-    ${CUT}void main(){if(h12(gl_FragCoord.xy+uSeed*5.1+vA.z*91.)>vA.w)discard;cut(vP);
+    uniform vec4 uMat;${FVAR}
+    ${CUT}void main(){if(uLo<.5&&h12(gl_FragCoord.xy+uSeed*5.1+vA.z*91.)>vA.w)discard;cut(vP);
       if(uMat.w>2.5&&h12(gl_FragCoord.yx+uSeed*7.7+vA.z*53.+11.)>mix(.34,.88,vA.x*vA.x))discard;
       vec3 V=normalize(cameraPosition-vP),T=normalize(vT),B=vB;if(dot(B,B)<1e-3)B=cross(T,V)+1e-3;B=normalize(B);vec3 Q=normalize(cross(B,T)+1e-5);if(dot(Q,V)<0.)Q=-Q;float s=clamp(vA.x,-1.,1.);vec3 N=normalize(B*s+Q*sqrt(max(0.,1.-s*s)));
       vec3 alb=clamp(vC,0.,1.)*(.86+.28*clamp(vA.z,0.,1.));vec3 L=uKeyDir;
@@ -97,7 +98,7 @@ ${fib ? `attribute vec3 aT;
       float s1=pow(sqrt(max(0.,1.-pow(dot(T1,H),2.))),uMat.y*3.),s2=pow(sqrt(max(0.,1.-pow(dot(T2,H),2.))),uMat.y*.8);
       vec3 spec=(uMat.w>1.5&&uMat.w<2.5?mix(alb*.55,vec3(.30),.3):vec3(.30))*s1*uMat.x+sqrt(alb)*.32*s2*uMat.x;float bt=pow(clamp(dot(-V,L)*.5+.5,0.,1.),3.)*sTL;vec3 tr=alb*sqrt(alb)*bt*uMat.z*1.2;
       vec3 c=uKeyCol*sh*(alb*dif*tint+spec*smoothstep(-.2,.3,dot(Q,L)+.4)+tr);
-      vec3 am=irr(N);float ao=clamp(vO,0.,1.);if(uAmbOn>.5){float as=shad(uAmbTex,uAmbMat,vP,bi,.22,.0011);float sA=sqrt(max(0.,1.-pow(dot(T,uAmbDir),2.)));ao*=mix(.10,1.,as)*(.55+.65*sA)*1.12;}else ao*=.62;
+      vec3 am=irr(N);float ao=clamp(vO,0.,1.);if(uAmbOn>.5){float as=shad(uAmbTex,uAmbMat,vP,bi,.22,.0011);float sA=sqrt(max(0.,1.-pow(dot(T,uAmbDir),2.)));ao*=uLo>.5?mix(.5,1.,as)*1.18:mix(.10,1.,as)*(.55+.65*sA)*1.12;}else ao*=.62;
       c+=am*ao*(alb*tint*(1.+.25*uMat.z)+env(reflect(-V,N),.6)*.035*uMat.x);
       float rs=sqrt(max(0.,1.-pow(dot(T,normalize(RIM+V)),2.)));c+=vec3(.50,.68,.95)*(pow(rs,30.)*.13*min(uMat.x,1.2)+alb*uMat.z*.34*pow(clamp(dot(-V,RIM)*.5+.5,0.,1.),2.))*ao;
       /* Glitzer-Dubbing: jede Faser ist ein verdrehter Folienstreifen. Ihre Flächen spiegeln Lampe und Gegenlicht nur in einem schmalen Winkel (Funkeln), die Farbe hängt vom Blickwinkel ab */
@@ -105,16 +106,21 @@ ${fib ? `attribute vec3 aT;
         float mx=max(alb.r,max(alb.g,alb.b));vec3 ir=.5+.5*cos(6.283*(dot(F,V)*1.3+vA.z*1.9+vec3(0.,.33,.67)));vec3 tn=mix(alb/max(mx,.05),ir*ir*1.5,.45)*(.32+.68*mx);
         float oc=mix(.30,1.,sh)*(.25+.75*ao);c*=.60;c+=tn*env(reflect(-V,F),.03)*.27*oc;
         c+=(tn*1.3+.10)*uKeyCol*pow(max(dot(F,H),0.),90.)*13.*mix(.10,1.,sh);c+=(tn+.10)*vec3(.7,.85,1.)*pow(max(dot(F,normalize(RIM+V)),0.),80.)*6.*oc;}
-      if(uFo.x>.5&&vP.y<0.)c=tauch(c,vP);gl_FragColor=vec4(c,1.);}`;
+      if(uFo.x>.5&&vP.y<0.)c=tauch(c,vP);gl_FragColor=vec4(c,uLo>.5?vA.w:1.);}`;
   /* Insekten: Farbe je Punkt (vC.rgb), vC.a = Glanz (Chitin) oder Deckkraft (Haut, Flügel), beim Stein 2 = trocken. Chitin ist nass, leicht durchscheinend und fein genarbt, mit uCol.x = 1 glatter.
      Flügel: dünne Haut, die auch dort spiegelt, wo sie klar ist, mit zartem Farbschimmer; uCol = Schimmer, Glanz, Faltentiefe, uStripe = Nummer (jeder Flügel würfelt für sich).
      Wasser: Spiegel mit Wellen, darunter unscharf der Grund, auf den das Tier seinen Schatten wirft */
   const PAINT = `float fb(vec3 p){p=mat3(.36,.48,-.8,-.8,.6,0.,.48,.64,.6)*p;float s=vn3(p);p=mat3(.6,0.,.8,.64,.6,-.48,-.48,.8,.36)*p*2.13+5.;return s*.62+vn3(p)*.38;}
-  vec3 wing(vec3 V,vec3 N){vec3 L=uKeyDir,a=vC.rgb;float n1=vn3(vL*.16+4.),n2=vn3(vL*.9+9.);vec3 M=normalize(N+(vec3(n1,vn3(vL*.16+21.),vn3(vL*.16+37.))-.5)*uCol.z+(vec3(n2,vn3(vL*.9+23.),vn3(vL*.9+41.))-.5)*uCol.z*.35);if(dot(M,V)<.02)M=N;
+  float gA=1.; /* Deckkraft: Wasserspiegel, und in Bewegung (uLo = 1) auch Haut und Flügel */
+  vec3 wing(vec3 V,vec3 N){vec3 L=uKeyDir,a=vC.rgb;float dk=vC.a;
+#ifdef MORPH
+    a=mix(a,uNeu.rgb*1.05,uNeu.w);dk=mix(dk,.94,uNeu.w);
+#endif
+    float n1=vn3(vL*.16+4.),n2=vn3(vL*.9+9.);vec3 M=normalize(N+(vec3(n1,vn3(vL*.16+21.),vn3(vL*.16+37.))-.5)*uCol.z+(vec3(n2,vn3(vL*.9+23.),vn3(vL*.9+41.))-.5)*uCol.z*.35);if(dot(M,V)<.02)M=N;
     float nv=max(dot(M,V),0.),F=min(1.,(.05+.95*pow(1.-nv,5.))*1.7),sh=shad(uKeyTex,uKeyMat,vP+N*.25,.30,.12,.0011),as=uAmbOn>.5?shad(uAmbTex,uAmbMat,vP+N*.25,.30,.28,.0011):.6,bt=pow(clamp(dot(-V,L)*.5+.5,0.,1.),2.);
     vec3 ir=.5+.5*cos(6.283*((.55+n1*1.1+n2*.18)*(.55+nv)*1.25+vec3(0.,.33,.67))),R=env(reflect(-V,M),.05)*F*.55*uCol.y+uKeyCol*sh*pow(max(dot(M,normalize(L+V)),0.),110.)*.75*uCol.y;R*=mix(vec3(1.),ir*1.8,uCol.x);
-    vec3 D=a*(uKeyCol*sh*(max(dot(N,L),0.)*.62+.16)+irr(N)*as*(.35+.65*abs(dot(N,uAmbDir)))*1.3)+a*sqrt(a)*uKeyCol*sh*(.42*max(-dot(N,L),0.)+.45*bt);
-    float op=1.-(1.-vC.a)*(1.-min(.92,max(R.r,max(R.g,R.b))));if(fract(h12(gl_FragCoord.xy+7.+uStripe*13.)+uSeed*(.618034+uStripe*.0917))>op)discard;return (D*vC.a+R)/max(op,.02);}
+    vec3 D=a*(uKeyCol*sh*(max(dot(N,L),0.)*.62+.16)+irr(N)*(uLo>.5?(.5+.5*as)*.9:as*(.35+.65*abs(dot(N,uAmbDir)))*1.3))+a*sqrt(a)*uKeyCol*sh*(.42*max(-dot(N,L),0.)+.45*bt);
+    float op=1.-(1.-dk)*(1.-min(.92,max(R.r,max(R.g,R.b))));if(uLo>.5)gA=op+(h12(gl_FragCoord.xy+7.+uStripe*13.)-.5)*.24;else if(fract(h12(gl_FragCoord.xy+7.+uStripe*13.)+uSeed*(.618034+uStripe*.0917))>op)discard;return (D*dk+R)/max(op,.02);}
   vec3 water(vec3 V,vec3 N){vec3 p=vL*.021,q=vL*.060;float r=length(vL.xz-vec2(45.,0.));vec2 rg=(vL.xz-vec2(45.,0.))/max(r,1.);N=normalize(N+vec3(fb(p+3.)-.5,0.,fb(p+20.)-.5)*.20+vec3(fb(q+7.)-.5,0.,fb(q+31.)-.5)*.07+vec3(rg.x,0.,rg.y)*.035*sin(r*.17)*exp(-r*.0055));float nv=max(dot(N,V),0.),F=.02+.98*pow(1.-nv,5.);
     vec3 T=refract(-V,N,.75),b=vP+T*(52./max(.2,-T.y));float g=vn3(vec3(b.xz*.0085,1.)),h=vn3(vec3(b.xz*.019,5.)),k=smoothstep(.25,.80,h);vec3 a=mix(vec3(.022,.027,.015),vec3(.098,.090,.050),k*.65+g*.35)*(.45+1.*g);
     float s0=0.;for(int i=0;i<4;i++){float t=6.283*(h12(gl_FragCoord.xy+uSeed*3.1)+float(i)*.25);s0+=shad(uKeyTex,uKeyMat,b+vec3(cos(t),0.,sin(t))*(2.5+2.*float(i)),.3,.3,.006);}
@@ -122,17 +128,19 @@ ${fib ? `attribute vec3 aT;
     float sky=smoothstep(.52,.86,R.y+.34*(vn3(R*4.+3.)-.5)+.10*(vn3(R*11.)-.5));vec3 e=mix(vec3(.10,.15,.07),vec3(1.9,2.3,2.5),sky);float sh=shad(uKeyTex,uKeyMat,vP+vec3(0.,.2,0.),.3,.35,.0011),as=uAmbOn>.5?shad(uAmbTex,uAmbMat,vP+vec3(0.,.3,0.),.3,.28,.0011):1.;
     return c*(1.-F)+e*F*mix(.35,1.,as)+uKeyCol*sh*pow(max(dot(N,normalize(uKeyDir+V)),0.),520.)*2.6;}
   /* Wasserspiegel im Schnitt: spiegelt Ufer und Himmel, bei flachem Blick stark, von oben kaum; sonst sieht man hindurch. Vorn hört er an der Schnittkante auf, dort leuchtet ein schmaler Rand */
-  float gA=1.;vec3 film(vec3 V,vec3 N){vec2 q=vP.xz-uFm.xy;float st=1./max(V.y,.05),e=dot(q,uFm.zw)-uFo.y+(vn(vec2(dot(q,vec2(-uFm.w,uFm.z))*.021,uTw*.5+3.))*1.5+vn(vec2(dot(q,vec2(-uFm.w,uFm.z))*.060,9.-uTw*.6))*.7-1.1)*st;if(e>0.)discard;float R1=length(q),am=exp(-R1*.0011);
+  vec3 film(vec3 V,vec3 N){vec2 q=vP.xz-uFm.xy;float st=1./max(V.y,.05),e=dot(q,uFm.zw)-uFo.y+(vn(vec2(dot(q,vec2(-uFm.w,uFm.z))*.021,uTw*.5+3.))*1.5+vn(vec2(dot(q,vec2(-uFm.w,uFm.z))*.060,9.-uTw*.6))*.7-1.1)*st;if(e>0.)discard;float R1=length(q),am=exp(-R1*.0011);
     vec2 u=vP.xz;float w1=vn3(vec3(u*.014,uTw*.25)),w2=vn3(vec3(u.yx*.037+7.,uTw*.4)),w3=vn3(vec3(u*.014+31.,uTw*.25)),w4=vn3(vec3(u.yx*.037+57.,uTw*.4)),w5=vn3(vec3(u*.11+17.,uTw*.8));N=normalize(N+vec3((w1-.5)*.10+(w2-.5)*.07+(w5-.5)*.018,0.,(w3-.5)*.12+(w4-.5)*.09+(w5-.5)*.03)*am);
     float nv=max(dot(N,V),.02),F=.02+.98*pow(1.-nv,5.);vec3 R=reflect(-V,N);R.y=abs(R.y);float sh=shad(uKeyTex,uKeyMat,vP+vec3(0.,.2,0.),.3,.35,.0011),as=uAmbOn>.5?shad(uAmbTex,uAmbMat,vP+vec3(0.,.3,0.),.3,.28,.0011):1.;
-    vec3 c=ufer(R)*.62*mix(.35,1.,as),g=uKeyCol*sh*pow(max(dot(N,normalize(uKeyDir+V)),0.),420.)*1.6;gA=F;
+    vec3 c=ufer(R)*.62*mix(.35,1.,uLo>.5?.6+.4*as:as),g=uKeyCol*sh*pow(max(dot(N,normalize(uKeyDir+V)),0.),420.)*1.6;gA=F;
     /* Rand an der Schnittkante: oben hell, darunter ein dunkler Strich */
     float z=-e/st,hl=smoothstep(2.3,1.5,z)*smoothstep(.55,1.05,z),dk=smoothstep(.75,.35,z);c=mix(c,vec3(.55,.74,.68),hl*.75);gA=mix(gA,.85,hl);c=mix(c,vec3(.010,.030,.026),dk);gA=mix(gA,.80,dk);
     float t=max(g.r,max(g.g,g.b));c+=g/max(gA,.05);gA=clamp(gA+t*.2,0.,1.);return c;}
   vec3 paint(){vec3 V=normalize(cameraPosition-vP),N=normalize(vN);if(dot(N,V)<0.)N=-N;if(uKind==19)return film(V,N);if(uKind==18)return wing(V,N);if(uKind==17)return water(V,N);vec3 L=uKeyDir,a=vC.rgb,M;float gl=vC.a,dry=0.,gas=0.;
 #ifdef MORPH
-    /* Nymphenhaut beim Schlupf: uCol = Kopf und Beine leer (0–1), bis wohin der Körper noch drinsteckt, Körperlänge des weichen Übergangs; uStripe = Gasschicht unter der Haut. Leere Haut ist hell und durchsichtig */
-    if(uKind==16){float leer=max(smoothstep(-uCol.z,uCol.z,vL.x-uCol.y),uCol.x*max(1.-smoothstep(18.,30.,vL.x),smoothstep(8.5,12.,abs(vL.z))));if(h12(gl_FragCoord.xy+uSeed*6.3+7.)>mix(.985,vC.a,leer))discard;a=mix(a,a*1.35+vec3(.105,.070,.034),leer);gas=uStripe*(1.-leer);gl=.55;}
+    /* Nymphenhaut beim Schlupf: uCol = Kopf und Beine leer (0–1), bis wohin der Körper noch drinsteckt, Körperlänge des weichen Übergangs; uStripe = Gasschicht unter der Haut, unter null: feste Haut, die kaum aufhellt. Leere Haut ist hell und durchsichtig */
+    if(uKind==16){float leer=max(smoothstep(-uCol.z,uCol.z,vL.x-uCol.y),uCol.x*max(1.-smoothstep(18.,30.,vL.x),smoothstep(8.5,12.,abs(vL.z))));float dk=mix(.985,vC.a,leer),h=h12(gl_FragCoord.xy+uSeed*6.3+7.);if(uLo>.5)gA=dk+(h-.5)*.24*leer;else if(h>dk)discard;a=mix(a,mix(a,a*1.35+vec3(.105,.070,.034),1.+min(uStripe,0.)),leer);gas=max(uStripe,0.)*(1.-leer);gl=.55;}
+    /* frisch geschlüpft: uNeu = blasse Farbe und wie viel davon, die Zeichnung scheint noch schwach durch */
+    if(uKind==14&&gl<1.5)a=mix(a,uNeu.rgb*(.62+.38*smoothstep(.0,.16,dot(a,vec3(.3,.55,.15)))),uNeu.w);
 #else
     if(uKind==16&&h12(gl_FragCoord.xy+uSeed*6.3+7.)>vC.a)discard;
 #endif
@@ -147,16 +155,16 @@ ${fib ? `attribute vec3 aT;
 #endif
     if(horn){float g=fb(vL*1.5),h=fb(vL*5.5+3.),gn=uCol.x>.9?.38:1.;a*=mix(1.,.52+.55*g+.42*h,gn);a*=1.-.35*gn*smoothstep(.60,.72,fb(vL*3.1+50.));M=normalize(N+(vec3(g,fb(vL*1.5+7.),fb(vL*1.5+15.))-.5)*.10);N=normalize(M+(vec3(h,fb(vL*5.5+27.),fb(vL*5.5+35.))-.5)*.26*gn);}else M=N;
     vec3 H=normalize(L+V),R=reflect(-V,M);float nv=max(dot(N,V),0.),fr=pow(1.-nv,5.),sh=shad(uKeyTex,uKeyMat,vP+N*.25,.30,uKind==16?.12:.35,.0011),ao=.72,oc=.8;
-    if(uAmbOn>.5){float as=shad(uAmbTex,uAmbMat,vP+N*.25,.30,.28,.0011);ao=as*max(dot(N,uAmbDir),0.)*2.;if(uKind==16)ao=as*(.35+.65*abs(dot(N,uAmbDir)))*1.3;oc=mix(.35,1.,shad(uAmbTex,uAmbMat,vP+N*.3,.3,.2,.002));}
+    if(uAmbOn>.5){float as=shad(uAmbTex,uAmbMat,vP+N*.25,.30,.28,.0011);ao=as*max(dot(N,uAmbDir),0.)*2.;if(uKind==16)ao=as*(.35+.65*abs(dot(N,uAmbDir)))*1.3;if(uLo>.5)ao=(.45+.55*as)*(uKind==16?.9:.53+.48*N.y);oc=mix(.35,1.,shad(uAmbTex,uAmbMat,vP+N*.3,.3,.2,.002));}
     if(uFo.x>.5&&vP.y<0.)sh*=kau(vP);if(uKind==15)sh*=mix(.92,kau(vP*vec3(2.4,1.,2.4)),dry>.5?0.:vC.a<.5?.45:1.);
     float wr=uKind==16?.45:uKind==14?.20:.08,d=max(dot(N,L),0.)*(1.-wr)+max(dot(N,L)*.5+.5,0.)*wr;vec3 c=a*(uKeyCol*sh*d+irr(N)*ao);
     float bt=pow(clamp(dot(-V,L)*.5+.5,0.,1.),2.);if(uKind==16)c+=a*sqrt(a)*uKeyCol*sh*(.30*max(-dot(N,L)*sign(dot(N,V)),0.)+.55*bt);if(uKind==14)c+=a*sqrt(a)*uKeyCol*(.10+.25*bt)*mix(.3,1.,sh)*(1.-nv*.6);
     c+=env(R,uKind==15?.45:.16)*(.030+.55*fr)*oc*gl+uKeyCol*sh*(pow(max(dot(M,H),0.),uKind==15?28.:170.)*(uKind==15?.10:.62)+pow(max(dot(M,H),0.),24.)*.085)*gl;
     c+=a*vec3(.5,.68,.95)*pow(max(0.,dot(N,RIM)),1.5)*.5*oc;if(gas>0.)c+=mix(vec3(.10,.115,.10),env(R,.10),.5)*vec3(.92,1.,1.04)*gas*(.10+.55*pow(1.-nv,2.))*mix(.5,1.,sh);
     if(uFo.x>.5&&vP.y<0.)c=tauch(c,vP);return c;}`;
-  const solVS = `${MORPH()}attribute vec2 aU;varying vec3 vP,vN,vL;varying vec2 vU;
+  const solVS = `${MORPH()}attribute vec2 aU;centroid varying vec3 vP,vN,vL;centroid varying vec2 vU;
 #ifdef PAINT
-attribute vec4 aC;varying vec4 vC;
+attribute vec4 aC;centroid varying vec4 vC;
 #endif
 #ifdef MORPH
 attribute vec3 aNa,aNb,aL;
@@ -181,9 +189,12 @@ vec3 q=place(POS,vH,vJ);vP=q;vL=REST;vN=mat3(modelMatrix)*NOR;if(uMi>.5)vN.y=-vN
 #else
     uniform int uKind;
 #endif
-    uniform float uBig,uStripe;varying vec3 vP,vN,vL;varying vec2 vU;${CUT}
+    uniform float uBig,uStripe;centroid varying vec3 vP,vN,vL;centroid varying vec2 vU;${CUT}
+#ifdef MORPH
+uniform vec4 uNeu;
+#endif
 #ifdef PAINT
-varying vec4 vC;${PAINT}
+centroid varying vec4 vC;${PAINT}
 #endif
     void main(){cut(vP);
 #ifdef PAINT
@@ -312,7 +323,7 @@ vec3 V=normalize(cameraPosition-vP),N=normalize(vN);if(dot(N,V)<0.)N=-N;vec3 L=u
   let ren = null, W = 0, H = 0, rtM, rtP, rtA, rtB, big, small, quadCam, quadScene, quad, blendMat, outMat, F32 = true, dead = false, lost = 0, bad = 0, eco = 1, again = 0, idle = 0;
   let made = 100; /* Rechenzeit der letzten Fliege in ms: danach richtet sich, wie oft beim Ziehen neu gerechnet wird */
   const cache = new Map(), depthMats = {}, sunDir = { value: new T3.Vector3() }, shPx = { value: 0 };
-  const U = { uKeyDir: { value: new T3.Vector3() }, uKeyCol: { value: new T3.Vector3(2.0, 1.80, 1.52) }, uAmbDir: { value: new T3.Vector3(0, 1, 0) }, uKeyMat: { value: new T3.Matrix4() }, uAmbMat: { value: new T3.Matrix4() }, uKeyTex: { value: null }, uAmbTex: { value: null }, uAmbOn: { value: 1 }, uSeed: { value: 0 }, uPx: { value: 0 }, uInvVP: { value: new T3.Matrix4() }, uAsp: { value: 1 }, uTint: { value: new T3.Vector3(1, 1, 1) },
+  const U = { uKeyDir: { value: new T3.Vector3() }, uKeyCol: { value: new T3.Vector3(2.0, 1.80, 1.52) }, uAmbDir: { value: new T3.Vector3(0, 1, 0) }, uKeyMat: { value: new T3.Matrix4() }, uAmbMat: { value: new T3.Matrix4() }, uKeyTex: { value: null }, uAmbTex: { value: null }, uAmbOn: { value: 1 }, uSeed: { value: 0 }, uLo: { value: 0 }, uPx: { value: 0 }, uInvVP: { value: new T3.Matrix4() }, uAsp: { value: 1 }, uTint: { value: new T3.Vector3(1, 1, 1) },
     uSw: { value: new T3.Vector4() }, uWv: { value: new T3.Vector4() }, uFl: { value: new T3.Vector3() }, uPv: { value: new T3.Vector3() }, uRe: { value: new T3.Vector2() }, uWo: { value: new T3.Vector2() }, uMi: { value: 0 }, uTw: { value: 0 }, uFm: { value: new T3.Vector4(0, 0, 0, 1) }, uFo: { value: new T3.Vector3() } };
   const moveU = { uSw: U.uSw, uWv: U.uWv, uFl: U.uFl, uPv: U.uPv, uRe: U.uRe, uWo: U.uWo, uMi: U.uMi, uTw: U.uTw };
   /* Kann dieses Gerät in Bilder mit Kommazahlen zeichnen? Einmal prüfen, bevor etwas umgebaut wird */
@@ -355,7 +366,7 @@ vec3 V=normalize(cameraPosition-vP),N=normalize(vN);if(dot(N,V)<0.)N=-N;vec3 L=u
     const me = new T3.Mesh(g, new T3.ShaderMaterial({ defines: uK ? { MORPH: 1 } : {}, vertexShader: fibVS(false), fragmentShader: fibFS, uniforms: Object.assign({}, U, uK ? { uK } : {}, { uMat: { value: new T3.Vector4(...(FIB[name] || FIB.fur)) }, uWid: { value: 1 } }), side: T3.DoubleSide })); me.frustumCulled = false; const d = depthMat(true, name === "ice", false, uK); d.uniforms.uWid = me.material.uniforms.uWid; me.userData = { depth: d, own: true }; return me;
   }
   function solidMesh(s, list, isBig, uK) {
-    const k = KIND[s.mat], col = Array.isArray(s.color) ? s.color : FM.lin(s.color), u = Object.assign({}, U, { uCol: { value: new T3.Vector3(...col) }, uKind: { value: k }, uBig: { value: isBig ? 1 : 0 }, uStripe: { value: s.stripe || 0 } }, uK ? { uK } : {});
+    const k = KIND[s.mat], col = Array.isArray(s.color) ? s.color : FM.lin(s.color), u = Object.assign({}, U, { uCol: { value: new T3.Vector3(...col) }, uKind: { value: k }, uBig: { value: isBig ? 1 : 0 }, uStripe: { value: s.stripe || 0 } }, uK ? { uK, uNeu: { value: new T3.Vector4(0, 0, 0, 0) } } : {});
     const m = new T3.Mesh(geoOf(s.geo), new T3.ShaderMaterial({ vertexShader: solVS, fragmentShader: solFS, uniforms: u, defines: Object.assign(s.geo.c ? { PAINT: 1, KIND: k } : {}, uK ? { MORPH: 1 } : {}), side: T3.DoubleSide, transparent: k === 2 || k === 19, blending: k === 2 ? T3.AdditiveBlending : k === 19 ? T3.NormalBlending : T3.NoBlending, depthWrite: k !== 2 && k !== 19 })); m.frustumCulled = false;
     if (k === 2 || k === 19) m.renderOrder = 5; if (uK) { if (k !== 19) m.userData = { depth: depthMat(false, false, k === 18 || k === 16, uK), own: true }; } else if (k === 18) m.userData.depth = depthMats.wing || (depthMats.wing = depthMat(false, false, true)); else if (k !== 17) m.userData.depth = depthMats.solid || (depthMats.solid = depthMat(false)); list.push(m);
   }
@@ -373,7 +384,7 @@ vec3 V=normalize(cameraPosition-vP),N=normalize(vN);if(dot(N,V)<0.)N=-N;vec3 L=u
   function rig(m, meshes) {
     const T = {}, fa = (a, n, u) => new T3.BufferAttribute(a, n, u); for (const k in m.tracks) T[k] = { ...m.tracks[k], uK: { value: new T3.Vector3(0, 1, 0) }, i: -1, L: [] };
     for (const b of m.batches) { const q = T[b.track], g = new T3.BufferGeometry(), K = b.keys.map(k => ({ P: fa(k.p, 3), N: fa(k.t, 3) })); [["aA", b.a, 4], ["aO", b.b, 1], ["aC", b.c, 3]].forEach(a => g.setAttribute(a[0], fa(a[1], a[2]))); g.setIndex(fa(b.i, 1)); const me = fibMesh(g, b.name, q.uK); q.L.push({ me, g, K, n: "aT" }); meshes.push(me); }
-    for (const s of m.solids) { const q = T[s.track], K = s.keys.map(k => ({ P: fa(k.p, 3), N: fa(k.n, 4, true) })), l = []; solidMesh({ mat: s.mat, color: s.color, stripe: s.stripe, geo: { p: [0, 0, 0], n: [0, 1, 0], u: [0, 0], c: [0, 0, 0, 0], i: [0, 0, 0] } }, l, 0, q.uK); const me = l[0], g = me.geometry; g.setAttribute("aU", fa(s.u, 2)); g.setAttribute("aC", fa(s.c, 4)); g.setIndex(fa(s.i, 1)); g.setAttribute("aL", s.rest == null ? K[0].P : K[s.rest].P); q.L.push({ me, g, K, n: "normal", tune: s.tune }); meshes.push(me); }
+    for (const s of m.solids) { const q = T[s.track], K = s.keys.map(k => ({ P: fa(k.p, 3), N: fa(k.n, 4, true) })), l = []; solidMesh({ mat: s.mat, color: s.color, stripe: s.stripe, geo: { p: [0, 0, 0], n: [0, 1, 0], u: [0, 0], c: [0, 0, 0, 0], i: [0, 0, 0] } }, l, 0, q.uK); const me = l[0], g = me.geometry; g.setAttribute("aU", fa(s.u, 2)); g.setAttribute("aC", fa(s.c, 4)); g.setIndex(fa(s.i, 1)); g.setAttribute("aL", s.rest == null ? K[0].P : K[s.rest].P); q.L.push({ me, g, K, n: "normal", tune: s.tune, tint: s.tint }); meshes.push(me); }
     return T;
   }
   function pose(F, t) {
@@ -382,7 +393,7 @@ vec3 V=normalize(cameraPosition-vP),N=normalize(vN);if(dot(N,V)<0.)N=-N;vec3 L=u
       if (n < 2) q.uK.value.set(0, 1, 0); else if (q.lin) q.uK.value.set(0, 1 - f, f); else q.uK.value.set(0.5 * (0.5 - f) * (0.5 - f), 0.75 - f * f, 0.5 * (0.5 + f) * (0.5 + f)); const mt = q.mat && q.mat(t), a = Math.max(0, i - 1), b = Math.min(n - 1, i + 1);
       for (const o of q.L) { if (q.i !== i) { const N = o.n === "aT" ? ["aT", "aTa", "aTb"] : ["normal", "aNa", "aNb"]; [i, a, b].forEach((j, z) => { o.g.setAttribute(["position", "aPa", "aPb"][z], o.K[j].P); o.g.setAttribute(N[z], o.K[j].N); }); }
         if (mt) { o.me.matrixAutoUpdate = false; o.me.matrix.compose(V.set(mt[0], mt[1], mt[2]), Q.setFromAxisAngle(Z, mt[3]), new T3.Vector3(mt[4], mt[4], mt[4])); o.me.matrixWorldNeedsUpdate = true; }
-        if (o.tune) { const c = o.tune(t), u = o.me.material.uniforms; u.uCol.value.set(c[0], c[1], c[2]); if (c[3] != null) u.uStripe.value = c[3]; } }
+        if (o.tune) { const c = o.tune(t), u = o.me.material.uniforms; u.uCol.value.set(c[0], c[1], c[2]); if (c[3] != null) u.uStripe.value = c[3]; } if (o.tint) o.me.material.uniforms.uNeu.value.set(...o.tint(t)); }
       q.i = i; }
     if (F.frontAt) F.front = F.frontAt(t);
     if (F.boxAt) { const b = F.box = F.boxAt(t); F.c.set((b[0] + b[2]) / 2, (b[1] + b[3]) / 2, 0); }
@@ -409,7 +420,7 @@ vec3 V=normalize(cameraPosition-vP),N=normalize(vN);if(dot(N,V)<0.)N=-N;vec3 L=u
     if (!tracks) m.solids.forEach(s => solidMesh(s, meshes)); if (m.vise) viseOf(m.vise.p, vise);
     const bg = new T3.Mesh(new T3.PlaneGeometry(2, 2), bgMat()); bg.frustumCulled = false; bg.renderOrder = -10;
     meshes.concat(vise, [bg]).forEach(x => scene.add(x));
-    return { pick: tracks ? null : pickOf(m), tracks, boxAt: m.boxAt, frontAt: m.frontAt, t: -1, tw: 0, mix: 0, scene, meshes, vise, bg, box, c: new T3.Vector3((box[0] + box[2]) / 2, (box[1] + box[3]) / 2, 0), r: m.reach || Math.max(80, Math.hypot(box[2] - box[0], box[3] - box[1]) / 2), flat: all.flat, deep: all.deep, strands: m.strands, sc: m.scene, home: m.home, lim: m.lim };
+    return { pick: tracks ? null : pickOf(m), tracks, boxAt: m.boxAt, frontAt: m.frontAt, t: -1, tw: 0, skip: 0, scene, meshes, vise, bg, box, c: new T3.Vector3((box[0] + box[2]) / 2, (box[1] + box[3]) / 2, 0), r: m.reach || Math.max(80, Math.hypot(box[2] - box[0], box[3] - box[1]) / 2), flat: all.flat, deep: all.deep, strands: m.strands, sc: m.scene, home: m.home, lim: m.lim };
   }
   /* ---------- Welches Bauteil liegt wo? ----------
      Punkte aller Fasern und Flächen in ein grobes Raster werfen: je Feld das vorderste Teil und eine Liste aller Teile dort */
@@ -434,26 +445,34 @@ vec3 V=normalize(cameraPosition-vP),N=normalize(vN);if(dot(N,V)<0.)N=-N;vec3 L=u
   const halton = (i, b) => { let f = 1, r = 0; while (i > 0) { f /= b; r += f * (i % b); i = Math.floor(i / b); } return r; };
   const lightCam = new T3.OrthographicCamera(-1, 1, 1, -1, 1, 601), KEY = new T3.Vector3(-0.58, 0.70, 0.36).normalize(), KA = new T3.Vector3(0, 1, 0).cross(KEY).normalize(), KB = new T3.Vector3().copy(KEY).cross(KA);
   function shadowPass(F, rt, mat, dir) {
-    const R = F.r + 14, up = Math.abs(dir.y) > 0.95; lightCam.left = lightCam.bottom = -R; lightCam.right = lightCam.top = R; lightCam.position.copy(F.c).addScaledVector(dir, 300); lightCam.up.set(up ? 1 : 0, up ? 0 : 1, 0); lightCam.lookAt(F.c); lightCam.updateMatrixWorld(); lightCam.updateProjectionMatrix(); mat.multiplyMatrices(lightCam.projectionMatrix, lightCam.matrixWorldInverse); sunDir.value.copy(dir); shPx.value = 2 * R / rt.width;
+    const R = F.r + 14, up = Math.abs(dir.y) > 0.95; lightCam.left = lightCam.bottom = -R; lightCam.right = lightCam.top = R; lightCam.position.copy(F.c).addScaledVector(dir, 300); lightCam.up.set(up ? 1 : 0, up ? 0 : 1, 0); lightCam.lookAt(F.c); lightCam.updateMatrixWorld();
+    /* Schattenbild auf ganze Punkte einrasten: sonst flimmern die Schatten, wenn der Ausschnitt mitwandert */
+    if (F.tracks) { const e = lightCam.matrixWorld.elements, q = 2 * R / rt.width; for (const k of [0, 4]) { const x = F.c.x * e[k] + F.c.y * e[k + 1] + F.c.z * e[k + 2], d = Math.round(x / q) * q - x; lightCam.position.x += e[k] * d; lightCam.position.y += e[k + 1] * d; lightCam.position.z += e[k + 2] * d; } lightCam.updateMatrixWorld(); }
+    lightCam.updateProjectionMatrix(); mat.multiplyMatrices(lightCam.projectionMatrix, lightCam.matrixWorldInverse); sunDir.value.copy(dir); shPx.value = 2 * R / rt.width;
     const all = F.scene.children, keep = all.map(m => m.material), seen = all.map(m => m.visible); all.forEach((m, i) => { m.visible = seen[i] && !!m.userData.depth; if (m.visible) m.material = m.userData.depth; }); ren.setRenderTarget(rt); ren.clear(); ren.render(F.scene, lightCam); all.forEach((m, i) => { m.material = keep[i]; m.visible = seen[i]; });
   }
   /* Versatz der Teilbilder in Bildpunkten: glättet Kanten; ein ganzer Punkt macht das stehende Bild sichtbar weicher als das bewegte */
   const JIT = 0.7;
   /* mir = -1: von der Rückseite gesehen (Bindemodus, Öhr rechts wie bei den Techniken), das Hauptlicht kommt mit herum */
   let mir = 1;
+  /* feste Lichtrichtungen für bewegte Tiere: Versatz der Lampe, Richtung des Himmels */
+  const CALM_DIR = [[0, 0, 0.22, 0.94, 0.26], [0.05, 0.03, -0.62, 0.62, 0.48], [-0.05, 0.03, 0.66, 0.60, -0.45], [0, -0.06, -0.30, 0.70, -0.65]];
   /* Ein Teilbild; n = laufende Nummer, lo = beim Drehen */
   function pass(F, cam, n, lo) {
     /* Schnitt durch den Wasserspiegel: die vordere Kante steht quer zum Blick. Von oben gibt es keinen Schnitt, dann reicht das Wasser bis vorn */
     const film = F.sc === "film", tw = U.uTw.value; U.uFo.value.x = film ? 1 : 0; if (film) { const p = cam.position, dx = p.x - F.c.x, dz = p.z, l = Math.hypot(dx, dz) || 1, e = clamp((Math.atan2(p.y, l) - 0.34) / 0.4, 0, 1); U.uFm.value.set(F.c.x, 0, dx / l, dz / l); U.uFo.value.y = (F.front || 47) + 600 * e * e; U.uTw.value = F.tw; }
     const sm = lo ? small : big, rt = lo ? rtM : rtP; U.uKeyTex.value = sm[0].depthTexture; U.uAmbTex.value = sm[1].depthTexture; U.uSeed.value = n % 997;
     F.meshes.forEach(m => { const d = m.geometry.userData; if (d && d.full) { m.geometry.setDrawRange(0, lo ? d.cut : d.full); m.material.uniforms.uWid.value = lo ? d.wide : 1; } });
-    const kr = Math.sqrt(halton(n, 2)) * 0.08, ka = halton(n, 3) * TAU; U.uKeyDir.value.copy(KEY).addScaledVector(KA, Math.cos(ka) * kr).addScaledVector(KB, Math.sin(ka) * kr).normalize(); U.uKeyDir.value.z *= mir; const live = F.live; if (live) U.uKeyDir.value.copy(live.key); shadowPass(F, sm[0], U.uKeyMat.value, U.uKeyDir.value);
-    { const y = -0.55 + 1.55 * Math.sqrt(halton(n, 5)), q = Math.sqrt(Math.max(0, 1 - y * y)), h = halton(n, 7) * TAU; U.uAmbDir.value.set(q * Math.cos(h), y, q * Math.sin(h)).normalize(); if (live) U.uAmbDir.value.copy(live.amb); shadowPass(F, sm[1], U.uAmbMat.value, U.uAmbDir.value); }
+    const kr = Math.sqrt(halton(n, 2)) * 0.08, ka = halton(n, 3) * TAU; U.uKeyDir.value.copy(KEY).addScaledVector(KA, Math.cos(ka) * kr).addScaledVector(KB, Math.sin(ka) * kr).normalize(); U.uKeyDir.value.z *= mir; const live = F.live; if (live) U.uKeyDir.value.copy(live.key);
+    /* Schlupf in Bewegung: Licht, Rauschen und Schatten bleiben von Bild zu Bild gleich und nichts scheint nach, sonst wackelt und verschmiert es. skip: von den zwei Schatten ist nur einer dran (1 = Himmel, 2 = Lampe) */
+    const calm = !!(lo && F.tracks), skip = calm ? F.skip || 0 : 0; U.uLo.value = calm ? 1 : 0; F.meshes.forEach(m => { m.material.alphaToCoverage = calm && !m.material.transparent; }); if (calm) { const q = CALM_DIR[(n - 1) % CALM_DIR.length]; U.uKeyDir.value.copy(KEY).addScaledVector(KA, q[0]).addScaledVector(KB, q[1]).normalize(); }
+    if (skip !== 1) shadowPass(F, sm[0], U.uKeyMat.value, U.uKeyDir.value);
+    { const y = -0.55 + 1.55 * Math.sqrt(halton(n, 5)), q = Math.sqrt(Math.max(0, 1 - y * y)), h = halton(n, 7) * TAU; U.uAmbDir.value.set(q * Math.cos(h), y, q * Math.sin(h)).normalize(); if (live) U.uAmbDir.value.copy(live.amb); if (calm) { const d = CALM_DIR[(n - 1) % CALM_DIR.length]; U.uAmbDir.value.set(d[2], d[3], d[4]).normalize(); } if (skip !== 2) shadowPass(F, sm[1], U.uAmbMat.value, U.uAmbDir.value); }
     F.bg.material = F.flat0 || bgMat(F.sc || (F.calm && sceneId === "bench" ? "calm" : sceneId)); U.uTint.value.set(...(live ? live.tint : (HIDE[F.sc] || SCENES[F.sc || sceneId]).tint));
     const c2 = cam.clone(); c2.setViewOffset(W, H, (halton(n, 11) - 0.5) * JIT, (halton(n, 13) - 0.5) * JIT, W, H);
     c2.updateMatrixWorld(); c2.matrixWorldInverse.copy(c2.matrixWorld).invert(); U.uInvVP.value.multiplyMatrices(c2.projectionMatrix, c2.matrixWorldInverse).invert(); U.uAsp.value = W / H; U.uPx.value = 2 * Math.tan(cam.fov * Math.PI / 360) / H * 0.35;
     ren.setRenderTarget(rt); ren.setClearColor(0x000000, 1); ren.clear(); ren.render(F.scene, c2); U.uTw.value = tw;
-    blendMat.uniforms.uA.value = rtA.texture; blendMat.uniforms.uB.value = rt.texture; blendMat.uniforms.uF.value = live ? live.mix : Math.max(F.mix || 0, 1 / n); quad.material = blendMat; ren.setRenderTarget(rtB); ren.render(quadScene, quadCam); const t = rtA; rtA = rtB; rtB = t;
+    blendMat.uniforms.uA.value = rtA.texture; blendMat.uniforms.uB.value = rt.texture; blendMat.uniforms.uF.value = live ? live.mix : 1 / n; quad.material = blendMat; ren.setRenderTarget(rtB); ren.render(quadScene, quadCam); const t = rtA; rtA = rtB; rtB = t;
   }
   const px = new Uint8Array(4), pf = new Float32Array(4);
   /* wartet, bis die Grafikkarte fertig ist: nur so stimmt die gemessene Zeit */
@@ -470,7 +489,7 @@ vec3 V=normalize(cameraPosition-vP),N=normalize(vN);if(dot(N,V)<0.)N=-N;vec3 L=u
   const side = F => F.home ? F.home : F.flat === 2 ? [-0.5, 0.74] : F.flat ? [-0.4, 0.36] : [-0.14, 0.06];
 
   /* ---------- Ansichten auf der Seite: alle teilen sich eine Bühne ---------- */
-  const views = []; let cur = null, raf = 0, mvS = 1, scl = 1, slow = 0, fast = 0, runs = 0, lame = 0; /* eco = Auflösung des stehenden Bilds, kleiner auf langsamen Geräten */
+  const views = []; let cur = null, raf = 0, runN = 1, runK = 1, runT = 0, runC = 0, /* bewegte Tiere: Teilbilder je Bild, Auflösung, geglättete Rechenzeit, Bilder seit der letzten Änderung */ mvS = 1, scl = 1, slow = 0, fast = 0, runs = 0, lame = 0; /* eco = Auflösung des stehenden Bilds, kleiner auf langsamen Geräten */
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   const usable = v => v.on && v.seen && v.host.isConnected && v.host.clientWidth > 0 && v.host.clientHeight > 0;
   const moving = v => v.spin && (!!v.run || performance.now() - v.mv < 140);
@@ -487,16 +506,17 @@ vec3 V=normalize(cameraPosition-vP),N=normalize(vN);if(dot(N,V)<0.)N=-N;vec3 L=u
     kick();
   }
   function step(v) {
-    init(); const mv = moving(v), dpr = Math.min(mv ? 2 : 3, window.devicePixelRatio || 1), box = v.cv.getBoundingClientRect(), snap = (a, l) => Math.max(2, Math.round((a + l) * dpr) - Math.round(a * dpr)), pw = snap(box.left, box.width || v.host.clientWidth), ph = snap(box.top, box.height || v.host.clientHeight), k = Math.min(1, 1600 / pw) * (mv ? Math.min(scl, eco) : eco), w = Math.max(2, Math.round(pw * k)), h = Math.max(2, Math.round(ph * k));
-    if (cur !== v || w !== v.w || h !== v.h || mv !== v.was) { cur = v; v.w = w; v.h = h; v.was = mv; v.n = 0; v.ms = 0; } if (mv && !(v.F && v.F.tracks)) v.n = 0;
+    init(); const mv = moving(v), dpr = Math.min(mv ? 2 : 3, window.devicePixelRatio || 1), box = v.cv.getBoundingClientRect(), snap = (a, l) => Math.max(2, Math.round((a + l) * dpr) - Math.round(a * dpr)), pw = snap(box.left, box.width || v.host.clientWidth), ph = snap(box.top, box.height || v.host.clientHeight), tr = !!(v.F && v.F.tracks), k = Math.min(1, 1600 / pw) * (mv ? Math.min(tr ? runK : scl, eco) : eco), w = Math.max(2, Math.round(pw * k)), h = Math.max(2, Math.round(ph * k));
+    const neu = cur !== v || w !== v.w || h !== v.h || mv !== v.was; if (neu) { cur = v; v.w = w; v.h = h; v.was = mv; v.n = 0; v.ms = 0; } if (mv) v.n = 0;
     const t0 = performance.now(); size(w, h); mir = v.flip ? -1 : 1; const F = fly(v.build, v.only); if (v.F !== F) { v.F = F; if (v.onfly) v.onfly(); }
-    if (F.tracks) { const q = v.run, now = performance.now(); if (q) { q.d += Math.min(70, now - q.z); q.z = now; const f = Math.min(1, q.d / q.ms); v.time = q.a + (q.b - q.a) * f; if (f >= 1) v.run = null; v.tw = (v.tw || 0) + 0.02; if (v.ontime) v.ontime(v.time, !v.run); } F.tw = v.tw || 0; F.mix = mv ? (v.run ? 0.32 : 0.5) : 0; pose(F, v.time || 0); }
+    if (F.tracks) { const q = v.run, now = performance.now(); if (q) { const d = Math.min(90, now - q.z); q.v = q.v ? q.v + (d - q.v) * 0.25 : Math.min(d, 34); q.d += q.v; q.z = now; const f = Math.min(1, q.d / q.ms); v.time = q.a + (q.b - q.a) * f; if (f >= 1) v.run = null; v.tw = (v.tw || 0) + q.v * 0.0012; if (v.ontime) v.ontime(v.time, !v.run); } F.tw = v.tw || 0; F.skip = neu || runN > 1 ? 0 : 3 - (F.skip || 1); pose(F, v.time || 0); }
     const s = angle(v, F), cam = camera(F, w / h, s[0], s[1], v.spin ? v.zoom : 1, v.look), t1 = performance.now();
-    if (mv) for (let i = 0; i < mvS; i++) pass(F, cam, ++v.n, true); else { const near = performance.now() - v.mv < 900 ? 9 : 16; let i = 0; do { pass(F, cam, ++v.n, false); sync(); i++; } while (v.n < v.N && i < 10 && performance.now() - t1 < near); }
+    if (mv) for (let i = F.tracks ? runN : mvS; i > 0; i--) pass(F, cam, ++v.n, true); else { const near = performance.now() - v.mv < 900 ? 9 : 16; let i = 0; do { pass(F, cam, ++v.n, false); sync(); i++; } while (v.n < v.N && i < 10 && performance.now() - t1 < near); }
     if (v.n > 3 || mv || v.drawn) { if (!mv && v.drawn && v.n < 8) return; show(mv ? 0 : SHARP); if (v.cv.width !== w || v.cv.height !== h) { v.cv.width = w; v.cv.height = h; } v.cv.getContext("2d").drawImage(ren.domElement, 0, 0); if (!v.drawn) { v.drawn = true; if (v.onready) v.onready(); } }
     const ms = performance.now() - t1;
     /* so viele Teilbilder pro Bild, wie das Gerät flüssig schafft; reicht eines nicht, wird beim Drehen kleiner gerechnet */
-    if (mv) { if (ms > 18) { fast = 0; if (++slow > 1) { slow = 0; if (mvS > 1) mvS--; else if (scl > 0.5) scl *= 0.85; } } else { slow = 0; if (ms < 7 && ++fast > 6) { fast = 0; if (scl < 1) scl = Math.min(1, scl * 1.2); else if (mvS < 6) mvS++; } } }
+    if (mv && F.tracks) { runT = neu ? ms : runT + (ms - runT) * 0.2; if (++runC > 8) { if (runT > 30) { runC = 0; if (runN > 1) runN--; else if (runK > 0.62) runK *= 0.88; } } }
+    else if (mv) { if (ms > 18) { fast = 0; if (++slow > 1) { slow = 0; if (mvS > 1) mvS--; else if (scl > 0.5) scl *= 0.85; } } else { slow = 0; if (ms < 7 && ++fast > 6) { fast = 0; if (scl < 1) scl = Math.min(1, scl * 1.2); else if (mvS < 6) mvS++; } } }
     else { v.ms += ms; /* Grafik nur per Software oder gerade ausgelastet: kleiner und mit weniger Teilbildern rechnen statt die Seite aufzuhalten (die ersten Läufe zählen nicht, da werden die Programme übersetzt) */
       if (++runs > 3) { lame = ms > 350 ? lame + 1 : 0; if (lame > 2 && eco > 0.4) { eco = Math.max(0.4, eco * 0.7); lame = 0; cur = null; return; } } if (v.n >= v.N || (v.ms > 7000 && v.n >= (eco < 1 ? 10 : 28))) { v.fin = true; bad = lost = 0; /* war das Gerät nur kurz ausgelastet: noch einmal in voller Schärfe */ if (eco < 1 && ms < 90 && again < 4) { again++; eco = 1; lame = 0; v.fin = false; cur = null; } } }
   }
@@ -518,7 +538,7 @@ vec3 V=normalize(cameraPosition-vP),N=normalize(vN);if(dot(N,V)<0.)N=-N;vec3 L=u
       cv.addEventListener("keydown", e => { const k = { ArrowLeft: [0.12, 0, 1], ArrowRight: [-0.12, 0, 1], ArrowUp: [0, 0.1, 1], ArrowDown: [0, -0.1, 1], "+": [0, 0, 1.15], "-": [0, 0, 1 / 1.15] }[e.key]; if (!k) return; e.preventDefault(); v.home = false; v.yaw += k[0]; v.pit += k[1]; v.zoom *= k[2]; lim(); });
     }
     /* bewegte Modelle: zu einer Stelle springen oder dorthin laufen (ms = Dauer), ontime(t, fertig) meldet den Stand */
-    v.time = o.time || 0; v.ontime = o.ontime; v.seek = t => { v.run = null; v.time = clamp(t, 0, 1); lim(); }; v.play = (to, ms) => { v.run = ms > 0 && to !== v.time ? { a: v.time, b: clamp(to, 0, 1), ms, d: 0, z: performance.now() } : null; v.fin = false; kick(); }; v.halt = () => { v.run = null; v.fin = false; kick(); };
+    v.time = o.time || 0; v.ontime = o.ontime; v.seek = t => { v.run = null; v.time = clamp(t, 0, 1); lim(); }; v.play = (to, ms) => { /* mehr Schärfe oder mehr Teilbilder nur zwischen zwei Läufen, sonst springt das Bild */ if (runK < 1 && runT < 16) runK = Math.min(1, runK * 1.15); else if (runC > 20 && runT < 8 && runN < CALM_DIR.length) runN++; runC = 0; v.run = ms > 0 && to !== v.time ? { a: v.time, b: clamp(to, 0, 1), ms, d: 0, z: performance.now() } : null; v.fin = false; kick(); }; v.halt = () => { v.run = null; v.fin = false; kick(); };
     v.turn = (yaw, pit) => { v.home = false; v.yaw += yaw; v.pit += pit || 0; lim(); };
     v.zoomBy = k => { v.zoom *= k; lim(); };
     v.reset = () => { v.home = true; v.zoom = 1; v.look = null; lim(); };
@@ -542,7 +562,7 @@ vec3 V=normalize(cameraPosition-vP),N=normalize(vN);if(dot(N,V)<0.)N=-N;vec3 L=u
   function scene(id) { if (!SCENES[id] || id === sceneId) return; sceneId = id; views.forEach(v => { v.n = 0; v.fin = false; }); cur = null; kick(); }
   /* Einzelbild ohne Seite, für die Vorschaubilder (build/fliegen_bilder.html) */
   async function shot(build, only, w, h, N, o) {
-    o = o || {}; mir = 1; sceneId = SCENES[o.scene] ? o.scene : "bench"; init(); size(w, h); const F = fly(build, only); if (F.tracks) { F.mix = 0; pose(F, o.time || 0); } const s = side(F), all = F.meshes.concat(F.vise), cam = camera(F, w / h, o.yaw == null ? s[0] : o.yaw, o.pit == null ? s[1] : o.pit, o.zoom, o.look);
+    o = o || {}; mir = 1; sceneId = SCENES[o.scene] ? o.scene : "bench"; init(); size(w, h); const F = fly(build, only); if (F.tracks) { F.skip = 0; pose(F, o.time || 0); } const s = side(F), all = F.meshes.concat(F.vise), cam = camera(F, w / h, o.yaw == null ? s[0] : o.yaw, o.pit == null ? s[1] : o.pit, o.zoom, o.look);
     if (o.bare) all.forEach(m => F.scene.remove(m));
     /* zum Freistellen: ohne Bindestock vor einer gleichmäßigen Fläche (o.flat = Helligkeit), Ausgabe ohne Bildanpassung */
     if (o.flat != null) { F.vise.forEach(m => F.scene.remove(m)); F.flat0 = new T3.ShaderMaterial({ vertexShader: `void main(){gl_Position=vec4(position.xy,.9999,1.);}`, fragmentShader: `void main(){gl_FragColor=vec4(vec3(${o.flat.toFixed(4)}),1.);}`, depthWrite: false, depthTest: false }); o.sharp = -1; }
@@ -566,5 +586,5 @@ vec3 V=normalize(cameraPosition-vP),N=normalize(vN);if(dot(N,V)<0.)N=-N;vec3 L=u
     return ren.domElement;
   }
   const backdrop = () => { const b = new T3.Mesh(new T3.PlaneGeometry(2, 2), bgMat()); b.frustumCulled = false; b.renderOrder = -10; return b; };
-  return { supported, revive, view, shot, scene, stage, live, forge, drop, backdrop, GL: { U, HEAD, COMMON, BGN, WAVE }, KIT: { fib: fibMesh, solid: solidMesh, vise: viseOf }, SCENES: Object.keys(SCENES), views, get info() { return { mvS, scl, eco, F32, W, H, dead, cur: cur && { n: cur.n, ms: Math.round(cur.ms), fin: cur.fin } }; } };
+  return { supported, revive, view, shot, scene, stage, live, forge, drop, backdrop, GL: { U, HEAD, COMMON, BGN, WAVE }, KIT: { fib: fibMesh, solid: solidMesh, vise: viseOf }, SCENES: Object.keys(SCENES), views, get info() { return { mvS, runN, runK, runT, scl, eco, F32, W, H, dead, cur: cur && { n: cur.n, ms: Math.round(cur.ms), fin: cur.fin } }; } };
 })();
