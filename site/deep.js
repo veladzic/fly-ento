@@ -1,5 +1,5 @@
 "use strict";
-/* Ausführliche Seiten: Eintagsfliegen, Köcherfliegen, Steinfliegen */
+/* Ausführliche Seiten: Eintagsfliegen, Köcherfliegen, Steinfliegen, Zuckmücken */
 
 const DEEP = {
 mayfly: {
@@ -79,17 +79,41 @@ stone: {
     [T("Mittlere Steinfliegen", "Medium stoneflies"), T("Schlank, gelblich-grün, lange Schwänze", "Slender, yellowish green, long tails"), T("Kiesige Bäche", "Gravelly streams"), "Perlodidae, Chloroperlidae", "Yellow Sally #12–16"],
     [T("Riesen", "Giants"), T("Schwarz bis dunkelbraun, sehr groß", "Black to dark brown, very large"), T("Große Flüsse (Nordamerika)", "Large rivers (North America)"), "Pteronarcyidae", "Rubber Legs #4–8"],
     [T("Kleine dunkle", "Small dark ones"), T("Schlank, dunkelbraun bis schwarz", "Slender, dark brown to black"), T("Kalt, Winter und Frühjahr", "Cold, winter and spring"), "Nemouridae, Leuctridae, Taeniopterygidae, Capniidae", T("Kleine Nymphe #14–20", "Small nymph #14–20")]]},
-  mistakes: [T("Nymphe zu hoch im Wasser: Steinfliegennymphen sind Grundbewohner.", "Nymph too high in the water: stonefly nymphs live on the bottom."), T("Ufer ignoriert: der Schlupf passiert am Rand, nicht in der Flussmitte.", "Ignoring the bank: the hatch happens at the edge, not mid-river."), T("Hochwasser unterschätzt: Dann driften viele Nymphen, und große Muster am Rand fangen.", "Underestimating high water: many nymphs drift then, and big patterns along the edge catch fish."), T("Winter-Steinfliegen übersehen: an sonnigen Wintertagen die erste Chance des Jahres.", "Overlooking winter stoneflies: on sunny winter days they are the first chance of the year.")]}
+  mistakes: [T("Nymphe zu hoch im Wasser: Steinfliegennymphen sind Grundbewohner.", "Nymph too high in the water: stonefly nymphs live on the bottom."), T("Ufer ignoriert: der Schlupf passiert am Rand, nicht in der Flussmitte.", "Ignoring the bank: the hatch happens at the edge, not mid-river."), T("Hochwasser unterschätzt: Dann driften viele Nymphen, und große Muster am Rand fangen.", "Underestimating high water: many nymphs drift then, and big patterns along the edge catch fish."), T("Winter-Steinfliegen übersehen: an sonnigen Wintertagen die erste Chance des Jahres.", "Overlooking winter stoneflies: on sunny winter days they are the first chance of the year.")]},
+
+midge: {
+  orderId: "midge", title: T("Zuckmücken", "Midges"), en: "Midges · Chironomids", lat: "Chironomidae", icon: "ins_chironomidae.jpg",
+  lead: T("Winzig, aber fast immer da: Zuckmücken gibt es an fast jedem Gewässer und das ganze Jahr über. Im See und im Winter sind sie oft die Hauptnahrung der Fische. Sie sehen aus wie Stechmücken, stechen aber nicht.", "Tiny but almost always there: midges live in almost every water, all year round. In lakes and in winter they are often the main food of the fish. They look like mosquitoes but don’t bite."),
+  facts: [[T("Verwandlung", "Metamorphosis"), T("vollständig: Larve → Puppe → Adult", "complete: larva → pupa → adult")], [T("Larvenzeit", "Larval period"), T("der größte Teil des Lebens", "most of its life")], [T("Adulte", "Adults"), T("höchstens einige Tage", "a few days at most")], [T("Körperlänge", "Body length"), T("2–14 mm", "2–14 mm")], [T("Haken", "Hook"), "#10–26"], [T("Hauptsaison", "Main season"), T("ganzjährig, Spitze Frühjahr und Herbst", "year-round, peak in spring and fall")]],
+  stages: [
+    {k: "ei", t: T("Ei", "Egg"), when: T("Ablage meist in der Dämmerung oder nachts", "Laid mostly at dusk or at night"), look: [T("Viele Eier in einem Ballen aus Gallert", "Many eggs in a ball of jelly"), T("Auf dem Wasser, an Pflanzen oder am Ufer", "On the water, on plants or along the bank")],
+     behavior: T("Je nach Art legen die Weibchen die Eier aufs offene Wasser, an schwimmende Gegenstände oder ans Ufer. Die Gallerthülle quillt nach der Ablage stark auf. So trocknen die Eier nicht aus, wenn die Stelle trockenfällt.", "Depending on the species, the females lay the eggs on open water, on floating objects or on the bank. The jelly swells strongly after laying. This keeps the eggs from drying out if the spot falls dry."),
+     fish: {how: T("Nicht direkt befischbar. Dichte Schwärme am Ufer zeigen dir aber, dass gerade viele Zuckmücken unterwegs sind.", "Can’t be fished directly. But dense swarms along the bank tell you that plenty of midges are about."), depth: "–", flies: [], hook: "–"}, pics: []},
+    {k: "larve", t: T("Larve (Bloodworm)", "Larva (bloodworm)"), when: T("ganzjährig", "year-round"), look: [T("Schlank wie ein Wurm, mit fester Kopfkapsel", "Slender like a worm, with a hard head capsule"), T("Vorn ein Paar Stummelfüße, hinten Nachschieber mit Häkchen", "A pair of stubby legs at the front, hooked prolegs at the rear"), T("Rot, oliv, braun oder fast durchsichtig", "Red, olive, brown or almost clear")],
+     behavior: T("Viele Larven wohnen in Röhren, die sie aus eigener Seide spinnen, oft im Schlamm. Arten aus sauerstoffarmem Schlamm sind rot, weil sie Hämoglobin im Blut haben. Andere sitzen im Fließwasser auf Steinen und weiden Algen ab. Nach meist vier Larvenstadien verpuppen sie sich.", "Many larvae live in tubes they spin from their own silk, often in the mud. Species from oxygen-poor mud are red because they have hemoglobin in their blood. Others sit on stones in running water and graze on algae. After usually four larval stages they pupate."),
+     fish: {how: T("Rote Larve dicht über dem Grund anbieten, höchstens etwa 30 cm darüber, die Puppe als zweite Fliege höher am Vorfach. Im Winter sehr langsam, mit kurzen Zupfern.", "Fish a red larva close to the bottom, about 30 cm above it at most, with a pupa as a second fly higher up the leader. In winter very slowly, with short twitches."), depth: T("Am Grund", "On the bottom"), flies: ["Bloodworm", "San Juan Worm"], hook: "#10–16"}, pics: ["ins_bloodworm.jpg"]},
+    {k: "puppe", t: T("Puppe & Aufstieg", "Pupa & ascent"), when: T("je nach Art, oft Abend und früher Morgen", "depending on species, often evening and early morning"), look: [T("Bei vielen Arten zwei helle Atemhörnchen am Brustteil", "In many species two pale breathing horns on the thorax"), T("Schwarz, oliv, rot oder rötlich braun", "Black, olive, red or reddish brown"), T("Oft Fransen aus langen Haaren am Hinterende", "Often a fringe of long hairs at the tail end")],
+     behavior: T("Zum Schlupf verlässt die Puppe ihre Röhre. Eine Luftschicht unter der Puppenhaut hilft ihr beim Aufsteigen. An der Oberfläche platzt die Haut, und die Mücke ist in Sekunden draußen. Für dich ist das das wichtigste Stadium.", "To hatch, the pupa leaves its tube. A layer of air under the pupal skin helps it rise. At the surface the skin splits and the midge is out within seconds. For you this is the most important stage."),
+     fish: {how: T("Im See bis zu drei Puppen am Vorfach, sehr langsam eingezogen oder still unter dem Indikator. Siehst du nur Rücken und Flossen, aber keine Mäuler, nehmen die Fische Puppen knapp unter der Oberfläche.", "In lakes, up to three pupae on the leader, retrieved very slowly or hanging still under an indicator. If you see backs and fins but no noses, the fish are taking pupae just below the surface."), depth: T("Mittelwasser bis Film", "Mid-water to film"), flies: ["Zebra Midge", "CDC Shuttlecock"], hook: "#10–20"}, pics: ["ins_midgepupa.jpg"]},
+    {k: "adult", t: "Adult", when: T("ganztägig, besonders bei wenig Wind", "all day, especially when there is little wind"), look: [T("Nur 2 Flügel, die Hinterflügel sind zu Schwingkölbchen umgewandelt", "Only 2 wings; the hindwings are reduced to small knobs"), T("Männchen mit buschigen Fühlern", "Males with bushy antennae"), T("Vorderbeine in Ruhe nach vorn gestreckt", "Front legs held forward at rest"), T("Kein langer Stechrüssel, keine Schuppen auf den Flügeln (anders als Stechmücken)", "No long proboscis and no scales on the wings (unlike mosquitoes)")],
+     behavior: T("Die Männchen tanzen in dichten Schwärmen am Ufer, die Weibchen fliegen hinein und legen danach die Eier ab. Auf dem Wasser treiben oft mehrere Mücken als Klumpen zusammen.", "The males dance in dense swarms along the bank; the females fly in and lay their eggs afterward. On the water, several midges often drift together as a cluster."),
+     fish: {how: T("Griffith’s Gnat als Klumpen, für einzeln steigende Fische ein Emerger im Film oder eine kleine CDC-Mücke. Vorfachspitze 0,10–0,12 mm.", "Griffith’s Gnat as a cluster; for single rising fish an emerger in the film or a small CDC midge. Tippet 0.10–0.12 mm."), depth: T("Oberfläche", "Surface"), flies: ["Griffith’s Gnat", "CDC Midge"], hook: "#18–26"}, pics: ["ins_chironomidae.jpg"]}
+  ],
+  types: {title: T("Larven-Gruppen", "Larva groups"), cols: [T("Gruppe", "Group"), T("Larve", "Larva"), T("Lebensraum", "Habitat"), T("Haken", "Hook")], rows: [
+    ["Chironomini", T("Rot, groß (Bloodworm)", "Red, large (bloodworm)"), T("Schlamm in Seen und langsamen Rinnen", "Mud in lakes and slow channels"), "#10–14"],
+    ["Orthocladiinae", T("Klein, oliv bis braun", "Small, olive to brown"), T("Fließwasser", "Running water"), "#16–20"],
+    ["Tanytarsini", T("Klein, oliv bis rot, baut Röhren", "Small, olive to red, builds tubes"), T("Seen und Flüsse", "Lakes and rivers"), "#14–18"],
+    ["Tanypodinae", T("Hell und glasig, räuberisch", "Pale and glassy, predatory"), T("Freiwasser und Grund", "Open water and bottom"), "#16–20"]]},
+  mistakes: [T("Zu schnell eingezogen: Zuckmückenpuppen steigen langsam. Im See reicht es oft, die Fliege still hängen zu lassen.", "Retrieving too fast: midge pupae rise slowly. In lakes it is often enough to let the fly hang still."), T("Zu hoch angefangen: Solange nichts steigt, fische zuerst dicht über dem Grund und arbeite dich im Lauf des Tages nach oben.", "Starting too high: as long as nothing is rising, fish close to the bottom first and work your way up through the day."), T("Nur ein Muster probiert: Larve unten und Puppe darüber zeigen schneller, was die Fische gerade nehmen.", "Trying only one pattern: a larva below and a pupa above show faster what the fish are taking."), T("Zu dickes Vorfach: Winzige Haken im klaren Winterwasser brauchen 0,13 bis 0,08 mm (6X bis 8X).", "Tippet too thick: tiny hooks in clear winter water need 0.13 to 0.08 mm (6X to 8X)."), T("Im Winter blind trocken gefischt: Die Trockenfliege lohnt sich erst, wenn du Ringe siehst.", "Blind dry-fly fishing in winter: the dry fly only pays off once you see rises.")]}
 };
 
-const COMPARE = {cols: [T("Merkmal", "Feature"), T("Eintagsfliegen", "Mayflies"), T("Köcherfliegen", "Caddisflies"), T("Steinfliegen", "Stoneflies")], rows: [
-  [T("Larve / Nymphe", "Larva / nymph"), T("Meist 3 Schwanzfäden, Kiemen seitlich, 1 Kralle pro Fuß", "Usually 3 tails, gills on the sides, 1 claw per foot"), T("Raupenartig, keine Schwanzfäden, Nachschieber mit Haken am Hinterende, oft im Köcher", "Caterpillar-like, no tails, prolegs with hooks at the rear end, often in a case"), T("2 Schwanzfäden, flach, 2 Krallen pro Fuß", "2 tails, flat, 2 claws per foot")],
-  [T("Puppe", "Pupa"), T("keine", "none"), T("ja, im Köcher oder Kokon", "yes, in a case or cocoon"), T("keine", "none")],
-  [T("Flügel in Ruhe", "Wings at rest"), T("aufrecht wie Segel", "upright like sails"), T("dachförmig, behaart", "tent-shaped, hairy"), T("flach auf dem Rücken", "flat on the back")],
-  [T("Schwanzfäden (Adult)", "Tails (adult)"), T("2–3, sehr lang", "2–3, very long"), T("keine", "none"), T("2, bei kleinen Arten kaum sichtbar", "2, barely visible in small species")],
-  [T("Fühler", "Antennae"), T("kurz", "short"), T("lang", "long"), T("mittel bis lang", "medium to long")],
-  [T("Schlupf", "Hatch"), T("meist im Oberflächenfilm, manche kriechen ans Ufer", "usually in the surface film, some crawl onto the bank"), T("an der Oberfläche oder am Ufer, oft schnell", "at the surface or on the bank, often fast"), T("am Ufer auf Steinen", "on the bank, on stones")],
-  [T("Wichtigster Moment", "Key moment"), T("Emerger, Dun, Spinnerfall", "Emerger, dun, spinner fall"), T("Puppe und skatende Adulte", "Pupa and skating adults"), T("Nymphe am Ufer, Adult am Ufer", "Nymph at the bank, adult at the bank")]]};
+/* Verwandlung in einem Satz, steht unter dem Lebenszyklus */
+const CHANGE = {
+  mayfly: T("<b>Unvollständige Verwandlung:</b> Ei → Nymphe → Dun (Subimago) → Spinner, ohne Puppe.", "<b>Incomplete metamorphosis:</b> egg → nymph → dun (subimago) → spinner, no pupa."),
+  caddis: T("<b>Vollständige Verwandlung:</b> Ei → Larve → Puppe → Adult.", "<b>Complete metamorphosis:</b> egg → larva → pupa → adult."),
+  stone: T("<b>Unvollständige Verwandlung:</b> Ei → Nymphe → Adult.", "<b>Incomplete metamorphosis:</b> egg → nymph → adult."),
+  midge: T("<b>Vollständige Verwandlung:</b> Ei → Larve → Puppe → Adult.", "<b>Complete metamorphosis:</b> egg → larva → pupa → adult.")
+};
 
 (function deepPages() {
   const esc2 = esc;
@@ -102,9 +126,9 @@ const COMPARE = {cols: [T("Merkmal", "Feature"), T("Eintagsfliegen", "Mayflies")
       <div class="deep-head"><img loading="lazy" src="${photo(d.icon)}" alt=""><div><h2>${esc2(d.title)}</h2><p class="mono">${EN ? "" : `${esc2(d.en)} · `}<i>${esc2(d.lat)}</i></p><p class="lead2">${esc2(d.lead)}</p></div></div>
       <div class="tiles facts">${d.facts.map(f => `<div><b>${esc2(f[1])}</b><span>${esc2(f[0])}</span></div>`).join("")}</div>
 
-      <h3 class="sub">${T("In 3D: Merkmal antippen", "In 3D: tap a feature")}</h3><div id="in3-${key}"></div>
+      ${key === "midge" ? "" : `<h3 class="sub">${T("In 3D: Merkmal antippen", "In 3D: tap a feature")}</h3><div id="in3-${key}"></div>`}
       <h3 class="sub">${T("Lebenszyklus: Stadium antippen", "Life cycle: tap a stage")}</h3>
-      <div id="stage-${key}"></div>
+      <div id="stage-${key}"></div><p class="lc-tip">${CHANGE[key]} ${esc2(o.stageTip)}</p>
 
       <h3 class="sub">${esc2(d.types.title)}</h3>${tbl(d.types.cols, d.types.rows)}
 
@@ -123,8 +147,6 @@ const COMPARE = {cols: [T("Merkmal", "Feature"), T("Eintagsfliegen", "Mayflies")
 
       <h3 class="sub">${T("Typische Fehler", "Common mistakes")}</h3>
       <ul class="mistakes">${d.mistakes.map(m => `<li>${esc2(m)}</li>`).join("")}</ul>
-
-      <h3 class="sub">${T("Im Vergleich mit den anderen beiden", "Compared with the other two")}</h3>${tbl(COMPARE.cols, COMPARE.rows)}
     </div>`;
     drawSpecies(key, "");
   }
@@ -143,7 +165,8 @@ const COMPARE = {cols: [T("Merkmal", "Feature"), T("Eintagsfliegen", "Mayflies")
     }).join("");
     $("#species-" + key).innerHTML = html || `<p class="empty">${T("Keine Art gefunden.", "No species found.")}</p>`;
   }
-  ["mayfly", "caddis", "stone"].forEach(render);
+  Object.keys(DEEP).forEach(render);
+  addSrc("midge", [["Wikipedia: Zuckmücken" + T("", " (German)"), "https://de.wikipedia.org/wiki/Zuckm%C3%BCcken"], ["Wikipedia: Chironomidae (EN)", "https://en.wikipedia.org/wiki/Chironomidae"], ["Animal Diversity Web: Chironomidae", "https://animaldiversity.org/accounts/Chironomidae/"], ["NC State Extension: Chironomidae", "https://genent.cals.ncsu.edu/insect-identification/order-diptera/family-chironomidae/"], ["Naturalis: Chironomidae Exuviae", "https://chironomidae-exuviae.linnaeus.naturalis.nl/linnaeus_ng/app/views/highertaxa/taxon.php?id=63297"], ["Fly Fish Food: Early Season Chironomid Fishing Tips", "https://flyfishfoods.blogspot.com/2017/04/early-season-chironomid-fishing-tips.html"], ["MeatEater: Chironomids", "https://www.themeateater.com/fish/fly/chironomids-springtime-stillwater-trout-candy"], ["MeatEater: How to Fish a Winter Midge Hatch", "https://themeateater.com/fish/fly/how-to-fish-a-winter-midge-hatch"], ["MidCurrent: Winter Trout on Midges", "https://midcurrent.com/techniques/tiny-tactics-5-tricks-for-catching-more-winter-trout-on-midges/"]]);
   /* Abschnitte (h3.sub) als Ziehharmonika: erster offen, Rest zu */
   function foldSections(key) {
     const root = document.getElementById("tab-" + key).querySelector(".deep"); if (!root) return;
@@ -155,9 +178,9 @@ const COMPARE = {cols: [T("Merkmal", "Feature"), T("Eintagsfliegen", "Mayflies")
       h.replaceWith(d); d.append(sm); nodes.forEach(x => d.append(x));
     });
   }
-  ["mayfly", "caddis", "stone"].forEach(foldSections);
+  Object.keys(DEEP).forEach(foldSections);
   document.addEventListener("input", e => { const t = e.target.closest("[data-species]"); if (t) drawSpecies(t.dataset.species, t.value); });
-  ["mayfly", "caddis", "stone"].forEach(key => {
+  Object.keys(DEEP).forEach(key => {
     const el = document.getElementById("tab-" + key);
     el.addEventListener("click", e => { const b = e.target.closest("[data-open]"); if (b) openGroup(b.dataset.open); const r = e.target.closest("tr[data-g]"); if (r) openGroup(r.dataset.g); const f = e.target.closest(".sfig"); if (f) lightbox(f); });
   });

@@ -150,9 +150,6 @@
   })();
 
   /* ========== Lebenszyklen ========== */
-  const MG = id => GROUP_BY_ID[id];
-  const midge = () => { const L = MG("midge_larva"), P = MG("midge_pupa"), A = MG("midge_adult"), o = findOrder("midge"), S = (k, t, g, d) => ({k, t, when: g.day, look: [], behavior: g.info, fish: {how: g.tip, depth: d, hook: hookTxt(g), flies: []}});
-    return {stages: [S("larve", T("Larve", "Larva"), L, T("Am Grund", "On the bottom")), S("puppe", T("Puppe & Aufstieg", "Pupa & ascent"), P, T("Mittelwasser bis Film", "Mid-water to film")), Object.assign(S("adult", "Adult", A, T("Oberfläche", "Surface")), {look: o.id_features.slice(0, 3)})]}; };
   /* je Ordnung: Abschnitt und je Stadium Platz im Bild (x-Anteil, Höhe in m), Foto oder freigestellte Fliege, Fliege auf der Bühne, Bewegung, passende Muster */
   const LIFE = {
     mayfly: {D: .92, flow: .34, rough: .010, weed: 40, stones: [[-.62, -.55, .17], [.44, -1.0, .22], [.9, -.6, .12]], st: {
@@ -162,13 +159,13 @@
     stone: {D: .80, flow: .48, rough: .022, weed: 0, stones: [[.94, -.55, .86], [-.60, -.5, .18], [.10, -1.0, .22], [.52, -.5, .14]], st: {
       ei: [-.82, -.30, "", "", "", []], nymph: [-.36, -.68, "sub_perla-bipunctata-grandis.jpg", "kaufmannstone", "grund", ["rubberlegs", "kaufmannstone", "goldenstone"]], wanderung: [.40, -.40, "sub_acroneuria.jpg", "prince", "ufer", ["kaufmannstone", "prince"]], adult: [.66, .24, "ins_pteronarcys.jpg", "stimulator", "film", ["stimulator", "yellowsally"]]}},
     midge: {D: .92, flow: .10, rough: .004, weed: 60, stones: [[-.7, -.9, .14], [.6, -1.3, .18]], st: {
-      larve: [-.60, -.80, "ins_bloodworm.jpg", "sanjuan", "grund", ["sanjuan"]], puppe: [.02, -.40, "ins_midgepupa.jpg", "zebra", "auf", ["zebra", "shuttlecock"]], adult: [.60, .14, "ins_chironomidae.jpg", "griffith", "film", ["griffith", "cdcmidge"]]}}
+      ei: [-.82, -.30, "", "", "", []], larve: [-.46, -.80, "ins_bloodworm.jpg", "sanjuan", "grund", ["sanjuan"]], puppe: [.02, -.40, "ins_midgepupa.jpg", "zebra", "auf", ["zebra", "shuttlecock"]], adult: [.60, .14, "ins_chironomidae.jpg", "griffith", "film", ["griffith", "cdcmidge"]]}}
   };
   const EGG = `<svg viewBox="0 0 48 48" aria-hidden="true"><g fill="#F0D98A" stroke="#8a6f2c" stroke-width="1.200"><circle cx="17" cy="20" r="6"/><circle cx="29" cy="17" r="6"/><circle cx="23" cy="28" r="6"/><circle cx="34" cy="28" r="6"/><circle cx="14" cy="32" r="6"/><circle cx="27" cy="38" r="5"/></g></svg>`;
   const pic = s => !s ? EGG : s.startsWith("c:") ? `<img loading="lazy" class="ct" src="${cut(s.slice(2))}" alt="">` : `<img loading="lazy" src="${photo(s)}" alt="">`;
   /* host = Element, key = Ordnung */
   function life(host, key) {
-    const data = key === "midge" ? midge() : DEEP[key], L = LIFE[key], ks = data.stages.map(s => s.k).filter(k => L.st[k]); let cur = ks.find(k => L.st[k][3]), S = null, t0 = 0, dots = [];
+    const data = DEEP[key], L = LIFE[key], ks = data.stages.map(s => s.k).filter(k => L.st[k]); let cur = ks.find(k => L.st[k][3]), S = null, t0 = 0, dots = [];
     host.innerHTML = `<div class="uw-g"><div><div class="uw life"><svg class="uw-w" aria-hidden="true"></svg><div class="uw-ov"></div>${PAUSE}</div></div><div class="lc-w" aria-live="polite"></div></div>`;
     const box = host.querySelector(".uw"), ov = host.querySelector(".uw-ov"), way = host.querySelector(".uw-w"), by = k => data.stages.find(s => s.k === k);
     ov.innerHTML = ks.map(k => `<button type="button" class="uw-c" data-ls="${k}">${L.st[k][2] ? pic(L.st[k][2]) : EGG}<span>${E(by(k).t)}</span></button>`).join("");
@@ -199,14 +196,7 @@
     card(); dots.forEach(d => { d.el.style.left = (d.x + 1) * 50 + "%"; d.el.style.top = (.62 - d.y) / (.62 + L.D + .12) * 100 + "%"; });
     S = stage(box, Object.assign({air: .62, foot: .12, frame, build: lay, label: T("Lebenszyklus im Fluss, vom Grund bis in die Luft", "Life cycle in the river, from the bottom to the air"), fish: [{sp: "trout", L: .44, x: 0, y: -.6, z: -.42}], sprites: ks.map(k => L.st[k][3]).filter(Boolean).map(i => ({id: i, src: cut(i), w: .17, on: false}))}, L)); box._s = S;
   }
-  window.lifeScene = life;
-  (function lifePage() {
-    const g = $("#lifeGrid"); if (!g) return; const KEYS = ["mayfly", "caddis", "stone", "midge"]; let k = "mayfly";
-    g.className = ""; g.innerHTML = `<div class="opick" role="tablist" aria-label="${T("Ordnung", "Order")}">${KEYS.map(id => { const o = findOrder(id); return `<button type="button" role="tab" data-lo="${id}"><img loading="lazy" src="${photo(o.photo)}" alt=""><b>${E(o.de).replace(/(fliegen|mücken)$/, "&shy;$1")}</b></button>`; }).join("")}</div><div id="lifeBox"></div><p class="hint" id="lifeTip"></p>`;
-    const draw = () => { const n = document.createElement("div"); n.id = "lifeBox"; $("#lifeBox").replaceWith(n); life(n, k); $("#lifeTip").innerHTML = `${E(findOrder(k).stageTip)}${DEEP[k] ? ` ${xref(k, T("Zur Seite ", "Go to ") + findOrder(k).de, "linkbtn")}` : ""}`; g.querySelectorAll("[data-lo]").forEach(b => b.setAttribute("aria-selected", b.dataset.lo === k)); };
-    g.addEventListener("click", e => { const b = e.target.closest("[data-lo]"); if (b) { k = b.dataset.lo; draw(); } }); draw();
-  })();
-  ["mayfly", "caddis", "stone"].forEach(k => { const n = document.getElementById("stage-" + k); if (n) life(n, k); });
+  Object.keys(DEEP).forEach(k => { const n = document.getElementById("stage-" + k); if (n) life(n, k); });
 
   /* ========== Probe & Wasserqualität ========== */
   (function probe() {

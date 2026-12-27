@@ -9,7 +9,7 @@
   W.forEach(c => c.nodes.forEach(n => { nodes[n.id] = {...n, cat: c.id, catT: c.t}; }));
   /* Wohin jeder Artikel gehört: Seite (Tab). Die Bindeseite setzt ihre Artikel selbst ein (tying.js) */
   const HOME = {
-    "insekten/mayfly": "mayfly", "insekten/caddis": "caddis", "insekten/stonefly": "stone", "insekten/midge": "tree", "insekten/emerger": "life",
+    "insekten/mayfly": "mayfly", "insekten/caddis": "caddis", "insekten/stonefly": "stone", "insekten/midge": "midge", "insekten/emerger": "mayfly",
     "haken/anatomy": "tying", "haken/sizes": "tying", "material/thread": "tying", "material/hackle": "tying", "material/dubbing": "tying", "material/hair": "tying", "material/flash": "tying",
     "technik/thread": "tying", "technik/dubbing": "tying", "technik/finishing": "tying", "technik/hair": "tying",
     "anatomie/parts": "tying", "anatomie/proportions": "tying", "anatomie/types": "tying",
@@ -25,7 +25,7 @@
     "insekten/mayfly": [["cal", T("Schlupfkalender", "Hatch calendar")]],
     "insekten/caddis": [["cal", T("Schlupfkalender", "Hatch calendar")]],
     "insekten/stonefly": [["cal", T("Schlupfkalender", "Hatch calendar")]],
-    "insekten/midge": [["key", T("Bestimmung", "Identification")]],
+    "insekten/midge": [["cal", T("Schlupfkalender", "Hatch calendar")], ["key", T("Bestimmung", "Identification")]],
     "insekten/emerger": [["builder", T("Emerger-Muster mit Rezept", "Emerger patterns with recipes")]],
     "haken/anatomy": [["builder", T("Hakentypen im Baukasten", "Hook types in the fly builder")]],
     "haken/sizes": [["tip", T("Vorfach & Haken", "Leader & hook")]],
@@ -56,8 +56,8 @@
   };
   /* Insekten- und Fischen-Seiten: Artikel am Ende anhängen, mit Überschrift. Erst beim ersten Anzeigen, dann haben deren Skripte die Seite sicher gebaut */
   const PLACE = [
-    ["mayfly", ["insekten/mayfly"], T("Steckbrief", "Fact sheet")], ["caddis", ["insekten/caddis"], T("Steckbrief", "Fact sheet")], ["stone", ["insekten/stonefly"], T("Steckbrief", "Fact sheet")],
-    ["tree", ["insekten/midge"], T("Mücken", "Midges")], ["life", ["insekten/emerger"], "Emerger"],
+    ["mayfly", ["insekten/mayfly", "insekten/emerger"], T("Steckbrief und Emerger", "Fact sheet and emergers")], ["caddis", ["insekten/caddis"], T("Steckbrief", "Fact sheet")], ["stone", ["insekten/stonefly"], T("Steckbrief", "Fact sheet")],
+    ["midge", ["insekten/midge"], T("Steckbrief", "Fact sheet")],
     ["read", ["fischen/gewaesser"], T("Mehr zum Gewässer", "More on reading water")], ["tip", ["fischen/vorfach"], T("Mehr zu Vorfach und Tippet", "More on leader and tippet")],
     ["tech", ["fischen/praesentation", "fischen/euro"], T("Präsentation und Euro-Nymphing", "Presentation and Euro nymphing")]
   ];

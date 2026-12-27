@@ -134,6 +134,7 @@ table.cal{border-collapse:separate;border-spacing:0;width:100%;min-width:860px;f
 
 /* Lebenszyklen */
 .two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+.lc-tip{margin:10px 0 0;font-size:14.5px;line-height:1.5;color:var(--soft)}.lc-tip b{color:var(--ink)}#treeCmp{margin-top:18px}
 .note{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:14px 18px}.note h3{margin:0 0 4px;font-size:17px}.note p{margin:0;font-size:14.5px}
 table.cmp{border-collapse:collapse;width:100%;min-width:640px;font-size:14px}
 .cmp th,.cmp td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--hair);vertical-align:top}

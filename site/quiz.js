@@ -57,6 +57,10 @@
     stage: () => { const k = one(Object.keys(DEEP)), d = DEEP[k], s = one(d.stages.filter(x => x.k !== "ei")), all = Object.values(DEEP).flatMap(x => x.stages.map(y => [x.title, y])), t = (o, x) => o + ": " + x.t;
       return make("ins", "stage:" + k + s.k, [t(d.title, s)], near(all.filter(([o, x]) => x !== s && x.k !== "ei"), ([o]) => o === d.title).map(([o, x]) => [t(o, x)]), {q: T("Welches Stadium ist beschrieben?", "Which stage is described?"), quote: s.look.map(x => veil(x, s.t)).join("<br>"),
         why: P(s.behavior), img: photo(d.icon), go: ["tab", k]}); },
+    /* die vier wichtigsten Gruppen, aus der Vergleichstabelle; nur Zeilen, in denen die Gruppe allein steht */
+    four: () => { const F = window.ORDERS4; if (!F) return null; const i = Math.random() * 4 | 0, r = shuf(F.rows.filter(r => r.slice(1).filter(x => x === r[i + 1]).length === 1)).slice(0, hard() ? 1 : 2);
+      return make("ins", "four:" + F.ids[i] + r[0][0], [F.cols[i]], shuf(F.cols.filter((_, j) => j !== i)).map(x => [x]), {q: T("Welche Gruppe ist gemeint?", "Which group is meant?"), quote: r.map(x => `<b>${esc(x[0])}:</b> ${esc(x[i + 1])}`).join("<br>"),
+        why: `<ul>${F.rows.filter(x => !r.includes(x) && x[i + 1].length > 5).slice(0, 3).map(x => `<li><b>${esc(x[0])}:</b> ${esc(x[i + 1])}</li>`).join("")}</ul>`, img: photo(DEEP[F.ids[i]].icon), go: ["tab", F.ids[i]]}); },
     /* Merkmale der 3D-Tiere */
     trait: () => { const I = window.INSECTS3D; if (!I) return null; const id = one(Object.keys(I)), D = I[id], x = one(D.m.filter(m => m[2].length > 40)), o = m => [m[1]];
       return make("ins", "trait:" + x[0], o(x), shuf(D.m.filter(m => m !== x)).map(o), {q: T(`Welches Merkmal ist gemeint: ${D.t}?`, `Which feature is meant: ${D.t}?`), quote: veil(x[2], x[1]), pic: photo(D.pic), alt: D.t, why: P(x[3] || D.s), img: photo(D.pic), go: ["list", D.page, x[1] + " (" + D.t + ")"]}); },
@@ -193,7 +197,7 @@
 
   /* Thema → Fragearten mit Gewicht */
   const GEN = {
-    ins: [[7, INS.photo], [1, INS.stage], [2, INS.trait], [2, INS.animal], [1, INS.month], [1, INS.place]], fish: [[4, FISH.photo], [2, FISH.look], [2, FISH.fly], [1, FISH.spawn]], read: [[3, READ.pic], [3, READ.look], [2, READ.fish], [2, READ.water]],
+    ins: [[7, INS.photo], [2, INS.stage], [2, INS.four], [2, INS.trait], [2, INS.animal], [1, INS.month], [1, INS.place]], fish: [[4, FISH.photo], [2, FISH.look], [2, FISH.fly], [1, FISH.spawn]], read: [[3, READ.pic], [3, READ.look], [2, READ.fish], [2, READ.water]],
     tech: [[2, TECHQ.when], [2, TECHQ.strip], [3, TECHQ.drift], [2, TECHQ.drill], [2, TECHQ.water], [2, TECHQ.rise], [3, TECHQ.word]], cast: [[4, CASTQ.anim], [3, CASTQ.use], [1, CASTQ.wind], [2, CASTQ.fault], [2, CASTQ.lex]], fly: [[4, FLYQ.pic], [2, FLYQ.imit], [2, FLYQ.find]],
     tie: [[3, TIEQ.pic], [2, TIEQ.text], [3, TIEQ.tech], [2, TIEQ.tool]], knot: [[3, KNOTQ.pic], [2, KNOTQ.use]], gear: [[3, GEARQ.pic], [3, GEARQ.text], [2, GEARQ.taper]], gloss: [[1, GLOSS.word]]
   };

@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="de" data-v="164">
+<html lang="de" data-v="165">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -13,7 +13,7 @@ window.setTheme=function(v){try{if(v)localStorage.setItem("flyento.theme",v);v=l
 var d=v==="dark"||(v!=="light"&&m&&m.matches);var o=r.dataset.theme;r.dataset.theme=d?"dark":"light";if(o&&o!==r.dataset.theme)dispatchEvent(new Event("themechange"));var c=document.querySelector("meta[name=theme-color]");if(c)c.content=d?"#0B100D":"#1E5F74";return v||"auto"};
 setTheme();if(m&&m.addEventListener)m.addEventListener("change",function(){setTheme()})})();</script>
 <link rel="apple-touch-icon" href="icon-192.png">
-<link rel="stylesheet" href="style.css?v=8204fd55">
+<link rel="stylesheet" href="style.css?v=8d4873bd">
 </head>
 <body>
 <a class="skip" href="#main" data-en="Skip to content">Zum Inhalt</a>
@@ -52,6 +52,7 @@ setTheme();if(m&&m.addEventListener)m.addEventListener("change",function(){setTh
 <section class="panel-sec hidden" id="tab-mayfly" role="tabpanel"></section>
 <section class="panel-sec hidden" id="tab-caddis" role="tabpanel"></section>
 <section class="panel-sec hidden" id="tab-stone" role="tabpanel"></section>
+<section class="panel-sec hidden" id="tab-midge" role="tabpanel"></section>
 
 <!-- ===== Insektengruppen ===== -->
 <section class="panel-sec hidden" id="tab-tree" role="tabpanel">
@@ -69,6 +70,7 @@ setTheme();if(m&&m.addEventListener)m.addEventListener("change",function(){setTh
   <p class="hint" id="treeHint" aria-live="polite"></p>
   <div id="treeBox"></div>
   <p class="empty hidden" id="treeEmpty" data-en="No matches – try another search or filter.">Keine Treffer – andere Suche oder Filter probieren.</p>
+  <details class="dsec" id="treeCmp"><summary data-en="The four main groups compared">Die vier wichtigsten Gruppen im Vergleich</summary><div class="cal-wrap"><table class="cmp stack" id="cmpTable"></table></div></details>
 </section>
 
 <!-- ===== Karte ===== -->
@@ -145,21 +147,6 @@ setTheme();if(m&&m.addEventListener)m.addEventListener("change",function(){setTh
   <div id="calBox"></div>
 </section>
 
-<!-- ===== Lebenszyklen ===== -->
-<section class="panel-sec hidden" id="tab-life" role="tabpanel">
-  <div class="page-head"><h2 data-en="Life cycles &amp; stages">Lebenszyklen &amp; Stadien</h2>
-    <p data-en="Which stage does the fish want right now? The right pattern depends on the stage of development.">Welche Stufe will der Fisch gerade? Die richtige Muster-Wahl hängt vom Entwicklungsstadium ab.</p></div>
-  <div id="lifeGrid"></div>
-  <div class="two-col">
-    <div class="note"><h3 data-en="Incomplete metamorphosis">Unvollständige Verwandlung</h3>
-      <p data-en-html="Mayflies, stoneflies and dragonflies develop without a pupa: egg → &lt;b&gt;nymph&lt;/b&gt; → adult. Mayflies also have the in-between stage &lt;b&gt;subimago (dun)&lt;/b&gt;.">Eintagsfliegen, Steinfliegen und Libellen entwickeln sich ohne Puppe: Ei → <b>Nymphe</b> → Adult. Bei Eintagsfliegen gibt es zusätzlich das Zwischenstadium <b>Subimago (Dun)</b>.</p></div>
-    <div class="note"><h3 data-en="Complete metamorphosis">Vollständige Verwandlung</h3>
-      <p data-en-html="Caddisflies, midges and beetles go through egg → &lt;b&gt;larva&lt;/b&gt; → &lt;b&gt;pupa&lt;/b&gt; → adult. The pupal stage is especially valuable for anglers: the rising pupa is easy prey.">Köcherfliegen, Zuckmücken und Käfer durchlaufen Ei → <b>Larve</b> → <b>Puppe</b> → Adult. Das Puppenstadium ist für den Angler besonders wertvoll: die aufsteigende Puppe ist leichte Beute.</p></div>
-  </div>
-  <h3 class="sub" data-en="Identification features compared">Erkennungsmerkmale im Vergleich</h3>
-  <div class="cal-wrap"><table class="cmp stack" id="cmpTable"></table></div>
-</section>
-
 <!-- ===== Bestimmung ===== -->
 <section class="panel-sec hidden" id="tab-key" role="tabpanel">
   <div class="page-head"><h2 data-en="Identify a bug">Tier bestimmen</h2><p data-en="You have a bug in your hand or in the net – which group is it?">Du hast ein Tier in der Hand oder im Netz – welche Gruppe ist es?</p></div>
@@ -232,14 +219,14 @@ setTheme();if(m&&m.addEventListener)m.addEventListener("change",function(){setTh
 <template id="later">
 <script src="mapdata.js?v=0860f8ff" data-p="map"></script>
 <script src="key-art.js?v=c451a4f0" data-p="key"></script>
-<script src="deep.js?v=736d7f54" data-p="tech probe prey mayfly caddis stone life drill drift"></script>
+<script src="deep.js?v=340cdbe9" data-p="tech probe prey mayfly caddis stone midge drill drift"></script>
 <script src="insect-view.js?v=3d500134" data-p="mayfly caddis stone"></script>
-<script src="wissen.js?v=c1f69e7a" data-p="read gloss tech probe prey mayfly caddis stone life drill drift"></script>
-<script src="quiz.js?v=03bf67a3"></script>
-<script src="fish-data.js?v=91b8d74c" data-p="now cal tree map key tip builder dlg tying tech probe prey mayfly caddis stone life drill drift"></script>
-<script src="neu.js?v=e1b44d29" data-p="now cal tree map key tip builder dlg tying tech probe prey mayfly caddis stone life drill drift"></script>
-<script src="wiki-data.js?v=355af34d" data-p="tree read tip tying tech probe prey mayfly caddis stone life drill drift"></script>
-<script src="wiki.js?v=98915860" data-p="tree read tip tying tech probe prey mayfly caddis stone life drill drift"></script>
+<script src="wissen.js?v=f9867dd7" data-p="read gloss tech probe prey mayfly caddis stone midge drill drift"></script>
+<script src="quiz.js?v=c51fab7d"></script>
+<script src="fish-data.js?v=91b8d74c" data-p="now cal tree map key tip builder dlg tying tech probe prey mayfly caddis stone midge drill drift"></script>
+<script src="neu.js?v=e1b44d29" data-p="now cal tree map key tip builder dlg tying tech probe prey mayfly caddis stone midge drill drift"></script>
+<script src="wiki-data.js?v=355af34d" data-p="read tip tying tech probe prey mayfly caddis stone midge drill drift"></script>
+<script src="wiki.js?v=c4270671" data-p="read tip tying tech probe prey mayfly caddis stone midge drill drift"></script>
 <script src="knots-data.js?v=ba1dfb9e" data-p="knot"></script>
 <script src="cast-anim.js?v=0389c468" data-p="knot overhead spey eurocast castlex tying builder"></script>
 <script src="knot-art.js?v=6bdd5754" data-p="knot tip"></script>
@@ -259,11 +246,11 @@ setTheme();if(m&&m.addEventListener)m.addEventListener("change",function(){setTh
 <script src="taper.js?v=30b1270e" data-p="rod"></script>
 <script src="lineguide.js?v=862de3b0" data-p="rod"></script>
 <script src="gear.js?v=4c2e94f1" data-p="gear"></script>
-<script src="builder-data.js?v=fdc3bf07" data-p="now cal tree map key tip builder dlg tying tech probe prey mayfly caddis stone life drill drift"></script>
-<script src="builder-data-en.js?v=799ea531" data-p="now cal tree map key tip builder dlg tying tech probe prey mayfly caddis stone life drill drift" data-l="en"></script>
+<script src="builder-data.js?v=fdc3bf07" data-p="now cal tree map key tip builder dlg tying tech probe prey mayfly caddis stone midge drill drift"></script>
+<script src="builder-data-en.js?v=799ea531" data-p="now cal tree map key tip builder dlg tying tech probe prey mayfly caddis stone midge drill drift" data-l="en"></script>
 <script src="moves.js?v=65b7fa0d" data-p="builder"></script>
 <script src="builder.js?v=7c2c97c3" data-p="builder"></script>
-<script src="wasser.js?v=b7c84751" data-p="tech probe prey mayfly caddis stone life drill drift"></script>
+<script src="wasser.js?v=8fa45695" data-p="tech probe prey mayfly caddis stone midge drill drift"></script>
 <script src="fuehren.js?v=7bad06f2" data-p="drill drift"></script>
 <script src="drift-sim.js?v=ecea13ae" data-p="drift"></script>
 <script src="drift-data.js?v=9509bff4" data-p="drift"></script>
@@ -278,7 +265,7 @@ var k=document.createElement("link");k.rel="preload";k.as="script";k.href=s.getA
 <script src="data_extra.js?v=d3432085"></script>
 <script>/* Englische Texte nur, wenn sie gebraucht werden */ if (EN) document.write('<script src="data-en.js?v=7ec1857b"><\/script><script src="data_extra-en.js?v=0b2afb84"><\/script>');</script>
 <script src="subphotos.js?v=2a1658bd"></script>
-<script src="app.js?v=8cb8a094"></script>
+<script src="app.js?v=ecf9549d"></script>
 <script src="features.js?v=6f11dce9"></script>
 <script src="settings.js?v=8f14ff53"></script>
 <script src="search.js?v=4f5e1816"></script>
